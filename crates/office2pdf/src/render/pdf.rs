@@ -576,6 +576,32 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     *document = PagedDocument::new(pages.into_iter().collect(), info);
 }
 
+fn typst_pdf_standard(standard: PdfStandard) -> typst_pdf::PdfStandard {
+    match standard {
+        PdfStandard::PdfA1b => typst_pdf::PdfStandard::A_1b,
+        PdfStandard::PdfA1a => typst_pdf::PdfStandard::A_1a,
+        PdfStandard::PdfA2b => typst_pdf::PdfStandard::A_2b,
+        PdfStandard::PdfA2u => typst_pdf::PdfStandard::A_2u,
+        PdfStandard::PdfA2a => typst_pdf::PdfStandard::A_2a,
+        PdfStandard::PdfA3b => typst_pdf::PdfStandard::A_3b,
+        PdfStandard::PdfA3u => typst_pdf::PdfStandard::A_3u,
+        PdfStandard::PdfA3a => typst_pdf::PdfStandard::A_3a,
+        PdfStandard::PdfA4 => typst_pdf::PdfStandard::A_4,
+        PdfStandard::PdfA4f => typst_pdf::PdfStandard::A_4f,
+        PdfStandard::PdfA4e => typst_pdf::PdfStandard::A_4e,
+    }
+}
+
+/// Accessible PDF/A levels require a tagged PDF. Krilla writes a structure
+/// tree for them by itself, but only Typst's tagging fills it with the
+/// document's headings, paragraphs and tables.
+fn requires_tagging(standard: PdfStandard) -> bool {
+    matches!(
+        standard,
+        PdfStandard::PdfA1a | PdfStandard::PdfA2a | PdfStandard::PdfA3a
+    )
+}
+
 fn compile_to_pdf_inner(
     world: &MinimalWorld,
     pdf_standard: Option<PdfStandard>,
@@ -599,8 +625,8 @@ fn compile_to_pdf_inner(
 
     // Build PDF standards list
     let mut pdf_standards = Vec::new();
-    if let Some(PdfStandard::PdfA2b) = pdf_standard {
-        pdf_standards.push(typst_pdf::PdfStandard::A_2b);
+    if let Some(standard) = pdf_standard {
+        pdf_standards.push(typst_pdf_standard(standard));
     }
     if pdf_ua {
         pdf_standards.push(typst_pdf::PdfStandard::Ua_1);
@@ -609,7 +635,14 @@ fn compile_to_pdf_inner(
         typst_pdf::PdfStandards::default()
     } else {
         typst_pdf::PdfStandards::new(&pdf_standards).map_err(|e| {
-            ConvertError::Render(format!("PDF standard configuration error: {}", e.message()))
+            // The hints name each standard's PDF version range, which is
+            // what makes a combination such as PDF/A-4 + PDF/UA-1 fail.
+            let mut message = format!("PDF standard configuration error: {}", e.message());
+            for hint in e.hints() {
+                message.push_str("; ");
+                message.push_str(hint);
+            }
+            ConvertError::Render(message)
         })?
     };
 
@@ -621,8 +654,9 @@ fn compile_to_pdf_inner(
         None
     };
 
-    // Enable tagging when explicitly requested or when PDF/UA requires it
-    let enable_tagged = tagged || pdf_ua;
+    // Enable tagging when explicitly requested or when PDF/UA or an
+    // accessible PDF/A level requires it
+    let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(requires_tagging);
 
     let options = typst_pdf::PdfOptions {
         standards,

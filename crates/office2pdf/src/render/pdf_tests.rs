@@ -308,6 +308,130 @@ fn test_compile_pdfa2b_contains_xmp_metadata() {
     );
 }
 
+/// Every PDF/A level the API offers, with the XMP identification krilla
+/// writes for it: `pdfaid:part`, `pdfaid:conformance` (none for PDF/A-4) and
+/// `pdfaid:rev` (PDF/A-4 only).
+const PDF_A_LEVELS: [(crate::config::PdfStandard, &str, Option<&str>, Option<&str>); 11] = {
+    use crate::config::PdfStandard::*;
+    [
+        (PdfA1b, "1", Some("B"), None),
+        (PdfA1a, "1", Some("A"), None),
+        (PdfA2b, "2", Some("B"), None),
+        (PdfA2u, "2", Some("U"), None),
+        (PdfA2a, "2", Some("A"), None),
+        (PdfA3b, "3", Some("B"), None),
+        (PdfA3u, "3", Some("U"), None),
+        (PdfA3a, "3", Some("A"), None),
+        (PdfA4, "4", None, Some("2020")),
+        (PdfA4f, "4", Some("F"), Some("2020")),
+        (PdfA4e, "4", Some("E"), Some("2020")),
+    ]
+};
+
+fn assert_pdf_a_identification(
+    pdf: &[u8],
+    level: crate::config::PdfStandard,
+    part: &str,
+    conformance: Option<&str>,
+    rev: Option<&str>,
+) {
+    let text = String::from_utf8_lossy(pdf);
+    assert!(
+        text.contains(&format!("<pdfaid:part>{part}</pdfaid:part>")),
+        "{level:?} should identify PDF/A part {part}"
+    );
+    match conformance {
+        Some(conformance) => assert!(
+            text.contains(&format!(
+                "<pdfaid:conformance>{conformance}</pdfaid:conformance>"
+            )),
+            "{level:?} should identify conformance {conformance}"
+        ),
+        None => assert!(
+            !text.contains("pdfaid:conformance"),
+            "{level:?} carries no conformance letter"
+        ),
+    }
+    match rev {
+        Some(rev) => assert!(
+            text.contains(&format!("<pdfaid:rev>{rev}</pdfaid:rev>")),
+            "{level:?} should identify revision {rev}"
+        ),
+        None => assert!(
+            !text.contains("pdfaid:rev"),
+            "{level:?} carries no revision"
+        ),
+    }
+}
+
+#[test]
+fn test_each_pdf_a_level_reaches_the_exporter_as_itself() {
+    for (level, part, conformance, rev) in PDF_A_LEVELS {
+        let pdf = compile_to_pdf("Archival text.", &[], Some(level), &[], false, false)
+            .unwrap_or_else(|error| panic!("{level:?} export failed: {error}"));
+        assert_pdf_a_identification(&pdf, level, part, conformance, rev);
+    }
+}
+
+#[test]
+fn test_accessible_pdf_a_levels_turn_tagging_on() {
+    use crate::config::PdfStandard;
+    let source = "= Archived heading\n\nBody text.";
+    for level in [
+        PdfStandard::PdfA1a,
+        PdfStandard::PdfA2a,
+        PdfStandard::PdfA3a,
+    ] {
+        let pdf = compile_to_pdf(source, &[], Some(level), &[], false, false)
+            .unwrap_or_else(|error| panic!("{level:?} export failed: {error}"));
+        // Krilla writes a bare structure tree for these levels by itself;
+        // only Typst's tagging fills it with the document's heading.
+        assert!(
+            String::from_utf8_lossy(&pdf).contains("/H1"),
+            "{level:?} requires a tagged PDF with the document's structure"
+        );
+    }
+    // A basic level leaves tagging to the caller.
+    let pdf = compile_to_pdf(source, &[], Some(PdfStandard::PdfA3b), &[], false, false).unwrap();
+    assert!(!String::from_utf8_lossy(&pdf).contains("StructTreeRoot"));
+}
+
+/// PDF/UA-1 allows PDF 1.4 to 1.7. PDF/A-1 to PDF/A-3 overlap that range and
+/// combine with it; PDF/A-4 requires PDF 2.0 and does not.
+#[test]
+fn test_pdf_a_levels_combined_with_pdf_ua() {
+    use crate::config::PdfStandard;
+    for (level, part, conformance, rev) in PDF_A_LEVELS {
+        // PDF/UA-1 requires a document title.
+        let source = "#set document(title: \"Archive\")\n= Heading\n\nBody.";
+        let result = compile_to_pdf(source, &[], Some(level), &[], false, true);
+        let pdf_a_4 = matches!(
+            level,
+            PdfStandard::PdfA4 | PdfStandard::PdfA4f | PdfStandard::PdfA4e
+        );
+        if pdf_a_4 {
+            let message = result
+                .expect_err("PDF/A-4 cannot be combined with PDF/UA-1")
+                .to_string();
+            assert!(
+                message.contains("PDF/UA-1") && message.contains("PDF/A-4"),
+                "{level:?}: {message}"
+            );
+            assert!(
+                message.contains("requires version PDF 2.0"),
+                "{level:?} error should carry krilla's version hint: {message}"
+            );
+        } else {
+            let pdf = result.unwrap_or_else(|error| panic!("{level:?} + PDF/UA-1 failed: {error}"));
+            assert_pdf_a_identification(&pdf, level, part, conformance, rev);
+            assert!(
+                String::from_utf8_lossy(&pdf).contains("<pdfuaid:part>1</pdfuaid:part>"),
+                "{level:?} + PDF/UA-1 should identify PDF/UA part 1"
+            );
+        }
+    }
+}
+
 #[test]
 fn test_compile_default_no_pdfa_metadata() {
     let result = compile_to_pdf("Regular PDF", &[], None, &[], false, false).unwrap();

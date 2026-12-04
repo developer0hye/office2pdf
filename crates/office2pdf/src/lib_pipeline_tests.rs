@@ -347,6 +347,25 @@ fn test_convert_bytes_with_pdfa_option() {
     );
 }
 
+/// The archival pipeline from #2496: a DOCX converted to PDF/A-3b and
+/// PDF/UA-1 at once.
+#[test]
+fn test_convert_bytes_with_pdf_a_3b_and_pdf_ua() {
+    // PDF/UA-1 requires a document title.
+    let data = build_docx_with_title("Invoice archive");
+
+    let options = ConvertOptions {
+        pdf_standard: Some(config::PdfStandard::PdfA3b),
+        pdf_ua: true,
+        ..Default::default()
+    };
+    let result = convert_bytes(&data, Format::Docx, &options).unwrap();
+    let pdf_str = String::from_utf8_lossy(&result.pdf);
+    assert!(pdf_str.contains("<pdfaid:part>3</pdfaid:part>"));
+    assert!(pdf_str.contains("<pdfaid:conformance>B</pdfaid:conformance>"));
+    assert!(pdf_str.contains("<pdfuaid:part>1</pdfuaid:part>"));
+}
+
 #[test]
 fn test_render_document_default_no_pdfa() {
     let doc = make_simple_document("No PDF/A");
