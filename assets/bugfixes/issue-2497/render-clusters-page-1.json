@@ -1,0 +1,439 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 164.5632,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 359.76,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-35c0ca7e42fc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 164.5632,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 503.52,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-eb6f3e3240cd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 164.5632,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 72.24,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-b19d421408a2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 164.5632,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 216.0,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-27b3f1b4d1de",
+      "region": "center"
+    },
+    {
+      "area_pt2": 138.0672,
+      "bbox_pt": {
+        "height": 0.24,
+        "width": 575.28,
+        "x": 72.0,
+        "y": 143.76
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-1143bc9fd5e3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 138.0096,
+      "bbox_pt": {
+        "height": 0.24,
+        "width": 575.04,
+        "x": 72.0,
+        "y": 297.6
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-cd9c42b9021e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 216.0,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-5b459119c992",
+      "region": "center"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 359.76,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-3fe2c25d724d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 503.52,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-c9c34b23e0c3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 72.24,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-520730ac1c72",
+      "region": "left"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 216.0,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-5865ef4b59f4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 359.76,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-2b85041a671c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 503.52,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-b337ea279ea3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 130.2912,
+      "bbox_pt": {
+        "height": 38.16,
+        "width": 143.52,
+        "x": 72.24,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-6f6a470f4af9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 95.8464,
+      "bbox_pt": {
+        "height": 37.92,
+        "width": 143.52,
+        "x": 359.76,
+        "y": 144.24
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-50bf244ce6dc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 95.8464,
+      "bbox_pt": {
+        "height": 37.92,
+        "width": 143.52,
+        "x": 216.0,
+        "y": 144.24
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-d69c33e2a2af",
+      "region": "top"
+    },
+    {
+      "area_pt2": 95.8464,
+      "bbox_pt": {
+        "height": 37.92,
+        "width": 143.52,
+        "x": 72.24,
+        "y": 144.24
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-a0b738f83f78",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 95.8464,
+      "bbox_pt": {
+        "height": 37.92,
+        "width": 143.52,
+        "x": 503.52,
+        "y": 144.24
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-ef400d624e59",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 27.6,
+        "width": 16.8,
+        "x": 445.68,
+        "y": 53.76
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-04d0405b40b2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.152,
+      "bbox_pt": {
+        "height": 28.32,
+        "width": 13.92,
+        "x": 462.48,
+        "y": 53.04
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-b7224fa58006",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.8064,
+      "bbox_pt": {
+        "height": 153.36,
+        "width": 0.24,
+        "x": 647.28,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#2499",
+        "kind": "issue",
+        "note": "EMF table gridlines: cosmetic pens stroke one logical unit (0.9586-0.9588 pt) where PowerPoint paints a 0.24 pt hairline; cell text and fills match in every crop."
+      },
+      "id": "p1-10188394cae9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.2816,
+      "bbox_pt": {
+        "height": 27.36,
+        "width": 15.84,
+        "x": 424.08,
+        "y": 53.76
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-a59abac4e3bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8624,
+      "bbox_pt": {
+        "height": 21.36,
+        "width": 11.04,
+        "x": 579.6,
+        "y": 60.24
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-fe002036a4c1",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.5168,
+      "bbox_pt": {
+        "height": 15.12,
+        "width": 15.12,
+        "x": 424.8,
+        "y": 53.04
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-f0f1474cbd6c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8256,
+      "bbox_pt": {
+        "height": 21.36,
+        "width": 11.28,
+        "x": 396.48,
+        "y": 60.0
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-ce497a99bf95",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 22.8,
+        "width": 23.52,
+        "x": 446.4,
+        "y": 53.04
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Slide title 'Table pasted as an EMF picture' (a text box, not the EMF): the 300 DPI diff shows glyph outlines only, same glyphs and positions."
+      },
+      "id": "p1-b360b5a0f871",
+      "region": "top"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 26,
+    "duplicate": 0,
+    "total": 26,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

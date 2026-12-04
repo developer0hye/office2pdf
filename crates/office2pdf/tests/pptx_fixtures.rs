@@ -2040,3 +2040,54 @@ fn issue_2159_translucent_shapes_cast_their_shadows_at_their_alpha() {
         "slide 1's opaque shapes cast at full strength: {svgs:?}"
     );
 }
+
+// ---------------------------------------------------------------------------
+// issue_2497_emf_table.pptx — a table pasted as an EMF picture
+// ---------------------------------------------------------------------------
+
+const ISSUE_2497_FIXTURE: &str = "issue_2497_emf_table.pptx";
+
+#[test]
+fn smoke_issue_2497_emf_table() {
+    assert_produces_valid_pdf(ISSUE_2497_FIXTURE);
+}
+
+/// The reporter's script writes one slide whose picture is an EMF drawn the
+/// way a pasted spreadsheet range is: cell fills as `EMR_BITBLT` with
+/// `PATCOPY`, gridlines as `EMR_MOVETOEX`/`EMR_LINETO` and the cell values as
+/// `EMR_EXTTEXTOUTW`. The picture used to be omitted with a warning; it now
+/// converts, and its sixteen cells reach the PDF as searchable text in row
+/// order (issue #2497).
+#[test]
+fn issue_2497_emf_table_picture_keeps_its_cells_as_text() {
+    let data = load_fixture(ISSUE_2497_FIXTURE);
+    let (document, warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let omitted: Vec<String> = warnings
+        .iter()
+        .map(ToString::to_string)
+        .filter(|warning| warning.contains("omitted"))
+        .collect();
+    assert!(omitted.is_empty(), "{omitted:?}");
+    let output = generate_typst(&document).unwrap();
+    let svg: &str = output
+        .images
+        .iter()
+        .filter_map(|asset| std::str::from_utf8(&asset.data).ok())
+        .find(|data| data.contains("<svg"))
+        .expect("the EMF converts to an SVG picture");
+    assert_eq!(svg.matches("<text ").count(), 16, "{svg}");
+
+    // krilla draws SVG text one glyph per text object, which `pdf_extract`
+    // reads as one word per glyph; geometric extractors (pdftotext, mutool)
+    // join them at their natural advances. Compare the characters in order.
+    let text: String = pdf_text(ISSUE_2497_FIXTURE)
+        .chars()
+        .filter(|character| !character.is_whitespace())
+        .collect();
+    let cells: String = [
+        "Supplier", "Spend", "Rebate", "Net", "Contoso", "1,200", "30", "1,170", "Fabrikam", "980",
+        "0", "980", "Total", "2,180", "30", "2,150",
+    ]
+    .concat();
+    assert!(text.contains(&cells), "{text:?}");
+}
