@@ -1,17 +1,31 @@
 use std::collections::HashMap;
 use std::fmt::Write;
 
+#[path = "pptx_emf_text.rs"]
+mod text;
+
 const EMR_HEADER: u32 = 1;
 const EMR_SETWINDOWEXTEX: u32 = 9;
 const EMR_SETWINDOWORGEX: u32 = 10;
 const EMR_SETVIEWPORTEXTEX: u32 = 11;
 const EMR_SETVIEWPORTORGEX: u32 = 12;
 const EMR_EOF: u32 = 14;
+const EMR_SETMAPMODE: u32 = 17;
 const EMR_SETPOLYFILLMODE: u32 = 19;
+const EMR_SETTEXTALIGN: u32 = 22;
+const EMR_SETTEXTCOLOR: u32 = 24;
+const EMR_SETBKCOLOR: u32 = 25;
 const EMR_MOVETOEX: u32 = 27;
+const EMR_SAVEDC: u32 = 33;
+const EMR_RESTOREDC: u32 = 34;
+const EMR_SETWORLDTRANSFORM: u32 = 35;
+const EMR_MODIFYWORLDTRANSFORM: u32 = 36;
 const EMR_SELECTOBJECT: u32 = 37;
+const EMR_CREATEPEN: u32 = 38;
 const EMR_CREATEBRUSHINDIRECT: u32 = 39;
 const EMR_DELETEOBJECT: u32 = 40;
+const EMR_RECTANGLE: u32 = 43;
+const EMR_LINETO: u32 = 54;
 const EMR_BEGINPATH: u32 = 59;
 const EMR_ENDPATH: u32 = 60;
 const EMR_CLOSEFIGURE: u32 = 61;
@@ -22,20 +36,34 @@ const EMR_POLYLINE16: u32 = 87;
 const EMR_POLYBEZIERTO16: u32 = 88;
 const EMR_POLYPOLYLINE16: u32 = 90;
 const EMR_POLYPOLYGON16: u32 = 91;
+const EMR_BITBLT: u32 = 76;
+const EMR_EXTCREATEFONTINDIRECTW: u32 = 82;
+const EMR_EXTTEXTOUTW: u32 = 84;
 const EMR_EXTCREATEPEN: u32 = 95;
 
 const BS_SOLID: u32 = 0;
 const BS_NULL: u32 = 1;
 const PS_SOLID: u32 = 0;
 const PS_NULL: u32 = 5;
+const PS_INSIDEFRAME: u32 = 6;
+const PS_TYPE_MASK: u32 = 0x000F_0000;
+const PS_GEOMETRIC: u32 = 0x0001_0000;
 const ALTERNATE_FILL_MODE: u32 = 1;
+const MM_TEXT: u32 = 1;
+const MM_ANISOTROPIC: u32 = 8;
+const MWT_IDENTITY: u32 = 1;
 const NULL_BRUSH_STOCK_OBJECT: u32 = 0x8000_0005;
 const NULL_PEN_STOCK_OBJECT: u32 = 0x8000_0008;
+/// Raster operations that paint without a source bitmap.
+const ROP_PATCOPY: u32 = 0x00F0_0021;
+const ROP_BLACKNESS: u32 = 0x0000_0042;
+const ROP_WHITENESS: u32 = 0x00FF_0062;
 
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 enum EmfObject {
     Brush(BrushStyle),
     Pen(PenStyle),
+    Font(text::EmfFont),
 }
 
 #[derive(Clone, Copy)]
@@ -50,7 +78,7 @@ enum PenStyle {
     Null,
 }
 
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy, Default, PartialEq)]
 enum FillRule {
     EvenOdd,
     #[default]
@@ -127,6 +155,79 @@ impl BoundingBox {
     }
 }
 
+/// GDI page mapping from logical (window) to device (viewport) units.
+#[derive(Clone, Copy, PartialEq)]
+struct Mapping {
+    mode: u32,
+    window_origin: (i32, i32),
+    window_extent: (i32, i32),
+    viewport_origin: (i32, i32),
+    viewport_extent: (i32, i32),
+}
+
+impl Default for Mapping {
+    fn default() -> Self {
+        Self {
+            mode: MM_TEXT,
+            window_origin: (0, 0),
+            window_extent: (1, 1),
+            viewport_origin: (0, 0),
+            viewport_extent: (1, 1),
+        }
+    }
+}
+
+impl Mapping {
+    /// The logical point a device point maps from, for the two modes whose
+    /// picture placement was measured natively; `None` for the others.
+    fn device_to_logical(&self, x: f64, y: f64) -> Option<(f64, f64)> {
+        let (window_x, window_y) = self.window_origin;
+        let (viewport_x, viewport_y) = self.viewport_origin;
+        match self.mode {
+            MM_TEXT => Some((
+                x - f64::from(viewport_x) + f64::from(window_x),
+                y - f64::from(viewport_y) + f64::from(window_y),
+            )),
+            MM_ANISOTROPIC => {
+                let (window_cx, window_cy) = self.window_extent;
+                let (viewport_cx, viewport_cy) = self.viewport_extent;
+                if viewport_cx == 0 || viewport_cy == 0 {
+                    return None;
+                }
+                Some((
+                    (x - f64::from(viewport_x)) * f64::from(window_cx) / f64::from(viewport_cx)
+                        + f64::from(window_x),
+                    (y - f64::from(viewport_y)) * f64::from(window_cy) / f64::from(viewport_cy)
+                        + f64::from(window_y),
+                ))
+            }
+            _ => None,
+        }
+    }
+}
+
+/// What `EMR_SAVEDC` keeps for `EMR_RESTOREDC`. Native PowerPoint restores
+/// the brush, pen, font, text alignment and current position, but not the
+/// text colour, which keeps whatever was set last; the rest follows GDI.
+#[derive(Clone)]
+struct DcState {
+    brush: Option<BrushStyle>,
+    pen: Option<PenStyle>,
+    font: Option<text::EmfFont>,
+    align: u32,
+    background: RgbColor,
+    fill_rule: FillRule,
+    current_point: Option<Point>,
+    mapping: Mapping,
+    world_transform: bool,
+}
+
+enum SvgElement {
+    Path(SvgPathElement),
+    /// Pre-rendered text markup. Text does not grow the picture's bounds.
+    Text(String),
+}
+
 struct SvgPathElement {
     data: String,
     fill: Option<RgbColor>,
@@ -135,7 +236,6 @@ struct SvgPathElement {
     fill_rule: FillRule,
 }
 
-#[derive(Default)]
 struct EmfSvgConverter {
     objects: HashMap<u32, EmfObject>,
     current_brush: Option<BrushStyle>,
@@ -145,15 +245,46 @@ struct EmfSvgConverter {
     current_path_points: Vec<Point>,
     current_point: Option<Point>,
     bounds: BoundingBox,
-    elements: Vec<SvgPathElement>,
+    elements: Vec<SvgElement>,
+    text: text::TextState,
+    metrics: fn(&str) -> Option<FaceMetrics>,
+    next_clip_id: u32,
+    skipped_bitmap_records: usize,
+    /// The header's frame in device units, right and bottom one unit out.
+    frame_device: Option<[f64; 4]>,
+    mapping: Mapping,
+    /// Whether a non-identity world transform is in force.
+    world_transform: bool,
+    /// The mapping everything so far was painted under.
+    paint_mapping: Option<Mapping>,
+    /// Set once something is painted under a second mapping or a world
+    /// transform, where the frame placement was not measured.
+    placement_unverified: bool,
+    saved_states: Vec<DcState>,
 }
 
 impl EmfSvgConverter {
-    fn convert(data: &[u8]) -> Option<Vec<u8>> {
+    fn convert(data: &[u8], metrics: fn(&str) -> Option<FaceMetrics>) -> Option<Vec<u8>> {
         let mut converter = Self {
+            objects: HashMap::new(),
+            current_brush: None,
+            current_pen: None,
             fill_rule: FillRule::NonZero,
+            current_path: None,
+            current_path_points: Vec::new(),
+            current_point: None,
             bounds: BoundingBox::new(),
-            ..Self::default()
+            elements: Vec::new(),
+            text: text::TextState::default(),
+            metrics,
+            next_clip_id: 0,
+            skipped_bitmap_records: 0,
+            frame_device: None,
+            mapping: Mapping::default(),
+            world_transform: false,
+            paint_mapping: None,
+            placement_unverified: false,
+            saved_states: Vec::new(),
         };
         converter.run(data)?;
         converter.finish()
@@ -177,6 +308,7 @@ impl EmfSvgConverter {
                     return None;
                 }
                 saw_header = true;
+                self.frame_device = header_frame_device(body);
                 continue;
             }
 
@@ -191,10 +323,18 @@ impl EmfSvgConverter {
 
     fn handle_record(&mut self, record_type: u32, body: &[u8]) -> Option<()> {
         match record_type {
-            EMR_SETWINDOWEXTEX | EMR_SETWINDOWORGEX | EMR_SETVIEWPORTEXTEX
-            | EMR_SETVIEWPORTORGEX => {
-                // The converter derives its SVG viewBox from actual drawn geometry instead
-                // of these logical extents because many Office EMFs use a wider drawing space.
+            EMR_SETMAPMODE => self.mapping.mode = read_u32(body, 0)?,
+            EMR_SETWINDOWEXTEX => self.mapping.window_extent = read_pair(body)?,
+            EMR_SETWINDOWORGEX => self.mapping.window_origin = read_pair(body)?,
+            EMR_SETVIEWPORTEXTEX => self.mapping.viewport_extent = read_pair(body)?,
+            EMR_SETVIEWPORTORGEX => self.mapping.viewport_origin = read_pair(body)?,
+            EMR_SETWORLDTRANSFORM => self.world_transform = !is_identity_xform(body)?,
+            EMR_MODIFYWORLDTRANSFORM => {
+                if read_u32(body, 24)? == MWT_IDENTITY {
+                    self.world_transform = false;
+                } else if !is_identity_xform(body)? {
+                    self.world_transform = true;
+                }
             }
             EMR_SETPOLYFILLMODE => {
                 let mode: u32 = read_u32(body, 0)?;
@@ -214,6 +354,29 @@ impl EmfSvgConverter {
                     _ => BrushStyle::Null,
                 };
                 self.objects.insert(handle, EmfObject::Brush(brush));
+            }
+            EMR_CREATEPEN => {
+                let handle: u32 = read_u32(body, 0)?;
+                let style: u32 = read_u32(body, 4)?;
+                let width: i32 = read_i32(body, 8)?;
+                let colorref: u32 = read_u32(body, 16)?;
+                // Native PowerPoint paints a cosmetic pen as a hairline whatever
+                // its width, and a geometric pen at its width in logical units.
+                // TODO(#2499): the native hairline is 0.24pt at any
+                // picture scale; one logical unit is the closest SVG stroke.
+                let width: i32 = if style & PS_TYPE_MASK == PS_GEOMETRIC {
+                    width.max(1)
+                } else {
+                    1
+                };
+                let pen = match style & 0xF {
+                    PS_SOLID | PS_INSIDEFRAME => PenStyle::Solid {
+                        color: RgbColor::from_colorref(colorref),
+                        width,
+                    },
+                    _ => PenStyle::Null,
+                };
+                self.objects.insert(handle, EmfObject::Pen(pen));
             }
             EMR_EXTCREATEPEN => {
                 let handle: u32 = read_u32(body, 0)?;
@@ -235,6 +398,7 @@ impl EmfSvgConverter {
                 match self.resolve_object(handle) {
                     Some(EmfObject::Brush(brush)) => self.current_brush = Some(brush),
                     Some(EmfObject::Pen(pen)) => self.current_pen = Some(pen),
+                    Some(EmfObject::Font(font)) => self.text.font = Some(font),
                     None => {}
                 }
             }
@@ -243,9 +407,9 @@ impl EmfSvgConverter {
                 self.objects.remove(&handle);
             }
             EMR_BEGINPATH => {
+                // The current position carries into the path, as in GDI.
                 self.current_path = Some(String::new());
                 self.current_path_points.clear();
-                self.current_point = None;
             }
             EMR_MOVETOEX => {
                 let point = Point {
@@ -257,6 +421,13 @@ impl EmfSvgConverter {
                     append_move_to(path, point);
                     self.current_path_points.push(point);
                 }
+            }
+            EMR_LINETO => {
+                let point = Point {
+                    x: read_i32(body, 0)?,
+                    y: read_i32(body, 4)?,
+                };
+                self.handle_line_to(point);
             }
             EMR_POLYBEZIERTO16 => self.handle_polybezier_to16(body)?,
             EMR_CLOSEFIGURE => {
@@ -273,19 +444,217 @@ impl EmfSvgConverter {
             EMR_POLYLINE16 => self.handle_polyline16(body)?,
             EMR_POLYPOLYGON16 => self.handle_poly_shape16(body, true)?,
             EMR_POLYPOLYLINE16 => self.handle_poly_shape16(body, false)?,
+            EMR_RECTANGLE => {
+                let [left, top, right, bottom] = [
+                    read_i32(body, 0)?,
+                    read_i32(body, 4)?,
+                    read_i32(body, 8)?,
+                    read_i32(body, 12)?,
+                ];
+                let corners = rectangle_corners(left, top, right, bottom);
+                self.emit_shape(&corners, self.current_fill(), true);
+            }
+            EMR_BITBLT => self.handle_bitblt(body)?,
+            EMR_SETTEXTALIGN => self.text.align = read_u32(body, 0)?,
+            EMR_SETTEXTCOLOR => self.text.color = RgbColor::from_colorref(read_u32(body, 0)?),
+            EMR_SETBKCOLOR => {
+                self.text.background = RgbColor::from_colorref(read_u32(body, 0)?);
+            }
+            EMR_EXTCREATEFONTINDIRECTW => {
+                let (handle, font) = text::read_font(body)?;
+                self.objects.insert(handle, EmfObject::Font(font));
+            }
+            EMR_EXTTEXTOUTW => {
+                let paint = text::paint_text(
+                    body,
+                    &self.text,
+                    self.current_point,
+                    self.metrics,
+                    &mut self.next_clip_id,
+                )?;
+                if let Some(([left, top, right, bottom], color)) = paint.background {
+                    let corners = rectangle_corners(left, top, right, bottom);
+                    self.emit_fill(&corners, color);
+                }
+                if let Some(markup) = paint.markup {
+                    self.push_element(SvgElement::Text(markup));
+                }
+            }
+            EMR_SAVEDC => self.saved_states.push(self.dc_state()),
+            EMR_RESTOREDC => self.restore_dc(read_i32(body, 0)?),
             EMR_EOF => {}
             _ => {}
         }
         Some(())
     }
 
+    fn dc_state(&self) -> DcState {
+        DcState {
+            brush: self.current_brush,
+            pen: self.current_pen,
+            font: self.text.font.clone(),
+            align: self.text.align,
+            background: self.text.background,
+            fill_rule: self.fill_rule,
+            current_point: self.current_point,
+            mapping: self.mapping,
+            world_transform: self.world_transform,
+        }
+    }
+
+    /// `EMR_RESTOREDC`: `-n` returns to the state saved `n` SAVEDCs ago and
+    /// drops the later ones. MS-EMF allows only negative values.
+    fn restore_dc(&mut self, relative: i32) {
+        let depth: usize = relative.unsigned_abs() as usize;
+        if relative >= 0 || depth > self.saved_states.len() {
+            return;
+        }
+        self.saved_states
+            .truncate(self.saved_states.len() - depth + 1);
+        let Some(state) = self.saved_states.pop() else {
+            return;
+        };
+        self.current_brush = state.brush;
+        self.current_pen = state.pen;
+        self.text.font = state.font;
+        self.text.align = state.align;
+        self.text.background = state.background;
+        self.fill_rule = state.fill_rule;
+        self.current_point = state.current_point;
+        self.mapping = state.mapping;
+        self.world_transform = state.world_transform;
+    }
+
+    fn push_element(&mut self, element: SvgElement) {
+        if self.world_transform {
+            self.placement_unverified = true;
+        }
+        match self.paint_mapping {
+            None => self.paint_mapping = Some(self.mapping),
+            Some(mapping) if mapping != self.mapping => self.placement_unverified = true,
+            Some(_) => {}
+        }
+        self.elements.push(element);
+    }
+
+    /// The picture box native PowerPoint maps onto the picture: the header
+    /// frame carried into logical units by the mapping everything was painted
+    /// under, as `[x, y, width, height]`.
+    fn frame_box(&self) -> Option<[f64; 4]> {
+        if self.placement_unverified {
+            return None;
+        }
+        let [left, top, right, bottom] = self.frame_device?;
+        let mapping = self.paint_mapping.unwrap_or(self.mapping);
+        let (x0, y0) = mapping.device_to_logical(left, top)?;
+        let (x1, y1) = mapping.device_to_logical(right, bottom)?;
+        // A mirrored mapping would need a flip a viewBox cannot express.
+        (x1 > x0 && y1 > y0).then_some([x0, y0, x1 - x0, y1 - y0])
+    }
+
+    /// `EMR_LINETO`: inside a path bracket it extends the path; outside one it
+    /// strokes a segment from the current position with the selected pen.
+    fn handle_line_to(&mut self, point: Point) {
+        // A device context starts at (0, 0) until something moves it.
+        let start = self.current_point.unwrap_or(Point { x: 0, y: 0 });
+        self.current_point = Some(point);
+        if let Some(path) = self.current_path.as_mut() {
+            if path.is_empty() {
+                append_move_to(path, start);
+                self.current_path_points.push(start);
+            }
+            let _ = write!(path, " L {} {}", point.x, point.y);
+            self.current_path_points.push(point);
+            return;
+        }
+
+        self.emit_shape(&[start, point], None, false);
+    }
+
+    /// `EMR_BITBLT`. Without a source bitmap the raster operation paints the
+    /// destination rectangle: the selected brush (`PATCOPY`), black or white.
+    /// Bitmaps are not converted, so a blit carrying one is skipped and the
+    /// rest of the picture still draws.
+    fn handle_bitblt(&mut self, body: &[u8]) -> Option<()> {
+        let x: i32 = read_i32(body, 16)?;
+        let y: i32 = read_i32(body, 20)?;
+        let width: i32 = read_i32(body, 24)?;
+        let height: i32 = read_i32(body, 28)?;
+        let rop: u32 = read_u32(body, 32)?;
+        let bitmap_header_size: u32 = read_u32(body, 80).unwrap_or(0);
+        let bitmap_size: u32 = read_u32(body, 88).unwrap_or(0);
+        if bitmap_header_size != 0 || bitmap_size != 0 {
+            self.skipped_bitmap_records += 1;
+            return Some(());
+        }
+
+        let color = match rop {
+            ROP_PATCOPY => self.current_fill(),
+            ROP_BLACKNESS => Some(RgbColor::from_colorref(0x0000_0000)),
+            ROP_WHITENESS => Some(RgbColor::from_colorref(0x00FF_FFFF)),
+            _ => None,
+        };
+        if let Some(color) = color {
+            let corners =
+                rectangle_corners(x, y, x.saturating_add(width), y.saturating_add(height));
+            self.emit_fill(&corners, color);
+        }
+        Some(())
+    }
+
+    fn emit_fill(&mut self, points: &[Point], color: RgbColor) {
+        self.bounds.include_points(points);
+        self.push_element(SvgElement::Path(SvgPathElement {
+            data: polygon_data(points, true),
+            fill: Some(color),
+            stroke: None,
+            stroke_width: None,
+            fill_rule: self.fill_rule,
+        }));
+    }
+
+    /// Paint `points` with `fill` and the selected pen; skip it when neither paints.
+    fn emit_shape(&mut self, points: &[Point], fill: Option<RgbColor>, close_path: bool) {
+        let stroke: Option<RgbColor> = self.current_stroke_color();
+        if fill.is_none() && stroke.is_none() {
+            return;
+        }
+        self.bounds.include_points(points);
+        self.push_element(SvgElement::Path(SvgPathElement {
+            data: polygon_data(points, close_path),
+            fill,
+            stroke,
+            stroke_width: self.current_stroke_width(),
+            fill_rule: self.fill_rule,
+        }));
+    }
+
     fn resolve_object(&self, handle: u32) -> Option<EmfObject> {
-        if let Some(object) = self.objects.get(&handle).copied() {
+        if let Some(object) = self.objects.get(&handle).cloned() {
             return Some(object);
         }
 
+        let solid_brush = |colorref: u32| {
+            Some(EmfObject::Brush(BrushStyle::Solid(
+                RgbColor::from_colorref(colorref),
+            )))
+        };
+        let solid_pen = |colorref: u32| {
+            Some(EmfObject::Pen(PenStyle::Solid {
+                color: RgbColor::from_colorref(colorref),
+                width: 1,
+            }))
+        };
+        // MS-WMF StockObject values.
         match handle {
+            0x8000_0000 => solid_brush(0x00FF_FFFF),
+            0x8000_0001 => solid_brush(0x00C0_C0C0),
+            0x8000_0002 => solid_brush(0x0080_8080),
+            0x8000_0003 => solid_brush(0x0040_4040),
+            0x8000_0004 => solid_brush(0x0000_0000),
             NULL_BRUSH_STOCK_OBJECT => Some(EmfObject::Brush(BrushStyle::Null)),
+            0x8000_0006 => solid_pen(0x00FF_FFFF),
+            0x8000_0007 => solid_pen(0x0000_0000),
             NULL_PEN_STOCK_OBJECT => Some(EmfObject::Pen(PenStyle::Null)),
             _ => None,
         }
@@ -299,10 +668,11 @@ impl EmfSvgConverter {
         }
 
         let path = self.current_path.as_mut()?;
-        if self.current_point.is_none() {
-            append_move_to(path, points[0]);
-            self.current_path_points.push(points[0]);
-            self.current_point = Some(points[0]);
+        if path.is_empty() {
+            let start = self.current_point.unwrap_or(points[0]);
+            append_move_to(path, start);
+            self.current_path_points.push(start);
+            self.current_point = Some(start);
         }
 
         let mut chunk_start: usize = 0;
@@ -369,29 +739,7 @@ impl EmfSvgConverter {
         } else {
             None
         };
-        let stroke: Option<RgbColor> = self.current_stroke_color();
-        let stroke_width: Option<i32> = self.current_stroke_width();
-        if fill.is_none() && stroke.is_none() {
-            return;
-        }
-
-        let mut data = String::new();
-        append_move_to(&mut data, points[0]);
-        for point in &points[1..] {
-            let _ = write!(data, " L {} {}", point.x, point.y);
-        }
-        if close_path {
-            data.push_str(" Z");
-        }
-
-        self.bounds.include_points(points);
-        self.elements.push(SvgPathElement {
-            data,
-            fill,
-            stroke,
-            stroke_width,
-            fill_rule: self.fill_rule,
-        });
+        self.emit_shape(points, fill, close_path);
     }
 
     fn flush_path(&mut self, stroke_only: bool) {
@@ -400,7 +748,6 @@ impl EmfSvgConverter {
         };
         if path.is_empty() {
             self.current_path_points.clear();
-            self.current_point = None;
             return;
         }
 
@@ -421,20 +768,19 @@ impl EmfSvgConverter {
         };
         if fill.is_none() && stroke.is_none() {
             self.current_path_points.clear();
-            self.current_point = None;
             return;
         }
 
         self.bounds.include_points(&self.current_path_points);
-        self.elements.push(SvgPathElement {
+        self.push_element(SvgElement::Path(SvgPathElement {
             data: path,
             fill,
             stroke,
             stroke_width,
             fill_rule: self.fill_rule,
-        });
+        }));
+        // Painting a path leaves the current position where the path ended.
         self.current_path_points.clear();
-        self.current_point = None;
     }
 
     fn current_fill(&self) -> Option<RgbColor> {
@@ -458,20 +804,64 @@ impl EmfSvgConverter {
         }
     }
 
-    fn finish(self) -> Option<Vec<u8>> {
-        if self.bounds.is_empty || self.elements.is_empty() {
+    fn finish(mut self) -> Option<Vec<u8>> {
+        let text_records: usize = self
+            .elements
+            .iter()
+            .filter(|element| matches!(element, SvgElement::Text(_)))
+            .count();
+        // A picture that paints text is placed the way native PowerPoint
+        // places it: its header frame fills the picture box. Text then sits
+        // where the metafile put it whatever the drawing around it covers.
+        // TODO(unmeasured): drawings without text keep the drawn-bounds
+        // box; frame placement for them was not checked against native exports.
+        let frame: Option<[f64; 4]> = if text_records > 0 {
+            self.frame_box()
+        } else {
+            None
+        };
+        if text_records > 0 && frame.is_none() {
+            // Under a mapping whose placement was not measured, text would land
+            // in a box guessed from the drawing; keep the drawing alone.
+            self.elements
+                .retain(|element| !matches!(element, SvgElement::Text(_)));
+        }
+        tracing::debug!(
+            elements = self.elements.len(),
+            text_records,
+            placed_by_frame = frame.is_some(),
+            skipped_bitmap_records = self.skipped_bitmap_records,
+            has_bounds = !self.bounds.is_empty,
+            "EMF converted to SVG"
+        );
+        if self.elements.is_empty() {
             return None;
         }
+        let view_box: [String; 4] = match frame {
+            Some(frame) => frame.map(format_number),
+            None if self.bounds.is_empty => return None,
+            None => [
+                self.bounds.min_x.to_string(),
+                self.bounds.min_y.to_string(),
+                (self.bounds.max_x - self.bounds.min_x).max(1).to_string(),
+                (self.bounds.max_y - self.bounds.min_y).max(1).to_string(),
+            ],
+        };
 
-        let width: i32 = (self.bounds.max_x - self.bounds.min_x).max(1);
-        let height: i32 = (self.bounds.max_y - self.bounds.min_y).max(1);
         let mut svg = String::new();
         let _ = writeln!(
             svg,
             "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"{} {} {} {}\">",
-            self.bounds.min_x, self.bounds.min_y, width, height
+            view_box[0], view_box[1], view_box[2], view_box[3]
         );
         for element in self.elements {
+            let element = match element {
+                SvgElement::Path(path) => path,
+                SvgElement::Text(markup) => {
+                    svg.push_str(&markup);
+                    continue;
+                }
+            };
             svg.push_str("  <path d=\"");
             svg.push_str(&element.data);
             svg.push('"');
@@ -497,6 +887,111 @@ impl EmfSvgConverter {
         svg.push_str("</svg>\n");
         Some(svg.into_bytes())
     }
+}
+
+/// The header's `rclFrame` (0.01 mm) in device units, with the right and
+/// bottom edges one device unit out. The reference device's size comes from
+/// `szlMicrometers` when the header carries it, else from `szlMillimeters`.
+/// Native PowerPoint maps exactly this box onto the picture (within 1e-4 pt
+/// on MM_TEXT probes with a window origin, an MM_ANISOTROPIC probe whose
+/// header ratio is not 96 dpi, and a MathType EMF whose micrometres disagree
+/// with its millimetres, issue #2497).
+fn header_frame_device(body: &[u8]) -> Option<[f64; 4]> {
+    let frame = [
+        read_i32(body, 16)?,
+        read_i32(body, 20)?,
+        read_i32(body, 24)?,
+        read_i32(body, 28)?,
+    ];
+    let device = read_pair(body.get(64..)?)?;
+    let micrometers = header_micrometers(body).or_else(|| {
+        let (x, y) = read_pair(body.get(72..)?)?;
+        Some((f64::from(x) * 1000.0, f64::from(y) * 1000.0))
+    })?;
+    if device.0 <= 0
+        || device.1 <= 0
+        || micrometers.0 <= 0.0
+        || micrometers.1 <= 0.0
+        || frame[2] <= frame[0]
+        || frame[3] <= frame[1]
+    {
+        return None;
+    }
+    // rclFrame counts 0.01 mm, ten micrometres.
+    let scale_x: f64 = f64::from(device.0) * 10.0 / micrometers.0;
+    let scale_y: f64 = f64::from(device.1) * 10.0 / micrometers.1;
+    Some([
+        f64::from(frame[0]) * scale_x,
+        f64::from(frame[1]) * scale_y,
+        f64::from(frame[2]) * scale_x + 1.0,
+        f64::from(frame[3]) * scale_y + 1.0,
+    ])
+}
+
+/// `szlMicrometers` of a header carrying MS-EMF's second header extension:
+/// a 108-byte header whose description, if any, starts after it.
+fn header_micrometers(body: &[u8]) -> Option<(f64, f64)> {
+    const EXTENSION_2_END: u32 = 108;
+    let description_chars = read_u32(body, 52)?;
+    let description_offset = read_u32(body, 56)?;
+    let record_size = u32::try_from(body.len()).ok()?.checked_add(8)?;
+    if record_size < EXTENSION_2_END
+        || (description_chars != 0 && description_offset < EXTENSION_2_END)
+    {
+        return None;
+    }
+    let (x, y) = read_pair(body.get(92..)?)?;
+    (x > 0 && y > 0).then(|| (f64::from(x), f64::from(y)))
+}
+
+/// Whether an `XForm` (six `f32`s) is the identity.
+fn is_identity_xform(body: &[u8]) -> Option<bool> {
+    let mut values = [0.0f32; 6];
+    for (index, value) in values.iter_mut().enumerate() {
+        *value = f32::from_le_bytes(body.get(index * 4..index * 4 + 4)?.try_into().ok()?);
+    }
+    Some(values == [1.0, 0.0, 0.0, 1.0, 0.0, 0.0])
+}
+
+fn read_pair(body: &[u8]) -> Option<(i32, i32)> {
+    Some((read_i32(body, 0)?, read_i32(body, 4)?))
+}
+
+/// A coordinate for SVG markup: whole numbers bare, others to 1/1000 unit.
+fn format_number(value: f64) -> String {
+    let rounded: f64 = (value * 1000.0).round() / 1000.0;
+    if rounded.fract() == 0.0 {
+        format!("{}", rounded as i64)
+    } else {
+        format!("{rounded}")
+    }
+}
+
+fn rectangle_corners(left: i32, top: i32, right: i32, bottom: i32) -> [Point; 4] {
+    [
+        Point { x: left, y: top },
+        Point { x: right, y: top },
+        Point {
+            x: right,
+            y: bottom,
+        },
+        Point { x: left, y: bottom },
+    ]
+}
+
+fn polygon_data(points: &[Point], close_path: bool) -> String {
+    let mut data = String::new();
+    let Some((first, rest)) = points.split_first() else {
+        return data;
+    };
+    append_move_to(&mut data, *first);
+    for point in rest {
+        let _ = write!(data, " L {} {}", point.x, point.y);
+    }
+    if close_path {
+        data.push_str(" Z");
+    }
+    data
 }
 
 fn append_move_to(out: &mut String, point: Point) {
@@ -533,6 +1028,36 @@ fn read_i16(data: &[u8], offset: usize) -> Option<i16> {
     Some(i16::from_le_bytes(bytes))
 }
 
-pub(super) fn convert_emf_to_svg(data: &[u8]) -> Option<Vec<u8>> {
-    EmfSvgConverter::convert(data)
+/// Line metrics of a face, in em, that seat EMF text.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct FaceMetrics {
+    pub(super) ascent_with_gap_em: f64,
+    pub(super) line_gap_em: f64,
 }
+
+pub(super) fn convert_emf_to_svg(data: &[u8]) -> Option<Vec<u8>> {
+    EmfSvgConverter::convert(data, system_face_metrics)
+}
+
+/// Seat text on the face's `hhea` ascender plus line gap, the split Word's
+/// line box also uses, resolved through the same substitute chain.
+fn system_face_metrics(family: &str) -> Option<FaceMetrics> {
+    let (ascent_with_gap_em, _, _) = crate::render::pdf::font_line_metrics_em(family)?;
+    let line_gap_em: f64 = crate::render::pdf::font_line_gap_em(family).unwrap_or(0.0);
+    Some(FaceMetrics {
+        ascent_with_gap_em,
+        line_gap_em,
+    })
+}
+
+#[cfg(test)]
+pub(super) fn convert_emf_to_svg_with_metrics(
+    data: &[u8],
+    metrics: fn(&str) -> Option<FaceMetrics>,
+) -> Option<Vec<u8>> {
+    EmfSvgConverter::convert(data, metrics)
+}
+
+#[cfg(test)]
+#[path = "pptx_emf_tests.rs"]
+mod tests;
