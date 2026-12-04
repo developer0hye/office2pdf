@@ -16,4 +16,8 @@ ignore = [
   { id = "RUSTSEC-2026-0187", reason = "lopdf 0.38 is a dev-dependency (tests parse repository fixtures only); fixed in lopdf >=0.42" },
   { id = "RUSTSEC-2026-0194", reason = "quick-xml 0.38 comes only via typst's citationberg 0.7 (bundled CSL styles, not user documents); needs a typst/citationberg release on quick-xml >=0.41" },
   { id = "RUSTSEC-2026-0195", reason = "quick-xml 0.38 comes only via typst's citationberg 0.7 (bundled CSL styles, not user documents); needs a typst/citationberg release on quick-xml >=0.41" },
+  # TODO(#2505): upstream yanked 0.2.7 through 0.2.18 when it shipped 0.2.19
+  # on 2026-12-02. Lock 0.2.19 once it is 7 days old (2026-12-09), then remove
+  # this entry. Only the exact locked version is exempt.
+  { crate = "pin-project-lite@0.2.17", reason = "yanked in favour of 0.2.19, which is younger than the 7-day publish rule allows; only tracing depends on it (#2505)" },
 ]
