@@ -100,7 +100,7 @@ pub(super) fn paint_text(
     next_clip_id: &mut u32,
 ) -> Option<TextPaint> {
     let reference = if state.align & TA_UPDATECP != 0 {
-        // TODO(no native probe): GDI also advances the current position.
+        // TODO(#2504): GDI also advances the current position.
         current_point.unwrap_or(Point { x: 0, y: 0 })
     } else {
         Point {

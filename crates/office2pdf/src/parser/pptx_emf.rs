@@ -813,7 +813,7 @@ impl EmfSvgConverter {
         // A picture that paints text is placed the way native PowerPoint
         // places it: its header frame fills the picture box. Text then sits
         // where the metafile put it whatever the drawing around it covers.
-        // TODO(unmeasured): drawings without text keep the drawn-bounds
+        // TODO(#2504): drawings without text keep the drawn-bounds
         // box; frame placement for them was not checked against native exports.
         let frame: Option<[f64; 4]> = if text_records > 0 {
             self.frame_box()
@@ -821,8 +821,9 @@ impl EmfSvgConverter {
             None
         };
         if text_records > 0 && frame.is_none() {
-            // Under a mapping whose placement was not measured, text would land
-            // in a box guessed from the drawing; keep the drawing alone.
+            // TODO(#2504): under a mapping or world transform whose placement
+            // was not measured, text would land in a box guessed from the
+            // drawing; keep the drawing alone.
             self.elements
                 .retain(|element| !matches!(element, SvgElement::Text(_)));
         }
