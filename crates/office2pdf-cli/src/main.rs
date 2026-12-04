@@ -89,9 +89,20 @@ struct Cli {
     #[arg(long)]
     include_hidden_slides: bool,
 
-    /// Produce PDF/A-2b compliant output for archival purposes
-    #[arg(long = "pdf-a")]
-    pdf_a: bool,
+    /// Produce PDF/A compliant output for archival purposes: PDF/A-2b, or the
+    /// level given as --pdf-a=LEVEL (a-1b, a-1a, a-2b, a-2u, a-2a, a-3b, a-3u,
+    /// a-3a, a-4, a-4f, a-4e)
+    // `require_equals` keeps `--pdf-a report.docx` from reading the input path
+    // as a level.
+    #[arg(
+        long = "pdf-a",
+        value_name = "LEVEL",
+        num_args = 0..=1,
+        require_equals = true,
+        default_missing_value = "a-2b",
+        value_parser = PdfStandard::parse
+    )]
+    pdf_a: Option<PdfStandard>,
 
     /// Paper size for output (a4, letter, legal)
     #[arg(long)]
@@ -354,12 +365,6 @@ fn run() -> Result<()> {
         .transpose()
         .map_err(|e| anyhow::anyhow!("invalid --slides value: {e}"))?;
 
-    let pdf_standard = if cli.pdf_a {
-        Some(PdfStandard::PdfA2b)
-    } else {
-        None
-    };
-
     let paper_size = cli
         .paper
         .as_ref()
@@ -367,7 +372,7 @@ fn run() -> Result<()> {
         .transpose()
         .map_err(|e| anyhow::anyhow!("invalid --paper value: {e}"))?;
 
-    let options = build_convert_options(&cli, slide_range, pdf_standard, paper_size);
+    let options = build_convert_options(&cli, slide_range, cli.pdf_a, paper_size);
 
     // Create outdir if specified and doesn't exist
     if let Some(ref outdir) = cli.outdir {

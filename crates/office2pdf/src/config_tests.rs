@@ -83,6 +83,39 @@ fn test_pdf_standard_enum_exists() {
 }
 
 #[test]
+fn test_pdf_standard_parse_accepts_every_level() {
+    let names = [
+        ("a-1b", PdfStandard::PdfA1b),
+        ("a-1a", PdfStandard::PdfA1a),
+        ("a-2b", PdfStandard::PdfA2b),
+        ("a-2u", PdfStandard::PdfA2u),
+        ("a-2a", PdfStandard::PdfA2a),
+        ("a-3b", PdfStandard::PdfA3b),
+        ("a-3u", PdfStandard::PdfA3u),
+        ("a-3a", PdfStandard::PdfA3a),
+        ("a-4", PdfStandard::PdfA4),
+        ("a-4f", PdfStandard::PdfA4f),
+        ("a-4e", PdfStandard::PdfA4e),
+    ];
+    for (name, level) in names {
+        assert_eq!(PdfStandard::parse(name), Ok(level), "{name}");
+        assert_eq!(
+            PdfStandard::parse(&name.to_ascii_uppercase()),
+            Ok(level),
+            "{name} is case-insensitive"
+        );
+    }
+}
+
+#[test]
+fn test_pdf_standard_parse_rejects_an_unknown_level() {
+    for name in ["a-2", "a-4b", "pdf/a-2b", "ua-1", ""] {
+        let error = PdfStandard::parse(name).unwrap_err();
+        assert!(error.contains("a-3b"), "{name}: {error}");
+    }
+}
+
+#[test]
 fn test_convert_options_pdf_standard_default_none() {
     let opts = ConvertOptions::default();
     assert!(opts.pdf_standard.is_none());
