@@ -692,7 +692,6 @@ type ChartMap = HashMap<String, Chart>;
 // Re-export shared XML utilities so submodules can use `super::get_attr_str` etc.
 use super::xml_util::get_attr_i64;
 use super::xml_util::get_attr_str;
-use super::xml_util::parse_hex_color;
 
 #[cfg(test)]
 #[path = "pptx_tests.rs"]

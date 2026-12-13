@@ -312,9 +312,15 @@ fn wpg_explicit_colors_outrank_zero_index_style_references() {
 </wps:wsp></wpg:wgp></a:graphicData></a:graphic>
 </wp:anchor></w:drawing>"#;
     let theme = r#"<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+<a:themeElements><a:clrScheme name="Main">
 <a:accent1><a:srgbClr val="112233"/></a:accent1>
 <a:accent2><a:srgbClr val="445566"/></a:accent2>
 <a:accent3><a:srgbClr val="778899"/></a:accent3>
+</a:clrScheme></a:themeElements>
+<a:extraClrSchemeLst><a:extraClrScheme><a:clrScheme name="Alternative">
+<a:accent2><a:srgbClr val="AABBCC"/></a:accent2>
+<a:accent3><a:srgbClr val="DDEEFF"/></a:accent3>
+</a:clrScheme></a:extraClrScheme></a:extraClrSchemeLst>
 </a:theme>"#;
 
     let records = scan_wpg_drawings(&body(drawing), Some(theme));
@@ -443,7 +449,12 @@ fn wpg_gradient_fill_preserves_stops_color_transforms_and_angle() {
 </wps:wsp></wpg:wgp></a:graphicData></a:graphic>
 </wp:anchor></w:drawing>"#;
     let theme = r#"<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+<a:themeElements><a:clrScheme name="Main">
 <a:accent1><a:srgbClr val="4472C4"/></a:accent1>
+</a:clrScheme></a:themeElements>
+<a:extraClrSchemeLst><a:extraClrScheme><a:clrScheme name="Alternative">
+<a:accent1><a:srgbClr val="00AA11"/></a:accent1>
+</a:clrScheme></a:extraClrScheme></a:extraClrSchemeLst>
 </a:theme>"#;
 
     let records = scan_wpg_drawings(&body(drawing), Some(theme));

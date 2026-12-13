@@ -440,51 +440,65 @@ fn theme_color_element(element: &BytesStart<'_>) -> Option<Color> {
     }
 }
 
-/// Parse just the `<a:clrScheme>` palette out of a theme part
-/// (`theme1.xml`) into a scheme-name → color map.
-///
-/// `srgbClr` uses `val`; `sysClr` uses the application-resolved `lastClr`.
-/// Color entries may be serialized as self-closing elements or as start/end
-/// pairs. The pptx parser keeps its own combined reader because it also
-/// collects fonts and fill styles from the same document.
-pub(crate) fn parse_theme_color_scheme(xml: &str) -> HashMap<String, Color> {
-    let mut colors: HashMap<String, Color> = HashMap::new();
-    let mut reader = Reader::from_str(xml);
-    let mut current_slot: Option<String> = None;
-
+/// Enter a direct child, skipping siblings and their entire subtrees.
+fn enter_theme_child(reader: &mut Reader<&[u8]>, child: &[u8]) -> bool {
     loop {
         match reader.read_event() {
-            Ok(Event::Start(ref e)) => {
-                let local = e.local_name();
-                let name = std::str::from_utf8(local.as_ref()).unwrap_or("");
-                if CLR_SCHEME_SLOTS.contains(&name) {
-                    current_slot = Some(name.to_string());
-                } else if let Some(slot) = current_slot.as_ref()
-                    && let Some(color) = theme_color_element(e)
-                {
-                    colors.insert(slot.clone(), color);
+            Ok(Event::Start(e)) if e.local_name().as_ref() == child => return true,
+            Ok(Event::Start(e)) => {
+                if reader.read_to_end(e.name()).is_err() {
+                    return false;
                 }
             }
-            Ok(Event::Empty(ref e)) => {
-                if let Some(slot) = current_slot.as_ref()
-                    && let Some(color) = theme_color_element(e)
-                {
-                    colors.insert(slot.clone(), color);
-                }
-            }
-            Ok(Event::End(ref e)) => {
-                let local = e.local_name();
-                let name = std::str::from_utf8(local.as_ref()).unwrap_or("");
-                if current_slot.as_deref() == Some(name) {
-                    current_slot = None;
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
+            Ok(Event::End(_) | Event::Eof) | Err(_) => return false,
             _ => {}
         }
     }
+}
 
+/// Only `themeElements/clrScheme` supplies the active palette. Alternatives in
+/// `extraClrSchemeLst` repeat the same slot names, even for missing slots (#2508).
+pub(crate) fn parse_theme_color_scheme(xml: &str) -> HashMap<String, Color> {
+    let mut colors = HashMap::new();
+    let mut reader = Reader::from_str(xml);
+    for tag in [b"theme".as_slice(), b"themeElements", b"clrScheme"] {
+        if !enter_theme_child(&mut reader, tag) {
+            return colors;
+        }
+    }
+
+    let mut current_slot = None;
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(e)) if current_slot.is_none() => {
+                let local = e.local_name();
+                current_slot = CLR_SCHEME_SLOTS
+                    .iter()
+                    .copied()
+                    .find(|slot| slot.as_bytes() == local.as_ref());
+                if current_slot.is_none() && reader.read_to_end(e.name()).is_err() {
+                    break;
+                }
+            }
+            Ok(Event::Start(e) | Event::Empty(e)) => {
+                if let Some(slot) = current_slot
+                    && let Some(color) = theme_color_element(&e)
+                {
+                    colors.insert(slot.to_owned(), color);
+                }
+            }
+            Ok(Event::End(e)) => {
+                if e.local_name().as_ref() == b"clrScheme" {
+                    break;
+                }
+                if current_slot.is_some_and(|slot| slot.as_bytes() == e.local_name().as_ref()) {
+                    current_slot = None;
+                }
+            }
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
     colors
 }
 
@@ -549,9 +563,6 @@ impl ThemeFontScheme {
 
 /// Parse just the `<a:fontScheme>` Latin typefaces out of a theme part
 /// (`theme1.xml`).
-///
-/// The pptx parser keeps its own combined single-pass reader because it
-/// also collects colors and fill styles from the same document.
 pub(crate) fn parse_theme_font_scheme(xml: &str) -> ThemeFontScheme {
     let mut fonts = ThemeFontScheme::default();
     let mut reader = Reader::from_str(xml);
@@ -579,6 +590,10 @@ pub(crate) fn parse_theme_font_scheme(xml: &str) -> ThemeFontScheme {
                     fonts.major_latin = fonts.major_latin.take().or(typeface);
                 } else if in_minor {
                     fonts.minor_latin = fonts.minor_latin.take().or(typeface);
+                }
+                // Both first matches are final. Some themes append hundreds of palettes.
+                if fonts.major_latin.is_some() && fonts.minor_latin.is_some() {
+                    break;
                 }
             }
             Ok(Event::Eof) => break,
