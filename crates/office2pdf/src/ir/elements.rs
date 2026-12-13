@@ -1007,8 +1007,9 @@ pub enum ChartFillMode {
     Automatic,
     /// A top-level `<a:noFill/>` suppresses the shape's fill.
     Suppressed,
-    /// A top-level solid fill explicitly paints the shape, even when its
-    /// parent series suppresses its own fill.
+    /// The shape paints even if its parent series suppresses its fill.
+    /// This includes solid fills and classic pie points with their own
+    /// shape properties that restore automatic paint.
     Explicit,
 }
 
@@ -1066,10 +1067,10 @@ pub struct ChartSeries {
     pub fill: Option<Color>,
     /// The series' top-level shape fill declaration, separate from its outline.
     pub fill_mode: ChartFillMode,
-    /// Per-point colours from `<c:dPt>`, indexed by data point. A point's own
-    /// colour outranks the series'; entries are `None` where no colour was
-    /// read, and the vector may be shorter than `values`. Fill visibility is
-    /// resolved separately through `point_fill_modes`.
+    /// Per-point colours from `<c:dPt>` or resolved automatic pie colours.
+    /// Explicit point and series fills take precedence over automatic colours.
+    /// The vector may be shorter than `values`. Fill visibility and explicit
+    /// overrides are recorded separately in `point_fill_modes`.
     pub point_fills: Vec<Option<Color>>,
     /// Sparse per-point shape fill declarations. Automatic or absent entries
     /// inherit `fill_mode`; an explicit point fill can restore a suppressed

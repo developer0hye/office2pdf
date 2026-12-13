@@ -111,6 +111,27 @@ fn extra_color_schemes_leave_master_background_and_chart_accents_intact() {
 }
 
 #[test]
+fn automatic_pie_wedges_use_the_active_themes_shaded_accents() {
+    let data = include_bytes!("../../../../tests/fixtures/pptx/extra_color_schemes.pptx");
+    let (doc, _) = PptxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let source = crate::render::typst_gen::generate_typst(&doc)
+        .unwrap()
+        .source;
+    // Native PowerPoint shades all six wedges while the swatches keep the raw accents.
+    for (r, g, b) in [
+        (43, 116, 210),
+        (0, 166, 153),
+        (221, 168, 48),
+        (226, 94, 71),
+        (152, 112, 208),
+        (213, 74, 121),
+    ] {
+        let fill = format!("fill: rgb({r}, {g}, {b})");
+        assert!(source.contains(&fill), "missing wedge {fill}");
+    }
+}
+
+#[test]
 fn test_slide_with_chart_produces_chart_element() {
     let chart_frame = make_chart_graphic_frame(914_400, 1_828_800, 5_486_400, 3_086_100, "rId5");
     let slide_xml = make_slide_xml(&[chart_frame]);

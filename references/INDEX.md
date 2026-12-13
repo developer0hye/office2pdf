@@ -60,6 +60,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |---------|------|-------|--------|
 | [plotters](https://github.com/plotters-rs/plotters) | Rust | Data visualization (SVG/PNG) | [plotters.md](plotters.md) |
 | [charts-rs](https://github.com/vicanso/charts-rs) | Rust | Chart rendering (more chart types) | [charts-rs.md](charts-rs.md) |
+| [LibreOffice OOXML](https://github.com/LibreOffice/core/blob/9a20522b66f65fbb3060f4ab2d3d898da683f3d8/oox/source/drawingml/chart/objectformatter.cxx#L766-L816) | C++ | Automatic pie colors across theme accent cycles | [office-pie-colors.md](office-pie-colors.md) |
 
 ## Visual Audit Tools
 
