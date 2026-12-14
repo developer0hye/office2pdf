@@ -1,0 +1,397 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 0,
+    "out": 0,
+    "matched": 0,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 0,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 0.0,
+    "worst_dy": 0.0,
+    "worst_dy_signed": 0.0,
+    "worst_line": ""
+   },
+   "dx0": {
+    "mean_abs": 0.0,
+    "worst": 0.0
+   },
+   "width": {
+    "mean_abs_pct": 0.0,
+    "worst_pct": 0.0
+   },
+   "instances": {
+    "compared": 0,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 0,
+    "fine_shifts": []
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 0,
+    "worst_delta": 0.0
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 20,
+    "out_count": 19,
+    "canonical_gt_count": 14,
+    "canonical_out_count": 13,
+    "matched": 13,
+    "unmatched_gt": 1,
+    "unmatched_out": 0,
+    "mean_center_delta": 1.779172616413514e-06,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 1,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       18
+      ],
+      "out_indices": [
+       11
+      ],
+      "gt_bbox": [
+       240.0,
+       193.99999,
+       294.0,
+       215.99999
+      ],
+      "out_bbox": [
+       240.0,
+       194.0,
+       294.0,
+       216.0
+      ],
+      "dx": 0.0,
+      "dy": 1.0000000003174137e-05,
+      "dwidth": 0.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 0.0,
+       "top": 1.0000000003174137e-05,
+       "right": 0.0,
+       "bottom": 1.0000000003174137e-05
+      },
+      "center_dx": 0.0,
+      "center_dy": 1.0000000003174137e-05,
+      "max_abs_delta": 1.0000000003174137e-05,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       19
+      ],
+      "out_indices": [
+       12
+      ],
+      "gt_bbox": [
+       300.0,
+       193.99999,
+       354.0,
+       215.99999
+      ],
+      "out_bbox": [
+       300.0,
+       194.0,
+       354.0,
+       216.0
+      ],
+      "dx": 0.0,
+      "dy": 1.0000000003174137e-05,
+      "dwidth": 0.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 0.0,
+       "top": 1.0000000003174137e-05,
+       "right": 0.0,
+       "bottom": 1.0000000003174137e-05
+      },
+      "center_dx": 0.0,
+      "center_dy": 1.0000000003174137e-05,
+      "max_abs_delta": 1.0000000003174137e-05,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       1
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       0.0,
+       0.0,
+       384.0,
+       239.999993741512
+      ],
+      "out_bbox": [
+       0.0,
+       0.0,
+       384.0,
+       240.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": 0.0,
+      "dheight": 6.258488014054819e-06,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 6.258488014054819e-06
+      },
+      "center_dx": 0.0,
+      "center_dy": 3.1292440070274097e-06,
+      "max_abs_delta": 6.258488014054819e-06,
+      "visible_coverage": {
+       "status": "unmodeled",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 36015.070141528166,
+       "unmodeled_samples": [
+        [
+         18.863289299999998,
+         82.600825,
+         34.309262,
+         92.0
+        ],
+        [
+         18.863289299999998,
+         92.0,
+         34.309262,
+         114.0
+        ],
+        [
+         18.863289299999998,
+         114.0,
+         34.309262,
+         120.0
+        ],
+        [
+         18.863289299999998,
+         120.0,
+         34.309262,
+         126.0
+        ],
+        [
+         18.863289299999998,
+         126.0,
+         34.309262,
+         134.5034
+        ]
+       ],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       8
+      ],
+      "out_indices": [
+       1
+      ],
+      "gt_bbox": [
+       240.0,
+       24.0,
+       294.0,
+       46.0
+      ],
+      "out_bbox": [
+       240.0,
+       24.0,
+       294.0,
+       46.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": 0.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.0,
+      "center_dy": 0.0,
+      "max_abs_delta": 0.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       9
+      ],
+      "out_indices": [
+       2
+      ],
+      "gt_bbox": [
+       300.0,
+       24.0,
+       354.0,
+       46.0
+      ],
+      "out_bbox": [
+       300.0,
+       24.0,
+       354.0,
+       46.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": 0.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.0,
+      "center_dy": 0.0,
+      "max_abs_delta": 0.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 1.5384615389498672e-06,
+     "worst": 1.0000000003174137e-05
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 4.814221549272938e-07,
+     "worst": 6.258488014054819e-06
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 1.5384615389498672e-06,
+      "worst": 1.0000000003174137e-05
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 2.019883693877161e-06,
+      "worst": 1.0000000003174137e-05
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}
