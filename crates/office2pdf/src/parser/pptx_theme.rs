@@ -198,92 +198,19 @@ pub(super) fn parse_color_from_start(
     drawingml::parse_color_from_start(reader, element, &scheme_colors(theme, color_map))
 }
 
-/// Parse a theme XML string to extract the color scheme and font scheme.
+/// Resolve slide colors from the same palette as other DrawingML consumers.
 pub(super) fn parse_theme_xml(xml: &str) -> ThemeData {
-    let mut theme = ThemeData::default();
-    let mut reader = Reader::from_str(xml);
-
-    const COLOR_NAMES: &[&str] = &[
-        "dk1", "dk2", "lt1", "lt2", "accent1", "accent2", "accent3", "accent4", "accent5",
-        "accent6", "hlink", "folHlink",
-    ];
-
-    let mut current_color_name: Option<String> = None;
-    let mut in_major_font = false;
-    let mut in_minor_font = false;
-
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref e)) => {
-                let local = e.local_name();
-                let name = std::str::from_utf8(local.as_ref()).unwrap_or("");
-
-                if COLOR_NAMES.contains(&name) {
-                    current_color_name = Some(name.to_string());
-                }
-                if name == "majorFont" {
-                    in_major_font = true;
-                }
-                if name == "minorFont" {
-                    in_minor_font = true;
-                }
-            }
-            Ok(Event::Empty(ref e)) => {
-                let local = e.local_name();
-                let name = std::str::from_utf8(local.as_ref()).unwrap_or("");
-
-                if let Some(ref color_name) = current_color_name {
-                    if name == "srgbClr"
-                        && let Some(hex) = get_attr_str(e, b"val")
-                        && let Some(color) = parse_hex_color(&hex)
-                    {
-                        theme.colors.insert(color_name.clone(), color);
-                    } else if name == "sysClr"
-                        && let Some(hex) = get_attr_str(e, b"lastClr")
-                        && let Some(color) = parse_hex_color(&hex)
-                    {
-                        theme.colors.insert(color_name.clone(), color);
-                    }
-                }
-
-                if name == "latin"
-                    && let Some(typeface) = get_attr_str(e, b"typeface")
-                        .map(|typeface| typeface.trim().to_string())
-                        .filter(|typeface| !typeface.is_empty())
-                {
-                    if in_major_font {
-                        theme.major_font = Some(typeface);
-                    } else if in_minor_font {
-                        theme.minor_font = Some(typeface);
-                    }
-                }
-            }
-            Ok(Event::End(ref e)) => {
-                let local = e.local_name();
-                let name = std::str::from_utf8(local.as_ref()).unwrap_or("");
-
-                if current_color_name.as_deref() == Some(name) {
-                    current_color_name = None;
-                }
-                if name == "majorFont" {
-                    in_major_font = false;
-                }
-                if name == "minorFont" {
-                    in_minor_font = false;
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
-        }
+    let fonts = drawingml::parse_theme_font_scheme(xml);
+    let trimmed = |face: String| face.trim().to_owned();
+    ThemeData {
+        colors: drawingml::parse_theme_color_scheme(xml),
+        major_font: fonts.major_latin.map(trimmed).filter(|s| !s.is_empty()),
+        minor_font: fonts.minor_latin.map(trimmed).filter(|s| !s.is_empty()),
+        fill_styles: extract_style_list_entries(xml, b"fillStyleLst"),
+        bg_fill_styles: extract_style_list_entries(xml, b"bgFillStyleLst"),
+        effect_styles: extract_style_list_entries(xml, b"effectStyleLst"),
+        line_styles: extract_line_styles(xml),
     }
-
-    theme.fill_styles = extract_style_list_entries(xml, b"fillStyleLst");
-    theme.bg_fill_styles = extract_style_list_entries(xml, b"bgFillStyleLst");
-    theme.effect_styles = extract_style_list_entries(xml, b"effectStyleLst");
-    theme.line_styles = extract_line_styles(xml);
-
-    theme
 }
 
 /// One `<a:ln>` of the theme `<a:lnStyleLst>`, as far as `<a:lnRef>` needs it.

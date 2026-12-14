@@ -399,6 +399,41 @@ fn theme_color_scheme_parses_non_empty_color_elements() {
 }
 
 #[test]
+fn extra_color_schemes_cannot_replace_or_supply_theme_slots() {
+    let xml = r#"<d:theme xmlns:d="http://schemas.openxmlformats.org/drawingml/2006/main">
+      <d:themeElements>
+        <d:clrScheme name="Main">
+          <d:dk1><d:sysClr val="windowText" lastClr="102030"/></d:dk1>
+          <d:accent1><d:srgbClr val="4F81BD"></d:srgbClr></d:accent1>
+        </d:clrScheme>
+      </d:themeElements>
+      <d:extraClrSchemeLst>
+        <d:extraClrScheme><d:clrScheme name="Alternative">
+          <d:dk1><d:sysClr val="windowText" lastClr="222222"/></d:dk1>
+          <d:accent1><d:srgbClr val="523E26"/></d:accent1>
+          <d:accent2><d:srgbClr val="BBAA99"/></d:accent2>
+        </d:clrScheme></d:extraClrScheme>
+      </d:extraClrSchemeLst>
+    </d:theme>"#;
+
+    let colors = parse_theme_color_scheme(xml);
+    assert_eq!(colors["dk1"], Color::new(0x10, 0x20, 0x30));
+    assert_eq!(colors["accent1"], Color::new(0x4F, 0x81, 0xBD));
+    assert!(!colors.contains_key("accent2"));
+}
+
+#[test]
+fn extra_color_schemes_do_not_stand_in_for_an_absent_main_scheme() {
+    let xml = r#"<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+      <a:themeElements><a:fontScheme name="Office"/></a:themeElements>
+      <a:extraClrSchemeLst><a:extraClrScheme>
+        <a:clrScheme name="Extra"><a:dk2><a:srgbClr val="523E26"/></a:dk2></a:clrScheme>
+      </a:extraClrScheme></a:extraClrSchemeLst>
+    </a:theme>"#;
+    assert!(parse_theme_color_scheme(xml).is_empty());
+}
+
+#[test]
 fn theme_accent_palette_returns_all_six_in_order() {
     // The Office 2007 palette both audited fixtures declare (issue #670).
     let colors: ColorsMap = [
