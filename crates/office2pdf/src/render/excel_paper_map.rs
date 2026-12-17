@@ -3,70 +3,141 @@
 //!
 //! With the option on, which is the default in US English Office, Excel
 //! printing to a Letter printer puts a sheet that declares A4 on Letter
-//! paper. It keeps the A4 layout, page breaks included, and shrinks each
-//! whole page onto the Letter sheet. Codegen marks such pages in their
-//! background; this pass shrinks them once Typst has laid them out.
+//! paper. It keeps the A4 layout, page breaks included, and shrinks what
+//! lies between the margins onto the Letter page. The XLSX parser decides
+//! which pages map (`SheetPage::paper_map`); codegen works out where they go
+//! ([`mapping`]) and marks them in their background, and this pass shrinks
+//! them once Typst has laid them out.
 //!
-//! The geometry is measured, not documented. Excel 365 on Windows exported
-//! 467 public workbooks declaring A4 twice, once to a Letter and once to an A4
-//! "Microsoft Print to PDF" printer. Fitting each Letter page's glyph origins
-//! to the A4 page's over 225 sheets printed at their own scale gave a median
-//! scale of 0.918-0.919 on both axes (106 of them round to 0.92, Excel's
-//! whole-percent zoom). The shrunk page sits centred across its short side
-//! (32.1pt in portrait, against 32.3pt for centring) and a quarter of the
-//! spare length down its long side (4.6pt portrait, 4.0pt landscape, against
-//! 4.35pt).
+//! The geometry is measured, not documented: native exports from Excel for
+//! Microsoft 365 on Windows of one-factor fixtures, each sheet printed once
+//! on A4 (mapped onto Letter) and once on A4 Small, the same size but left
+//! alone (issue #2515).
 //!
-//! TODO(fit to page): a sheet that fits itself to pages is laid out again on
-//! Letter rather than shrunk; it is still shrunk here.
+//! - The margins keep their size. Along the long side the shrunk area starts
+//!   at its margin (the top in portrait, the left in landscape); across the
+//!   short side it is centred between the margins, unequal ones included.
+//! - The scale is a whole percentage that falls as the margins along the
+//!   long side grow; the parser works it out (`PaperMap::scale`).
+//! - The header and footer shrink with the page but stay at their own
+//!   margins from the paper's edges ([`MarginalShift`]).
 
 use typst::foundations::Value;
 use typst::introspection::{MetadataElem, Tag};
 use typst::layout::{Abs, FrameItem, Ratio, Size, Transform};
 use typst_layout::Page;
 
+use crate::ir::Margins;
+
 /// Prefix of the metadata value codegen puts in a mapped sheet page's
-/// background: `office2pdf-paper-map <width> <height>`, the paper in points.
+/// background: `office2pdf-paper-map <width> <height> <scale> <dx> <dy>`,
+/// the paper in points and where the page goes on it ([`Mapping`]).
 pub(super) const PAPER_MAP_MARKER: &str = "office2pdf-paper-map";
 
-/// Excel's zoom when it maps A4 onto Letter.
-pub(super) const MAPPED_SCALE: f64 = 0.92;
+/// How Excel puts a mapped page on its paper: a point of the page at `(x,
+/// y)` lands at `(dx + scale * x, dy + scale * y)`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct Mapping {
+    pub(super) scale: f64,
+    pub(super) dx: f64,
+    pub(super) dy: f64,
+}
 
-/// The share of the spare length the page is moved down its long side.
-const LONG_SIDE_SHARE: f64 = 0.25;
+impl Mapping {
+    fn transform(self) -> Transform {
+        Transform::translate(Abs::pt(self.dx), Abs::pt(self.dy)).pre_concat(Transform::scale(
+            Ratio::new(self.scale),
+            Ratio::new(self.scale),
+        ))
+    }
+}
+
+/// Where Excel puts a page of `source` size with `margins` on `target` paper
+/// at `scale` (`PaperMap::scale`, which the parser works out).
+pub(super) fn mapping(
+    source: (f64, f64),
+    target: (f64, f64),
+    margins: &Margins,
+    scale: f64,
+) -> Mapping {
+    if target.0 <= target.1 {
+        Mapping {
+            scale,
+            dx: centred_start(source.0, target.0, margins.left, margins.right, scale),
+            dy: margins.top * (1.0 - scale),
+        }
+    } else {
+        Mapping {
+            scale,
+            dx: margins.left * (1.0 - scale),
+            dy: centred_start(source.1, target.1, margins.top, margins.bottom, scale),
+        }
+    }
+}
+
+/// The offset that centres the shrunk printable length of a `source` side
+/// between the same margins on a `target` side.
+fn centred_start(source: f64, target: f64, start: f64, end: f64, scale: f64) -> f64 {
+    let spare = (target - start - end) - scale * (source - start - end);
+    start + spare / 2.0 - scale * start
+}
 
 /// Shrink every page whose frame carries the marker onto the paper it names.
 pub(super) fn map_marked_pages(pages: &mut [Page]) {
     for page in pages.iter_mut() {
-        let Some((width, height)) = marked_paper(&page.frame) else {
+        let Some(((width, height), mapping)) = marked_paper(&page.frame) else {
             continue;
         };
-        let source = page.frame.size();
-        let transform = mapping_transform((source.x.to_pt(), source.y.to_pt()), (width, height));
-        page.frame.transform(transform);
+        page.frame.transform(mapping.transform());
         page.frame
             .set_size(Size::new(Abs::pt(width), Abs::pt(height)));
     }
 }
 
-/// Where Excel puts a page of size `source` on paper of size `target`.
-pub(super) fn mapping_transform(source: (f64, f64), target: (f64, f64)) -> Transform {
-    let (w, h) = (source.0 * MAPPED_SCALE, source.1 * MAPPED_SCALE);
-    let (spare_x, spare_y) = (target.0 - w, target.1 - h);
-    let (dx, dy) = if target.0 <= target.1 {
-        (spare_x / 2.0, spare_y * LONG_SIDE_SHARE)
-    } else {
-        (spare_x * LONG_SIDE_SHARE, spare_y / 2.0)
-    };
-    Transform::translate(Abs::pt(dx), Abs::pt(dy)).pre_concat(Transform::scale(
-        Ratio::new(MAPPED_SCALE),
-        Ratio::new(MAPPED_SCALE),
-    ))
+/// How codegen moves a mapped page's header and footer so that, once the
+/// page is shrunk, they land where Excel prints them. In the page's own
+/// (unshrunk) points.
+///
+/// Excel shrinks their text with the page but does not move them with it:
+/// the header hangs from the paper's top edge and the footer stands on its
+/// bottom edge at their own margins, and the right section keeps its right
+/// margin from the paper's right edge. Only the left section moves with the
+/// page. This held for Arial at 6, 10 and 20pt, Times New Roman, Calibri,
+/// header margins of 0.1 to 1in and both orientations (issue #2515).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct MarginalShift {
+    /// Added to the header's and footer's width: the right edge moves by
+    /// this, the centre by half of it, the left edge not at all.
+    pub(super) extra_width: f64,
+    /// Down the page for the header.
+    pub(super) header_dy: f64,
+    /// Down the page for the footer.
+    pub(super) footer_dy: f64,
 }
 
-/// The paper a page's marker names, searching the page's own groups (the
-/// background is one of them).
-fn marked_paper(frame: &typst::layout::Frame) -> Option<(f64, f64)> {
+/// The [`MarginalShift`] for a page of `source` size put on `target` paper
+/// by `mapping`, with the page's right margin and header and footer margins.
+pub(super) fn marginal_shift(
+    mapping: Mapping,
+    source: (f64, f64),
+    target: (f64, f64),
+    right_margin: f64,
+    header_margin: f64,
+    footer_margin: f64,
+) -> MarginalShift {
+    let Mapping { scale: s, dx, dy } = mapping;
+    // Each solves `d + s * (x + shift) = anchor + s * (x - own anchor)`: the
+    // shrunk page puts `x + shift` where Excel shrinks about the anchor.
+    MarginalShift {
+        extra_width: ((target.0 - right_margin) - s * (source.0 - right_margin) - dx) / s,
+        header_dy: (header_margin * (1.0 - s) - dy) / s,
+        footer_dy: ((target.1 - footer_margin) - s * (source.1 - footer_margin) - dy) / s,
+    }
+}
+
+/// The paper and mapping a page's marker names, searching the page's own
+/// groups (the background is one of them).
+fn marked_paper(frame: &typst::layout::Frame) -> Option<((f64, f64), Mapping)> {
     for (_, item) in frame.items() {
         match item {
             FrameItem::Tag(Tag::Start(content, _)) => {
@@ -76,9 +147,12 @@ fn marked_paper(frame: &typst::layout::Frame) -> Option<(f64, f64)> {
                 if let Value::Str(text) = &element.value
                     && let Some(rest) = text.as_str().strip_prefix(PAPER_MAP_MARKER)
                 {
-                    let mut parts = rest.split_whitespace().map(str::parse::<f64>);
-                    if let (Some(Ok(w)), Some(Ok(h))) = (parts.next(), parts.next()) {
-                        return Some((w, h));
+                    let parts: Vec<f64> = rest
+                        .split_whitespace()
+                        .filter_map(|part| part.parse::<f64>().ok())
+                        .collect();
+                    if let [width, height, scale, dx, dy] = parts[..] {
+                        return Some(((width, height), Mapping { scale, dx, dy }));
                     }
                 }
             }
@@ -91,38 +165,6 @@ fn marked_paper(frame: &typst::layout::Frame) -> Option<(f64, f64)> {
         }
     }
     None
-}
-
-/// The paper a sheet page of `size` maps onto, when the caller asked for
-/// Excel's paper mapping: an A4 page (either orientation) on a Letter
-/// application paper goes onto Letter in the same orientation.
-pub(crate) fn mapped_paper(
-    size: &crate::ir::PageSize,
-    options: &crate::config::ConvertOptions,
-) -> Option<(f64, f64)> {
-    use crate::config::PaperSize;
-    if !options.map_paper_size || options.paper_size.is_some() {
-        return None;
-    }
-    if !matches!(options.default_paper_size, Some(PaperSize::Letter)) {
-        return None;
-    }
-    let (short, long) = if size.width <= size.height {
-        (size.width, size.height)
-    } else {
-        (size.height, size.width)
-    };
-    // Excel's A4 box is the whole-point 595 x 842 (issue #1730); the exact
-    // millimetre conversion is accepted too.
-    let is_a4 = (short - 595.0).abs() < 0.5 && (long - 842.0).abs() < 0.5;
-    if !is_a4 {
-        return None;
-    }
-    Some(if size.width <= size.height {
-        (612.0, 792.0)
-    } else {
-        (792.0, 612.0)
-    })
 }
 
 #[cfg(test)]

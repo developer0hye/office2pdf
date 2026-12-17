@@ -175,11 +175,11 @@ every sheet.
 
 US English Office also turns on "Scale content for A4 or 8.5 x 11" paper
 sizes" by default, so a sheet that declares A4 keeps its A4 page breaks and
-prints shrunk to 92% on Letter. Add `--map-paper`
+prints shrunk onto Letter, to 92% at Excel's default margins and less as
+they grow, keeping its margins and header and footer where they are. Add `--map-paper`
 (`ConvertOptions::map_paper_size`, server `?map_paper=true`) with
-`--default-paper letter` to reproduce that. Sheets that fit themselves to a
-number of pages are shrunk the same way, where Excel would lay them out on
-Letter again.
+`--default-paper letter` to reproduce that. A sheet that fits itself to a
+number of pages is laid out on Letter instead, as Excel does.
 
 ### WASM (Browser / Node.js)
 
@@ -262,7 +262,7 @@ Native Rust callers can use the same per-conversion path through
 | `--outdir <DIR>` | Output directory for batch conversion |
 | `--paper <SIZE>` | Paper size: `a4`, `letter`, `legal` |
 | `--default-paper <SIZE>` | XLSX paper for a sheet with no print settings, as Excel's own default paper: `a4` (default), `letter`, `legal` |
-| `--map-paper` | With `--default-paper letter`, print XLSX sheets that declare A4 shrunk onto Letter, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes" does |
+| `--map-paper` | With `--default-paper letter`, print XLSX sheets that declare A4 on Letter, shrunk unless fitted to pages, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes" does |
 | `--landscape` | Force landscape orientation |
 | `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |

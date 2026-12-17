@@ -114,9 +114,9 @@ struct Cli {
     #[arg(long, value_parser = PaperSize::parse)]
     default_paper: Option<PaperSize>,
 
-    /// With --default-paper letter, print XLSX sheets that declare A4 shrunk
-    /// onto Letter, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes"
-    /// does (on by default in US English Office)
+    /// With --default-paper letter, print XLSX sheets that declare A4 on
+    /// Letter, shrunk unless fitted to pages, as Excel's "Scale content for A4
+    /// or 8.5 x 11" paper sizes" does (on by default in US English Office)
     #[arg(long)]
     map_paper: bool,
 

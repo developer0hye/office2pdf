@@ -2667,6 +2667,7 @@ fn later_cell_fills_own_shared_boundaries_without_losing_outer_extensions() {
                 images: Vec::new(),
                 text_boxes: Vec::new(),
                 shapes: Vec::new(),
+                paper_map: None,
             })]);
             let output = generate_typst(&doc).unwrap();
             let paints = compiled_paint_sequence(&output.source, &output.images, 0).unwrap();
@@ -3117,6 +3118,7 @@ fn page_fills_lose_one_sheet_point_on_the_top_and_left_grid_edges() {
                     images: Vec::new(),
                     text_boxes: Vec::new(),
                     shapes: Vec::new(),
+                    paper_map: None,
                 })
             };
             let doc = make_doc((0..page_count).map(|_| sheet_page()).collect());

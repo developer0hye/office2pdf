@@ -1,116 +1,67 @@
 use super::*;
-use crate::config::{ConvertOptions, PaperSize};
-use crate::ir::PageSize;
 
-fn letter_mapping() -> ConvertOptions {
-    ConvertOptions {
-        default_paper_size: Some(PaperSize::Letter),
-        map_paper_size: true,
-        ..ConvertOptions::default()
+fn margins(left: f64, right: f64, top: f64, bottom: f64) -> Margins {
+    Margins {
+        top,
+        right,
+        bottom,
+        left,
     }
 }
 
-fn apply(t: Transform, x: f64, y: f64) -> (f64, f64) {
-    let p = typst::layout::Point::new(Abs::pt(x), Abs::pt(y)).transform(t);
-    (p.x.to_pt(), p.y.to_pt())
+/// Portrait A4 on Letter keeps its margins: the top margin stays where it
+/// is, and the shrunk width between the side margins is centred.
+#[test]
+fn portrait_a4_keeps_its_top_margin_and_centres_across() {
+    let page = margins(50.4, 50.4, 54.0, 54.0);
+    let mapping = mapping((595.0, 842.0), (612.0, 792.0), &page, 0.92);
+    // The top margin line maps onto itself.
+    assert!((mapping.dy + 0.92 * 54.0 - 54.0).abs() < 1e-9);
+    // As much room left of the shrunk printable width as right of it.
+    let left = mapping.dx + 0.92 * 50.4;
+    let right = mapping.dx + 0.92 * (595.0 - 50.4);
+    assert!((left - 50.4 - (612.0 - 50.4 - right)).abs() < 1e-9);
 }
 
-/// Portrait A4 on Letter: 92%, centred across, a quarter of the spare
-/// length down, as Excel's exports place it.
+/// Unequal side margins are centred between, not across the paper.
 #[test]
-fn portrait_a4_shrinks_onto_letter_where_excel_puts_it() {
-    let t = mapping_transform((595.0, 842.0), (612.0, 792.0));
-    let (x0, y0) = apply(t, 0.0, 0.0);
-    let (x1, y1) = apply(t, 595.0, 842.0);
-    assert!((x1 - x0 - 595.0 * 0.92).abs() < 1e-9);
-    assert!((y1 - y0 - 842.0 * 0.92).abs() < 1e-9);
-    assert!(
-        (x0 - (612.0 - 547.4) / 2.0).abs() < 1e-9,
-        "centred across: {x0}"
-    );
-    assert!(
-        (y0 - (792.0 - 774.64) / 4.0).abs() < 1e-9,
-        "quarter down: {y0}"
-    );
+fn unequal_side_margins_centre_between_the_margins() {
+    let page = margins(18.0, 108.0, 54.0, 54.0);
+    let mapping = mapping((595.0, 842.0), (612.0, 792.0), &page, 0.91);
+    let left = mapping.dx + mapping.scale * 18.0;
+    let right = mapping.dx + mapping.scale * (595.0 - 108.0);
+    assert!((left - 18.0 - (612.0 - 108.0 - right)).abs() < 1e-9);
 }
 
-/// Landscape swaps the axes: centred down the short side, a quarter of the
-/// spare length across.
+/// Landscape swaps the axes: the left margin stays and the shrunk height is
+/// centred between the top and bottom margins.
 #[test]
-fn landscape_a4_shrinks_onto_landscape_letter() {
-    let t = mapping_transform((842.0, 595.0), (792.0, 612.0));
-    let (x0, y0) = apply(t, 0.0, 0.0);
-    assert!(
-        (x0 - (792.0 - 774.64) / 4.0).abs() < 1e-9,
-        "quarter across: {x0}"
-    );
-    assert!(
-        (y0 - (612.0 - 547.4) / 2.0).abs() < 1e-9,
-        "centred down: {y0}"
-    );
-}
-
-#[test]
-fn only_a4_pages_map_and_only_when_asked() {
-    let a4 = PageSize {
-        width: 595.0,
-        height: 842.0,
-    };
-    let a4_landscape = PageSize {
-        width: 842.0,
-        height: 595.0,
-    };
-    let letter = PageSize {
-        width: 612.0,
-        height: 792.0,
-    };
-    let legal = PageSize {
-        width: 612.0,
-        height: 1008.0,
-    };
-
-    assert_eq!(mapped_paper(&a4, &letter_mapping()), Some((612.0, 792.0)));
-    assert_eq!(
-        mapped_paper(&a4_landscape, &letter_mapping()),
-        Some((792.0, 612.0))
-    );
-    assert_eq!(mapped_paper(&letter, &letter_mapping()), None);
-    assert_eq!(mapped_paper(&legal, &letter_mapping()), None);
-
-    let off = ConvertOptions {
-        map_paper_size: false,
-        ..letter_mapping()
-    };
-    assert_eq!(mapped_paper(&a4, &off), None, "mapping is opt-in");
-    let a4_default = ConvertOptions {
-        default_paper_size: Some(PaperSize::A4),
-        ..letter_mapping()
-    };
-    assert_eq!(
-        mapped_paper(&a4, &a4_default),
-        None,
-        "A4 on A4 needs no mapping"
-    );
-    let forced = ConvertOptions {
-        paper_size: Some(PaperSize::A4),
-        ..letter_mapping()
-    };
-    assert_eq!(
-        mapped_paper(&a4, &forced),
-        None,
-        "--paper overrides every sheet"
-    );
+fn landscape_a4_keeps_its_left_margin_and_centres_down() {
+    let page = margins(108.0, 108.0, 54.0, 54.0);
+    let mapping = mapping((842.0, 595.0), (792.0, 612.0), &page, 0.91);
+    assert!((mapping.dx + 0.91 * 108.0 - 108.0).abs() < 1e-9);
+    let top = mapping.dy + 0.91 * 54.0;
+    let bottom = mapping.dy + 0.91 * (595.0 - 54.0);
+    assert!((top - 54.0 - (612.0 - 54.0 - bottom)).abs() < 1e-9);
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 mod rendered {
     use crate::config::{ConvertOptions, PaperSize};
     use crate::ir::{
-        Block, Document, Margins, Metadata, Page, PageSize, Paragraph, ParagraphStyle, Run,
-        SheetPage, StyleSheet, Table, TableCell, TableRow, TextStyle,
+        Block, Document, Margins, Metadata, Page, PageSize, PaperMap, Paragraph, ParagraphStyle,
+        Run, SheetPage, StyleSheet, Table, TableCell, TableRow, TextStyle,
     };
 
-    fn sheet(width: f64, height: f64) -> Page {
+    const LETTER: PaperMap = PaperMap {
+        paper: PageSize {
+            width: 612.0,
+            height: 792.0,
+        },
+        scale: 0.92,
+    };
+
+    fn sheet(width: f64, height: f64, paper_map: Option<PaperMap>) -> Page {
         let cell = TableCell {
             content: vec![Block::Paragraph(Paragraph {
                 style: ParagraphStyle::default(),
@@ -149,6 +100,7 @@ mod rendered {
             images: Vec::new(),
             text_boxes: Vec::new(),
             shapes: Vec::new(),
+            paper_map,
         })
     }
 
@@ -232,11 +184,11 @@ mod rendered {
     #[test]
     fn a4_sheet_prints_shrunk_onto_letter_and_the_next_sheet_is_left_alone() {
         let plain = render(
-            vec![sheet(595.0, 842.0), sheet(612.0, 792.0)],
+            vec![sheet(595.0, 842.0, Some(LETTER)), sheet(612.0, 792.0, None)],
             &ConvertOptions::default(),
         );
         let mapped = render(
-            vec![sheet(595.0, 842.0), sheet(612.0, 792.0)],
+            vec![sheet(595.0, 842.0, Some(LETTER)), sheet(612.0, 792.0, None)],
             &letter_mapping(),
         );
         assert_eq!(plain.boxes, vec![(595.0, 842.0), (612.0, 792.0)]);
@@ -253,8 +205,18 @@ mod rendered {
         let (_, x, y) = first(&plain, 0);
         let (_, mx, my) = first(&mapped, 0);
         let (top, mapped_top) = (842.0 - y, 792.0 - my);
-        let dx = (612.0 - 595.0 * 0.92) / 2.0;
-        let dy = (792.0 - 842.0 * 0.92) / 4.0;
+        let expected = super::super::mapping(
+            (595.0, 842.0),
+            (612.0, 792.0),
+            &Margins {
+                top: 54.0,
+                bottom: 54.0,
+                left: 50.4,
+                right: 50.4,
+            },
+            0.92,
+        );
+        let (dx, dy) = (expected.dx, expected.dy);
         assert!((mx - (x * 0.92 + dx)).abs() < 0.05, "x {x} -> {mx}");
         assert!(
             (mapped_top - (top * 0.92 + dy)).abs() < 0.05,
@@ -271,8 +233,111 @@ mod rendered {
             ..ConvertOptions::default()
         };
         assert_eq!(
-            render(vec![sheet(595.0, 842.0)], &options).boxes,
+            render(vec![sheet(595.0, 842.0, Some(LETTER))], &options).boxes,
             vec![(595.0, 842.0)]
         );
+    }
+
+    /// A glyph run's start: x and a distance from one edge of the page.
+    type Glyph = (f64, f64);
+
+    /// Glyph baselines of the header (above `band`) and footer (below it from
+    /// the bottom) of one page, as (x, distance from the top) and (x,
+    /// distance from the bottom).
+    fn marginals(probe: &Probe, page: usize, height: f64, band: f64) -> (Vec<Glyph>, Vec<Glyph>) {
+        let on_page = probe.glyphs.iter().filter(|glyph| glyph.0 == page);
+        let header = on_page
+            .clone()
+            .map(|&(_, x, y)| (x, height - y))
+            .filter(|&(_, top)| top < band)
+            .collect();
+        let footer = on_page
+            .map(|&(_, x, y)| (x, y))
+            .filter(|&(_, bottom)| bottom < band)
+            .collect();
+        (header, footer)
+    }
+
+    /// On a mapped page Excel shrinks the header and footer text with the
+    /// page but keeps them at their own margins from the paper's edges, and
+    /// the right section at its right margin; only the left section moves
+    /// with the page (issue #2515). Compared here against the same sheet
+    /// unmapped, so the rule is tested rather than where Typst seats text.
+    #[test]
+    fn mapped_header_and_footer_keep_their_margins_from_the_paper() {
+        let data = include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../tests/fixtures/xlsx/excel_paper_map.xlsx"
+        ));
+        let pdf = |options: &ConvertOptions| {
+            let result = crate::convert_bytes(data, crate::config::Format::Xlsx, options).unwrap();
+            let document = pdf_extract::Document::load_mem(&result.pdf).unwrap();
+            let mut probe = Probe::default();
+            pdf_extract::output_doc(&document, &mut probe).unwrap();
+            probe
+        };
+        let plain = pdf(&ConvertOptions::default());
+        let mapped = pdf(&letter_mapping());
+        // 0.3in header and footer margins; the fixture's first page is A4
+        // portrait and its third A4 landscape.
+        let (margin, s) = (21.6, 0.92);
+        for (page, a4, letter) in [
+            (0, (595.0, 842.0), (612.0, 792.0)),
+            (2, (842.0, 595.0), (792.0, 612.0)),
+        ] {
+            let (header, footer) = marginals(&plain, page, a4.1, 45.0);
+            let (mapped_header, mapped_footer) = marginals(&mapped, page, letter.1, 45.0);
+            assert!(!header.is_empty() && !footer.is_empty(), "page {page}");
+            assert_eq!(header.len(), mapped_header.len(), "page {page}");
+            assert_eq!(footer.len(), mapped_footer.len(), "page {page}");
+
+            // Down the page: shrunk about the header margin and the footer
+            // margin, measured from the paper's own edges.
+            for (&(_, top), &(_, mapped_top)) in header.iter().zip(&mapped_header) {
+                let expected = margin + s * (top - margin);
+                assert!(
+                    (mapped_top - expected).abs() < 0.1,
+                    "page {page} header {mapped_top} vs {expected}"
+                );
+            }
+            for (&(_, bottom), &(_, mapped_bottom)) in footer.iter().zip(&mapped_footer) {
+                let expected = margin + s * (bottom - margin);
+                assert!(
+                    (mapped_bottom - expected).abs() < 0.1,
+                    "page {page} footer {mapped_bottom} vs {expected}"
+                );
+            }
+
+            // Across: the left section starts where the page moves it; the
+            // right section, which pdf-extract reports by where its run
+            // starts, still ends on the right margin (0.7in), now measured
+            // from the paper's right edge, at 92% of its own width.
+            let right_margin = 50.4;
+            let page_margins = Margins {
+                top: 54.0,
+                bottom: 54.0,
+                left: 50.4,
+                right: right_margin,
+            };
+            let mapping = super::super::mapping(a4, letter, &page_margins, 0.92);
+            let (tx, s) = (mapping.dx, mapping.scale);
+            let first = |glyphs: &[(f64, f64)]| glyphs.iter().map(|g| g.0).fold(f64::MAX, f64::min);
+            let last = |glyphs: &[(f64, f64)]| glyphs.iter().map(|g| g.0).fold(f64::MIN, f64::max);
+            for (own, moved) in [(&header, &mapped_header), (&footer, &mapped_footer)] {
+                let expected_left = tx + s * first(own);
+                assert!(
+                    (first(moved) - expected_left).abs() < 0.1,
+                    "page {page} left {} vs {expected_left}",
+                    first(moved)
+                );
+                let own_width = a4.0 - right_margin - last(own);
+                let expected_right = letter.0 - right_margin - s * own_width;
+                assert!(
+                    (last(moved) - expected_right).abs() < 0.1,
+                    "page {page} right {} vs {expected_right}",
+                    last(moved)
+                );
+            }
+        }
     }
 }

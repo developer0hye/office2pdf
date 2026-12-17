@@ -150,6 +150,7 @@ pub(super) fn split_sheet_page_by_width(
             } else {
                 Vec::new()
             },
+            paper_map: page.paper_map,
         });
     }
     end_sequence_at_last_inked_row(&mut result, last_group_inked_row_count);

@@ -240,8 +240,9 @@ pub struct ConvertOptions {
     pub default_paper_size: Option<PaperSize>,
     /// Excel's "Scale content for A4 or 8.5 x 11" paper sizes"
     /// (`MapPaperSize`), on by default in US English Office: with
-    /// `default_paper_size` Letter, an XLSX sheet that declares A4 keeps its A4
-    /// layout and prints shrunk onto Letter, as Excel does on a Letter printer.
+    /// `default_paper_size` Letter, an XLSX sheet that declares A4 and prints at
+    /// its own scale keeps its A4 layout and prints shrunk onto Letter, as Excel
+    /// does on a Letter printer; one fitted to pages is laid out on Letter.
     /// Defaults to `false`.
     pub map_paper_size: bool,
     /// Additional font directories to search for fonts.
