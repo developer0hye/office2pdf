@@ -196,6 +196,18 @@ fn handle_convert_inner(
             error_type: "invalid_request".to_string(),
         })?);
     }
+    if let Some(paper) = query.get("default_paper") {
+        options.default_paper_size = Some(PaperSize::parse(paper).map_err(|e| ConvertFailure {
+            message: e.to_string(),
+            format_label: format_label.clone(),
+            error_type: "invalid_request".to_string(),
+        })?);
+    }
+    if let Some(map) = query.get("map_paper")
+        && (map == "true" || map == "1")
+    {
+        options.map_paper_size = true;
+    }
     if let Some(landscape) = query.get("landscape")
         && (landscape == "true" || landscape == "1")
     {

@@ -163,6 +163,40 @@ fn test_parse_streaming_pristine_worksheet_uses_excels_a4_page_box() {
     }
 }
 
+/// Streaming honours `default_paper_size` for a pristine worksheet as batch
+/// parsing does.
+#[test]
+fn test_parse_streaming_pristine_worksheet_uses_the_default_paper_size() {
+    let data = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/xlsx/100-customers.xlsx"
+    ));
+    let options = ConvertOptions {
+        default_paper_size: Some(crate::config::PaperSize::Letter),
+        ..ConvertOptions::default()
+    };
+    let (chunks, _warnings) = XlsxParser
+        .parse_streaming(data, &options, 50)
+        .expect("the customer fixture should stream");
+
+    assert!(
+        !chunks.is_empty(),
+        "the populated sheet should produce chunks"
+    );
+    for chunk in &chunks {
+        for page in &chunk.pages {
+            let Page::Sheet(sheet) = page else {
+                panic!("an XLSX page should be a sheet page");
+            };
+            assert!(
+                (sheet.size.width, sheet.size.height) == (612.0, 792.0),
+                "expected Letter, got {:?}",
+                sheet.size
+            );
+        }
+    }
+}
+
 /// An empty sheet produces no row chunk, but the workbook still prints one
 /// page, and it is the sheet's own — not the compiler's A4 default.
 ///

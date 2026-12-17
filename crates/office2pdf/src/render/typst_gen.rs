@@ -1931,6 +1931,24 @@ fn generate_table_page(
         ctx,
         drawings.as_ref().map(|layer| layer.foreground.as_str()),
     );
+    // Excel's A4/Letter paper mapping: the page keeps its own layout and is
+    // shrunk onto the mapped paper once laid out (`excel_paper_map`). A sheet
+    // page sets no background otherwise, so each sheet states its own, and
+    // an unmapped one clears a mapped predecessor's.
+    if options.map_paper_size {
+        match super::excel_paper_map::mapped_paper(&size, options) {
+            Some((width, height)) => {
+                let _ = writeln!(
+                    out,
+                    "#set page(background: metadata(\"{} {} {}\"))",
+                    super::excel_paper_map::PAPER_MAP_MARKER,
+                    format_f64(width),
+                    format_f64(height),
+                );
+            }
+            None => out.push_str("#set page(background: none)\n"),
+        }
+    }
     out.push('\n');
 
     // Opposite paddings translate each laid-out page like `move` while

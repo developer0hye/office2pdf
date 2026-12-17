@@ -1,6 +1,6 @@
 use std::io::Cursor;
 
-use crate::config::ConvertOptions;
+use crate::config::{ConvertOptions, PaperSize};
 use crate::error::{ConvertError, ConvertWarning};
 use crate::ir::{
     Document, ImageData, Margins, Metadata, Page, PageSize, SheetPage, StyleSheet, Table,
@@ -395,7 +395,11 @@ fn empty_workbook_page(
     let sheet = first_printed_sheet(book, options)?;
     Some(SheetPage {
         name: sheet.get_name().to_string(),
-        size: sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name())),
+        size: sheet_page_size(
+            sheet,
+            pristine_paper_sheets.contains(sheet.get_name()),
+            application_paper(options),
+        ),
         margins: sheet_print_margins(sheet, declared_print_margins.get(sheet.get_name())),
         table: Table::default(),
         header: None,
@@ -407,16 +411,36 @@ fn empty_workbook_page(
     })
 }
 
+/// Excel's application paper, which a sheet with no print state prints on:
+/// the caller's `default_paper_size`, else A4 as on the reference machine
+/// (issue #1382). Named papers use the same whole-point boxes as a declared
+/// `paperSize` (issue #1730).
+fn application_paper(options: &ConvertOptions) -> PageSize {
+    match &options.default_paper_size {
+        None | Some(PaperSize::A4) => worksheet_paper_size(9),
+        Some(PaperSize::Letter) => worksheet_paper_size(1),
+        Some(PaperSize::Legal) => worksheet_paper_size(5),
+        Some(PaperSize::Custom { width, height }) => PageSize {
+            width: *width,
+            height: *height,
+        },
+    }
+}
+
 /// Preserve a worksheet's paper size and landscape orientation in the IR.
 ///
 /// A sheet with no paper state follows Excel's application paper, A4 on the
 /// reference machine (issue #1382), which Excel prints on the same whole-point
 /// box as a declared A4.
-fn sheet_page_size(sheet: &umya_spreadsheet::Worksheet, uses_application_paper: bool) -> PageSize {
+fn sheet_page_size(
+    sheet: &umya_spreadsheet::Worksheet,
+    uses_application_paper: bool,
+    application_paper: PageSize,
+) -> PageSize {
     let page_setup = sheet.get_page_setup();
     let paper_size_code: u32 = *page_setup.get_paper_size();
     let size: PageSize = if paper_size_code == 0 && uses_application_paper {
-        worksheet_paper_size(9)
+        application_paper
     } else {
         worksheet_paper_size(paper_size_code)
     };
@@ -1065,6 +1089,7 @@ impl XlsxParser {
                                 size: sheet_page_size(
                                     sheet,
                                     pristine_paper_sheets.contains(sheet.get_name()),
+                                    application_paper(options),
                                 ),
                                 margins: sheet_print_margins(
                                     sheet,
@@ -1211,7 +1236,11 @@ impl XlsxParser {
 
                 let mut sheet_page = SheetPage {
                     name: sheet_name.clone(),
-                    size: sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name())),
+                    size: sheet_page_size(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        application_paper(options),
+                    ),
                     margins: sheet_print_margins(
                         sheet,
                         declared_print_margins.get(sheet.get_name()),
@@ -1449,6 +1478,7 @@ impl Parser for XlsxParser {
                                 size: sheet_page_size(
                                     sheet,
                                     pristine_paper_sheets.contains(sheet.get_name()),
+                                    application_paper(options),
                                 ),
                                 margins: sheet_print_margins(
                                     sheet,
@@ -1581,7 +1611,11 @@ impl Parser for XlsxParser {
                     .then(|| (row_start..=row_end).collect());
                 let mut sheet_page = SheetPage {
                     name: sheet_name,
-                    size: sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name())),
+                    size: sheet_page_size(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        application_paper(options),
+                    ),
                     margins: sheet_print_margins(
                         sheet,
                         declared_print_margins.get(sheet.get_name()),
@@ -1701,6 +1735,7 @@ impl Parser for XlsxParser {
                         size: sheet_page_size(
                             sheet,
                             pristine_paper_sheets.contains(sheet.get_name()),
+                            application_paper(options),
                         ),
                         margins: sheet_print_margins(
                             sheet,

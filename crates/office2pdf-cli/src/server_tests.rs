@@ -324,6 +324,29 @@ fn test_convert_invalid_format_error() {
 }
 
 #[test]
+fn test_convert_rejects_an_unknown_default_paper() {
+    let (handle, port, _metrics) = start_test_server(1);
+    let addr = format!("127.0.0.1:{port}");
+
+    let boundary = "TestBoundaryPaper";
+    let multipart_body = build_multipart_body(b"not read", "prices.xlsx", boundary);
+    let content_type = format!("multipart/form-data; boundary={boundary}");
+
+    let resp = send_request(
+        &addr,
+        "POST",
+        "/convert?default_paper=b5",
+        &[("Content-Type", &content_type)],
+        &multipart_body,
+    );
+
+    assert_eq!(resp.status_code, 400);
+    assert!(resp.body_str().contains("unknown paper size"));
+
+    handle.join().unwrap();
+}
+
+#[test]
 fn test_convert_with_format_override() {
     let (handle, port, _metrics) = start_test_server(1);
     let addr = format!("127.0.0.1:{port}");

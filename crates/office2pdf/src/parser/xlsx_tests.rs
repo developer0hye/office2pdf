@@ -1106,6 +1106,81 @@ fn test_pristine_worksheet_uses_excels_a4_page_box() {
     }
 }
 
+/// Excel's application paper follows the default printer and locale, Letter
+/// on a US setup. `default_paper_size` names it, so a pristine worksheet
+/// prints on the caller's paper instead of the reference machine's A4.
+#[test]
+fn test_pristine_worksheet_uses_the_default_paper_size() {
+    let data = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/xlsx/100-customers.xlsx"
+    ));
+    for (paper, expected) in [
+        (crate::config::PaperSize::Letter, (612.0, 792.0)),
+        (crate::config::PaperSize::Legal, (612.0, 1008.0)),
+        (crate::config::PaperSize::A4, (595.0, 842.0)),
+    ] {
+        let options = ConvertOptions {
+            default_paper_size: Some(paper.clone()),
+            ..ConvertOptions::default()
+        };
+        let (doc, _warnings) = XlsxParser
+            .parse(data, &options)
+            .expect("the customer fixture should parse");
+
+        assert!(!doc.pages.is_empty(), "the populated sheet should print");
+        for page in &doc.pages {
+            let Page::Sheet(sheet) = page else {
+                panic!("an XLSX page should be a sheet page");
+            };
+            assert!(
+                (sheet.size.width, sheet.size.height) == expected,
+                "expected {paper:?} {expected:?}, got {:?}",
+                sheet.size
+            );
+        }
+    }
+}
+
+/// The default paper stands in only for the application's: a sheet that
+/// names its paper keeps it, and so does one whose initialised print state
+/// resolves to the schema default.
+#[test]
+fn test_default_paper_size_leaves_declared_paper_alone() {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.get_cell_mut("A1").set_value("Test");
+        // 9 = A4.
+        sheet.get_page_setup_mut().set_paper_size(9);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let declared_a4 = cursor.into_inner();
+    let margins_only = build_xlsx_bytes("Sheet1", &[("A1", "Test")]);
+
+    for (data, other, expected) in [
+        (
+            &declared_a4,
+            crate::config::PaperSize::Letter,
+            (595.0, 842.0),
+        ),
+        (&margins_only, crate::config::PaperSize::A4, (612.0, 792.0)),
+    ] {
+        let options = ConvertOptions {
+            default_paper_size: Some(other),
+            ..ConvertOptions::default()
+        };
+        let (doc, _warnings) = XlsxParser.parse(data, &options).unwrap();
+        let page = get_sheet_page(&doc, 0);
+        assert!(
+            (page.size.width, page.size.height) == expected,
+            "expected {expected:?}, got {:?}",
+            page.size
+        );
+    }
+}
+
 /// A sheet whose `<pageMargins>` has initialised print state but which has no
 /// `<pageSetup>` prints on the schema default, Letter (issue #717).
 ///
