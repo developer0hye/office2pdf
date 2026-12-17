@@ -94,7 +94,8 @@ struct Cli {
 
     /// Collapse runs of XLSX columns that are empty on every row and at
     /// least a page wide, so far-off content moves next to the rest (not on a
-    /// sheet printing its headings). Excel prints them.
+    /// sheet printing its headings). Narrower gaps, such as spacer columns,
+    /// are kept. Excel prints them.
     #[arg(long)]
     skip_empty_columns: bool,
 

@@ -112,7 +112,8 @@ skip_empty_pages: boolean,
 /**
  * Before an XLSX sheet is paginated, collapse each run of columns that
  * is empty on every row of the sheet and at least one printable width
- * wide, so content far to the right moves next to the rest. Empty means
+ * wide, so content far to the right moves next to the rest. Narrower
+ * gaps, such as spacer columns, are kept. Empty means
  * nothing could paint there: no value, fill, border, table-style or
  * conditional paint, sparkline, merge, spilled text or drawing. A sheet
  * that prints its row and column headings keeps every column. Excel
