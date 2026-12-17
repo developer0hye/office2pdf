@@ -162,7 +162,14 @@ fn test_narrow_sheet_stays_single_page() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1);
 }
 
@@ -178,7 +185,14 @@ fn test_wide_sheet_splits_into_column_groups() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 3);
     assert_eq!(pages[0].table.column_widths.len(), 2);
     assert_eq!(pages[1].table.column_widths.len(), 2);
@@ -206,7 +220,14 @@ fn test_merge_straddling_boundary_truncates_and_blanks_continuation() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
 
     let first_row = &pages[0].table.rows[0];
@@ -241,7 +262,14 @@ fn test_merge_spill_width_is_clamped_to_the_column_group() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
 
     // Page 1 keeps two of the four merged columns, so the line may run 300pt.
@@ -267,7 +295,14 @@ fn test_unmerged_spill_width_is_clamped_to_the_remaining_group_width() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
 
     // The cell sits at the group's left edge, so 300pt of the group remain.
@@ -294,7 +329,14 @@ fn test_spill_crossing_the_group_boundary_continues_on_the_next_page_column() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
 
     let first_page_cell = &pages[0].table.rows[0].cells[1];
@@ -339,7 +381,14 @@ fn test_spill_ending_before_the_group_boundary_leaves_the_next_page_column_blank
             },
         ],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     let next_page_cell = &pages[1].table.rows[0].cells[0];
     assert_eq!(cell_text(next_page_cell), "");
@@ -366,7 +415,14 @@ fn test_spill_spanning_three_page_columns_continues_on_each() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 3);
 
     assert_eq!(pages[0].table.rows[0].cells[0].spill_width, Some(300.0));
@@ -400,7 +456,14 @@ fn test_a_populated_cell_on_the_next_page_column_is_never_overwritten_by_a_conti
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     let kept = &pages[1].table.rows[0].cells[0];
     assert_eq!(cell_text(kept), "C");
@@ -448,7 +511,14 @@ fn test_a_chart_crossing_the_page_column_boundary_continues_on_the_next_page_col
     let mut page = two_page_column_sheet();
     // 200..400pt straddles the 300pt boundary.
     page.charts = vec![placed_chart(200.0, 200.0)];
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
 
     // Excel clips the chart at the printed sheet edge of the first tile and
@@ -488,7 +558,14 @@ fn test_a_chart_inside_one_page_column_prints_only_there() {
     // 0..200pt lies wholly inside the first tile; 350..450pt wholly inside
     // the second.
     page.charts = vec![placed_chart(0.0, 200.0), placed_chart(350.0, 100.0)];
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
 
     let first: Vec<crate::ir::SheetChartPlacement> = chart_placements(&pages[0]);
@@ -514,7 +591,14 @@ fn test_a_chart_inside_one_page_column_prints_only_there() {
 fn test_a_chart_ending_exactly_at_the_boundary_does_not_continue() {
     let mut page = two_page_column_sheet();
     page.charts = vec![placed_chart(100.0, 200.0)];
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     assert_eq!(pages[0].charts.len(), 1);
     assert!(
@@ -535,7 +619,14 @@ fn test_an_unsplit_sheet_leaves_its_chart_unclipped() {
         }],
     );
     page.charts = vec![placed_chart(50.0, 100.0)];
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1);
     let placements: Vec<crate::ir::SheetChartPlacement> = chart_placements(&pages[0]);
     assert_eq!(placements[0].x_offset_pt, 50.0);
@@ -550,7 +641,14 @@ fn test_a_continued_chart_starts_after_the_repeated_title_columns() {
     let mut page = two_page_column_sheet();
     page.charts = vec![placed_chart(200.0, 200.0)];
     // Column A repeats on the overflow page-column, in front of column B.
-    let pages = split_sheet_page_by_width(page, Some((0, 1)), SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        Some((0, 1)),
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     assert_eq!(pages[1].table.column_widths, vec![300.0, 300.0]);
 
@@ -581,7 +679,14 @@ fn test_a_last_page_column_carrying_only_a_chart_continuation_is_printed() {
         }],
     );
     page.charts = vec![placed_chart(200.0, 200.0)];
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(
         pages.len(),
         2,
@@ -604,7 +709,14 @@ fn test_pathologically_wide_sheet_is_capped() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 12);
     let total_columns: usize = pages.iter().map(|p| p.table.column_widths.len()).sum();
     assert_eq!(total_columns, 100);
@@ -624,7 +736,14 @@ fn test_fit_to_width_scales_columns_onto_one_page() {
             height: Some(20.0),
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1);
     assert_eq!(pages[0].table.column_widths, vec![200.0, 200.0]);
     assert_eq!(pages[0].table.rows[0].height, Some(10.0));
@@ -657,7 +776,14 @@ fn test_fit_to_width_scales_an_anchored_chart_with_the_grid() {
         chart: bar_chart(),
     }];
 
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     let placement = pages[0].charts[0]
         .placement
@@ -700,7 +826,14 @@ fn test_fit_to_width_records_the_print_scale_on_an_anchored_chart() {
         chart: bar_chart(),
     }];
 
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     let placement = pages[0].charts[0]
         .placement
@@ -735,7 +868,14 @@ fn test_fit_to_width_scales_an_anchored_picture_with_the_grid() {
     picture.image.height = Some(200.0);
     page.images = vec![picture];
 
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     let picture = &pages[0].images[0];
     assert_eq!(picture.x_offset_pt, 50.0);
@@ -794,7 +934,14 @@ fn test_fit_to_width_scales_an_anchored_line_shape_with_the_grid() {
         },
     }];
 
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     let line = &pages[0].shapes[0];
     assert_eq!(line.x_offset_pt, 50.0);
@@ -828,7 +975,14 @@ fn test_fit_to_width_truncates_scale_to_whole_percent() {
         paragraph.runs[0].style.font_size = Some(10.0);
     }
     let page = make_page(vec![530.0], vec![row]);
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1);
     assert_eq!(pages[0].table.column_widths, vec![397.5]);
     let Block::Paragraph(paragraph) = &pages[0].table.rows[0].cells[0].content[0] else {
@@ -849,7 +1003,14 @@ fn test_fit_to_width_does_not_upscale_a_sheet_that_already_fits() {
             height: Some(20.0),
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1);
     assert_eq!(pages[0].table.column_widths, vec![100.0, 100.0]);
     assert_eq!(pages[0].table.rows[0].height, Some(20.0));
@@ -868,7 +1029,14 @@ fn test_fit_to_width_two_pages_scales_then_splits() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(2), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(2),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     assert_eq!(pages[0].table.column_widths, vec![200.0, 200.0]);
     assert_eq!(pages[1].table.column_widths, vec![200.0, 200.0]);
@@ -894,7 +1062,14 @@ fn test_fit_to_height_scales_rows_onto_one_page() {
         sheet_height_pt: 1400.0,
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(page, None, fit, true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1);
     assert_eq!(pages[0].table.rows[0].height, Some(10.0));
     assert_eq!(pages[0].table.column_widths, vec![50.0, 50.0]);
@@ -927,7 +1102,9 @@ fn test_fit_to_page_takes_the_tighter_of_the_two_bounds() {
         None,
         tighter_in_rows,
         true,
-    );
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.column_widths, vec![100.0, 100.0]);
     assert_eq!(pages[0].table.rows[0].height, Some(10.0));
 
@@ -952,7 +1129,9 @@ fn test_fit_to_page_takes_the_tighter_of_the_two_bounds() {
         None,
         tighter_in_columns,
         true,
-    );
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.column_widths, vec![200.0, 200.0]);
     assert_eq!(pages[0].table.rows[0].height, Some(10.0));
 }
@@ -978,7 +1157,14 @@ fn test_an_unbounded_fit_to_height_leaves_the_rows_alone() {
         sheet_height_pt: 1400.0,
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(page, None, unbounded, true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        unbounded,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.rows[0].height, Some(20.0));
     assert_eq!(pages[0].table.column_widths, vec![100.0, 100.0]);
 }
@@ -1002,7 +1188,14 @@ fn test_fit_to_height_truncates_scale_to_whole_percent() {
         sheet_height_pt: 900.0,
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(page, None, fit, true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.rows[0].height, Some(77.0));
 }
 
@@ -1024,7 +1217,14 @@ fn test_fit_to_height_counts_the_pages_it_is_given() {
         sheet_height_pt: 1400.0,
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(page, None, fit, true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.rows[0].height, Some(40.0));
 }
 
@@ -1045,7 +1245,14 @@ fn test_fit_to_height_does_not_upscale_a_short_sheet() {
         sheet_height_pt: 20.0,
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(page, None, fit, true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.rows[0].height, Some(20.0));
 }
 
@@ -1070,7 +1277,14 @@ fn test_fit_to_width_scales_cell_padding() {
             height: Some(20.0),
         }],
     );
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     let padding = pages[0].table.rows[0].cells[0]
         .padding
         .expect("padding survives the fit");
@@ -1105,7 +1319,14 @@ fn test_width_split_repeats_the_heading_gutter_and_keeps_the_flag() {
     );
     page.table.prints_headings = true;
 
-    let pages = split_sheet_page_by_width(page, Some((0, 1)), SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        Some((0, 1)),
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     for split_page in &pages {
         assert!(
@@ -1136,7 +1357,14 @@ fn test_first_group_packs_against_the_full_printable_width() {
             height: None,
         }],
     );
-    let pages = split_sheet_page_by_width(page, Some((0, 1)), SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        Some((0, 1)),
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     // 23+180+190 = 393 <= 400 fits page 1; the 200pt column overflows to
     // page 2 behind the repeated 23pt title column.
     assert_eq!(pages.len(), 2);
@@ -1211,7 +1439,14 @@ fn a_scaled_sheet_scales_its_footer_with_it() {
             inline_box: None,
         },
     ]));
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     assert_eq!(pages.len(), 1);
     // 400 + 400 onto a 400pt printable width: scale 0.5.
@@ -1257,7 +1492,14 @@ fn a_scaled_sheet_that_opts_out_leaves_its_footer_coordinate_box_alone() {
         inline_box: None,
     }]));
 
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), false);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        false,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     assert_eq!(pages.len(), 1);
     assert_eq!(
@@ -1293,7 +1535,14 @@ fn an_unscaled_sheet_leaves_its_footer_alone() {
         footnote: None,
         inline_box: None,
     }]));
-    let pages = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     assert_eq!(footer_run_sizes(&pages[0]), vec![Some(8.0)]);
 }
@@ -1337,7 +1586,7 @@ fn a_drawing_past_the_printable_edge_adds_a_page_column() {
     page.images.push(sheet_image(10.0, 100.0));
     page.images.push(sheet_image(350.0, 100.0));
 
-    let pages = split_drawing_only_page(page);
+    let pages = split_drawing_only_page(page, Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS)).pages;
     assert_eq!(pages.len(), 2);
 
     assert_eq!(pages[0].images.len(), 2);
@@ -1358,7 +1607,7 @@ fn a_chart_crossing_a_drawing_only_page_column_continues_on_the_next() {
     page.images.push(sheet_image(350.0, 100.0));
     // 350..450pt crosses the 400pt printable edge.
     page.charts = vec![placed_chart(350.0, 100.0)];
-    let pages = split_drawing_only_page(page);
+    let pages = split_drawing_only_page(page, Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS)).pages;
     assert_eq!(pages.len(), 2);
 
     let first: Vec<crate::ir::SheetChartPlacement> = chart_placements(&pages[0]);
@@ -1386,7 +1635,7 @@ fn drawings_inside_the_printable_width_keep_one_page() {
     let mut page = make_page(Vec::new(), Vec::new());
     page.images.push(sheet_image(10.0, 100.0));
 
-    let pages = split_drawing_only_page(page);
+    let pages = split_drawing_only_page(page, Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS)).pages;
     assert_eq!(pages.len(), 1);
     assert_eq!(
         pages[0].images[0].clip_width_pt, None,
@@ -1429,7 +1678,14 @@ fn test_last_page_column_drops_its_trailing_rows_with_no_ink() {
             row_with_first_cell("Short", None, 4),
         ],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     assert_eq!(
         pages[0].table.rows.len(),
@@ -1495,7 +1751,14 @@ fn test_trailing_strip_rows_with_a_fill_or_border_are_ink() {
                 last_row,
             ],
         );
-        let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+        let pages = split_sheet_page_by_width(
+            page,
+            None,
+            SheetFit::default(),
+            true,
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
         assert_eq!(pages.len(), 2);
         assert_eq!(
             pages[1].table.rows.len(),
@@ -1525,7 +1788,14 @@ fn test_a_page_column_before_the_last_keeps_its_trailing_rows() {
             row_with_first_cell("Short", None, 6),
         ],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 3);
     assert_eq!(pages[0].table.rows.len(), 4);
     assert_eq!(
@@ -1555,7 +1825,14 @@ fn test_printed_gridlines_keep_the_trailing_strip_rows() {
         );
         page.table.prints_gridlines = gridlines;
         page.table.prints_headings = headings;
-        let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+        let pages = split_sheet_page_by_width(
+            page,
+            None,
+            SheetFit::default(),
+            true,
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
         assert_eq!(pages.len(), 2);
         assert_eq!(
             pages[1].table.rows.len(),
@@ -1577,7 +1854,14 @@ fn test_a_last_page_column_without_ink_is_not_emitted() {
             row_with_first_cell("Short", None, 4),
         ],
     );
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 1, "only the inked page-column prints");
     assert_eq!(pages[0].table.column_widths.len(), 2);
 }
@@ -1620,7 +1904,14 @@ fn test_a_line_ending_before_the_boundary_is_not_ink_despite_its_reach() {
     let mut page = page;
     // Printable width 150pt: columns 0-1 print first, column 2 on the strip.
     page.size.width = 250.0;
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages.len(), 2);
     let continued = &pages[1].table.rows[0].cells[0];
     assert_eq!(cell_text(continued), "Corporate Data Orchestrator");
@@ -1648,7 +1939,14 @@ fn test_a_line_ending_before_the_boundary_is_not_ink_despite_its_reach() {
         }],
     );
     page.size.width = 250.0;
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(
         pages.len(),
         2,
@@ -1716,7 +2014,14 @@ fn test_a_measured_line_is_continued_only_past_the_boundary() {
     ];
     let mut page = make_page(vec![75.0, 75.0, 75.0], rows);
     page.size.width = 250.0;
-    let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        page,
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     assert_eq!(pages.len(), 2);
     let tails: Vec<String> = pages[1]
@@ -1765,7 +2070,14 @@ fn test_the_measured_boundary_moves_with_the_page_column() {
             page.size.width = 100.0 + boundary_pt;
             page
         };
-        let pages = split_sheet_page_by_width(page, None, SheetFit::default(), true);
+        let pages = split_sheet_page_by_width(
+            page,
+            None,
+            SheetFit::default(),
+            true,
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
         if continues {
             assert_eq!(
                 cell_text(&pages[1].table.rows[0].cells[0]),
@@ -1822,7 +2134,14 @@ fn test_explicit_print_percentage_scales_the_whole_sheet() {
             print_percentage: Some(percentage),
             ..SheetFit::default()
         };
-        let pages = split_sheet_page_by_width(print_scale_page(), None, fit, true);
+        let pages = split_sheet_page_by_width(
+            print_scale_page(),
+            None,
+            fit,
+            true,
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
         assert_eq!(pages.len(), 1, "{percentage}% still prints one page");
         assert_eq!(
             pages[0].table.column_widths,
@@ -1869,7 +2188,14 @@ fn test_explicit_print_percentage_scales_table_default_cell_padding() {
             ..SheetFit::default()
         };
 
-        let pages: Vec<SheetPage> = split_sheet_page_by_width(page, None, fit, true);
+        let pages: Vec<SheetPage> = split_sheet_page_by_width(
+            page,
+            None,
+            fit,
+            true,
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
 
         assert_eq!(pages.len(), 1, "{percentage}% still prints one page");
         assert_eq!(
@@ -1906,7 +2232,14 @@ fn test_fit_to_page_scales_table_default_cell_padding() {
         left: 8.0,
     });
 
-    let pages: Vec<SheetPage> = split_sheet_page_by_width(page, None, fit_to_width(1), true);
+    let pages: Vec<SheetPage> = split_sheet_page_by_width(
+        page,
+        None,
+        fit_to_width(1),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
 
     assert_eq!(pages.len(), 1, "the scaled columns fit one page");
     assert_eq!(pages[0].table.print_scale, Some(0.66));
@@ -1930,7 +2263,14 @@ fn test_an_explicit_print_percentage_above_one_hundred_enlarges_the_sheet() {
         print_percentage: Some(150),
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(print_scale_page(), None, fit, true);
+    let pages = split_sheet_page_by_width(
+        print_scale_page(),
+        None,
+        fit,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.rows[0].height, Some(30.0));
     assert_eq!(pages[0].table.print_scale, Some(1.5));
     // 300pt of columns no longer fits the 400pt printable width in one strip
@@ -1960,7 +2300,14 @@ fn test_fit_to_page_overrides_an_explicit_print_percentage() {
         sheet_height_pt: 1400.0,
         ..SheetFit::default()
     };
-    let pages = split_sheet_page_by_width(print_scale_page(), None, fit, true);
+    let pages = split_sheet_page_by_width(
+        print_scale_page(),
+        None,
+        fit,
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.rows[0].height, Some(10.0));
     assert_eq!(pages[0].table.column_widths, vec![50.0, 50.0]);
     assert_eq!(pages[0].table.print_scale, Some(0.5));
@@ -1971,7 +2318,14 @@ fn test_fit_to_page_overrides_an_explicit_print_percentage() {
 /// rules that read the factor treat its presence as "this sheet was scaled".
 #[test]
 fn test_an_unscaled_sheet_records_no_print_scale() {
-    let pages = split_sheet_page_by_width(print_scale_page(), None, SheetFit::default(), true);
+    let pages = split_sheet_page_by_width(
+        print_scale_page(),
+        None,
+        SheetFit::default(),
+        true,
+        Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+    )
+    .pages;
     assert_eq!(pages[0].table.print_scale, None);
     assert_eq!(pages[0].table.column_widths, vec![100.0, 100.0]);
     assert_eq!(pages[0].table.rows[0].height, Some(20.0));
@@ -2000,7 +2354,14 @@ fn test_explicit_print_percentage_obeys_scale_with_doc() {
             print_percentage: Some(85),
             ..SheetFit::default()
         };
-        let pages = split_sheet_page_by_width(page, None, fit, scales_with_doc);
+        let pages = split_sheet_page_by_width(
+            page,
+            None,
+            fit,
+            scales_with_doc,
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
         assert_eq!(footer_run_sizes(&pages[0]), vec![expected_size]);
         assert_eq!(
             pages[0]
@@ -2054,7 +2415,9 @@ fn test_fit_to_page_does_not_shrink_below_ten_percent() {
             None,
             fit,
             true,
-        );
+            Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS),
+        )
+        .pages;
         let scale: f64 = pages[0]
             .table
             .print_scale
@@ -2081,4 +2444,159 @@ fn test_fit_to_page_does_not_shrink_below_ten_percent() {
             "{case}: expected {expected_width}pt of columns, got {printed_width}pt"
         );
     }
+}
+
+// ----- Page-column cap (issue #2520) -----
+
+/// Twenty 150pt columns on a 400pt printable width: ten page-columns of two.
+fn twenty_column_page() -> SheetPage {
+    let labels: Vec<String> = (1..=20).map(|n| format!("C{n}")).collect();
+    make_page(
+        vec![150.0; 20],
+        vec![TableRow {
+            cant_split: false,
+            minimum_height: None,
+            cells: labels.iter().map(|label| cell(label)).collect(),
+            height: None,
+        }],
+    )
+}
+
+#[test]
+fn a_sheet_past_the_page_column_cap_keeps_the_rest_on_its_last_page() {
+    let split = split_sheet_page_by_width(
+        twenty_column_page(),
+        None,
+        SheetFit::default(),
+        true,
+        Some(4),
+    );
+    assert_eq!(split.pages.len(), 4);
+    assert_eq!(split.clipped_page_columns, 6);
+    // Columns 7-20 stay on the fourth page-column, clipped at its edge.
+    let last = &split.pages[3];
+    assert_eq!(last.table.column_widths.len(), 14);
+    assert_eq!(cell_text(&last.table.rows[0].cells[0]), "C7");
+}
+
+#[test]
+fn without_a_page_column_cap_every_column_prints() {
+    let split =
+        split_sheet_page_by_width(twenty_column_page(), None, SheetFit::default(), true, None);
+    assert_eq!(split.pages.len(), 10);
+    assert_eq!(split.clipped_page_columns, 0);
+    let last = &split.pages[9];
+    assert_eq!(last.table.column_widths, vec![150.0, 150.0]);
+    assert_eq!(cell_text(&last.table.rows[0].cells[1]), "C20");
+}
+
+#[test]
+fn a_sheet_within_the_page_column_cap_is_not_clipped() {
+    let split = split_sheet_page_by_width(
+        twenty_column_page(),
+        None,
+        SheetFit::default(),
+        true,
+        Some(10),
+    );
+    assert_eq!(split.pages.len(), 10);
+    assert_eq!(split.clipped_page_columns, 0);
+}
+
+#[test]
+fn a_page_column_cap_below_one_still_prints_the_first_page_column() {
+    let split = split_sheet_page_by_width(
+        twenty_column_page(),
+        None,
+        SheetFit::default(),
+        true,
+        Some(0),
+    );
+    assert_eq!(split.pages.len(), 1);
+    assert_eq!(split.clipped_page_columns, 9);
+}
+
+#[test]
+fn a_drawing_only_sheet_follows_the_page_column_cap() {
+    // An image reaching 3100pt needs eight 400pt page-columns.
+    let mut page = make_page(Vec::new(), Vec::new());
+    page.images.push(sheet_image(3000.0, 100.0));
+
+    let capped = split_drawing_only_page(page.clone(), Some(3));
+    assert_eq!(capped.pages.len(), 3);
+    assert_eq!(capped.clipped_page_columns, 5);
+
+    let uncapped = split_drawing_only_page(page, None);
+    assert_eq!(uncapped.pages.len(), 8);
+    assert_eq!(uncapped.clipped_page_columns, 0);
+    assert_eq!(uncapped.pages[7].images.len(), 1);
+}
+
+#[test]
+fn clipped_page_columns_warn_once_per_sheet() {
+    let mut warnings: Vec<ConvertWarning> = Vec::new();
+    // Streaming and row breaks split one sheet several times; it still warns once.
+    for _ in 0..2 {
+        let split = split_sheet_page_by_width(
+            twenty_column_page(),
+            None,
+            SheetFit::default(),
+            true,
+            Some(4),
+        );
+        let pages = split.into_pages(&mut warnings);
+        assert_eq!(pages.len(), 4);
+    }
+    assert_eq!(warnings.len(), 1);
+    match &warnings[0] {
+        ConvertWarning::PartialElement {
+            format,
+            element,
+            detail,
+        } => {
+            assert_eq!(format, "XLSX");
+            assert!(element.contains("Sheet1"), "{element}");
+            assert!(detail.contains("needs 10 page-columns"), "{detail}");
+            assert!(detail.contains("page-column 4"), "{detail}");
+        }
+        other => panic!("unexpected warning {other:?}"),
+    }
+}
+
+#[test]
+fn blank_columns_past_the_page_column_cap_are_not_clipped() {
+    // A print area running past the last inked column: only C1-C8 hold text,
+    // so page-columns 5-10 (C9-C20) are blank and lose nothing.
+    let cells: Vec<TableCell> = (1..=20)
+        .map(|n| {
+            if n <= 8 {
+                cell(&format!("C{n}"))
+            } else {
+                TableCell::default()
+            }
+        })
+        .collect();
+    let page = make_page(
+        vec![150.0; 20],
+        vec![TableRow {
+            cant_split: false,
+            minimum_height: None,
+            cells,
+            height: None,
+        }],
+    );
+    let mut warnings: Vec<ConvertWarning> = Vec::new();
+    let split = split_sheet_page_by_width(page, None, SheetFit::default(), true, Some(4));
+    assert_eq!(split.clipped_page_columns, 0);
+    assert_eq!(split.into_pages(&mut warnings).len(), 4);
+    assert!(warnings.is_empty(), "{warnings:?}");
+}
+
+#[test]
+fn a_sheet_that_fits_the_cap_does_not_warn() {
+    let mut warnings: Vec<ConvertWarning> = Vec::new();
+    let split =
+        split_sheet_page_by_width(twenty_column_page(), None, SheetFit::default(), true, None);
+    split.into_pages(&mut warnings);
+    assert!(warnings.is_empty());
 }

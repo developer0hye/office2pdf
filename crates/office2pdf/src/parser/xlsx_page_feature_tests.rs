@@ -1806,3 +1806,81 @@ mod scaled_sheet_pagination {
         assert_prints_every_row_once("fit 1x1, 1000 rows", rows, &pages);
     }
 }
+
+// ----- Page-column cap (issue #2520) -----
+
+/// One row across `columns` columns, each wide enough to print on its own
+/// page: a sheet `columns` pages wide.
+fn build_xlsx_one_column_per_page(columns: u32) -> Vec<u8> {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.set_name("Wide");
+        for column in 1..=columns {
+            sheet
+                .get_cell_mut((column, 1))
+                .set_value(format!("Column{column}"));
+            let letter = umya_spreadsheet::helper::coordinate::string_from_column_index(&column);
+            sheet.get_column_dimension_mut(&letter).set_width(60.0);
+        }
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+fn last_page_texts(doc: &Document) -> Vec<String> {
+    let page = get_sheet_page(doc, doc.pages.len() - 1);
+    page.table.rows[0].cells.iter().map(cell_text).collect()
+}
+
+#[test]
+fn test_a_sheet_wider_than_the_default_cap_clips_and_warns() {
+    let data = build_xlsx_one_column_per_page(14);
+    let (doc, warnings) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    assert_eq!(doc.pages.len(), crate::config::DEFAULT_MAX_PAGE_COLUMNS);
+    // Columns 12-14 share the last page-column, clipped at its edge.
+    assert_eq!(
+        last_page_texts(&doc),
+        vec!["Column12", "Column13", "Column14"]
+    );
+    let clipped: Vec<&ConvertWarning> = warnings
+        .iter()
+        .filter(|warning| {
+            matches!(warning, ConvertWarning::PartialElement { element, .. } if element.contains("Wide"))
+        })
+        .collect();
+    assert_eq!(clipped.len(), 1, "{warnings:?}");
+}
+
+#[test]
+fn test_max_page_columns_zero_prints_every_column() {
+    let data = build_xlsx_one_column_per_page(14);
+    let options = ConvertOptions {
+        max_page_columns: Some(0),
+        ..ConvertOptions::default()
+    };
+    let (doc, warnings) = XlsxParser.parse(&data, &options).unwrap();
+
+    assert_eq!(doc.pages.len(), 14);
+    assert_eq!(last_page_texts(&doc), vec!["Column14"]);
+    assert!(
+        !warnings
+            .iter()
+            .any(|warning| matches!(warning, ConvertWarning::PartialElement { .. })),
+        "{warnings:?}"
+    );
+}
+
+#[test]
+fn test_max_page_columns_sets_the_cap() {
+    let data = build_xlsx_one_column_per_page(14);
+    let options = ConvertOptions {
+        max_page_columns: Some(13),
+        ..ConvertOptions::default()
+    };
+    let (doc, _warnings) = XlsxParser.parse(&data, &options).unwrap();
+    assert_eq!(doc.pages.len(), 13);
+    assert_eq!(last_page_texts(&doc), vec!["Column13", "Column14"]);
+}
