@@ -3224,3 +3224,33 @@ fn page_fills_lose_one_sheet_point_on_the_top_and_left_grid_edges() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+/// A zero-width column (collapsed by `skip_empty_columns`, issue #2524)
+/// rules nothing: its neighbours rule the seam, so the gridlines are those of
+/// the same grid without it.
+#[test]
+fn test_printed_gridlines_skip_zero_width_columns() {
+    let rule_count = |widths: Vec<f64>| {
+        let cells = |row: usize| {
+            widths
+                .iter()
+                .enumerate()
+                .map(|(col, _)| plain_text_cell(&format!("{col}{row}")))
+                .collect::<Vec<_>>()
+        };
+        let table = gridline_table(
+            vec![fixed_row(cells(1)), fixed_row(cells(2))],
+            widths.clone(),
+        );
+        let doc = make_doc(vec![make_flow_page(vec![Block::Table(table)])]);
+        generate_typst(&doc)
+            .unwrap()
+            .source
+            .matches("stroke: 1pt + rgb(0, 0, 0)")
+            .count()
+    };
+    assert_eq!(
+        rule_count(vec![100.0, 0.0, 0.0, 0.0, 100.0]),
+        rule_count(vec![100.0, 100.0])
+    );
+}

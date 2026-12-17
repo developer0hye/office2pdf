@@ -1884,3 +1884,239 @@ fn test_max_page_columns_sets_the_cap() {
     assert_eq!(doc.pages.len(), 13);
     assert_eq!(last_page_texts(&doc), vec!["Column13", "Column14"]);
 }
+
+// ----- Empty column runs (issue #2524) -----
+
+/// `A1` and `AZ1` hold text; `edit` adds to the sheet before it is written.
+fn build_far_cell_xlsx(edit: impl FnOnce(&mut umya_spreadsheet::Worksheet)) -> Vec<u8> {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.get_cell_mut("A1").set_value("Left");
+        sheet.get_cell_mut("AZ1").set_value("Far");
+        edit(sheet);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+/// The workbook with one zip part rewritten.
+fn rewrite_part(data: &[u8], part: &str, edit: impl Fn(String) -> String) -> Vec<u8> {
+    let mut archive = zip::ZipArchive::new(Cursor::new(data)).unwrap();
+    let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index).unwrap();
+        let name = entry.name().unwrap().into_owned();
+        let mut bytes = Vec::new();
+        std::io::Read::read_to_end(&mut entry, &mut bytes).unwrap();
+        if name == part {
+            bytes = edit(String::from_utf8(bytes).unwrap()).into_bytes();
+        }
+        out.start_file(name, zip::write::SimpleFileOptions::default())
+            .unwrap();
+        std::io::Write::write_all(&mut out, &bytes).unwrap();
+    }
+    out.finish().unwrap().into_inner()
+}
+
+fn skipping_empty_columns() -> ConvertOptions {
+    ConvertOptions {
+        skip_empty_columns: true,
+        ..ConvertOptions::default()
+    }
+}
+
+/// Printed widths of the sheet's columns, across its page-columns.
+fn printed_widths(doc: &Document) -> Vec<f64> {
+    (0..doc.pages.len())
+        .flat_map(|index| get_sheet_page(doc, index).table.column_widths.clone())
+        .collect()
+}
+
+#[test]
+fn test_an_empty_run_of_columns_wider_than_a_page_collapses() {
+    let data = build_far_cell_xlsx(|_| {});
+    let (default_doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert!(default_doc.pages.len() > 1, "A1 and AZ1 span page-columns");
+
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    let page = get_sheet_page(&doc, 0);
+    let widths = &page.table.column_widths;
+    assert_eq!(widths.len(), 52, "A:AZ still print, B:AY at zero width");
+    assert!(widths[0] > 0.0 && widths[51] > 0.0);
+    assert!(
+        widths[1..51].iter().all(|width| *width == 0.0),
+        "{widths:?}"
+    );
+    let texts: Vec<String> = page.table.rows[0].cells.iter().map(cell_text).collect();
+    assert_eq!(texts.first().map(String::as_str), Some("Left"));
+    assert_eq!(texts.last().map(String::as_str), Some("Far"));
+}
+
+#[test]
+fn test_skip_empty_columns_is_off_by_default() {
+    let data = build_far_cell_xlsx(|_| {});
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert!(printed_widths(&doc).iter().all(|width| *width > 0.0));
+}
+
+#[test]
+fn test_a_gap_narrower_than_a_page_is_kept() {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.get_cell_mut("A1").set_value("Left");
+        sheet.get_cell_mut("E1").set_value("Near");
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let (doc, _) = XlsxParser
+        .parse(&cursor.into_inner(), &skipping_empty_columns())
+        .unwrap();
+    assert!(printed_widths(&doc).iter().all(|width| *width > 0.0));
+}
+
+#[test]
+fn test_a_filled_cell_keeps_its_column_and_splits_the_run() {
+    let data = build_far_cell_xlsx(|sheet| {
+        sheet.get_style_mut("P5").set_background_color("FFFFFF00");
+    });
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    let widths = printed_widths(&doc);
+    // A, P and AZ print; B:O and Q:AY are each wider than a page.
+    let printed: Vec<usize> = (0..widths.len()).filter(|i| widths[*i] > 0.0).collect();
+    assert_eq!(printed, vec![0, 15, 51], "{widths:?}");
+}
+
+#[test]
+fn test_text_spilling_into_a_run_keeps_the_columns_it_reaches() {
+    let data = build_far_cell_xlsx(|sheet| {
+        sheet
+            .get_cell_mut("A1")
+            .set_value("Left, with a line long enough to spill over several empty columns");
+    });
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    let widths = printed_widths(&doc);
+    assert!(widths[1] > 0.0 && widths[2] > 0.0, "{widths:?}");
+    assert!(widths[40] == 0.0, "{widths:?}");
+}
+
+#[test]
+fn test_a_merge_across_the_gap_keeps_its_columns() {
+    let data = build_far_cell_xlsx(|sheet| {
+        sheet.add_merge_cells("B3:AY3");
+    });
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    assert!(printed_widths(&doc).iter().all(|width| *width > 0.0));
+}
+
+#[test]
+fn test_a_sheet_printing_headings_keeps_every_column() {
+    let data = rewrite_part(
+        &build_far_cell_xlsx(|_| {}),
+        "xl/worksheets/sheet1.xml",
+        |xml| {
+            xml.replace(
+                "<pageMargins",
+                r#"<printOptions headings="1"/><pageMargins"#,
+            )
+        },
+    );
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    assert!(doc.pages.len() > 1);
+}
+
+#[test]
+fn test_a_picture_right_of_a_collapsed_run_moves_with_its_columns() {
+    // The spliced picture spans C:E (zero-based columns 2 to 5); move it to
+    // BI:BK, past the far cell, so the B:AY run lies to its left.
+    let base = super::splice_picture_drawing(&build_far_cell_xlsx(|_| {}), &super::one_pixel_png());
+    let data = rewrite_part(&base, "xl/drawings/drawing1.xml", |xml| {
+        xml.replace("<xdr:col>2</xdr:col>", "<xdr:col>60</xdr:col>")
+            .replace("<xdr:col>5</xdr:col>", "<xdr:col>63</xdr:col>")
+    });
+    let picture_x = |options: &ConvertOptions| -> f64 {
+        let (doc, _) = XlsxParser.parse(&data, options).unwrap();
+        let page = get_sheet_page(&doc, 0);
+        page.images
+            .first()
+            .expect("the picture is placed")
+            .x_offset_pt
+    };
+    let collapsed_width: f64 = {
+        let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        printed_widths(&doc)[1..51].iter().sum()
+    };
+    let moved: f64 = picture_x(&ConvertOptions::default()) - picture_x(&skipping_empty_columns());
+    assert!(
+        (moved - collapsed_width).abs() < 0.01,
+        "moved {moved}pt for {collapsed_width}pt collapsed"
+    );
+}
+
+#[test]
+fn test_a_picture_over_the_gap_keeps_the_columns_under_it() {
+    // The spliced picture spans C:E, inside the B:AY gap.
+    let data = super::splice_picture_drawing(&build_far_cell_xlsx(|_| {}), &super::one_pixel_png());
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    let widths = printed_widths(&doc);
+    assert!(
+        widths[2] > 0.0 && widths[3] > 0.0 && widths[4] > 0.0 && widths[5] > 0.0,
+        "{widths:?}"
+    );
+}
+
+/// Rich text is priced run by run: a large run spills much further than the
+/// cell's own font size suggests, and the columns it reaches stay.
+#[test]
+fn test_rich_text_spill_keeps_the_columns_its_large_run_reaches() {
+    let data = build_far_cell_xlsx(|sheet| {
+        let mut rich = umya_spreadsheet::RichText::default();
+        let mut small = umya_spreadsheet::TextElement::default();
+        small.set_text("a ");
+        rich.add_rich_text_elements(small);
+        let mut large = umya_spreadsheet::TextElement::default();
+        large.set_text("LARGE RICH RUN");
+        large.get_run_properties_mut().set_size(48.0);
+        rich.add_rich_text_elements(large);
+        sheet
+            .get_cell_mut("A1")
+            .get_cell_value_mut()
+            .set_rich_text(rich);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+    let widths = printed_widths(&doc);
+    // The 48pt run is several hundred points wide: well past B:D, which the
+    // cell's 11pt size alone would cover.
+    assert!(widths[1..8].iter().all(|width| *width > 0.0), "{widths:?}");
+}
+
+/// A sheet printing at 50% fits twice the columns on a page, so a gap needs
+/// twice the width before it is a blank page's worth.
+#[test]
+fn test_a_print_percentage_scales_the_collapse_threshold() {
+    let build = |scale: Option<u32>| {
+        let mut book = umya_spreadsheet::new_file();
+        {
+            let sheet = book.get_sheet_mut(&0).unwrap();
+            sheet.get_cell_mut("A1").set_value("Left");
+            // B:M, twelve default columns: wider than a Letter page's
+            // printable width at 100%, narrower than two.
+            sheet.get_cell_mut("N1").set_value("Far");
+            if let Some(scale) = scale {
+                sheet.get_page_setup_mut().set_scale(scale);
+            }
+        }
+        let mut cursor = Cursor::new(Vec::new());
+        umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+        cursor.into_inner()
+    };
+    let collapsed = |data: &[u8]| {
+        let (doc, _) = XlsxParser.parse(data, &skipping_empty_columns()).unwrap();
+        printed_widths(&doc).iter().filter(|w| **w == 0.0).count()
+    };
+    assert_eq!(collapsed(&build(None)), 12);
+    assert_eq!(collapsed(&build(Some(50))), 0);
+}

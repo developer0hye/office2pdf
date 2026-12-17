@@ -98,4 +98,25 @@ streaming_chunk_size: number | null,
  * The cap bounds the pages a sheet whose used range runs thousands of
  * columns wide can produce.
  */
-max_page_columns: number | null, };
+max_page_columns: number | null, 
+/**
+ * Leave out XLSX pages that carry no ink: no cell text, fill, border,
+ * gridline, spilled text, chart, image, text box or shape. A header or
+ * footer alone does not count. Excel prints such pages; every page that
+ * does print is unchanged, so a header or footer page number (`&P`,
+ * `&N`) still counts the blank pages. Off by default. At least one page
+ * is kept. A tagged PDF (`tagged`, `pdf_ua`) keeps every page, with a
+ * warning: the sheet's tagged table runs across its pages.
+ */
+skip_empty_pages: boolean, 
+/**
+ * Before an XLSX sheet is paginated, collapse each run of columns that
+ * is empty on every row of the sheet and at least one printable width
+ * wide, so content far to the right moves next to the rest. Empty means
+ * nothing could paint there: no value, fill, border, table-style or
+ * conditional paint, sparkline, merge, spilled text or drawing. A sheet
+ * that prints its row and column headings keeps every column. Excel
+ * prints these columns, so the layout differs from Excel's. Off by
+ * default.
+ */
+skip_empty_columns: boolean, };

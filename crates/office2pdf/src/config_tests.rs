@@ -346,3 +346,10 @@ fn test_max_page_columns_sets_the_cap() {
     };
     assert_eq!(options.page_column_cap(), Some(40));
 }
+
+#[test]
+fn test_skip_options_default_off() {
+    let options = ConvertOptions::default();
+    assert!(!options.skip_empty_pages);
+    assert!(!options.skip_empty_columns);
+}

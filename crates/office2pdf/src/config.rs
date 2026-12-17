@@ -274,6 +274,23 @@ pub struct ConvertOptions {
     /// The cap bounds the pages a sheet whose used range runs thousands of
     /// columns wide can produce.
     pub max_page_columns: Option<usize>,
+    /// Leave out XLSX pages that carry no ink: no cell text, fill, border,
+    /// gridline, spilled text, chart, image, text box or shape. A header or
+    /// footer alone does not count. Excel prints such pages; every page that
+    /// does print is unchanged, so a header or footer page number (`&P`,
+    /// `&N`) still counts the blank pages. Off by default. At least one page
+    /// is kept. A tagged PDF (`tagged`, `pdf_ua`) keeps every page, with a
+    /// warning: the sheet's tagged table runs across its pages.
+    pub skip_empty_pages: bool,
+    /// Before an XLSX sheet is paginated, collapse each run of columns that
+    /// is empty on every row of the sheet and at least one printable width
+    /// wide, so content far to the right moves next to the rest. Empty means
+    /// nothing could paint there: no value, fill, border, table-style or
+    /// conditional paint, sparkline, merge, spilled text or drawing. A sheet
+    /// that prints its row and column headings keeps every column. Excel
+    /// prints these columns, so the layout differs from Excel's. Off by
+    /// default.
+    pub skip_empty_columns: bool,
 }
 
 /// The default of [`ConvertOptions::max_page_columns`]: page-columns one XLSX
@@ -281,6 +298,14 @@ pub struct ConvertOptions {
 pub const DEFAULT_MAX_PAGE_COLUMNS: usize = 12;
 
 impl ConvertOptions {
+    /// Whether blank sheet pages are left out: `skip_empty_pages`, unless the
+    /// PDF is tagged. A sheet's grid is one table tagged across its pages, so
+    /// leaving pages out would break the table's structure (PDF/UA rejects
+    /// it); a tagged PDF keeps every page.
+    pub(crate) fn drops_blank_sheet_pages(&self) -> bool {
+        self.skip_empty_pages && !self.tagged && !self.pdf_ua
+    }
+
     /// The page-column cap to apply: `None` when every column prints.
     pub(crate) fn page_column_cap(&self) -> Option<usize> {
         match self.max_page_columns {

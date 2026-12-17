@@ -771,6 +771,7 @@ fn convert_bytes_streaming_xlsx(
 
     let mut all_pdfs: Vec<Vec<u8>> = Vec::with_capacity(planned_chunks.len());
     let mut total_page_count: u32 = 0;
+    let mut blank_chunk: Option<(Vec<u8>, u32)> = None;
     for planned_chunk in planned_chunks {
         if let Some(font_context) = font_context.as_ref() {
             warnings.extend(
@@ -796,7 +797,7 @@ fn convert_bytes_streaming_xlsx(
         codegen_duration_total += codegen_start.elapsed();
 
         let compile_start: Instant = Instant::now();
-        let (pdf, chunk_pages) = render::pdf::compile_to_pdf_with_fonts_counted(
+        let compiled = render::pdf::compile_to_pdf_with_fonts_reported(
             &output.source,
             &output.images,
             options.pdf_standard,
@@ -809,13 +810,29 @@ fn convert_bytes_streaming_xlsx(
             options.pdf_ua,
         )?;
         compile_duration_total += compile_start.elapsed();
-        if chunk_pages != planned_chunk.page_count {
+        // Planning counts laid-out pages; blank sheet pages are left out
+        // only afterwards (`skip_empty_pages`).
+        if compiled.laid_out_page_count != planned_chunk.page_count {
             return Err(ConvertError::Render(format!(
-                "streaming pagination changed between planning and export: planned {} pages, exported {chunk_pages}",
-                planned_chunk.page_count
+                "streaming pagination changed between planning and export: planned {} pages, exported {}",
+                planned_chunk.page_count, compiled.laid_out_page_count
             )));
         }
-        total_page_count += chunk_pages;
+        // A chunk of nothing but blank pages is left out, unless every chunk
+        // so far was, so the merged PDF keeps a page.
+        if compiled.only_blank_sheet_pages {
+            if blank_chunk.is_none() && all_pdfs.is_empty() {
+                blank_chunk = Some((compiled.pdf, compiled.page_count));
+            }
+            continue;
+        }
+        total_page_count += compiled.page_count;
+        all_pdfs.push(compiled.pdf);
+    }
+    if all_pdfs.is_empty()
+        && let Some((pdf, page_count)) = blank_chunk
+    {
+        total_page_count += page_count;
         all_pdfs.push(pdf);
     }
 

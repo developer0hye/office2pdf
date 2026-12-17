@@ -1922,6 +1922,42 @@ fn structure_middle_band_without_a_spill_keeps_its_blank_strip_page() {
     assert_eq!(rendered_page_count(&result.pdf), 6);
 }
 
+/// With `skip_empty_pages`, the blank strip page for the middle band is left
+/// out and every other page is kept (issue #2524).
+#[test]
+fn skip_empty_pages_drops_the_blank_middle_strip_page() {
+    let data = std::fs::read(fixture_path("customers_middle_band_no_spill.xlsx")).unwrap();
+    let options = office2pdf::config::ConvertOptions {
+        skip_empty_pages: true,
+        ..Default::default()
+    };
+    let result =
+        office2pdf::convert_bytes(&data, office2pdf::config::Format::Xlsx, &options).unwrap();
+    assert_eq!(rendered_page_count(&result.pdf), 5);
+}
+
+/// The synthetic `xlsx_skip_empty.xlsx`: text in `A1`, `B2` and `AZ1`, and a
+/// fill-only cell at `P5`. Excel prints six pages, three of them blank; the
+/// fill keeps its page (issue #2524).
+#[test]
+fn skip_empty_pages_keeps_a_page_whose_only_ink_is_a_fill() {
+    let data = std::fs::read(fixture_path("xlsx_skip_empty.xlsx")).unwrap();
+    let convert = |skip_empty_pages: bool, skip_empty_columns: bool| -> usize {
+        let options = office2pdf::config::ConvertOptions {
+            skip_empty_pages,
+            skip_empty_columns,
+            ..Default::default()
+        };
+        let result =
+            office2pdf::convert_bytes(&data, office2pdf::config::Format::Xlsx, &options).unwrap();
+        rendered_page_count(&result.pdf)
+    };
+    assert_eq!(convert(false, false), 6);
+    assert_eq!(convert(true, false), 3);
+    assert_eq!(convert(false, true), 1);
+    assert_eq!(convert(true, true), 1);
+}
+
 #[test]
 fn smoke_customers_overflow_strip() {
     assert_produces_valid_pdf("customers_overflow_strip.xlsx");
@@ -3185,4 +3221,39 @@ fn shared_string_bomb_fixture_is_rejected_before_it_is_copied_into_cells() {
             .to_string()
             .contains("Excel's 32767-character cell limit")
     );
+}
+
+/// A tagged PDF keeps every page: the sheet's grid is one tagged table across
+/// its pages, and PDF/UA rejects the table with pages left out (#2524).
+#[test]
+fn skip_empty_pages_keeps_every_page_of_a_tagged_pdf() {
+    let mut book = umya_spreadsheet::reader::xlsx::read_reader(
+        std::io::Cursor::new(std::fs::read(fixture_path("xlsx_skip_empty.xlsx")).unwrap()),
+        true,
+    )
+    .unwrap();
+    // PDF/UA requires a document title.
+    book.get_properties_mut().set_title("Skip empty pages");
+    let mut cursor = std::io::Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = cursor.into_inner();
+    for (tagged, pdf_ua) in [(true, false), (false, true)] {
+        let options = office2pdf::config::ConvertOptions {
+            skip_empty_pages: true,
+            tagged,
+            pdf_ua,
+            ..Default::default()
+        };
+        let result =
+            office2pdf::convert_bytes(&data, office2pdf::config::Format::Xlsx, &options).unwrap();
+        assert_eq!(rendered_page_count(&result.pdf), 6);
+        assert!(
+            result
+                .warnings
+                .iter()
+                .any(|warning| warning.to_string().contains("skip_empty_pages")),
+            "{:?}",
+            result.warnings
+        );
+    }
 }

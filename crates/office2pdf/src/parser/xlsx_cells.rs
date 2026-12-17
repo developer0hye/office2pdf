@@ -2193,6 +2193,68 @@ fn measured_run_width_pt(run: &Run, normal_font: Option<&NormalFont>) -> Option<
     )
 }
 
+/// The width one unwrapped line of `cell` needs, in points: its runs (rich
+/// text keeps each run's own font and size) plus the cell's padding and
+/// indent, the same pieces [`compute_spill_width`] prices. `None` when the
+/// cell shows no text.
+pub(super) fn cell_line_width_pt(
+    cell: &umya_spreadsheet::Cell,
+    ctx: &SheetContext,
+    col: u32,
+    row: u32,
+) -> Option<f64> {
+    let theme = ctx.theme.as_ref();
+    let normal_font = ctx.normal_font.as_ref();
+    let style: TextStyle = extract_cell_text_style(cell, normal_font, theme);
+    let runs: Vec<Run> = match cell.get_cell_value().get_raw_value().get_rich_text() {
+        Some(rich_text) => rich_text
+            .get_rich_text_elements()
+            .iter()
+            .filter(|element| !element.get_text().is_empty())
+            .map(|element| Run {
+                text: element.get_text().to_string(),
+                style: element
+                    .get_run_properties()
+                    .map(|font| apply_rich_run_font(&style, font, theme, normal_font))
+                    .unwrap_or_else(|| style.clone()),
+                href: None,
+                footnote: None,
+                inline_box: None,
+            })
+            .collect(),
+        None => vec![Run {
+            text: cell.get_cell_value().get_value().to_string(),
+            style: style.clone(),
+            href: None,
+            footnote: None,
+            inline_box: None,
+        }],
+    };
+    // A multi-line value is priced by its longest line.
+    let widest: f64 = runs
+        .iter()
+        .flat_map(|run| {
+            run.text.lines().map(|line| {
+                estimate_line_width_pt(
+                    line.trim_end(),
+                    run.style.font_family.as_deref(),
+                    run.style.font_size.unwrap_or(11.0),
+                )
+            })
+        })
+        .fold(0.0, f64::max);
+    let whole: f64 = if runs.iter().any(|run| run.text.contains('\n')) {
+        widest
+    } else {
+        estimate_text_width_pt(&runs)
+    };
+    if whole <= 0.0 {
+        return None;
+    }
+    let padding: Insets = styled_cell_padding(&style, normal_font);
+    Some(whole + padding.left + padding.right + ctx.cell_indent_pt(col, row))
+}
+
 /// Single-line text width estimate in points, summed over the runs' own
 /// families and sizes.
 fn estimate_text_width_pt(runs: &[Run]) -> f64 {
