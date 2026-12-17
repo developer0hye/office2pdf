@@ -1,0 +1,151 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 23.3856,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.48,
+        "x": 510.96,
+        "y": 759.6
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-f630e2babc65",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 23.3856,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.48,
+        "x": 505.44,
+        "y": 30.48
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-9105efe6570f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.0608,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 6.48,
+        "x": 53.52,
+        "y": 56.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p6-f9069688ac8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.7936,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 4.8,
+        "x": 292.8,
+        "y": 761.52
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-2f67c4472414",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.7936,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 4.8,
+        "x": 519.84,
+        "y": 761.52
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-550306ed98c5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.7936,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 4.8,
+        "x": 514.32,
+        "y": 32.4
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-b40941d85136",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.6784,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 61.92,
+        "y": 30.24
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-5edb61707011",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.6784,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 61.92,
+        "y": 759.36
+      },
+      "disposition": {
+        "issue": "#2184",
+        "kind": "issue",
+        "note": "Header and footer text painted only by office2pdf: this sheet declares no header or footer, and the previous sheet's leaks onto it."
+      },
+      "id": "p6-128f6afdc74e",
+      "region": "bottom-left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 6,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 8,
+    "duplicate": 0,
+    "total": 8,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
