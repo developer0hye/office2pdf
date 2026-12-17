@@ -15,11 +15,11 @@ use crate::ir::{
     ImageFormat, ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets,
     LegendPosition, LineBox, LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind,
     Margins, MathEquation, Metadata, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize,
-    PairKerning, Paragraph, ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment,
-    PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo,
-    TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
-    TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
-    TextFrame, TextStyle, VerticalTextAlign, WrapMode,
+    PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset,
+    PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage,
+    SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table,
+    TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign,
+    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
@@ -1931,6 +1931,36 @@ fn generate_table_page(
         ctx,
         drawings.as_ref().map(|layer| layer.foreground.as_str()),
     );
+    // Excel's A4/Letter paper mapping: the page keeps its own layout and is
+    // shrunk onto the mapped paper once laid out (`excel_paper_map`). A sheet
+    // page sets no background otherwise, so each sheet states its own, and
+    // an unmapped one clears a mapped predecessor's.
+    if options.map_paper_size {
+        match page.paper_map {
+            Some(PaperMap {
+                paper: PageSize { width, height },
+                scale,
+            }) => {
+                let mapping = super::excel_paper_map::mapping(
+                    (size.width, size.height),
+                    (width, height),
+                    &page.margins,
+                    scale,
+                );
+                let _ = writeln!(
+                    out,
+                    "#set page(background: metadata(\"{} {} {} {} {} {}\"))",
+                    super::excel_paper_map::PAPER_MAP_MARKER,
+                    format_f64(width),
+                    format_f64(height),
+                    mapping.scale,
+                    mapping.dx,
+                    mapping.dy,
+                );
+            }
+            None => out.push_str("#set page(background: none)\n"),
+        }
+    }
     out.push('\n');
 
     // Opposite paddings translate each laid-out page like `move` while
@@ -5300,6 +5330,29 @@ fn write_table_page_setup(
         write_page_setup(out, size, &page.margins);
         return;
     }
+    let shift = page.paper_map.map(|PaperMap { paper, scale }| {
+        super::excel_paper_map::marginal_shift(
+            super::excel_paper_map::mapping(
+                (size.width, size.height),
+                (paper.width, paper.height),
+                &page.margins,
+                scale,
+            ),
+            (size.width, size.height),
+            (paper.width, paper.height),
+            page.margins.right,
+            page.header
+                .as_ref()
+                .and_then(|header| header.distance_from_edge)
+                .unwrap_or(0.0),
+            page.footer
+                .as_ref()
+                .and_then(|footer| footer.distance_from_edge)
+                .unwrap_or(0.0),
+        )
+    });
+    let header_shift = shift.map(|shift| (shift.extra_width, shift.header_dy));
+    let footer_shift = shift.map(|shift| (shift.extra_width, shift.footer_dy));
 
     let _ = write!(
         out,
@@ -5318,7 +5371,18 @@ fn write_table_page_setup(
         } else {
             out.push_str(", header: [");
         }
-        generate_sheet_hf_content(out, header, size, &page.margins, ctx, true, None);
+        generate_sheet_hf_content(
+            out,
+            header,
+            size,
+            &page.margins,
+            ctx,
+            true,
+            SheetHfPlacement {
+                seat: None,
+                paper_map_shift: header_shift,
+            },
+        );
         out.push(']');
     }
 
@@ -5334,19 +5398,63 @@ fn write_table_page_setup(
                 format_f64(seat.band_pt),
                 seat.story_bottom_edge(),
             );
-            generate_sheet_hf_content(out, footer, size, &page.margins, ctx, false, Some(&seat));
+            generate_sheet_hf_content(
+                out,
+                footer,
+                size,
+                &page.margins,
+                ctx,
+                false,
+                SheetHfPlacement {
+                    seat: Some(&seat),
+                    paper_map_shift: footer_shift,
+                },
+            );
             out.push_str("])]");
         } else if hf_needs_stack_offset(footer) {
             out.push_str(", footer: context { let footer_content = block(width: 100%)[");
-            generate_sheet_hf_content(out, footer, size, &page.margins, ctx, false, None);
+            generate_sheet_hf_content(
+                out,
+                footer,
+                size,
+                &page.margins,
+                ctx,
+                false,
+                SheetHfPlacement {
+                    seat: None,
+                    paper_map_shift: footer_shift,
+                },
+            );
             out.push_str("]; move(dy: -measure(footer_content).height / 2)[#footer_content] }");
         } else if hf_needs_context(footer) {
             out.push_str(", footer: context [");
-            generate_sheet_hf_content(out, footer, size, &page.margins, ctx, false, None);
+            generate_sheet_hf_content(
+                out,
+                footer,
+                size,
+                &page.margins,
+                ctx,
+                false,
+                SheetHfPlacement {
+                    seat: None,
+                    paper_map_shift: footer_shift,
+                },
+            );
             out.push(']');
         } else {
             out.push_str(", footer: [");
-            generate_sheet_hf_content(out, footer, size, &page.margins, ctx, false, None);
+            generate_sheet_hf_content(
+                out,
+                footer,
+                size,
+                &page.margins,
+                ctx,
+                false,
+                SheetHfPlacement {
+                    seat: None,
+                    paper_map_shift: footer_shift,
+                },
+            );
             out.push(']');
         }
     }
@@ -5357,6 +5465,16 @@ fn write_table_page_setup(
     }
 
     out.push_str(")\n");
+}
+
+/// Where a worksheet header/footer goes beyond its page's margins.
+#[derive(Clone, Copy, Default)]
+struct SheetHfPlacement<'a> {
+    /// The band a footer is seated on, when its face has metrics.
+    seat: Option<&'a SheetFooterSeat>,
+    /// On a page Excel maps onto other paper, the extra width and the move
+    /// down the page (`excel_paper_map::MarginalShift`).
+    paper_map_shift: Option<(f64, f64)>,
 }
 
 /// Generate a worksheet header/footer inside Excel's fitted horizontal box.
@@ -5378,8 +5496,12 @@ fn generate_sheet_hf_content(
     margins: &Margins,
     ctx: &mut GenCtx,
     is_header: bool,
-    seat: Option<&SheetFooterSeat>,
+    placement: SheetHfPlacement<'_>,
 ) {
+    let SheetHfPlacement {
+        seat,
+        paper_map_shift,
+    } = placement;
     let scaled_box: Option<(f64, f64)> = hf
         .sheet_print_scale
         .filter(|scale| *scale > 0.0 && *scale < 1.0)
@@ -5393,18 +5515,40 @@ fn generate_sheet_hf_content(
             )
         });
 
-    if let Some((dx_pt, width_pt)) = scaled_box {
-        let _ = write!(
-            out,
-            "#move(dx: {}pt)[#block(width: {}pt)[",
-            format_f64(dx_pt),
-            format_f64(width_pt),
-        );
+    // A page Excel maps onto other paper moves its header and footer apart
+    // from the page (`excel_paper_map::MarginalShift`).
+    match (scaled_box, paper_map_shift) {
+        (Some((dx_pt, width_pt)), None) => {
+            let _ = write!(
+                out,
+                "#move(dx: {}pt)[#block(width: {}pt)[",
+                format_f64(dx_pt),
+                format_f64(width_pt),
+            );
+        }
+        (Some((dx_pt, width_pt)), Some((extra_width_pt, dy_pt))) => {
+            let _ = write!(
+                out,
+                "#move(dx: {}pt, dy: {}pt)[#block(width: {}pt)[",
+                format_f64(dx_pt),
+                format_f64(dy_pt),
+                format_f64(width_pt + extra_width_pt),
+            );
+        }
+        (None, Some((extra_width_pt, dy_pt))) => {
+            let _ = write!(
+                out,
+                "#move(dy: {}pt)[#block(width: 100% + {}pt)[",
+                format_f64(dy_pt),
+                format_f64(extra_width_pt),
+            );
+        }
+        (None, None) => {}
     }
     if !is_header || !generate_multiline_sheet_text(out, hf, ctx, None) {
         generate_hf_content(out, hf, ctx, seat);
     }
-    if scaled_box.is_some() {
+    if scaled_box.is_some() || paper_map_shift.is_some() {
         out.push_str("]]");
     }
 }

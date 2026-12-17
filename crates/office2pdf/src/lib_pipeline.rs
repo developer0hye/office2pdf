@@ -970,6 +970,7 @@ mod streaming_chunk_tests {
             images: Vec::new(),
             text_boxes: Vec::new(),
             shapes: Vec::new(),
+            paper_map: None,
         }
     }
 

@@ -232,6 +232,19 @@ pub struct ConvertOptions {
     pub pdf_standard: Option<PdfStandard>,
     /// Override paper size for the output PDF. If `None`, uses the source document's size.
     pub paper_size: Option<PaperSize>,
+    /// Paper for an XLSX worksheet with no print state of its own (neither
+    /// `<pageSetup>` nor `<pageMargins>`). Excel prints such a sheet on its
+    /// application paper, which follows the default printer and locale: A4 on
+    /// the reference machine, Letter on a US setup. If `None`, A4. Sheets that
+    /// declare print state keep their paper; `paper_size` overrides both.
+    pub default_paper_size: Option<PaperSize>,
+    /// Excel's "Scale content for A4 or 8.5 x 11" paper sizes"
+    /// (`MapPaperSize`), on by default in US English Office: with
+    /// `default_paper_size` Letter, an XLSX sheet that declares A4 and prints at
+    /// its own scale keeps its A4 layout and prints shrunk onto Letter, as Excel
+    /// does on a Letter printer; one fitted to pages is laid out on Letter.
+    /// Defaults to `false`.
+    pub map_paper_size: bool,
     /// Additional font directories to search for fonts.
     #[cfg_attr(feature = "typescript", ts(type = "Array<string>"))]
     pub font_paths: Vec<std::path::PathBuf>,

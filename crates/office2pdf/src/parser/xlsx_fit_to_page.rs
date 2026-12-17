@@ -47,6 +47,10 @@ pub(crate) struct SheetPrintSetup {
     /// header and footer with the sheet unless the file opts out
     /// (ECMA-376 §18.3.1.46, issue #940).
     pub(crate) header_footer_scales_with_doc: bool,
+    /// `<pageSetup usePrinterDefaults="0">`. Excel lays such a sheet out
+    /// afresh on the printer's paper rather than shrinking an A4 page onto
+    /// Letter (`SheetPage::paper_map`, issue #2515).
+    pub(crate) declines_printer_defaults: bool,
 }
 
 /// What each sheet's page setup asks for, keyed by sheet name.
@@ -93,6 +97,11 @@ pub(crate) fn sheets_print_setup(data: &[u8]) -> HashMap<String, SheetPrintSetup
                 header_footer_scales_with_doc: worksheet_header_footer_scales_with_doc(
                     &worksheet_xml,
                 ),
+                declines_printer_defaults: sheet_page_setup_attribute(
+                    &worksheet_xml,
+                    b"usePrinterDefaults",
+                )
+                .is_some_and(|value| matches!(value.trim(), "0" | "false")),
             },
         );
     }
@@ -145,11 +154,28 @@ fn worksheet_fit_to_page(worksheet_xml: &str) -> Option<(u32, u32)> {
 /// nests its own `<pageSetup>`, so a saved view's percentage would otherwise
 /// be read as the sheet's and rescale the whole printed grid.
 fn worksheet_print_percentage(worksheet_xml: &str) -> Option<u32> {
+    sheet_page_setup_attribute(worksheet_xml, b"scale")
+        .and_then(|value| value.trim().parse::<u32>().ok())
+        .filter(|percentage| {
+            PRINT_PERCENTAGE_RANGE.contains(percentage) && *percentage != UNSCALED_PRINT_PERCENTAGE
+        })
+}
+
+/// One attribute of the sheet's own `<pageSetup>`, skipping the ones saved
+/// views nest in `<customSheetViews>`.
+fn sheet_page_setup_attribute(worksheet_xml: &str, name: &[u8]) -> Option<String> {
     let mut reader = Reader::from_str(worksheet_xml);
     // Element depth inside the skipped `<customSheetViews>` subtree; 0 means
     // the scan is at sheet level.
     let mut skipped_subtree_depth: usize = 0;
-    let mut declared: Option<u32> = None;
+    let mut declared: Option<String> = None;
+    let attribute = |element: &quick_xml::events::BytesStart<'_>| {
+        element
+            .attributes()
+            .flatten()
+            .find(|attribute| attribute.key.local_name().as_ref() == name)
+            .and_then(|attribute| String::from_utf8(attribute.value.into_owned()).ok())
+    };
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref element)) => {
@@ -158,12 +184,12 @@ fn worksheet_print_percentage(worksheet_xml: &str) -> Option<u32> {
                 } else if element.local_name().as_ref() == b"customSheetViews" {
                     skipped_subtree_depth = 1;
                 } else if element.local_name().as_ref() == b"pageSetup" {
-                    declared = page_count_attribute(element, b"scale");
+                    declared = attribute(element);
                 }
             }
             Ok(Event::Empty(ref element)) => {
                 if skipped_subtree_depth == 0 && element.local_name().as_ref() == b"pageSetup" {
-                    declared = page_count_attribute(element, b"scale");
+                    declared = attribute(element);
                 }
             }
             Ok(Event::End(_)) => {
@@ -173,9 +199,7 @@ fn worksheet_print_percentage(worksheet_xml: &str) -> Option<u32> {
             _ => {}
         }
     }
-    declared.filter(|percentage| {
-        PRINT_PERCENTAGE_RANGE.contains(percentage) && *percentage != UNSCALED_PRINT_PERCENTAGE
-    })
+    declared
 }
 
 /// One `<pageSetup>` page-count attribute, or `None` when it is absent or not

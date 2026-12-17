@@ -1,5 +1,6 @@
 mod excel_fill_paint;
 mod excel_glyph_pacing;
+mod excel_paper_map;
 pub mod font_context;
 pub mod font_kern;
 pub mod font_subst;

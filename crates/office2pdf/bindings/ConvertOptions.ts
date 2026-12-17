@@ -42,6 +42,23 @@ pdf_standard: PdfStandard | null,
  */
 paper_size: PaperSize | null, 
 /**
+ * Paper for an XLSX worksheet with no print state of its own (neither
+ * `<pageSetup>` nor `<pageMargins>`). Excel prints such a sheet on its
+ * application paper, which follows the default printer and locale: A4 on
+ * the reference machine, Letter on a US setup. If `None`, A4. Sheets that
+ * declare print state keep their paper; `paper_size` overrides both.
+ */
+default_paper_size: PaperSize | null, 
+/**
+ * Excel's "Scale content for A4 or 8.5 x 11" paper sizes"
+ * (`MapPaperSize`), on by default in US English Office: with
+ * `default_paper_size` Letter, an XLSX sheet that declares A4 and prints at
+ * its own scale keeps its A4 layout and prints shrunk onto Letter, as Excel
+ * does on a Letter printer; one fitted to pages is laid out on Letter.
+ * Defaults to `false`.
+ */
+map_paper_size: boolean, 
+/**
  * Additional font directories to search for fonts.
  */
 font_paths: Array<string>, 

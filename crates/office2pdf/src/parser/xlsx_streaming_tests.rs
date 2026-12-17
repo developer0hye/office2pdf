@@ -163,6 +163,40 @@ fn test_parse_streaming_pristine_worksheet_uses_excels_a4_page_box() {
     }
 }
 
+/// Streaming honours `default_paper_size` for a pristine worksheet as batch
+/// parsing does.
+#[test]
+fn test_parse_streaming_pristine_worksheet_uses_the_default_paper_size() {
+    let data = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/xlsx/100-customers.xlsx"
+    ));
+    let options = ConvertOptions {
+        default_paper_size: Some(crate::config::PaperSize::Letter),
+        ..ConvertOptions::default()
+    };
+    let (chunks, _warnings) = XlsxParser
+        .parse_streaming(data, &options, 50)
+        .expect("the customer fixture should stream");
+
+    assert!(
+        !chunks.is_empty(),
+        "the populated sheet should produce chunks"
+    );
+    for chunk in &chunks {
+        for page in &chunk.pages {
+            let Page::Sheet(sheet) = page else {
+                panic!("an XLSX page should be a sheet page");
+            };
+            assert!(
+                (sheet.size.width, sheet.size.height) == (612.0, 792.0),
+                "expected Letter, got {:?}",
+                sheet.size
+            );
+        }
+    }
+}
+
 /// An empty sheet produces no row chunk, but the workbook still prints one
 /// page, and it is the sheet's own — not the compiler's A4 default.
 ///
@@ -187,4 +221,54 @@ fn test_parse_streaming_empty_sheet_keeps_the_sheets_page_setup() {
         page.table.rows.is_empty(),
         "the fallback page carries no rows"
     );
+}
+
+/// Streaming keeps Excel's A4/Letter mapping on every chunk of a sheet that
+/// declares A4, and leaves the sheet with no print settings on its Letter
+/// application paper unmapped (issue #2515).
+#[test]
+fn test_parse_streaming_keeps_the_a4_to_letter_mapping_on_every_chunk() {
+    let data = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/xlsx/excel_paper_map.xlsx"
+    ));
+    let options = ConvertOptions {
+        default_paper_size: Some(crate::config::PaperSize::Letter),
+        map_paper_size: true,
+        ..ConvertOptions::default()
+    };
+    let (chunks, _warnings) = XlsxParser
+        .parse_streaming(data, &options, 20)
+        .expect("the paper fixture should stream");
+
+    type Paper = (f64, f64);
+    let mut seen: Vec<(String, Paper, Option<Paper>)> = Vec::new();
+    for chunk in &chunks {
+        for page in &chunk.pages {
+            let Page::Sheet(sheet) = page else {
+                panic!("an XLSX page should be a sheet page");
+            };
+            seen.push((
+                sheet.name.clone(),
+                (sheet.size.width, sheet.size.height),
+                sheet
+                    .paper_map
+                    .map(|map| (map.paper.width, map.paper.height)),
+            ));
+        }
+    }
+    assert!(
+        seen.len() > 3,
+        "every sheet should stream in chunks: {seen:?}"
+    );
+    for (name, size, paper_map) in &seen {
+        let expected = match name.as_str() {
+            "A4 portrait" => ((595.0, 842.0), Some((612.0, 792.0))),
+            "A4 landscape" => ((842.0, 595.0), Some((792.0, 612.0))),
+            "A4 Small" => ((595.0, 842.0), None),
+            "No print settings" => ((612.0, 792.0), None),
+            other => panic!("unexpected sheet {other}"),
+        };
+        assert_eq!((*size, *paper_map), expected, "{name}");
+    }
 }

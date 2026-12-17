@@ -1106,6 +1106,238 @@ fn test_pristine_worksheet_uses_excels_a4_page_box() {
     }
 }
 
+/// Excel's application paper follows the default printer and locale, Letter
+/// on a US setup. `default_paper_size` names it, so a pristine worksheet
+/// prints on the caller's paper instead of the reference machine's A4.
+#[test]
+fn test_pristine_worksheet_uses_the_default_paper_size() {
+    let data = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/xlsx/100-customers.xlsx"
+    ));
+    for (paper, expected) in [
+        (crate::config::PaperSize::Letter, (612.0, 792.0)),
+        (crate::config::PaperSize::Legal, (612.0, 1008.0)),
+        (crate::config::PaperSize::A4, (595.0, 842.0)),
+    ] {
+        let options = ConvertOptions {
+            default_paper_size: Some(paper.clone()),
+            ..ConvertOptions::default()
+        };
+        let (doc, _warnings) = XlsxParser
+            .parse(data, &options)
+            .expect("the customer fixture should parse");
+
+        assert!(!doc.pages.is_empty(), "the populated sheet should print");
+        for page in &doc.pages {
+            let Page::Sheet(sheet) = page else {
+                panic!("an XLSX page should be a sheet page");
+            };
+            assert!(
+                (sheet.size.width, sheet.size.height) == expected,
+                "expected {paper:?} {expected:?}, got {:?}",
+                sheet.size
+            );
+        }
+    }
+}
+
+/// The default paper stands in only for the application's: a sheet that
+/// names its paper keeps it, and so does one whose initialised print state
+/// resolves to the schema default.
+#[test]
+fn test_default_paper_size_leaves_declared_paper_alone() {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.get_cell_mut("A1").set_value("Test");
+        // 9 = A4.
+        sheet.get_page_setup_mut().set_paper_size(9);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let declared_a4 = cursor.into_inner();
+    let margins_only = build_xlsx_bytes("Sheet1", &[("A1", "Test")]);
+
+    for (data, other, expected) in [
+        (
+            &declared_a4,
+            crate::config::PaperSize::Letter,
+            (595.0, 842.0),
+        ),
+        (&margins_only, crate::config::PaperSize::A4, (612.0, 792.0)),
+    ] {
+        let options = ConvertOptions {
+            default_paper_size: Some(other),
+            ..ConvertOptions::default()
+        };
+        let (doc, _warnings) = XlsxParser.parse(data, &options).unwrap();
+        let page = get_sheet_page(&doc, 0);
+        assert!(
+            (page.size.width, page.size.height) == expected,
+            "expected {expected:?}, got {:?}",
+            page.size
+        );
+    }
+}
+
+/// A one-sheet workbook with `print_xml` after its data: `<pageMargins>`,
+/// `<pageSetup>` and so on, in schema order. `sheet_pr` goes before the data.
+fn build_xlsx_with_print_state(sheet_pr: &str, print_xml: &str) -> Vec<u8> {
+    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    let options = zip::write::SimpleFileOptions::default();
+    let mut write = |path: &str, body: &str| {
+        zip.start_file(path, options).unwrap();
+        std::io::Write::write_all(&mut zip, body.as_bytes()).unwrap();
+    };
+    write(
+        "[Content_Types].xml",
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>"#,
+    );
+    write(
+        "_rels/.rels",
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>"#,
+    );
+    write(
+        "xl/workbook.xml",
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+<sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets>
+</workbook>"#,
+    );
+    write(
+        "xl/_rels/workbook.xml.rels",
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+</Relationships>"#,
+    );
+    write(
+        "xl/worksheets/sheet1.xml",
+        &format!(
+            r#"<?xml version="1.0" encoding="UTF-8"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">{sheet_pr}<sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>Test</t></is></c></row></sheetData>{print_xml}</worksheet>"#
+        ),
+    );
+    zip.finish().unwrap().into_inner()
+}
+
+const PRINT_MARGINS: &str =
+    r#"<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/>"#;
+
+fn letter_paper_mapping() -> ConvertOptions {
+    ConvertOptions {
+        default_paper_size: Some(crate::config::PaperSize::Letter),
+        map_paper_size: true,
+        ..ConvertOptions::default()
+    }
+}
+
+fn first_page_paper(data: &[u8], options: &ConvertOptions) -> ((f64, f64), Option<(f64, f64)>) {
+    let (doc, _warnings) = XlsxParser.parse(data, options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+    (
+        (page.size.width, page.size.height),
+        page.paper_map
+            .map(|map| (map.paper.width, map.paper.height)),
+    )
+}
+
+/// Excel's "Scale content for A4 or 8.5 x 11" paper sizes" on a Letter
+/// application paper keeps a declared A4 sheet's layout and maps the page
+/// onto Letter, in the sheet's own orientation (issue #2515).
+#[test]
+fn test_map_paper_size_maps_declared_a4_onto_letter() {
+    for (orientation, a4, letter) in [
+        ("portrait", (595.0, 842.0), (612.0, 792.0)),
+        ("landscape", (842.0, 595.0), (792.0, 612.0)),
+    ] {
+        let data = build_xlsx_with_print_state(
+            "",
+            &format!(r#"{PRINT_MARGINS}<pageSetup paperSize="9" orientation="{orientation}"/>"#),
+        );
+        assert_eq!(
+            first_page_paper(&data, &letter_paper_mapping()),
+            (a4, Some(letter)),
+            "{orientation}"
+        );
+    }
+}
+
+/// A sheet fitted to pages is fitted to Letter instead of being shrunk: on the
+/// Letter printer its glyphs keep the size they have on A4 (issue #2515).
+#[test]
+fn test_map_paper_size_lays_a_fitted_a4_sheet_out_on_letter() {
+    let data = build_xlsx_with_print_state(
+        r#"<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>"#,
+        &format!(r#"{PRINT_MARGINS}<pageSetup paperSize="9" fitToWidth="1" fitToHeight="1"/>"#),
+    );
+    assert_eq!(
+        first_page_paper(&data, &letter_paper_mapping()),
+        ((612.0, 792.0), None)
+    );
+}
+
+/// Only A4 maps. A4 Small kept its A4 page on Excel's Letter printer, and a
+/// Letter or undeclared paper is already the application paper.
+#[test]
+fn test_map_paper_size_leaves_other_papers_alone() {
+    for (print_xml, expected) in [
+        (r#"<pageSetup paperSize="10"/>"#, (595.0, 842.0)),
+        (r#"<pageSetup paperSize="8"/>"#, (842.0, 1191.0)),
+        (r#"<pageSetup paperSize="1"/>"#, (612.0, 792.0)),
+        ("", (612.0, 792.0)),
+    ] {
+        let data = build_xlsx_with_print_state("", &format!("{PRINT_MARGINS}{print_xml}"));
+        assert_eq!(
+            first_page_paper(&data, &letter_paper_mapping()),
+            (expected, None),
+            "{print_xml}"
+        );
+    }
+}
+
+/// The mapping is opt-in, needs a Letter application paper, and yields to
+/// `--paper` and `--landscape`, which already decide every sheet's paper.
+#[test]
+fn test_map_paper_size_applies_only_when_asked_onto_letter() {
+    let data =
+        build_xlsx_with_print_state("", &format!(r#"{PRINT_MARGINS}<pageSetup paperSize="9"/>"#));
+    for options in [
+        ConvertOptions {
+            map_paper_size: false,
+            ..letter_paper_mapping()
+        },
+        ConvertOptions {
+            default_paper_size: Some(crate::config::PaperSize::A4),
+            ..letter_paper_mapping()
+        },
+        ConvertOptions {
+            default_paper_size: None,
+            ..letter_paper_mapping()
+        },
+        ConvertOptions {
+            paper_size: Some(crate::config::PaperSize::A4),
+            ..letter_paper_mapping()
+        },
+        ConvertOptions {
+            landscape: Some(false),
+            ..letter_paper_mapping()
+        },
+    ] {
+        assert_eq!(first_page_paper(&data, &options).1, None, "{options:?}");
+    }
+}
+
 /// A sheet whose `<pageMargins>` has initialised print state but which has no
 /// `<pageSetup>` prints on the schema default, Letter (issue #717).
 ///
@@ -4529,5 +4761,93 @@ fn native_english_excel_fixture_uses_latin_face_and_printed_row_pitches() {
             Some(17.0),
             Some(17.0)
         ]
+    );
+}
+
+/// A workbook with no sheet to print comes out as one blank page on the
+/// caller's default paper; without one it keeps Typst's stand-in page, as
+/// before (issue #2515).
+#[test]
+fn test_workbook_with_nothing_to_print_uses_the_default_paper() {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.get_cell_mut("A1").set_value("Hidden");
+        sheet.set_state(umya_spreadsheet::SheetStateValues::Hidden);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = cursor.into_inner();
+
+    let (doc, _warnings) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert!(doc.pages.is_empty(), "unchanged without a default paper");
+
+    let (doc, _warnings) = XlsxParser.parse(&data, &letter_paper_mapping()).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    let page = get_sheet_page(&doc, 0);
+    assert_eq!((page.size.width, page.size.height), (612.0, 792.0));
+}
+
+/// Excel's scale on Windows against the inches of margin along the long
+/// side, from a sweep of top and bottom margins at 0.05in steps and from
+/// landscape left and right margins: every step it took, on both sides.
+#[test]
+fn scale_follows_the_margins_along_the_long_side() {
+    for (margin_in, percent) in [
+        (0.0, 93),
+        (0.1, 93),
+        (0.2, 92),
+        (1.5, 92),
+        (1.9, 92),
+        (2.0, 91),
+        (3.2, 91),
+        (3.3, 90),
+        (4.2, 90),
+        (4.3, 89),
+        (5.0, 89),
+        (5.1, 88),
+        (5.7, 88),
+        (5.8, 87),
+        (6.2, 87),
+        (6.3, 86),
+        (6.7, 86),
+        (6.8, 85),
+        (7.0, 85),
+    ] {
+        assert_eq!(
+            (super::mapped_scale(842.0, 792.0, margin_in * 72.0) * 100.0).round() as u32,
+            percent,
+            "{margin_in}in of margin"
+        );
+    }
+}
+
+/// The scale comes from the margins as stated, not from the whole points
+/// the page is laid out with: at 1.65in top and bottom Excel prints at 90%,
+/// which floored margins would put at 91%.
+#[test]
+fn test_map_paper_size_scales_from_the_stated_margins() {
+    let data = build_xlsx_with_print_state(
+        "",
+        r#"<pageMargins left="0.7" right="0.7" top="1.65" bottom="1.65" header="0.3" footer="0.3"/><pageSetup paperSize="9"/>"#,
+    );
+    let (doc, _warnings) = XlsxParser.parse(&data, &letter_paper_mapping()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+    assert_eq!(page.margins.top, 118.0, "laid out on whole points");
+    assert_eq!(page.paper_map.map(|map| map.scale), Some(0.90));
+}
+
+/// A sheet that declines the printer's defaults is laid out afresh on
+/// Letter, like a fitted one: Excel printed all eight such workbooks on
+/// Letter at their own size (issue #2515).
+#[test]
+fn test_map_paper_size_lays_a_sheet_declining_printer_defaults_out_on_letter() {
+    let data = build_xlsx_with_print_state(
+        "",
+        &format!(r#"{PRINT_MARGINS}<pageSetup paperSize="9" usePrinterDefaults="false"/>"#),
+    );
+    assert_eq!(
+        first_page_paper(&data, &letter_paper_mapping()),
+        ((612.0, 792.0), None)
     );
 }

@@ -572,6 +572,8 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     super::excel_fill_paint::adjust_cell_fills(&mut pages);
     super::excel_glyph_pacing::pace_sheet_glyphs_on_whole_points(&mut pages);
     super::word_justified_gap_phases::spread_justified_gaps_as_word_does(&mut pages);
+    // Last: the other passes work in the page's own coordinates.
+    super::excel_paper_map::map_marked_pages(&mut pages);
     let info: typst::model::DocumentInfo = typst::model::Document::info(document).clone();
     *document = PagedDocument::new(pages.into_iter().collect(), info);
 }

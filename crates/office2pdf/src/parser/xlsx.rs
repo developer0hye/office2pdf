@@ -1,9 +1,9 @@
 use std::io::Cursor;
 
-use crate::config::ConvertOptions;
+use crate::config::{ConvertOptions, PaperSize};
 use crate::error::{ConvertError, ConvertWarning};
 use crate::ir::{
-    Document, ImageData, Margins, Metadata, Page, PageSize, SheetPage, StyleSheet, Table,
+    Document, ImageData, Margins, Metadata, Page, PageSize, PaperMap, SheetPage, StyleSheet, Table,
     TableBorderPaintModel, TableRow,
 };
 use crate::parser::Parser;
@@ -97,14 +97,29 @@ fn sheet_print_margins(
     sheet: &umya_spreadsheet::Worksheet,
     declared: Option<&margin_state::DeclaredPrintMargins>,
 ) -> Margins {
+    let stated: Margins = sheet_stated_margins(sheet, declared);
+    Margins {
+        top: stated.top.floor(),
+        bottom: stated.bottom.floor(),
+        left: stated.left.floor(),
+        right: stated.right.floor(),
+    }
+}
+
+/// A sheet's print margins as the file states them, in points, before the
+/// flooring [`sheet_print_margins`] applies; an edge the file leaves out
+/// takes Excel's default.
+fn sheet_stated_margins(
+    sheet: &umya_spreadsheet::Worksheet,
+    declared: Option<&margin_state::DeclaredPrintMargins>,
+) -> Margins {
     let page_margins = sheet.get_page_margins();
     let printed_pt = |declared_edge: Option<bool>, inches: f64, default_pt: f64| -> f64 {
-        let declared_pt: f64 = if declared_edge.unwrap_or(inches > 0.0) {
+        if declared_edge.unwrap_or(inches > 0.0) {
             inches * 72.0
         } else {
             default_pt
-        };
-        declared_pt.floor()
+        }
     };
     Margins {
         top: printed_pt(
@@ -132,6 +147,9 @@ fn sheet_print_margins(
 
 /// The footer margin Excel prints a sheet at when it states none: 0.3".
 const DEFAULT_PRINT_FOOTER_MARGIN_PT: f64 = 21.6;
+
+/// The header margin Excel prints a sheet at when it states none: 0.3".
+const DEFAULT_PRINT_HEADER_MARGIN_PT: f64 = 21.6;
 
 /// Excel for Mac's measured minimum for a declared worksheet footer margin.
 const MIN_PRINT_FOOTER_MARGIN_IN: f64 = 0.25;
@@ -174,6 +192,43 @@ fn sheet_footer_margin_pt(
             }
         }
     }
+}
+
+/// The header margin a sheet prints with, in paper points:
+/// `<pageMargins>/@header`, or Excel's default when the sheet states none.
+fn sheet_header_margin_pt(
+    sheet: &umya_spreadsheet::Worksheet,
+    declared: Option<&margin_state::DeclaredPrintMargins>,
+) -> f64 {
+    let header_in: f64 = *sheet.get_page_margins().get_header();
+    match declared.map(|margins| margins.header) {
+        Some(false) => DEFAULT_PRINT_HEADER_MARGIN_PT,
+        Some(true) => header_in * 72.0,
+        None if header_in > 0.0 => header_in * 72.0,
+        None => DEFAULT_PRINT_HEADER_MARGIN_PT,
+    }
+}
+
+/// Parse a sheet's odd header, recording the header margin it hangs from.
+///
+/// The margin only places the header on a page Excel maps onto other paper
+/// (`SheetPage::paper_map`); elsewhere the header sits in the top margin as
+/// before.
+fn sheet_print_header(
+    sheet: &umya_spreadsheet::Worksheet,
+    sheet_name: &str,
+    declared_margins: Option<&margin_state::DeclaredPrintMargins>,
+    normal_font: Option<&xlsx_cells::NormalFont>,
+    warnings: &mut Vec<ConvertWarning>,
+) -> Option<crate::ir::HeaderFooter> {
+    let mut header = parse_hf_format_string(
+        sheet.get_header_footer().get_odd_header().get_value(),
+        sheet_name,
+        normal_font,
+        warnings,
+    )?;
+    header.distance_from_edge = Some(sheet_header_margin_pt(sheet, declared_margins));
+    Some(header)
 }
 
 /// Parse a sheet's odd footer and seat it on the page's bottom edge.
@@ -393,9 +448,16 @@ fn empty_workbook_page(
     declared_print_margins: &std::collections::HashMap<String, margin_state::DeclaredPrintMargins>,
 ) -> Option<SheetPage> {
     let sheet = first_printed_sheet(book, options)?;
+    let (sheet_size, paper_map) = sheet_paper(
+        sheet,
+        pristine_paper_sheets.contains(sheet.get_name()),
+        false,
+        declared_print_margins.get(sheet.get_name()),
+        options,
+    );
     Some(SheetPage {
         name: sheet.get_name().to_string(),
-        size: sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name())),
+        size: sheet_size,
         margins: sheet_print_margins(sheet, declared_print_margins.get(sheet.get_name())),
         table: Table::default(),
         header: None,
@@ -404,33 +466,163 @@ fn empty_workbook_page(
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map,
     })
 }
 
-/// Preserve a worksheet's paper size and landscape orientation in the IR.
+/// The blank page for a workbook with no sheet to print at all, on the
+/// caller's `default_paper_size`.
+///
+/// Without one the document keeps no pages and Typst's own blank A4 stands
+/// in, as before. With one, the page answers to the paper the caller set:
+/// Excel exported such workbooks on its Letter application paper.
+fn blank_application_page(options: &ConvertOptions) -> Option<SheetPage> {
+    options.default_paper_size.as_ref()?;
+    Some(SheetPage {
+        name: String::new(),
+        size: application_paper(options),
+        margins: DEFAULT_PRINT_MARGINS,
+        table: Table::default(),
+        header: None,
+        footer: None,
+        charts: Vec::new(),
+        images: Vec::new(),
+        text_boxes: Vec::new(),
+        shapes: Vec::new(),
+        paper_map: None,
+    })
+}
+
+/// Excel's application paper, which a sheet with no print state prints on:
+/// the caller's `default_paper_size`, else A4 as on the reference machine
+/// (issue #1382). Named papers use the same whole-point boxes as a declared
+/// `paperSize` (issue #1730).
+fn application_paper(options: &ConvertOptions) -> PageSize {
+    match &options.default_paper_size {
+        None | Some(PaperSize::A4) => worksheet_paper_size(9),
+        Some(PaperSize::Letter) => worksheet_paper_size(1),
+        Some(PaperSize::Legal) => worksheet_paper_size(5),
+        Some(PaperSize::Custom { width, height }) => PageSize {
+            width: *width,
+            height: *height,
+        },
+    }
+}
+
+/// The paper a worksheet is laid out on, and the paper it prints on when
+/// Excel's A4/Letter mapping moves it there (`SheetPage::paper_map`).
 ///
 /// A sheet with no paper state follows Excel's application paper, A4 on the
 /// reference machine (issue #1382), which Excel prints on the same whole-point
 /// box as a declared A4.
-fn sheet_page_size(sheet: &umya_spreadsheet::Worksheet, uses_application_paper: bool) -> PageSize {
+///
+/// With `map_paper_size` and a Letter application paper, Excel's "Scale
+/// content for A4 or 8.5 x 11" paper sizes" moves a sheet declaring A4
+/// (`paperSize="9"`) onto Letter (issue #2515). Excel for Microsoft 365 on
+/// Windows, exporting the same public workbooks to a Letter and to an A4
+/// printer, shows two behaviours:
+///
+/// - A sheet printed at its own scale keeps its A4 layout and page breaks and
+///   is shrunk onto Letter afterwards, by the whole percentage
+///   [`mapped_scale`] works out from its margins: 235 of 236 single-sheet
+///   workbooks.
+/// - A sheet fitted to pages, or declaring `usePrinterDefaults="0"`, is laid
+///   out on Letter instead: all 27 fitted workbooks and all 8 declining the
+///   printer's defaults print on Letter with their glyphs at the same size as
+///   on A4.
+///
+/// A4 Small (`paperSize="10"`) is not mapped: all four such workbooks kept
+/// their A4 page on the Letter printer.
+fn sheet_paper(
+    sheet: &umya_spreadsheet::Worksheet,
+    uses_application_paper: bool,
+    fits_to_page: bool,
+    declared_margins: Option<&margin_state::DeclaredPrintMargins>,
+    options: &ConvertOptions,
+) -> (PageSize, Option<PaperMap>) {
     let page_setup = sheet.get_page_setup();
     let paper_size_code: u32 = *page_setup.get_paper_size();
     let size: PageSize = if paper_size_code == 0 && uses_application_paper {
-        worksheet_paper_size(9)
+        application_paper(options)
     } else {
         worksheet_paper_size(paper_size_code)
     };
-    if matches!(
-        page_setup.get_orientation(),
-        umya_spreadsheet::structs::OrientationValues::Landscape
-    ) {
-        PageSize {
-            width: size.height,
-            height: size.width,
+    let orient = |size: PageSize| -> PageSize {
+        if matches!(
+            page_setup.get_orientation(),
+            umya_spreadsheet::structs::OrientationValues::Landscape
+        ) {
+            PageSize {
+                width: size.height,
+                height: size.width,
+            }
+        } else {
+            size
         }
-    } else {
-        size
+    };
+    let maps: bool = paper_size_code == MAPPED_A4_PAPER_CODE && maps_a4_onto_letter(options);
+    if !maps {
+        return (orient(size), None);
     }
+    let letter: PageSize = orient(worksheet_paper_size(1));
+    if fits_to_page {
+        return (letter, None);
+    }
+    let a4: PageSize = orient(size);
+    let margins: Margins = sheet_stated_margins(sheet, declared_margins);
+    let scale: f64 = if a4.width > a4.height {
+        mapped_scale(a4.width, letter.width, margins.left + margins.right)
+    } else {
+        mapped_scale(a4.height, letter.height, margins.top + margins.bottom)
+    };
+    (
+        a4,
+        Some(PaperMap {
+            paper: letter,
+            scale,
+        }),
+    )
+}
+
+/// The share of the long side's printable length on the paper, and the
+/// points added to it, that [`mapped_scale`] divides by the page's own.
+///
+/// Fitted to native Windows exports: a sweep of top and bottom margins from
+/// 0 to 3.5in in 0.05in steps, where Excel's scale fell from 93% to 85% one
+/// point at a time, and thirteen further margin variants in both
+/// orientations. Every one of the 84 sheets matches. Neither the plain ratio
+/// of the two lengths nor a fixed allowance on either side fits them all
+/// (issue #2515).
+const MAPPED_SCALE_LENGTH_SHARE: f64 = 0.98297;
+const MAPPED_SCALE_LENGTH_ALLOWANCE_PT: f64 = 4.95;
+
+/// Excel's whole-percent scale for an A4 page whose long side is `source`
+/// points, with `margins` points of stated margin along it, mapped onto
+/// paper whose long side is `target`. The stated margins, not the floored
+/// ones the page is laid out with: the sweep's steps fall between them.
+fn mapped_scale(source: f64, target: f64, margins: f64) -> f64 {
+    let own: f64 = source - margins;
+    if own <= 0.0 {
+        return 1.0;
+    }
+    let ratio: f64 =
+        (MAPPED_SCALE_LENGTH_SHARE * (target - margins) + MAPPED_SCALE_LENGTH_ALLOWANCE_PT) / own;
+    // A hair over the whole percent keeps a product that lands on one from
+    // being floored a point below it.
+    ((ratio * 100.0 + 1e-9).floor() / 100.0).clamp(0.10, 1.0)
+}
+
+/// `paperSize` code for A4, the only declared paper Excel's mapping moves.
+const MAPPED_A4_PAPER_CODE: u32 = 9;
+
+/// Whether the caller asked for Excel's A4/Letter mapping onto a Letter
+/// application paper. `paper_size` and `landscape` override every sheet's
+/// paper, so they leave nothing to map.
+fn maps_a4_onto_letter(options: &ConvertOptions) -> bool {
+    options.map_paper_size
+        && options.paper_size.is_none()
+        && options.landscape.is_none()
+        && matches!(options.default_paper_size, Some(PaperSize::Letter))
 }
 
 /// Convert absolute print-title columns to 0-based indices within the
@@ -887,6 +1079,7 @@ fn chartsheet_page(
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     }
 }
 
@@ -1051,6 +1244,15 @@ impl XlsxParser {
                         .into_iter()
                         .map(|anchor| anchored_chart(anchor, sheet, &stub_ctx))
                         .collect();
+                    let (sheet_size, paper_map) = sheet_paper(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        print_setups.get(sheet.get_name()).is_some_and(|setup| {
+                            setup.fits_to_page || setup.declines_printer_defaults
+                        }),
+                        declared_print_margins.get(sheet.get_name()),
+                        options,
+                    );
                     if !images.is_empty()
                         || !text_boxes.is_empty()
                         || !shapes.is_empty()
@@ -1062,10 +1264,7 @@ impl XlsxParser {
                             // page-columns as Excel prints them (issue #713).
                             pages: xlsx_pagination::split_drawing_only_page(SheetPage {
                                 name: sheet_name,
-                                size: sheet_page_size(
-                                    sheet,
-                                    pristine_paper_sheets.contains(sheet.get_name()),
-                                ),
+                                size: sheet_size,
                                 margins: sheet_print_margins(
                                     sheet,
                                     declared_print_margins.get(sheet.get_name()),
@@ -1077,6 +1276,7 @@ impl XlsxParser {
                                 images,
                                 text_boxes,
                                 shapes,
+                                paper_map,
                             })
                             .into_iter()
                             .map(Page::Sheet)
@@ -1095,10 +1295,10 @@ impl XlsxParser {
                 .unwrap_or_default();
 
             // Extract sheet header/footer
-            let hf = sheet.get_header_footer();
-            let sheet_header = parse_hf_format_string(
-                hf.get_odd_header().get_value(),
+            let sheet_header = sheet_print_header(
+                sheet,
                 &sheet_name,
+                declared_print_margins.get(&sheet_name),
                 normal_font.as_ref(),
                 &mut warnings,
             );
@@ -1209,9 +1409,19 @@ impl XlsxParser {
                         (title_end + 1).saturating_sub(title_start.max(chunk_start)) as usize;
                 }
 
+                let (sheet_size, paper_map) = sheet_paper(
+                    sheet,
+                    pristine_paper_sheets.contains(sheet.get_name()),
+                    print_setups
+                        .get(sheet.get_name())
+                        .is_some_and(|setup| setup.fits_to_page || setup.declines_printer_defaults),
+                    declared_print_margins.get(sheet.get_name()),
+                    options,
+                );
+
                 let mut sheet_page = SheetPage {
                     name: sheet_name.clone(),
-                    size: sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name())),
+                    size: sheet_size,
                     margins: sheet_print_margins(
                         sheet,
                         declared_print_margins.get(sheet.get_name()),
@@ -1260,6 +1470,7 @@ impl XlsxParser {
                     } else {
                         vec![]
                     },
+                    paper_map,
                 };
                 if let Some(numbers) = sheet_row_numbers.as_deref() {
                     print_headings::augment_page_with_print_headings(
@@ -1295,6 +1506,7 @@ impl XlsxParser {
                 &pristine_paper_sheets,
                 &declared_print_margins,
             )
+            .or_else(|| blank_application_page(options))
         {
             chunks.push(Document {
                 metadata,
@@ -1436,6 +1648,15 @@ impl Parser for XlsxParser {
                         .into_iter()
                         .map(|anchor| anchored_chart(anchor, sheet, &stub_ctx))
                         .collect();
+                    let (sheet_size, paper_map) = sheet_paper(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        print_setups.get(sheet.get_name()).is_some_and(|setup| {
+                            setup.fits_to_page || setup.declines_printer_defaults
+                        }),
+                        declared_print_margins.get(sheet.get_name()),
+                        options,
+                    );
                     if !images.is_empty()
                         || !text_boxes.is_empty()
                         || !shapes.is_empty()
@@ -1446,10 +1667,7 @@ impl Parser for XlsxParser {
                         pages.extend(
                             xlsx_pagination::split_drawing_only_page(SheetPage {
                                 name: sheet_name,
-                                size: sheet_page_size(
-                                    sheet,
-                                    pristine_paper_sheets.contains(sheet.get_name()),
-                                ),
+                                size: sheet_size,
                                 margins: sheet_print_margins(
                                     sheet,
                                     declared_print_margins.get(sheet.get_name()),
@@ -1461,6 +1679,7 @@ impl Parser for XlsxParser {
                                 images,
                                 text_boxes,
                                 shapes,
+                                paper_map,
                             })
                             .into_iter()
                             .map(Page::Sheet),
@@ -1512,10 +1731,10 @@ impl Parser for XlsxParser {
             let row_breaks = collect_row_breaks(sheet);
 
             // Extract sheet header/footer
-            let hf = sheet.get_header_footer();
-            let sheet_header = parse_hf_format_string(
-                hf.get_odd_header().get_value(),
+            let sheet_header = sheet_print_header(
+                sheet,
                 &sheet_name,
+                declared_print_margins.get(&sheet_name),
                 normal_font.as_ref(),
                 &mut warnings,
             );
@@ -1579,9 +1798,18 @@ impl Parser for XlsxParser {
                 let sheet_row_numbers: Option<Vec<u32>> = sheet_print_options
                     .prints_headings
                     .then(|| (row_start..=row_end).collect());
+                let (sheet_size, paper_map) = sheet_paper(
+                    sheet,
+                    pristine_paper_sheets.contains(sheet.get_name()),
+                    print_setups
+                        .get(sheet.get_name())
+                        .is_some_and(|setup| setup.fits_to_page || setup.declines_printer_defaults),
+                    declared_print_margins.get(sheet.get_name()),
+                    options,
+                );
                 let mut sheet_page = SheetPage {
                     name: sheet_name,
-                    size: sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name())),
+                    size: sheet_size,
                     margins: sheet_print_margins(
                         sheet,
                         declared_print_margins.get(sheet.get_name()),
@@ -1613,6 +1841,7 @@ impl Parser for XlsxParser {
                     images: sheet_images,
                     text_boxes: sheet_text_boxes,
                     shapes: sheet_shapes,
+                    paper_map,
                 };
                 if let Some(numbers) = sheet_row_numbers.as_deref() {
                     print_headings::augment_page_with_print_headings(
@@ -1696,12 +1925,18 @@ impl Parser for XlsxParser {
                                 .chain(segment_start_row..segment_start_row + data_rows)
                                 .collect()
                         });
+                    let (sheet_size, paper_map) = sheet_paper(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        print_setups.get(sheet.get_name()).is_some_and(|setup| {
+                            setup.fits_to_page || setup.declines_printer_defaults
+                        }),
+                        declared_print_margins.get(sheet.get_name()),
+                        options,
+                    );
                     let mut sheet_page = SheetPage {
                         name: sheet_name.clone(),
-                        size: sheet_page_size(
-                            sheet,
-                            pristine_paper_sheets.contains(sheet.get_name()),
-                        ),
+                        size: sheet_size,
                         margins: sheet_print_margins(
                             sheet,
                             declared_print_margins.get(sheet.get_name()),
@@ -1750,6 +1985,7 @@ impl Parser for XlsxParser {
                         } else {
                             vec![]
                         },
+                        paper_map,
                     };
                     if let Some(numbers) = sheet_row_numbers.as_deref() {
                         print_headings::augment_page_with_print_headings(
@@ -1780,6 +2016,7 @@ impl Parser for XlsxParser {
                 &pristine_paper_sheets,
                 &declared_print_margins,
             )
+            .or_else(|| blank_application_page(options))
         {
             pages.push(Page::Sheet(page));
         }
