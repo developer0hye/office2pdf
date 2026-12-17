@@ -268,6 +268,9 @@ DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit DOCX picture rotation.
 
+Vertical borders on automatic-height DOCX table cells follow the laid-out cell
+bounds, including split rows and continuation fragments of merged cells.
+
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews
 may differ from Word's damaged-image rendering.
