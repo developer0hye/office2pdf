@@ -315,6 +315,7 @@ fn fixed_raster_image_does_not_round_below_the_exact_bottom_edge() {
             fill_rect: None,
             shadow: None,
             paragraph_spacing: None,
+            paragraph_indent: None,
         }),
     };
     let document = OfficeDocument {
@@ -330,6 +331,7 @@ fn fixed_raster_image_does_not_round_below_the_exact_bottom_edge() {
             elements: vec![fixed_image(324.0), fixed_image(0.2)],
             background_color: None,
             background_gradient: None,
+            links: Vec::new(),
         })],
         styles: StyleSheet::default(),
     };
@@ -544,5 +546,31 @@ fn test_cli_xlsx_ui_script_flag_sets_option() {
 #[test]
 fn test_cli_xlsx_ui_script_rejects_an_unknown_script() {
     let result = Cli::try_parse_from(["office2pdf", "--xlsx-ui-script", "greek", "prices.xlsx"]);
+    assert!(result.is_err());
+}
+
+#[test]
+fn test_cli_pdf_a_flag_alone_selects_pdf_a_2b() {
+    let cli = Cli::try_parse_from(["office2pdf", "--pdf-a", "report.docx"]).unwrap();
+    assert_eq!(cli.pdf_a, Some(PdfStandard::PdfA2b));
+    assert_eq!(cli.inputs, vec![PathBuf::from("report.docx")]);
+}
+
+#[test]
+fn test_cli_pdf_a_flag_takes_a_level() {
+    let cli = Cli::try_parse_from(["office2pdf", "--pdf-a=a-3b", "report.docx"]).unwrap();
+    assert_eq!(cli.pdf_a, Some(PdfStandard::PdfA3b));
+    assert_eq!(cli.inputs, vec![PathBuf::from("report.docx")]);
+}
+
+#[test]
+fn test_cli_pdf_a_flag_defaults_to_none() {
+    let cli = Cli::try_parse_from(["office2pdf", "report.docx"]).unwrap();
+    assert_eq!(cli.pdf_a, None);
+}
+
+#[test]
+fn test_cli_pdf_a_flag_rejects_an_unknown_level() {
+    let result = Cli::try_parse_from(["office2pdf", "--pdf-a=a-9z", "report.docx"]);
     assert!(result.is_err());
 }

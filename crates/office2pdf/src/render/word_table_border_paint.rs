@@ -1,7 +1,9 @@
 //! Word automatic vertical borders sized from native zero-width table lines.
 //!
-//! Replace private line geometry with the resolved Word border paint without
-//! changing cell fills, tagged models, text layout, or shared glyph/image data.
+//! Replace private line shapes in finished frames with the resolved Word border
+//! paint without changing cell fills, tagged `BackgroundColor` attributes, text
+//! layout, or shared glyph/image data. The zero-width marker vlines remain in
+//! `CellGrid::vlines`, which `typst-pdf` still reads for PDF border tags.
 
 use std::collections::{HashMap, HashSet};
 #[cfg(not(target_arch = "wasm32"))]
@@ -143,7 +145,7 @@ fn marker_edge<'a>(item: &FrameItem, tables: &'a Tables) -> Option<(&'a Edge, Ab
     let Geometry::Line(end) = shape.geometry else {
         return None;
     };
-    if end.x != Abs::zero() || end.y <= Abs::zero() {
+    if end.x != Abs::zero() || end.y < Abs::zero() {
         return None;
     }
     let stroke = shape.stroke.as_ref()?;
@@ -160,6 +162,7 @@ fn paint_frame(frame: &mut Frame, tables: &Tables) -> bool {
     let mut groups = HashMap::new();
     let mut last_grid_paint = HashMap::new();
     let mut borders: HashMap<Span, Vec<(Point, FrameItem)>> = HashMap::new();
+    let mut marker_indices = Vec::new();
     for (index, (position, item)) in frame.items().enumerate() {
         if let FrameItem::Group(group) = item {
             // Keep unrelated glyph runs and images shared instead of cloning
@@ -174,23 +177,29 @@ fn paint_frame(frame: &mut Frame, tables: &Tables) -> bool {
         {
             last_grid_paint.insert(*span, index);
             if let Some((edge, height)) = marker_edge(item, tables) {
-                let mut paints = edge.paints(Size::new(Abs::zero(), height), Abs::zero());
-                for (at, _) in &mut paints {
-                    *at += *position;
+                marker_indices.push(index);
+                if height > Abs::zero() {
+                    let mut paints = edge.paints(Size::new(Abs::zero(), height), Abs::zero());
+                    for (at, _) in &mut paints {
+                        *at += *position;
+                    }
+                    borders.entry(*span).or_default().extend(paints);
                 }
-                borders.entry(*span).or_default().extend(paints);
             }
         }
     }
-    if borders.is_empty() && groups.is_empty() {
+    if marker_indices.is_empty() && groups.is_empty() {
         return false;
     }
     let mut items =
         Vec::with_capacity(frame.layer() + borders.values().map(Vec::len).sum::<usize>());
+    let mut next_marker = 0usize;
     for (index, (position, item)) in frame.items().enumerate() {
         if let Some(group) = groups.remove(&index) {
             items.push((*position, FrameItem::Group(group)));
-        } else if marker_edge(item, tables).is_none() {
+        } else if marker_indices.get(next_marker) == Some(&index) {
+            next_marker += 1;
+        } else {
             items.push((*position, item.clone()));
         }
         if let FrameItem::Shape(_, span) = item

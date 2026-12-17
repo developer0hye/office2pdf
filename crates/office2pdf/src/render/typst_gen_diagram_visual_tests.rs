@@ -5146,6 +5146,17 @@ fn a_powerpoint_right_legend_key_uses_its_measured_row_seat() {
     // The values are key-bottom minus label-baseline measurements from the
     // native one-factor exports in the #1680 report and its extra size/face
     // probes. A negative Typst baseline moves the square up by this amount.
+    //
+    // Substitutes that declare the same `hhea` box per 2048em as the face
+    // they stand in for: Carlito and Calibri 1950/-550/0, and Liberation Sans,
+    // Serif and Mono against Arial, Times New Roman and Courier New 2.82 at
+    // 1854/-434/67, 1825/-443/87 and 1705/-615/0.
+    const METRIC_CLONES: [&str; 4] = [
+        "Carlito",
+        "Liberation Sans",
+        "Liberation Serif",
+        "Liberation Mono",
+    ];
     let measured_seats: [(&str, f64, f64); 18] = [
         ("Calibri", 18.0, 0.1732),
         ("Arial", 10.0, 0.4832),
@@ -5176,8 +5187,13 @@ fn a_powerpoint_right_legend_key_uses_its_measured_row_seat() {
 
         // Some CI hosts lack optional Microsoft fonts. On those hosts the
         // converter uses its normal fallback metrics, which cannot be compared
-        // to this source-face measurement.
-        if chart_face_line_metrics_em(family, false).is_none() {
+        // to this source-face measurement. Nor can a substitute's, unless it
+        // is a metric clone declaring the source face's own `hhea` box:
+        // Trebuchet MS measured on Ubuntu seats the key 0.57pt off (#2208).
+        if chart_face_line_metrics_em(family, false).is_none()
+            || crate::render::pdf::substitute_face_family(family)
+                .is_some_and(|face| !METRIC_CLONES.contains(&face.as_str()))
+        {
             continue;
         }
         let typst_baseline_pt =
@@ -5498,6 +5514,14 @@ fn non_worksheet_horizontal_value_axes_keep_their_existing_label_gap() {
 fn a_framed_column_chart_reserves_powerpoint_measured_chrome() {
     // Native PowerPoint 16.112 export of slide 14 in the #841 Contoso deck.
     // The coordinates are relative to its 401.95 x 344.25pt graphic frame.
+    //
+    // With no face for the deck's Avenir Next LT Pro, the plot's own top inset
+    // falls back on the constant `CHART_COLUMN_TOP_PAD_PT` and
+    // `CHART_COLUMN_TOP_PAD_EM` pad. A substitute's window box replaces it: a
+    // host's Noto Serif puts the plot top 0.89pt low (issue #2208).
+    if crate::render::pdf::substitute_face_family("Avenir Next LT Pro").is_some() {
+        return;
+    }
     let mut chart = crowded_column_chart();
     chart.text_style.size_pt = Some(11.97);
     chart.category_axis_text_style.size_pt = Some(11.97);
@@ -6453,6 +6477,151 @@ fn gift_budget_compiled_columns_land_on_native_whole_sheet_points() {
             );
         }
     }
+}
+
+/// The same whole-point columns on the unscaled control: the public workbook
+/// with only `xl/worksheets/sheet2.xml`'s `pageSetUpPr/@fitToPage` set to
+/// `false`. Excel for Mac 16.112 prints its first chart tile (page 2) with the
+/// frame at 344.9874pt, the plot from 380.109pt and every column edge on a
+/// whole page point. The rounding is only right on that origin: the July
+/// column's continuous left edge is 889.28pt, so the 0.275pt-right fractional
+/// centre the converter once printed rounded it to 890pt, one point narrower
+/// than native (#1735).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn gift_budget_unscaled_columns_land_on_native_whole_page_points() {
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1603_gift_budget.xlsx");
+    let unscaled: Vec<u8> = repackaged_with_part(data, "xl/worksheets/sheet2.xml", |xml| {
+        xml.replace(
+            "<pageSetUpPr fitToPage=\"true\"/>",
+            "<pageSetUpPr fitToPage=\"false\"/>",
+        )
+    });
+    let (doc, _) = crate::parser::Parser::parse(
+        &crate::parser::xlsx::XlsxParser,
+        &unscaled,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the unscaled gift-budget control parses");
+    let output = generate_typst(&doc).unwrap();
+    let pages = crate::render::pdf::compiled_page_paint_sequences(&output.source, &output.images)
+        .expect("the unscaled gift-budget control compiles");
+    assert_eq!(pages.len(), 3, "native prints the control on three pages");
+    let tile = &pages[1];
+
+    let series_paints = [
+        typst::visualize::Color::from_u8(0x3D, 0x2B, 0x2D, 255),
+        typst::visualize::Color::from_u8(0x7A, 0x63, 0x69, 255),
+        typst::visualize::Color::from_u8(0x5D, 0x37, 0x54, 255),
+    ];
+    let mut columns: Vec<(f64, f64)> = tile
+        .iter()
+        .filter(|paint| {
+            let (left, top, right, bottom) = paint.bounds;
+            paint
+                .rectangle_fill
+                .as_ref()
+                .is_some_and(|fill| series_paints.contains(fill))
+                && left > 370.0
+                && right < 1191.0
+                && top > 140.0
+                && bottom < 395.0
+                && bottom - top > 1.0
+        })
+        .map(|paint| (paint.bounds.0, paint.bounds.2))
+        .collect();
+    columns.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    // January, April, June's two stacked series and July.
+    let native: [(f64, f64); 5] = [
+        (404.0, 437.0),
+        (647.0, 679.0),
+        (808.0, 841.0),
+        (808.0, 841.0),
+        (889.0, 922.0),
+    ];
+    assert_eq!(columns.len(), native.len(), "painted columns {columns:?}");
+    for (index, ((left, right), (native_left, native_right))) in
+        columns.iter().zip(native).enumerate()
+    {
+        assert!(
+            (left - native_left).abs() <= 0.01 && (right - native_right).abs() <= 0.01,
+            "column {index}: native {native_left}..{native_right}pt, got {left:.4}..{right:.4}pt"
+        );
+    }
+    let plot_left: f64 = tile
+        .iter()
+        .filter(|paint| {
+            let (left, top, right, bottom) = paint.bounds;
+            paint.stroke.is_some() && right - left > 900.0 && bottom - top < 1.0
+        })
+        .map(|paint| paint.bounds.0)
+        .fold(f64::INFINITY, f64::min);
+    assert!(
+        (plot_left - 380.109).abs() <= 0.02,
+        "the plot's gridlines start at {plot_left}pt, native 380.109pt"
+    );
+}
+
+/// The unscaled control's second page-column (page 3: columns P..R, 245pt)
+/// takes its own whole-point seat. Each tile centres its own columns, so the
+/// fractional 1,190.55pt A3 page left the two tiles different remainders,
+/// 0.275pt on page 2 and 0.775pt here (#1746). On Excel's 1,191pt page this
+/// tile's exact centre is 473pt and `floor(centre) - 1` puts its grid at
+/// 472pt. Excel for Mac 16.112 prints the title bands' raw fills at
+/// 472..708pt and clips the tile's first column one point in (#1605), so they
+/// paint 473..708pt. The chart frame, anchored 784.0126pt left of column P,
+/// starts at -312.0126pt. Both values come from the native trace recorded in
+/// `assets/bugfixes/issue-1607/layout-audit.json`.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn gift_budget_unscaled_continuation_tile_seats_on_its_own_whole_point() {
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1603_gift_budget.xlsx");
+    let unscaled: Vec<u8> = repackaged_with_part(data, "xl/worksheets/sheet2.xml", |xml| {
+        xml.replace(
+            "<pageSetUpPr fitToPage=\"true\"/>",
+            "<pageSetUpPr fitToPage=\"false\"/>",
+        )
+    });
+    let (doc, _) = crate::parser::Parser::parse(
+        &crate::parser::xlsx::XlsxParser,
+        &unscaled,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the unscaled gift-budget control parses");
+    let output = generate_typst(&doc).unwrap();
+    let pages = crate::render::pdf::compiled_page_paint_sequences(&output.source, &output.images)
+        .expect("the unscaled gift-budget control compiles");
+    assert_eq!(pages.len(), 3, "native prints the control on three pages");
+    let tile = &pages[2];
+
+    let title_band = typst::visualize::Color::from_u8(0xDA, 0xB6, 0xBA, 255);
+    let bands: Vec<(f64, f64)> = tile
+        .iter()
+        .filter(|paint| paint.rectangle_fill.as_ref() == Some(&title_band))
+        .map(|paint| (paint.bounds.0, paint.bounds.2))
+        .collect();
+    assert_eq!(bands.len(), 2, "the F2:Q2 and F5:Q5 bands: {bands:?}");
+    for (left, right) in bands {
+        assert!(
+            (left - 473.0).abs() <= 0.01 && (right - 708.0).abs() <= 0.01,
+            "a title band paints {left:.4}..{right:.4}pt, native 473..708pt"
+        );
+    }
+
+    let white = typst::visualize::Color::from_u8(0xFF, 0xFF, 0xFF, 255);
+    let frame_left: f64 = tile
+        .iter()
+        .filter(|paint| {
+            let (left, _, right, _) = paint.bounds;
+            paint.rectangle_fill.as_ref() == Some(&white) && right - left > 1000.0
+        })
+        .map(|paint| paint.bounds.0)
+        .next()
+        .expect("the chart frame continues onto page 3");
+    assert!(
+        (frame_left - -312.0126).abs() <= 0.01,
+        "the chart frame starts at {frame_left:.4}pt, native -312.0126pt"
+    );
 }
 
 /// The whole-point rule is a property of anchored worksheet columns, not of
@@ -7589,11 +7758,11 @@ fn repackaged_with_part(data: &[u8], part: &str, patch: impl Fn(&str) -> String)
     let mut patched: bool = false;
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).expect("the entry is readable");
-        let name: String = entry.name().to_string();
+        let name: String = entry.name().expect("entry name should decode").into_owned();
         let mut bytes: Vec<u8> = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut bytes).expect("the entry decompresses");
         rebuilt
-            .start_file(&name, zip::write::FileOptions::default())
+            .start_file(&name, zip::write::SimpleFileOptions::default())
             .expect("the entry is writable");
         if name == part {
             let xml: String = String::from_utf8(bytes).expect("the part is UTF-8 XML");
@@ -11644,11 +11813,16 @@ fn budget_month_axis_uses_its_major_theme_font() {
 /// the grid paint. These left edges are from a fresh Excel for Mac 16.112.3
 /// export of the reported #1719 workbook, page 2; keeping the physical margin
 /// origin leaves a fractional-point residual at scale 0.78. The page-level
-/// move must carry both axes, with no inverse text move restoring the old
-/// physical origin.
+/// offset must carry both axes, with no inverse text move restoring the old
+/// physical origin. The offset is a breakable `#pad` so a fitted sheet longer
+/// than one page still continues onto the next (issue #2472).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn fitted_budget_cell_text_uses_the_snapped_sheet_origin() {
+    // The 0.78 fit follows the Normal font's column unit.
+    if crate::test_support::budget_normal_font_substitute().is_some() {
+        return;
+    }
     let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1181_fit_to_height.xlsx");
     let (doc, _) = crate::parser::Parser::parse(
         &crate::parser::xlsx::XlsxParser,
@@ -11661,21 +11835,27 @@ fn fitted_budget_cell_text_uses_the_snapped_sheet_origin() {
         crate::render::pdf::compiled_text_runs_with_images(&output.source, &output.images, 1)
             .expect("the fitted budget sheet compiles");
 
+    assert!(
+        output.source.lines().any(|line| line
+            .contains("#pad(left: 0.64pt, right: -0.64pt, top: -0.18pt, bottom: 0.18pt)[")),
+        "the fitted paint group must use the snapped two-axis origin"
+    );
     let move_lines: Vec<&str> = output
         .source
         .lines()
         .filter(|line| line.contains("#move("))
         .collect();
     assert!(
-        move_lines
-            .iter()
-            .any(|line| line.contains("dx: 0.475pt") && line.contains("dy: -0.18pt")),
-        "the fitted paint group must use the snapped two-axis origin"
-    );
-    assert!(
         !move_lines
             .iter()
-            .any(|line| line.contains("dx: -0.475pt") && line.contains("dy: 0.18pt")),
+            .any(|line| line.contains("dx: -0.64pt") && line.contains("dy: 0.18pt")),
+        "cell text must not countershift back to the physical margin origin"
+    );
+    assert!(
+        !output
+            .source
+            .lines()
+            .any(|line| line.contains("#pad(left: -0.64pt") && line.contains("top: 0.18pt")),
         "cell text must not countershift back to the physical margin origin"
     );
 
@@ -11747,6 +11927,10 @@ fn budget_scatter_marker_retains_its_declared_size() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn budget_compiled_marker_centers_match_native_placement_controls() {
+    // The 0.78 fit follows the Normal font's column unit.
+    if crate::test_support::budget_normal_font_substitute().is_some() {
+        return;
+    }
     let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1181_fit_to_height.xlsx");
     use crate::ir::ChartLine;
     let outline = |width| ChartLine::Explicit {

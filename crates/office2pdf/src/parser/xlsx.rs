@@ -206,20 +206,27 @@ fn sheet_print_footer(
 /// An unrecognised *positive* code is a different case: the file names a paper
 /// this table does not model, and nothing in the schema says what to
 /// substitute, so those keep the renderer's A4 default.
+///
+/// Excel prints ISO A-series paper on a whole-point page box — its native
+/// exports carry A3 as 842 x 1191pt and A4 as 595 x 842pt — so those rows are
+/// rounded rather than the exact millimetre conversion; a fractional box
+/// seated every bottom- or right-anchored mark, the footer included, up to
+/// 0.45pt off (issue #1730). The JIS B rows have no native export to confirm
+/// the same rounding and keep their exact sizes.
 fn worksheet_paper_size(code: u32) -> PageSize {
     let (width, height) = match code {
-        0 => (612.0, 792.0),        // `paperSize` omitted — schema default
-        1 | 2 => (612.0, 792.0),    // Letter / Letter Small
-        3 => (792.0, 1224.0),       // Tabloid
-        4 => (1224.0, 792.0),       // Ledger
-        5 => (612.0, 1008.0),       // Legal
-        6 => (396.0, 612.0),        // Statement
-        7 => (522.0, 756.0),        // Executive
-        8 => (841.89, 1190.55),     // A3
-        9 | 10 => (595.28, 841.89), // A4 / A4 Small
-        11 => (419.53, 595.28),     // A5
-        12 => (728.50, 1031.81),    // B4 (JIS)
-        13 => (515.91, 728.50),     // B5 (JIS)
+        0 => (612.0, 792.0),      // `paperSize` omitted — schema default
+        1 | 2 => (612.0, 792.0),  // Letter / Letter Small
+        3 => (792.0, 1224.0),     // Tabloid
+        4 => (1224.0, 792.0),     // Ledger
+        5 => (612.0, 1008.0),     // Legal
+        6 => (396.0, 612.0),      // Statement
+        7 => (522.0, 756.0),      // Executive
+        8 => (842.0, 1191.0),     // A3
+        9 | 10 => (595.0, 842.0), // A4 / A4 Small
+        11 => (420.0, 595.0),     // A5
+        12 => (728.50, 1031.81),  // B4 (JIS)
+        13 => (515.91, 728.50),   // B5 (JIS)
         _ => return PageSize::default(),
     };
     PageSize { width, height }
@@ -271,6 +278,30 @@ fn sheet_fit(
         "Selected worksheet print scaling"
     );
     fit
+}
+
+/// Whether any worksheet drawing anchors to the sheet: a chart, picture,
+/// text box or line shape. Such a sheet keeps its dimension's rows, because a
+/// drawing can hang below the last inked cell (issue #2475).
+fn sheet_has_drawings(
+    sheet_name: &str,
+    charts: &std::collections::HashMap<String, Vec<RawChartAnchor>>,
+    images: &std::collections::HashMap<String, Vec<RawImageAnchor>>,
+    text_boxes: &std::collections::HashMap<String, Vec<RawTextBoxAnchor>>,
+    line_shapes: &std::collections::HashMap<String, Vec<RawLineAnchor>>,
+) -> bool {
+    charts
+        .get(sheet_name)
+        .is_some_and(|anchors| !anchors.is_empty())
+        || images
+            .get(sheet_name)
+            .is_some_and(|anchors| !anchors.is_empty())
+        || text_boxes
+            .get(sheet_name)
+            .is_some_and(|anchors| !anchors.is_empty())
+        || line_shapes
+            .get(sheet_name)
+            .is_some_and(|anchors| !anchors.is_empty())
 }
 
 /// Row-height sum used to choose the sheet's fit-to-page scale.
@@ -377,14 +408,15 @@ fn empty_workbook_page(
 }
 
 /// Preserve a worksheet's paper size and landscape orientation in the IR.
-fn sheet_page_size(
-    sheet: &umya_spreadsheet::Worksheet,
-    uses_converter_paper_default: bool,
-) -> PageSize {
+///
+/// A sheet with no paper state follows Excel's application paper, A4 on the
+/// reference machine (issue #1382), which Excel prints on the same whole-point
+/// box as a declared A4.
+fn sheet_page_size(sheet: &umya_spreadsheet::Worksheet, uses_application_paper: bool) -> PageSize {
     let page_setup = sheet.get_page_setup();
     let paper_size_code: u32 = *page_setup.get_paper_size();
-    let size: PageSize = if paper_size_code == 0 && uses_converter_paper_default {
-        PageSize::default()
+    let size: PageSize = if paper_size_code == 0 && uses_application_paper {
+        worksheet_paper_size(9)
     } else {
         worksheet_paper_size(paper_size_code)
     };
@@ -539,6 +571,7 @@ fn anchored_image(
         fill_rect: None,
         shadow: None,
         paragraph_spacing: None,
+        paragraph_indent: None,
     };
     crate::ir::SheetImage {
         anchor_row: anchor.from_row + 1,
@@ -721,6 +754,7 @@ fn anchored_line_shape(
             stroke: Some(anchor.stroke),
             rotation_deg: None,
             opacity: None,
+            stroke_opacity: None,
             shadow: None,
             top_bevel: None,
         },
@@ -970,6 +1004,13 @@ impl XlsxParser {
                 sparklines_by_sheet.get(sheet.get_name()),
                 indexed_colors.as_deref(),
                 !format_properties_less_sheets.contains(sheet.get_name()),
+                sheet_has_drawings(
+                    sheet.get_name(),
+                    &chart_map,
+                    &image_map,
+                    &text_box_map,
+                    &line_shape_map,
+                ),
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
@@ -1348,6 +1389,13 @@ impl Parser for XlsxParser {
                 sparklines_by_sheet.get(sheet.get_name()),
                 indexed_colors.as_deref(),
                 !format_properties_less_sheets.contains(sheet.get_name()),
+                sheet_has_drawings(
+                    sheet.get_name(),
+                    &chart_map,
+                    &image_map,
+                    &text_box_map,
+                    &line_shape_map,
+                ),
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.

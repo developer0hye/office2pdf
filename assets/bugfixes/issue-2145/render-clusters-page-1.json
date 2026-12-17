@@ -1,67 +1,195 @@
 {
   "clusters": [
     {
-      "area_pt2": 37.6128,
+      "area_pt2": 54.3744,
       "bbox_pt": {
-        "height": 8.64,
-        "width": 9.12,
-        "x": 135.12,
-        "y": 75.12
+        "height": 6.72,
+        "width": 13.68,
+        "x": 152.16,
+        "y": 188.16
       },
       "disposition": {
         "issue": "#1874",
         "kind": "issue",
-        "note": "Fresh linear-RGB candidate review of the 300-DPI GT/current/diff crop shows A and adjacent vertical glyph stems with the existing sub-material placement and outline differences. Measured text dx is 0.46pt and baseline difference is at most 0.23645pt. Plain Arial 12pt remains black, present and unclipped; no changed face or emphasis. Difference is noticeable only with aligned comparison. Geometry is real and is not waived as antialiasing."
+        "note": "Fresh 300-DPI inspection of the full page, diff, and matched crops against Microsoft Word 16.118 GT shows plain Arial 12pt glyph stems ('A', 'line', '1.') in Row 1 cell A and Row 2 cell A with the existing sub-material placement difference (dx 0.46pt, baseline dy <= 0.24pt). Text is black, crisp, unclipped, and unchanged from baseline; real geometry is tracked under #1874 rather than waived as antialiasing."
       },
-      "id": "p1-607f9578e92c",
+      "id": "p1-f2b260472d42",
       "region": "top-left"
     },
     {
-      "area_pt2": 37.6128,
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 13.68,
+        "x": 152.16,
+        "y": 77.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and matched crops against Microsoft Word 16.118 GT shows plain Arial 12pt glyph stems ('A', 'line', '1.') in Row 1 cell A and Row 2 cell A with the existing sub-material placement difference (dx 0.46pt, baseline dy <= 0.24pt). Text is black, crisp, unclipped, and unchanged from baseline; real geometry is tracked under #1874 rather than waived as antialiasing."
+      },
+      "id": "p1-149a7300c37f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 167.04,
+        "width": 0.24,
+        "x": 71.76,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and vertical-border crops confirms all three vertical hairlines (left, middle, right) are continuous and solid black across both automatic-height rows. Each 0.24pt (1px at 300 DPI) flanking strip reflects the existing sub-material 0.24pt horizontal offset between Word's centered 0.48pt borders ([B-0.24, B+0.24]) and WordPositiveAxisBands ([B, B+0.48]), tracked under #1874."
+      },
+      "id": "p1-921755442a3d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.9744,
+      "bbox_pt": {
+        "height": 166.56,
+        "width": 0.24,
+        "x": 432.24,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and vertical-border crops confirms all three vertical hairlines (left, middle, right) are continuous and solid black across both automatic-height rows. Each 0.24pt (1px at 300 DPI) flanking strip reflects the existing sub-material 0.24pt horizontal offset between Word's centered 0.48pt borders ([B-0.24, B+0.24]) and WordPositiveAxisBands ([B, B+0.48]), tracked under #1874."
+      },
+      "id": "p1-a0060df19442",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.9952,
       "bbox_pt": {
         "height": 8.64,
-        "width": 9.12,
+        "width": 9.36,
         "x": 135.12,
         "y": 186.0
       },
       "disposition": {
         "issue": "#1874",
         "kind": "issue",
-        "note": "Fresh linear-RGB candidate review of the 300-DPI GT/current/diff crop shows A and adjacent vertical glyph stems with the existing sub-material placement and outline differences. Measured text dx is 0.46pt and baseline difference is at most 0.23645pt. Plain Arial 12pt remains black, present and unclipped; no changed face or emphasis. Difference is noticeable only with aligned comparison. Geometry is real and is not waived as antialiasing."
+        "note": "Fresh 300-DPI inspection of the full page, diff, and matched crops against Microsoft Word 16.118 GT shows plain Arial 12pt glyph stems ('A', 'line', '1.') in Row 1 cell A and Row 2 cell A with the existing sub-material placement difference (dx 0.46pt, baseline dy <= 0.24pt). Text is black, crisp, unclipped, and unchanged from baseline; real geometry is tracked under #1874 rather than waived as antialiasing."
       },
-      "id": "p1-27edb32185d4",
+      "id": "p1-e814d1781902",
       "region": "top-left"
     },
     {
-      "area_pt2": 30.4128,
+      "area_pt2": 38.9952,
       "bbox_pt": {
-        "height": 6.72,
-        "width": 6.0,
-        "x": 155.76,
-        "y": 188.16
+        "height": 8.64,
+        "width": 9.36,
+        "x": 135.12,
+        "y": 75.12
       },
       "disposition": {
         "issue": "#1874",
         "kind": "issue",
-        "note": "Fresh linear-RGB candidate review of the 300-DPI GT/current/diff crop shows the n/e glyph outlines with the existing sub-material placement and outline differences. Measured text dx is 0.46pt and baseline difference is at most 0.23645pt. Plain Arial 12pt remains black, present and unclipped; no changed face or emphasis. Difference is noticeable only with aligned comparison. Geometry is real and is not waived as antialiasing."
+        "note": "Fresh 300-DPI inspection of the full page, diff, and matched crops against Microsoft Word 16.118 GT shows plain Arial 12pt glyph stems ('A', 'line', '1.') in Row 1 cell A and Row 2 cell A with the existing sub-material placement difference (dx 0.46pt, baseline dy <= 0.24pt). Text is black, crisp, unclipped, and unchanged from baseline; real geometry is tracked under #1874 rather than waived as antialiasing."
       },
-      "id": "p1-d8cd736b2d42",
+      "id": "p1-c89a0c04cc77",
       "region": "top-left"
     },
     {
-      "area_pt2": 30.4128,
+      "area_pt2": 26.496,
       "bbox_pt": {
-        "height": 6.72,
-        "width": 6.0,
-        "x": 155.76,
-        "y": 77.28
+        "height": 110.4,
+        "width": 0.24,
+        "x": 72.24,
+        "y": 72.48
       },
       "disposition": {
         "issue": "#1874",
         "kind": "issue",
-        "note": "Fresh linear-RGB candidate review of the 300-DPI GT/current/diff crop shows the n/e glyph outlines with the existing sub-material placement and outline differences. Measured text dx is 0.46pt and baseline difference is at most 0.23645pt. Plain Arial 12pt remains black, present and unclipped; no changed face or emphasis. Difference is noticeable only with aligned comparison. Geometry is real and is not waived as antialiasing."
+        "note": "Fresh 300-DPI inspection of the full page, diff, and vertical-border crops confirms all three vertical hairlines (left, middle, right) are continuous and solid black across both automatic-height rows. Each 0.24pt (1px at 300 DPI) flanking strip reflects the existing sub-material 0.24pt horizontal offset between Word's centered 0.48pt borders ([B-0.24, B+0.24]) and WordPositiveAxisBands ([B, B+0.48]), tracked under #1874."
       },
-      "id": "p1-4425fe115978",
+      "id": "p1-df98acfb0dec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 110.4,
+        "width": 0.24,
+        "x": 251.76,
+        "y": 72.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and vertical-border crops confirms all three vertical hairlines (left, middle, right) are continuous and solid black across both automatic-height rows. Each 0.24pt (1px at 300 DPI) flanking strip reflects the existing sub-material 0.24pt horizontal offset between Word's centered 0.48pt borders ([B-0.24, B+0.24]) and WordPositiveAxisBands ([B, B+0.48]), tracked under #1874."
+      },
+      "id": "p1-53aecb2d0640",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 110.4,
+        "width": 0.24,
+        "x": 252.24,
+        "y": 72.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and vertical-border crops confirms all three vertical hairlines (left, middle, right) are continuous and solid black across both automatic-height rows. Each 0.24pt (1px at 300 DPI) flanking strip reflects the existing sub-material 0.24pt horizontal offset between Word's centered 0.48pt borders ([B-0.24, B+0.24]) and WordPositiveAxisBands ([B, B+0.48]), tracked under #1874."
+      },
+      "id": "p1-8c6734e55f38",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 110.4,
+        "width": 0.24,
+        "x": 431.76,
+        "y": 72.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and vertical-border crops confirms all three vertical hairlines (left, middle, right) are continuous and solid black across both automatic-height rows. Each 0.24pt (1px at 300 DPI) flanking strip reflects the existing sub-material 0.24pt horizontal offset between Word's centered 0.48pt borders ([B-0.24, B+0.24]) and WordPositiveAxisBands ([B, B+0.48]), tracked under #1874."
+      },
+      "id": "p1-620687f42a5d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 168.96,
+        "y": 186.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and matched crops against Microsoft Word 16.118 GT shows plain Arial 12pt glyph stems ('A', 'line', '1.') in Row 1 cell A and Row 2 cell A with the existing sub-material placement difference (dx 0.46pt, baseline dy <= 0.24pt). Text is black, crisp, unclipped, and unchanged from baseline; real geometry is tracked under #1874 rather than waived as antialiasing."
+      },
+      "id": "p1-2d4cceab63b9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 168.96,
+        "y": 75.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Fresh 300-DPI inspection of the full page, diff, and matched crops against Microsoft Word 16.118 GT shows plain Arial 12pt glyph stems ('A', 'line', '1.') in Row 1 cell A and Row 2 cell A with the existing sub-material placement difference (dx 0.46pt, baseline dy <= 0.24pt). Text is black, crisp, unclipped, and unchanged from baseline; real geometry is tracked under #1874 rather than waived as antialiasing."
+      },
+      "id": "p1-a76831976e0c",
       "region": "top-left"
     }
   ],
@@ -76,9 +204,9 @@
   "schema_version": 1,
   "strict": true,
   "summary": {
-    "dispositioned": 4,
+    "dispositioned": 12,
     "duplicate": 0,
-    "total": 4,
+    "total": 12,
     "undispositioned": 0,
     "unknown": 0
   },

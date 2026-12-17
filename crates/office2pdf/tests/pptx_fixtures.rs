@@ -1849,3 +1849,245 @@ fn structure_table_cell_run_keeps_the_typeface_it_declares() {
          style's"
     );
 }
+
+// ---------------------------------------------------------------------------
+// issue_2157_paragraph_default_size.pptx — the issue's one-slide deck. Shape 3
+// holds six paragraphs that each declare `<a:pPr><a:defRPr sz="2400"/>` while
+// none of their runs states a size; the deck's `p:defaultTextStyle` says 18pt
+// (issue #2157). The native PowerPoint export draws those runs at 24pt, and
+// `scripts/probes/issue-2157-paragraph-default-run-props.json` varies the
+// `<a:defRPr>` one factor at a time against it.
+// ---------------------------------------------------------------------------
+
+/// Every `sz`-less run of shape 3 reaches the compiled Typst at its
+/// paragraph's 24pt default, not the deck's 18pt, and the 22pt heading keeps
+/// its own size.
+#[test]
+fn issue_2157_paragraph_default_size_reaches_the_compiled_runs() {
+    let data = load_fixture("issue_2157_paragraph_default_size.pptx");
+    let (document, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let source = generate_typst(&document).unwrap().source;
+
+    // A run's text, or one word of it, follows the `#text(...)` call that sets
+    // its size on the same line.
+    let size_before = |text: &str| -> Option<String> {
+        let line: &str = source.lines().find(|line| line.contains(text))?;
+        let prefix: &str = &line[..line.find(text)?];
+        let start: usize = prefix.rfind("size: ")? + "size: ".len();
+        let end: usize = start + prefix[start..].find("pt")?;
+        Some(prefix[start..end].to_string())
+    };
+
+    for line in [
+        "Ligne 0 : visible ",
+        "Ligne 1 : ",
+        "Ligne 4 : ",
+        " with previous sans ",
+    ] {
+        assert_eq!(
+            size_before(line).as_deref(),
+            Some("24"),
+            "{line:?} takes its paragraph's <a:defRPr sz=\"2400\">"
+        );
+    }
+    assert_eq!(
+        size_before("paragraphes").as_deref(),
+        Some("22"),
+        "the heading run states its own 22pt"
+    );
+}
+
+#[test]
+fn issue_2157_paragraph_default_size_smoke() {
+    assert_produces_valid_pdf("issue_2157_paragraph_default_size.pptx");
+}
+
+// ---------------------------------------------------------------------------
+// issue_2159_style_ref_alpha.pptx — the issue's two-slide deck. Each slide
+// groups an ellipse and a rectangle that take their fill (the theme's gradient
+// fill style 3) and outline (line style 1) from `<p:style>`. Slide 2 adds
+// `<a:alpha val="50000"/>` to the `a:fillRef` and `a:lnRef` colours (issue
+// #2159). The native PowerPoint export masks each slide-2 gradient with one
+// uniform 0.502 soft mask and strokes each outline at `/CA 0.502`.
+// ---------------------------------------------------------------------------
+
+/// Slide 2's style-reference alpha reaches both shapes' fill and outline;
+/// slide 1 states none and stays opaque.
+#[test]
+fn issue_2159_style_reference_alpha_reaches_fill_and_outline() {
+    let pages = fixed_pages("issue_2159_style_ref_alpha.pptx");
+    assert_eq!(pages.len(), 2);
+    let paint = |page: &FixedPage| -> Vec<(bool, Option<f64>, Option<f64>)> {
+        page.elements
+            .iter()
+            .filter_map(|element| match &element.kind {
+                FixedElementKind::Shape(shape) => Some((
+                    shape.gradient_fill.is_some(),
+                    shape.opacity,
+                    shape.stroke_opacity,
+                )),
+                _ => None,
+            })
+            .collect()
+    };
+
+    assert_eq!(paint(&pages[0]), vec![(true, None, None); 2]);
+    assert_eq!(paint(&pages[1]), vec![(true, Some(0.5), Some(0.5)); 2]);
+}
+
+/// The alpha survives codegen: slide 2's gradient stops and outlines
+/// composite at 128/255, the 0.502 PowerPoint writes, while slide 1's stay
+/// opaque.
+#[test]
+fn issue_2159_style_reference_alpha_composites_in_the_generated_source() {
+    let data = load_fixture("issue_2159_style_ref_alpha.pptx");
+    let (document, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let source = generate_typst(&document).unwrap().source;
+
+    assert_eq!(source.matches("gradient.linear(").count(), 4, "{source}");
+    assert_eq!(
+        source.matches(", 128), 0%), (rgb(").count(),
+        2,
+        "slide 2's two gradients start at 128/255: {source}"
+    );
+    assert_eq!(
+        source.matches(", 128), 100%)").count(),
+        2,
+        "and end at 128/255: {source}"
+    );
+    assert_eq!(
+        source.matches("stroke: (paint: rgb(").count(),
+        4,
+        "{source}"
+    );
+    assert_eq!(
+        source.matches(", 128), thickness: ").count(),
+        2,
+        "slide 2's two outlines paint at 128/255: {source}"
+    );
+}
+
+#[test]
+fn issue_2159_style_ref_alpha_smoke() {
+    assert_produces_valid_pdf("issue_2159_style_ref_alpha.pptx");
+}
+
+// ---------------------------------------------------------------------------
+// issue_2158_nofill_shadow.pptx — the issue's two-slide deck. Each slide holds
+// one rectangle with an explicit `<a:noFill/>`, the theme's line style 1
+// (0.75pt on slide 1, overridden to 7pt on slide 2) and theme effect style 2,
+// a 35% black `a:outerShdw` (issue #2158). The native PowerPoint export casts
+// that shadow from the outline alone: its flattened bitmap is a blurred ring
+// with a zero interior, so the rectangle stays white inside.
+// ---------------------------------------------------------------------------
+
+/// Each slide's shadow source is the stroked outline, never a filled box.
+#[test]
+fn issue_2158_unfilled_rectangle_casts_its_shadow_from_the_outline() {
+    let data = load_fixture("issue_2158_nofill_shadow.pptx");
+    let (document, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let output = generate_typst(&document).unwrap();
+    let svgs: Vec<&str> = output
+        .images
+        .iter()
+        .filter_map(|asset| std::str::from_utf8(&asset.data).ok())
+        .filter(|data| data.contains("<feGaussianBlur"))
+        .collect();
+
+    assert_eq!(svgs.len(), 2, "one shadow per slide");
+    for (svg, width) in svgs.iter().zip(["0.75", "7"]) {
+        assert!(
+            svg.contains("fill=\"none\"") && !svg.contains("fill=\"rgb("),
+            "the interior casts nothing: {svg}"
+        );
+        assert!(
+            svg.contains(&format!("stroke-width=\"{width}\"")),
+            "the {width}pt outline casts the ring: {svg}"
+        );
+    }
+}
+
+#[test]
+fn issue_2158_nofill_shadow_smoke() {
+    assert_produces_valid_pdf("issue_2158_nofill_shadow.pptx");
+}
+
+/// #2159's slide-2 shapes paint fill and outline at 50% alpha, and PowerPoint
+/// halves their shadow with them (its bitmap peaks at 45/255 where slide 1's
+/// opaque copies peak at 89/255). Each shadow source carries both alphas.
+#[test]
+fn issue_2159_translucent_shapes_cast_their_shadows_at_their_alpha() {
+    let data = load_fixture("issue_2159_style_ref_alpha.pptx");
+    let (document, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let output = generate_typst(&document).unwrap();
+    let svgs: Vec<&str> = output
+        .images
+        .iter()
+        .filter_map(|asset| std::str::from_utf8(&asset.data).ok())
+        .filter(|data| data.contains("<feGaussianBlur"))
+        .collect();
+
+    assert_eq!(svgs.len(), 4, "one shadow per shape");
+    let translucent: usize = svgs
+        .iter()
+        .filter(|svg| {
+            svg.contains("fill-opacity=\"0.5\"") && svg.contains("stroke-opacity=\"0.5\"")
+        })
+        .count();
+    assert_eq!(translucent, 2, "slide 2's two shadows: {svgs:?}");
+    assert!(
+        svgs[..2].iter().all(|svg| !svg.contains("-opacity=")),
+        "slide 1's opaque shapes cast at full strength: {svgs:?}"
+    );
+}
+
+// ---------------------------------------------------------------------------
+// issue_2497_emf_table.pptx — a table pasted as an EMF picture
+// ---------------------------------------------------------------------------
+
+const ISSUE_2497_FIXTURE: &str = "issue_2497_emf_table.pptx";
+
+#[test]
+fn smoke_issue_2497_emf_table() {
+    assert_produces_valid_pdf(ISSUE_2497_FIXTURE);
+}
+
+/// The reporter's script writes one slide whose picture is an EMF drawn the
+/// way a pasted spreadsheet range is: cell fills as `EMR_BITBLT` with
+/// `PATCOPY`, gridlines as `EMR_MOVETOEX`/`EMR_LINETO` and the cell values as
+/// `EMR_EXTTEXTOUTW`. The picture used to be omitted with a warning; it now
+/// converts, and its sixteen cells reach the PDF as searchable text in row
+/// order (issue #2497).
+#[test]
+fn issue_2497_emf_table_picture_keeps_its_cells_as_text() {
+    let data = load_fixture(ISSUE_2497_FIXTURE);
+    let (document, warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let omitted: Vec<String> = warnings
+        .iter()
+        .map(ToString::to_string)
+        .filter(|warning| warning.contains("omitted"))
+        .collect();
+    assert!(omitted.is_empty(), "{omitted:?}");
+    let output = generate_typst(&document).unwrap();
+    let svg: &str = output
+        .images
+        .iter()
+        .filter_map(|asset| std::str::from_utf8(&asset.data).ok())
+        .find(|data| data.contains("<svg"))
+        .expect("the EMF converts to an SVG picture");
+    assert_eq!(svg.matches("<text ").count(), 16, "{svg}");
+
+    // krilla draws SVG text one glyph per text object, which `pdf_extract`
+    // reads as one word per glyph; geometric extractors (pdftotext, mutool)
+    // join them at their natural advances. Compare the characters in order.
+    let text: String = pdf_text(ISSUE_2497_FIXTURE)
+        .chars()
+        .filter(|character| !character.is_whitespace())
+        .collect();
+    let cells: String = [
+        "Supplier", "Spend", "Rebate", "Net", "Contoso", "1,200", "30", "1,170", "Fabrikam", "980",
+        "0", "980", "Total", "2,180", "30", "2,150",
+    ]
+    .concat();
+    assert!(text.contains(&cells), "{text:?}");
+}

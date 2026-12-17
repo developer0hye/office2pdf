@@ -308,6 +308,130 @@ fn test_compile_pdfa2b_contains_xmp_metadata() {
     );
 }
 
+/// Every PDF/A level the API offers, with the XMP identification krilla
+/// writes for it: `pdfaid:part`, `pdfaid:conformance` (none for PDF/A-4) and
+/// `pdfaid:rev` (PDF/A-4 only).
+const PDF_A_LEVELS: [(crate::config::PdfStandard, &str, Option<&str>, Option<&str>); 11] = {
+    use crate::config::PdfStandard::*;
+    [
+        (PdfA1b, "1", Some("B"), None),
+        (PdfA1a, "1", Some("A"), None),
+        (PdfA2b, "2", Some("B"), None),
+        (PdfA2u, "2", Some("U"), None),
+        (PdfA2a, "2", Some("A"), None),
+        (PdfA3b, "3", Some("B"), None),
+        (PdfA3u, "3", Some("U"), None),
+        (PdfA3a, "3", Some("A"), None),
+        (PdfA4, "4", None, Some("2020")),
+        (PdfA4f, "4", Some("F"), Some("2020")),
+        (PdfA4e, "4", Some("E"), Some("2020")),
+    ]
+};
+
+fn assert_pdf_a_identification(
+    pdf: &[u8],
+    level: crate::config::PdfStandard,
+    part: &str,
+    conformance: Option<&str>,
+    rev: Option<&str>,
+) {
+    let text = String::from_utf8_lossy(pdf);
+    assert!(
+        text.contains(&format!("<pdfaid:part>{part}</pdfaid:part>")),
+        "{level:?} should identify PDF/A part {part}"
+    );
+    match conformance {
+        Some(conformance) => assert!(
+            text.contains(&format!(
+                "<pdfaid:conformance>{conformance}</pdfaid:conformance>"
+            )),
+            "{level:?} should identify conformance {conformance}"
+        ),
+        None => assert!(
+            !text.contains("pdfaid:conformance"),
+            "{level:?} carries no conformance letter"
+        ),
+    }
+    match rev {
+        Some(rev) => assert!(
+            text.contains(&format!("<pdfaid:rev>{rev}</pdfaid:rev>")),
+            "{level:?} should identify revision {rev}"
+        ),
+        None => assert!(
+            !text.contains("pdfaid:rev"),
+            "{level:?} carries no revision"
+        ),
+    }
+}
+
+#[test]
+fn test_each_pdf_a_level_reaches_the_exporter_as_itself() {
+    for (level, part, conformance, rev) in PDF_A_LEVELS {
+        let pdf = compile_to_pdf("Archival text.", &[], Some(level), &[], false, false)
+            .unwrap_or_else(|error| panic!("{level:?} export failed: {error}"));
+        assert_pdf_a_identification(&pdf, level, part, conformance, rev);
+    }
+}
+
+#[test]
+fn test_accessible_pdf_a_levels_turn_tagging_on() {
+    use crate::config::PdfStandard;
+    let source = "= Archived heading\n\nBody text.";
+    for level in [
+        PdfStandard::PdfA1a,
+        PdfStandard::PdfA2a,
+        PdfStandard::PdfA3a,
+    ] {
+        let pdf = compile_to_pdf(source, &[], Some(level), &[], false, false)
+            .unwrap_or_else(|error| panic!("{level:?} export failed: {error}"));
+        // Krilla writes a bare structure tree for these levels by itself;
+        // only Typst's tagging fills it with the document's heading.
+        assert!(
+            String::from_utf8_lossy(&pdf).contains("/H1"),
+            "{level:?} requires a tagged PDF with the document's structure"
+        );
+    }
+    // A basic level leaves tagging to the caller.
+    let pdf = compile_to_pdf(source, &[], Some(PdfStandard::PdfA3b), &[], false, false).unwrap();
+    assert!(!String::from_utf8_lossy(&pdf).contains("StructTreeRoot"));
+}
+
+/// PDF/UA-1 allows PDF 1.4 to 1.7. PDF/A-1 to PDF/A-3 overlap that range and
+/// combine with it; PDF/A-4 requires PDF 2.0 and does not.
+#[test]
+fn test_pdf_a_levels_combined_with_pdf_ua() {
+    use crate::config::PdfStandard;
+    for (level, part, conformance, rev) in PDF_A_LEVELS {
+        // PDF/UA-1 requires a document title.
+        let source = "#set document(title: \"Archive\")\n= Heading\n\nBody.";
+        let result = compile_to_pdf(source, &[], Some(level), &[], false, true);
+        let pdf_a_4 = matches!(
+            level,
+            PdfStandard::PdfA4 | PdfStandard::PdfA4f | PdfStandard::PdfA4e
+        );
+        if pdf_a_4 {
+            let message = result
+                .expect_err("PDF/A-4 cannot be combined with PDF/UA-1")
+                .to_string();
+            assert!(
+                message.contains("PDF/UA-1") && message.contains("PDF/A-4"),
+                "{level:?}: {message}"
+            );
+            assert!(
+                message.contains("requires version PDF 2.0"),
+                "{level:?} error should carry krilla's version hint: {message}"
+            );
+        } else {
+            let pdf = result.unwrap_or_else(|error| panic!("{level:?} + PDF/UA-1 failed: {error}"));
+            assert_pdf_a_identification(&pdf, level, part, conformance, rev);
+            assert!(
+                String::from_utf8_lossy(&pdf).contains("<pdfuaid:part>1</pdfuaid:part>"),
+                "{level:?} + PDF/UA-1 should identify PDF/UA part 1"
+            );
+        }
+    }
+}
+
 #[test]
 fn test_compile_default_no_pdfa_metadata() {
     let result = compile_to_pdf("Regular PDF", &[], None, &[], false, false).unwrap();
@@ -515,12 +639,21 @@ fn a_weight_suffixed_family_measures_the_member_its_name_denotes() {
     // 1069/-293/0 on 1000 upem and the light 1500/-293/0. Reading the regular's
     // box for a light request is then off by 0.431em, the same shape as reading
     // Arial's for Arial Black.
-    use crate::render::font_context::test_faces::{
-        noto_serif_at_weight, noto_serif_at_weight_with_ascender,
-    };
+    //
+    // Both members are renamed `Test Serif`, a family no host ships. Under the
+    // tracked face's own name, a host's `NotoSerif-Light.ttf` — which declares
+    // `Noto Serif Light` itself — answered the light request from disk before
+    // the chain reached the in-memory member, and measured its own 1069/-293
+    // box (issue #2208).
+    use crate::render::font_context::test_faces::noto_serif_named;
 
-    let regular: typst::text::Font = noto_serif_at_weight(400);
-    let light: typst::text::Font = noto_serif_at_weight_with_ascender(300, 1500);
+    let regular: typst::text::Font = noto_serif_named("Test Serif", 400, 1069);
+    let light: typst::text::Font = noto_serif_named("Test Serif", 300, 1500);
+    assert_eq!(
+        light.info().family,
+        "Test Serif",
+        "the book must file the light member under its base family"
+    );
     let expected_regular = declared_line_box_em(&regular);
     let expected_light = declared_line_box_em(&light);
     assert_ne!(
@@ -535,10 +668,10 @@ fn a_weight_suffixed_family_measures_the_member_its_name_denotes() {
     let (suffixed_line, base_line, suffixed_ascender, suffixed_gap) =
         crate::render::font_subst::with_font_search_context(Some(&context), || {
             (
-                font_line_metrics_em("Noto Serif Light"),
-                font_line_metrics_em("Noto Serif"),
-                font_hhea_ascender_em("Noto Serif Light"),
-                font_line_gap_em("Noto Serif Light"),
+                font_line_metrics_em("Test Serif Light"),
+                font_line_metrics_em("Test Serif"),
+                font_hhea_ascender_em("Test Serif Light"),
+                font_line_gap_em("Test Serif Light"),
             )
         });
 
@@ -555,12 +688,12 @@ fn a_weight_suffixed_family_measures_the_member_its_name_denotes() {
     };
     assert!(
         close(suffixed_line, expected_light),
-        "`Noto Serif Light` must measure the 300 member's own line box: \
+        "`Test Serif Light` must measure the 300 member's own line box: \
          {suffixed_line:?} against {expected_light:?}"
     );
     assert!(
         close(base_line, expected_regular),
-        "`Noto Serif` must still measure the regular member: \
+        "`Test Serif` must still measure the regular member: \
          {base_line:?} against {expected_regular:?}"
     );
 
@@ -574,6 +707,152 @@ fn a_weight_suffixed_family_measures_the_member_its_name_denotes() {
     assert!(
         (suffixed_gap - f64::from(light_ttf.line_gap()) / upem).abs() < 1e-12,
         "the line gap must come from the 300 member too: {suffixed_gap}"
+    );
+}
+
+/// A test pinning a native measurement of one family must tell that family's
+/// own face from a substitute its chain reached. A substitute answers every
+/// metric lookup with its own numbers, so `font_line_metrics_em(..).is_some()`
+/// cannot: on a host with the Ubuntu font, Trebuchet MS resolves to Ubuntu and
+/// re-fits the budget sheet at 0.74 instead of the native 0.78 (issue #2208).
+#[test]
+fn a_substitute_face_is_named_and_a_familys_own_face_is_not() {
+    use crate::render::font_context::test_faces::noto_serif_named;
+
+    let mut fonts: Vec<typst::text::Font> = vec![
+        noto_serif_named("Test Serif", 400, 1069),
+        noto_serif_named("Test Serif", 300, 1500),
+    ];
+    fonts.extend_from_slice(crate::bundled_fonts::noto_serif_fonts());
+    let context = crate::render::font_context::resolve_font_search_context_from_fonts(&fonts);
+    let (own, own_member, substitute) =
+        crate::render::font_subst::with_font_search_context(Some(&context), || {
+            (
+                substitute_face_family("Test Serif"),
+                substitute_face_family("Test Serif Light"),
+                // The substitute table sends this Office display face to the
+                // bundled Noto Serif (issue #1458).
+                substitute_face_family("Avenir Next LT Pro"),
+            )
+        });
+
+    assert_eq!(own, None, "a family's own face is not a substitute");
+    assert_eq!(
+        own_member, None,
+        "a weight-suffixed name answered by its family's 300 member is not a substitute"
+    );
+    assert_eq!(
+        substitute.as_deref(),
+        Some("Noto Serif"),
+        "the face another family's chain reached is named"
+    );
+}
+
+/// Word lays a line out by its own face's `hhea`, whatever face the converting
+/// host paints it with. A listed family therefore keeps its reference metrics
+/// whenever its own face does not answer, whether a substitute does or nothing
+/// does. Its own face, wherever one resolves, still answers for itself, and an
+/// unlisted family keeps whatever its chain reached (issue #2247).
+#[test]
+fn a_listed_family_this_host_lacks_is_measured_by_its_reference_hhea() {
+    let tahoma: HheaMetrics = HheaMetrics {
+        ascender: 2049,
+        descender: -423,
+        line_gap: 0,
+        units_per_em: 2048,
+    };
+    for resolved in [
+        None,
+        Some("Liberation Sans"),
+        Some("Arimo"),
+        Some("DejaVu Sans"),
+    ] {
+        assert_eq!(
+            reference_hhea_unless_own_face("Tahoma", resolved),
+            Some(tahoma),
+            "Tahoma resolved to {resolved:?} must keep Tahoma's reference metrics"
+        );
+    }
+    assert_eq!(
+        reference_hhea_unless_own_face(" TAHOMA ", Some("Liberation Sans")),
+        Some(tahoma),
+        "the family name is matched as Office matches it, case-insensitively"
+    );
+    for own in ["Tahoma", "tahoma"] {
+        assert_eq!(
+            reference_hhea_unless_own_face("Tahoma", Some(own)),
+            None,
+            "an installed or supplied Tahoma answers for itself"
+        );
+    }
+    for (family, resolved) in [
+        ("Arial", Some("Liberation Sans")),
+        ("Verdana", Some("DejaVu Sans")),
+        ("Verdana", None),
+    ] {
+        assert_eq!(
+            reference_hhea_unless_own_face(family, resolved),
+            None,
+            "{family} has no reference metrics, so its chain's face answers"
+        );
+    }
+
+    let (top_em, bottom_em, pitch_em) = tahoma.line_metrics_em();
+    assert!((top_em - 2049.0 / 2048.0).abs() < 1e-12, "{top_em}");
+    assert!((bottom_em - 423.0 / 2048.0).abs() < 1e-12, "{bottom_em}");
+    assert!((pitch_em - 2472.0 / 2048.0).abs() < 1e-12, "{pitch_em}");
+}
+
+/// Every Word line metric of a missing Tahoma is Tahoma's: `hhea` 2049/-423/0
+/// at 2048 units per em, read from the Tahoma and Tahoma Bold subsets Microsoft
+/// Word exports embed. Liberation Sans, which paints it since issue #2235,
+/// declares 1854/-434/67, so laying the line out on the painted face advanced
+/// each single-spaced line 4.7% short and seated it 0.0625em high (issue #2247).
+/// A host that installs Tahoma measures its own copy instead.
+#[test]
+fn a_missing_tahoma_keeps_tahomas_line_metrics() {
+    let own_face: Option<typst::text::Font> =
+        best_face("Tahoma").filter(|_| substitute_face_family("Tahoma").is_none());
+    let (expected_line, expected_ascender, expected_gap) = match own_face {
+        Some(font) => {
+            let instance = measured_instance(&font);
+            let ttf = instance.ttf();
+            let upem: f64 = f64::from(ttf.units_per_em()).max(1.0);
+            let hhea = ttf.tables().hhea;
+            let top: f64 = (f64::from(hhea.ascender) + f64::from(hhea.line_gap)) / upem;
+            let pitch: f64 = (f64::from(hhea.ascender) - f64::from(hhea.descender)
+                + f64::from(hhea.line_gap))
+                / upem;
+            (
+                (top, pitch - top, pitch),
+                f64::from(hhea.ascender) / upem,
+                f64::from(hhea.line_gap) / upem,
+            )
+        }
+        None => (
+            (2049.0 / 2048.0, 423.0 / 2048.0, 2472.0 / 2048.0),
+            2049.0 / 2048.0,
+            0.0,
+        ),
+    };
+
+    let line = font_line_metrics_em("Tahoma").expect("Tahoma's line metrics are always known");
+    assert!(
+        (line.0 - expected_line.0).abs() < 1e-12
+            && (line.1 - expected_line.1).abs() < 1e-12
+            && (line.2 - expected_line.2).abs() < 1e-12,
+        "Tahoma must be laid out on Tahoma's line, not its substitute's: \
+         {line:?} against {expected_line:?}"
+    );
+    let ascender: f64 = font_hhea_ascender_em("Tahoma").expect("Tahoma's ascender is always known");
+    assert!(
+        (ascender - expected_ascender).abs() < 1e-12,
+        "a Tahoma header must be seated on Tahoma's ascender: {ascender}"
+    );
+    let gap: f64 = font_line_gap_em("Tahoma").expect("Tahoma's line gap is always known");
+    assert!(
+        (gap - expected_gap).abs() < 1e-12,
+        "Tahoma's line gap must not be its substitute's: {gap}"
     );
 }
 

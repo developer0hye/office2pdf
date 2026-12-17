@@ -21,7 +21,7 @@ sheet_names: Array<string> | null,
  * [`XlsxUiScript::Hangul`]; use [`XlsxUiScript::Latin`] for workbooks
  * printed from an English, Danish, German or other Latin-script Excel.
  */
-xlsx_ui_script: XlsxUiScript,
+xlsx_ui_script: XlsxUiScript, 
 /**
  * Filter PPTX slides by range (1-indexed). If `None`, all visible slides
  * are included unless `include_hidden_slides` is enabled.
@@ -32,9 +32,9 @@ slide_range: SlideRange | null,
  * Defaults to `false`, matching PowerPoint PDF export. Slide ranges still
  * use source slide ordinals whether hidden slides are included or omitted.
  */
-include_hidden_slides: boolean,
+include_hidden_slides: boolean, 
 /**
- * PDF standard to enforce. If `None`, produces a standard PDF 1.7.
+ * PDF/A level to enforce. If `None`, produces a standard PDF 1.7.
  */
 pdf_standard: PdfStandard | null, 
 /**
@@ -50,13 +50,13 @@ font_paths: Array<string>,
  * conversion. In-memory fonts work on native and WASM targets and take
  * priority over filesystem and bundled fallback fonts.
  */
-font_bytes: Array<Uint8Array>,
+font_bytes: Array<Uint8Array>, 
 /**
  * Family to append as the final candidate in every generated font chain.
  * This lets a caller-provided face cover glyphs that none of the
  * document's declared families or built-in substitutes can render.
  */
-last_resort_font_family: string | null,
+last_resort_font_family: string | null, 
 /**
  * Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
  * If `Some(false)`, forces portrait. If `None`, uses source document orientation.
@@ -72,7 +72,7 @@ tagged: boolean,
  * Enable PDF/UA (Universal Accessibility) compliance. Implies `tagged: true`.
  * Combines tagged PDF with the PDF/UA-1 standard for full accessibility compliance.
  */
-pdf_ua: boolean,
+pdf_ua: boolean, 
 /**
  * Enable bounded-layout mode for large XLSX files.
  * XLSX rows are parsed into IR, then compiled in page-aligned chunks to
@@ -80,7 +80,7 @@ pdf_ua: boolean,
  * Each chunk is compiled independently and the resulting PDFs are merged.
  * Requires the `pdf-ops` feature for PDF merging.
  */
-streaming: boolean,
+streaming: boolean, 
 /**
  * Target row count for each streaming compilation chunk. The converter
  * extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.

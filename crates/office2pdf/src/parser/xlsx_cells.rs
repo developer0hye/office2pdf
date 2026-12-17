@@ -971,8 +971,9 @@ fn read_theme_ui_script_faces(
         Some(_) => None,
         None => archive
             .file_names()
+            .filter_map(Result::ok)
             .find(|name| name.starts_with("xl/theme/") && name.ends_with(".xml"))
-            .map(str::to_string),
+            .map(|name| name.into_owned()),
     };
     let Some(part): Option<String> = part else {
         return ThemeUiScriptFaces::default();
@@ -1226,13 +1227,14 @@ impl NormalFont {
 const CALIBRI_DIGIT_ADVANCE_EM: f64 = 0.506836;
 
 /// Reference maximum digit advances (em over U+0030..=U+0039) of the faces
-/// Excel itself ships, read from their `hmtx` tables by the issue #621 probe
-/// tooling. These outrank live font resolution on purpose: the converting
-/// machine may substitute a digit-incompatible face (Calibri → Liberation
-/// Sans advances 0.556em against Calibri's 0.5068), which would shift column
-/// geometry per machine, while Excel's own print metric always comes from the
-/// face Excel resolves. The table also keeps wasm and font-less environments
-/// on the exact native-Excel numbers.
+/// Excel prints with, read from their `hmtx` tables: most by the issue #621
+/// probe tooling from the faces Excel ships, Tahoma from the subsets a Word
+/// export embeds (issue #2235). These outrank live font resolution on
+/// purpose: the converting machine may substitute a digit-incompatible face
+/// (Calibri → Liberation Sans advances 0.556em against Calibri's 0.5068),
+/// which would shift column geometry per machine, while Excel's own print
+/// metric always comes from the face Excel resolves. The table also keeps
+/// wasm and font-less environments on the exact native-Excel numbers.
 ///
 /// `bold` selects the cell's own weight. Calibri/Carlito, Arial/Helvetica/
 /// Liberation Sans, Times New Roman, and Courier New are read directly from
@@ -1240,9 +1242,10 @@ const CALIBRI_DIGIT_ADVANCE_EM: f64 = 0.506836;
 /// system `Courier New.ttf`/`Courier New Bold.ttf` with `fontTools`: all four
 /// keep the identical digit width at both weights, so `bold` is a no-op for
 /// them. Cambria, Verdana, Segoe UI/Selawik, and Malgun Gothic are each
-/// measured to widen their digits when bold (issue #1623) and get their own
-/// bold entry; do not add a family here without measuring both weights first
-/// — the four no-op families are the exception, not the default.
+/// measured to widen their digits when bold (issue #1623), and so is Tahoma,
+/// read from the subsets a Word export embeds (issue #2235); each gets its
+/// own bold entry. Do not add a family here without measuring both weights
+/// first — the four no-op families are the exception, not the default.
 pub(super) fn reference_digit_advance_em(family: &str, bold: bool) -> Option<f64> {
     match family.to_ascii_lowercase().as_str() {
         "calibri" | "carlito" => Some(CALIBRI_DIGIT_ADVANCE_EM),
@@ -1258,6 +1261,13 @@ pub(super) fn reference_digit_advance_em(family: &str, bold: bool) -> Option<f64
         // Verdana's bold digits (1456/2048em) are ~12% wider than regular
         // (1302/2048em), read from Excel's own `Verdana Bold.ttf` (#1623).
         "verdana" => Some(if bold { 0.7109375 } else { 0.635742 }),
+        // Tahoma's bold digits (1304/2048em) are ~17% wider than regular
+        // (1118/2048em), read from the Tahoma and Tahoma Bold subsets a
+        // Microsoft Word export embeds. Without these a host lacking Tahoma
+        // priced its columns on Liberation Sans, its paint substitute, and
+        // a 10pt column unit rounded to 6pt where Tahoma gives 5pt (issue
+        // #2235).
+        "tahoma" => Some(if bold { 0.63671875 } else { 0.5458984375 }),
         "courier new" => Some(0.600098),
         "times new roman" => Some(0.500000),
         // Malgun Gothic's bold digits (1187/2048em) are ~5% wider than
@@ -3971,6 +3981,7 @@ pub(super) fn build_rows_for_range(
         let height: Option<f64> = printed_row_height(sheet, row_idx, row_wraps_past_one_line, ctx);
 
         rows.push(TableRow {
+            cant_split: false,
             cells,
             height,
             minimum_height: None,
@@ -4038,6 +4049,53 @@ fn inferred_printed_max_col(
             ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some()
         })
         .map(|(&(col, _), _)| col)
+        .max()
+        .unwrap_or(0);
+
+    cell_max.max(table_max).max(conditional_max)
+}
+
+/// Last row that contributes visible sheet ink, by the same test
+/// [`inferred_printed_max_col`] applies to columns.
+///
+/// The worksheet dimension also counts cells that carry only a font or number
+/// format. Excel does not print those rows: the workbook attached to issue
+/// #2472 declares `A1:Y1061` but paints nothing below row 111, and Excel for
+/// Mac 16.115 ends its export at row 111 whether gridlines print or not, and
+/// with row and column headings printed too. Reading the dimension printed
+/// 950 blank rows as dozens of blank pages (issue #2475).
+///
+/// A formula counts even when its cached result is empty: Excel's export of a
+/// 400-row `=IF(A1="","",A1)` column over five values prints all 400 rows.
+fn inferred_printed_max_row(
+    sheet: &umya_spreadsheet::Worksheet,
+    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
+    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
+) -> u32 {
+    let cell_max: u32 = sheet
+        .get_cell_collection()
+        .iter()
+        .filter(|cell| {
+            !cell.get_cell_value().get_raw_value().is_empty()
+                || cell.get_cell_value().is_formula()
+                || extract_cell_background(cell, theme).is_some()
+                || extract_cell_borders(cell, theme).is_some()
+        })
+        .map(|cell| *cell.get_coordinate().get_row_num())
+        .max()
+        .unwrap_or(0);
+    let table_max: u32 = table_styles
+        .iter()
+        .filter_map(|style| style.painted_end_row())
+        .max()
+        .unwrap_or(0);
+    let conditional_max: u32 = cond_fmt_overrides
+        .iter()
+        .filter(|(_, ovr)| {
+            ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some()
+        })
+        .map(|(&(_, row), _)| row)
         .max()
         .unwrap_or(0);
 
@@ -4175,6 +4233,7 @@ pub(super) fn prepare_sheet_context(
     sparklines: Option<&HashMap<(u32, u32), crate::ir::SparklineInfo>>,
     indexed_colors: Option<&[Option<Color>]>,
     has_sheet_format_properties: bool,
+    has_drawings: bool,
 ) -> Option<(SheetContext, u32, u32)> {
     let (worksheet_max_col, mut max_row) = sheet.get_highest_column_and_row();
     let sparklines = sparklines.cloned().unwrap_or_default();
@@ -4196,6 +4255,14 @@ pub(super) fn prepare_sheet_context(
     .max(sparkline_max_col);
     if max_col == 0 && print_area.is_none() {
         return None;
+    }
+    // A drawing can hang over rows below the last inked cell, and its extent
+    // is only known once the grid is measured, so a sheet with drawings keeps
+    // the dimension's rows. TODO(#2479): bound those rows by the drawings'
+    // bottom edge as well.
+    if print_area.is_none() && !has_drawings {
+        max_row = inferred_printed_max_row(sheet, theme, &table_styles, &cond_fmt_overrides)
+            .max(sparkline_max_row);
     }
 
     // Expand grid to include the extent of all merged ranges

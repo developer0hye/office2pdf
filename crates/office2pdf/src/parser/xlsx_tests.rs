@@ -390,6 +390,38 @@ fn test_reference_digit_advance_em_is_bold_aware_only_where_measured() {
     }
 }
 
+/// Tahoma is a Normal font whose substitute is digit-incompatible: Liberation
+/// Sans advances its digits 0.556em against Tahoma's 0.5459em, which rounds a
+/// 10pt column unit to 6pt where Excel prints 5pt. The reference values are
+/// the `hmtx` advances of the Tahoma and Tahoma Bold faces a Microsoft Word
+/// export embeds, so a host without Tahoma keeps Excel's column grid at both
+/// weights (issue #2235).
+#[test]
+fn tahoma_digit_advances_are_pinned_at_both_weights() {
+    let regular: f64 = reference_digit_advance_em("Tahoma", false).unwrap();
+    let bold: f64 = reference_digit_advance_em("Tahoma", true).unwrap();
+    assert!((regular - 1118.0 / 2048.0).abs() < 1e-9);
+    assert!((bold - 1304.0 / 2048.0).abs() < 1e-9);
+
+    for (size_pt, regular_unit_pt, bold_unit_pt) in [
+        (9.0, 5.0, 6.0),
+        (10.0, 5.0, 6.0),
+        (11.0, 6.0, 7.0),
+        (12.0, 7.0, 8.0),
+    ] {
+        assert_eq!(
+            column_unit_pt("Tahoma", size_pt, false),
+            regular_unit_pt,
+            "Tahoma {size_pt}pt"
+        );
+        assert_eq!(
+            column_unit_pt("Tahoma", size_pt, true),
+            bold_unit_pt,
+            "Tahoma Bold {size_pt}pt"
+        );
+    }
+}
+
 /// Families outside the reference table resolve their digit advance from the
 /// real face `hmtx`, exactly as Excel measures the face it resolves. The
 /// embedded Libertinus Serif face makes this deterministic on every target:
@@ -845,7 +877,7 @@ fn with_normal_font_size(xlsx: &[u8], size_pt: u32) -> Vec<u8> {
     let mut writer = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for index in 0..archive.len() {
         let mut file = archive.by_index(index).unwrap();
-        let name: String = file.name().to_string();
+        let name: String = file.name().expect("entry name should decode").into_owned();
         let mut contents: Vec<u8> = Vec::new();
         std::io::Read::read_to_end(&mut file, &mut contents).unwrap();
         if name == "xl/styles.xml" {
@@ -856,7 +888,7 @@ fn with_normal_font_size(xlsx: &[u8], size_pt: u32) -> Vec<u8> {
                 .into_bytes();
         }
         writer
-            .start_file(name, zip::write::FileOptions::default())
+            .start_file(name, zip::write::SimpleFileOptions::default())
             .unwrap();
         std::io::Write::write_all(&mut writer, &contents).unwrap();
     }
@@ -874,7 +906,7 @@ fn strip_worksheet_element(xlsx: &[u8], element_name: &str) -> Vec<u8> {
     let close_tag: String = format!("</{element_name}>");
     for index in 0..archive.len() {
         let mut file = archive.by_index(index).unwrap();
-        let name: String = file.name().to_string();
+        let name: String = file.name().expect("entry name should decode").into_owned();
         let mut contents: Vec<u8> = Vec::new();
         std::io::Read::read_to_end(&mut file, &mut contents).unwrap();
         if name.starts_with("xl/worksheets/") && name.ends_with(".xml") {
@@ -892,7 +924,7 @@ fn strip_worksheet_element(xlsx: &[u8], element_name: &str) -> Vec<u8> {
             contents = text.into_bytes();
         }
         writer
-            .start_file(name, zip::write::FileOptions::default())
+            .start_file(name, zip::write::SimpleFileOptions::default())
             .unwrap();
         std::io::Write::write_all(&mut writer, &contents).unwrap();
     }
@@ -1044,14 +1076,15 @@ fn test_column_overflow_splits_to_second_page_like_excel() {
 
 // ----- Page size and margins defaults -----
 
-/// A worksheet with no print metadata follows the converter's A4 default.
+/// A worksheet with no print metadata prints on Excel's application A4.
 ///
 /// The customer fixture carries neither `<pageSetup>` nor `<pageMargins>`.
 /// Excel-for-Mac therefore uses its current paper selection, A4 on the
 /// reference machine, instead of applying the OOXML default that belongs to
-/// an initialised but silent `<pageSetup>` (issue #1382).
+/// an initialised but silent `<pageSetup>` (issue #1382). That A4 is Excel's
+/// whole-point 595 x 842pt box, like a declared one (issue #1730).
 #[test]
-fn test_pristine_worksheet_uses_the_converter_a4_default() {
+fn test_pristine_worksheet_uses_excels_a4_page_box() {
     let data = include_bytes!(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../tests/fixtures/xlsx/100-customers.xlsx"
@@ -1066,7 +1099,7 @@ fn test_pristine_worksheet_uses_the_converter_a4_default() {
             panic!("an XLSX page should be a sheet page");
         };
         assert!(
-            (sheet.size.width - 595.28).abs() < 0.01 && (sheet.size.height - 841.89).abs() < 0.01,
+            (sheet.size.width, sheet.size.height) == (595.0, 842.0),
             "expected A4, got {:?}",
             sheet.size
         );
@@ -1162,10 +1195,50 @@ fn test_declared_a4_paper_size_survives_the_letter_default() {
 
     let page = get_sheet_page(&doc, 0);
     assert!(
-        (page.size.width - 595.28).abs() < 0.01 && (page.size.height - 841.89).abs() < 0.01,
+        (page.size.width, page.size.height) == (595.0, 842.0),
         "expected A4, got {:?}",
         page.size
     );
+}
+
+/// Excel prints ISO paper on a whole-point page box: its native exports carry
+/// A3 as 842 x 1191pt and A4 as 595 x 842pt, not the exact 841.89 x 1190.55pt
+/// and 595.28 x 841.89pt. Anything measured from the bottom or right edge of
+/// the page, a footer included, is placed on that box (issue #1730).
+#[test]
+fn test_iso_paper_sizes_use_excels_whole_point_page_box() {
+    use umya_spreadsheet::structs::OrientationValues::{Landscape, Portrait};
+    // (paperSize, orientation, expected width x height)
+    let cases = [
+        (8, Portrait, (842.0, 1191.0)),  // A3
+        (8, Landscape, (1191.0, 842.0)), // A3, turned
+        (9, Portrait, (595.0, 842.0)),   // A4
+        (10, Portrait, (595.0, 842.0)),  // A4 Small
+        (11, Portrait, (420.0, 595.0)),  // A5
+    ];
+    for (paper_size, orientation, expected) in cases {
+        let mut book = umya_spreadsheet::new_file();
+        {
+            let sheet = book.get_sheet_mut(&0).unwrap();
+            sheet.get_cell_mut("A1").set_value("Test");
+            let page_setup = sheet.get_page_setup_mut();
+            page_setup.set_paper_size(paper_size);
+            page_setup.set_orientation(orientation.clone());
+        }
+        let mut cursor = Cursor::new(Vec::new());
+        umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+
+        let (doc, _warnings) = XlsxParser
+            .parse(&cursor.into_inner(), &ConvertOptions::default())
+            .unwrap();
+
+        let page = get_sheet_page(&doc, 0);
+        assert_eq!(
+            (page.size.width, page.size.height),
+            expected,
+            "paperSize {paper_size} {orientation:?}"
+        );
+    }
 }
 
 /// The defaulted paper still rotates with `orientation="landscape"`, so the
@@ -1769,14 +1842,14 @@ fn rewrite_zip_parts(
     let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).expect("readable entry");
-        let name = entry.name().to_string();
+        let name = entry.name().expect("entry name should decode").into_owned();
         let mut bytes = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut bytes).expect("readable entry body");
         if selects(&name) {
             let xml = String::from_utf8(bytes).expect("part is utf-8");
             bytes = rewrite(&xml).into_bytes();
         }
-        out.start_file(name, zip::write::FileOptions::default())
+        out.start_file(name, zip::write::SimpleFileOptions::default())
             .expect("writable entry");
         std::io::Write::write_all(&mut out, &bytes).expect("writable entry body");
     }
@@ -1796,15 +1869,15 @@ fn read_zip_part(data: &[u8], part_name: &str) -> Vec<u8> {
 fn prepend_zip_part(data: &[u8], part_name: &str, contents: &[u8]) -> Vec<u8> {
     let mut archive = zip::ZipArchive::new(Cursor::new(data)).expect("readable zip");
     let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
-    out.start_file(part_name, zip::write::FileOptions::default())
+    out.start_file(part_name, zip::write::SimpleFileOptions::default())
         .expect("writable new entry");
     std::io::Write::write_all(&mut out, contents).expect("writable new entry body");
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).expect("readable entry");
-        let name = entry.name().to_string();
+        let name = entry.name().expect("entry name should decode").into_owned();
         let mut bytes = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut bytes).expect("readable entry body");
-        out.start_file(name, zip::write::FileOptions::default())
+        out.start_file(name, zip::write::SimpleFileOptions::default())
             .expect("writable entry");
         std::io::Write::write_all(&mut out, &bytes).expect("writable entry body");
     }
@@ -1888,7 +1961,7 @@ fn rewrite_sheet_format_pr(data: &[u8], replacement: &str) -> Vec<u8> {
     let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).expect("readable entry");
-        let name = entry.name().to_string();
+        let name = entry.name().expect("entry name should decode").into_owned();
         let mut bytes = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut bytes).expect("readable entry body");
         if name.starts_with("xl/worksheets/sheet") && name.ends_with(".xml") {
@@ -1899,7 +1972,7 @@ fn rewrite_sheet_format_pr(data: &[u8], replacement: &str) -> Vec<u8> {
             let end = xml[start..].find("/>").expect("sheetFormatPr is closed") + start + 2;
             bytes = format!("{}{}{}", &xml[..start], replacement, &xml[end..]).into_bytes();
         }
-        out.start_file(name, zip::write::FileOptions::default())
+        out.start_file(name, zip::write::SimpleFileOptions::default())
             .expect("writable entry");
         std::io::Write::write_all(&mut out, &bytes).expect("writable entry body");
     }
@@ -1942,7 +2015,7 @@ fn splice_picture_drawing(data: &[u8], media: &[u8]) -> Vec<u8> {
     let mut has_sheet_rels = false;
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).expect("readable entry");
-        let name = entry.name().to_string();
+        let name = entry.name().expect("entry name should decode").into_owned();
         let mut bytes = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut bytes).expect("readable entry body");
         match name.as_str() {
@@ -1976,14 +2049,14 @@ fn splice_picture_drawing(data: &[u8], media: &[u8]) -> Vec<u8> {
             }
             _ => {}
         }
-        out.start_file(name, zip::write::FileOptions::default())
+        out.start_file(name, zip::write::SimpleFileOptions::default())
             .expect("writable entry");
         std::io::Write::write_all(&mut out, &bytes).expect("writable entry body");
     }
     if !has_sheet_rels {
         out.start_file(
             "xl/worksheets/_rels/sheet1.xml.rels",
-            zip::write::FileOptions::default(),
+            zip::write::SimpleFileOptions::default(),
         )
         .expect("writable sheet rels");
         std::io::Write::write_all(&mut out, SHEET_RELS.as_bytes()).expect("writable sheet rels");
@@ -1996,7 +2069,7 @@ fn splice_picture_drawing(data: &[u8], media: &[u8]) -> Vec<u8> {
         ),
         ("xl/media/image1.png", media),
     ] {
-        out.start_file(path, zip::write::FileOptions::default())
+        out.start_file(path, zip::write::SimpleFileOptions::default())
             .expect("writable drawing part");
         std::io::Write::write_all(&mut out, body).expect("writable drawing part body");
     }
@@ -2267,7 +2340,7 @@ fn inject_before_worksheet_close(xlsx: &[u8], insertion: &str) -> Vec<u8> {
     let mut writer = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for index in 0..archive.len() {
         let mut file = archive.by_index(index).unwrap();
-        let name: String = file.name().to_string();
+        let name: String = file.name().expect("entry name should decode").into_owned();
         let mut contents: Vec<u8> = Vec::new();
         std::io::Read::read_to_end(&mut file, &mut contents).unwrap();
         if name.starts_with("xl/worksheets/") && name.ends_with(".xml") {
@@ -2277,7 +2350,7 @@ fn inject_before_worksheet_close(xlsx: &[u8], insertion: &str) -> Vec<u8> {
                 .into_bytes();
         }
         writer
-            .start_file(name, zip::write::FileOptions::default())
+            .start_file(name, zip::write::SimpleFileOptions::default())
             .unwrap();
         std::io::Write::write_all(&mut writer, &contents).unwrap();
     }
@@ -3553,6 +3626,10 @@ fn a_bare_theme_named_face_rounds_a_near_whole_point_row_height_up() {
 /// the same 0.78pt-per-sheet-point gap the issue measures on the cell fills.
 #[test]
 fn the_budget_sheets_declared_row_height_rounds_up_near_the_next_point() {
+    // The 0.78 fit follows the Normal font's column unit.
+    if crate::test_support::budget_normal_font_substitute().is_some() {
+        return;
+    }
     let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1181_fit_to_height.xlsx");
     let parser = XlsxParser;
     let (doc, _warnings) = parser.parse(data, &ConvertOptions::default()).unwrap();
@@ -3797,6 +3874,114 @@ fn a_painted_value_less_trailing_cell_still_extends_the_printed_grid() {
     );
 }
 
+/// Rows below the last inked row that carry only a font or number format
+/// widen the worksheet dimension but paint nothing, and Excel does not print
+/// them. The workbook attached to issue #2472 declares `A1:Y1061` with values
+/// and borders through row 111 and style-only cells below; Excel for Mac
+/// 16.115 ends its export at row 111 with gridlines on or off and with
+/// headings printed. Reading the dimension printed the rest as blank pages
+/// (issue #2475). A fill or a border on an empty cell is ink, so it still
+/// extends the printed rows, and so does a formula whose cached result is
+/// empty: Excel prints every row of such a column.
+#[test]
+fn style_only_trailing_rows_do_not_extend_the_printed_rows() {
+    enum Ink {
+        Fill,
+        Border,
+        /// `=IF(…="","",…)` filled down past the data caches an empty string.
+        EmptyFormula,
+    }
+    for (case, last_ink, expected_rows) in [
+        ("font only below the values", None, 5),
+        ("a filled empty cell", Some(("B40", Ink::Fill)), 40),
+        ("a bordered empty cell", Some(("C120", Ink::Border)), 120),
+        (
+            "a formula with an empty result",
+            Some(("D200", Ink::EmptyFormula)),
+            200,
+        ),
+    ] {
+        let mut book = umya_spreadsheet::new_file();
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        for row in 1..=5 {
+            sheet
+                .get_cell_mut((1, row))
+                .set_value(format!("value {row}"));
+        }
+        // Style-only cells down to row 300, as a template formatted ahead of
+        // its data leaves them.
+        for row in 6..=300 {
+            sheet
+                .get_cell_mut((2, row))
+                .get_style_mut()
+                .get_font_mut()
+                .set_bold(true);
+        }
+        match last_ink {
+            None => {}
+            Some((coordinate, Ink::Fill)) => {
+                sheet
+                    .get_cell_mut(coordinate)
+                    .get_style_mut()
+                    .set_background_color("FFFFFF00");
+            }
+            Some((coordinate, Ink::Border)) => {
+                sheet
+                    .get_cell_mut(coordinate)
+                    .get_style_mut()
+                    .get_borders_mut()
+                    .get_bottom_mut()
+                    .set_border_style(umya_spreadsheet::Border::BORDER_THIN);
+            }
+            Some((coordinate, Ink::EmptyFormula)) => {
+                sheet
+                    .get_cell_mut(coordinate)
+                    .get_cell_value_mut()
+                    .set_formula("IF(A200=\"\",\"\",A200)");
+            }
+        }
+        let mut cursor = Cursor::new(Vec::new());
+        umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+
+        let (doc, _warnings) = XlsxParser
+            .parse(&cursor.into_inner(), &ConvertOptions::default())
+            .unwrap();
+        let printed_rows: usize = doc
+            .pages
+            .iter()
+            .map(|page| match page {
+                Page::Sheet(sheet_page) => sheet_page.table.rows.len(),
+                _ => 0,
+            })
+            .sum();
+        assert_eq!(printed_rows, expected_rows, "{case}");
+    }
+}
+
+/// An explicit print area is exact: it prints its blank rows too.
+#[test]
+fn a_print_area_keeps_its_style_only_rows() {
+    let mut book = umya_spreadsheet::new_file();
+    let sheet = book.get_sheet_mut(&0).unwrap();
+    sheet.get_cell_mut("A1").set_value("value");
+    sheet
+        .get_cell_mut("A30")
+        .get_style_mut()
+        .get_font_mut()
+        .set_bold(true);
+    sheet
+        .add_defined_name("_xlnm.Print_Area", "Sheet1!$A$1:$A$30")
+        .unwrap();
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+
+    let (doc, _warnings) = XlsxParser
+        .parse(&cursor.into_inner(), &ConvertOptions::default())
+        .unwrap();
+
+    assert_eq!(get_sheet_page(&doc, 0).table.rows.len(), 30);
+}
+
 /// Rows 1, 3 and 4 of SH107 end at a thick border, while rows 1, 2, 4 and 5
 /// start at one.
 /// A row receives one printed point when it begins with `thickTop`, plus one
@@ -3872,7 +4057,7 @@ fn strip_theme_minor_font_script_faces(data: &[u8]) -> Vec<u8> {
     let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for index in 0..archive.len() {
         let mut entry = archive.by_index(index).expect("readable entry");
-        let name = entry.name().to_string();
+        let name = entry.name().expect("entry name should decode").into_owned();
         let mut bytes = Vec::new();
         std::io::Read::read_to_end(&mut entry, &mut bytes).expect("readable entry body");
         if name.starts_with("xl/theme/") && name.ends_with(".xml") {
@@ -3885,7 +4070,7 @@ fn strip_theme_minor_font_script_faces(data: &[u8]) -> Vec<u8> {
             let stripped: String = strip_script_font_elements(&xml[start..end]);
             bytes = format!("{}{}{}", &xml[..start], stripped, &xml[end..]).into_bytes();
         }
-        out.start_file(name, zip::write::FileOptions::default())
+        out.start_file(name, zip::write::SimpleFileOptions::default())
             .expect("writable entry");
         std::io::Write::write_all(&mut out, &bytes).expect("writable entry body");
     }

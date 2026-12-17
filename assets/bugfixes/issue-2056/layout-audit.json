@@ -2,19 +2,19 @@
  "pages": [
   {
    "lines": {
-    "gt": 8,
-    "out": 8,
-    "matched": 8,
+    "gt": 4,
+    "out": 4,
+    "matched": 4,
     "missing": 0,
     "extra": 0,
-    "deviant": 1,
+    "deviant": 0,
     "missing_text": [],
     "extra_text": []
    },
    "baseline": {
-    "mean_abs_dy": 0.39169062499999985,
-    "worst_dy": 2.747879999999995,
-    "worst_dy_signed": 2.747879999999995,
+    "mean_abs_dy": 0.06028249999999602,
+    "worst_dy": 0.0923700000000025,
+    "worst_dy_signed": 0.0923700000000025,
     "worst_line": "Bodymarker"
    },
    "dx0": {
@@ -22,28 +22,17 @@
     "worst": 0.0
    },
    "width": {
-    "mean_abs_pct": 0.023412036898630438,
-    "worst_pct": 0.030472560975613294
+    "mean_abs_pct": 0.015138628698491325,
+    "worst_pct": 0.021179708940828386
    },
    "instances": {
-    "compared": 8,
+    "compared": 4,
     "large_shift_threshold": 5.0,
     "large_shift_count": 0,
     "large_shifts": [],
     "fine_shift_threshold": 0.5,
-    "fine_shift_count": 1,
-    "fine_shifts": [
-     {
-      "label": "Bodymarker",
-      "gt_x": 36.0,
-      "gt_y": 125.76,
-      "out_x": 36.0,
-      "out_y": 128.50788,
-      "dx": 0.0,
-      "dy": 2.747879999999995,
-      "width_pct": -0.010586974713977196
-     }
-    ]
+    "fine_shift_count": 0,
+    "fine_shifts": []
    },
    "visibility": {
     "mismatch_count": 0,
@@ -58,8 +47,8 @@
     "mismatches": []
    },
    "pitch": {
-    "pairs": 7,
-    "worst_delta": 2.77700999999999
+    "pairs": 3,
+    "worst_delta": 0.12229999999999563
    },
    "wraps": {
     "count": 0,

@@ -71,12 +71,66 @@ impl SlideRange {
     }
 }
 
-/// PDF standard to enforce compliance with.
+/// PDF/A level (ISO 19005 part and conformance level) to enforce compliance
+/// with.
+///
+/// The exporter validates the output against the level and fails the
+/// conversion when the document uses something the level forbids, such as
+/// transparency under PDF/A-1. Accessible levels (`a`) require a tagged PDF,
+/// so they turn tagging on as [`ConvertOptions::pdf_ua`] does. PDF/A-4
+/// requires PDF 2.0, which PDF/UA-1 does not allow, so the PDF/A-4 levels
+/// cannot be combined with `pdf_ua`. The converter writes no embedded files;
+/// the PDF/A-3 and PDF/A-4f levels only declare that a later tool may attach
+/// them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[cfg_attr(feature = "typescript", derive(ts_rs::TS))]
 pub enum PdfStandard {
-    /// PDF/A-2b for archival purposes.
+    /// PDF/A-1b: PDF 1.4 based, basic conformance.
+    PdfA1b,
+    /// PDF/A-1a: PDF/A-1 with accessible conformance; implies tagging.
+    PdfA1a,
+    /// PDF/A-2b: PDF 1.7 based, basic conformance.
     PdfA2b,
+    /// PDF/A-2u: PDF/A-2 with Unicode conformance.
+    PdfA2u,
+    /// PDF/A-2a: PDF/A-2 with accessible conformance; implies tagging.
+    PdfA2a,
+    /// PDF/A-3b: PDF/A-2b that allows embedded files of any type.
+    PdfA3b,
+    /// PDF/A-3u: PDF/A-3 with Unicode conformance.
+    PdfA3u,
+    /// PDF/A-3a: PDF/A-3 with accessible conformance; implies tagging.
+    PdfA3a,
+    /// PDF/A-4: PDF 2.0 based.
+    PdfA4,
+    /// PDF/A-4f: PDF/A-4 that allows embedded files.
+    PdfA4f,
+    /// PDF/A-4e: PDF/A-4 for engineering documents.
+    PdfA4e,
+}
+
+impl PdfStandard {
+    /// Parse a PDF/A level name (case-insensitive): "a-1b", "a-1a", "a-2b",
+    /// "a-2u", "a-2a", "a-3b", "a-3u", "a-3a", "a-4", "a-4f" or "a-4e".
+    pub fn parse(s: &str) -> Result<Self, String> {
+        match s.to_ascii_lowercase().as_str() {
+            "a-1b" => Ok(Self::PdfA1b),
+            "a-1a" => Ok(Self::PdfA1a),
+            "a-2b" => Ok(Self::PdfA2b),
+            "a-2u" => Ok(Self::PdfA2u),
+            "a-2a" => Ok(Self::PdfA2a),
+            "a-3b" => Ok(Self::PdfA3b),
+            "a-3u" => Ok(Self::PdfA3u),
+            "a-3a" => Ok(Self::PdfA3a),
+            "a-4" => Ok(Self::PdfA4),
+            "a-4f" => Ok(Self::PdfA4f),
+            "a-4e" => Ok(Self::PdfA4e),
+            _ => Err(format!(
+                "unknown PDF/A level: {s}; expected one of: \
+                 a-1b, a-1a, a-2b, a-2u, a-2a, a-3b, a-3u, a-3a, a-4, a-4f, a-4e"
+            )),
+        }
+    }
 }
 
 /// Paper size for output PDF.
@@ -174,7 +228,7 @@ pub struct ConvertOptions {
     /// Defaults to `false`, matching PowerPoint PDF export. Slide ranges still
     /// use source slide ordinals whether hidden slides are included or omitted.
     pub include_hidden_slides: bool,
-    /// PDF standard to enforce. If `None`, produces a standard PDF 1.7.
+    /// PDF/A level to enforce. If `None`, produces a standard PDF 1.7.
     pub pdf_standard: Option<PdfStandard>,
     /// Override paper size for the output PDF. If `None`, uses the source document's size.
     pub paper_size: Option<PaperSize>,

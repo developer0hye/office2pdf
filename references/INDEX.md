@@ -9,7 +9,8 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [docx4j](https://github.com/plutext/docx4j) | Java | DOCX/PPTX/XLSX parsing + PDF export | [docx4j.md](docx4j.md) |
 | [python-docx](https://github.com/python-openxml/python-docx) | Python | DOCX object model | [python-docx.md](python-docx.md) |
 | [python-pptx](https://github.com/scanny/python-pptx) | Python | PPTX slide master/layout inheritance | [python-pptx.md](python-pptx.md) |
-| [Apache POI](https://github.com/apache/poi) | Java | OOXML row/column/cell object model | [apache-poi.md](apache-poi.md) |
+| [Apache POI](https://github.com/apache/poi) | Java | Active DrawingML theme colors and the OOXML row/column/cell object model | [apache-poi.md](apache-poi.md) |
+| [.NET / Apache POI compatibility readers](https://source.dot.net/System.IO.Packaging/System/IO/Packaging/XmlCompatibilityReader.cs.html) | C# / Java | PPTX alternate-content branch selection | [pptx-alternate-content.md](pptx-alternate-content.md) |
 | [openpyxl](https://github.com/ericgazoni/openpyxl) | Python | XLSX reader/writer and indexed color palette | [openpyxl.md](openpyxl.md) |
 | [excelize](https://github.com/qax-os/excelize) | Go | XLSX (most complete impl) | [excelize.md](excelize.md) |
 | [Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) | C# | Microsoft's official OOXML SDK | [open-xml-sdk.md](open-xml-sdk.md) |
@@ -25,6 +26,8 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [pandoc](https://github.com/jgm/pandoc) | Haskell | Universal converter (DOCX reader + Typst writer) | [pandoc.md](pandoc.md) |
 | [mammoth.js](https://github.com/mwilliamson/mammoth.js) | JS | DOCX → semantic HTML | [mammoth.md](mammoth.md) |
 | [ONLYOFFICE Document Server](https://github.com/ONLYOFFICE/DocumentServer) | Mixed | DOCX document editing and section layout | [onlyoffice.md](onlyoffice.md) |
+| [LibreOffice Writer](https://github.com/LibreOffice/core/blob/022c34f162f94d59499ec48e48edbfd075f583b0/sw/source/core/text/itrform2.cxx#L2445-L2469) | C++ | Exact and at-least line heights | [libreoffice-writer-line-height.md](libreoffice-writer-line-height.md) |
+| [LibreOffice Writer](https://github.com/LibreOffice/core/blob/f35aaec880d081205dc42ce36a4161c5acbbdefa/sw/source/core/text/txtfld.cxx#L329-L416) | C++ | List labels formatted by the paragraph mark | [libreoffice-writer-numbering-label-font.md](libreoffice-writer-numbering-label-font.md) |
 
 ## Typst & PDF Generation
 
@@ -49,6 +52,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |---------|------|-------|--------|
 | [rustybuzz](https://github.com/harfbuzz/rustybuzz) | Rust | Text shaping (used by Typst) | [rustybuzz.md](rustybuzz.md) |
 | [allsorts](https://github.com/yeslogic/allsorts) | Rust | Font parsing, shaping, subsetting | [allsorts.md](allsorts.md) |
+| [LibreOffice VCL.xcu](https://github.com/LibreOffice/core/blob/a11496e66e08c820df21e7985ba79e6a9bd6d7f0/officecfg/registry/data/org/openoffice/VCL.xcu) | XML/C++ | Missing-font substitution table | [libreoffice-vcl-font-substitution.md](libreoffice-vcl-font-substitution.md) |
 
 ## Chart Rendering
 
@@ -56,6 +60,13 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |---------|------|-------|--------|
 | [plotters](https://github.com/plotters-rs/plotters) | Rust | Data visualization (SVG/PNG) | [plotters.md](plotters.md) |
 | [charts-rs](https://github.com/vicanso/charts-rs) | Rust | Chart rendering (more chart types) | [charts-rs.md](charts-rs.md) |
+| [LibreOffice OOXML](https://github.com/LibreOffice/core/blob/9a20522b66f65fbb3060f4ab2d3d898da683f3d8/oox/source/drawingml/chart/objectformatter.cxx#L766-L816) | C++ | Automatic pie colors across theme accent cycles | [office-pie-colors.md](office-pie-colors.md) |
+
+## Visual Audit Tools
+
+| Project | Focus | Detail |
+|---------|-------|--------|
+| [ImageMagick](https://github.com/ImageMagick/ImageMagick) | Raw diff components and thin-rule preservation | [imagemagick-diff-census.md](imagemagick-diff-census.md) |
 
 ## OOXML Specification
 
@@ -63,4 +74,20 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |----------|------|
 | [ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/) | Official spec (free download) |
 | [officeopenxml.com](http://officeopenxml.com/) | Readable OOXML reference |
+| [DrawingML bracePair](https://github.com/sverrejb/docxide-pdf/blob/1bb140b662a69f8786015c1b532d37d6084d0934/tools/data/presetShapeDefinitions.xml) | Independent fill/stroke contours and adjustment ([detail](drawingml-brace-pair.md)) |
+| [DrawingML fillRef](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.fillreference) | No-fill indices and style-matrix indexing ([detail](drawingml-fill-reference.md)) |
 | [PowerPoint BulletFormat docs](https://learn.microsoft.com/en-us/office/vba/api/powerpoint.bulletformat) | PowerPoint bullet semantics reference ([detail](powerpoint-bulletformat.md)) |
+
+## Native Excel Layout
+
+| Reference | Focus | Detail |
+|-----------|-------|--------|
+| [Native Excel probes (#1728)](https://github.com/developer0hye/office2pdf/issues/1728) | Plain left header/footer anchors and scaled footer inset | [excel-plain-header-footer.md](excel-plain-header-footer.md) |
+
+## Agent Harness
+
+| Resource | Type |
+|----------|------|
+| [Meta-Harness (arXiv:2603.28052)](https://arxiv.org/abs/2603.28052) | Harness search from raw prior traces ([detail](meta-harness.md)) |
+| [OpenAI Codex](https://github.com/openai/codex) | Headless CLI, JSONL events and structured reports ([detail](codex.md)) |
+| [GitHub CLI](https://github.com/cli/cli) | Complete PR enumeration for progress detection ([detail](github-cli-pagination.md)) |

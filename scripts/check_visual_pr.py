@@ -185,6 +185,37 @@ def is_visual_asset(path: str) -> bool:
     return PurePosixPath(path).suffix.lower() not in BOOKKEEPING_SUFFIXES
 
 
+def validate_final_performance_pass(body: str) -> list[str]:
+    # Commented template instructions are not completion evidence.
+    section = extract_section(
+        re.sub(r"<!--.*?-->", "", body, flags=re.S), "## Final performance pass"
+    )
+    values = {
+        name: value.strip().strip("`")
+        for name, value in re.findall(r"(?m)^- ([^:\n]+):[ \t]*(.*)$", section)
+    }
+    placeholders = {"", "pending", "in progress", "none", "n/a", "not applicable", "todo", "reason"}
+    status = values.get("Status", "")
+    if status.startswith("Not applicable:"):
+        reason = status.partition(":")[2].strip()
+        if reason.casefold() not in placeholders:
+            return []
+        return [
+            "Final performance pass > Not applicable requires an explanation; "
+            "review must verify no conversion runtime impact."
+        ]
+    if status != "Complete":
+        return [
+            "Final performance pass > Status must be Complete, or Not applicable: "
+            "explanation (review must verify no conversion runtime impact); Pending is not completion."
+        ]
+    return [
+        f"Final performance pass > {name} requires evidence or a link to the recorded results."
+        for name in ("Measurements", "Outcome and revalidation")
+        if values.get(name, "").casefold() in placeholders
+    ]
+
+
 def validate_pr_body(body: str, changed_paths: list[str]) -> list[str]:
     errors: list[str] = []
     impact = extract_section(body, "## Visual impact")
@@ -204,9 +235,10 @@ def validate_pr_body(body: str, changed_paths: list[str]) -> list[str]:
             errors.append("assets/bugfixes changes require 'Rendered PDF change or visual evidence added'.")
         return errors
 
+    errors.extend(validate_final_performance_pass(body))
     audit = extract_section(body, "## Visual audit")
     if not audit:
-        return ["Rendered changes require a ## Visual audit section."]
+        return errors + ["Rendered changes require a ## Visual audit section."]
 
     issue_value = field(audit, "Issue")
     issue_match = re.fullmatch(r"#(\d+)", issue_value or "")
@@ -1386,17 +1418,26 @@ def _validate_render_cluster_report(
                 )
                 continue
         elif disposition.get("kind") == "issue":
-            if set(disposition) - {"kind", "issue", "note"}:
+            if set(disposition) - {"kind", "issue", "issues", "note"}:
                 errors.append(
                     f"{path}: {cluster_id} issue disposition has unsupported fields."
                 )
                 continue
-            issue = disposition.get("issue")
-            issue_match = re.fullmatch(r"#([1-9]\d*)", issue or "")
-            if issue_match is None:
+            single = "issue" in disposition
+            issues = [disposition["issue"]] if single else disposition.get("issues")
+            if (
+                single == ("issues" in disposition)
+                or not isinstance(issues, list)
+                or len(issues) < (1 if single else 2)
+                or any(
+                    not isinstance(ref, str) or re.fullmatch(r"#[1-9]\d*", ref) is None
+                    for ref in issues
+                )
+                or len(set(issues)) != len(issues)
+            ):
                 errors.append(f"{path}: {cluster_id} has an invalid issue disposition.")
                 continue
-            issue_dispositions.add(int(issue_match.group(1)))
+            issue_dispositions.update(int(ref[1:]) for ref in issues)
         elif disposition.get("kind") == "reference-exporter-difference":
             if set(disposition) - {"kind", "difference_id", "note"}:
                 errors.append(

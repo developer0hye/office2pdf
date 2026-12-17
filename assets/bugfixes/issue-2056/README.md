@@ -1,57 +1,47 @@
 # Issue 2056 visual evidence
 
-Authored synthetic fixture: `tests/fixtures/docx/issue-2056-wrapped-header.docx`. Native reference exported on
-2026-10-10 with Microsoft Word 16.113.4 on macOS 26.6.2 (25G83).
-`pdfinfo` reports one 250.08 x 600pt page, Quartz PDFContext, PDF 1.3 for
-Word and one 250 x 600pt page, Typst 0.15.1, PDF 1.7 for the current converter.
+This directory holds the evidence for the fourth #2056 fix: Word's header
+measure keeps paragraph spacing and `w:lineRule="auto"` multiples above the
+body. Earlier evidence stays at the merge commits of its pull requests:
+wrapped lines (#2057) at `d65372fb7f0172edc1c8940e947c5cc068743bf6`, exact
+lines (#2219) at `6a4b7992b1a592644e713b1443253bba6f551713`, and empty
+paragraphs (#2225) at `68c55ebe6b99c2a09e7d5591c12d371f1eb72ce4`.
 
-SHA-256 from `shasum -a 256`:
+Fixture: `tests/fixtures/docx/issue-2056-header-last-after.docx`, the
+`last-after-480` variant of `scripts/probes/issue-2056-header-spacing.json`,
+unmodified. A4, `w:top` 72pt, `w:header` 36pt, and three single-spaced Arial
+12pt header paragraphs (`One`, `Two`, `Three`); the last states
+`w:after="480"`. The GT is that variant's native export from
+`probe_harness.py --backend office` (Microsoft Word for Mac 16.114.3, macOS
+27.0.1 build 26A434, `Producer: Quartz PDFContext`), staged in Word's own
+container. The probe's no-patch re-zip control was layout-identical to the
+base. `check_gt_integrity.py --source` passes.
 
-- Source: `3604269c9bf69df15a4b43f159828c8dec9b4c8203f42a4bf2dfd8bc9347b4fe`
-- Native GT PDF: `388ad3d11da99ac805a4afc5aa2946617bc9fa0a9c704873048a2ca84a882c5a`
-- Current output PDF: `76400723bd7d29abf9323a11978c53754310a8a67221d8ad73835b05f4e13b1d`
+SHA-256:
 
-The before converter was built from `6a296de889c0119cb59875a96b2292204436d957` with
-`cargo build --locked --profile ci -p office2pdf-cli`. Current output uses
-this PR. Build products and original PDFs are retained outside the worktree.
-Native PDF export timestamps can change the hash on a subsequent export.
+- Fixture: `5411fa7097fffe2de476d707937be188432a46d11c29af1839593d1737ab392e`
+- Word export: `b663817ea6e88f37788d36d9d8087b8fd02fd45fe3deb9979428d84634e011de`
+- Before output (main `e8d7378f`): `55dd20f3d0c58aaa645b4a525ae120bbe1db66973fd76c7f2ed552980eebbfe4`
+- After output: `d64a0e399ad7b68e5aa65abbabcca433add97263c94e0e995f8879a813875393`
 
-Reproduction from the repository root (stage inside Word's own container):
+Both CLIs were built with `cargo build --locked -p office2pdf-cli --profile
+ci`. `layout-audit.json` comes from `compare_layout.py --json --audit
+--fine-shift 0.5`, and `render-clusters-page-1.json` from `compare_render.py
+--dpi 150 --fine-shift 0.5 --strict-clusters`. The JPEGs are pdftoppm 150 DPI
+renders, saved as progressive quality 86 without metadata.
 
-```sh
-stage="$HOME/Library/Containers/com.microsoft.Word/Data/pr-review-2057"
-mkdir -p "$stage"
-cp tests/fixtures/docx/issue-2056-wrapped-header.docx "$stage/"
-osascript scripts/macos/export_word_pdfs.applescript "$stage/gt" wrapped-header "$stage/issue-2056-wrapped-header.docx"
-cargo run --locked --profile ci -p office2pdf-cli -- tests/fixtures/docx/issue-2056-wrapped-header.docx -o after.pdf
-pdfinfo "$stage/gt/wrapped-header.pdf"
-pdfinfo after.pdf
-shasum -a 256 "$stage/gt/wrapped-header.pdf" after.pdf
-/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' '/Applications/Microsoft Word.app/Contents/Info.plist'
-sw_vers
-```
+Result, as first-character baselines from `mutool draw -F stext`:
 
-The exported reference was copied to the audit's `gt.pdf`; the current
-converter produced `after.pdf`. Both were passed to `compare_layout.py
---json --audit --fine-shift 0.5` and `compare_render.py --fine-shift 0.5
---strict-clusters` at 150 DPI. JPEGs preserve the rendered pixel dimensions,
-use progressive quality 86 and retain only a reset 150 DPI density.
+| line | Word | before | after |
+|---|---:|---:|---:|
+| `One` | 47.28 | 47.25 | 47.25 |
+| `Two` | 60.96 | 61.05 | 61.05 |
+| `Three` | 74.88 | 74.85 | 74.85 |
+| `Body marker` | 112.56 | 91.31 | 112.65 |
 
-Native Word and current output have seven header lines and one body line.
-Before puts the body between header lines 2 and 3; after keeps it below the
-complete header. The text layer is identical. All eight lines match, with no
-missing, extra or changed-wrap lines, visibility or rectangle failures.
+Main ignored the 24pt `w:after`, so the body sat 21.25pt high, directly under
+`Three`. After the fix the layout audit has no findings and the strict render
+audit has no material cluster.
 
-Remaining: the body baseline is 128.50788pt against Word's 125.76pt, a
-2.74788pt excess gap (#2065). All three current material cluster IDs belong
-to that displacement and were inspected in matched crops. An independent
-three-paragraph unwrapped control on pre-fix main also has a 2.75256pt body
-gap, so this residual predates the wrapped-line repair. Header baselines stay
-within the 0.5pt audit threshold. No drawings, rules or emphasis styles occur.
-
-The PR is limited to wrapped-line reservation and preserving words across
-OOXML run boundaries. Empty header paragraphs and paragraph spacing retain
-their previous behavior and remain unresolved under #2056. A native probe
-confirmed that the first header paragraph retains space-before and adjacent
-after/before gaps collapse; those changes cannot be accepted independently
-of the header's drawn paragraph layout.
+The probe tables for every spacing and multiple variant are on #2056 and in
+the pull request.

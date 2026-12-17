@@ -7,7 +7,8 @@ use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
-use super::drawingml::{self, SchemeColors};
+use super::chart_style::ChartDefaults;
+use super::drawingml::{self, ColorTransform, SchemeColors};
 use super::xml_util;
 use crate::ir::{
     AxisTickMark, BarBandLayout, Chart, ChartAreaFill, ChartAreaOutline, ChartFillMode,
@@ -134,15 +135,18 @@ fn bar_direction_chart_type(direction: Option<&str>) -> Option<ChartType> {
 
 /// Parse a chart XML file (e.g., `word/charts/chart1.xml`) into a `Chart` IR.
 pub(crate) fn parse_chart_xml(xml: &str, scheme: &SchemeColors<'_>) -> Option<Chart> {
-    parse_chart_xml_with_stroke_defaults(xml, scheme, crate::ir::ChartStrokeGeometry::default())
+    parse_chart_xml_with_defaults(xml, scheme, ChartDefaults::default())
 }
 
-pub(super) fn parse_chart_xml_with_stroke_defaults(
+pub(super) fn parse_chart_xml_with_defaults(
     xml: &str,
     scheme: &SchemeColors<'_>,
-    stroke_defaults: crate::ir::ChartStrokeGeometry,
+    defaults: ChartDefaults,
 ) -> Option<Chart> {
     let mut reader = Reader::from_str(xml);
+    let stroke_defaults = defaults.stroke;
+    // PowerPoint uses classic style 2 when the chart omits c:style.
+    let mut style = Some(2);
     let mut chart_type = None;
     let mut hole_size_percent: Option<u32> = None;
     let mut first_slice_angle_deg: Option<u32> = None;
@@ -200,6 +204,9 @@ pub(super) fn parse_chart_xml_with_stroke_defaults(
 
     loop {
         match reader.read_event() {
+            Ok(Event::Start(e) | Event::Empty(e)) if e.local_name().as_ref() == b"style" => {
+                style = xml_util::get_attr_i64(&e, b"val");
+            }
             Ok(Event::Start(ref e)) => {
                 let local = e.local_name();
                 let tag: &[u8] = local.as_ref();
@@ -232,7 +239,13 @@ pub(super) fn parse_chart_xml_with_stroke_defaults(
                 } else if tag == b"valAx" {
                     value_axes.push(parse_axis(&mut reader, b"valAx", scheme));
                 } else if let Some(ct) = chart_type_for_tag(tag) {
-                    let mut plot: PlotAreaProps = PlotAreaProps::default();
+                    let mut plot = PlotAreaProps {
+                        // Only the classic multicolor styles share this accent cycle.
+                        classic_pie: tag == b"pieChart"
+                            && !defaults.has_related_style
+                            && matches!(style, Some(2 | 10 | 18 | 26 | 34 | 42)),
+                        ..Default::default()
+                    };
                     let family_first_series: usize = series.len();
                     parse_chart_series(
                         &mut reader,
@@ -1352,6 +1365,9 @@ struct PlotAreaProps {
     /// and written after the last `</c:ser>` as `<c:gapWidth>` is
     /// (issue #1429).
     first_slice_ang: Option<String>,
+    /// A classic multicolor pie varies by point unless the plot disables it.
+    classic_pie: bool,
+    vary_colors: Option<bool>,
     /// `<c:axId>`, one per axis the family plots against, trailing the series
     /// like `<c:gapWidth>` does (issue #1374).
     axis_ids: Vec<String>,
@@ -1369,6 +1385,7 @@ impl PlotAreaProps {
             b"overlap" => self.overlap = xml_util::get_attr_str(e, b"val"),
             b"holeSize" => self.hole_size = xml_util::get_attr_str(e, b"val"),
             b"firstSliceAng" => self.first_slice_ang = xml_util::get_attr_str(e, b"val"),
+            b"varyColors" => self.vary_colors = Some(ct_boolean(e)),
             b"axId" => self.axis_ids.extend(xml_util::get_attr_str(e, b"val")),
             _ => return false,
         }
@@ -1427,6 +1444,44 @@ fn first_slice_angle_degrees(value: &str) -> Option<u32> {
         .map(|degrees| degrees.clamp(0, 360) as u32)
 }
 
+/// Classic Office pies darken early accent cycles and lighten later ones
+/// (#2510). Native exports count value slots including gaps. They quantize
+/// the interpolation to whole percentages before subtracting 70.
+fn pie_palette(
+    scheme: &SchemeColors<'_>,
+    count: usize,
+    vary: bool,
+) -> Option<impl FnMut(usize) -> Color> {
+    let accents: [Color; 6] = drawingml::theme_accent_palette(scheme.colors)
+        .try_into()
+        .ok()?;
+    let steps = count / accents.len() + 2;
+    // Large value caches repeat the same whole percentage over many cycles.
+    // Keep only the last transformed color of each accent within this series.
+    let mut shades = [None; 6];
+    Some(move |index| {
+        if !vary {
+            return accents[0];
+        }
+        let cycle = index / accents.len();
+        let percent = (140 * (cycle + 1) / steps) as i32 - 70;
+        let slot = index % accents.len();
+        if let Some((previous, color)) = shades[slot]
+            && previous == percent
+        {
+            return color;
+        }
+        let transform = if percent < 0 {
+            ColorTransform::Shade(f64::from(100 + percent) / 100.0)
+        } else {
+            ColorTransform::Tint(f64::from(100 - percent) / 100.0)
+        };
+        let color = drawingml::apply_color_transforms(accents[slot], &[transform]);
+        shades[slot] = Some((percent, color));
+        color
+    })
+}
+
 /// Parse series data from within a chart type element (e.g., `<c:barChart>`).
 fn parse_chart_series(
     reader: &mut Reader<&[u8]>,
@@ -1440,7 +1495,9 @@ fn parse_chart_series(
         match reader.read_event() {
             Ok(Event::Start(ref e)) => {
                 if e.local_name().as_ref() == b"ser" {
-                    let (ser, cats) = parse_single_series(reader, scheme);
+                    // CT_PieChart places varyColors before the first series.
+                    let pie = plot.classic_pie.then_some(plot.vary_colors.unwrap_or(true));
+                    let (ser, cats) = parse_single_series(reader, scheme, pie);
                     // Use categories from first series that has them
                     if categories.is_empty() && !cats.is_empty() {
                         *categories = cats;
@@ -1464,6 +1521,7 @@ fn parse_chart_series(
 fn parse_single_series(
     reader: &mut Reader<&[u8]>,
     scheme: &SchemeColors<'_>,
+    pie_vary_colors: Option<bool>,
 ) -> (ChartSeries, Vec<String>) {
     let mut name = None;
     let mut values = Vec::new();
@@ -1536,17 +1594,35 @@ fn parse_single_series(
         }
     }
 
-    let point_count: usize = point_fills.keys().last().map_or(0, |last| last + 1);
-    let point_fill_modes: Vec<ChartFillMode> = (0..point_count)
-        .map(|index| {
-            point_fills
-                .get(&index)
-                .map_or(ChartFillMode::Automatic, |entry| entry.1)
-        })
-        .collect();
-    let point_fills: Vec<Option<Color>> = (0..point_count)
-        .map(|index| point_fills.get(&index).and_then(|entry| entry.0))
-        .collect();
+    let point_count = point_fills.keys().last().map_or(0, |last| last + 1);
+    let mut point_fill_modes = vec![ChartFillMode::Automatic; point_count];
+    let mut colors = vec![None; point_count];
+    let mut palette = pie_vary_colors.and_then(|vary| pie_palette(scheme, values.len(), vary));
+    if let Some(paint) = &mut palette
+        && fill_mode == ChartFillMode::Automatic
+        && (values.len() >= 6 || pie_vary_colors == Some(false) || fill.is_some())
+    {
+        // Short varying pies already use the unmodified theme accents, unless
+        // an outline color would otherwise be mistaken for the series fill.
+        colors.resize(point_count.max(values.len()), None);
+        for (index, color) in colors.iter_mut().take(values.len()).enumerate() {
+            *color = Some(paint(index));
+        }
+    }
+    for (index, (color, mode)) in point_fills {
+        // On a classic pie, a point's own spPr starts a new fill decision.
+        // Even an outline-only spPr restores automatic paint over series noFill.
+        if let Some(paint) = &mut palette
+            && mode == ChartFillMode::Automatic
+            && index < values.len()
+        {
+            colors[index] = Some(paint(index));
+            point_fill_modes[index] = ChartFillMode::Explicit;
+        } else {
+            colors[index] = color;
+            point_fill_modes[index] = mode;
+        }
+    }
 
     (
         ChartSeries {
@@ -1554,7 +1630,7 @@ fn parse_single_series(
             values,
             fill,
             fill_mode,
-            point_fills,
+            point_fills: colors,
             point_fill_modes,
             data_labels,
             number_format,
@@ -1806,28 +1882,34 @@ fn marker_symbol_for(value: &str) -> Option<MarkerSymbol> {
     }
 }
 
-/// Parse a `<c:dPt>` into its `(point index, fill)`.
+/// A point with no shape properties inherits the series fill unchanged.
 fn parse_data_point(
     reader: &mut Reader<&[u8]>,
     scheme: &SchemeColors<'_>,
 ) -> Option<(usize, Option<Color>, ChartFillMode)> {
     let mut index: Option<usize> = None;
+    let mut has_shape = false;
     let mut fill: Option<Color> = None;
     let mut fill_mode = ChartFillMode::Automatic;
 
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) if e.local_name().as_ref() == b"spPr" => {
+                has_shape = true;
                 let properties = parse_shape_properties(reader, b"spPr", scheme);
                 fill = fill.or(properties.fill);
                 if fill_mode == ChartFillMode::Automatic {
                     fill_mode = properties.fill_mode;
                 }
             }
+            Ok(Event::Empty(ref e)) if e.local_name().as_ref() == b"spPr" => has_shape = true,
             Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e))
                 if e.local_name().as_ref() == b"idx" =>
             {
-                index = xml_util::get_attr_str(e, b"val").and_then(|val| val.parse().ok());
+                // Per-point paints address the same slots as the value cache.
+                index = xml_util::get_attr_str(e, b"val")
+                    .and_then(|val| val.parse().ok())
+                    .filter(|&idx| idx < MAX_CHART_CACHE_POINTS);
             }
             Ok(Event::End(ref e)) if e.local_name().as_ref() == b"dPt" => break,
             Ok(Event::Eof) | Err(_) => break,
@@ -1835,7 +1917,7 @@ fn parse_data_point(
         }
     }
 
-    Some((index?, fill, fill_mode))
+    has_shape.then_some((index?, fill, fill_mode))
 }
 
 /// Read an `<a:ln>` nested anywhere up to `end_tag` into the stroke it states.

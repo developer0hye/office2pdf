@@ -39,6 +39,8 @@ Update every occurrence below to the same version:
 - `crates/office2pdf/Cargo.toml`: package version
 - `crates/office2pdf-cli/Cargo.toml`: package version
 - `crates/office2pdf-cli/Cargo.toml`: `office2pdf` dependency requirement
+- `Cargo.lock`: the `office2pdf` and `office2pdf-cli` entries only, refreshed with `cargo update --workspace --offline`; `git diff Cargo.lock` must show no other package
+- `README.md`: the two `office2pdf` dependency snippets under Installation and `VERSION=v<version>` in the binary install snippet
 
 Add release-process changes to this same PR only when they are required for the release. Verify alignment:
 
@@ -95,6 +97,24 @@ Also verify:
 - Both crates report the requested version with `yanked: false`.
 
 Only then remove the worktree and delete the merged local and remote branch.
+
+## Fork crates
+
+`[patch.crates-io]` never applies to a published crate, so a fork the library
+needs must itself be on crates.io: `office2pdf-docx-rs` and
+`office2pdf-umya-spreadsheet` come from `developer0hye/docx-rs` and
+`developer0hye/umya-spreadsheet`. To ship a fork fix, merge it in the fork
+with a version bump, then publish that exact commit before the office2pdf
+version PR that requires it:
+
+```bash
+GH_TOKEN='' gh workflow run publish-fork.yml --repo developer0hye/office2pdf \
+  --ref main -f package=office2pdf-docx-rs -f ref=<40-character fork SHA>
+```
+
+Once office2pdf depends on these crates, do not route either fork through
+`[patch.crates-io]` again: the workspace would then test code that crates.io
+users never receive.
 
 ## Recovery
 

@@ -421,7 +421,11 @@ fn test_plain_text_has_only_docx_default_font() {
     assert!(run.style.italic.is_none());
     assert!(run.style.underline.is_none());
     assert!(run.style.strikethrough.is_none());
-    assert!(run.style.font_size.is_none());
+    assert_eq!(
+        run.style.font_size,
+        Some(10.0),
+        "the package states no `w:sz`, so the run takes Word's 10pt (issue #2234)"
+    );
     assert!(run.style.letter_spacing.is_none());
     assert!(run.style.color.is_none());
     assert_eq!(
@@ -592,6 +596,31 @@ fn test_paragraph_line_spacing_exact() {
             assert!((pts - 12.0).abs() < 0.01, "Expected 12pt, got {pts}");
         }
         other => panic!("Expected Exact line spacing, got {other:?}"),
+    }
+}
+
+/// `w:lineRule="atLeast"` states a minimum, not the line itself: a face whose
+/// natural line is taller keeps it, so the value stays apart from an exact
+/// line (issue #2214).
+#[test]
+fn test_paragraph_line_spacing_at_least() {
+    let data = build_docx_bytes(vec![
+        docx_rs::Paragraph::new()
+            .add_run(docx_rs::Run::new().add_text("At least spaced"))
+            .line_spacing(
+                docx_rs::LineSpacing::new()
+                    .line_rule(docx_rs::LineSpacingType::AtLeast)
+                    .line(300),
+            ),
+    ]);
+    let parser = DocxParser;
+    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
+    let para = first_paragraph(&doc);
+    match para.style.line_spacing {
+        Some(LineSpacing::AtLeast(pts)) => {
+            assert!((pts - 15.0).abs() < 0.01, "Expected 15pt, got {pts}");
+        }
+        other => panic!("Expected AtLeast line spacing, got {other:?}"),
     }
 }
 

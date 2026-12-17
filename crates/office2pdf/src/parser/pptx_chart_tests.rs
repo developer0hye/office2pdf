@@ -31,7 +31,7 @@ fn build_test_pptx_with_chart(
     chart_xml: &str,
 ) -> Vec<u8> {
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
-    let opts = FileOptions::default();
+    let opts = zip::write::SimpleFileOptions::default();
 
     zip.start_file("[Content_Types].xml", opts).unwrap();
     zip.write_all(
@@ -78,6 +78,56 @@ fn get_chart(elem: &FixedElement) -> &Chart {
     match &elem.kind {
         FixedElementKind::Chart(chart) => chart,
         _ => panic!("Expected Chart, got {:?}", elem.kind),
+    }
+}
+
+#[test]
+fn extra_color_schemes_leave_master_background_and_chart_accents_intact() {
+    let data = include_bytes!("../../../../tests/fixtures/pptx/extra_color_schemes.pptx");
+    let (doc, _) = PptxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let page = first_fixed_page(&doc);
+
+    // The master's bgRef 1001 maps bg2 to dk2. Both alternatives redefine it.
+    assert_eq!(page.background_color, Some(Color::new(0, 0, 0)));
+    let chart = page
+        .elements
+        .iter()
+        .find_map(|element| match &element.kind {
+            FixedElementKind::Chart(chart) => Some(chart),
+            _ => None,
+        })
+        .expect("slide contains a pie chart");
+    assert_eq!(
+        chart.theme_accent_colors,
+        [
+            Color::new(0x32, 0x84, 0xED),
+            Color::new(0x00, 0xBC, 0xAD),
+            Color::new(0xF9, 0xBE, 0x38),
+            Color::new(0xFF, 0x6B, 0x51),
+            Color::new(0xAC, 0x7F, 0xEB),
+            Color::new(0xF0, 0x55, 0x89),
+        ]
+    );
+}
+
+#[test]
+fn automatic_pie_wedges_use_the_active_themes_shaded_accents() {
+    let data = include_bytes!("../../../../tests/fixtures/pptx/extra_color_schemes.pptx");
+    let (doc, _) = PptxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let source = crate::render::typst_gen::generate_typst(&doc)
+        .unwrap()
+        .source;
+    // Native PowerPoint shades all six wedges while the swatches keep the raw accents.
+    for (r, g, b) in [
+        (43, 116, 210),
+        (0, 166, 153),
+        (221, 168, 48),
+        (226, 94, 71),
+        (152, 112, 208),
+        (213, 74, 121),
+    ] {
+        let fill = format!("fill: rgb({r}, {g}, {b})");
+        assert!(source.contains(&fill), "missing wedge {fill}");
     }
 }
 

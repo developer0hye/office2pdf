@@ -46,7 +46,10 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from spatial_match import minimum_cost_pairs
+try:
+    from spatial_match import minimum_cost_pairs
+except ModuleNotFoundError:  # Imported as scripts.compare_render in contract tests.
+    from scripts.spatial_match import minimum_cost_pairs
 try:
     from reference_exporter_differences import validate_reference_difference_document
 except ModuleNotFoundError:  # Imported as scripts.compare_render in unit tests.
@@ -73,9 +76,8 @@ HISTOGRAM_BINS = 32
 # Every ImageMagick tool the colour and pixel axes reach for. Named here so the
 # availability check and the call sites cannot drift apart.
 IMAGEMAGICK_TOOLS = ("convert", "identify", "compare")
-# A diff region smaller than this is glyph antialiasing, not a defect: a 20pt²
-# cluster is roughly one 4.5pt-square blob. Everything at or above it is
-# listed for disposition.
+# Census reporting floor, not a materiality or antialiasing verdict. Smaller
+# missing marks and disconnected hairline fragments still need visual review.
 CLUSTER_MIN_AREA_PT2 = 20.0
 CLUSTER_REPORT_LIMIT = 12
 # One contiguous region this large is never rasterisation noise. #1029's
@@ -167,9 +169,9 @@ def _validated_cluster_dispositions(
     *,
     page: int,
     reference_difference_document: object = None,
-) -> tuple[dict[str, dict[str, str]], list[str], set[str], set[str]]:
+) -> tuple[dict[str, dict[str, object]], list[str], set[str], set[str]]:
     """Validate explicit-ID groups and return dispositions plus schema errors."""
-    dispositions: dict[str, dict[str, str]] = {}
+    dispositions: dict[str, dict[str, object]] = {}
     errors: list[str] = []
     duplicate_ids: set[str] = set()
     reference_differences, reference_errors = validate_reference_difference_document(
@@ -210,6 +212,7 @@ def _validated_cluster_dispositions(
             "kind",
             "class",
             "issue",
+            "issues",
             "difference_id",
             "cluster_ids",
             "note",
@@ -236,7 +239,7 @@ def _validated_cluster_dispositions(
             errors.append(f"cluster disposition group {index} note must be non-empty text")
 
         kind = group.get("kind")
-        disposition: dict[str, str] | None = None
+        disposition: dict[str, object] | None = None
         if kind == "accepted-rendering":
             accepted_class = group.get("class")
             if accepted_class not in ACCEPTED_RENDERING_CLASSES:
@@ -244,18 +247,39 @@ def _validated_cluster_dispositions(
                 errors.append(
                     f"cluster disposition group {index} class must be one of: {allowed}"
                 )
-            elif "issue" in group or "difference_id" in group:
+            elif "issue" in group or "issues" in group or "difference_id" in group:
                 errors.append(
                     f"cluster disposition group {index} accepted-rendering cannot set "
-                    "issue or difference_id"
+                    "issue, issues, or difference_id"
                 )
             else:
                 disposition = {"kind": kind, "class": str(accepted_class)}
         elif kind == "issue":
             issue = group.get("issue")
-            if not isinstance(issue, str) or re.fullmatch(r"#[1-9]\d*", issue) is None:
+            issues = group.get("issues")
+            single = "issue" in group
+            if single == ("issues" in group):
+                errors.append(
+                    f"cluster disposition group {index} must set exactly one of issue or issues"
+                )
+            elif single and (
+                not isinstance(issue, str) or re.fullmatch(r"#[1-9]\d*", issue) is None
+            ):
                 errors.append(
                     f"cluster disposition group {index} issue must be a reference such as #123"
+                )
+            elif not single and (
+                not isinstance(issues, list)
+                or len(issues) < 2
+                or any(
+                    not isinstance(ref, str) or re.fullmatch(r"#[1-9]\d*", ref) is None
+                    for ref in issues
+                )
+                or len(set(issues)) != len(issues)
+            ):
+                errors.append(
+                    f"cluster disposition group {index} issues must enumerate at least "
+                    "two distinct references such as #123 and #456"
                 )
             elif "class" in group or "difference_id" in group:
                 errors.append(
@@ -263,7 +287,10 @@ def _validated_cluster_dispositions(
                     "difference_id"
                 )
             else:
-                disposition = {"kind": kind, "issue": issue}
+                disposition = {
+                    "kind": kind,
+                    **({"issue": issue} if single else {"issues": issues}),
+                }
         elif kind == "reference-exporter-difference":
             difference_id = group.get("difference_id")
             difference = reference_differences.get(difference_id)
@@ -287,10 +314,10 @@ def _validated_cluster_dispositions(
                     f"cluster disposition group {index} must use the exact cluster IDs "
                     f"declared by reference difference {difference_id}"
                 )
-            elif "class" in group or "issue" in group:
+            elif "class" in group or "issue" in group or "issues" in group:
                 errors.append(
                     f"cluster disposition group {index} reference exporter difference "
-                    "cannot set class or issue"
+                    "cannot set class, issue, or issues"
                 )
             else:
                 disposition = {
@@ -1014,10 +1041,11 @@ def diff_cluster_census(
 ) -> list[DiffCluster] | None:
     """Label the 5%-fuzz diff mask's contiguous regions, or None if unsupported.
 
-    A single-pixel morphological open drops isolated antialiasing specks first,
-    and 4-connectivity keeps diagonally-touching glyph noise from chaining into
-    one page-spanning blob the way 8-connectivity does. `area-threshold` merges
-    the sub-25px remnants so the verbose listing stays bounded.
+    Keep the raw mask: a morphological open also erases long one- and two-pixel
+    rules, regardless of their area. Four-connectivity avoids chaining diagonal
+    glyph differences; `area-threshold` merges sub-25px components to bound the
+    listing. The point-area reporting floor is applied after component labeling.
+    See references/imagemagick-diff-census.md.
     """
     mask = out_dir / "diff-mask.png"
     # `compare` exits 1 whenever the images differ; only a missing mask is
@@ -1032,7 +1060,6 @@ def diff_cluster_census(
         return None
     census = subprocess.run(
         [*(imagemagick_command("convert") or []), str(mask),
-         "-morphology", "Open", "Square:1",
          "-define", "connected-components:verbose=true",
          "-define", "connected-components:area-threshold=25",
          "-connected-components", "4", "null:"],
@@ -1054,8 +1081,9 @@ def report_diff_clusters(clusters: list[DiffCluster] | None, page: int = 1) -> N
         print("  inspect the diff image by eye and disposition each region.")
         return
     if not clusters:
-        print(f"  none of {CLUSTER_MIN_AREA_PT2:.0f}pt² or more — what differs is")
-        print("  dispersed specks (glyph rasterisation and antialiasing).")
+        print(f"  no contiguous region of {CLUSTER_MIN_AREA_PT2:.0f}pt² or more.")
+        print("  Smaller or disconnected differences can still be material;")
+        print("  inspect the full diff and hairline/glyph crops before classifying them.")
         return
     print("  Disposition every cluster: an accepted rendering difference (glyph")
     print("  rasterisation), verified GT-exporter evidence, or an issue reference.")
@@ -1428,7 +1456,7 @@ def main() -> None:
         type=Path,
         help=(
             "JSON groups that explicitly map current cluster IDs to an accepted "
-            "renderer class, verified GT-exporter evidence, or an open issue"
+            "renderer class, verified GT-exporter evidence, or explicit open issues"
         ),
     )
     parser.add_argument(

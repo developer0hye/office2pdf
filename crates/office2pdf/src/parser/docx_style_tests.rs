@@ -464,7 +464,8 @@ fn test_normal_style_no_heading_defaults() {
     let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
     let run = first_run(&doc);
 
-    assert!(run.style.font_size.is_none());
+    // Word's 10pt for a size nothing states, not a heading size (issue #2234).
+    assert_eq!(run.style.font_size, Some(10.0));
     assert!(run.style.bold.is_none());
 }
 
@@ -502,7 +503,7 @@ fn test_heading_with_mixed_paragraphs() {
     }
 
     if let Block::Paragraph(p) = &blocks[1] {
-        assert!(p.runs[0].style.font_size.is_none());
+        assert_eq!(p.runs[0].style.font_size, Some(10.0));
         assert!(p.runs[0].style.bold.is_none());
     } else {
         panic!("Expected Paragraph");
@@ -565,7 +566,10 @@ fn test_runs_inherit_document_default_font() {
     assert_eq!(para.runs.len(), 2);
     assert_eq!(para.runs[0].style.font_family.as_deref(), Some("Raleway"));
     assert_eq!(para.runs[0].style.font_size, Some(9.0));
-    assert_eq!(para.runs[1].href.as_deref(), Some("https://example.com"));
+    assert_eq!(
+        para.runs[1].href,
+        Some(LinkTarget::Url("https://example.com".to_string()))
+    );
     assert_eq!(para.runs[1].style.font_family.as_deref(), Some("Raleway"));
     assert_eq!(para.runs[1].style.font_size, Some(9.0));
     assert_eq!(para.runs[1].style.color, Some(Color::new(17, 85, 204)));
@@ -789,6 +793,7 @@ fn east_asia_theme_does_not_replace_the_inherited_latin_style_font() {
         &std::collections::HashMap::new(),
         &empty_context,
         &PairKerningRules::default(),
+        &LigatureRules::default(),
     );
 
     assert_eq!(
@@ -902,6 +907,421 @@ fn test_doc_default_falls_back_to_words_face_only_when_none_resolves() {
             first_run(&doc).style.font_family.as_deref(),
             Some(expected),
             "a `w:rPrDefault` of {fonts_xml:?} must resolve {expected}"
+        );
+    }
+}
+
+/// A package of `[Content_Types].xml`, relationships and `word/document.xml`,
+/// plus `word/theme/theme1.xml` when one is given: no styles part, the shape
+/// of the docxide-pdf synthetic cases issue #2215 measured.
+fn build_docx_without_styles_part(body_xml: &str, theme_xml: Option<&str>) -> Vec<u8> {
+    use std::io::Write;
+
+    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    let options = zip::write::SimpleFileOptions::default();
+    let theme_override: &str = if theme_xml.is_some() {
+        r#"<Override PartName="/word/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>"#
+    } else {
+        ""
+    };
+    let theme_relationship: &str = if theme_xml.is_some() {
+        r#"<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>"#
+    } else {
+        ""
+    };
+    let parts: Vec<(&str, String)> = vec![
+        (
+            "[Content_Types].xml",
+            format!(
+                r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  {theme_override}
+</Types>"#
+            ),
+        ),
+        (
+            "_rels/.rels",
+            r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>"#
+                .to_string(),
+        ),
+        (
+            "word/_rels/document.xml.rels",
+            format!(
+                r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  {theme_relationship}
+</Relationships>"#
+            ),
+        ),
+        (
+            "word/document.xml",
+            format!(
+                r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    {body_xml}
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr>
+  </w:body>
+</w:document>"#
+            ),
+        ),
+    ];
+    for (name, contents) in parts
+        .iter()
+        .map(|(name, contents)| (*name, contents.as_str()))
+        .chain(theme_xml.map(|theme| ("word/theme/theme1.xml", theme)))
+    {
+        zip.start_file(name, options).unwrap();
+        zip.write_all(contents.as_bytes()).unwrap();
+    }
+    zip.finish().unwrap().into_inner()
+}
+
+/// The body paragraph or table-cell paragraph whose runs read `text`.
+fn paragraph_with_text<'a>(blocks: &'a [Block], text: &str) -> Option<&'a Paragraph> {
+    blocks.iter().find_map(|block| match block {
+        Block::Paragraph(paragraph) => paragraph
+            .runs
+            .iter()
+            .any(|run| run.text == text)
+            .then_some(paragraph),
+        Block::Table(table) => table
+            .rows
+            .iter()
+            .flat_map(|row| &row.cells)
+            .find_map(|cell| paragraph_with_text(&cell.content, text)),
+        _ => None,
+    })
+}
+
+fn parsed_paragraph_with_text<'a>(doc: &'a Document, text: &str) -> &'a Paragraph {
+    let Page::Flow(page) = &doc.pages[0] else {
+        panic!("Expected FlowPage");
+    };
+    paragraph_with_text(&page.content, text)
+        .unwrap_or_else(|| panic!("a paragraph reading {text:?} should be parsed"))
+}
+
+/// A styles part that states no document defaults, as #1196's fixture does.
+const STYLES_WITHOUT_DOC_DEFAULTS: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+  </w:style>
+</w:styles>"#;
+
+/// Word fills a package with no styles part from its own built-in defaults:
+/// every docxide-pdf reference of that shape embeds `Aptos` at 12pt for a run
+/// that states no `w:rFonts` or `w:sz` (issue #2215). A styles part that
+/// states nothing keeps #1196's serif at #2234's 10pt instead, and direct
+/// formatting still wins over the built-in defaults.
+#[test]
+fn a_package_without_a_styles_part_takes_words_built_in_run_defaults() {
+    let body_xml = r#"<w:p><w:r><w:t>Plain words</w:t></w:r></w:p>
+      <w:p><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="20"/></w:rPr><w:t>Own face</w:t></w:r></w:p>
+      <w:p><w:r><w:rPr><w:sz w:val="32"/></w:rPr><w:t>Own size</w:t></w:r></w:p>"#;
+
+    let data = build_docx_without_styles_part(body_xml, None);
+    let (doc, _warnings) = DocxParser
+        .parse(&data, &ConvertOptions::default())
+        .expect("the package without a styles part parses");
+    for (text, family, size) in [
+        ("Plain words", "Aptos", 12.0),
+        ("Own face", "Arial", 10.0),
+        ("Own size", "Aptos", 16.0),
+    ] {
+        let style = &parsed_paragraph_with_text(&doc, text).runs[0].style;
+        assert_eq!(
+            (style.font_family.as_deref(), style.font_size),
+            (Some(family), Some(size)),
+            "{text:?} must resolve {family} {size}pt in a package without a styles part"
+        );
+    }
+
+    let styled = super::page_feature_tests::build_docx_with_raw_styles(
+        STYLES_WITHOUT_DOC_DEFAULTS,
+        body_xml,
+    );
+    let (doc, _warnings) = DocxParser
+        .parse(&styled, &ConvertOptions::default())
+        .expect("the package with an empty styles part parses");
+    let style = &parsed_paragraph_with_text(&doc, "Plain words").runs[0].style;
+    assert_eq!(
+        (style.font_family.as_deref(), style.font_size),
+        (Some("Times New Roman"), Some(10.0)),
+        "a styles part that states no defaults keeps Word's serif fallback and \
+         its 10pt for an unstated size (issue #2234)"
+    );
+}
+
+/// Word's built-in defaults name the theme's minor font, so a package that has
+/// a theme part but no styles part takes that face; only the theme-less form
+/// is measured (issue #2215), where Word's own theme supplies Aptos.
+#[test]
+fn a_package_without_a_styles_part_takes_its_themes_minor_font() {
+    let theme_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme">
+  <a:themeElements><a:fontScheme name="Office">
+    <a:majorFont><a:latin typeface="Cambria"/></a:majorFont>
+    <a:minorFont><a:latin typeface="Calibri"/></a:minorFont>
+  </a:fontScheme></a:themeElements>
+</a:theme>"#;
+    let data = build_docx_without_styles_part(
+        r#"<w:p><w:r><w:t>Plain words</w:t></w:r></w:p>"#,
+        Some(theme_xml),
+    );
+    let (doc, _warnings) = DocxParser
+        .parse(&data, &ConvertOptions::default())
+        .expect("the package with only a theme part parses");
+    let style = &parsed_paragraph_with_text(&doc, "Plain words").runs[0].style;
+    assert_eq!(
+        (style.font_family.as_deref(), style.font_size),
+        (Some("Calibri"), Some(12.0))
+    );
+}
+
+/// Word's built-in defaults also space lines at `w:line="278"`
+/// `w:lineRule="auto"`. In the issue's reference, 12pt Arial lines with
+/// `w:after="0"` and no `w:line` advance 16.00pt and 16.03pt, 1.16 times
+/// Arial's 13.80pt line; in docxide-pdf case109, 14pt Times New Roman lines
+/// advance 18.75pt and 18.50pt, 1.16 times its 16.10pt line (issue #2215).
+/// The multiple applies wherever a paragraph states no `w:line`, in table
+/// cells too; a stated rule still wins, and a styles part that states nothing
+/// stays single.
+#[test]
+fn a_package_without_a_styles_part_spaces_lines_at_words_built_in_multiple() {
+    let body_xml = r#"<w:p><w:r><w:t>No spacing</w:t></w:r></w:p>
+      <w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:t>Gapless</w:t></w:r></w:p>
+      <w:p><w:pPr><w:spacing w:line="240" w:lineRule="auto"/></w:pPr><w:r><w:t>Single</w:t></w:r></w:p>
+      <w:p><w:pPr><w:spacing w:line="300" w:lineRule="exact"/></w:pPr><w:r><w:t>Exact</w:t></w:r></w:p>
+      <w:tbl><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid><w:tr><w:tc>
+        <w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:t>In a cell</w:t></w:r></w:p>
+      </w:tc></w:tr></w:tbl>"#;
+    let built_in_multiple: f64 = 278.0 / 240.0;
+
+    let data = build_docx_without_styles_part(body_xml, None);
+    let (doc, _warnings) = DocxParser
+        .parse(&data, &ConvertOptions::default())
+        .expect("the package without a styles part parses");
+    for (text, expected) in [
+        ("No spacing", LineSpacing::Proportional(built_in_multiple)),
+        ("Gapless", LineSpacing::Proportional(built_in_multiple)),
+        ("Single", LineSpacing::Proportional(1.0)),
+        ("Exact", LineSpacing::Exact(15.0)),
+        ("In a cell", LineSpacing::Proportional(built_in_multiple)),
+    ] {
+        let actual: Option<LineSpacing> = parsed_paragraph_with_text(&doc, text).style.line_spacing;
+        let matches: bool = match (actual, expected) {
+            (Some(LineSpacing::Proportional(actual)), LineSpacing::Proportional(expected))
+            | (Some(LineSpacing::Exact(actual)), LineSpacing::Exact(expected)) => {
+                (actual - expected).abs() < 1e-9
+            }
+            _ => false,
+        };
+        assert!(
+            matches,
+            "{text:?} in a package without a styles part must take {expected:?}, got {actual:?}"
+        );
+    }
+    assert_eq!(
+        parsed_paragraph_with_text(&doc, "No spacing")
+            .style
+            .space_after,
+        Some(8.0),
+        "the built-in defaults keep their 8pt gap below an unspaced paragraph"
+    );
+
+    let styled = super::page_feature_tests::build_docx_with_raw_styles(
+        STYLES_WITHOUT_DOC_DEFAULTS,
+        body_xml,
+    );
+    let (doc, _warnings) = DocxParser
+        .parse(&styled, &ConvertOptions::default())
+        .expect("the package with an empty styles part parses");
+    let actual: Option<LineSpacing> = parsed_paragraph_with_text(&doc, "Gapless")
+        .style
+        .line_spacing;
+    assert!(
+        actual.is_none(),
+        "a styles part that states no line spacing keeps single lines, got {actual:?}"
+    );
+}
+
+/// The issue's own package: its first-page header run states no face or
+/// size, and Word's reference embeds it as Aptos 12pt.
+#[test]
+fn a_header_run_in_a_package_without_a_styles_part_takes_the_built_in_face() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/docxide/first_header_small_control.docx");
+    let (doc, _warnings) = DocxParser
+        .parse(fixture, &ConvertOptions::default())
+        .expect("the small first-page header fixture parses");
+    let Page::Flow(page) = &doc.pages[0] else {
+        panic!("Expected FlowPage");
+    };
+    let header = page
+        .first_header
+        .as_ref()
+        .expect("the fixture has a first-page header");
+    let style = header
+        .paragraphs
+        .iter()
+        .flat_map(|paragraph| &paragraph.elements)
+        .find_map(|element| match element {
+            HFInline::Run(run) if run.text == "Header" => Some(&run.style),
+            _ => None,
+        })
+        .expect("the header story holds the `Header` run");
+    assert_eq!(
+        (style.font_family.as_deref(), style.font_size),
+        (Some("Aptos"), Some(12.0))
+    );
+}
+
+/// Run defaults in the shape of docxide-pdf's `page-header-*-marker` and
+/// `picture-padding-*` styles parts: `w:docDefaults` names a face and a
+/// language, `Normal` a face and `w:szCs="24"`, and nothing states a `w:sz`.
+fn styles_with_run_defaults(doc_default_run_xml: &str, normal_run_xml: &str) -> String {
+    format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults>
+    <w:rPrDefault><w:rPr>
+      <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>{doc_default_run_xml}<w:lang w:val="ru-RU"/>
+    </w:rPr></w:rPrDefault>
+    <w:pPrDefault/>
+  </w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/>
+    <w:rPr><w:rFonts w:ascii="Tahoma" w:hAnsi="Tahoma"/>{normal_run_xml}<w:szCs w:val="24"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Caption">
+    <w:name w:val="caption"/>
+    <w:basedOn w:val="Normal"/>
+    <w:rPr><w:i/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Large">
+    <w:name w:val="Large"/>
+    <w:basedOn w:val="Normal"/>
+    <w:rPr><w:sz w:val="28"/></w:rPr>
+  </w:style>
+  <w:style w:type="character" w:styleId="Strong">
+    <w:name w:val="Strong"/>
+    <w:rPr><w:b/></w:rPr>
+  </w:style>
+</w:styles>"#
+    )
+}
+
+/// Word sets a run at 10pt — `w:sz`'s 20 half-points — when nothing in its
+/// cascade states a size: not the run, its character style, its paragraph
+/// style chain or `w:docDefaults`. docxide-pdf's Word references embed such
+/// runs as Tahoma 10, where Typst's own 11pt applied; `w:szCs` sizes only
+/// complex-script text, so Normal's `w:szCs="24"` does not make them 12pt
+/// (issue #2234). A size stated at any level still wins, and the document
+/// default text style carries the same 10pt.
+#[test]
+fn a_run_whose_cascade_states_no_size_takes_words_ten_point_default() {
+    let body_xml = r#"<w:p><w:r><w:t>Plain words</w:t></w:r></w:p>
+      <w:p><w:pPr><w:pStyle w:val="Caption"/></w:pPr><w:r><w:t>Caption words</w:t></w:r></w:p>
+      <w:p><w:r><w:rPr><w:rStyle w:val="Strong"/></w:rPr><w:t>Strong words</w:t></w:r></w:p>
+      <w:p><w:pPr><w:pStyle w:val="Large"/></w:pPr><w:r><w:t>Large words</w:t></w:r></w:p>
+      <w:p><w:r><w:rPr><w:sz w:val="32"/></w:rPr><w:t>Own size</w:t></w:r></w:p>
+      <w:tbl><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid><w:tr><w:tc>
+        <w:p><w:r><w:t>In a cell</w:t></w:r></w:p>
+      </w:tc></w:tr></w:tbl>"#;
+    let parse = |styles_xml: &str| -> Document {
+        let data = super::page_feature_tests::build_docx_with_raw_styles(styles_xml, body_xml);
+        DocxParser
+            .parse(&data, &ConvertOptions::default())
+            .expect("the package parses")
+            .0
+    };
+
+    let unstated = parse(&styles_with_run_defaults("", ""));
+    for (text, size) in [
+        ("Plain words", 10.0),
+        ("Caption words", 10.0),
+        ("Strong words", 10.0),
+        ("Large words", 14.0),
+        ("Own size", 16.0),
+        ("In a cell", 10.0),
+    ] {
+        assert_eq!(
+            parsed_paragraph_with_text(&unstated, text).runs[0]
+                .style
+                .font_size,
+            Some(size),
+            "{text:?} must resolve {size}pt when nothing above it states a w:sz"
+        );
+    }
+    assert_eq!(
+        unstated
+            .styles
+            .default_text
+            .as_ref()
+            .and_then(|style| style.font_size),
+        Some(10.0),
+        "the document default text style must carry Word's unstated size"
+    );
+
+    for (doc_default_run_xml, normal_run_xml, size) in [
+        (r#"<w:sz w:val="22"/>"#, "", 11.0),
+        ("", r#"<w:sz w:val="24"/>"#, 12.0),
+        (r#"<w:sz w:val="18"/>"#, r#"<w:sz w:val="26"/>"#, 13.0),
+    ] {
+        let stated = parse(&styles_with_run_defaults(
+            doc_default_run_xml,
+            normal_run_xml,
+        ));
+        for text in ["Plain words", "Caption words", "Strong words", "In a cell"] {
+            assert_eq!(
+                parsed_paragraph_with_text(&stated, text).runs[0]
+                    .style
+                    .font_size,
+                Some(size),
+                "{text:?} must keep the stated {size}pt (docDefaults \
+                 {doc_default_run_xml:?}, Normal {normal_run_xml:?})"
+            );
+        }
+    }
+}
+
+/// The 10pt filled in for an unstated size is not a stated one: a bare
+/// `Heading1` still takes its synthesized heading size over it, as it did
+/// while the size was left unset, and a `w:sz` stated in `w:docDefaults`
+/// still suppresses that fallback (issue #2234).
+#[test]
+fn only_a_stated_document_size_suppresses_the_heading_size_fallback() {
+    let heading_style = r#"<w:style w:type="paragraph" w:styleId="Heading1">
+    <w:name w:val="heading 1"/>
+    <w:basedOn w:val="Normal"/>
+    <w:pPr><w:outlineLvl w:val="0"/></w:pPr>
+  </w:style>
+</w:styles>"#;
+    let body_xml = r#"<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Bare heading</w:t></w:r></w:p>"#;
+    for (doc_default_run_xml, size) in [
+        ("", crate::defaults::HEADING_FONT_SIZES[0]),
+        (r#"<w:sz w:val="22"/>"#, 11.0),
+    ] {
+        let styles_xml =
+            styles_with_run_defaults(doc_default_run_xml, "").replace("</w:styles>", heading_style);
+        let data = super::page_feature_tests::build_docx_with_raw_styles(&styles_xml, body_xml);
+        let (doc, _warnings) = DocxParser
+            .parse(&data, &ConvertOptions::default())
+            .expect("the heading package parses");
+        assert_eq!(
+            parsed_paragraph_with_text(&doc, "Bare heading").runs[0]
+                .style
+                .font_size,
+            Some(size),
+            "a bare Heading1 under docDefaults {doc_default_run_xml:?} must resolve {size}pt"
         );
     }
 }
@@ -2114,6 +2534,354 @@ fn test_paragraph_property_defaults_are_scanned_from_the_raw_styles_part() {
     assert!(!declares(
         r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>"#
     ));
+}
+
+// ----- Ligatures (issue #2205) -----
+
+/// `w14:ligatures` lives in the Word 2010 namespace, which every test part
+/// below declares beside the main one.
+const LIGATURE_STYLES_NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml""#;
+
+const STANDARD_AND_CONTEXTUAL: Ligatures = Ligatures {
+    standard: true,
+    contextual: true,
+    historical: false,
+    discretional: false,
+};
+
+#[test]
+fn test_run_without_ligatures_element_resolves_to_no_ligatures() {
+    // Word draws no ligature that no `w14:ligatures` asks for: the Word
+    // reference of docxide case8 sets the `ffi` of `officia` as three glyphs
+    // in a face that has the ligature.
+    let data = build_docx_bytes(vec![
+        docx_rs::Paragraph::new()
+            .add_run(docx_rs::Run::new().add_text("culpa qui officia deserunt")),
+    ]);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    assert_eq!(
+        first_run(&doc).style.ligatures,
+        Some(Ligatures::NONE),
+        "an absent w14:ligatures must resolve to 'no ligatures', not to 'unstated'"
+    );
+    assert_eq!(
+        doc.styles
+            .default_text
+            .as_ref()
+            .and_then(|text| text.ligatures),
+        Some(Ligatures::NONE),
+        "the document default carries the same decision"
+    );
+}
+
+#[test]
+fn test_ligatures_value_parses_each_class_and_their_combinations() {
+    assert_eq!(parse_ligatures_value("none"), Some(Ligatures::NONE));
+    assert_eq!(
+        parse_ligatures_value("standard"),
+        Some(Ligatures {
+            standard: true,
+            ..Ligatures::NONE
+        })
+    );
+    assert_eq!(
+        parse_ligatures_value("standardContextual"),
+        Some(STANDARD_AND_CONTEXTUAL)
+    );
+    assert_eq!(
+        parse_ligatures_value("historicalDiscretional"),
+        Some(Ligatures {
+            historical: true,
+            discretional: true,
+            ..Ligatures::NONE
+        })
+    );
+    assert_eq!(
+        parse_ligatures_value("contextualHistoricalDiscretional"),
+        Some(Ligatures {
+            contextual: true,
+            historical: true,
+            discretional: true,
+            ..Ligatures::NONE
+        })
+    );
+    assert_eq!(
+        parse_ligatures_value("all"),
+        Some(Ligatures {
+            standard: true,
+            contextual: true,
+            historical: true,
+            discretional: true,
+        })
+    );
+
+    // ST_Ligatures names its classes in one fixed order and only once each;
+    // anything else is not a value Word writes, so it states nothing.
+    for invalid in [
+        "",
+        "contextualStandard",
+        "standardStandard",
+        "Standard",
+        "bogus",
+    ] {
+        assert_eq!(parse_ligatures_value(invalid), None, "{invalid:?}");
+    }
+}
+
+#[test]
+fn test_doc_defaults_ligatures_are_read_from_the_raw_styles_part() {
+    // docx-rs has no field for `w14:ligatures`. Word's current blank-document
+    // template turns standard and contextual ligatures on in `w:docDefaults`,
+    // and its exports then draw `fi`, `fl` and `ff` as ligature glyphs.
+    let rules = LigatureRules::from_styles_xml(Some(&format!(
+        r#"<w:styles {LIGATURE_STYLES_NAMESPACES}>
+             <w:docDefaults><w:rPrDefault><w:rPr>
+               <w:kern w:val="2"/><w:sz w:val="22"/><w14:ligatures w14:val="standardContextual"/>
+             </w:rPr></w:rPrDefault></w:docDefaults>
+           </w:styles>"#
+    )));
+    assert_eq!(rules.document_default(), STANDARD_AND_CONTEXTUAL);
+
+    let silent = LigatureRules::from_styles_xml(Some(&format!(
+        r#"<w:styles {LIGATURE_STYLES_NAMESPACES}>
+             <w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>
+           </w:styles>"#
+    )));
+    assert_eq!(
+        silent.document_default(),
+        Ligatures::NONE,
+        "an absent document default is Word's own answer, not an inheritance"
+    );
+    assert_eq!(
+        LigatureRules::from_styles_xml(None).document_default(),
+        Ligatures::NONE
+    );
+}
+
+#[test]
+fn test_style_ligatures_override_the_document_default_through_the_cascade() {
+    // A template can switch ligatures on in `w:docDefaults` and off again in
+    // its default paragraph style, then back on for its headings. Each run
+    // takes the nearest level that states the property.
+    let styles_xml = format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles {LIGATURE_STYLES_NAMESPACES}>
+  <w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/><w14:ligatures w14:val="standardContextual"/></w:rPr></w:rPrDefault></w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
+    <w:name w:val="Normal"/><w:rPr><w14:ligatures w14:val="none"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="Heading1">
+    <w:name w:val="heading 1"/><w:basedOn w:val="Normal"/>
+    <w:rPr><w:sz w:val="32"/><w14:ligatures w14:val="standardContextual"/></w:rPr>
+  </w:style>
+  <w:style w:type="paragraph" w:styleId="BodyText">
+    <w:name w:val="Body Text"/><w:basedOn w:val="Normal"/><w:rPr><w:sz w:val="24"/></w:rPr>
+  </w:style>
+  <w:style w:type="character" w:styleId="Plain">
+    <w:name w:val="Plain"/><w:rPr><w14:ligatures w14:val="none"/></w:rPr>
+  </w:style>
+</w:styles>"#
+    );
+    let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+  <w:p><w:r><w:t>An official office</w:t></w:r></w:p>
+  <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Affirmed findings</w:t></w:r></w:p>
+  <w:p><w:pPr><w:pStyle w:val="BodyText"/></w:pPr><w:r><w:t>Suffix fluff</w:t></w:r></w:p>
+  <w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>
+    <w:r><w:rPr><w:rStyle w:val="Plain"/></w:rPr><w:t>Final figures</w:t></w:r>
+  </w:p>
+</w:body></w:document>"#;
+
+    let data = build_docx_with_styles_xml(document_xml, &styles_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let paragraphs: Vec<&Paragraph> = collect_paragraphs(&doc);
+
+    assert_eq!(
+        paragraphs[0].runs[0].style.ligatures,
+        Some(Ligatures::NONE),
+        "the default paragraph style's 'none' beats the document default"
+    );
+    assert_eq!(
+        paragraphs[1].runs[0].style.ligatures,
+        Some(STANDARD_AND_CONTEXTUAL),
+        "a heading style that states its own value beats the style it is based on"
+    );
+    assert_eq!(
+        paragraphs[2].runs[0].style.ligatures,
+        Some(Ligatures::NONE),
+        "a style that states nothing inherits through w:basedOn"
+    );
+    assert_eq!(
+        paragraphs[3].runs[0].style.ligatures,
+        Some(Ligatures::NONE),
+        "a character style beats the paragraph style beneath it"
+    );
+}
+
+#[test]
+fn test_word_document_stating_doc_defaults_ligatures_keeps_them() {
+    // 1-page.docx is genuine Word output whose `w:docDefaults` states
+    // `standardContextual`, so its body keeps the ligatures Word draws.
+    let data = std::fs::read(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/docx/1-page.docx"
+    ))
+    .expect("fixture");
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    assert_eq!(
+        first_run(&doc).style.ligatures,
+        Some(STANDARD_AND_CONTEXTUAL)
+    );
+}
+
+/// The runs of a document's paragraphs, after styles stating
+/// `rpr_default_extra` in their run defaults.
+fn runs_with_run_defaults(rpr_default_extra: &str, body_xml: &str) -> Vec<Vec<Run>> {
+    let styles_xml = format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles {LIGATURE_STYLES_NAMESPACES}>
+  <w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/>{rpr_default_extra}</w:rPr></w:rPrDefault></w:docDefaults>
+</w:styles>"#
+    );
+    let document_xml = format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document {LIGATURE_STYLES_NAMESPACES}><w:body>{body_xml}</w:body></w:document>"#
+    );
+    let data = build_docx_with_styles_xml(&document_xml, &styles_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    collect_paragraphs(&doc)
+        .into_iter()
+        .map(|paragraph| paragraph.runs.clone())
+        .collect()
+}
+
+#[test]
+fn test_run_stating_its_own_ligatures_beats_the_document_default() {
+    // A run asks for standard ligatures in its own `w:rPr`, which docx-rs
+    // drops; Word ligates that run and no other. The deleted run before it
+    // states the opposite and never converts, so it must not take its slot.
+    let paragraphs = runs_with_run_defaults(
+        "",
+        r#"<w:p>
+          <w:del w:id="1" w:author="A"><w:r><w:rPr><w14:ligatures w14:val="none"/></w:rPr><w:delText>struck</w:delText></w:r></w:del>
+          <w:r><w:rPr><w14:ligatures w14:val="standard"/></w:rPr><w:t xml:space="preserve">fifi </w:t></w:r>
+          <w:r><w:t>office</w:t></w:r>
+          <w:hyperlink w:anchor="target"><w:r><w:rPr><w14:ligatures w14:val="historicalDiscretional"/></w:rPr><w:t>flow</w:t></w:r></w:hyperlink>
+        </w:p>"#,
+    );
+    let ligatures: Vec<(&str, Option<Ligatures>)> = paragraphs[0]
+        .iter()
+        .map(|run| (run.text.as_str(), run.style.ligatures))
+        .collect();
+
+    assert_eq!(
+        ligatures,
+        vec![
+            (
+                "fifi ",
+                Some(Ligatures {
+                    standard: true,
+                    ..Ligatures::NONE
+                })
+            ),
+            ("office", Some(Ligatures::NONE)),
+            (
+                "flow",
+                Some(Ligatures {
+                    historical: true,
+                    discretional: true,
+                    ..Ligatures::NONE
+                })
+            ),
+        ],
+        "each run keeps its own value, a hyperlink's included"
+    );
+}
+
+#[test]
+fn test_run_stating_no_ligatures_beats_defaults_that_turn_them_on() {
+    let paragraphs = runs_with_run_defaults(
+        r#"<w14:ligatures w14:val="standardContextual"/>"#,
+        r#"<w:p><w:r><w:t>first</w:t></w:r></w:p>
+        <w:p>
+          <w:r><w:rPr><w14:ligatures w14:val="none"/></w:rPr><w:t>offset</w:t></w:r>
+          <w:r><w:t>afflict</w:t></w:r>
+        </w:p>"#,
+    );
+
+    assert_eq!(
+        paragraphs[0][0].style.ligatures,
+        Some(STANDARD_AND_CONTEXTUAL)
+    );
+    assert_eq!(
+        paragraphs[1][0].style.ligatures,
+        Some(Ligatures::NONE),
+        "the run's own 'none' beats the document default"
+    );
+    assert_eq!(
+        paragraphs[1][1].style.ligatures,
+        Some(STANDARD_AND_CONTEXTUAL),
+        "its sibling keeps the default"
+    );
+}
+
+/// The glyphs the compiled layout draws for the `officia` paragraph of a
+/// document whose run defaults state `rpr_default_extra`, in a bundled face
+/// with standard `ffi` and `fi` ligatures.
+#[cfg(not(target_arch = "wasm32"))]
+fn shaped_officia_glyph_count(rpr_default_extra: &str) -> (usize, usize) {
+    let styles_xml = format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles {LIGATURE_STYLES_NAMESPACES}>
+  <w:docDefaults><w:rPrDefault><w:rPr>
+    <w:rFonts w:ascii="Libertinus Serif" w:hAnsi="Libertinus Serif"/><w:sz w:val="24"/>{rpr_default_extra}
+  </w:rPr></w:rPrDefault></w:docDefaults>
+</w:styles>"#
+    );
+    let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+  <w:p><w:r><w:t>officia</w:t></w:r></w:p>
+</w:body></w:document>"#;
+
+    let data = build_docx_with_styles_xml(document_xml, &styles_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let source: String = crate::render::typst_gen::generate_typst(&doc)
+        .unwrap()
+        .source;
+    let runs = crate::render::pdf::compiled_glyph_runs(&source, 0, false).unwrap();
+    let run = runs
+        .iter()
+        .find(|run| run.text == "officia")
+        .unwrap_or_else(|| panic!("the paragraph must shape as one run: {runs:?}"));
+    (run.advances_pt.len(), run.text.chars().count())
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_stating_no_ligatures_draws_each_letter_of_officia() {
+    // Word draws `ffi` as three glyphs unless the document asks otherwise;
+    // the fused glyph pulled the rest of docxide case8's line one cell left.
+    let (glyphs, characters) = shaped_officia_glyph_count("");
+    assert_eq!(
+        glyphs, characters,
+        "every character of `officia` is its own glyph"
+    );
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_stating_standard_ligatures_fuses_officia() {
+    // Triangulation: the face does ligate, and a document that asks for it
+    // keeps the fused form Word draws for it.
+    let (glyphs, characters) =
+        shaped_officia_glyph_count(r#"<w14:ligatures w14:val="standardContextual"/>"#);
+    assert!(
+        glyphs < characters,
+        "the bundled face must fuse `ffi` for this to test anything: \
+         {glyphs} glyphs for {characters} characters"
+    );
 }
 
 fn collect_paragraphs(doc: &Document) -> Vec<&Paragraph> {

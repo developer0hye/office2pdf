@@ -29,7 +29,14 @@ Markup-based typesetting system. Compiles `.typ` source to PDF/PNG/SVG/HTML. Emb
 
 ## Automatic Word cell borders
 
-- Typst 0.15.1 [grid line layout](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/grid/layouter.rs) retains zero-width vertical line geometry over resolved rows, merges and page fragments. Replace private lines after layout to avoid guessed paragraph-height border extents.
-- Private identifiers use linear RGB: [color equality](https://github.com/typst/typst/blob/v0.15.1/crates/typst-library/src/visualize/color.rs) quantizes RGB/luma to 8 bits, which merges neighbouring row segments despite different resolved border colors. Linear RGB compares the binary-exact components.
-- [PDF table tagging](https://github.com/typst/typst/blob/v0.15.1/crates/typst-pdf/src/tags/context/table.rs) reads `CellGrid` fills for background attributes. The line approach preserves those fills and needs no resolved-model copies or dependency fork.
-- A rejected transparent-fill prototype needed a copy-on-write API absent from registry Typst ([upstream request](https://github.com/typst/typst/issues/8955)). Workspace-only patches would not make that API available to published library consumers.
+- Typst 0.15.1 [grid line layout](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/grid/layouter.rs) retains zero-width vertical lines over resolved rows, merges, split rows and page fragments. Replace private lines after layout to avoid guessed paragraph-height border extents.
+- Private identifiers use linear RGB: [color equality](https://github.com/typst/typst/blob/v0.15.1/crates/typst-library/src/visualize/color.rs) quantizes RGB/luma to 8 bits, which would merge neighbouring row segments despite different border paints. Linear RGB compares binary-exact components.
+- [PDF table tagging](https://github.com/typst/typst/blob/v0.15.1/crates/typst-pdf/src/tags/context/table.rs) reads `CellGrid` fills for `/BackgroundColor` and `CellGrid::vlines` for `/Border*` tags; the line approach preserves cell fills on stock registry Typst while zero-width marker vlines remain in `CellGrid::vlines` (a rejected fill prototype needed [typst#8955](https://github.com/typst/typst/issues/8955)).
+
+## Flow page-break rules (`typst-layout` 0.15.1, `flow/distribute.rs`)
+
+- `#v` is relative spacing: `rel()` only subtracts it from the region and never checks fit, so spacing cut off at a region's end carries nothing over.
+- A breakable block moves whole to the next region when the region is already full, or when its first frame is empty and its spill holds a non-empty frame; spacing alone makes neither.
+- An unbreakable block (`single()`) that does not fit finishes the region and moves whole; where `may_progress()` is false, as in a fresh page or a fixed box, it overflows in place. An empty paragraph's blocks are unbreakable for that reason (#2253).
+- A tag, such as `#metadata(none) <label>`, waits in `work.tags` until the next frame or placed item lands, so a section label written before a block that moves to the next region lands there with it, at the body top (#2254).
+- Weak spacing with no frame before it in the region is dropped, so a block's `above` vanishes where the block opens a page. A strong `v` as the block's first content, from a `context` that reads such a label before the block, puts it back only there, and the layout settles in two passes (#2255).

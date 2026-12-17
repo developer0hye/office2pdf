@@ -267,11 +267,14 @@ fn cell_carries_ink(cell: &TableCell) -> bool {
 /// removed are trailing ones, which leaves every earlier band boundary where
 /// the renderer would have placed it.
 ///
-/// Printed gridlines and headings paint every row of the range and no probe
-/// has measured whether Excel still ends the sequence early then, so such a
-/// sheet keeps all of its rows. A last page-column that carries a chart
-/// continuation and no inked cell keeps its rows too: the chart is ink and
-/// the tile prints.
+/// This trims only the last page-column's own blank tail. Without a print
+/// area or drawings, rows below the sheet's last inked row are already
+/// outside the printed range, whatever prints (`inferred_printed_max_row`,
+/// issue #2475). Printed gridlines and headings paint every row of the range,
+/// and no probe has measured whether Excel still ends a page-column's tail
+/// early then, so such a sheet keeps the rest of its rows here. A last
+/// page-column that carries a chart continuation and no inked cell keeps its
+/// rows too: the chart is ink and the tile prints.
 fn end_sequence_at_last_inked_row(pages: &mut Vec<SheetPage>, last_inked_row_count: usize) {
     if pages.len() <= 1 {
         return;
@@ -322,6 +325,9 @@ fn end_sequence_at_last_inked_row(pages: &mut Vec<SheetPage>, last_inked_row_cou
 ///
 /// Scaling happens before the column groups are packed, so a shrunk sheet fits
 /// correspondingly more columns and rows on each page, as Excel's does.
+///
+/// A fit never goes below Excel's 10% minimum; a sheet that would need less
+/// prints at 10% across more pages (issue #2474).
 fn fit_page_to_pages(
     page: SheetPage,
     fit: SheetFit,
@@ -356,7 +362,13 @@ fn fit_page_to_pages(
     if scale >= 1.0 {
         return page;
     }
-    scale_sheet_page(page, scale, header_footer_scales_with_doc)
+    // Excel stops shrinking at its 10% minimum, the floor of the percentage
+    // `<pageSetup scale>` may name. A sheet that would need less to meet its
+    // bounds prints at 10% and runs onto further pages instead: the 400-row
+    // sheet of issue #2474 needs 9.53% to fit one page tall, and Excel prints
+    // it at 10% on two pages of 381 and 19 rows.
+    let floor: f64 = f64::from(*super::fit_to_page::PRINT_PERCENTAGE_RANGE.start()) / 100.0;
+    scale_sheet_page(page, scale.max(floor), header_footer_scales_with_doc)
 }
 
 /// The scale that fits `total_pt` of sheet into `pages` pages of `printable_pt`,
@@ -364,7 +376,9 @@ fn fit_page_to_pages(
 /// file (a declared zero is Excel's "as many pages as it takes") or unmeasurable.
 ///
 /// Excel's auto-fit scale is a whole percent, truncated rather than rounded so
-/// the content is guaranteed to fit. Keeping the raw ratio leaves every derived
+/// the content stays within the bound. The caller clamps the result to Excel's
+/// 10% minimum, below which the content no longer fits and runs onto further
+/// pages (issue #2474). Keeping the raw ratio leaves every derived
 /// type size a fraction of a point off the printed sheet — the audited sheet
 /// came out at 7.55pt against Excel's 7.50pt.
 fn fit_scale(pages: Option<u32>, printable_pt: f64, total_pt: f64) -> Option<f64> {
@@ -541,6 +555,7 @@ fn prepend_title_columns(title_table: &Table, group_table: Table) -> Table {
             let mut cells: Vec<TableCell> = title_row.cells.clone();
             cells.extend(group_row.cells);
             TableRow {
+                cant_split: false,
                 minimum_height: None,
                 cells,
                 height: group_row.height,
@@ -757,6 +772,7 @@ fn slice_table_columns(table: &Table, start: usize, end: usize) -> ColumnGroupSl
         }
 
         rows.push(TableRow {
+            cant_split: false,
             minimum_height: None,
             cells,
             height: row.height,

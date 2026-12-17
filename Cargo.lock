@@ -188,9 +188,6 @@ name = "arbitrary"
 version = "1.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c3d036a3c4ab069c7b410a2ce876bd74808d2d0888a82667669f8e783a898bf1"
-dependencies = [
- "derive_arbitrary",
-]
 
 [[package]]
 name = "arg_enum_proc_macro"
@@ -524,6 +521,12 @@ name = "cfg-if"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
+
+[[package]]
+name = "cfg_aliases"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "chacha20"
@@ -922,17 +925,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7cd812cc2bc1d69d4764bd80df88b4317eaef9e773c75226407d9bc0876b211c"
 
 [[package]]
-name = "derive_arbitrary"
-version = "1.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e567bd82dcff979e4b03460c307b3cdc9e96fde3d73bed1496d2bc75d9dd62a"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.118",
-]
-
-[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -991,22 +983,6 @@ name = "doc-comment"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "780955b8b195a21ab8e4ac6b60dd1dbdcec1dc6c51c0617964b08c81785e12c9"
-
-[[package]]
-name = "docx-rs"
-version = "0.4.22"
-source = "git+https://github.com/developer0hye/docx-rs.git?rev=71954c60f6a90c0e8dc637b8d8e8876310b29f48#71954c60f6a90c0e8dc637b8d8e8876310b29f48"
-dependencies = [
- "base64",
- "crc32fast",
- "image",
- "quick-xml 0.41.0",
- "serde",
- "serde_json",
- "smallvec",
- "thiserror 2.0.18",
- "zip 8.6.0",
-]
 
 [[package]]
 name = "ecb"
@@ -1264,9 +1240,9 @@ dependencies = [
 
 [[package]]
 name = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
 ]
@@ -2356,6 +2332,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 
 [[package]]
+name = "nix"
+version = "0.31.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf20d2fde8ff38632c426f1165ed7436270b44f199fc55284c38276f9db47c3d"
+dependencies = [
+ "bitflags",
+ "cfg-if",
+ "cfg_aliases",
+ "libc",
+]
+
+[[package]]
 name = "no_std_io2"
 version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2477,11 +2465,10 @@ dependencies = [
 
 [[package]]
 name = "office2pdf"
-version = "0.8.1"
+version = "0.12.0"
 dependencies = [
  "comemo",
  "criterion",
- "docx-rs",
  "getrandom 0.2.17",
  "getrandom 0.3.4",
  "html5ever",
@@ -2489,6 +2476,8 @@ dependencies = [
  "lopdf 0.45.0",
  "mailparse",
  "markup5ever_rcdom",
+ "office2pdf-docx-rs",
+ "office2pdf-umya-spreadsheet",
  "paste",
  "pdf-extract",
  "png",
@@ -2503,25 +2492,70 @@ dependencies = [
  "typst-kit",
  "typst-layout",
  "typst-pdf",
- "umya-spreadsheet",
  "unicode-normalization",
  "wasm-bindgen",
  "wasm-bindgen-test",
  "web-time",
- "zip 0.6.6",
+ "zip",
 ]
 
 [[package]]
 name = "office2pdf-cli"
-version = "0.8.1"
+version = "0.12.0"
 dependencies = [
  "anyhow",
  "clap",
- "docx-rs",
  "lopdf 0.45.0",
  "office2pdf",
+ "office2pdf-docx-rs",
  "rayon",
  "tiny_http",
+]
+
+[[package]]
+name = "office2pdf-docx-rs"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "67aed8f6a216ab3ce5ebf8eb94997dbdb26f63f288fb773b30873362eb3edea5"
+dependencies = [
+ "base64",
+ "crc32fast",
+ "image",
+ "quick-xml 0.41.0",
+ "serde",
+ "serde_json",
+ "smallvec",
+ "thiserror 2.0.18",
+ "zip",
+]
+
+[[package]]
+name = "office2pdf-umya-spreadsheet"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "86a43845ff7fcc646f7b69d1d252203c9eb7403201854661856275f78c990c65"
+dependencies = [
+ "aes 0.8.4",
+ "ahash",
+ "base64",
+ "byteorder",
+ "cbc 0.1.2",
+ "cfb",
+ "chrono",
+ "encoding_rs",
+ "fancy-regex 0.14.0",
+ "getrandom 0.2.17",
+ "hmac",
+ "html_parser",
+ "imagesize",
+ "lazy_static",
+ "md-5 0.10.6",
+ "quick-xml 0.41.0",
+ "regex",
+ "sha2 0.10.9",
+ "thin-vec",
+ "thousands",
+ "zip",
 ]
 
 [[package]]
@@ -2549,7 +2583,7 @@ dependencies = [
  "quick-xml 0.41.0",
  "thiserror 2.0.18",
  "tracing",
- "zip 0.6.6",
+ "zip",
 ]
 
 [[package]]
@@ -2900,7 +2934,7 @@ dependencies = [
  "quick-xml 0.41.0",
  "thiserror 2.0.18",
  "tracing",
- "zip 0.6.6",
+ "zip",
 ]
 
 [[package]]
@@ -3431,9 +3465,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.150"
+version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
  "itoa",
  "memchr",
@@ -4412,34 +4446,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2896d95c02a80c6d6a5d6e953d479f5ddf2dfdb6a244441010e373ac0fb88971"
 
 [[package]]
-name = "umya-spreadsheet"
-version = "2.3.3"
-source = "git+https://github.com/developer0hye/umya-spreadsheet.git?branch=fix%2Fpanic-safety-v2#3e001dcbdbf2c490e93724af6f502560a3d7d766"
-dependencies = [
- "aes 0.8.4",
- "ahash",
- "base64",
- "byteorder",
- "cbc 0.1.2",
- "cfb",
- "chrono",
- "encoding_rs",
- "fancy-regex 0.14.0",
- "getrandom 0.2.17",
- "hmac",
- "html_parser",
- "imagesize",
- "lazy_static",
- "md-5 0.10.6",
- "quick-xml 0.41.0",
- "regex",
- "sha2 0.10.9",
- "thin-vec",
- "thousands",
- "zip 2.4.2",
-]
-
-[[package]]
 name = "unic-langid"
 version = "0.9.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4566,9 +4572,9 @@ checksum = "e9df2af067a7953e9c3831320f35c1cc0600c30d44d9f7a12b01db1cd88d6b47"
 
 [[package]]
 name = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 dependencies = [
  "form_urlencoded",
  "idna",
@@ -5353,43 +5359,15 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "0.6.6"
+version = "9.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "760394e246e4c28189f19d488c058bf16f564016aefac5d32bb1f3b51d5e9261"
-dependencies = [
- "byteorder",
- "crc32fast",
- "crossbeam-utils",
- "flate2",
-]
-
-[[package]]
-name = "zip"
-version = "2.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fabe6324e908f85a1c52063ce7aa26b68dcb7eb6dbc83a2d148403c9bc3eba50"
-dependencies = [
- "arbitrary",
- "crc32fast",
- "crossbeam-utils",
- "displaydoc",
- "flate2",
- "indexmap",
- "memchr",
- "thiserror 2.0.18",
- "zopfli",
-]
-
-[[package]]
-name = "zip"
-version = "8.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d04a6b5381502aa6087c94c669499eb1602eb9c5e8198e534de571f7154809b"
+checksum = "6e04976da629d3b04204ba8105b396a193af8ad2583b2c79bfb3ab8af580a11e"
 dependencies = [
  "crc32fast",
  "flate2",
  "indexmap",
  "memchr",
+ "nix",
  "typed-path",
  "zopfli",
 ]
@@ -5420,8 +5398,9 @@ dependencies = [
 
 [[package]]
 name = "zune-core"
-version = "0.5.1"
-source = "git+https://github.com/developer0hye/zune-image?rev=f256e946a0017d1577e7da553281108e4038452b#f256e946a0017d1577e7da553281108e4038452b"
+version = "0.5.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d56377fd46368984a170bc5aac5567e52ca5da874caa60bea39fcbca78fb658b"
 
 [[package]]
 name = "zune-inflate"
@@ -5435,7 +5414,8 @@ dependencies = [
 [[package]]
 name = "zune-jpeg"
 version = "0.5.15"
-source = "git+https://github.com/developer0hye/zune-image?rev=f256e946a0017d1577e7da553281108e4038452b#f256e946a0017d1577e7da553281108e4038452b"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
 dependencies = [
  "zune-core",
 ]

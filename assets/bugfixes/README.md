@@ -4,6 +4,13 @@ Visual evidence lives in an issue-numbered directory and is checked by the Visua
 PR Contract job (`scripts/check_visual_pr.py`). There are three modes; a pull
 request declares which one it uses in `Visual audit > Evidence mode`.
 
+After visual acceptance, complete the [final memory and speed pass](../../AGENTS.md#final-memory-and-speed-pass)
+before final CI and merge. The gate requires `Final performance pass > Status` to
+be `Complete` with non-placeholder measurements and an outcome/revalidation record
+(links allowed), or `Not applicable: explanation`. Review must verify that an
+exemption has no conversion runtime impact and that the evidence is valid;
+declaring completion alone does not prove an optimization.
+
 ## Evidence mode: `fix`
 
 A pull request that fixes a visual defect keeps all three images, a layout
@@ -93,7 +100,10 @@ Images, shading, nonrectangular paths/clips, translucent paint, soft masks, and
 non-normal groups cannot establish flat-fill equivalence. A mask or tile marks
 the page's fill coverage unmodeled because its later graphics-state effect is
 not reconstructed. Later opaque fills may cover unknown image/path paint. Comparisons exceeding 100,000 partition cells also
-remain unmodeled. Text and strokes have their own audits; this fill-layer proof
+remain unmodeled. An opaque, solid, axis-aligned stroke with butt or square
+caps joins the composition as the rectangle it paints, because Excel fills the
+worksheet gridlines that office2pdf strokes (#1769). Other strokes stay outside
+the proof, and text and strokes keep their own audits; this fill-layer proof
 does not replace pixel inspection. Raw findings and unknown regions remain in
 the JSON report even when other edges match.
 
@@ -293,6 +303,14 @@ For every audit, derive dispositions again from the current crops; a matching
 stable ID or bounding box does not carry an earlier explanation forward. If the
 cluster is absent, it has no current disposition. Keep prior PR reports frozen
 and record re-audits separately.
+
+One connected component can contain overlapping independent defects. For that
+component, use `"kind": "issue", "issues": ["#123", "#456"]` instead of `issue`.
+The array must contain at least two distinct valid issue references; never set
+both fields. Enumerate exact `cluster_ids` as usual and explain the causes in
+`note`. Every referenced issue must appear in a `Remaining:` deviation row and
+be open. This records unresolved defects, not a renderer or exporter waiver.
+
 Rerun each page in strict mode and commit its passing report:
 
 ```sh

@@ -12,9 +12,9 @@ No LibreOffice, no Chromium, no Docker — just a single binary powered by [Typs
 ## Features
 
 - **DOCX** — paragraphs, inline formatting (bold/italic/underline/color), tables (including floating tables), Word body-flow inline text boxes with paragraphs/tables/pictures, images, drawing shapes, ordered/nested lists, syntax-highlighted code, headers/footers, page setup
-- **PPTX** — slides, text boxes, shapes, tables (with theme-based table styles), images, slide masters, speaker notes, gradient backgrounds, shadow/reflection effects; hidden slides are omitted by default and can be included explicitly
+- **PPTX** — slides, text boxes, shapes, tables (with theme-based table styles), images, slide masters, speaker notes, gradient backgrounds, shadow/reflection effects, clickable hyperlinks (URLs and slide jumps on text runs and shapes, including those inherited from layouts and masters); hidden slides are omitted by default and can be included explicitly
 - **XLSX** — sheets (hidden ones skipped, as Excel does), chartsheets (one page-sized chart each), cell formatting including accounting currency alignment, merged cells, column widths, row heights, print scaling, Excel tables (built-in style banding, header/foot rules, bold header), conditional formatting (DataBar, IconSet, and formula rules)
-- **PDF/A-2b** — archival-compliant output via `--pdf-a`
+- **PDF/A** — archival-compliant output via `--pdf-a` (PDF/A-2b) or `--pdf-a=<LEVEL>` for PDF/A-1, -2, -3 and -4 levels (`ConvertOptions::pdf_standard` in the library)
 - **Embedded font extraction** — fonts embedded in PPTX/DOCX are automatically extracted, deobfuscated, and used during conversion
 - **macOS Office font auto-discovery** — PowerPoint/Word/Excel bundled fonts are searched automatically; mutable per-user Office cloud caches require an explicit font path
 - **WASM** — runs in browsers and Node.js via WebAssembly, with optional caller-provided or feature-gated Simplified Chinese fonts
@@ -28,7 +28,7 @@ DOCX packages with conflicting ASCII ZIP part names are rejected.
 
 ```toml
 [dependencies]
-office2pdf = "0.8.1"
+office2pdf = "0.12.0"
 ```
 
 ### Native builds without Typst's bundled fonts
@@ -39,7 +39,7 @@ default features (available since 0.8.0):
 
 ```toml
 [dependencies]
-office2pdf = { version = "0.8.1", default-features = false }
+office2pdf = { version = "0.12.0", default-features = false }
 ```
 
 For the CLI:
@@ -81,7 +81,7 @@ Every [GitHub release](https://github.com/developer0hye/office2pdf/releases) shi
 On Linux and macOS, download, extract, and place the binary on your `PATH`:
 
 ```sh
-VERSION=v0.8.1
+VERSION=v0.12.0
 TARGET=x86_64-unknown-linux-gnu  # pick your platform's target from the table above
 curl -L "https://github.com/developer0hye/office2pdf/releases/download/${VERSION}/office2pdf-${VERSION}-${TARGET}.tar.gz" | tar xz
 sudo install "office2pdf-${VERSION}-${TARGET}/office2pdf" /usr/local/bin/
@@ -141,6 +141,7 @@ office2pdf slides.pptx --include-hidden-slides
 office2pdf spreadsheet.xlsx --sheets "Sheet1,Summary"
 office2pdf spreadsheet.xlsx --xlsx-ui-script latin
 office2pdf document.docx --pdf-a
+office2pdf document.docx --pdf-a=a-3b
 office2pdf report.docx --font-path /usr/share/fonts/custom
 ```
 
@@ -244,7 +245,7 @@ Native Rust callers can use the same per-conversion path through
 | `--outdir <DIR>` | Output directory for batch conversion |
 | `--paper <SIZE>` | Paper size: `a4`, `letter`, `legal` |
 | `--landscape` | Force landscape orientation |
-| `--pdf-a` | Produce PDF/A-2b compliant output |
+| `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |
 | `--xlsx-ui-script <SCRIPT>` | UI script of the Excel to reproduce: `hangul` (default) or `latin`; picks the theme face for theme (scheme) fonts |
 | `--slides <RANGE>` | PPTX slide range by source ordinal (e.g. `1-5` or `3`); hidden slides are omitted unless opted in |
@@ -256,15 +257,19 @@ Native Rust callers can use the same per-conversion path through
 | Format | Status | Key Features |
 |--------|--------|-------------|
 | DOCX | Supported | Text, tables (including floating tables), Word body-flow inline text boxes with paragraphs/tables/pictures, images, drawing shapes, lists, code highlighting, headers/footers, page setup |
-| PPTX | Supported | Slides, text boxes, shapes, tables, images, masters, gradients, effects |
+| PPTX | Supported | Slides, text boxes, shapes, tables, images, masters, gradients, effects, hyperlinks |
 | XLSX | Supported | Sheets, formatting, merged cells, column/row sizing, conditional formatting |
 
+An inline DOCX picture that shares its paragraph with text stays on that text's
+line, in run order, with its bottom edge on the baseline; in the IR it rides
+`Run::inline_box`. Pictures with no text beside them remain `Image` or
+`InlineImages` blocks.
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit DOCX picture rotation.
 
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
-bounds, including continuation fragments of merged cells.
+bounds, including split rows and continuation fragments of merged cells.
 
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews
@@ -292,7 +297,22 @@ suppress markers and numbering indents when they name the same/later level;
 root flags are ignored. Wide numbered markers with tab suffixes advance the
 first body line to default or custom left tab stops. Space/nothing suffixes
 place list text after the marker, including inline numbers; continuations keep
-their indent.
+their indent. Tabs in a list item's first paragraph, when it has a hanging
+indent, advance from where its text starts to the paragraph's next stop,
+counted from the margin.
+
+DOCX body paragraph tabs also count stops and the default grid from the margin,
+past the paragraph's left and first-line indents. When a tab's left or default
+stop leaves no room for the next word before the line's end, the tab and that
+word start the next line. A line left holding only tabs keeps their runs'
+height. Centred, right and decimal stops keep their field on the line.
+A negative left or right indent widens a body paragraph's lines into the
+margin, as Word does; table cells still clamp it to zero until they clip their
+content at the cell edge (#2261). A body list item's marker likewise starts at
+its signed left indent minus its hanging span, and its lines at the signed left
+indent, even left of the margin. While a paragraph style's `w:ind` still
+stands in for a direct `w:numPr` level's (#2383), such an item keeps its marker
+at the margin.
 
 DOCX section body text supports top, centered and bottom page alignment,
 including paragraph after-spacing and page breaks. Continuous sections use their
@@ -337,6 +357,14 @@ XML they do not model — and saving rewrites only edited entries. The
 `office2pdf` rendering pipeline stays a derived projection for PDF
 preview/export; it is not the editable source of truth.
 
+`ooxml-package` is unpublished. Its public `PackageError::Container` variant
+exposes `zip::ZipError` from ZIP 9, so maintainers must choose the crate's
+semver/API compatibility strategy before publication. ZIP 9 cannot preserve an
+invalid DOS timestamp while raw-copying an entry; `ooxml-package` rejects
+entries when ZIP 9 reports an invalid DOS timestamp during load, before a
+rewrite can normalize it. Round-trip tests cover valid, matching timestamps
+in the local and central ZIP headers of untouched entries.
+
 DOCX internal HTML/MHTML `altChunk` imports retain text, inline formatting,
 headings, basic tables, and simple lists. Tag/class/id and inline CSS support
 font, color, alignment, spacing, indentation, and cell widths. Images and row
@@ -351,8 +379,23 @@ CLI build, run `scripts/audit_docxide_corpus.py --help` for repeatable conversio
 page-count, and searchable-text triage. Geometry, pixels, fonts, and direct visual
 inspection remain required before calling a document correct.
 
+The render differ labels the raw 5% pixel-difference mask so thin horizontal
+and vertical rules survive the cluster census. Its 20pt² reporting floor does
+not establish materiality: inspect smaller marks and disconnected hairline
+fragments even when no cluster is listed.
+
 Picture outlines in PPTX and cached DOCX drawings retain ellipse, rounded-rectangle
 and custom-path geometry, line opacity, and picture flips/rotation.
+PPTX shapes also paint `<a:alpha>` on their outlines and on solid or gradient
+fills, including colours supplied by `<p:style>` fill and line references.
+A shape casts its outer shadow from what it paints, each fill and outline at
+its own alpha, so an unfilled shape's shadow is a ring under its outline.
+PPTX click actions become PDF links: an external URL becomes a URI link, and a
+slide jump or a next/previous/first/last-slide jump becomes a link to the page
+that slide prints on. A jump to a slide that is not printed is dropped. A
+shape's link covers its bounding box. Actions on shapes nested inside a group
+are not yet linked, and neither are links on charts or SmartArt; the group's
+own action and the text runs inside it are.
 
 DOCX body SmartArt imports saved drawing caches as vector shapes and searchable
 text, inline or anchored in Word flow. The IR represents them as `DrawingGroup`
@@ -360,6 +403,39 @@ blocks; inline frames reserve their effect extents. Picture fills apply source
 crops and signed stretch rectangles before shape clipping. Unavailable linked caches
 and unsupported per-path painting produce warnings.
 Header/footer and hyperlinked diagrams are not yet imported.
+
+## Unattended issue runner
+
+With Git, Python 3, authenticated `gh` with repository write access, and the selected
+agent CLI logged in, run a single attempt from a trusted repository:
+
+```sh
+scripts/issue_loop.sh --agent codex --expect-user developer0hye --max-issues 1
+scripts/issue_loop_watch.py --agent codex --dump 20
+```
+
+Claude remains the default. Both agents start fresh per issue and use the same
+queue, prior-attempt history, main-check preflight, and optional `--reflect-every N`
+prompt-improvement proposer; reflection opens a PR for review and must not merge it.
+The Codex adapter uses CLI authentication, structured reports and JSONL events,
+with `--max-runtime 7200` seconds by default instead of Claude's `--max-turns`.
+`--model NAME` selects either CLI's model. The default Codex sandbox is
+`danger-full-access` with approvals disabled; `--codex-sandbox` can restrict it.
+
+Each attempt keeps its prompt, report and outcome, plus the transcript and exact
+session ID when emitted by the CLI,
+under `target/issue-loop-logs/runs/issue-N/`; Codex also writes live `events.jsonl`
+and `events.stderr.log`. Inspect past runs with `scripts/issue_loop_history.py list`.
+API failures abort rather than indicate an empty queue; Codex setup failures stop
+without blocking an issue, and timeouts stop its process group. A final report is
+not completion proof: the runner checks GitHub issue/PR state for progress, while
+the agent must complete and verify CI, merge and cleanup under `AGENTS.md`.
+Progress counts use every page of the repository's merged and open PR listings,
+matching issue references in PR bodies without relying on the search index.
+Inspect an issue's merged count and newest open citing PR with
+`scripts/issue_loop.sh --print-progress N`; an API failure returns an error
+without reporting a partial count.
+See `scripts/issue_loop.sh --help` for limits, paths and stop behavior.
 
 ## Contributing files
 
@@ -369,6 +445,12 @@ applicable. Submitters are responsible for authorized, lawful disclosure;
 office2pdf and its maintainers disclaim related liability to the extent
 permitted by applicable law. Read the [submission policy](CONTRIBUTING.md)
 before submitting documents, screenshots, logs, or test fixtures.
+
+Visual PRs follow the [evidence contract](assets/bugfixes/README.md) and finish
+the [memory and speed pass](AGENTS.md#final-memory-and-speed-pass) after visual
+acceptance. CI requires its completion record or a non-placeholder exemption
+explanation; review verifies no runtime impact for exemptions, measurements,
+and any revalidation.
 
 ## License
 

@@ -50,7 +50,13 @@ def visual_body(result_overrides=None, include_previews=True):
         if include_previews
         else ""
     )
-    return f"""## Visual impact
+    return f"""## Final performance pass
+
+- Status: Complete
+- Measurements: After visual acceptance, seven warm-cache conversions of the reported input and control; accepted build 1.26s / 153 MiB, final build 1.25s / 153 MiB. Commands and environment recorded in the benchmark report.
+- Outcome and revalidation: Ranges overlap; no worthwhile simple optimization was supported. No code changed after visual acceptance.
+
+## Visual impact
 
 - [ ] No rendered PDF change
 - [x] Rendered PDF change or visual evidence added
@@ -358,6 +364,55 @@ def defect_body():
 
 
 class PullRequestBodyTests(unittest.TestCase):
+    def test_visual_pr_requires_final_performance_pass(self):
+        body = re.sub(r"(?ms)^## Final performance pass\n.*?(?=^## |\Z)", "", visual_body())
+        errors = validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"])
+        self.assertTrue(any("Final performance pass" in error for error in errors))
+
+    def test_visual_pr_rejects_unfinished_performance_pass(self):
+        for status in ("Pending", "In progress", "None", ""):
+            with self.subTest(status=status):
+                body = visual_body().replace("- Status: Complete", f"- Status: {status}")
+                errors = validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"])
+                self.assertTrue(any("Final performance pass" in error for error in errors))
+
+    def test_completed_performance_pass_requires_measurements_and_outcome(self):
+        for name in ("Measurements", "Outcome and revalidation"):
+            for value in ("", "<!-- Fill in evidence -->", "Pending", "None", "N/A", "TODO"):
+                with self.subTest(name=name, value=value):
+                    body = re.sub(rf"(?m)^- {name}:.*$", f"- {name}: {value}", visual_body())
+                    errors = validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"])
+                    self.assertTrue(any(f"Final performance pass > {name}" in error for error in errors))
+
+    def test_performance_pass_can_record_a_measured_optimization(self):
+        body = re.sub(
+            r"(?m)^- Outcome and revalidation:.*$",
+            "- Outcome and revalidation: Removed a measured duplicate scan; median 1.26s to 1.10s with unchanged peak RSS. Required tests and every affected page's fresh visual audit pass.",
+            visual_body(),
+        )
+        self.assertEqual(validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"]), [])
+
+    def test_performance_exemption_requires_a_reason(self):
+        for status in ("Not applicable", "Not applicable:", "Not applicable: <!-- reason -->", "Not applicable: reason"):
+            with self.subTest(status=status):
+                body = visual_body().replace("- Status: Complete", f"- Status: {status}")
+                errors = validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"])
+                self.assertTrue(any("Final performance pass" in error for error in errors))
+
+    def test_evidence_only_pr_can_explain_no_runtime_impact(self):
+        body = re.sub(r"(?ms)^## Final performance pass\n.*?(?=^## |\Z)", "", visual_body()) + """## Final performance pass
+
+- Status: Not applicable: Adds audit images and reports only; conversion runtime is unchanged.
+"""
+        self.assertEqual(validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"]), [])
+
+    def test_commented_performance_completion_does_not_count(self):
+        body = visual_body().replace(
+            "## Final performance pass", "<!--\n## Final performance pass"
+        ).replace("## Visual impact", "-->\n\n## Visual impact")
+        errors = validate_pr_body(body, ["assets/bugfixes/issue-186/after.jpg"])
+        self.assertTrue(any("Final performance pass" in error for error in errors))
+
     def test_multiple_reference_differences_can_share_one_deviation_row(self):
         difference_ids = {
             "page-2-slide-number-rasterized",
@@ -1661,6 +1716,58 @@ class LayoutAuditTests(unittest.TestCase):
 
 
 class RenderClusterAuditTests(unittest.TestCase):
+    def test_compound_report_round_trip_preserves_remaining_issue_requirements(self):
+        from scripts import compare_render
+
+        cluster = compare_render.DiffCluster(10, 20, 8, 8, 40, "top-left")
+        cluster_id = compare_render.diff_cluster_id(1, cluster)
+        report = compare_render.build_cluster_audit_report(
+            [cluster], page=1, dpi=150, strict=True,
+            disposition_document={"schema_version": 1, "groups": [{
+                "kind": "issue", "issues": ["#328", "#329"],
+                "cluster_ids": [cluster_id],
+            }]},
+        )
+        self.assertTrue(report["passed"], report["errors"])
+        self.assertEqual(validate_cluster_reports(
+            visual_body({"Position/size": "Remaining: #328, #329"}), {1: report}
+        ), [])
+        errors = validate_cluster_reports(
+            visual_body({"Position/size": "Remaining: #328"}), {1: report}
+        )
+        self.assertTrue(any("#329" in error and "Remaining" in error for error in errors))
+
+    def test_compound_issue_disposition_passes_when_every_cause_is_remaining(self):
+        body = visual_body({"Position/size": "Remaining: #328, #329"})
+        report = render_cluster_report(
+            disposition={"kind": "issue", "issues": ["#328", "#329"]}
+        )
+
+        self.assertEqual(validate_cluster_reports(body, {1: report}), [])
+
+    def test_each_compound_issue_must_appear_as_a_remaining_deviation(self):
+        for listed, missing in [("#328", "#329"), ("#329", "#328")]:
+            with self.subTest(listed=listed):
+                body = visual_body({"Position/size": f"Remaining: {listed}"})
+                report = render_cluster_report(
+                    disposition={"kind": "issue", "issues": ["#328", "#329"]}
+                )
+                errors = validate_cluster_reports(body, {1: report})
+                self.assertTrue(any(missing in error and "Remaining" in error for error in errors), errors)
+
+    def test_invalid_compound_issue_dispositions_fail_closed(self):
+        fields_list = [
+            {"issues": "#328,#329"}, {"issues": []}, {"issues": ["#328"]},
+            {"issues": ["#328", "#328"]}, {"issues": ["#328", 329]},
+            {"issues": ["#328", "#0"]}, {"issues": ["#328", "#0329"]},
+            {"issues": ["#328", "#329"], "issue": "#330"},
+        ]
+        body = visual_body({"Position/size": "Remaining: #328, #329, #330"})
+        for fields in fields_list:
+            with self.subTest(fields=fields):
+                report = render_cluster_report(disposition=dict(fields, kind="issue"))
+                self.assertTrue(validate_cluster_reports(body, {1: report}))
+
     def test_strict_dispositioned_report_passes(self):
         self.assertEqual(
             validate_cluster_reports(visual_body(), {1: render_cluster_report()}),

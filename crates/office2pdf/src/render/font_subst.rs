@@ -189,7 +189,7 @@ fn alias_family(font_family: &str) -> Option<&'static str> {
 /// `Calibri Light` finds nothing even where Office ships the face. A trailing
 /// suffix only counts when a separator precedes it, so `CalibriLight` and
 /// `Blackadder ITC` stay whole (issue #1286).
-fn typographic_family(family: &str) -> &str {
+pub(crate) fn typographic_family(family: &str) -> &str {
     const SEPARATORS: [char; 3] = [' ', '-', '_'];
     const MODIFIERS: &[&str] = &[
         "extra", "ext", "ex", "x", "semi", "sem", "sm", "demi", "dem", "ultra",
@@ -773,6 +773,12 @@ fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'stat
         "courier new" => (Monospace, &["Liberation Mono", "Cousine"]),
         "comic sans ms" => (SansSerif, &["Comic Neue"]),
         "verdana" => (SansSerif, &["DejaVu Sans"]),
+        // Tahoma is Verdana's narrower sibling, so it takes Arial's chain, not
+        // Verdana's. Over the lines a Word export set in Tahoma 10 in the
+        // docxide-pdf cases of issue #2235, Liberation Sans runs 2.9% wide and
+        // DejaVu Sans 13.2%. LibreOffice's VCL.xcu also substitutes Tahoma with
+        // Arial-metric faces, and docxide-pdf paints it in Liberation Sans.
+        "tahoma" => (SansSerif, &["Liberation Sans", "Arimo"]),
         "georgia" => (Serif, &["DejaVu Serif"]),
         "consolas" => (Monospace, &["Inconsolata"]),
         "trebuchet ms" => (SansSerif, &["Ubuntu"]),
@@ -1915,6 +1921,7 @@ fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(&str, &str) -> bool
         Block::Table(table) => visit_table_fonts(table, visitor),
         Block::FloatingTable(table) => visit_table_fonts(&table.table, visitor),
         Block::FloatingTextBox(text_box) => visit_blocks_fonts(&text_box.content, visitor),
+        Block::TextFrame(frame) => visit_blocks_fonts(&frame.content, visitor),
         Block::List(list) => list.items.iter().all(|item| {
             item.content
                 .iter()

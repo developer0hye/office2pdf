@@ -627,9 +627,13 @@ fn test_cond_fmt_unmeasured_icon_sets_carry_no_shading() {
         let parser = XlsxParser;
         let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
         let tp = get_sheet_page(&doc, 0);
-        for row in 0..3 {
+        assert!(
+            tp.table.rows.len() >= 3,
+            "{set_type}: the fixture has three bands"
+        );
+        for (row, table_row) in tp.table.rows.iter().take(3).enumerate() {
             assert_eq!(
-                tp.table.rows[row].cells[0].icon_shading, None,
+                table_row.cells[0].icon_shading, None,
                 "{set_type} band {row} has no export to measure"
             );
         }
@@ -693,7 +697,7 @@ fn rewrite_data_bar_children_as_start_end_tags(xlsx_bytes: &[u8]) -> Vec<u8> {
     let mut out = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     for i in 0..archive.len() {
         let mut file = archive.by_index(i).expect("zip entry");
-        let name: String = file.name().to_string();
+        let name: String = file.name().expect("entry name should decode").into_owned();
         let mut content: Vec<u8> = Vec::new();
         std::io::Read::read_to_end(&mut file, &mut content).expect("read entry");
         if name.starts_with("xl/worksheets/") {
@@ -701,7 +705,7 @@ fn rewrite_data_bar_children_as_start_end_tags(xlsx_bytes: &[u8]) -> Vec<u8> {
             let rewritten = regex_like_expand_self_closing(&xml);
             content = rewritten.into_bytes();
         }
-        out.start_file(name, zip::write::FileOptions::default())
+        out.start_file(name, zip::write::SimpleFileOptions::default())
             .expect("start entry");
         std::io::Write::write_all(&mut out, &content).expect("write entry");
     }

@@ -16,6 +16,12 @@ Java OOXML implementation for Word, Excel, and PowerPoint.
 - Confirms that object-model libraries generally do not resolve PowerPoint's final table reflow for us.
 - `IndexedColors` uses zero-based palette slots and documents that a modified
   XLSX palette supplies the complete table instead of adding to defaults.
+- [XSLFTheme.getCTColor](https://github.com/apache/poi/blob/b36e5ca5a48c0da083183ebb931dfce62879a7c6/poi-ooxml/src/main/java/org/apache/poi/xslf/usermodel/XSLFTheme.java#L82-L86)
+  looks up slots through `themeElements/clrScheme`. The Open XML SDK also
+  separates [theme elements](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.themeelements)
+  from [alternative palettes](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.extracolorschemelist).
+  PowerPoint 16.115.3 rendered the #2508 slide identically with zero, two
+  and 108 alternatives.
 
 ## Key files to study
 
