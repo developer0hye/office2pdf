@@ -1832,9 +1832,11 @@ fn row_texts(page: &SheetPage, row: usize) -> Vec<String> {
     page.table.rows[row].cells.iter().map(cell_text).collect()
 }
 
-/// Every printed row of every page, as its texts and height, plus each
-/// page's column widths.
-fn printed_grid(docs: &[Document]) -> (Vec<(Vec<String>, Option<f64>)>, Vec<Vec<f64>>) {
+/// One printed row: its cell texts and its height.
+type PrintedRow = (Vec<String>, Option<f64>);
+
+/// Every printed row of every page, plus each page's column widths.
+fn printed_grid(docs: &[Document]) -> (Vec<PrintedRow>, Vec<Vec<f64>>) {
     let pages: Vec<&SheetPage> = docs
         .iter()
         .flat_map(|doc| (0..doc.pages.len()).map(move |index| get_sheet_page(doc, index)))
