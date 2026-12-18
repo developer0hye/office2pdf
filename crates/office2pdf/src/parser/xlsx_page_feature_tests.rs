@@ -1806,3 +1806,213 @@ mod scaled_sheet_pagination {
         assert_prints_every_row_once("fit 1x1, 1000 rows", rows, &pages);
     }
 }
+
+// ----- Hidden rows and columns (issue #2527) -----
+
+/// `A1:C3` hold text; `edit` hides tracks before the sheet is written.
+fn build_hidden_tracks_xlsx(edit: impl FnOnce(&mut umya_spreadsheet::Worksheet)) -> Vec<u8> {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        for row in 1..=3u32 {
+            for (col, letter) in ["A", "B", "C"].iter().enumerate() {
+                sheet
+                    .get_cell_mut(format!("{letter}{row}").as_str())
+                    .set_value(format!("R{row}C{}", col + 1));
+            }
+        }
+        edit(sheet);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+fn row_texts(page: &SheetPage, row: usize) -> Vec<String> {
+    page.table.rows[row].cells.iter().map(cell_text).collect()
+}
+
+#[test]
+fn test_a_hidden_row_prints_at_zero_height_with_nothing_in_it() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(page.table.rows.len(), 3, "the hidden row keeps its track");
+    assert_eq!(page.table.rows[1].height, Some(0.0));
+    assert!(
+        row_texts(page, 1).iter().all(String::is_empty),
+        "{:?}",
+        row_texts(page, 1)
+    );
+    assert_eq!(row_texts(page, 0), vec!["R1C1", "R1C2", "R1C3"]);
+    assert_eq!(row_texts(page, 2), vec!["R3C1", "R3C2", "R3C3"]);
+}
+
+#[test]
+fn test_include_hidden_rows_prints_a_hidden_row() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    });
+    let options = ConvertOptions {
+        include_hidden_rows: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(row_texts(page, 1), vec!["R2C1", "R2C2", "R2C3"]);
+    assert_ne!(page.table.rows[1].height, Some(0.0));
+}
+
+#[test]
+fn test_a_hidden_column_prints_at_zero_width_with_nothing_in_it() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    let widths = &page.table.column_widths;
+    assert_eq!(widths.len(), 3, "the hidden column keeps its track");
+    assert_eq!(widths[1], 0.0);
+    assert!(widths[0] > 0.0 && widths[2] > 0.0, "{widths:?}");
+    for row in 0..3 {
+        assert_eq!(row_texts(page, row)[1], "", "row {row}");
+    }
+    assert_eq!(row_texts(page, 0)[2], "R1C3");
+}
+
+#[test]
+fn test_include_hidden_columns_prints_a_hidden_column() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    let options = ConvertOptions {
+        include_hidden_columns: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert!(page.table.column_widths[1] > 0.0);
+    assert_eq!(row_texts(page, 0)[1], "R1C2");
+}
+
+/// The two options are separate: printing hidden rows still leaves hidden
+/// columns out.
+#[test]
+fn test_include_hidden_rows_leaves_hidden_columns_out() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    let options = ConvertOptions {
+        include_hidden_rows: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(row_texts(page, 1), vec!["R2C1", "", "R2C3"]);
+    assert_eq!(page.table.column_widths[1], 0.0);
+}
+
+/// A merge that reaches a visible row still prints its text, in the part of
+/// it that shows.
+#[test]
+fn test_a_merge_reaching_a_visible_row_keeps_its_text() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.add_merge_cells("A1:A2");
+        sheet.get_row_dimension_mut(&1).set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(page.table.rows[0].height, Some(0.0));
+    assert_eq!(row_texts(page, 0), vec!["R1C1", "", ""]);
+    assert_eq!(page.table.rows[0].cells[0].row_span, 2);
+}
+
+/// Long text in a row left out spills nowhere, so it adds no columns or
+/// pages to the printed range.
+#[test]
+fn test_long_text_in_a_hidden_row_does_not_widen_the_range() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_cell_mut("C2").set_value("long ".repeat(200));
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    assert_eq!(get_sheet_page(&doc, 0).table.column_widths.len(), 3);
+}
+
+/// Nor does long text in a column left out.
+#[test]
+fn test_long_text_in_a_hidden_column_does_not_widen_the_range() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_cell_mut("C2").set_value("long ".repeat(200));
+        sheet.get_column_dimension_mut("C").set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    assert_eq!(get_sheet_page(&doc, 0).table.column_widths.len(), 3);
+}
+
+/// Manual breaks before and after a group of hidden rows print no page for
+/// the group: a break per group, then a filter.
+#[test]
+fn test_a_page_break_segment_of_hidden_rows_prints_no_page() {
+    let cells: Vec<(String, String)> = (1..=30)
+        .map(|row| (format!("A{row}"), format!("Row{row}")))
+        .collect();
+    let cell_refs: Vec<(&str, &str)> = cells
+        .iter()
+        .map(|(coord, value)| (coord.as_str(), value.as_str()))
+        .collect();
+    let data = build_xlsx_with_row_breaks(&cell_refs, &[10, 20]);
+    let data = rewrite_part(&data, "xl/worksheets/sheet1.xml", |xml| {
+        (11..=20).fold(xml, |xml, row| {
+            xml.replace(
+                &format!("<row r=\"{row}\""),
+                &format!("<row r=\"{row}\" hidden=\"1\""),
+            )
+        })
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let firsts: Vec<String> = doc
+        .pages
+        .iter()
+        .enumerate()
+        .map(|(index, _)| cell_text(&get_sheet_page(&doc, index).table.rows[0].cells[0]))
+        .collect();
+    assert_eq!(firsts, vec!["Row1", "Row21"]);
+
+    let options = ConvertOptions {
+        include_hidden_rows: true,
+        ..ConvertOptions::default()
+    };
+    let (all, _) = XlsxParser.parse(&data, &options).unwrap();
+    assert_eq!(all.pages.len(), 3);
+}
+
+/// The workbook with one zip part rewritten.
+fn rewrite_part(data: &[u8], part: &str, edit: impl Fn(String) -> String) -> Vec<u8> {
+    let mut archive = zip::ZipArchive::new(Cursor::new(data)).unwrap();
+    let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index).unwrap();
+        let name = entry.name().unwrap().into_owned();
+        let mut bytes = Vec::new();
+        std::io::Read::read_to_end(&mut entry, &mut bytes).unwrap();
+        if name == part {
+            bytes = edit(String::from_utf8(bytes).unwrap()).into_bytes();
+        }
+        out.start_file(name, zip::write::SimpleFileOptions::default())
+            .unwrap();
+        std::io::Write::write_all(&mut out, &bytes).unwrap();
+    }
+    out.finish().unwrap().into_inner()
+}
