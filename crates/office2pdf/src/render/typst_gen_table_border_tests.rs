@@ -4232,3 +4232,46 @@ fn page_fills_lose_one_sheet_point_on_the_top_and_left_grid_edges() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+/// Printed gridline strokes of a table with these column widths and rows.
+fn gridline_rule_count(widths: Vec<f64>, row_heights: Vec<f64>) -> usize {
+    let rows: Vec<TableRow> = row_heights
+        .iter()
+        .enumerate()
+        .map(|(row, height)| TableRow {
+            height: Some(*height),
+            ..fixed_row(
+                (0..widths.len())
+                    .map(|col| plain_text_cell(&format!("{col}{row}")))
+                    .collect(),
+            )
+        })
+        .collect();
+    let table = gridline_table(rows, widths);
+    let doc = make_doc(vec![make_flow_page(vec![Block::Table(table)])]);
+    generate_typst(&doc)
+        .unwrap()
+        .source
+        .matches("stroke: 1pt + rgb(0, 0, 0)")
+        .count()
+}
+
+/// A zero-width column (a hidden one, issue #2527) rules nothing: its
+/// neighbours rule the seam, so the gridlines are those of the same grid
+/// without it.
+#[test]
+fn test_printed_gridlines_skip_zero_width_columns() {
+    assert_eq!(
+        gridline_rule_count(vec![100.0, 0.0, 100.0], vec![20.0, 20.0]),
+        gridline_rule_count(vec![100.0, 100.0], vec![20.0, 20.0])
+    );
+}
+
+/// A zero-height row (a hidden one) rules nothing either.
+#[test]
+fn test_printed_gridlines_skip_zero_height_rows() {
+    assert_eq!(
+        gridline_rule_count(vec![100.0, 100.0], vec![20.0, 0.0, 20.0]),
+        gridline_rule_count(vec![100.0, 100.0], vec![20.0, 20.0])
+    );
+}

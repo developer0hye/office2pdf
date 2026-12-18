@@ -3186,3 +3186,27 @@ fn shared_string_bomb_fixture_is_rejected_before_it_is_copied_into_cells() {
             .contains("Excel's 32767-character cell limit")
     );
 }
+
+/// The synthetic `xlsx_hidden_rows_columns.xlsx`: 120 rows under a header,
+/// 90 of them hidden by an AutoFilter, and a hidden column B. Excel and
+/// LibreOffice print the 31 visible rows on one page and leave column B out
+/// (issue #2527).
+#[test]
+fn hidden_rows_and_columns_are_left_out_unless_included() {
+    let data = std::fs::read(fixture_path("xlsx_hidden_rows_columns.xlsx")).unwrap();
+    let convert = |include_hidden_rows: bool, include_hidden_columns: bool| -> (usize, bool) {
+        let options = ConvertOptions {
+            include_hidden_rows,
+            include_hidden_columns,
+            ..Default::default()
+        };
+        let result =
+            office2pdf::convert_bytes(&data, office2pdf::config::Format::Xlsx, &options).unwrap();
+        let text: String = pdf_extract::extract_text_from_mem(&result.pdf).unwrap();
+        (rendered_page_count(&result.pdf), text.contains("Internal"))
+    };
+    assert_eq!(convert(false, false), (1, false));
+    assert_eq!(convert(false, true), (1, true));
+    let (all_rows_pages, _) = convert(true, false);
+    assert!(all_rows_pages > 1, "{all_rows_pages}");
+}

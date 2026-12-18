@@ -1887,9 +1887,106 @@ pub(super) struct SheetContext {
     /// Points one indent level insets a cell's text by, from the workbook
     /// Normal font.
     pub(super) indent_unit_pt: f64,
+    /// The rows and columns the sheet hides and the caller leaves out.
+    pub(super) hidden: HiddenTracks,
+}
+
+/// The 1-based rows and columns a sheet hides (`<row hidden="1">`,
+/// AutoFilter-hidden rows among them, and `<col hidden="1">`) that the caller
+/// leaves out, as Excel and LibreOffice print. Each keeps its track at zero
+/// height or width with nothing in it, so merges, drawing anchors and page
+/// breaks keep their row and column numbers (issue #2527).
+#[derive(Debug, Clone, Default)]
+pub(super) struct HiddenTracks {
+    pub(super) rows: HashSet<u32>,
+    pub(super) columns: HashSet<u32>,
+}
+
+impl HiddenTracks {
+    /// The tracks `sheet` hides, less those the caller includes.
+    pub(super) fn of(
+        sheet: &umya_spreadsheet::Worksheet,
+        include_hidden_rows: bool,
+        include_hidden_columns: bool,
+    ) -> Self {
+        let rows: HashSet<u32> = if include_hidden_rows {
+            HashSet::new()
+        } else {
+            sheet
+                .get_row_dimensions()
+                .into_iter()
+                .filter(|row| *row.get_hidden())
+                .map(|row| *row.get_row_num())
+                .collect()
+        };
+        let columns: HashSet<u32> = if include_hidden_columns {
+            HashSet::new()
+        } else {
+            sheet
+                .get_column_dimensions()
+                .iter()
+                .filter(|column| *column.get_hidden())
+                .map(|column| *column.get_col_num())
+                .collect()
+        };
+        Self { rows, columns }
+    }
+
+    fn is_empty(&self) -> bool {
+        self.rows.is_empty() && self.columns.is_empty()
+    }
 }
 
 impl SheetContext {
+    /// The printed width of worksheet column `col`: its track inside the
+    /// cell window, zero for a hidden column outside it, else the default.
+    pub(super) fn column_width_pt(&self, col: u32) -> f64 {
+        if col >= self.col_start && col <= self.col_end {
+            self.column_widths
+                .get((col - self.col_start) as usize)
+                .copied()
+                .unwrap_or(0.0)
+        } else if self.hidden.columns.contains(&col) {
+            0.0
+        } else {
+            self.default_column_width_pt
+        }
+    }
+
+    /// Whether the cell at `(col, row)` prints nothing: every row or every
+    /// column it covers is left out. A merge reaching a printed row and a
+    /// printed column keeps its text, as Excel shows it there.
+    pub(super) fn leaves_out_cell(&self, col: u32, row: u32) -> bool {
+        if self.hidden.is_empty() {
+            return false;
+        }
+        let (col_span, row_span) = self
+            .merge_tops
+            .get(&(col, row))
+            .map_or((1, 1), |info| (info.col_span, info.row_span));
+        (row..row + row_span).all(|row| self.hidden.rows.contains(&row))
+            || (col..col + col_span).all(|col| self.hidden.columns.contains(&col))
+    }
+
+    /// The printed height of `row`'s grid track: zero for a row left out.
+    pub(super) fn printed_row_track_pt(
+        &self,
+        sheet: &umya_spreadsheet::Worksheet,
+        row: u32,
+        round_up_near_whole_point: bool,
+    ) -> f64 {
+        if self.hidden.rows.contains(&row) {
+            return 0.0;
+        }
+        printed_grid_row_height_pt(
+            sheet,
+            row,
+            self.normal_font.as_ref(),
+            Some(&self.row_boundary_points),
+            round_up_near_whole_point,
+        )
+    }
+
     /// Points the cell at `(col, row)` insets its text by for its alignment
     /// indent level: nothing for the cells that declare none.
     pub(super) fn cell_indent_pt(&self, col: u32, row: u32) -> f64 {
@@ -3654,6 +3751,18 @@ pub(super) fn build_rows_for_range(
             if ctx.merge_skips.contains(&(col_idx, row_idx)) {
                 continue;
             }
+            if ctx.leaves_out_cell(col_idx, row_idx) {
+                let (col_span, row_span) = ctx
+                    .merge_tops
+                    .get(&(col_idx, row_idx))
+                    .map_or((1, 1), |info| (info.col_span, info.row_span));
+                cells.push(TableCell {
+                    col_span,
+                    row_span,
+                    ..TableCell::default()
+                });
+                continue;
+            }
 
             // umya-spreadsheet tuple is (column, row), both 1-indexed
             let umya_cell = sheet.get_cell((col_idx, row_idx));
@@ -3978,7 +4087,11 @@ pub(super) fn build_rows_for_range(
             });
         }
 
-        let height: Option<f64> = printed_row_height(sheet, row_idx, row_wraps_past_one_line, ctx);
+        let height: Option<f64> = if ctx.hidden.rows.contains(&row_idx) {
+            Some(0.0)
+        } else {
+            printed_row_height(sheet, row_idx, row_wraps_past_one_line, ctx)
+        };
 
         rows.push(TableRow {
             cant_split: false,
@@ -4128,8 +4241,12 @@ fn spill_reach_max_col(
     merge_skips: &HashSet<(u32, u32)>,
     unit_pt: f64,
     default_width_pt: f64,
+    hidden: &HiddenTracks,
 ) -> u32 {
     let column_width_pt = |col: u32| -> f64 {
+        if hidden.columns.contains(&col) {
+            return 0.0;
+        }
         sheet
             .get_column_dimension_by_number(&col)
             .map(|c| column_width_to_pt(*c.get_width(), unit_pt))
@@ -4145,6 +4262,10 @@ fn spill_reach_max_col(
         }
         let col: u32 = *cell.get_coordinate().get_col_num();
         let row: u32 = *cell.get_coordinate().get_row_num();
+        // A row left out prints nothing to spill (issue #2527).
+        if hidden.rows.contains(&row) {
+            continue;
+        }
         let entry = last_populated_by_row.entry(row).or_insert((col, cell));
         if col >= entry.0 {
             *entry = (col, cell);
@@ -4153,8 +4274,12 @@ fn spill_reach_max_col(
 
     let mut extended_max_col: u32 = max_col;
     for (&row, &(col, cell)) in &last_populated_by_row {
-        // A merged cell clips at the merge edge instead of spilling.
-        if merge_tops.contains_key(&(col, row)) || merge_skips.contains(&(col, row)) {
+        // A merged cell clips at the merge edge instead of spilling, and a
+        // cell in a column left out prints nothing.
+        if merge_tops.contains_key(&(col, row))
+            || merge_skips.contains(&(col, row))
+            || hidden.columns.contains(&col)
+        {
             continue;
         }
         let text: String = formatted_cell_value(cell);
@@ -4234,6 +4359,7 @@ pub(super) fn prepare_sheet_context(
     indexed_colors: Option<&[Option<Color>]>,
     has_sheet_format_properties: bool,
     has_drawings: bool,
+    hidden: HiddenTracks,
 ) -> Option<(SheetContext, u32, u32)> {
     let (worksheet_max_col, mut max_row) = sheet.get_highest_column_and_row();
     let sparklines = sparklines.cloned().unwrap_or_default();
@@ -4306,12 +4432,16 @@ pub(super) fn prepare_sheet_context(
             &merge_skips,
             unit_pt,
             default_width_pt,
+            &hidden,
         );
         (1, max_col, 1, max_row)
     };
 
     let column_widths: Vec<f64> = (col_start..=col_end)
         .map(|col| {
+            if hidden.columns.contains(&col) {
+                return 0.0;
+            }
             sheet
                 .get_column_dimension_by_number(&col)
                 .map(|c| column_width_to_pt(*c.get_width(), unit_pt))
@@ -4338,6 +4468,7 @@ pub(super) fn prepare_sheet_context(
             cell_indents,
             row_boundary_points,
             indent_unit_pt,
+            hidden,
         },
         row_start,
         row_end,

@@ -205,10 +205,17 @@ pub(super) fn augment_page_with_print_headings(
     // included — adjacent cells' coincident bands overlap invisibly, as in
     // #622).
     for (row, row_number) in page.table.rows.iter_mut().zip(sheet_row_numbers) {
+        // A row left out at zero height (issue #2527) prints no number,
+        // as Excel skips a hidden row's number.
+        let number: String = if row.height == Some(0.0) {
+            String::new()
+        } else {
+            row_number.to_string()
+        };
         row.cells.insert(
             0,
             heading_cell(
-                row_number.to_string(),
+                number,
                 text_style.clone(),
                 CellBorder {
                     top: Some(heading_rule_side()),
@@ -241,8 +248,14 @@ pub(super) fn augment_page_with_print_headings(
     // exterior frame band overrides the last one, where GT paints the black
     // frame right edge.
     for data_column_index in 0..data_column_count {
+        // Nor does a column left out at zero width print its letter.
+        let letters: String = if page.table.column_widths[data_column_index] <= 0.0 {
+            String::new()
+        } else {
+            column_letters(first_sheet_column + data_column_index as u32)
+        };
         strip_cells.push(heading_cell(
-            column_letters(first_sheet_column + data_column_index as u32),
+            letters,
             text_style.clone(),
             CellBorder {
                 top: None,
