@@ -86,4 +86,16 @@ streaming: boolean,
  * extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.
  * Only used when `streaming` is `true`.
  */
-streaming_chunk_size: number | null, };
+streaming_chunk_size: number | null, 
+/**
+ * Most page-columns one XLSX sheet prints across. Excel prints every
+ * column of a sheet wider than the page on further pages; past this cap,
+ * office2pdf leaves the remaining columns on the last page-column,
+ * clipped at its edge (on a sheet holding only drawings, the drawings'
+ * parts past the cap are dropped), and reports a
+ * [`crate::error::ConvertWarning`] when that loses anything printable.
+ * `None` uses [`DEFAULT_MAX_PAGE_COLUMNS`]; `Some(0)` prints every column.
+ * The cap bounds the pages a sheet whose used range runs thousands of
+ * columns wide can produce.
+ */
+max_page_columns: number | null, };
