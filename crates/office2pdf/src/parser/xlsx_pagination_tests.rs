@@ -2567,6 +2567,17 @@ fn clipped_page_columns_warn_once_per_sheet() {
 fn blank_columns_past_the_page_column_cap_are_not_clipped() {
     // A print area running past the last inked column: only C1-C8 hold text,
     // so page-columns 5-10 (C9-C20) are blank and lose nothing.
+    let page = page_inked_to_column_eight();
+    let mut warnings: Vec<ConvertWarning> = Vec::new();
+    let split = split_sheet_page_by_width(page, None, SheetFit::default(), true, Some(4));
+    assert_eq!(split.clipped_page_columns, 0);
+    assert_eq!(split.into_pages(&mut warnings).len(), 4);
+    assert!(warnings.is_empty(), "{warnings:?}");
+}
+
+/// Twenty 150pt columns whose cells past C8 are blank, as when a print area
+/// runs past the last inked column.
+fn page_inked_to_column_eight() -> SheetPage {
     let cells: Vec<TableCell> = (1..=20)
         .map(|n| {
             if n <= 8 {
@@ -2576,7 +2587,7 @@ fn blank_columns_past_the_page_column_cap_are_not_clipped() {
             }
         })
         .collect();
-    let page = make_page(
+    make_page(
         vec![150.0; 20],
         vec![TableRow {
             cant_split: false,
@@ -2584,12 +2595,52 @@ fn blank_columns_past_the_page_column_cap_are_not_clipped() {
             cells,
             height: None,
         }],
-    );
+    )
+}
+
+#[test]
+fn blank_columns_that_print_gridlines_past_the_cap_are_clipped() {
+    // Gridlines paint the blank cells, so cutting C9-C20 loses printed ink.
+    let mut page = page_inked_to_column_eight();
+    page.table.prints_gridlines = true;
     let mut warnings: Vec<ConvertWarning> = Vec::new();
     let split = split_sheet_page_by_width(page, None, SheetFit::default(), true, Some(4));
-    assert_eq!(split.clipped_page_columns, 0);
+    assert_eq!(split.clipped_page_columns, 6);
     assert_eq!(split.into_pages(&mut warnings).len(), 4);
-    assert!(warnings.is_empty(), "{warnings:?}");
+    assert_eq!(warnings.len(), 1, "{warnings:?}");
+}
+
+#[test]
+fn blank_columns_that_print_headings_past_the_cap_are_clipped() {
+    // Column letters print over the blank columns too.
+    let mut page = page_inked_to_column_eight();
+    page.table.prints_headings = true;
+    let split = split_sheet_page_by_width(page, None, SheetFit::default(), true, Some(4));
+    assert_eq!(split.clipped_page_columns, 6);
+}
+
+#[test]
+fn a_chart_only_sheet_follows_the_page_column_cap() {
+    // A chart reaching 3100pt needs eight 400pt page-columns, like an image.
+    let mut page = make_page(Vec::new(), Vec::new());
+    page.charts = vec![placed_chart(3000.0, 100.0)];
+
+    let capped = split_drawing_only_page(page.clone(), Some(3));
+    assert_eq!(capped.pages.len(), 3);
+    assert_eq!(capped.clipped_page_columns, 5);
+
+    let uncapped = split_drawing_only_page(page, None);
+    assert_eq!(uncapped.pages.len(), 8);
+    assert_eq!(chart_placements(&uncapped.pages[7]).len(), 1);
+}
+
+#[test]
+fn a_chart_only_sheet_inside_the_printable_width_keeps_one_page() {
+    let mut page = make_page(Vec::new(), Vec::new());
+    page.charts = vec![placed_chart(10.0, 100.0)];
+    let split = split_drawing_only_page(page, Some(crate::config::DEFAULT_MAX_PAGE_COLUMNS));
+    assert_eq!(split.pages.len(), 1);
+    assert_eq!(split.clipped_page_columns, 0);
 }
 
 #[test]

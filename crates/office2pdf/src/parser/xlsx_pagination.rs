@@ -27,7 +27,8 @@ pub(super) struct ColumnSplit {
     /// sheet splitter, their columns are squeezed onto the last printed
     /// page-column and clipped at its edge; with the drawing-only splitter,
     /// the drawings' parts there are dropped. Zero when nothing was clipped,
-    /// including when the columns past the cap are blank.
+    /// including when the columns past the cap are blank and the sheet
+    /// prints neither gridlines nor headings.
     pub(super) clipped_page_columns: usize,
     /// The cap that was applied (`None`: no cap), for the warning.
     pub(super) max_page_columns: Option<usize>,
@@ -154,6 +155,8 @@ pub(super) fn split_sheet_page_by_width(
         let column_count = page.table.column_widths.len();
         // A print area can run far past the last inked column: blank
         // columns past the cap lose nothing, so they do not count as clipped.
+        // Gridlines and headings print over blank cells, so with either on
+        // the columns past the cap always lose something.
         let clip_start: usize = groups[printed_groups].0;
         let clip_edge_pt: f64 = page.table.column_widths[..clip_start].iter().sum();
         let cells_inked: bool =
@@ -163,7 +166,8 @@ pub(super) fn split_sheet_page_by_width(
                 placement.x_offset_pt + placement.width * placement.print_scale > clip_edge_pt
             })
         });
-        if !cells_inked && !charts_inked {
+        let grid_printed: bool = page.table.prints_gridlines || page.table.prints_headings;
+        if !cells_inked && !charts_inked && !grid_printed {
             clipped_page_columns = 0;
         }
         groups.truncate(printed_groups);
@@ -905,8 +909,10 @@ struct ColumnGroupSlice {
 /// Every image on a split page carries [`crate::ir::SheetImage::clip_width_pt`]
 /// so the renderer clips it to its page-column window; a continued copy also
 /// carries a negative `x_offset_pt`. Charts follow the same windows through
-/// [`charts_on_page_column`]; text boxes and shapes stay on the first
-/// page-column, like the column splitter keeps them on its first group.
+/// [`charts_on_page_column`], so their extents drive the paging too; text
+/// boxes and shapes stay on the first page-column, like the column splitter
+/// keeps them on its first group, so they neither add page-columns nor count
+/// toward the cap.
 ///
 /// `max_page_columns` caps the page-columns as for
 /// [`split_sheet_page_by_width`]; past it, the drawings' parts are not printed.
@@ -923,11 +929,16 @@ pub(super) fn split_drawing_only_page(
     if printable_width <= 0.0 {
         return unsplit(page);
     }
-    let right_extent: f64 = page
+    let image_extents = page
         .images
         .iter()
-        .map(|image| image.x_offset_pt + image.image.width.unwrap_or(0.0))
-        .fold(0.0, f64::max);
+        .map(|image| image.x_offset_pt + image.image.width.unwrap_or(0.0));
+    let chart_extents = page.charts.iter().filter_map(|chart| {
+        chart
+            .placement
+            .map(|placement| placement.x_offset_pt + placement.width * placement.print_scale)
+    });
+    let right_extent: f64 = image_extents.chain(chart_extents).fold(0.0, f64::max);
     if right_extent <= printable_width {
         return unsplit(page);
     }
