@@ -105,7 +105,8 @@ max_page_columns: number | null,
  * footer alone does not count. Excel prints such pages; every page that
  * does print is unchanged, so a header or footer page number (`&P`,
  * `&N`) still counts the blank pages. Off by default. At least one page
- * is kept. A tagged PDF (`tagged`, `pdf_ua`) keeps every page, with a
+ * is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
+ * [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
  * warning: the sheet's tagged table runs across its pages.
  */
 skip_empty_pages: boolean, 

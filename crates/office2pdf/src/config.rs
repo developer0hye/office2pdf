@@ -110,6 +110,14 @@ pub enum PdfStandard {
 }
 
 impl PdfStandard {
+    /// Whether the level requires a tagged PDF: the accessible levels
+    /// (a-1a, a-2a, a-3a). Krilla writes a structure tree for them by itself,
+    /// but only Typst's tagging fills it with the document's headings,
+    /// paragraphs and tables.
+    pub(crate) fn requires_tagging(self) -> bool {
+        matches!(self, Self::PdfA1a | Self::PdfA2a | Self::PdfA3a)
+    }
+
     /// Parse a PDF/A level name (case-insensitive): "a-1b", "a-1a", "a-2b",
     /// "a-2u", "a-2a", "a-3b", "a-3u", "a-3a", "a-4", "a-4f" or "a-4e".
     pub fn parse(s: &str) -> Result<Self, String> {
@@ -279,7 +287,8 @@ pub struct ConvertOptions {
     /// footer alone does not count. Excel prints such pages; every page that
     /// does print is unchanged, so a header or footer page number (`&P`,
     /// `&N`) still counts the blank pages. Off by default. At least one page
-    /// is kept. A tagged PDF (`tagged`, `pdf_ua`) keeps every page, with a
+    /// is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
+    /// [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
     /// warning: the sheet's tagged table runs across its pages.
     pub skip_empty_pages: bool,
     /// Before an XLSX sheet is paginated, collapse each run of columns that
@@ -300,11 +309,15 @@ pub const DEFAULT_MAX_PAGE_COLUMNS: usize = 12;
 
 impl ConvertOptions {
     /// Whether blank sheet pages are left out: `skip_empty_pages`, unless the
-    /// PDF is tagged. A sheet's grid is one table tagged across its pages, so
-    /// leaving pages out would break the table's structure (PDF/UA rejects
-    /// it); a tagged PDF keeps every page.
+    /// PDF is tagged (`tagged`, `pdf_ua`, or an accessible PDF/A level). A
+    /// sheet's grid is one table tagged across its pages, so leaving pages
+    /// out would break the table's structure (PDF/UA rejects it); a tagged
+    /// PDF keeps every page.
     pub(crate) fn drops_blank_sheet_pages(&self) -> bool {
-        self.skip_empty_pages && !self.tagged && !self.pdf_ua
+        self.skip_empty_pages
+            && !self.tagged
+            && !self.pdf_ua
+            && !self.pdf_standard.is_some_and(PdfStandard::requires_tagging)
     }
 
     /// The page-column cap to apply: `None` when every column prints.

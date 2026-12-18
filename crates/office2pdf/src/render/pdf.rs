@@ -630,16 +630,6 @@ fn typst_pdf_standard(standard: PdfStandard) -> typst_pdf::PdfStandard {
     }
 }
 
-/// Accessible PDF/A levels require a tagged PDF. Krilla writes a structure
-/// tree for them by itself, but only Typst's tagging fills it with the
-/// document's headings, paragraphs and tables.
-fn requires_tagging(standard: PdfStandard) -> bool {
-    matches!(
-        standard,
-        PdfStandard::PdfA1a | PdfStandard::PdfA2a | PdfStandard::PdfA3a
-    )
-}
-
 fn compile_to_pdf_inner(
     world: &MinimalWorld,
     pdf_standard: Option<PdfStandard>,
@@ -697,7 +687,7 @@ fn compile_to_pdf_inner(
 
     // Enable tagging when explicitly requested or when PDF/UA or an
     // accessible PDF/A level requires it
-    let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(requires_tagging);
+    let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(PdfStandard::requires_tagging);
 
     let options = typst_pdf::PdfOptions {
         standards,

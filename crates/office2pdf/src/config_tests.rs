@@ -348,6 +348,31 @@ fn test_max_page_columns_sets_the_cap() {
 }
 
 #[test]
+fn test_accessible_pdf_a_levels_keep_blank_sheet_pages() {
+    // The accessible levels tag the PDF, as --tagged does.
+    for standard in [
+        PdfStandard::PdfA1a,
+        PdfStandard::PdfA2a,
+        PdfStandard::PdfA3a,
+    ] {
+        let options = ConvertOptions {
+            skip_empty_pages: true,
+            pdf_standard: Some(standard),
+            ..ConvertOptions::default()
+        };
+        assert!(!options.drops_blank_sheet_pages(), "{standard:?}");
+    }
+    for standard in [PdfStandard::PdfA1b, PdfStandard::PdfA2u, PdfStandard::PdfA4] {
+        let options = ConvertOptions {
+            skip_empty_pages: true,
+            pdf_standard: Some(standard),
+            ..ConvertOptions::default()
+        };
+        assert!(options.drops_blank_sheet_pages(), "{standard:?}");
+    }
+}
+
+#[test]
 fn test_skip_options_default_off() {
     let options = ConvertOptions::default();
     assert!(!options.skip_empty_pages);

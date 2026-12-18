@@ -485,9 +485,6 @@ fn normalized_to_col_offset_pt(offset_pt: f64, column_width_pt: f64) -> f64 {
     offset_pt - (offset_pt - column_width_pt).round()
 }
 
-/// With `ConvertOptions::skip_empty_columns`, give the sheet's collapsible
-/// runs of empty columns zero width before anything is laid out against them
-/// (issue #2524). A sheet printing its headings keeps every column.
 /// The sheet width, at 100%, that prints one page wide: a run of empty
 /// columns at least this wide is collapsed. A declared print percentage
 /// scales it; a fit-to-page scale is only known after pagination, so such a
@@ -506,6 +503,24 @@ fn collapse_threshold_pt(
     }
 }
 
+/// [`collapse_threshold_pt`] for a sheet's own paper, margins and print
+/// setup.
+fn sheet_collapse_threshold_pt(
+    sheet: &umya_spreadsheet::Worksheet,
+    uses_application_paper: bool,
+    declared_margins: Option<&margin_state::DeclaredPrintMargins>,
+    setup: Option<&fit_to_page::SheetPrintSetup>,
+) -> f64 {
+    let size: PageSize = sheet_page_size(sheet, uses_application_paper);
+    let margins: Margins = sheet_print_margins(sheet, declared_margins);
+    collapse_threshold_pt(size.width - margins.left - margins.right, setup)
+}
+
+/// With `ConvertOptions::skip_empty_columns`, give the sheet's collapsible
+/// runs of empty columns zero width before anything is laid out against them
+/// (issue #2524). A sheet printing its headings keeps every column. A sheet
+/// holding only drawings collapses its declared columns the same way, so its
+/// drawings move with them.
 #[allow(clippy::too_many_arguments)]
 fn collapse_empty_columns(
     ctx: &mut SheetContext,
@@ -1038,8 +1053,9 @@ impl XlsxParser {
             warnings.push(ConvertWarning::PartialElement {
                 format: "XLSX".to_string(),
                 element: "skip_empty_pages".to_string(),
-                detail: "blank pages are kept in a tagged PDF (--tagged, --pdf-ua): leaving them \
-                         out would break the tagged table structure"
+                detail: "blank pages are kept in a tagged PDF (--tagged, --pdf-ua, or an \
+                         accessible --pdf-a level: a-1a, a-2a, a-3a): leaving them out would \
+                         break the tagged table structure"
                     .to_string(),
             });
         }
@@ -1107,13 +1123,33 @@ impl XlsxParser {
                     || raw_line_shapes.is_some()
                     || raw_charts.is_some()
                 {
-                    let stub_ctx = empty_sheet_context(
+                    let mut stub_ctx = empty_sheet_context(
                         sheet,
                         normal_font.as_ref(),
                         Some(book.get_theme()),
                         row_boundary_points.get(sheet.get_name()),
                         !format_properties_less_sheets.contains(sheet.get_name()),
                     );
+                    if options.skip_empty_columns {
+                        collapse_empty_columns(
+                            &mut stub_ctx,
+                            sheet,
+                            options,
+                            print_options_by_sheet
+                                .get(sheet.get_name())
+                                .is_some_and(|print| print.prints_headings),
+                            sheet_collapse_threshold_pt(
+                                sheet,
+                                pristine_paper_sheets.contains(sheet.get_name()),
+                                declared_print_margins.get(sheet.get_name()),
+                                print_setups.get(sheet.get_name()),
+                            ),
+                            raw_charts.as_ref(),
+                            raw_images.as_ref(),
+                            raw_text_boxes.as_ref(),
+                            raw_line_shapes.as_ref(),
+                        );
+                    }
                     let images: Vec<crate::ir::SheetImage> = raw_images
                         .unwrap_or_default()
                         .into_iter()
@@ -1176,19 +1212,17 @@ impl XlsxParser {
             };
 
             if options.skip_empty_columns {
-                let size = sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name()));
-                let margins =
-                    sheet_print_margins(sheet, declared_print_margins.get(sheet.get_name()));
-                let prints_headings: bool = print_options_by_sheet
-                    .get(sheet.get_name())
-                    .is_some_and(|print| print.prints_headings);
                 collapse_empty_columns(
                     &mut ctx,
                     sheet,
                     options,
-                    prints_headings,
-                    collapse_threshold_pt(
-                        size.width - margins.left - margins.right,
+                    print_options_by_sheet
+                        .get(sheet.get_name())
+                        .is_some_and(|print| print.prints_headings),
+                    sheet_collapse_threshold_pt(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        declared_print_margins.get(sheet.get_name()),
                         print_setups.get(sheet.get_name()),
                     ),
                     chart_map.get(sheet.get_name()),
@@ -1463,8 +1497,9 @@ impl Parser for XlsxParser {
             warnings.push(ConvertWarning::PartialElement {
                 format: "XLSX".to_string(),
                 element: "skip_empty_pages".to_string(),
-                detail: "blank pages are kept in a tagged PDF (--tagged, --pdf-ua): leaving them \
-                         out would break the tagged table structure"
+                detail: "blank pages are kept in a tagged PDF (--tagged, --pdf-ua, or an \
+                         accessible --pdf-a level: a-1a, a-2a, a-3a): leaving them out would \
+                         break the tagged table structure"
                     .to_string(),
             });
         }
@@ -1530,13 +1565,33 @@ impl Parser for XlsxParser {
                     || raw_line_shapes.is_some()
                     || raw_charts.is_some()
                 {
-                    let stub_ctx = empty_sheet_context(
+                    let mut stub_ctx = empty_sheet_context(
                         sheet,
                         normal_font.as_ref(),
                         Some(book.get_theme()),
                         row_boundary_points.get(sheet.get_name()),
                         !format_properties_less_sheets.contains(sheet.get_name()),
                     );
+                    if options.skip_empty_columns {
+                        collapse_empty_columns(
+                            &mut stub_ctx,
+                            sheet,
+                            options,
+                            print_options_by_sheet
+                                .get(sheet.get_name())
+                                .is_some_and(|print| print.prints_headings),
+                            sheet_collapse_threshold_pt(
+                                sheet,
+                                pristine_paper_sheets.contains(sheet.get_name()),
+                                declared_print_margins.get(sheet.get_name()),
+                                print_setups.get(sheet.get_name()),
+                            ),
+                            raw_charts.as_ref(),
+                            raw_images.as_ref(),
+                            raw_text_boxes.as_ref(),
+                            raw_line_shapes.as_ref(),
+                        );
+                    }
                     let images: Vec<crate::ir::SheetImage> = raw_images
                         .unwrap_or_default()
                         .into_iter()
@@ -1596,19 +1651,17 @@ impl Parser for XlsxParser {
             };
 
             if options.skip_empty_columns {
-                let size = sheet_page_size(sheet, pristine_paper_sheets.contains(sheet.get_name()));
-                let margins =
-                    sheet_print_margins(sheet, declared_print_margins.get(sheet.get_name()));
-                let prints_headings: bool = print_options_by_sheet
-                    .get(sheet.get_name())
-                    .is_some_and(|print| print.prints_headings);
                 collapse_empty_columns(
                     &mut ctx,
                     sheet,
                     options,
-                    prints_headings,
-                    collapse_threshold_pt(
-                        size.width - margins.left - margins.right,
+                    print_options_by_sheet
+                        .get(sheet.get_name())
+                        .is_some_and(|print| print.prints_headings),
+                    sheet_collapse_threshold_pt(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        declared_print_margins.get(sheet.get_name()),
                         print_setups.get(sheet.get_name()),
                     ),
                     chart_map.get(sheet.get_name()),

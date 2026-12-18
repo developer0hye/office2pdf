@@ -2093,6 +2093,37 @@ fn test_rich_text_spill_keeps_the_columns_its_large_run_reaches() {
     assert!(widths[1..8].iter().all(|width| *width > 0.0), "{widths:?}");
 }
 
+/// A line of rich text runs across run boundaries: the second line here ends
+/// the first run and goes on through the second, so it keeps as many
+/// columns as the same text in a single run.
+#[test]
+fn test_rich_text_line_across_runs_keeps_the_columns_it_reaches() {
+    const HEAD: &str = "a\nthe second line starts in the first run";
+    const TAIL: &str = " and carries on through the second run of the cell";
+    let kept = |edit: &dyn Fn(&mut umya_spreadsheet::Worksheet)| -> usize {
+        let data = build_far_cell_xlsx(edit);
+        let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+        printed_widths(&doc).iter().filter(|w| **w > 0.0).count()
+    };
+    let plain = kept(&|sheet| {
+        sheet.get_cell_mut("A1").set_value(format!("{HEAD}{TAIL}"));
+    });
+    let rich = kept(&|sheet| {
+        let mut text = umya_spreadsheet::RichText::default();
+        for piece in [HEAD, TAIL] {
+            let mut run = umya_spreadsheet::TextElement::default();
+            run.set_text(piece);
+            text.add_rich_text_elements(run);
+        }
+        sheet
+            .get_cell_mut("A1")
+            .get_cell_value_mut()
+            .set_rich_text(text);
+    });
+    assert!(plain > 8, "the joined line spills well past A: {plain}");
+    assert_eq!(rich, plain);
+}
+
 /// A sheet printing at 50% fits twice the columns on a page, so a gap needs
 /// twice the width before it is a blank page's worth.
 #[test]

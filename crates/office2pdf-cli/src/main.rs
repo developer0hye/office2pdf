@@ -88,7 +88,8 @@ struct Cli {
 
     /// Leave out XLSX pages with nothing printed on them (a header or footer
     /// alone does not count). Excel prints them. Page numbers in headers and
-    /// footers still count them; ignored with --tagged or --pdf-ua.
+    /// footers still count them; ignored with --tagged, --pdf-ua or an
+    /// accessible --pdf-a level (a-1a, a-2a, a-3a).
     #[arg(long)]
     skip_empty_pages: bool,
 

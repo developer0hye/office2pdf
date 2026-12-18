@@ -2122,6 +2122,42 @@ fn malformed_raster_image_is_omitted_with_warning_and_workbook_still_converts() 
 /// unit prices an undeclared default column at 8 × 6 + 5 = 53pt (issue #621
 /// probes); the legacy hardcoded 7px metric produced 44.2575pt.
 #[test]
+fn test_drawing_only_sheet_collapses_its_empty_declared_columns() {
+    // No cells; columns A:B are declared 120 characters wide (well over a
+    // page each), and the picture is anchored from C1.
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        for column in ["A", "B"] {
+            sheet.get_column_dimension_mut(column).set_width(120.0);
+        }
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = splice_picture_drawing(&cursor.into_inner(), &one_pixel_png());
+
+    let picture_x = |doc: &Document| get_sheet_page(doc, 0).images.first().map(|i| i.x_offset_pt);
+    let (default_doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert!(
+        default_doc.pages.len() > 1,
+        "A:B push the picture past page 1"
+    );
+
+    let options = ConvertOptions {
+        skip_empty_columns: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    assert_eq!(picture_x(&doc), Some(0.0), "A:B collapse under the picture");
+
+    let (chunks, _) = XlsxParser.parse_streaming(&data, &options, 100).unwrap();
+    let streamed_pages: usize = chunks.iter().map(|chunk| chunk.pages.len()).sum();
+    assert_eq!(streamed_pages, 1);
+    assert_eq!(picture_x(&chunks[0]), Some(0.0));
+}
+
+#[test]
 fn test_drawing_only_sheet_resolves_anchors_with_normal_font_metric() {
     let data = build_drawing_only_sheet_xlsx();
     let (doc, _warnings) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
