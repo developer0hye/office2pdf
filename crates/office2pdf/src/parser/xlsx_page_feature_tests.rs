@@ -1832,6 +1832,88 @@ fn row_texts(page: &SheetPage, row: usize) -> Vec<String> {
     page.table.rows[row].cells.iter().map(cell_text).collect()
 }
 
+/// Every printed row of every page, as its texts and height, plus each
+/// page's column widths.
+fn printed_grid(docs: &[Document]) -> (Vec<(Vec<String>, Option<f64>)>, Vec<Vec<f64>>) {
+    let pages: Vec<&SheetPage> = docs
+        .iter()
+        .flat_map(|doc| (0..doc.pages.len()).map(move |index| get_sheet_page(doc, index)))
+        .collect();
+    let rows = pages
+        .iter()
+        .flat_map(|page| {
+            (0..page.table.rows.len())
+                .map(move |row| (row_texts(page, row), page.table.rows[row].height))
+        })
+        .collect();
+    let widths = pages
+        .iter()
+        .map(|page| page.table.column_widths.clone())
+        .collect();
+    (rows, widths)
+}
+
+#[test]
+fn test_streaming_leaves_out_hidden_rows_and_columns_like_batch() {
+    // Ten rows; rows 3 and 4 are hidden across the boundary of three-row
+    // chunks, and column B is hidden.
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        for row in 1..=10u32 {
+            for (col, letter) in ["A", "B", "C"].iter().enumerate() {
+                sheet
+                    .get_cell_mut(format!("{letter}{row}").as_str())
+                    .set_value(format!("R{row}C{}", col + 1));
+            }
+        }
+        sheet.get_row_dimension_mut(&3).set_hidden(true);
+        sheet.get_row_dimension_mut(&4).set_hidden(true);
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = cursor.into_inner();
+
+    for (include_hidden_rows, include_hidden_columns) in
+        [(false, false), (true, false), (false, true), (true, true)]
+    {
+        let options = ConvertOptions {
+            include_hidden_rows,
+            include_hidden_columns,
+            ..ConvertOptions::default()
+        };
+        let (batch, _) = XlsxParser.parse(&data, &options).unwrap();
+        let (chunks, _) = XlsxParser.parse_streaming(&data, &options, 3).unwrap();
+        assert!(chunks.len() > 1, "three-row chunks split the sheet");
+        let case = format!("rows {include_hidden_rows}, columns {include_hidden_columns}");
+        let (batch_rows, batch_widths) = printed_grid(std::slice::from_ref(&batch));
+        let (streamed_rows, streamed_widths) = printed_grid(&chunks);
+        assert_eq!(streamed_rows, batch_rows, "{case}");
+        for widths in &streamed_widths {
+            assert_eq!(widths, &batch_widths[0], "{case}");
+        }
+
+        for row in [2usize, 3] {
+            let (texts, height) = &streamed_rows[row];
+            if include_hidden_rows {
+                assert_ne!(*height, Some(0.0), "{case}: row {}", row + 1);
+            } else {
+                assert_eq!(*height, Some(0.0), "{case}: row {}", row + 1);
+                assert!(texts.iter().all(String::is_empty), "{case}: {texts:?}");
+            }
+        }
+        let column_b_shows: bool = streamed_widths[0][1] > 0.0;
+        assert_eq!(column_b_shows, include_hidden_columns, "{case}");
+        assert_eq!(
+            streamed_rows[0].0[1].is_empty(),
+            !include_hidden_columns,
+            "{case}: {:?}",
+            streamed_rows[0].0
+        );
+    }
+}
+
 #[test]
 fn test_a_hidden_row_prints_at_zero_height_with_nothing_in_it() {
     let data = build_hidden_tracks_xlsx(|sheet| {
