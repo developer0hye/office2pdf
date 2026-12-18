@@ -1,0 +1,55 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 67.2192,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 17.52,
+        "x": 387.12,
+        "y": 57.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs and fill offset by the Windows Excel column and row metrics; this page is pixel-identical to the matching page office2pdf prints without the option."
+      },
+      "id": "p3-7438e3757eee",
+      "region": "top"
+    },
+    {
+      "area_pt2": 66.8736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 18.72,
+        "x": 367.92,
+        "y": 57.84
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs and fill offset by the Windows Excel column and row metrics; this page is pixel-identical to the matching page office2pdf prints without the option."
+      },
+      "id": "p3-ac88a37864b3",
+      "region": "top"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 3,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 2,
+    "duplicate": 0,
+    "total": 2,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

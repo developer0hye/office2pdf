@@ -544,6 +544,48 @@ fn test_cli_xlsx_ui_script_flag_sets_option() {
 }
 
 #[test]
+fn test_cli_max_page_columns_defaults_to_none() {
+    let cli = Cli::try_parse_from(["office2pdf", "wide.xlsx"]).unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert_eq!(options.max_page_columns, None);
+}
+
+#[test]
+fn test_cli_max_page_columns_flag_sets_option() {
+    let cli = Cli::try_parse_from(["office2pdf", "--max-page-columns", "0", "wide.xlsx"]).unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert_eq!(options.max_page_columns, Some(0));
+}
+
+#[test]
+fn test_cli_skip_flags_default_off() {
+    let cli = Cli::try_parse_from(["office2pdf", "wide.xlsx"]).unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert!(!options.skip_empty_pages);
+    assert!(!options.skip_empty_columns);
+}
+
+#[test]
+fn test_cli_skip_flags_set_options() {
+    let cli = Cli::try_parse_from([
+        "office2pdf",
+        "--skip-empty-pages",
+        "--skip-empty-columns",
+        "wide.xlsx",
+    ])
+    .unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert!(options.skip_empty_pages);
+    assert!(options.skip_empty_columns);
+}
+
+#[test]
+fn test_cli_max_page_columns_rejects_a_non_number() {
+    let result = Cli::try_parse_from(["office2pdf", "--max-page-columns", "all", "wide.xlsx"]);
+    assert!(result.is_err());
+}
+
+#[test]
 fn test_cli_xlsx_ui_script_rejects_an_unknown_script() {
     let result = Cli::try_parse_from(["office2pdf", "--xlsx-ui-script", "greek", "prices.xlsx"]);
     assert!(result.is_err());

@@ -2193,6 +2193,75 @@ fn measured_run_width_pt(run: &Run, normal_font: Option<&NormalFont>) -> Option<
     )
 }
 
+/// The width the widest unwrapped line of `cell` needs, in points: its runs
+/// (rich text keeps each run's own font and size) plus the cell's padding
+/// and indent, the same pieces [`compute_spill_width`] prices. `None` when
+/// the cell shows no text.
+pub(super) fn cell_line_width_pt(
+    cell: &umya_spreadsheet::Cell,
+    ctx: &SheetContext,
+    col: u32,
+    row: u32,
+) -> Option<f64> {
+    let theme = ctx.theme.as_ref();
+    let normal_font = ctx.normal_font.as_ref();
+    let style: TextStyle = extract_cell_text_style(cell, normal_font, theme);
+    let runs: Vec<Run> = match cell.get_cell_value().get_raw_value().get_rich_text() {
+        Some(rich_text) => rich_text
+            .get_rich_text_elements()
+            .iter()
+            .filter(|element| !element.get_text().is_empty())
+            .map(|element| Run {
+                text: element.get_text().to_string(),
+                style: element
+                    .get_run_properties()
+                    .map(|font| apply_rich_run_font(&style, font, theme, normal_font))
+                    .unwrap_or_else(|| style.clone()),
+                href: None,
+                footnote: None,
+                inline_box: None,
+            })
+            .collect(),
+        None => vec![Run {
+            text: cell.get_cell_value().get_value().to_string(),
+            style: style.clone(),
+            href: None,
+            footnote: None,
+            inline_box: None,
+        }],
+    };
+    let whole: f64 = widest_logical_line_pt(&runs);
+    if whole <= 0.0 {
+        return None;
+    }
+    let padding: Insets = styled_cell_padding(&style, normal_font);
+    Some(whole + padding.left + padding.right + ctx.cell_indent_pt(col, row))
+}
+
+/// The width of the widest line of `runs`, in points. A line runs from one
+/// newline to the next across run boundaries, so a line that ends one run
+/// and starts the next is priced whole, each piece in its own run's font.
+/// Trailing whitespace before a newline paints nothing and is not counted.
+fn widest_logical_line_pt(runs: &[Run]) -> f64 {
+    let mut widest: f64 = 0.0;
+    let mut line: f64 = 0.0;
+    for run in runs {
+        let family: Option<&str> = run.style.font_family.as_deref();
+        let size_pt: f64 = run.style.font_size.unwrap_or(11.0);
+        let mut pieces = run.text.split('\n').peekable();
+        while let Some(piece) = pieces.next() {
+            let ends_line: bool = pieces.peek().is_some();
+            let piece: &str = if ends_line { piece.trim_end() } else { piece };
+            line += estimate_line_width_pt(piece, family, size_pt);
+            if ends_line {
+                widest = widest.max(line);
+                line = 0.0;
+            }
+        }
+    }
+    widest.max(line)
+}
+
 /// Single-line text width estimate in points, summed over the runs' own
 /// families and sizes.
 fn estimate_text_width_pt(runs: &[Run]) -> f64 {

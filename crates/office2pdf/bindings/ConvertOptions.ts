@@ -86,4 +86,39 @@ streaming: boolean,
  * extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.
  * Only used when `streaming` is `true`.
  */
-streaming_chunk_size: number | null, };
+streaming_chunk_size: number | null, 
+/**
+ * Most page-columns one XLSX sheet prints across. Excel prints every
+ * column of a sheet wider than the page on further pages; past this cap,
+ * office2pdf leaves the remaining columns on the last page-column,
+ * clipped at its edge (on a sheet holding only drawings, the drawings'
+ * parts past the cap are dropped), and reports a
+ * [`crate::error::ConvertWarning`] when that loses anything printable.
+ * `None` uses [`DEFAULT_MAX_PAGE_COLUMNS`]; `Some(0)` prints every column.
+ * The cap bounds the pages a sheet whose used range runs thousands of
+ * columns wide can produce.
+ */
+max_page_columns: number | null, 
+/**
+ * Leave out XLSX pages that carry no ink: no cell text, fill, border,
+ * gridline, spilled text, chart, image, text box or shape. A header or
+ * footer alone does not count. Excel prints such pages; every page that
+ * does print is unchanged, so a header or footer page number (`&P`,
+ * `&N`) still counts the blank pages. Off by default. At least one page
+ * is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
+ * [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
+ * warning: the sheet's tagged table runs across its pages.
+ */
+skip_empty_pages: boolean, 
+/**
+ * Before an XLSX sheet is paginated, collapse each run of columns that
+ * is empty on every row of the sheet and at least one printable width
+ * wide, so content far to the right moves next to the rest. Narrower
+ * gaps, such as spacer columns, are kept. Empty means
+ * nothing could paint there: no value, fill, border, table-style or
+ * conditional paint, sparkline, merge, spilled text or drawing. A sheet
+ * that prints its row and column headings keeps every column. Excel
+ * prints these columns, so the layout differs from Excel's. Off by
+ * default.
+ */
+skip_empty_columns: boolean, };
