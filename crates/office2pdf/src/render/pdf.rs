@@ -459,7 +459,7 @@ pub fn compile_to_pdf(
     pdf_ua: bool,
 ) -> Result<Vec<u8>, ConvertError> {
     let world = MinimalWorld::new(typst_source, images, font_paths);
-    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua).map(|(pdf, _pages)| pdf)
+    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua, None).map(|(pdf, _pages)| pdf)
 }
 
 /// Compile Typst markup to PDF bytes (WASM target).
@@ -497,6 +497,7 @@ pub(crate) fn compile_to_pdf_with_fonts(
         in_memory_fonts,
         tagged,
         pdf_ua,
+        None,
     )
     .map(|(pdf, _pages)| pdf)
 }
@@ -507,6 +508,11 @@ pub(crate) fn compile_to_pdf_with_fonts(
 /// The count comes from the laid-out document rather than the source IR: a
 /// source page, including a DOCX flow section, may lay out across multiple PDF
 /// pages. Callers reporting `ConvertMetrics::page_count` need the PDF count.
+///
+/// With `first_pages` set, only that many leading pages are written to the
+/// PDF (`ConvertOptions::first_pages`); the count is still that of every
+/// laid-out page.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn compile_to_pdf_with_fonts_counted(
     typst_source: &str,
     images: &[ImageAsset],
@@ -515,6 +521,7 @@ pub(crate) fn compile_to_pdf_with_fonts_counted(
     in_memory_fonts: &[Font],
     tagged: bool,
     pdf_ua: bool,
+    first_pages: Option<u32>,
 ) -> Result<(Vec<u8>, u32), ConvertError> {
     #[cfg(not(target_arch = "wasm32"))]
     let world =
@@ -524,7 +531,7 @@ pub(crate) fn compile_to_pdf_with_fonts_counted(
         let _ = font_paths;
         MinimalWorld::new_embedded_with_fonts(typst_source, images, in_memory_fonts)
     };
-    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua)
+    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua, first_pages)
 }
 
 /// Lay out Typst markup and report its page count without exporting a PDF.
@@ -608,6 +615,7 @@ fn compile_to_pdf_inner(
     pdf_standard: Option<PdfStandard>,
     tagged: bool,
     pdf_ua: bool,
+    first_pages: Option<u32>,
 ) -> Result<(Vec<u8>, u32), ConvertError> {
     // Typst's memoized layout results are process-global, while each
     // `MinimalWorld` here is an independent Office document. Age that cache at
@@ -659,7 +667,14 @@ fn compile_to_pdf_inner(
     // accessible PDF/A level requires it
     let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(requires_tagging);
 
+    let page_ranges = first_pages
+        .and_then(|n| std::num::NonZeroUsize::new(n as usize))
+        .map(|last| {
+            typst::layout::PageRanges::new(vec![std::num::NonZeroUsize::new(1)..=Some(last)])
+        });
+
     let options = typst_pdf::PdfOptions {
+        page_ranges,
         standards,
         timestamp,
         tagged: enable_tagged,

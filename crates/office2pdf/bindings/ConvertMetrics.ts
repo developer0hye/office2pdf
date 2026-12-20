@@ -29,6 +29,7 @@ input_size_bytes: bigint,
  */
 output_size_bytes: bigint, 
 /**
- * Number of pages in the output PDF.
+ * Number of pages laid out: the pages in the output PDF, unless
+ * `ConvertOptions::first_pages` wrote fewer of them.
  */
 page_count: number, };

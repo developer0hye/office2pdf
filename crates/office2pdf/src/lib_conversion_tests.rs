@@ -428,3 +428,44 @@ fn test_docx_auto_hyphenation_hyphenates_justified_paragraph() {
         "a narrow justified column of long words must hyphenate when the document asks"
     );
 }
+
+#[test]
+fn first_pages_writes_only_those_pages_and_counts_every_laid_out_one() {
+    use std::io::Cursor;
+    let mut docx = docx_rs::Docx::new();
+    for i in 0..3 {
+        if i > 0 {
+            docx = docx.add_paragraph(
+                docx_rs::Paragraph::new()
+                    .add_run(docx_rs::Run::new().add_break(docx_rs::BreakType::Page)),
+            );
+        }
+        docx = docx.add_paragraph(
+            docx_rs::Paragraph::new()
+                .add_run(docx_rs::Run::new().add_text(format!("Page {}", i + 1))),
+        );
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    docx.build().pack(&mut cursor).unwrap();
+    let bytes = cursor.into_inner();
+
+    let whole = convert_bytes(&bytes, Format::Docx, &ConvertOptions::default()).unwrap();
+    assert_eq!(whole.metrics.as_ref().unwrap().page_count, 3);
+    assert_eq!(pdf_page_object_count(&whole.pdf), 3);
+
+    let options = ConvertOptions {
+        first_pages: Some(1),
+        ..Default::default()
+    };
+    let first = convert_bytes(&bytes, Format::Docx, &options).unwrap();
+    assert_eq!(first.metrics.as_ref().unwrap().page_count, 3);
+    assert_eq!(pdf_page_object_count(&first.pdf), 1);
+}
+
+/// Page objects in a PDF (`/Type/Page`, not `/Pages` or `/PageLabel`).
+fn pdf_page_object_count(pdf: &[u8]) -> usize {
+    let s = String::from_utf8_lossy(pdf);
+    s.match_indices("/Type/Page")
+        .filter(|(i, _)| !s[i + 10..].starts_with(|c: char| c.is_ascii_alphabetic()))
+        .count()
+}

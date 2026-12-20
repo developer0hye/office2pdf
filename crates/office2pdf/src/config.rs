@@ -244,6 +244,12 @@ pub struct ConvertOptions {
     /// This lets a caller-provided face cover glyphs that none of the
     /// document's declared families or built-in substitutes can render.
     pub last_resort_font_family: Option<String>,
+    /// Write only the first N laid-out pages to the PDF. `None` writes every
+    /// page. The document is still laid out whole, and
+    /// [`ConvertMetrics::page_count`](crate::error::ConvertMetrics) still counts
+    /// every laid-out page, so a caller can tell whether the pages it got are
+    /// all there is. Streaming XLSX conversion ignores it.
+    pub first_pages: Option<u32>,
     /// Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
     /// If `Some(false)`, forces portrait. If `None`, uses source document orientation.
     pub landscape: Option<bool>,
