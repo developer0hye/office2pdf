@@ -123,6 +123,10 @@ let result = office2pdf::convert_bytes(
 std::fs::write("report.pdf", &result.pdf).unwrap();
 ```
 
+To show a long document quickly, `ConvertOptions::first_pages: Some(n)` writes
+only its first `n` laid-out pages; `result.metrics` still reports every
+laid-out page in `page_count`.
+
 ### CLI
 
 ```sh

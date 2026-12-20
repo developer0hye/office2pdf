@@ -58,6 +58,14 @@ font_bytes: Array<Uint8Array>,
  */
 last_resort_font_family: string | null, 
 /**
+ * Write only the first N laid-out pages to the PDF. `None` writes every
+ * page. The document is still laid out whole, and
+ * [`ConvertMetrics::page_count`](crate::error::ConvertMetrics) still counts
+ * every laid-out page, so a caller can tell whether the pages it got are
+ * all there is. Streaming XLSX conversion ignores it.
+ */
+first_pages: number | null, 
+/**
  * Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
  * If `Some(false)`, forces portrait. If `None`, uses source document orientation.
  */
