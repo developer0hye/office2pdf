@@ -125,6 +125,11 @@ let result = office2pdf::convert_bytes(
 std::fs::write("report.pdf", &result.pdf).unwrap();
 ```
 
+To show a long document quickly, `ConvertOptions::first_pages: Some(n)` writes
+only its first `n` pages; `page_count` in `result.metrics` still counts them
+all. A PDF that leaves pages out is untagged, so asking for PDF/UA or an
+accessible PDF/A level as well is an error.
+
 ### CLI
 
 ```sh

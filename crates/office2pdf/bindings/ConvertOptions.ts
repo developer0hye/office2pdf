@@ -113,6 +113,18 @@ pdf_ua: boolean,
  */
 fallback_title: string | null, 
 /**
+ * Write only the first N pages to the PDF. `None` writes every page, and
+ * so does an N at or above the page count; `Some(0)` is an error. The
+ * document is still laid out whole, and
+ * [`ConvertMetrics::page_count`](crate::error::ConvertMetrics) still counts
+ * every page, so a caller can tell whether the pages it got are all there
+ * is. A PDF that leaves pages out has no structure tags: `tagged` is
+ * ignored for it, and `pdf_ua` or an accessible [`PdfStandard`] level
+ * (a-1a, a-2a, a-3a), which require tags, make it an error. Streaming XLSX
+ * conversion writes every page.
+ */
+first_pages: number | null, 
+/**
  * Enable bounded-layout mode for large XLSX files.
  * XLSX rows are parsed into IR, then compiled in page-aligned chunks to
  * bound peak Typst layout memory.

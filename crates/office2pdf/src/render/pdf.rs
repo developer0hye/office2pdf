@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::num::NonZeroUsize;
 #[cfg(not(target_arch = "wasm32"))]
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -522,7 +523,7 @@ pub fn compile_to_pdf(
     pdf_ua: bool,
 ) -> Result<Vec<u8>, ConvertError> {
     let world = MinimalWorld::new(typst_source, images, font_paths);
-    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua).map(|compiled| compiled.pdf)
+    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua, None).map(|compiled| compiled.pdf)
 }
 
 /// Compile Typst markup to PDF bytes (WASM target).
@@ -560,6 +561,7 @@ pub(crate) fn compile_to_pdf_with_fonts(
         in_memory_fonts,
         tagged,
         pdf_ua,
+        None,
     )
     .map(|(pdf, _pages)| pdf)
 }
@@ -570,6 +572,11 @@ pub(crate) fn compile_to_pdf_with_fonts(
 /// The count comes from the laid-out document rather than the source IR: a
 /// source page, including a DOCX flow section, may lay out across multiple PDF
 /// pages. Callers reporting `ConvertMetrics::page_count` need the PDF count.
+///
+/// With `first_pages` set, only that many leading pages are written to the
+/// PDF (`ConvertOptions::first_pages`); the count is still that of the whole
+/// PDF.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn compile_to_pdf_with_fonts_counted(
     typst_source: &str,
     images: &[ImageAsset],
@@ -578,6 +585,7 @@ pub(crate) fn compile_to_pdf_with_fonts_counted(
     in_memory_fonts: &[Font],
     tagged: bool,
     pdf_ua: bool,
+    first_pages: Option<u32>,
 ) -> Result<(Vec<u8>, u32), ConvertError> {
     compile_to_pdf_with_fonts_reported(
         typst_source,
@@ -587,6 +595,7 @@ pub(crate) fn compile_to_pdf_with_fonts_counted(
         in_memory_fonts,
         tagged,
         pdf_ua,
+        first_pages,
     )
     .map(|compiled| (compiled.pdf, compiled.page_count))
 }
@@ -594,7 +603,8 @@ pub(crate) fn compile_to_pdf_with_fonts_counted(
 /// A compiled PDF and what became of its laid-out pages.
 pub(crate) struct CompiledPdf {
     pub(crate) pdf: Vec<u8>,
-    /// Pages in the PDF.
+    /// Pages in the whole PDF, of which `ConvertOptions::first_pages` may
+    /// have written fewer.
     pub(crate) page_count: u32,
     /// Pages Typst laid out, before blank sheet pages were left out
     /// (`ConvertOptions::skip_empty_pages`).
@@ -606,6 +616,7 @@ pub(crate) struct CompiledPdf {
 
 /// [`compile_to_pdf_with_fonts_counted`], reporting the laid-out pages too:
 /// streaming plans its chunks on the laid-out count.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn compile_to_pdf_with_fonts_reported(
     typst_source: &str,
     images: &[ImageAsset],
@@ -614,6 +625,7 @@ pub(crate) fn compile_to_pdf_with_fonts_reported(
     in_memory_fonts: &[Font],
     tagged: bool,
     pdf_ua: bool,
+    first_pages: Option<u32>,
 ) -> Result<CompiledPdf, ConvertError> {
     #[cfg(not(target_arch = "wasm32"))]
     let world =
@@ -623,7 +635,7 @@ pub(crate) fn compile_to_pdf_with_fonts_reported(
         let _ = font_paths;
         MinimalWorld::new_embedded_with_fonts(typst_source, images, in_memory_fonts)
     };
-    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua)
+    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua, first_pages)
 }
 
 /// Lay out Typst markup and report its page count without exporting a PDF.
@@ -707,6 +719,7 @@ fn compile_to_pdf_inner(
     pdf_standard: Option<PdfStandard>,
     tagged: bool,
     pdf_ua: bool,
+    first_pages: Option<u32>,
 ) -> Result<CompiledPdf, ConvertError> {
     // Typst's memoized layout results are process-global, while each
     // `MinimalWorld` here is an independent Office document. Age that cache at
@@ -757,17 +770,36 @@ fn compile_to_pdf_inner(
         None
     };
 
+    let page_count = document.pages().len() as u32;
+    // A limit that leaves no page out is no limit: the export stays whole.
+    let page_limit: Option<u32> = first_pages.filter(|&limit| limit < page_count);
+
     // Enable tagging when explicitly requested or when PDF/UA or an
-    // accessible PDF/A level requires it
-    let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(PdfStandard::requires_tagging);
+    // accessible PDF/A level requires it. Typst refuses to tag a page range,
+    // so tags that were only asked for give way to a page limit.
+    let requires_tags = pdf_ua || pdf_standard.is_some_and(PdfStandard::requires_tagging);
+    if let Some(limit) = page_limit
+        && requires_tags
+    {
+        return Err(ConvertError::Render(format!(
+            "ConvertOptions::first_pages would write {limit} of {page_count} pages, which \
+             cannot be tagged, and PDF/UA and the accessible PDF/A levels require tags"
+        )));
+    }
+    let enable_tagged = requires_tags || (tagged && page_limit.is_none());
+    let page_ranges = page_limit.map(|limit| {
+        typst::layout::PageRanges::new(vec![
+            NonZeroUsize::new(1)..=NonZeroUsize::new(limit as usize),
+        ])
+    });
 
     let options = typst_pdf::PdfOptions {
+        page_ranges,
         standards,
         timestamp,
         tagged: enable_tagged,
         ..Default::default()
     };
-    let page_count = document.pages().len() as u32;
     let pdf = typst_pdf::pdf(&document, &options).map_err(|errors| {
         let messages: Vec<String> = errors.iter().map(|e| e.message.to_string()).collect();
         ConvertError::Render(format!("PDF export failed: {}", messages.join("; ")))

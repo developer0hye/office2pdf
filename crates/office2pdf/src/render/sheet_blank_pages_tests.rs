@@ -24,9 +24,18 @@ fn source(bodies: &[&str], marked: bool, header: &str) -> String {
 }
 
 fn page_count(source: &str) -> u32 {
-    crate::render::pdf::compile_to_pdf_with_fonts_counted(source, &[], None, &[], &[], false, false)
-        .unwrap()
-        .1
+    crate::render::pdf::compile_to_pdf_with_fonts_counted(
+        source,
+        &[],
+        None,
+        &[],
+        &[],
+        false,
+        false,
+        None,
+    )
+    .unwrap()
+    .1
 }
 
 #[test]

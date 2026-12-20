@@ -235,6 +235,13 @@ fn convert_document(
     options: &ConvertOptions,
     file_title: Option<&str>,
 ) -> Result<ConvertResult, ConvertError> {
+    // Zero would otherwise reach the export as "no limit".
+    if options.first_pages == Some(0) {
+        return Err(ConvertError::Render(
+            "ConvertOptions::first_pages must be at least 1; use None to write every page"
+                .to_string(),
+        ));
+    }
     if is_ole2(data) {
         return Err(ConvertError::UnsupportedEncryption);
     }
@@ -371,6 +378,7 @@ fn convert_document(
         &additional_fonts,
         options.tagged,
         options.pdf_ua,
+        options.first_pages,
     )?;
     #[cfg(target_arch = "wasm32")]
     let (pdf, page_count) = render::pdf::compile_to_pdf_with_fonts_counted(
@@ -381,6 +389,7 @@ fn convert_document(
         &in_memory_fonts,
         options.tagged,
         options.pdf_ua,
+        options.first_pages,
     )?;
     let compile_duration = compile_start.elapsed();
 
@@ -834,6 +843,7 @@ fn convert_bytes_streaming_xlsx(
             &additional_fonts,
             options.tagged,
             options.pdf_ua,
+            None,
         )?;
         let total_duration = total_start.elapsed();
         let output_size_bytes = pdf.len() as u64;
@@ -901,6 +911,7 @@ fn convert_bytes_streaming_xlsx(
             &additional_fonts,
             options.tagged,
             options.pdf_ua,
+            None,
         )?;
         compile_duration_total += compile_start.elapsed();
         // Planning counts laid-out pages; blank sheet pages are left out

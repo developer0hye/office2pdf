@@ -115,7 +115,8 @@ pub struct ConvertMetrics {
     pub input_size_bytes: u64,
     /// Size of the output PDF in bytes.
     pub output_size_bytes: u64,
-    /// Number of pages in the output PDF.
+    /// Number of pages in the whole output PDF, even when
+    /// `ConvertOptions::first_pages` writes fewer of them.
     pub page_count: u32,
 }
 
