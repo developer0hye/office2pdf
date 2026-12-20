@@ -89,7 +89,8 @@ fn resolve_font_context_with_embedded(
     Some(
         render::font_context::resolve_font_search_context(&all_paths)
             .with_in_memory_fonts(in_memory_fonts)
-            .with_last_resort_family(options.last_resort_font_family.as_deref()),
+            .with_last_resort_family(options.last_resort_font_family.as_deref())
+            .with_excluded_fallback_families(&options.excluded_fallback_font_families),
     )
 }
 
@@ -255,6 +256,7 @@ pub(super) fn convert_bytes(
     .then(|| {
         render::font_context::resolve_font_search_context_from_fonts(&in_memory_fonts)
             .with_last_resort_family(effective_last_resort_family(options))
+            .with_excluded_fallback_families(&options.excluded_fallback_font_families)
     });
 
     #[cfg(not(target_arch = "wasm32"))]
@@ -703,11 +705,13 @@ fn convert_bytes_streaming_xlsx(
             render::font_context::resolve_font_search_context(&options.font_paths)
                 .with_in_memory_fonts(&additional_fonts)
                 .with_last_resort_family(effective_last_resort_family(options))
+                .with_excluded_fallback_families(&options.excluded_fallback_font_families)
         });
     #[cfg(target_arch = "wasm32")]
     let font_context = needs_in_memory_font_context.then(|| {
         render::font_context::resolve_font_search_context_from_fonts(&additional_fonts)
             .with_last_resort_family(effective_last_resort_family(options))
+            .with_excluded_fallback_families(&options.excluded_fallback_font_families)
     });
 
     let mut probe_context = StreamingProbeContext {
@@ -919,7 +923,8 @@ pub(super) fn render_document(doc: &ir::Document) -> Result<Vec<u8>, ConvertErro
         let mut fonts = load_additional_fonts(&options)?;
         extend_document_fonts(&mut fonts, doc);
         let font_context = render::font_context::resolve_font_search_context_from_fonts(&fonts)
-            .with_last_resort_family(effective_last_resort_family(&options));
+            .with_last_resort_family(effective_last_resort_family(&options))
+            .with_excluded_fallback_families(&options.excluded_fallback_font_families);
         let output = render::typst_gen::generate_typst_with_options_and_font_context(
             doc,
             &options,

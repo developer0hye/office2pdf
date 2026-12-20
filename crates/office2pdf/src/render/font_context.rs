@@ -41,6 +41,8 @@ pub(crate) struct FontSearchContext {
     in_memory_fonts: Vec<typst::text::Font>,
     /// Caller-selected final family for every emitted Typst font chain.
     last_resort_font_family: Option<String>,
+    /// Normalized names of families never offered as coverage fallbacks.
+    excluded_fallback_families: HashSet<String>,
 }
 
 impl FontSearchContext {
@@ -159,6 +161,11 @@ impl FontSearchContext {
             )
         });
         families.dedup_by(|left, right| left.eq_ignore_ascii_case(right));
+        families.retain(|family| {
+            !self
+                .excluded_fallback_families
+                .contains(&normalize_family_name(family))
+        });
         if let Some(last_resort) = self.last_resort_font_family.as_deref() {
             families.retain(|family| !family.eq_ignore_ascii_case(last_resort));
         }
@@ -172,6 +179,19 @@ impl FontSearchContext {
             .map(str::trim)
             .filter(|family| !family.is_empty())
             .map(str::to_string);
+        self
+    }
+
+    /// Keep the named installed families out of per-character coverage
+    /// fallbacks. Families a document declares, and the last resort, are not
+    /// affected.
+    pub(crate) fn with_excluded_fallback_families(mut self, families: &[String]) -> Self {
+        self.excluded_fallback_families = families
+            .iter()
+            .map(|family| family.trim())
+            .filter(|family| !family.is_empty())
+            .map(normalize_family_name)
+            .collect();
         self
     }
 
@@ -282,6 +302,7 @@ impl FontSearchContext {
             in_memory_book: typst::text::FontBook::new(),
             in_memory_fonts: Vec::new(),
             last_resort_font_family: None,
+            excluded_fallback_families: HashSet::new(),
         }
     }
 
@@ -457,6 +478,7 @@ pub(crate) fn resolve_font_search_context(user_font_paths: &[PathBuf]) -> FontSe
         in_memory_book: typst::text::FontBook::new(),
         in_memory_fonts: Vec::new(),
         last_resort_font_family: None,
+        excluded_fallback_families: HashSet::new(),
     }
 }
 

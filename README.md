@@ -236,6 +236,9 @@ is used. An explicit `setLastResortFontFamily` call takes precedence.
 
 Native Rust callers can use the same per-conversion path through
 `ConvertOptions::font_bytes` and `ConvertOptions::last_resort_font_family`.
+`ConvertOptions::excluded_fallback_font_families` keeps named installed
+families, such as decorative faces whose coverage reaches body text, out of
+per-character coverage fallbacks; a family the document declares is still used.
 
 ## CLI Options
 

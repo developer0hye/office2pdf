@@ -244,6 +244,12 @@ pub struct ConvertOptions {
     /// This lets a caller-provided face cover glyphs that none of the
     /// document's declared families or built-in substitutes can render.
     pub last_resort_font_family: Option<String>,
+    /// Installed families never added as per-character coverage fallbacks,
+    /// matched case-insensitively. Systems can ship decorative faces (a clock
+    /// face, small caps, handwriting) whose coverage reaches body text; naming
+    /// them here keeps them out of generated chains unless a document declares
+    /// them itself.
+    pub excluded_fallback_font_families: Vec<String>,
     /// Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
     /// If `Some(false)`, forces portrait. If `None`, uses source document orientation.
     pub landscape: Option<bool>,
