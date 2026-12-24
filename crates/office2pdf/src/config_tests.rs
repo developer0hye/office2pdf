@@ -320,3 +320,10 @@ fn test_convert_options_xlsx_ui_script_defaults_to_hangul() {
         XlsxUiScript::Hangul
     );
 }
+
+#[test]
+fn test_hidden_rows_and_columns_are_left_out_by_default() {
+    let options = ConvertOptions::default();
+    assert!(!options.include_hidden_rows);
+    assert!(!options.include_hidden_columns);
+}
