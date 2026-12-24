@@ -28,7 +28,7 @@ DOCX packages with conflicting ASCII ZIP part names are rejected.
 
 ```toml
 [dependencies]
-office2pdf = "0.12.0"
+office2pdf = "0.12.1"
 ```
 
 ### Native builds without Typst's bundled fonts
@@ -39,7 +39,7 @@ default features (available since 0.8.0):
 
 ```toml
 [dependencies]
-office2pdf = { version = "0.12.0", default-features = false }
+office2pdf = { version = "0.12.1", default-features = false }
 ```
 
 For the CLI:
@@ -81,7 +81,7 @@ Every [GitHub release](https://github.com/developer0hye/office2pdf/releases) shi
 On Linux and macOS, download, extract, and place the binary on your `PATH`:
 
 ```sh
-VERSION=v0.12.0
+VERSION=v0.12.1
 TARGET=x86_64-unknown-linux-gnu  # pick your platform's target from the table above
 curl -L "https://github.com/developer0hye/office2pdf/releases/download/${VERSION}/office2pdf-${VERSION}-${TARGET}.tar.gz" | tar xz
 sudo install "office2pdf-${VERSION}-${TARGET}/office2pdf" /usr/local/bin/
@@ -142,6 +142,9 @@ office2pdf spreadsheet.xlsx --sheets "Sheet1,Summary"
 office2pdf spreadsheet.xlsx --xlsx-ui-script latin
 office2pdf spreadsheet.xlsx --default-paper letter
 office2pdf spreadsheet.xlsx --default-paper letter --map-paper
+office2pdf wide-sheet.xlsx --max-page-columns 0
+office2pdf wide-sheet.xlsx --max-page-columns 0 --skip-empty-pages --skip-empty-columns
+office2pdf filtered.xlsx --include-hidden-rows --include-hidden-columns
 office2pdf document.docx --pdf-a
 office2pdf document.docx --pdf-a=a-3b
 office2pdf report.docx --font-path /usr/share/fonts/custom
@@ -176,10 +179,12 @@ every sheet.
 US English Office also turns on "Scale content for A4 or 8.5 x 11" paper
 sizes" by default, so a sheet that declares A4 keeps its A4 page breaks and
 prints shrunk onto Letter, to 92% at Excel's default margins and less as
-they grow, keeping its margins and header and footer where they are. Add `--map-paper`
-(`ConvertOptions::map_paper_size`, server `?map_paper=true`) with
+they grow, keeping its margins and header and footer where they are. Add
+`--map-paper` (`ConvertOptions::map_paper_size`, server `?map_paper=true`) with
 `--default-paper letter` to reproduce that. A sheet that fits itself to a
-number of pages is laid out on Letter instead, as Excel does.
+number of pages, or declares `usePrinterDefaults="0"`, is laid out on Letter
+at full size instead, as Excel does. `--paper` and `--landscape` turn the
+mapping off.
 
 ### WASM (Browser / Node.js)
 
@@ -262,11 +267,16 @@ Native Rust callers can use the same per-conversion path through
 | `--outdir <DIR>` | Output directory for batch conversion |
 | `--paper <SIZE>` | Paper size: `a4`, `letter`, `legal` |
 | `--default-paper <SIZE>` | XLSX paper for a sheet with no print settings, as Excel's own default paper: `a4` (default), `letter`, `legal` |
-| `--map-paper` | With `--default-paper letter`, print XLSX sheets that declare A4 on Letter, shrunk unless fitted to pages, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes" does |
+| `--map-paper` | With `--default-paper letter`, print XLSX sheets that declare A4 on Letter, shrunk unless fitted to pages or declaring `usePrinterDefaults="0"`, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes" does; `--paper` and `--landscape` turn it off |
 | `--landscape` | Force landscape orientation |
 | `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |
 | `--xlsx-ui-script <SCRIPT>` | UI script of the Excel to reproduce: `hangul` (default) or `latin`; picks the theme face for theme (scheme) fonts |
+| `--max-page-columns <N>` | Most pages one XLSX sheet prints across (default 12); columns past them are clipped, with a warning. `0` prints every column, so a cell far to the right can add thousands of pages |
+| `--skip-empty-pages` | Leave out XLSX pages with nothing printed on them (a header or footer alone does not count); Excel prints them. Header/footer page numbers still count them; ignored with `--tagged`/`--pdf-ua` and the accessible `--pdf-a` levels (`a-1a`, `a-2a`, `a-3a`) |
+| `--skip-empty-columns` | Collapse runs of XLSX columns that are empty on every row and at least a page wide, so far-off content moves next to the rest; narrower gaps, such as spacer columns, are kept (a sheet printing its row and column headings keeps every column); Excel prints them |
+| `--include-hidden-rows` | Print XLSX rows the workbook hides, AutoFilter-hidden rows among them (default: left out, as Excel and LibreOffice print) |
+| `--include-hidden-columns` | Print XLSX columns the workbook hides (default: left out) |
 | `--slides <RANGE>` | PPTX slide range by source ordinal (e.g. `1-5` or `3`); hidden slides are omitted unless opted in |
 | `--include-hidden-slides` | Include PPTX slides marked `show="0"` or `show="false"` (default: omitted) |
 | `--font-path <DIR>` | Additional font directory override (repeatable) |
@@ -286,6 +296,9 @@ line, in run order, with its bottom edge on the baseline; in the IR it rides
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit DOCX picture rotation.
+
+Vertical borders on automatic-height DOCX table cells follow the laid-out cell
+bounds, including split rows and continuation fragments of merged cells.
 
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews

@@ -12,16 +12,61 @@
 //! from the drawings' extents instead ([`split_drawing_only_page`],
 //! issue #713).
 
+use crate::error::ConvertWarning;
 use crate::ir::{
     Block, HFInline, HeaderFooter, SheetChart, SheetClipWindow, SheetPage, Table, TableCell,
     TableRow,
 };
 
-/// Upper bound on overflow pages per sheet chunk. Pathological sheets (used
-/// ranges thousands of columns wide) would otherwise explode into thousands
-/// of pages and blow the Typst compiler's stack; columns beyond the cap stay
-/// on the last page (clipped, the pre-pagination behavior).
-const MAX_COLUMN_GROUPS: usize = 12;
+/// The pages one sheet page splits into across its width, and how many
+/// page-columns the page-column cap kept from printing.
+#[derive(Debug)]
+pub(super) struct ColumnSplit {
+    pub(super) pages: Vec<SheetPage>,
+    /// Page-columns past the cap that hold something to print. With the
+    /// sheet splitter, their columns are squeezed onto the last printed
+    /// page-column and clipped at its edge; with the drawing-only splitter,
+    /// the drawings' parts there are dropped. Zero when nothing was clipped,
+    /// including when the columns past the cap are blank and the sheet
+    /// prints neither gridlines nor headings.
+    pub(super) clipped_page_columns: usize,
+    /// The cap that was applied (`None`: no cap), for the warning.
+    pub(super) max_page_columns: Option<usize>,
+}
+
+impl ColumnSplit {
+    /// The pages, after recording a warning (once per sheet) when the cap
+    /// clipped columns: nothing else in the output shows they are missing.
+    pub(super) fn into_pages(self, warnings: &mut Vec<ConvertWarning>) -> Vec<SheetPage> {
+        if self.clipped_page_columns > 0
+            && let (Some(cap), Some(first)) = (self.max_page_columns, self.pages.first())
+        {
+            let warning = ConvertWarning::PartialElement {
+                format: "XLSX".to_string(),
+                element: format!("sheet \"{}\"", first.name),
+                detail: format!(
+                    "needs {} page-columns across; the content past page-column {cap} is \
+                     clipped (raise max_page_columns, CLI --max-page-columns, to print it)",
+                    cap + self.clipped_page_columns
+                ),
+            };
+            if !warnings.contains(&warning) {
+                warnings.push(warning);
+            }
+        }
+        self.pages
+    }
+}
+
+/// Applies the page-column cap (`None` = no cap) to the number of
+/// page-columns a sheet needs, returning how many print and how many are cut.
+/// A cap below one still prints the first page-column.
+fn cap_page_columns(needed: usize, max_page_columns: Option<usize>) -> (usize, usize) {
+    match max_page_columns.map(|cap| cap.max(1)) {
+        Some(cap) if needed > cap => (cap, needed - cap),
+        _ => (needed, 0),
+    }
+}
 
 /// Worksheet print scaling: an explicit percentage, or fit-to-page bounds.
 /// Fit-to-page takes precedence; among its two bounds Excel obeys the tighter.
@@ -55,17 +100,26 @@ pub(super) struct SheetFit {
 /// Returns the page unchanged when everything fits. `title_columns` is the
 /// 0-based inclusive-exclusive range of print-title columns (from
 /// `_xlnm.Print_Titles`) repeated at the left of every overflow page.
+///
+/// `max_page_columns` caps the page-columns (`None`: no cap). Past the cap,
+/// the remaining columns stay on the last page-column, clipped at its edge
+/// (see [`crate::config::ConvertOptions::max_page_columns`]).
 pub(super) fn split_sheet_page_by_width(
     page: SheetPage,
     title_columns: Option<(usize, usize)>,
     fit: SheetFit,
     header_footer_scales_with_doc: bool,
-) -> Vec<SheetPage> {
+    max_page_columns: Option<usize>,
+) -> ColumnSplit {
     let page: SheetPage = fit_page_to_pages(page, fit, header_footer_scales_with_doc);
     let printable_width: f64 = page.size.width - page.margins.left - page.margins.right;
     let total_width: f64 = page.table.column_widths.iter().sum();
     if total_width <= printable_width || page.table.column_widths.len() <= 1 {
-        return vec![page];
+        return ColumnSplit {
+            pages: vec![page],
+            clipped_page_columns: 0,
+            max_page_columns,
+        };
     }
 
     let title_columns: Option<(usize, usize)> = title_columns
@@ -89,11 +143,34 @@ pub(super) fn split_sheet_page_by_width(
         overflow_packing_width,
     );
     if groups.len() <= 1 {
-        return vec![page];
+        return ColumnSplit {
+            pages: vec![page],
+            clipped_page_columns: 0,
+            max_page_columns,
+        };
     }
-    if groups.len() > MAX_COLUMN_GROUPS {
+    let (printed_groups, mut clipped_page_columns) =
+        cap_page_columns(groups.len(), max_page_columns);
+    if clipped_page_columns > 0 {
         let column_count = page.table.column_widths.len();
-        groups.truncate(MAX_COLUMN_GROUPS);
+        // A print area can run far past the last inked column: blank
+        // columns past the cap lose nothing, so they do not count as clipped.
+        // Gridlines and headings print over blank cells, so with either on
+        // the columns past the cap always lose something.
+        let clip_start: usize = groups[printed_groups].0;
+        let clip_edge_pt: f64 = page.table.column_widths[..clip_start].iter().sum();
+        let cells_inked: bool =
+            slice_table_columns(&page.table, clip_start, column_count).inked_row_count > 0;
+        let charts_inked: bool = page.charts.iter().any(|chart| {
+            chart.placement.is_some_and(|placement| {
+                placement.x_offset_pt + placement.width * placement.print_scale > clip_edge_pt
+            })
+        });
+        let grid_printed: bool = page.table.prints_gridlines || page.table.prints_headings;
+        if !cells_inked && !charts_inked && !grid_printed {
+            clipped_page_columns = 0;
+        }
+        groups.truncate(printed_groups);
         if let Some(last) = groups.last_mut() {
             last.1 = column_count;
         }
@@ -154,7 +231,11 @@ pub(super) fn split_sheet_page_by_width(
         });
     }
     end_sequence_at_last_inked_row(&mut result, last_group_inked_row_count);
-    result
+    ColumnSplit {
+        pages: result,
+        clipped_page_columns,
+        max_page_columns,
+    }
 }
 
 /// The charts one page-column prints: every anchored chart that reaches into
@@ -829,25 +910,43 @@ struct ColumnGroupSlice {
 /// Every image on a split page carries [`crate::ir::SheetImage::clip_width_pt`]
 /// so the renderer clips it to its page-column window; a continued copy also
 /// carries a negative `x_offset_pt`. Charts follow the same windows through
-/// [`charts_on_page_column`]; text boxes and shapes stay on the first
-/// page-column, like the column splitter keeps them on its first group.
-pub(super) fn split_drawing_only_page(page: SheetPage) -> Vec<SheetPage> {
+/// [`charts_on_page_column`], so their extents drive the paging too; text
+/// boxes and shapes stay on the first page-column, like the column splitter
+/// keeps them on its first group, so they neither add page-columns nor count
+/// toward the cap.
+///
+/// `max_page_columns` caps the page-columns as for
+/// [`split_sheet_page_by_width`]; past it, the drawings' parts are not printed.
+pub(super) fn split_drawing_only_page(
+    page: SheetPage,
+    max_page_columns: Option<usize>,
+) -> ColumnSplit {
+    let unsplit = |page: SheetPage| ColumnSplit {
+        pages: vec![page],
+        clipped_page_columns: 0,
+        max_page_columns,
+    };
     let printable_width: f64 = page.size.width - page.margins.left - page.margins.right;
     if printable_width <= 0.0 {
-        return vec![page];
+        return unsplit(page);
     }
-    let right_extent: f64 = page
+    let image_extents = page
         .images
         .iter()
-        .map(|image| image.x_offset_pt + image.image.width.unwrap_or(0.0))
-        .fold(0.0, f64::max);
+        .map(|image| image.x_offset_pt + image.image.width.unwrap_or(0.0));
+    let chart_extents = page.charts.iter().filter_map(|chart| {
+        chart
+            .placement
+            .map(|placement| placement.x_offset_pt + placement.width * placement.print_scale)
+    });
+    let right_extent: f64 = image_extents.chain(chart_extents).fold(0.0, f64::max);
     if right_extent <= printable_width {
-        return vec![page];
+        return unsplit(page);
     }
-    let group_count: usize =
-        ((right_extent / printable_width).ceil() as usize).clamp(2, MAX_COLUMN_GROUPS);
+    let needed_groups: usize = ((right_extent / printable_width).ceil() as usize).max(2);
+    let (group_count, clipped_page_columns) = cap_page_columns(needed_groups, max_page_columns);
 
-    (0..group_count)
+    let pages: Vec<SheetPage> = (0..group_count)
         .map(|group| {
             let window_left: f64 = group as f64 * printable_width;
             let mut paged: SheetPage = page.clone();
@@ -881,7 +980,12 @@ pub(super) fn split_drawing_only_page(page: SheetPage) -> Vec<SheetPage> {
             }
             paged
         })
-        .collect()
+        .collect();
+    ColumnSplit {
+        pages,
+        clipped_page_columns,
+        max_page_columns,
+    }
 }
 
 #[cfg(test)]

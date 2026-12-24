@@ -1887,9 +1887,133 @@ pub(super) struct SheetContext {
     /// Points one indent level insets a cell's text by, from the workbook
     /// Normal font.
     pub(super) indent_unit_pt: f64,
+    /// The rows and columns the sheet hides and the caller leaves out.
+    pub(super) hidden: HiddenTracks,
+}
+
+/// The 1-based rows and columns a sheet hides (`<row hidden="1">`,
+/// AutoFilter-hidden rows among them, and `<col hidden="1">`) that the caller
+/// leaves out, as Excel and LibreOffice print. Each keeps its track at zero
+/// height or width with nothing in it, so merges, drawing anchors and page
+/// breaks keep their row and column numbers (issue #2527).
+#[derive(Debug, Clone)]
+pub(super) struct HiddenTracks {
+    pub(super) rows: HashSet<u32>,
+    pub(super) columns: HashSet<u32>,
+    /// The rightmost worksheet column that prints; 0 when none does. A sheet
+    /// hiding everything right of its data ends at the data's last column.
+    last_shown_column: u32,
+}
+
+impl Default for HiddenTracks {
+    fn default() -> Self {
+        Self::new(HashSet::new(), HashSet::new())
+    }
+}
+
+impl HiddenTracks {
+    /// The tracks `sheet` hides, less those the caller includes.
+    pub(super) fn of(
+        sheet: &umya_spreadsheet::Worksheet,
+        include_hidden_rows: bool,
+        include_hidden_columns: bool,
+    ) -> Self {
+        let rows: HashSet<u32> = if include_hidden_rows {
+            HashSet::new()
+        } else {
+            sheet
+                .get_row_dimensions()
+                .into_iter()
+                .filter(|row| *row.get_hidden())
+                .map(|row| *row.get_row_num())
+                .collect()
+        };
+        let columns: HashSet<u32> = if include_hidden_columns {
+            HashSet::new()
+        } else {
+            sheet
+                .get_column_dimensions()
+                .iter()
+                .filter(|column| *column.get_hidden())
+                .map(|column| *column.get_col_num())
+                .collect()
+        };
+        Self::new(rows, columns)
+    }
+
+    fn new(rows: HashSet<u32>, columns: HashSet<u32>) -> Self {
+        let last_shown_column: u32 = (1..=MAX_XLSX_COLUMNS)
+            .rev()
+            .find(|col| !columns.contains(col))
+            .unwrap_or(0);
+        Self {
+            rows,
+            columns,
+            last_shown_column,
+        }
+    }
+
+    fn is_empty(&self) -> bool {
+        self.rows.is_empty() && self.columns.is_empty()
+    }
+
+    /// The first printed column right of `col`, or `None` when the sheet hides
+    /// every one of them (the usual "hide the rest of the sheet").
+    fn next_shown_column(&self, col: u32) -> Option<u32> {
+        (col + 1..=self.last_shown_column).find(|col| !self.columns.contains(col))
+    }
 }
 
 impl SheetContext {
+    /// The printed width of worksheet column `col`: its track inside the
+    /// cell window, zero for a hidden column outside it, else the default.
+    pub(super) fn column_width_pt(&self, col: u32) -> f64 {
+        if col >= self.col_start && col <= self.col_end {
+            self.column_widths
+                .get((col - self.col_start) as usize)
+                .copied()
+                .unwrap_or(0.0)
+        } else if self.hidden.columns.contains(&col) {
+            0.0
+        } else {
+            self.default_column_width_pt
+        }
+    }
+
+    /// Whether the cell at `(col, row)` prints nothing: every row or every
+    /// column it covers is left out. A merge reaching a printed row and a
+    /// printed column keeps its text, as Excel shows it there.
+    pub(super) fn leaves_out_cell(&self, col: u32, row: u32) -> bool {
+        if self.hidden.is_empty() {
+            return false;
+        }
+        let (col_span, row_span) = self
+            .merge_tops
+            .get(&(col, row))
+            .map_or((1, 1), |info| (info.col_span, info.row_span));
+        (row..row + row_span).all(|row| self.hidden.rows.contains(&row))
+            || (col..col + col_span).all(|col| self.hidden.columns.contains(&col))
+    }
+
+    /// The printed height of `row`'s grid track: zero for a row left out.
+    pub(super) fn printed_row_track_pt(
+        &self,
+        sheet: &umya_spreadsheet::Worksheet,
+        row: u32,
+        round_up_near_whole_point: bool,
+    ) -> f64 {
+        if self.hidden.rows.contains(&row) {
+            return 0.0;
+        }
+        printed_grid_row_height_pt(
+            sheet,
+            row,
+            self.normal_font.as_ref(),
+            Some(&self.row_boundary_points),
+            round_up_near_whole_point,
+        )
+    }
+
     /// Points the cell at `(col, row)` insets its text by for its alignment
     /// indent level: nothing for the cells that declare none.
     pub(super) fn cell_indent_pt(&self, col: u32, row: u32) -> f64 {
@@ -2193,6 +2317,75 @@ fn measured_run_width_pt(run: &Run, normal_font: Option<&NormalFont>) -> Option<
     )
 }
 
+/// The width the widest unwrapped line of `cell` needs, in points: its runs
+/// (rich text keeps each run's own font and size) plus the cell's padding
+/// and indent, the same pieces [`compute_spill_width`] prices. `None` when
+/// the cell shows no text.
+pub(super) fn cell_line_width_pt(
+    cell: &umya_spreadsheet::Cell,
+    ctx: &SheetContext,
+    col: u32,
+    row: u32,
+) -> Option<f64> {
+    let theme = ctx.theme.as_ref();
+    let normal_font = ctx.normal_font.as_ref();
+    let style: TextStyle = extract_cell_text_style(cell, normal_font, theme);
+    let runs: Vec<Run> = match cell.get_cell_value().get_raw_value().get_rich_text() {
+        Some(rich_text) => rich_text
+            .get_rich_text_elements()
+            .iter()
+            .filter(|element| !element.get_text().is_empty())
+            .map(|element| Run {
+                text: element.get_text().to_string(),
+                style: element
+                    .get_run_properties()
+                    .map(|font| apply_rich_run_font(&style, font, theme, normal_font))
+                    .unwrap_or_else(|| style.clone()),
+                href: None,
+                footnote: None,
+                inline_box: None,
+            })
+            .collect(),
+        None => vec![Run {
+            text: cell.get_cell_value().get_value().to_string(),
+            style: style.clone(),
+            href: None,
+            footnote: None,
+            inline_box: None,
+        }],
+    };
+    let whole: f64 = widest_logical_line_pt(&runs);
+    if whole <= 0.0 {
+        return None;
+    }
+    let padding: Insets = styled_cell_padding(&style, normal_font);
+    Some(whole + padding.left + padding.right + ctx.cell_indent_pt(col, row))
+}
+
+/// The width of the widest line of `runs`, in points. A line runs from one
+/// newline to the next across run boundaries, so a line that ends one run
+/// and starts the next is priced whole, each piece in its own run's font.
+/// Trailing whitespace before a newline paints nothing and is not counted.
+fn widest_logical_line_pt(runs: &[Run]) -> f64 {
+    let mut widest: f64 = 0.0;
+    let mut line: f64 = 0.0;
+    for run in runs {
+        let family: Option<&str> = run.style.font_family.as_deref();
+        let size_pt: f64 = run.style.font_size.unwrap_or(11.0);
+        let mut pieces = run.text.split('\n').peekable();
+        while let Some(piece) = pieces.next() {
+            let ends_line: bool = pieces.peek().is_some();
+            let piece: &str = if ends_line { piece.trim_end() } else { piece };
+            line += estimate_line_width_pt(piece, family, size_pt);
+            if ends_line {
+                widest = widest.max(line);
+                line = 0.0;
+            }
+        }
+    }
+    widest.max(line)
+}
+
 /// Single-line text width estimate in points, summed over the runs' own
 /// families and sizes.
 fn estimate_text_width_pt(runs: &[Run]) -> f64 {
@@ -2335,6 +2528,11 @@ fn compute_spill_width(
     let mut has_empty_neighbor = false;
     let mut blocked = false;
     for neighbor_col in (col_idx + 1)..=ctx.col_end {
+        // A column left out prints nothing, so its cells do not block the
+        // spill either, values included: Excel paints on past them.
+        if ctx.hidden.columns.contains(&neighbor_col) {
+            continue;
+        }
         // Merged regions block the spill like occupied cells do.
         if ctx.merge_skips.contains(&(neighbor_col, row_idx))
             || ctx.merge_tops.contains_key(&(neighbor_col, row_idx))
@@ -2360,7 +2558,9 @@ fn compute_spill_width(
     // Every used cell to the right is empty: Excel keeps painting across
     // the virtual empty cells beyond the used range toward the page edge.
     // Give the text the width it needs; the page boundary clips the rest.
-    if !blocked {
+    // With every column further right hidden there is nothing to paint across,
+    // and Excel clips the line at the last printed column.
+    if !blocked && ctx.col_end < ctx.hidden.last_shown_column {
         let needed_width: f64 = estimate_text_width_pt(runs) + 4.0;
         if needed_width > total_width {
             total_width = needed_width;
@@ -3654,6 +3854,18 @@ pub(super) fn build_rows_for_range(
             if ctx.merge_skips.contains(&(col_idx, row_idx)) {
                 continue;
             }
+            if ctx.leaves_out_cell(col_idx, row_idx) {
+                let (col_span, row_span) = ctx
+                    .merge_tops
+                    .get(&(col_idx, row_idx))
+                    .map_or((1, 1), |info| (info.col_span, info.row_span));
+                cells.push(TableCell {
+                    col_span,
+                    row_span,
+                    ..TableCell::default()
+                });
+                continue;
+            }
 
             // umya-spreadsheet tuple is (column, row), both 1-indexed
             let umya_cell = sheet.get_cell((col_idx, row_idx));
@@ -3978,7 +4190,11 @@ pub(super) fn build_rows_for_range(
             });
         }
 
-        let height: Option<f64> = printed_row_height(sheet, row_idx, row_wraps_past_one_line, ctx);
+        let height: Option<f64> = if ctx.hidden.rows.contains(&row_idx) {
+            Some(0.0)
+        } else {
+            printed_row_height(sheet, row_idx, row_wraps_past_one_line, ctx)
+        };
 
         rows.push(TableRow {
             cant_split: false,
@@ -4076,12 +4292,7 @@ fn inferred_printed_max_row(
     let cell_max: u32 = sheet
         .get_cell_collection()
         .iter()
-        .filter(|cell| {
-            !cell.get_cell_value().get_raw_value().is_empty()
-                || cell.get_cell_value().is_formula()
-                || extract_cell_background(cell, theme).is_some()
-                || extract_cell_borders(cell, theme).is_some()
-        })
+        .filter(|cell| cell_claims_a_printed_row(cell, theme))
         .map(|cell| *cell.get_coordinate().get_row_num())
         .max()
         .unwrap_or(0);
@@ -4100,6 +4311,59 @@ fn inferred_printed_max_row(
         .unwrap_or(0);
 
     cell_max.max(table_max).max(conditional_max)
+}
+
+/// The cell test of [`inferred_printed_max_row`].
+fn cell_claims_a_printed_row(
+    cell: &umya_spreadsheet::Cell,
+    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+) -> bool {
+    !cell.get_cell_value().get_raw_value().is_empty()
+        || cell.get_cell_value().is_formula()
+        || extract_cell_background(cell, theme).is_some()
+        || extract_cell_borders(cell, theme).is_some()
+}
+
+/// Whether anything that claims a printed row or column lies outside the
+/// hidden tracks.
+///
+/// Excel gives a sheet no page when nothing does, even if blank rows or
+/// columns before the hidden data show. A formula with an empty result, or a
+/// merge reaching out of a hidden row, is enough to print the sheet (Excel for
+/// Mac 16.118 exports).
+fn any_printed_cell_shows(
+    sheet: &umya_spreadsheet::Worksheet,
+    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
+    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
+    sparklines: &HashMap<(u32, u32), crate::ir::SparklineInfo>,
+    merge_tops: &HashMap<(u32, u32), MergeInfo>,
+    hidden: &HiddenTracks,
+) -> bool {
+    let shows_column = |col: u32| !hidden.columns.contains(&col);
+    let shows_row = |row: u32| !hidden.rows.contains(&row);
+    let shows = |(col, row): (u32, u32)| shows_column(col) && shows_row(row);
+    hidden.is_empty()
+        || sheet.get_cell_collection().iter().any(|cell| {
+            let coordinate = cell.get_coordinate();
+            let (col, row) = (*coordinate.get_col_num(), *coordinate.get_row_num());
+            let is_shown: bool = match merge_tops.get(&(col, row)) {
+                Some(merge) => {
+                    (col..col + merge.col_span).any(shows_column)
+                        && (row..row + merge.row_span).any(shows_row)
+                }
+                None => shows((col, row)),
+            };
+            is_shown && cell_claims_a_printed_row(cell, theme)
+        })
+        || table_styles
+            .iter()
+            .any(|style| style.paints_where(shows_column, shows_row))
+        || cond_fmt_overrides.iter().any(|(&at, ovr)| {
+            shows(at)
+                && (ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some())
+        })
+        || sparklines.keys().any(|&at| shows(at))
 }
 
 /// The last printed column once unwrapped text overflow is honoured.
@@ -4128,8 +4392,12 @@ fn spill_reach_max_col(
     merge_skips: &HashSet<(u32, u32)>,
     unit_pt: f64,
     default_width_pt: f64,
+    hidden: &HiddenTracks,
 ) -> u32 {
     let column_width_pt = |col: u32| -> f64 {
+        if hidden.columns.contains(&col) {
+            return 0.0;
+        }
         sheet
             .get_column_dimension_by_number(&col)
             .map(|c| column_width_to_pt(*c.get_width(), unit_pt))
@@ -4145,6 +4413,11 @@ fn spill_reach_max_col(
         }
         let col: u32 = *cell.get_coordinate().get_col_num();
         let row: u32 = *cell.get_coordinate().get_row_num();
+        // A cell left out prints nothing to spill, and blocks no spill from
+        // its left (issue #2527).
+        if hidden.rows.contains(&row) || hidden.columns.contains(&col) {
+            continue;
+        }
         let entry = last_populated_by_row.entry(row).or_insert((col, cell));
         if col >= entry.0 {
             *entry = (col, cell);
@@ -4205,12 +4478,16 @@ fn spill_reach_max_col(
             continue;
         }
         // The width the line needs, as `compute_spill_width` prices it; walk
-        // whole trailing columns until the text's reach is covered.
+        // whole trailing columns until the text's reach is covered. Hidden
+        // columns cover nothing and are stepped over, so a sheet hiding
+        // everything to its right does not grow to the last column.
         let needed_width: f64 = estimate + 4.0;
         let mut covered_width: f64 = (col..=max_col).map(column_width_pt).sum();
         let mut reach_col: u32 = max_col;
-        while needed_width > covered_width && reach_col < MAX_XLSX_COLUMNS {
-            reach_col += 1;
+        while needed_width > covered_width
+            && let Some(next_col) = hidden.next_shown_column(reach_col)
+        {
+            reach_col = next_col;
             covered_width += column_width_pt(reach_col);
         }
         extended_max_col = extended_max_col.max(reach_col);
@@ -4219,7 +4496,9 @@ fn spill_reach_max_col(
 }
 
 /// Prepare the shared context for processing a sheet (dimensions, merges, styles, etc.).
-/// Returns (SheetContext, row_start, row_end) or None if the sheet is empty.
+/// Returns (SheetContext, row_start, row_end) or None if the sheet has nothing
+/// to print: no used cell or, without a print area or drawings to keep its
+/// page, none outside hidden rows and columns.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn prepare_sheet_context(
     sheet: &umya_spreadsheet::Worksheet,
@@ -4234,6 +4513,7 @@ pub(super) fn prepare_sheet_context(
     indexed_colors: Option<&[Option<Color>]>,
     has_sheet_format_properties: bool,
     has_drawings: bool,
+    hidden: HiddenTracks,
 ) -> Option<(SheetContext, u32, u32)> {
     let (worksheet_max_col, mut max_row) = sheet.get_highest_column_and_row();
     let sparklines = sparklines.cloned().unwrap_or_default();
@@ -4290,6 +4570,24 @@ pub(super) fn prepare_sheet_context(
     let indent_unit_pt: f64 = resolve_indent_unit_pt(normal_font);
     let (merge_tops, merge_skips) = build_merge_maps(sheet);
 
+    // A print area prints even when all of it is hidden, as a blank page, and
+    // drawings can hang over blank rows and columns that show. Any other sheet
+    // with nothing to show gets no page.
+    if print_area.is_none()
+        && !has_drawings
+        && !any_printed_cell_shows(
+            sheet,
+            theme,
+            &table_styles,
+            &cond_fmt_overrides,
+            &sparklines,
+            &merge_tops,
+            &hidden,
+        )
+    {
+        return None;
+    }
+
     // Check for print area — limit to that range if defined. Without one,
     // the printed range grows past the used range to the columns that
     // unwrapped text overflow visibly reaches, as Excel prints them
@@ -4306,12 +4604,16 @@ pub(super) fn prepare_sheet_context(
             &merge_skips,
             unit_pt,
             default_width_pt,
+            &hidden,
         );
         (1, max_col, 1, max_row)
     };
 
     let column_widths: Vec<f64> = (col_start..=col_end)
         .map(|col| {
+            if hidden.columns.contains(&col) {
+                return 0.0;
+            }
             sheet
                 .get_column_dimension_by_number(&col)
                 .map(|c| column_width_to_pt(*c.get_width(), unit_pt))
@@ -4338,6 +4640,7 @@ pub(super) fn prepare_sheet_context(
             cell_indents,
             row_boundary_points,
             indent_unit_pt,
+            hidden,
         },
         row_start,
         row_end,

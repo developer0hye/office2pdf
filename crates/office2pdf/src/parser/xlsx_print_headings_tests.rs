@@ -493,3 +493,28 @@ fn test_non_left_anchored_title_columns_keep_repeating_shifted_past_the_gutter()
         Some((3, 5))
     );
 }
+
+/// A row left out at zero height prints no number and a column left out at
+/// zero width no letter; the others keep their own (issue #2527).
+#[test]
+fn test_headings_skip_hidden_rows_and_columns() {
+    let row = |height: f64| TableRow {
+        cant_split: false,
+        minimum_height: None,
+        cells: vec![text_cell(""), text_cell(""), text_cell("")],
+        height: Some(height),
+    };
+    let mut page = make_page(vec![60.0, 0.0, 60.0], vec![row(15.0), row(0.0), row(15.0)]);
+    augment_page_with_print_headings(&mut page, &[1, 2, 3], 1, None);
+
+    let numbers: Vec<String> = page.table.rows[1..]
+        .iter()
+        .map(|row| cell_text(&row.cells[0]))
+        .collect();
+    assert_eq!(numbers, vec!["1", "", "3"]);
+    let letters: Vec<String> = page.table.rows[0].cells[1..]
+        .iter()
+        .map(cell_text)
+        .collect();
+    assert_eq!(letters, vec!["A", "", "C"]);
+}

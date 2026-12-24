@@ -110,6 +110,14 @@ pub enum PdfStandard {
 }
 
 impl PdfStandard {
+    /// Whether the level requires a tagged PDF: the accessible levels
+    /// (a-1a, a-2a, a-3a). Krilla writes a structure tree for them by itself,
+    /// but only Typst's tagging fills it with the document's headings,
+    /// paragraphs and tables.
+    pub(crate) fn requires_tagging(self) -> bool {
+        matches!(self, Self::PdfA1a | Self::PdfA2a | Self::PdfA3a)
+    }
+
     /// Parse a PDF/A level name (case-insensitive): "a-1b", "a-1a", "a-2b",
     /// "a-2u", "a-2a", "a-3b", "a-3u", "a-3a", "a-4", "a-4f" or "a-4e".
     pub fn parse(s: &str) -> Result<Self, String> {
@@ -221,6 +229,14 @@ pub struct ConvertOptions {
     /// [`XlsxUiScript::Hangul`]; use [`XlsxUiScript::Latin`] for workbooks
     /// printed from an English, Danish, German or other Latin-script Excel.
     pub xlsx_ui_script: XlsxUiScript,
+    /// Print XLSX rows the workbook hides (`<row hidden="1">`), rows an
+    /// AutoFilter hides among them. Defaults to `false`, matching Excel and
+    /// LibreOffice: a hidden row prints at zero height with nothing in it.
+    pub include_hidden_rows: bool,
+    /// Print XLSX columns the workbook hides (`<col hidden="1">`). Defaults to
+    /// `false`, matching Excel and LibreOffice: a hidden column prints at zero
+    /// width with nothing in it.
+    pub include_hidden_columns: bool,
     /// Filter PPTX slides by range (1-indexed). If `None`, all visible slides
     /// are included unless `include_hidden_slides` is enabled.
     pub slide_range: Option<SlideRange>,
@@ -242,8 +258,9 @@ pub struct ConvertOptions {
     /// (`MapPaperSize`), on by default in US English Office: with
     /// `default_paper_size` Letter, an XLSX sheet that declares A4 and prints at
     /// its own scale keeps its A4 layout and prints shrunk onto Letter, as Excel
-    /// does on a Letter printer; one fitted to pages is laid out on Letter.
-    /// Defaults to `false`.
+    /// does on a Letter printer; one fitted to pages, or declaring
+    /// `usePrinterDefaults="0"`, is laid out on Letter at full size. Has no
+    /// effect when `paper_size` or `landscape` is set. Defaults to `false`.
     pub map_paper_size: bool,
     /// Additional font directories to search for fonts.
     #[cfg_attr(feature = "typescript", ts(type = "Array<string>"))]
@@ -277,6 +294,62 @@ pub struct ConvertOptions {
     /// extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.
     /// Only used when `streaming` is `true`.
     pub streaming_chunk_size: Option<usize>,
+    /// Most page-columns one XLSX sheet prints across. Excel prints every
+    /// column of a sheet wider than the page on further pages; past this cap,
+    /// office2pdf leaves the remaining columns on the last page-column,
+    /// clipped at its edge (on a sheet holding only drawings, the drawings'
+    /// parts past the cap are dropped), and reports a
+    /// [`crate::error::ConvertWarning`] when that loses anything printable.
+    /// `None` uses [`DEFAULT_MAX_PAGE_COLUMNS`]; `Some(0)` prints every column.
+    /// The cap bounds the pages a sheet whose used range runs thousands of
+    /// columns wide can produce.
+    pub max_page_columns: Option<usize>,
+    /// Leave out XLSX pages that carry no ink: no cell text, fill, border,
+    /// gridline, spilled text, chart, image, text box or shape. A header or
+    /// footer alone does not count. Excel prints such pages; every page that
+    /// does print is unchanged, so a header or footer page number (`&P`,
+    /// `&N`) still counts the blank pages. Off by default. At least one page
+    /// is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
+    /// [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
+    /// warning: the sheet's tagged table runs across its pages.
+    pub skip_empty_pages: bool,
+    /// Before an XLSX sheet is paginated, collapse each run of columns that
+    /// is empty on every row of the sheet and at least one printable width
+    /// wide, so content far to the right moves next to the rest. Narrower
+    /// gaps, such as spacer columns, are kept. Empty means
+    /// nothing could paint there: no value, fill, border, table-style or
+    /// conditional paint, sparkline, merge, spilled text or drawing. A sheet
+    /// that prints its row and column headings keeps every column. Excel
+    /// prints these columns, so the layout differs from Excel's. Off by
+    /// default.
+    pub skip_empty_columns: bool,
+}
+
+/// The default of [`ConvertOptions::max_page_columns`]: page-columns one XLSX
+/// sheet prints across before the remaining columns are clipped.
+pub const DEFAULT_MAX_PAGE_COLUMNS: usize = 12;
+
+impl ConvertOptions {
+    /// Whether blank sheet pages are left out: `skip_empty_pages`, unless the
+    /// PDF is tagged (`tagged`, `pdf_ua`, or an accessible PDF/A level). A
+    /// sheet's grid is one table tagged across its pages, so leaving pages
+    /// out would break the table's structure (PDF/UA rejects it); a tagged
+    /// PDF keeps every page.
+    pub(crate) fn drops_blank_sheet_pages(&self) -> bool {
+        self.skip_empty_pages
+            && !self.tagged
+            && !self.pdf_ua
+            && !self.pdf_standard.is_some_and(PdfStandard::requires_tagging)
+    }
+
+    /// The page-column cap to apply: `None` when every column prints.
+    pub(crate) fn page_column_cap(&self) -> Option<usize> {
+        match self.max_page_columns {
+            None => Some(DEFAULT_MAX_PAGE_COLUMNS),
+            Some(0) => None,
+            Some(cap) => Some(cap),
+        }
+    }
 }
 
 #[cfg(test)]

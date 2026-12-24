@@ -459,7 +459,7 @@ pub fn compile_to_pdf(
     pdf_ua: bool,
 ) -> Result<Vec<u8>, ConvertError> {
     let world = MinimalWorld::new(typst_source, images, font_paths);
-    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua).map(|(pdf, _pages)| pdf)
+    compile_to_pdf_inner(&world, pdf_standard, tagged, pdf_ua).map(|compiled| compiled.pdf)
 }
 
 /// Compile Typst markup to PDF bytes (WASM target).
@@ -516,6 +516,42 @@ pub(crate) fn compile_to_pdf_with_fonts_counted(
     tagged: bool,
     pdf_ua: bool,
 ) -> Result<(Vec<u8>, u32), ConvertError> {
+    compile_to_pdf_with_fonts_reported(
+        typst_source,
+        images,
+        pdf_standard,
+        font_paths,
+        in_memory_fonts,
+        tagged,
+        pdf_ua,
+    )
+    .map(|compiled| (compiled.pdf, compiled.page_count))
+}
+
+/// A compiled PDF and what became of its laid-out pages.
+pub(crate) struct CompiledPdf {
+    pub(crate) pdf: Vec<u8>,
+    /// Pages in the PDF.
+    pub(crate) page_count: u32,
+    /// Pages Typst laid out, before blank sheet pages were left out
+    /// (`ConvertOptions::skip_empty_pages`).
+    pub(crate) laid_out_page_count: u32,
+    /// Every laid-out page was a blank sheet page; the PDF keeps the first
+    /// so it is still a document.
+    pub(crate) only_blank_sheet_pages: bool,
+}
+
+/// [`compile_to_pdf_with_fonts_counted`], reporting the laid-out pages too:
+/// streaming plans its chunks on the laid-out count.
+pub(crate) fn compile_to_pdf_with_fonts_reported(
+    typst_source: &str,
+    images: &[ImageAsset],
+    pdf_standard: Option<PdfStandard>,
+    font_paths: &[std::path::PathBuf],
+    in_memory_fonts: &[Font],
+    tagged: bool,
+    pdf_ua: bool,
+) -> Result<CompiledPdf, ConvertError> {
     #[cfg(not(target_arch = "wasm32"))]
     let world =
         MinimalWorld::new_with_in_memory_fonts(typst_source, images, font_paths, in_memory_fonts);
@@ -570,8 +606,11 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     let mut pages: Vec<Page> = document.pages().to_vec();
     super::powerpoint_line_paint::adjust_paragraph_marks(&mut pages);
     super::excel_fill_paint::adjust_cell_fills(&mut pages);
+    super::word_table_border_paint::paint_auto_cell_edges(&mut pages);
     super::excel_glyph_pacing::pace_sheet_glyphs_on_whole_points(&mut pages);
     super::word_justified_gap_phases::spread_justified_gaps_as_word_does(&mut pages);
+    // It only removes pages, and only those codegen marked.
+    super::sheet_blank_pages::drop_blank_sheet_pages(&mut pages);
     // Last: the other passes work in the page's own coordinates.
     super::excel_paper_map::map_marked_pages(&mut pages);
     let info: typst::model::DocumentInfo = typst::model::Document::info(document).clone();
@@ -594,22 +633,12 @@ fn typst_pdf_standard(standard: PdfStandard) -> typst_pdf::PdfStandard {
     }
 }
 
-/// Accessible PDF/A levels require a tagged PDF. Krilla writes a structure
-/// tree for them by itself, but only Typst's tagging fills it with the
-/// document's headings, paragraphs and tables.
-fn requires_tagging(standard: PdfStandard) -> bool {
-    matches!(
-        standard,
-        PdfStandard::PdfA1a | PdfStandard::PdfA2a | PdfStandard::PdfA3a
-    )
-}
-
 fn compile_to_pdf_inner(
     world: &MinimalWorld,
     pdf_standard: Option<PdfStandard>,
     tagged: bool,
     pdf_ua: bool,
-) -> Result<(Vec<u8>, u32), ConvertError> {
+) -> Result<CompiledPdf, ConvertError> {
     // Typst's memoized layout results are process-global, while each
     // `MinimalWorld` here is an independent Office document. Age that cache at
     // a bounded document interval so long-running processes do not retain
@@ -623,7 +652,10 @@ fn compile_to_pdf_inner(
         ConvertError::Render(format!("Typst compilation failed: {}", messages.join("; ")))
     })?;
 
+    let laid_out_page_count = document.pages().len() as u32;
     apply_completed_frame_passes(&mut document);
+    let only_blank_sheet_pages: bool = document.pages().len() == 1
+        && super::sheet_blank_pages::is_blank_sheet_page(&document.pages()[0].frame);
 
     // Build PDF standards list
     let mut pdf_standards = Vec::new();
@@ -658,7 +690,7 @@ fn compile_to_pdf_inner(
 
     // Enable tagging when explicitly requested or when PDF/UA or an
     // accessible PDF/A level requires it
-    let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(requires_tagging);
+    let enable_tagged = tagged || pdf_ua || pdf_standard.is_some_and(PdfStandard::requires_tagging);
 
     let options = typst_pdf::PdfOptions {
         standards,
@@ -671,7 +703,12 @@ fn compile_to_pdf_inner(
         let messages: Vec<String> = errors.iter().map(|e| e.message.to_string()).collect();
         ConvertError::Render(format!("PDF export failed: {}", messages.join("; ")))
     })?;
-    Ok((pdf, page_count))
+    Ok(CompiledPdf {
+        pdf,
+        page_count,
+        laid_out_page_count,
+        only_blank_sheet_pages,
+    })
 }
 
 /// One shaped text run as the layout engine actually placed it.
@@ -1174,6 +1211,8 @@ pub(crate) struct PaintedStroke {
     pub cap: typst::visualize::LineCap,
     pub join: typst::visualize::LineJoin,
     pub miter_limit: f64,
+    /// Resolved dash lengths, so paint regressions can compare actual rhythms.
+    pub dash_pattern_pt: Option<Vec<f64>>,
 }
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
@@ -1323,6 +1362,9 @@ pub(crate) fn compiled_page_paint_sequences_with_fonts(
                             cap: stroke.cap,
                             join: stroke.join,
                             miter_limit: stroke.miter_limit.get(),
+                            dash_pattern_pt: stroke.dash.as_ref().map(|dash| {
+                                dash.array.iter().map(|length| length.to_pt()).collect()
+                            }),
                         }),
                     });
                 }

@@ -80,6 +80,36 @@ struct Cli {
     #[arg(long, value_parser = XlsxUiScript::parse)]
     xlsx_ui_script: Option<XlsxUiScript>,
 
+    /// Most pages one XLSX sheet prints across; columns past them are clipped,
+    /// with a warning. 0 prints every column (a cell far to the right can then
+    /// add thousands of pages). Default: 12
+    #[arg(long, value_name = "N")]
+    max_page_columns: Option<usize>,
+
+    /// Leave out XLSX pages with nothing printed on them (a header or footer
+    /// alone does not count). Excel prints them. Page numbers in headers and
+    /// footers still count them; ignored with --tagged, --pdf-ua or an
+    /// accessible --pdf-a level (a-1a, a-2a, a-3a).
+    #[arg(long)]
+    skip_empty_pages: bool,
+
+    /// Collapse runs of XLSX columns that are empty on every row and at
+    /// least a page wide, so far-off content moves next to the rest (not on a
+    /// sheet printing its headings). Narrower gaps, such as spacer columns,
+    /// are kept. Excel prints them.
+    #[arg(long)]
+    skip_empty_columns: bool,
+
+    /// Print XLSX rows the workbook hides, AutoFilter-hidden rows among them;
+    /// default: omitted, as Excel and LibreOffice print
+    #[arg(long)]
+    include_hidden_rows: bool,
+
+    /// Print XLSX columns the workbook hides; default: omitted, as Excel and
+    /// LibreOffice print
+    #[arg(long)]
+    include_hidden_columns: bool,
+
     /// PPTX slide range by original one-based source position (e.g. "1-5" or "3").
     /// Hidden slides stay omitted unless --include-hidden-slides is set.
     #[arg(long)]
@@ -115,8 +145,10 @@ struct Cli {
     default_paper: Option<PaperSize>,
 
     /// With --default-paper letter, print XLSX sheets that declare A4 on
-    /// Letter, shrunk unless fitted to pages, as Excel's "Scale content for A4
-    /// or 8.5 x 11" paper sizes" does (on by default in US English Office)
+    /// Letter, shrunk unless fitted to pages or declaring
+    /// usePrinterDefaults="0", as Excel's "Scale content for A4 or 8.5 x 11"
+    /// paper sizes" does (on by default in US English Office). --paper and
+    /// --landscape turn it off
     #[arg(long)]
     map_paper: bool,
 
@@ -344,6 +376,8 @@ fn build_convert_options(
         xlsx_ui_script: cli.xlsx_ui_script.unwrap_or_default(),
         slide_range,
         include_hidden_slides: cli.include_hidden_slides,
+        include_hidden_rows: cli.include_hidden_rows,
+        include_hidden_columns: cli.include_hidden_columns,
         pdf_standard,
         paper_size,
         default_paper_size: cli.default_paper.clone(),
@@ -356,6 +390,9 @@ fn build_convert_options(
         pdf_ua: cli.pdf_ua,
         streaming: cli.streaming,
         streaming_chunk_size: cli.streaming_chunk_size,
+        max_page_columns: cli.max_page_columns,
+        skip_empty_pages: cli.skip_empty_pages,
+        skip_empty_columns: cli.skip_empty_columns,
     }
 }
 

@@ -23,6 +23,18 @@ sheet_names: Array<string> | null,
  */
 xlsx_ui_script: XlsxUiScript, 
 /**
+ * Print XLSX rows the workbook hides (`<row hidden="1">`), rows an
+ * AutoFilter hides among them. Defaults to `false`, matching Excel and
+ * LibreOffice: a hidden row prints at zero height with nothing in it.
+ */
+include_hidden_rows: boolean, 
+/**
+ * Print XLSX columns the workbook hides (`<col hidden="1">`). Defaults to
+ * `false`, matching Excel and LibreOffice: a hidden column prints at zero
+ * width with nothing in it.
+ */
+include_hidden_columns: boolean, 
+/**
  * Filter PPTX slides by range (1-indexed). If `None`, all visible slides
  * are included unless `include_hidden_slides` is enabled.
  */
@@ -54,8 +66,9 @@ default_paper_size: PaperSize | null,
  * (`MapPaperSize`), on by default in US English Office: with
  * `default_paper_size` Letter, an XLSX sheet that declares A4 and prints at
  * its own scale keeps its A4 layout and prints shrunk onto Letter, as Excel
- * does on a Letter printer; one fitted to pages is laid out on Letter.
- * Defaults to `false`.
+ * does on a Letter printer; one fitted to pages, or declaring
+ * `usePrinterDefaults="0"`, is laid out on Letter at full size. Has no
+ * effect when `paper_size` or `landscape` is set. Defaults to `false`.
  */
 map_paper_size: boolean, 
 /**
@@ -103,4 +116,39 @@ streaming: boolean,
  * extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.
  * Only used when `streaming` is `true`.
  */
-streaming_chunk_size: number | null, };
+streaming_chunk_size: number | null, 
+/**
+ * Most page-columns one XLSX sheet prints across. Excel prints every
+ * column of a sheet wider than the page on further pages; past this cap,
+ * office2pdf leaves the remaining columns on the last page-column,
+ * clipped at its edge (on a sheet holding only drawings, the drawings'
+ * parts past the cap are dropped), and reports a
+ * [`crate::error::ConvertWarning`] when that loses anything printable.
+ * `None` uses [`DEFAULT_MAX_PAGE_COLUMNS`]; `Some(0)` prints every column.
+ * The cap bounds the pages a sheet whose used range runs thousands of
+ * columns wide can produce.
+ */
+max_page_columns: number | null, 
+/**
+ * Leave out XLSX pages that carry no ink: no cell text, fill, border,
+ * gridline, spilled text, chart, image, text box or shape. A header or
+ * footer alone does not count. Excel prints such pages; every page that
+ * does print is unchanged, so a header or footer page number (`&P`,
+ * `&N`) still counts the blank pages. Off by default. At least one page
+ * is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
+ * [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
+ * warning: the sheet's tagged table runs across its pages.
+ */
+skip_empty_pages: boolean, 
+/**
+ * Before an XLSX sheet is paginated, collapse each run of columns that
+ * is empty on every row of the sheet and at least one printable width
+ * wide, so content far to the right moves next to the rest. Narrower
+ * gaps, such as spacer columns, are kept. Empty means
+ * nothing could paint there: no value, fill, border, table-style or
+ * conditional paint, sparkline, merge, spilled text or drawing. A sheet
+ * that prints its row and column headings keeps every column. Excel
+ * prints these columns, so the layout differs from Excel's. Off by
+ * default.
+ */
+skip_empty_columns: boolean, };

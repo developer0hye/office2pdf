@@ -185,6 +185,9 @@ struct GenCtx {
     /// its own sheet's first printed page (issue #1168).
     next_sheet_drawing_layer_id: usize,
     next_excel_fill_id: usize,
+    /// Temporary zero-width line identifiers consumed by the Word border paint pass.
+    next_word_border_marker: u32,
+    next_word_border_table_id: usize,
     table_depth: usize,
     /// The table being written is a block of a breakable section body, so
     /// its rows may continue on the next page (issue #2217).
@@ -380,6 +383,8 @@ impl GenCtx {
             hf_lines_are_word_boxes: false,
             next_sheet_drawing_layer_id: 0,
             next_excel_fill_id: 0,
+            next_word_border_marker: 0,
+            next_word_border_table_id: 0,
             table_depth: 0,
             table_rows_may_split: false,
             table_uses_powerpoint_line_box: false,
@@ -1930,6 +1935,7 @@ fn generate_table_page(
         &size,
         ctx,
         drawings.as_ref().map(|layer| layer.foreground.as_str()),
+        options.drops_blank_sheet_pages(),
     );
     // Excel's A4/Letter paper mapping: the page keeps its own layout and is
     // shrunk onto the mapped paper once laid out (`excel_paper_map`). A sheet
@@ -5325,8 +5331,13 @@ fn write_table_page_setup(
     size: &PageSize,
     ctx: &mut GenCtx,
     drawing_foreground: Option<&str>,
+    marks_marginals: bool,
 ) {
-    if page.header.is_none() && page.footer.is_none() && drawing_foreground.is_none() {
+    if page.header.is_none()
+        && page.footer.is_none()
+        && drawing_foreground.is_none()
+        && !marks_marginals
+    {
         write_page_setup(out, size, &page.margins);
         return;
     }
@@ -5365,11 +5376,28 @@ fn write_table_page_setup(
         format_f64(page.margins.right),
     );
 
+    // With empty pages skipped, markers delimit the header and footer, so the
+    // blank-page pass can tell a sheet page whose only ink is its header or
+    // footer, and a marker in the foreground marks every sheet page
+    // (`render::sheet_blank_pages`). The foreground is laid out after the
+    // grid; a header added only to carry a marker would change how Typst
+    // groups the grid's frame.
+    let (marginal_open, marginal_close) = if marks_marginals {
+        (
+            format!("[{}#(", super::sheet_blank_pages::MARGINAL_START_MARKUP),
+            format!("){}]", super::sheet_blank_pages::MARGINAL_END_MARKUP),
+        )
+    } else {
+        (String::new(), String::new())
+    };
+
     if let Some(header) = &page.header {
+        out.push_str(", header: ");
+        out.push_str(&marginal_open);
         if hf_needs_context(header) {
-            out.push_str(", header: context [");
+            out.push_str("context [");
         } else {
-            out.push_str(", header: [");
+            out.push('[');
         }
         generate_sheet_hf_content(
             out,
@@ -5384,11 +5412,17 @@ fn write_table_page_setup(
             },
         );
         out.push(']');
+        out.push_str(&marginal_close);
     }
 
     if let Some(footer) = &page.footer {
-        if let Some(seat) = sheet_footer_seat(footer, page.margins.bottom) {
-            out.push_str(", footer-descent: 0pt, footer: ");
+        let seat = sheet_footer_seat(footer, page.margins.bottom);
+        if seat.is_some() {
+            out.push_str(", footer-descent: 0pt");
+        }
+        out.push_str(", footer: ");
+        out.push_str(&marginal_open);
+        if let Some(seat) = seat {
             if hf_needs_context(footer) {
                 out.push_str("context ");
             }
@@ -5412,7 +5446,7 @@ fn write_table_page_setup(
             );
             out.push_str("])]");
         } else if hf_needs_stack_offset(footer) {
-            out.push_str(", footer: context { let footer_content = block(width: 100%)[");
+            out.push_str("context { let footer_content = block(width: 100%)[");
             generate_sheet_hf_content(
                 out,
                 footer,
@@ -5427,7 +5461,7 @@ fn write_table_page_setup(
             );
             out.push_str("]; move(dy: -measure(footer_content).height / 2)[#footer_content] }");
         } else if hf_needs_context(footer) {
-            out.push_str(", footer: context [");
+            out.push_str("context [");
             generate_sheet_hf_content(
                 out,
                 footer,
@@ -5442,7 +5476,7 @@ fn write_table_page_setup(
             );
             out.push(']');
         } else {
-            out.push_str(", footer: [");
+            out.push('[');
             generate_sheet_hf_content(
                 out,
                 footer,
@@ -5457,11 +5491,29 @@ fn write_table_page_setup(
             );
             out.push(']');
         }
+        out.push_str(&marginal_close);
     }
 
-    if let Some(foreground) = drawing_foreground {
-        out.push_str(", foreground: ");
-        out.push_str(foreground);
+    match (drawing_foreground, marks_marginals) {
+        (Some(foreground), true) => {
+            let _ = write!(
+                out,
+                ", foreground: [{}#({foreground})]",
+                super::sheet_blank_pages::SHEET_PAGE_MARKUP
+            );
+        }
+        (Some(foreground), false) => {
+            out.push_str(", foreground: ");
+            out.push_str(foreground);
+        }
+        (None, true) => {
+            let _ = write!(
+                out,
+                ", foreground: [{}]",
+                super::sheet_blank_pages::SHEET_PAGE_MARKUP
+            );
+        }
+        (None, false) => {}
     }
 
     out.push_str(")\n");

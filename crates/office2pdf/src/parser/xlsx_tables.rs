@@ -44,10 +44,28 @@ impl TableStyleRange {
         self.paints_anything().then_some(self.end_col)
     }
 
+    /// First and last column the table style can visibly paint.
+    pub(super) fn painted_col_range(&self) -> Option<(u32, u32)> {
+        self.paints_anything()
+            .then_some((self.start_col, self.end_col))
+    }
+
     /// Last row the table style can visibly paint, for the same reason as
     /// [`Self::painted_end_col`] in the other direction (issue #2475).
     pub(super) fn painted_end_row(&self) -> Option<u32> {
         self.paints_anything().then_some(self.end_row)
+    }
+
+    /// Whether any cell the table style can visibly paint meets a column
+    /// `shows_column` accepts and a row `shows_row` accepts.
+    pub(super) fn paints_where(
+        &self,
+        shows_column: impl Fn(u32) -> bool,
+        shows_row: impl Fn(u32) -> bool,
+    ) -> bool {
+        self.paints_anything()
+            && (self.start_col..=self.end_col).any(shows_column)
+            && (self.start_row..=self.end_row).any(shows_row)
     }
 
     fn paints_anything(&self) -> bool {

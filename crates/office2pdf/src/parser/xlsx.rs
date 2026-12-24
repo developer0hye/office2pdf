@@ -13,6 +13,8 @@ pub(crate) mod cond_fmt_raw;
 
 #[path = "xlsx_chartsheet.rs"]
 mod chartsheet;
+#[path = "xlsx_empty_columns.rs"]
+mod empty_columns;
 #[path = "xlsx_fit_to_page.rs"]
 mod fit_to_page;
 #[path = "xlsx_indent.rs"]
@@ -255,7 +257,7 @@ fn sheet_print_footer(
 /// `UInt32Value`. ECMA-376 defaults an initialised but silent `paperSize` to 1,
 /// US Letter, and Excel prints such a sheet on Letter; A4 left it 16.7pt narrow
 /// and 49.9pt tall, which repaginated the whole sheet (issue #717). A fully
-/// pristine sheet is routed around this schema default by [`sheet_page_size`]
+/// pristine sheet is routed around this schema default by [`sheet_paper`]
 /// because Excel instead follows its current application paper (issue #1382).
 ///
 /// An unrecognised *positive* code is a different case: the file names a paper
@@ -371,15 +373,7 @@ fn printed_sheet_height_pt(
     ctx: &SheetContext,
 ) -> f64 {
     (row_start..=row_end)
-        .map(|row| {
-            xlsx_cells::printed_grid_row_height_pt(
-                sheet,
-                row,
-                ctx.normal_font.as_ref(),
-                Some(&ctx.row_boundary_points),
-                false,
-            )
-        })
+        .map(|row| ctx.printed_row_track_pt(sheet, row, false))
         .sum()
 }
 
@@ -675,6 +669,100 @@ fn normalized_to_col_offset_pt(offset_pt: f64, column_width_pt: f64) -> f64 {
     offset_pt - (offset_pt - column_width_pt).round()
 }
 
+/// The sheet width, at 100%, that prints one page wide: a run of empty
+/// columns at least this wide is collapsed. A declared print percentage
+/// scales it; a fit-to-page scale is only known after pagination, so such a
+/// sheet is measured at 100%.
+fn collapse_threshold_pt(
+    printable_width_pt: f64,
+    setup: Option<&fit_to_page::SheetPrintSetup>,
+) -> f64 {
+    match setup {
+        Some(setup) if !setup.fits_to_page => setup
+            .print_percentage
+            .map_or(printable_width_pt, |percent| {
+                printable_width_pt * 100.0 / f64::from(percent)
+            }),
+        _ => printable_width_pt,
+    }
+}
+
+/// [`collapse_threshold_pt`] for a sheet's own paper, margins and print
+/// setup.
+fn sheet_collapse_threshold_pt(
+    sheet: &umya_spreadsheet::Worksheet,
+    uses_application_paper: bool,
+    declared_margins: Option<&margin_state::DeclaredPrintMargins>,
+    setup: Option<&fit_to_page::SheetPrintSetup>,
+    options: &ConvertOptions,
+) -> f64 {
+    let (size, _) = sheet_paper(
+        sheet,
+        uses_application_paper,
+        setup.is_some_and(|setup| setup.fits_to_page || setup.declines_printer_defaults),
+        declared_margins,
+        options,
+    );
+    let margins: Margins = sheet_print_margins(sheet, declared_margins);
+    collapse_threshold_pt(size.width - margins.left - margins.right, setup)
+}
+
+/// With `ConvertOptions::skip_empty_columns`, give the sheet's collapsible
+/// runs of empty columns zero width before anything is laid out against them
+/// (issue #2524). A sheet printing its headings keeps every column. A sheet
+/// holding only drawings collapses its declared columns the same way, so its
+/// drawings move with them.
+#[allow(clippy::too_many_arguments)]
+fn collapse_empty_columns(
+    ctx: &mut SheetContext,
+    sheet: &umya_spreadsheet::Worksheet,
+    options: &ConvertOptions,
+    prints_headings: bool,
+    printable_width_pt: f64,
+    charts: Option<&Vec<xlsx_drawing::RawChartAnchor>>,
+    images: Option<&Vec<xlsx_drawing::RawImageAnchor>>,
+    text_boxes: Option<&Vec<xlsx_drawing::RawTextBoxAnchor>>,
+    line_shapes: Option<&Vec<xlsx_drawing::RawLineAnchor>>,
+) {
+    if !options.skip_empty_columns || prints_headings {
+        return;
+    }
+    let of_geometry = |geometry: &xlsx_drawing::ImageAnchorGeometry| {
+        (
+            geometry.from_col,
+            geometry.from_col_off_emu,
+            geometry.to.map(|(col, col_off, _, _)| (col, col_off)),
+            geometry.ext_emu.map(|(cx, _)| cx),
+        )
+    };
+    let geometries = charts
+        .into_iter()
+        .flatten()
+        .filter_map(|chart| chart.geometry.as_ref().map(of_geometry))
+        .chain(images.into_iter().flatten().map(|image| {
+            (
+                image.from_col,
+                image.from_col_off_emu,
+                image.to.map(|(col, col_off, _, _)| (col, col_off)),
+                image.ext_emu.map(|(cx, _)| cx),
+            )
+        }))
+        .chain(
+            text_boxes
+                .into_iter()
+                .flatten()
+                .map(|text_box| of_geometry(&text_box.geometry)),
+        )
+        .chain(
+            line_shapes
+                .into_iter()
+                .flatten()
+                .map(|line| of_geometry(&line.geometry)),
+        );
+    let drawings = empty_columns::drawing_columns(geometries);
+    empty_columns::collapse_empty_column_runs(ctx, sheet, &drawings, printable_width_pt);
+}
+
 /// Convert a raw drawing anchor into a render-ready image: 1-indexed anchor
 /// row plus a size in points resolved against the sheet's column widths and
 /// row heights (twoCellAnchor) or the declared extent (oneCellAnchor).
@@ -685,17 +773,7 @@ fn anchored_image(
 ) -> crate::ir::SheetImage {
     const EMU_PER_PT: f64 = 12_700.0;
 
-    let column_width_at = |col_zero_based: u32| -> f64 {
-        let col: u32 = col_zero_based + 1;
-        if col >= ctx.col_start && col <= ctx.col_end {
-            ctx.column_widths
-                .get((col - ctx.col_start) as usize)
-                .copied()
-                .unwrap_or(0.0)
-        } else {
-            ctx.default_column_width_pt
-        }
-    };
+    let column_width_at = |col_zero_based: u32| -> f64 { ctx.column_width_pt(col_zero_based + 1) };
     // Excel prints a drawing against the same grid it prints the cells
     // against, so an anchor spans printed tracks rather than the heights the
     // worksheet holds. The two agree wherever a workbook's grid does not
@@ -709,15 +787,8 @@ fn anchored_image(
     // native-pinned center (issue #1577's test) only when this sum stays on
     // the un-rounded row 1 track, so `false` here keeps drawing anchors off
     // that round-up (see `native_excel_pdf_row_height`'s doc comment).
-    let row_height_at = |row_zero_based: u32| -> f64 {
-        xlsx_cells::printed_grid_row_height_pt(
-            sheet,
-            row_zero_based + 1,
-            ctx.normal_font.as_ref(),
-            Some(&ctx.row_boundary_points),
-            false,
-        )
-    };
+    let row_height_at =
+        |row_zero_based: u32| -> f64 { ctx.printed_row_track_pt(sheet, row_zero_based + 1, false) };
 
     let (width, height): (f64, f64) =
         if let Some((to_col, to_col_off, to_row, to_row_off)) = anchor.to {
@@ -794,6 +865,7 @@ fn empty_sheet_context(
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     row_boundary_points: Option<&row_boundaries::RowBoundaryPoints>,
     has_sheet_format_properties: bool,
+    hidden: HiddenTracks,
 ) -> SheetContext {
     let unit_pt: f64 = resolve_column_unit_pt(sheet, normal_font);
     let default_width_pt: f64 = default_column_width_pt(
@@ -826,6 +898,9 @@ fn empty_sheet_context(
     };
     let column_widths: Vec<f64> = (col_start..=col_end)
         .map(|col| {
+            if hidden.columns.contains(&col) {
+                return 0.0;
+            }
             sheet
                 .get_column_dimension_by_number(&col)
                 .map(|column| column_width_to_pt(*column.get_width(), unit_pt))
@@ -852,6 +927,7 @@ fn empty_sheet_context(
         cell_indents: std::collections::HashMap::new(),
         row_boundary_points: row_boundary_points.cloned().unwrap_or_default(),
         indent_unit_pt: resolve_indent_unit_pt(normal_font),
+        hidden,
     }
 }
 
@@ -1153,6 +1229,16 @@ impl XlsxParser {
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
+        if options.skip_empty_pages && !options.drops_blank_sheet_pages() {
+            warnings.push(ConvertWarning::PartialElement {
+                format: "XLSX".to_string(),
+                element: "skip_empty_pages".to_string(),
+                detail: "blank pages are kept in a tagged PDF (--tagged, --pdf-ua, or an \
+                         accessible --pdf-a level: a-1a, a-2a, a-3a): leaving them out would \
+                         break the tagged table structure"
+                    .to_string(),
+            });
+        }
 
         let mut chart_map = extract_charts_with_anchors(data);
         let mut image_map = extract_images_with_anchors(data, &mut warnings);
@@ -1185,7 +1271,12 @@ impl XlsxParser {
                 continue;
             }
 
-            let Some((ctx, row_start, row_end)) = prepare_sheet_context(
+            let hidden = HiddenTracks::of(
+                sheet,
+                options.include_hidden_rows,
+                options.include_hidden_columns,
+            );
+            let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
                 normal_font.as_ref(),
                 cond_fmt_hints.get(sheet.get_name()),
@@ -1204,6 +1295,7 @@ impl XlsxParser {
                     &text_box_map,
                     &line_shape_map,
                 ),
+                hidden.clone(),
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
@@ -1217,13 +1309,35 @@ impl XlsxParser {
                     || raw_line_shapes.is_some()
                     || raw_charts.is_some()
                 {
-                    let stub_ctx = empty_sheet_context(
+                    let mut stub_ctx = empty_sheet_context(
                         sheet,
                         normal_font.as_ref(),
                         Some(book.get_theme()),
                         row_boundary_points.get(sheet.get_name()),
                         !format_properties_less_sheets.contains(sheet.get_name()),
+                        hidden,
                     );
+                    if options.skip_empty_columns {
+                        collapse_empty_columns(
+                            &mut stub_ctx,
+                            sheet,
+                            options,
+                            print_options_by_sheet
+                                .get(sheet.get_name())
+                                .is_some_and(|print| print.prints_headings),
+                            sheet_collapse_threshold_pt(
+                                sheet,
+                                pristine_paper_sheets.contains(sheet.get_name()),
+                                declared_print_margins.get(sheet.get_name()),
+                                print_setups.get(sheet.get_name()),
+                                options,
+                            ),
+                            raw_charts.as_ref(),
+                            raw_images.as_ref(),
+                            raw_text_boxes.as_ref(),
+                            raw_line_shapes.as_ref(),
+                        );
+                    }
                     let images: Vec<crate::ir::SheetImage> = raw_images
                         .unwrap_or_default()
                         .into_iter()
@@ -1262,22 +1376,26 @@ impl XlsxParser {
                             metadata: metadata.clone(),
                             // Drawings past the printable width split into
                             // page-columns as Excel prints them (issue #713).
-                            pages: xlsx_pagination::split_drawing_only_page(SheetPage {
-                                name: sheet_name,
-                                size: sheet_size,
-                                margins: sheet_print_margins(
-                                    sheet,
-                                    declared_print_margins.get(sheet.get_name()),
-                                ),
-                                table: Table::default(),
-                                header: None,
-                                footer: None,
-                                charts,
-                                images,
-                                text_boxes,
-                                shapes,
-                                paper_map,
-                            })
+                            pages: xlsx_pagination::split_drawing_only_page(
+                                SheetPage {
+                                    name: sheet_name,
+                                    size: sheet_size,
+                                    margins: sheet_print_margins(
+                                        sheet,
+                                        declared_print_margins.get(sheet.get_name()),
+                                    ),
+                                    table: Table::default(),
+                                    header: None,
+                                    footer: None,
+                                    charts,
+                                    images,
+                                    text_boxes,
+                                    shapes,
+                                    paper_map,
+                                },
+                                options.page_column_cap(),
+                            )
+                            .into_pages(&mut warnings)
                             .into_iter()
                             .map(Page::Sheet)
                             .collect(),
@@ -1287,6 +1405,28 @@ impl XlsxParser {
                 }
                 continue;
             };
+
+            if options.skip_empty_columns {
+                collapse_empty_columns(
+                    &mut ctx,
+                    sheet,
+                    options,
+                    print_options_by_sheet
+                        .get(sheet.get_name())
+                        .is_some_and(|print| print.prints_headings),
+                    sheet_collapse_threshold_pt(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        declared_print_margins.get(sheet.get_name()),
+                        print_setups.get(sheet.get_name()),
+                        options,
+                    ),
+                    chart_map.get(sheet.get_name()),
+                    image_map.get(sheet.get_name()),
+                    text_box_map.get(sheet.get_name()),
+                    line_shape_map.get(sheet.get_name()),
+                );
+            }
 
             let sheet_name = sheet.get_name().to_string();
             let sheet_print_options: print_options::SheetPrintOptions = print_options_by_sheet
@@ -1487,7 +1627,9 @@ impl XlsxParser {
                         title_columns,
                         fit,
                         header_footer_scales_with_doc,
+                        options.page_column_cap(),
                     )
+                    .into_pages(&mut warnings)
                     .into_iter()
                     .map(Page::Sheet)
                     .collect(),
@@ -1559,6 +1701,16 @@ impl Parser for XlsxParser {
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
+        if options.skip_empty_pages && !options.drops_blank_sheet_pages() {
+            warnings.push(ConvertWarning::PartialElement {
+                format: "XLSX".to_string(),
+                element: "skip_empty_pages".to_string(),
+                detail: "blank pages are kept in a tagged PDF (--tagged, --pdf-ua, or an \
+                         accessible --pdf-a level: a-1a, a-2a, a-3a): leaving them out would \
+                         break the tagged table structure"
+                    .to_string(),
+            });
+        }
 
         // Extract charts with anchor positions per sheet
         let mut chart_map = extract_charts_with_anchors(data);
@@ -1589,7 +1741,12 @@ impl Parser for XlsxParser {
                 continue;
             }
 
-            let Some((ctx, row_start, row_end)) = prepare_sheet_context(
+            let hidden = HiddenTracks::of(
+                sheet,
+                options.include_hidden_rows,
+                options.include_hidden_columns,
+            );
+            let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
                 normal_font.as_ref(),
                 cond_fmt_hints.get(sheet.get_name()),
@@ -1608,6 +1765,7 @@ impl Parser for XlsxParser {
                     &text_box_map,
                     &line_shape_map,
                 ),
+                hidden.clone(),
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
@@ -1621,13 +1779,35 @@ impl Parser for XlsxParser {
                     || raw_line_shapes.is_some()
                     || raw_charts.is_some()
                 {
-                    let stub_ctx = empty_sheet_context(
+                    let mut stub_ctx = empty_sheet_context(
                         sheet,
                         normal_font.as_ref(),
                         Some(book.get_theme()),
                         row_boundary_points.get(sheet.get_name()),
                         !format_properties_less_sheets.contains(sheet.get_name()),
+                        hidden,
                     );
+                    if options.skip_empty_columns {
+                        collapse_empty_columns(
+                            &mut stub_ctx,
+                            sheet,
+                            options,
+                            print_options_by_sheet
+                                .get(sheet.get_name())
+                                .is_some_and(|print| print.prints_headings),
+                            sheet_collapse_threshold_pt(
+                                sheet,
+                                pristine_paper_sheets.contains(sheet.get_name()),
+                                declared_print_margins.get(sheet.get_name()),
+                                print_setups.get(sheet.get_name()),
+                                options,
+                            ),
+                            raw_charts.as_ref(),
+                            raw_images.as_ref(),
+                            raw_text_boxes.as_ref(),
+                            raw_line_shapes.as_ref(),
+                        );
+                    }
                     let images: Vec<crate::ir::SheetImage> = raw_images
                         .unwrap_or_default()
                         .into_iter()
@@ -1665,22 +1845,26 @@ impl Parser for XlsxParser {
                         // Drawings past the printable width split into
                         // page-columns as Excel prints them (issue #713).
                         pages.extend(
-                            xlsx_pagination::split_drawing_only_page(SheetPage {
-                                name: sheet_name,
-                                size: sheet_size,
-                                margins: sheet_print_margins(
-                                    sheet,
-                                    declared_print_margins.get(sheet.get_name()),
-                                ),
-                                table: Table::default(),
-                                header: None,
-                                footer: None,
-                                charts,
-                                images,
-                                text_boxes,
-                                shapes,
-                                paper_map,
-                            })
+                            xlsx_pagination::split_drawing_only_page(
+                                SheetPage {
+                                    name: sheet_name,
+                                    size: sheet_size,
+                                    margins: sheet_print_margins(
+                                        sheet,
+                                        declared_print_margins.get(sheet.get_name()),
+                                    ),
+                                    table: Table::default(),
+                                    header: None,
+                                    footer: None,
+                                    charts,
+                                    images,
+                                    text_boxes,
+                                    shapes,
+                                    paper_map,
+                                },
+                                options.page_column_cap(),
+                            )
+                            .into_pages(&mut warnings)
                             .into_iter()
                             .map(Page::Sheet),
                         );
@@ -1688,6 +1872,28 @@ impl Parser for XlsxParser {
                 }
                 continue;
             };
+
+            if options.skip_empty_columns {
+                collapse_empty_columns(
+                    &mut ctx,
+                    sheet,
+                    options,
+                    print_options_by_sheet
+                        .get(sheet.get_name())
+                        .is_some_and(|print| print.prints_headings),
+                    sheet_collapse_threshold_pt(
+                        sheet,
+                        pristine_paper_sheets.contains(sheet.get_name()),
+                        declared_print_margins.get(sheet.get_name()),
+                        print_setups.get(sheet.get_name()),
+                        options,
+                    ),
+                    chart_map.get(sheet.get_name()),
+                    image_map.get(sheet.get_name()),
+                    text_box_map.get(sheet.get_name()),
+                    line_shape_map.get(sheet.get_name()),
+                );
+            }
 
             let rows = build_rows_for_range(sheet, &ctx, row_start, row_end);
 
@@ -1857,7 +2063,9 @@ impl Parser for XlsxParser {
                         title_columns,
                         fit,
                         header_footer_scales_with_doc,
+                        options.page_column_cap(),
                     )
+                    .into_pages(&mut warnings)
                     .into_iter()
                     .map(Page::Sheet),
                 );
@@ -1886,6 +2094,16 @@ impl Parser for XlsxParser {
                 // Push remaining rows as the last segment
                 if !current_segment.is_empty() {
                     segments.push((current_segment_start, current_segment));
+                }
+                // Excel ends the sheet at its last shown row, so trailing
+                // segments left out whole print no page. One with a manual
+                // break after it still prints, as a blank page (Excel for Mac
+                // 16.118 exports, rows hidden by hand or by a filter).
+                let segment_shows = |(start, rows): &(u32, Vec<TableRow>)| {
+                    (*start..*start + rows.len() as u32).any(|row| !ctx.hidden.rows.contains(&row))
+                };
+                while segments.len() > 1 && !segments.last().is_some_and(segment_shows) {
+                    segments.pop();
                 }
 
                 // For page-break segments, attach all charts to the first segment
@@ -2001,7 +2219,9 @@ impl Parser for XlsxParser {
                             title_columns,
                             fit,
                             header_footer_scales_with_doc,
+                            options.page_column_cap(),
                         )
+                        .into_pages(&mut warnings)
                         .into_iter()
                         .map(Page::Sheet),
                     );

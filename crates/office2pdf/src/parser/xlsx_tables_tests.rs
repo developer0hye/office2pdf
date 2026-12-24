@@ -177,6 +177,18 @@ fn stripes_stay_inside_the_tables_columns() {
     assert!(stripes.fill_at(9, 5).is_none(), "column I is outside");
 }
 
+/// A table paints only where a column and a row of its range both show.
+#[test]
+fn a_table_paints_nothing_when_its_columns_or_rows_are_all_hidden() {
+    // The probe table spans G1:I4.
+    let style = parse_table_part(&probe_table("TableStyleMedium2"), &palette()).unwrap();
+
+    assert!(style.paints_where(|_| true, |_| true));
+    assert!(style.paints_where(|col| col == 9, |row| row == 4));
+    assert!(!style.paints_where(|col| !(7..=9).contains(&col), |_| true));
+    assert!(!style.paints_where(|_| true, |row| row > 4));
+}
+
 #[test]
 fn a_table_that_asks_for_no_row_stripes_keeps_the_rest_of_its_style() {
     // `showRowStripes` scopes the banding alone, so a Medium2 table with it
