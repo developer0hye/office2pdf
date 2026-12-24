@@ -2563,9 +2563,11 @@ fn test_rich_text_spill_keeps_the_columns_its_large_run_reaches() {
         at_cell_size + 2 < at_run_size,
         "{at_cell_size} columns at 11pt, {at_run_size} at 48pt"
     );
-    // The small run before it can add one more column.
+    // The small run adds a little width, and the 11pt cell around the rich text
+    // has less padding than a 48pt cell. Either can move the end of the text
+    // over one column edge, depending on the face.
     assert!(
-        (at_run_size..=at_run_size + 1).contains(&rich),
+        rich.abs_diff(at_run_size) <= 1,
         "{rich} columns for the rich text, {at_run_size} for plain 48pt"
     );
 }
