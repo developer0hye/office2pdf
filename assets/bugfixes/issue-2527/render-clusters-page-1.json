@@ -1,0 +1,4023 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 89.856,
+      "bbox_pt": {
+        "height": 35.52,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c5126ab672e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 88.128,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 18.48,
+        "x": 143.28,
+        "y": 59.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-aace0e5145a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 86.2848,
+      "bbox_pt": {
+        "height": 35.52,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-9fae547278ed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 66.4704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 20.4,
+        "x": 215.04,
+        "y": 58.8
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-38395d5ac75d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 50.976,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 85.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-6c4d62ea68b3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.8032,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 477.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5953e16f53c4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.5936,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b760e1f1fa64",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.7296,
+      "bbox_pt": {
+        "height": 21.12,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-2a94f0c9574d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.4416,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 407.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-0dd3b927bc89",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.2112,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 71.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f4fb5090fe4d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.2112,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 463.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ce5658668907",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.5776,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 304.56
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-cb338b14c0fd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.3472,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 377.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-89b85d2ae800",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.0592,
+      "bbox_pt": {
+        "height": 12.24,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 198.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dc79a1e024a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 12.24,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 318.96
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-19bee3bd5b0a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 333.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c09166e705f7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.7712,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 348.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b2f2c7dc6644",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.7712,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 362.64
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ddf10e874708",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.7136,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 391.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-53e7b859c7e9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.4256,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-fcb78c65b2d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.368,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 421.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-849a3f784776",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.1952,
+      "bbox_pt": {
+        "height": 21.12,
+        "width": 4.8,
+        "x": 82.08,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ccc050f0d4a1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 10.56,
+        "x": 137.04,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5d1dc1ac1896",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c4de9fdf71ab",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.8912,
+      "bbox_pt": {
+        "height": 11.28,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-55ebf75a53ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.8336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 199.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b1104228a057",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 185.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-79f4e6d40776",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.7184,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3a4985b7957f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.488,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 478.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-2b98b1ab012a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.2,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 86.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-27ab3b0e0f6d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.1424,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 128.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5a0da1cdea7f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.6816,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 464.16
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-56814595cea0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.6816,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 72.24
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a5e6fb4a76e2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.6816,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 142.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e908da28d6e4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 171.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e297fe1e6418",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.5088,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 114.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-985b57a31171",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.5088,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ed5fd1ab4a3d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.1056,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 420.72
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-4cd4879064aa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.8752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 306.96
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-825bb65f59bd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.5872,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-74498a699f1e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.184,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 8.88,
+        "x": 148.32,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-fd9ee9c8fcce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.184,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 10.32,
+        "x": 137.28,
+        "y": 435.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-085ddaf06f24",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.1264,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 157.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-99c5ee57abbc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0688,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 321.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b8c292955d4f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.5136,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-594e68cc3d25",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.7648,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a638f5448aa8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.592,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 8.64,
+        "x": 148.56,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-8f54c51b1ad1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.592,
+      "bbox_pt": {
+        "height": 12.24,
+        "width": 8.64,
+        "x": 148.32,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-50b61a73b26c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.1312,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 129.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-639dd07f3348",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 8.64,
+        "x": 148.32,
+        "y": 213.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dd764f49d2bf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.9008,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 8.64,
+        "x": 148.56,
+        "y": 435.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-189eb9002390",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3824,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 350.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-229e06afee9a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 85.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-97a36ec2a738",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.0576,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5f209f543041",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.0,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 365.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a05f27cb0c98",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.5392,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 305.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3805b3520c0d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.3664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-0d963ae8cb92",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0784,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 183.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-08985f62cd2b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.9056,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 155.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dff3f4d642de",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.9056,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 290.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3eb3003b8d25",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.9056,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.28,
+        "x": 87.6,
+        "y": 305.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bea8829da315",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bf9158e0d2fb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7328,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-881a646f28c9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3872,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.04,
+        "x": 82.08,
+        "y": 290.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-46f43cfcc82c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 183.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-142a585090f7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f807cd6510c6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.272,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 169.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-89806d091904",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.2144,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-91d4f76710bc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 290.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-0e679c183321",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0416,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 290.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ebedccc1b3f2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.984,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.04,
+        "x": 82.08,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-737ecd8bc124",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 155.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7640b5e8812a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8112,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-effea0498bee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8112,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 261.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-26233e94d7a9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.696,
+      "bbox_pt": {
+        "height": 14.16,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-16a8993c0781",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.3504,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 261.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-cc3a3efdfb72",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.2352,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 261.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bbde8e610869",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.2352,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c71f407c724c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.12,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dee85f00623e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.12,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 477.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dfd9ed70da98",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.0048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 479.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-4c45c4be44ee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 169.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b9bd9d7af845",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4288,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 319.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bb67c669897f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.3136,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 348.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-db8f8f105143",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-fb9d58adf2c1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.1408,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 363.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-12520c699d08",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.9104,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 183.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-114b7acc2b79",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7376,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f6ebf3c7abae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.7376,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 363.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b7f21b8c7628",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.68,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-d65142aef40b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.68,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 379.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7907f3537c06",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5072,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-1b235d1d3eac",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.4496,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 363.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e8b1d59d72c6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.392,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-07a5eb928001",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.392,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-8c5a77d71f93",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.1616,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-62faab8bd8d2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.1616,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bc1aed7cf9bb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.0464,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 155.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e153aff5507e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.9888,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 348.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c7319ccfd59b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.9312,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 82.08,
+        "y": 169.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-9af68cd1e364",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.816,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 463.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b1b979b82392",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 8.64,
+        "x": 206.4,
+        "y": 57.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5b98e8e56ab3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.5856,
+      "bbox_pt": {
+        "height": 14.16,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-48ace9ae1264",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.528,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-830f565b51bb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.3552,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c1c84d881ea9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.2976,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.04,
+        "x": 81.84,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-abae4a218044",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.24,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f749a0dc7eab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 363.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-849889f46a8a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.0672,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 137.52,
+        "y": 57.84
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-13d4f93100ca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 477.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b7744bc36545",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.8368,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-cbf0a06c3e76",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.8368,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 234.24
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ad5a448c7438",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7792,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 199.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7dead50291b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7792,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.04,
+        "x": 82.08,
+        "y": 334.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-470d664577b0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7792,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.04,
+        "x": 81.84,
+        "y": 377.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-704be8cefb99",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 406.56
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-39e0b8ffadce",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.6064,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 4.8,
+        "x": 82.08,
+        "y": 183.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-9efbe50bf92c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.6064,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f7243d7526b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.5488,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 183.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-56db00d7c98e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.5488,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 185.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3e4c2a034d0e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-75f2c4c85e92",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 435.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-1acaed217bd7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-57abcd857be3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 406.56
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a1f286ec36e3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.1456,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3c48b82b4f79",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.1456,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.04,
+        "x": 76.32,
+        "y": 406.56
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-37e0bc4169ea",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.088,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b585594ca47d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 348.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-409f931cdc77",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.9728,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 348.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-990c7dcdf9e8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.9728,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-43333b49b6fe",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8576,
+      "bbox_pt": {
+        "height": 12.72,
+        "width": 8.4,
+        "x": 148.56,
+        "y": 241.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-68735b2559a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 319.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-352d2a46d186",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.6272,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 99.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7303155ad8c2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.6272,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 350.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-2f608992443f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 4.8,
+        "x": 252.48,
+        "y": 406.56
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-0e6f02ade3a9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5ffded020a37",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-25fb2eb251b9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.512,
+      "bbox_pt": {
+        "height": 12.24,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 248.88
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c735a8a8928f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.512,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 305.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e43657859159",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.4544,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 463.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f4c054319fbb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3968,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 252.48,
+        "y": 477.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-1b3322e34637",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-9f54132f7186",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.2816,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 4.8,
+        "x": 82.08,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5fa5b5aec8ba",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1664,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7028abf2ad52",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1664,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-08247e7931e1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1664,
+      "bbox_pt": {
+        "height": 11.28,
+        "width": 4.8,
+        "x": 82.08,
+        "y": 155.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-76c812a8321e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.936,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 4.8,
+        "x": 82.08,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b0e42e284478",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 129.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7f6c6a1ac3ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.7632,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.04,
+        "x": 82.08,
+        "y": 305.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e7fc5a08de80",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.7056,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 169.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-8f3a684f085e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.7056,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-50f82075d599",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.5904,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 321.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-2cfb32de6bb4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.5328,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.04,
+        "x": 87.84,
+        "y": 169.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-76e0ea5f3d3c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.5328,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 99.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f7937798c82b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.5328,
+      "bbox_pt": {
+        "height": 11.28,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 277.92
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b9c70b5a0705",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a6ef8147be9c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.36,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 421.2
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ea9df023bb23",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.36,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 157.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-fdce36c7674d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.36,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3a796652f3fb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.3024,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c7bef5ddfd61",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.3024,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f554443ec258",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 306.96
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ac94a6febb59",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e34d7ca25d3f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1296,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 155.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-d3dae20988da",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.072,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-70e16bccd89e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.0144,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 319.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a6a2bc8337e6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.0144,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 377.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-227780876462",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.0144,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 171.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b8ffeed7a48d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.8992,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 199.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5fdec36fc3c4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.8416,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 185.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-997b85a42233",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.6688,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 85.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-d451f724c254",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.6112,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bcf640b9c04a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.6112,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-acb0ab8ba30c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.5536,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 408.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-bc9da345a123",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.28,
+        "x": 76.08,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-82e7a3d70338",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 321.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-0003f3cc9a5d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.4384,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 408.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c4a6a5d34c94",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.4384,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 263.28
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-6342c16ee3b9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.3808,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 99.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b50c34a52853",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.208,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 5.28,
+        "x": 87.6,
+        "y": 377.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e42c5f69ca87",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.1504,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 171.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3ace1cea48aa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.1504,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.28,
+        "x": 87.6,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-4fff40a2e241",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0928,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 465.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-8b65c134ed32",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0928,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 73.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-900068a8ad22",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 306.96
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-db6e54125a79",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8624,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 365.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-70359537d839",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8624,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 73.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dba41226a869",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8624,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 479.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7c1fd196e85b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8624,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 465.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f2319c6abbd0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.6896,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 157.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-7d6601e97275",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.6896,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 5.04,
+        "x": 87.84,
+        "y": 99.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-d00b321e5d33",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.4592,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.04,
+        "x": 81.84,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ae2627dab45f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.4592,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.04,
+        "x": 257.76,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-706ef780521b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c2a0a1ddc93d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1712,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 306.96
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e2792be72894",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.056,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 129.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b13ffedce618",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.9984,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 435.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-61c786e3adda",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.9984,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 365.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c18532674085",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.768,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 321.36
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3028d445f565",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.5952,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 4.56,
+        "x": 82.32,
+        "y": 477.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-32f660bc9a55",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.5952,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-45b643b9d813",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.5952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 406.56
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-37c974d1862b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.48,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-266960bf7d30",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.3648,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.52,
+        "x": 87.6,
+        "y": 421.2
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-8d45ec02bbfd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.0768,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 350.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5c6ae6632839",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.904,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5673756a4ff9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7888,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 142.32,
+        "y": 379.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-de1b71a12283",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.328,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-2c01facb963e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 451.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-d47d47d0fff6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 59.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3426dcc874f1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.0976,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 423.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-e5f2233cbeca",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8672,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-5429888603a3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.56,
+        "x": 252.48,
+        "y": 463.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-6ebfaf4edc87",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5216,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.04,
+        "x": 82.08,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-473fe8e13a80",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5216,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 350.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-09f380f72223",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5216,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 379.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-0c48cfd7036e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 81.84,
+        "y": 71.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-95652dbccbf6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 365.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-6eb94ef80dbc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.52,
+        "y": 213.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f6c2c764a5fe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.52,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c9f2f6304b7f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.52,
+        "y": 255.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-cc79b4794bc1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.52,
+        "y": 241.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-edff452525ba",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.52,
+        "y": 269.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3f213c582b9a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.52,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ebd0894dbeee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.28,
+        "y": 234.24
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c6c412bbe043",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.28,
+        "y": 263.28
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ff489a39df88",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.28,
+        "y": 248.88
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-747485c84ad8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.28,
+        "y": 495.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-527ce8ae2d30",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.28,
+        "y": 219.84
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-df18b987bb13",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.52,
+        "width": 7.44,
+        "x": 65.28,
+        "y": 277.92
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-b8ce396d6fa9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.7152,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 451.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-cd38d9b0b413",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.7152,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 59.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-99e3e654232e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.68,
+        "x": 65.28,
+        "y": 423.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-52a4fa84b17d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.7936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 379.44
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-a7ef1cf4ee10",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 59.76,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ea93cacb2c0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 159.84
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-d3bcd3af555e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 246.48,
+        "y": 363.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-997208cb9250",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 246.48,
+        "y": 377.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3e249ce09a11",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 87.12
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c43e1cc4c053",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 377.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-ea26bae8448d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 246.48,
+        "y": 348.48
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-3ac42ac95055",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 232.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-47ca65b552d2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.3904,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 252.24,
+        "y": 305.04
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-1ae0c0c9f801",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 264.0,
+        "y": 365.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f0b07f598982",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 264.0,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-9e7519d099f3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 264.0,
+        "y": 85.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-dc98051cce79",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.04,
+        "x": 132.48,
+        "y": 58.32
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-c256240df98c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 264.0,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f0d09077df98",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 264.0,
+        "y": 155.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-f173db7db4be",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 264.0,
+        "y": 435.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "The same glyphs offset by the Windows Excel metrics: column A prints 5.2pt wider (so Region and Amount sit 5.2pt and 11.2-12.0pt right of Excel's) and the default row pitch is 14.00pt against Excel's 14.52pt (0.52pt a row, 16.1pt by the last row). The visible rows' pitch is the same 14.00pt before this change."
+      },
+      "id": "p1-cfbca5a9b9f8",
+      "region": "center"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 250,
+    "duplicate": 0,
+    "total": 250,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

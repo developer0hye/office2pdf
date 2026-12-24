@@ -616,3 +616,25 @@ fn test_cli_pdf_a_flag_rejects_an_unknown_level() {
     let result = Cli::try_parse_from(["office2pdf", "--pdf-a=a-9z", "report.docx"]);
     assert!(result.is_err());
 }
+
+#[test]
+fn test_cli_hidden_track_flags_default_off() {
+    let cli = Cli::try_parse_from(["office2pdf", "filtered.xlsx"]).unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert!(!options.include_hidden_rows);
+    assert!(!options.include_hidden_columns);
+}
+
+#[test]
+fn test_cli_hidden_track_flags_set_options() {
+    let cli = Cli::try_parse_from([
+        "office2pdf",
+        "--include-hidden-rows",
+        "--include-hidden-columns",
+        "filtered.xlsx",
+    ])
+    .unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert!(options.include_hidden_rows);
+    assert!(options.include_hidden_columns);
+}

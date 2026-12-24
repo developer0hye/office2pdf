@@ -100,6 +100,16 @@ struct Cli {
     #[arg(long)]
     skip_empty_columns: bool,
 
+    /// Print XLSX rows the workbook hides, AutoFilter-hidden rows among them;
+    /// default: omitted, as Excel and LibreOffice print
+    #[arg(long)]
+    include_hidden_rows: bool,
+
+    /// Print XLSX columns the workbook hides; default: omitted, as Excel and
+    /// LibreOffice print
+    #[arg(long)]
+    include_hidden_columns: bool,
+
     /// PPTX slide range by original one-based source position (e.g. "1-5" or "3").
     /// Hidden slides stay omitted unless --include-hidden-slides is set.
     #[arg(long)]
@@ -352,6 +362,8 @@ fn build_convert_options(
         xlsx_ui_script: cli.xlsx_ui_script.unwrap_or_default(),
         slide_range,
         include_hidden_slides: cli.include_hidden_slides,
+        include_hidden_rows: cli.include_hidden_rows,
+        include_hidden_columns: cli.include_hidden_columns,
         pdf_standard,
         paper_size,
         font_paths: cli.font_path.clone(),

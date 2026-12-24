@@ -318,15 +318,7 @@ fn printed_sheet_height_pt(
     ctx: &SheetContext,
 ) -> f64 {
     (row_start..=row_end)
-        .map(|row| {
-            xlsx_cells::printed_grid_row_height_pt(
-                sheet,
-                row,
-                ctx.normal_font.as_ref(),
-                Some(&ctx.row_boundary_points),
-                false,
-            )
-        })
+        .map(|row| ctx.printed_row_track_pt(sheet, row, false))
         .sum()
 }
 
@@ -582,17 +574,7 @@ fn anchored_image(
 ) -> crate::ir::SheetImage {
     const EMU_PER_PT: f64 = 12_700.0;
 
-    let column_width_at = |col_zero_based: u32| -> f64 {
-        let col: u32 = col_zero_based + 1;
-        if col >= ctx.col_start && col <= ctx.col_end {
-            ctx.column_widths
-                .get((col - ctx.col_start) as usize)
-                .copied()
-                .unwrap_or(0.0)
-        } else {
-            ctx.default_column_width_pt
-        }
-    };
+    let column_width_at = |col_zero_based: u32| -> f64 { ctx.column_width_pt(col_zero_based + 1) };
     // Excel prints a drawing against the same grid it prints the cells
     // against, so an anchor spans printed tracks rather than the heights the
     // worksheet holds. The two agree wherever a workbook's grid does not
@@ -606,15 +588,8 @@ fn anchored_image(
     // native-pinned center (issue #1577's test) only when this sum stays on
     // the un-rounded row 1 track, so `false` here keeps drawing anchors off
     // that round-up (see `native_excel_pdf_row_height`'s doc comment).
-    let row_height_at = |row_zero_based: u32| -> f64 {
-        xlsx_cells::printed_grid_row_height_pt(
-            sheet,
-            row_zero_based + 1,
-            ctx.normal_font.as_ref(),
-            Some(&ctx.row_boundary_points),
-            false,
-        )
-    };
+    let row_height_at =
+        |row_zero_based: u32| -> f64 { ctx.printed_row_track_pt(sheet, row_zero_based + 1, false) };
 
     let (width, height): (f64, f64) =
         if let Some((to_col, to_col_off, to_row, to_row_off)) = anchor.to {
@@ -691,6 +666,7 @@ fn empty_sheet_context(
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     row_boundary_points: Option<&row_boundaries::RowBoundaryPoints>,
     has_sheet_format_properties: bool,
+    hidden: HiddenTracks,
 ) -> SheetContext {
     let unit_pt: f64 = resolve_column_unit_pt(sheet, normal_font);
     let default_width_pt: f64 = default_column_width_pt(
@@ -723,6 +699,9 @@ fn empty_sheet_context(
     };
     let column_widths: Vec<f64> = (col_start..=col_end)
         .map(|col| {
+            if hidden.columns.contains(&col) {
+                return 0.0;
+            }
             sheet
                 .get_column_dimension_by_number(&col)
                 .map(|column| column_width_to_pt(*column.get_width(), unit_pt))
@@ -749,6 +728,7 @@ fn empty_sheet_context(
         cell_indents: std::collections::HashMap::new(),
         row_boundary_points: row_boundary_points.cloned().unwrap_or_default(),
         indent_unit_pt: resolve_indent_unit_pt(normal_font),
+        hidden,
     }
 }
 
@@ -1091,6 +1071,11 @@ impl XlsxParser {
                 continue;
             }
 
+            let hidden = HiddenTracks::of(
+                sheet,
+                options.include_hidden_rows,
+                options.include_hidden_columns,
+            );
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
                 normal_font.as_ref(),
@@ -1110,6 +1095,7 @@ impl XlsxParser {
                     &text_box_map,
                     &line_shape_map,
                 ),
+                hidden.clone(),
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
@@ -1129,6 +1115,7 @@ impl XlsxParser {
                         Some(book.get_theme()),
                         row_boundary_points.get(sheet.get_name()),
                         !format_properties_less_sheets.contains(sheet.get_name()),
+                        hidden,
                     );
                     if options.skip_empty_columns {
                         collapse_empty_columns(
@@ -1533,6 +1520,11 @@ impl Parser for XlsxParser {
                 continue;
             }
 
+            let hidden = HiddenTracks::of(
+                sheet,
+                options.include_hidden_rows,
+                options.include_hidden_columns,
+            );
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
                 normal_font.as_ref(),
@@ -1552,6 +1544,7 @@ impl Parser for XlsxParser {
                     &text_box_map,
                     &line_shape_map,
                 ),
+                hidden.clone(),
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
@@ -1571,6 +1564,7 @@ impl Parser for XlsxParser {
                         Some(book.get_theme()),
                         row_boundary_points.get(sheet.get_name()),
                         !format_properties_less_sheets.contains(sheet.get_name()),
+                        hidden,
                     );
                     if options.skip_empty_columns {
                         collapse_empty_columns(
@@ -1860,6 +1854,16 @@ impl Parser for XlsxParser {
                 // Push remaining rows as the last segment
                 if !current_segment.is_empty() {
                     segments.push((current_segment_start, current_segment));
+                }
+                // Excel ends the sheet at its last shown row, so trailing
+                // segments left out whole print no page. One with a manual
+                // break after it still prints, as a blank page (Excel for Mac
+                // 16.118 exports, rows hidden by hand or by a filter).
+                let segment_shows = |(start, rows): &(u32, Vec<TableRow>)| {
+                    (*start..*start + rows.len() as u32).any(|row| !ctx.hidden.rows.contains(&row))
+                };
+                while segments.len() > 1 && !segments.last().is_some_and(segment_shows) {
+                    segments.pop();
                 }
 
                 // For page-break segments, attach all charts to the first segment

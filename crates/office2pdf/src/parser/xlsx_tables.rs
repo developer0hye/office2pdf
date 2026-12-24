@@ -56,6 +56,18 @@ impl TableStyleRange {
         self.paints_anything().then_some(self.end_row)
     }
 
+    /// Whether any cell the table style can visibly paint meets a column
+    /// `shows_column` accepts and a row `shows_row` accepts.
+    pub(super) fn paints_where(
+        &self,
+        shows_column: impl Fn(u32) -> bool,
+        shows_row: impl Fn(u32) -> bool,
+    ) -> bool {
+        self.paints_anything()
+            && (self.start_col..=self.end_col).any(shows_column)
+            && (self.start_row..=self.end_row).any(shows_row)
+    }
+
     fn paints_anything(&self) -> bool {
         self.body.is_some()
             || self.stripe.is_some()
