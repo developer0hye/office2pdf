@@ -64,6 +64,7 @@ class DependencyLockContractTest(unittest.TestCase):
         for relative_path in (
             ".github/workflows/ci.yml",
             ".github/workflows/release.yml",
+            "scripts/release/build-linux-gnu.sh",
         ):
             for line_number, line in enumerate(
                 (PROJECT_ROOT / relative_path).read_text().splitlines(), start=1
@@ -145,6 +146,47 @@ class ForkPublishWorkflowTest(unittest.TestCase):
         self.assertLess(validation, checkout, "validate the ref before checking it out")
         self.assertIn('cargo +stable publish -p "${PACKAGE}"', self.text)
         self.assertNotIn("--allow-dirty", self.text)
+
+
+class LinuxGnuReleaseTest(unittest.TestCase):
+    """The Linux GNU archives must start on systems older than the runner image.
+
+    A binary can need a glibc as new as the one it was linked against. The
+    x86_64 v0.12.1 binary was linked on ubuntu-latest (glibc 2.43) and did not
+    start on Debian 13 or RHEL (#2692).
+    """
+
+    SCRIPT = "scripts/release/build-linux-gnu.sh"
+
+    def setUp(self) -> None:
+        self.release = (PROJECT_ROOT / ".github/workflows/release.yml").read_text()
+
+    def step(self, name: str) -> str:
+        start = self.release.index(f"      - name: {name}\n")
+        end = self.release.find("\n      - name: ", start + 1)
+        return self.release[start:end]
+
+    def test_the_runner_never_links_a_gnu_target_itself(self) -> None:
+        targets = re.findall(r"target: (\S+-linux-gnu)$", self.release, re.MULTILINE)
+        self.assertEqual(
+            sorted(targets), ["aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]
+        )
+        self.assertIn(
+            "if: \"!endsWith(matrix.target, '-linux-gnu')\"", self.step("Build")
+        )
+        gnu = self.step("Build for old glibc")
+        self.assertIn("if: endsWith(matrix.target, '-linux-gnu')", gnu)
+        self.assertIn(f"run: {self.SCRIPT} ${{{{ matrix.target }}}}", gnu)
+
+    def test_the_build_container_is_pinned_and_offline(self) -> None:
+        script = (PROJECT_ROOT / self.SCRIPT).read_text()
+        self.assertRegex(script, r'base_image="\S+@sha256:[0-9a-f]{64}"')
+        for run in re.findall(r"^docker run .+$", script, re.MULTILINE):
+            self.assertIn("--network none", run)
+
+    def test_a_change_to_the_release_build_is_built_before_a_release(self) -> None:
+        workflow = (PROJECT_ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertIn(f"run: {self.SCRIPT} ${{{{ matrix.target }}}}", workflow)
 
 
 if __name__ == "__main__":

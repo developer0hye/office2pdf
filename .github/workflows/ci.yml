@@ -32,13 +32,15 @@ jobs:
     # A PR touching only `.md` files, `assets/` or `references/` skips the Rust
     # jobs (AGENTS.md, Testing). Pushes to main always build everything so each
     # merge commit gets a full run. A skipped job reports success, so nothing
-    # waits on a pending check.
+    # waits on a pending check. The Linux GNU release build is the exception:
+    # it runs only on a PR that changes its script or release.yml.
     name: Detect Rust-relevant changes
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
     outputs:
       rust: ${{ steps.filter.outputs.rust }}
+      linux-gnu-release: ${{ steps.filter.outputs.linux-gnu-release }}
     steps:
       - id: filter
         shell: bash
@@ -61,6 +63,10 @@ jobs:
           else
             echo "rust=false" >> "${GITHUB_OUTPUT}"
             echo "::notice::Only documentation or evidence changed; Rust jobs skipped"
+          fi
+          if grep -qE '^scripts/release/build-linux-gnu\.sh$|^\.github/workflows/release\.yml$' \
+            "${RUNNER_TEMP}/changed.txt"; then
+            echo "linux-gnu-release=true" >> "${GITHUB_OUTPUT}"
           fi
 
   publish-verification:
@@ -137,6 +143,30 @@ jobs:
         run: python3 -m unittest scripts.tests.test_dependency_lock_contract
       - name: Validate embedded font feature resolution
         run: python3 -m unittest scripts.tests.test_embedded_font_features
+
+  linux-gnu-release:
+    # release.yml runs only when a release is cut, so a PR that changes how the
+    # Linux GNU binaries are built builds them here first. The script checks
+    # the glibc they need and starts them on that glibc.
+    name: Linux GNU release build (${{ matrix.target }})
+    needs: changes
+    if: needs.changes.outputs.linux-gnu-release == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build for old glibc
+        run: scripts/release/build-linux-gnu.sh ${{ matrix.target }}
 
   business-golden-contract:
     name: Business Golden Contract
