@@ -112,14 +112,12 @@ fn columns_to_keep(
         {
             mark(&mut keep, col, col);
         }
-        if has_value {
-            if let Some(width) = cell_line_width_pt(cell, ctx, col, row) {
-                let own: f64 = index_of(col)
-                    .and_then(|index| ctx.column_widths.get(index).copied())
-                    .unwrap_or(ctx.default_column_width_pt);
-                if width > own {
-                    text_cells.push((col, width - own));
-                }
+        if has_value && let Some(width) = cell_line_width_pt(cell, ctx, col, row) {
+            let own: f64 = index_of(col)
+                .and_then(|index| ctx.column_widths.get(index).copied())
+                .unwrap_or(ctx.default_column_width_pt);
+            if width > own {
+                text_cells.push((col, width - own));
             }
         }
     }
