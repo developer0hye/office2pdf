@@ -4,9 +4,10 @@
 //! in the issue #2524 probe, Excel for Microsoft 365 on Windows printed a
 //! value in `A1` and another in `XFD1` (Letter, default widths) on 1,821
 //! pages, two of which carry ink, where LibreOffice 26.2 prints those two.
-//! `ConvertOptions::skip_empty_pages` drops the blank ones. A page is blank once laid out, so the decision is made
-//! on the compiled frames: a blank band of rows inside a page-column only
-//! becomes a blank page where Typst breaks the grid.
+//! `ConvertOptions::skip_empty_pages` drops the blank ones. A page is blank
+//! once laid out, so the decision is made on the compiled frames: a blank band
+//! of rows inside a page-column only becomes a blank page where Typst breaks
+//! the grid.
 //!
 //! Codegen marks the pages this pass may drop. With the option on, every
 //! sheet page carries a [`SHEET_PAGE_LABEL`] marker in its foreground, and

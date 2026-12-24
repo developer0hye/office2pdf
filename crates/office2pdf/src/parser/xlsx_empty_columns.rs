@@ -4,9 +4,9 @@
 //! another in `AZ1` print six pages, four of them blank. With
 //! `ConvertOptions::skip_empty_columns`, each run of columns that is empty on
 //! every row of the sheet and at least one printable width wide (at the
-//! sheet's declared print percentage) prints at zero width, so the far value lands next to the rest. Shorter gaps stay:
-//! they are part of the sheet's layout, not the blank space between two
-//! areas of it.
+//! sheet's declared print percentage) prints at zero width, so the far value
+//! lands next to the rest. Shorter gaps stay: they are part of the sheet's
+//! layout, not the blank space between two areas of it.
 //!
 //! The decision is made once per sheet, before rows, drawings and the
 //! streaming chunks are built, so every page of the sheet shares one grid.
@@ -17,7 +17,8 @@
 //! formula, fill, border, table-style paint, conditional fill, data bar, icon
 //! or sparkline, no merged range across it, no text spilling into it (taken
 //! either way, whatever the alignment, so the estimate can only keep columns),
-//! and no drawing over it. A drawing whose offset reaches past its anchor
+//! and no drawing over it. What hidden rows and columns hold does not print,
+//! so it does not count either. A drawing whose offset reaches past its anchor
 //! column (an `absoluteAnchor`) does not move with the columns, so nothing to
 //! its left collapses. A sheet printing its row and column headings keeps
 //! every column, so the printed column letters stay in sequence.
@@ -99,6 +100,10 @@ fn columns_to_keep(
     let mut text_cells: Vec<(u32, f64)> = Vec::new();
     for cell in sheet.get_cell_collection() {
         let col: u32 = *cell.get_coordinate().get_col_num();
+        let row: u32 = *cell.get_coordinate().get_row_num();
+        if ctx.leaves_out_cell(col, row) {
+            continue;
+        }
         let value = cell.get_cell_value();
         let has_value: bool = !value.get_raw_value().is_empty() || value.is_formula();
         if has_value
@@ -108,7 +113,6 @@ fn columns_to_keep(
             mark(&mut keep, col, col);
         }
         if has_value {
-            let row: u32 = *cell.get_coordinate().get_row_num();
             if let Some(width) = cell_line_width_pt(cell, ctx, col, row) {
                 let own: f64 = index_of(col)
                     .and_then(|index| ctx.column_widths.get(index).copied())
@@ -141,33 +145,37 @@ fn columns_to_keep(
     }
 
     for style in &ctx.table_styles {
-        if let Some((first, last)) = style.painted_col_range() {
+        if let Some((first, last)) = style.painted_col_range()
+            && style.paints_where(|_| true, |row| !ctx.hidden.rows.contains(&row))
+        {
             mark(&mut keep, first, last);
         }
     }
-    for (&(col, _), paint) in &ctx.cond_fmt_overrides {
-        if paint.background.is_some() || paint.data_bar.is_some() || paint.icon_text.is_some() {
+    for (&(col, row), paint) in &ctx.cond_fmt_overrides {
+        if !ctx.leaves_out_cell(col, row)
+            && (paint.background.is_some() || paint.data_bar.is_some() || paint.icon_text.is_some())
+        {
             mark(&mut keep, col, col);
         }
     }
-    for &(col, _) in ctx.sparklines.keys() {
-        mark(&mut keep, col, col);
+    for &(col, row) in ctx.sparklines.keys() {
+        if !ctx.leaves_out_cell(col, row) {
+            mark(&mut keep, col, col);
+        }
     }
     for range in sheet.get_merge_cells() {
-        if let (Some(first), Some(last)) = (
+        if let (Some(first), Some(last), Some(top)) = (
             range.get_coordinate_start_col(),
             range.get_coordinate_end_col(),
-        ) {
+            range.get_coordinate_start_row(),
+        ) && !ctx.leaves_out_cell(*first.get_num(), *top.get_num())
+        {
             mark(&mut keep, *first.get_num(), *last.get_num());
         }
     }
 
     // Column left edges in sheet points, for the drawings.
-    let width_at = |col_zero_based: u32| -> f64 {
-        index_of(col_zero_based + 1)
-            .and_then(|index| ctx.column_widths.get(index).copied())
-            .unwrap_or(ctx.default_column_width_pt)
-    };
+    let width_at = |col_zero_based: u32| -> f64 { ctx.column_width_pt(col_zero_based + 1) };
     for drawing in drawings {
         let from_off_pt: f64 = drawing.from_col_off_emu as f64 / EMU_PER_PT;
         let absolute: bool = from_off_pt > width_at(drawing.from_col);
@@ -188,6 +196,13 @@ fn columns_to_keep(
         let first: u32 = if absolute { 0 } else { drawing.from_col };
         // Anchor columns are zero-based; printed columns are 1-based.
         mark(&mut keep, first + 1, last_col + 1);
+    }
+
+    // A hidden column has no width to keep, and must not split a run.
+    for &col in &ctx.hidden.columns {
+        if let Some(index) = index_of(col) {
+            keep[index] = false;
+        }
     }
 
     keep

@@ -2400,6 +2400,51 @@ fn test_a_filled_cell_keeps_its_column_and_splits_the_run() {
     assert_eq!(printed, vec![0, 15, 51], "{widths:?}");
 }
 
+/// A hidden column or row prints nothing, so what it holds neither keeps its
+/// column nor splits an empty run around it (issue #2527).
+#[test]
+fn test_hidden_content_does_not_split_an_empty_run() {
+    let printed = |edit: fn(&mut umya_spreadsheet::Worksheet), options: &ConvertOptions| {
+        let (doc, _) = XlsxParser
+            .parse(&build_far_cell_xlsx(edit), options)
+            .unwrap();
+        let widths = printed_widths(&doc);
+        (0..widths.len())
+            .filter(|index| widths[*index] > 0.0)
+            .collect::<Vec<usize>>()
+    };
+    // The columns between A and D alone are narrower than a page.
+    let hidden_column = |sheet: &mut umya_spreadsheet::Worksheet| {
+        sheet
+            .get_cell_mut("D1")
+            .set_value("hidden, and long ".repeat(9));
+        sheet.get_column_dimension_mut("D").set_hidden(true);
+    };
+    let hidden_row = |sheet: &mut umya_spreadsheet::Worksheet| {
+        sheet
+            .get_cell_mut("D2")
+            .set_value("hidden, and long ".repeat(9));
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    };
+    let hidden_merge = |sheet: &mut umya_spreadsheet::Worksheet| {
+        sheet.add_merge_cells("D2:E2");
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    };
+    let skipping = skipping_empty_columns();
+    assert_eq!(printed(hidden_column, &skipping), [0, 51]);
+    assert_eq!(printed(hidden_row, &skipping), [0, 51]);
+    assert_eq!(printed(hidden_merge, &skipping), [0, 51]);
+
+    // Printed after all, it counts like any other text.
+    let including = ConvertOptions {
+        include_hidden_rows: true,
+        include_hidden_columns: true,
+        ..skipping_empty_columns()
+    };
+    assert!(printed(hidden_column, &including).contains(&3));
+    assert!(printed(hidden_row, &including).contains(&3));
+}
+
 #[test]
 fn test_text_spilling_into_a_run_keeps_the_columns_it_reaches() {
     let data = build_far_cell_xlsx(|sheet| {
