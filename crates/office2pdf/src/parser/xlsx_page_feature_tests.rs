@@ -2045,10 +2045,136 @@ fn test_long_text_in_a_hidden_column_does_not_widen_the_range() {
     assert_eq!(get_sheet_page(&doc, 0).table.column_widths.len(), 3);
 }
 
-/// Manual breaks before and after a group of hidden rows print no page for
-/// the group: a break per group, then a filter.
+/// Every column right of C hidden, the usual "hide the rest of the sheet":
+/// text overflowing C is clipped at C's own edge, as in Excel for Mac 16.118,
+/// and adds no column to the grid. (Excel also prints a blank second page.)
 #[test]
-fn test_a_page_break_segment_of_hidden_rows_prints_no_page() {
+fn test_overflow_into_a_hidden_rest_of_the_sheet_is_clipped() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_cell_mut("C1").set_value("long ".repeat(200));
+    });
+    let data = rewrite_part(&data, "xl/worksheets/sheet1.xml", |xml| {
+        xml.replace(
+            "<sheetData>",
+            "<cols><col min=\"4\" max=\"16384\" width=\"9.140625\" hidden=\"1\" \
+             customWidth=\"1\"/></cols><sheetData>",
+        )
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(doc.pages.len(), 1);
+    let widths = &page.table.column_widths;
+    assert_eq!(widths.len(), 3, "{} columns", widths.len());
+    assert_eq!(page.table.rows[0].cells[2].spill_width, Some(widths[2]));
+}
+
+/// Overflowing text runs past a hidden cell to the visible columns behind it,
+/// whether or not the hidden cell holds a value: Excel for Mac 16.118 prints
+/// both the same.
+#[test]
+fn test_overflow_runs_past_a_hidden_cell() {
+    let spill = |hidden_value: &str| -> (Option<f64>, Vec<f64>) {
+        let data = build_hidden_tracks_xlsx(|sheet| {
+            sheet.get_cell_mut("A1").set_value("long ".repeat(20));
+            sheet.get_cell_mut("B1").set_value(hidden_value);
+            sheet.get_cell_mut("C1").set_value("");
+            sheet.get_cell_mut("D1").set_value("stop");
+            sheet.get_column_dimension_mut("B").set_hidden(true);
+        });
+        let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let page = get_sheet_page(&doc, 0);
+        (
+            page.table.rows[0].cells[0].spill_width,
+            page.table.column_widths.clone(),
+        )
+    };
+    let (over_value, widths) = spill("hidden");
+    let (over_blank, _) = spill("");
+    assert_eq!(over_value, Some(widths[0] + widths[2]));
+    assert_eq!(over_blank, over_value);
+}
+
+/// Pages printed for a workbook of one shown sheet and one built by `edit`,
+/// parsed whole and streamed.
+fn pages_with_second_sheet(edit: impl FnOnce(&mut umya_spreadsheet::Worksheet)) -> (usize, usize) {
+    let mut book = umya_spreadsheet::new_file();
+    book.get_sheet_mut(&0)
+        .unwrap()
+        .get_cell_mut("A1")
+        .set_value("Shown");
+    edit(book.new_sheet("Second").unwrap());
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = cursor.into_inner();
+
+    let options = ConvertOptions::default();
+    let (batch, _) = XlsxParser.parse(&data, &options).unwrap();
+    let (chunks, _) = XlsxParser.parse_streaming(&data, &options, 10).unwrap();
+    (
+        batch.pages.len(),
+        chunks.iter().map(|chunk| chunk.pages.len()).sum(),
+    )
+}
+
+/// A sheet with every value in hidden rows, or in hidden columns, prints no
+/// page, even where blank rows or columns before them show: Excel leaves the
+/// sheet out of the export.
+#[test]
+fn test_a_sheet_hiding_all_it_holds_prints_no_page() {
+    for first_hidden in [1u32, 3] {
+        let hidden_rows = pages_with_second_sheet(|sheet| {
+            for row in first_hidden..first_hidden + 3 {
+                sheet.get_cell_mut((1, row)).set_value("secret");
+                sheet.get_row_dimension_mut(&row).set_hidden(true);
+            }
+        });
+        assert_eq!(hidden_rows, (1, 1), "rows from {first_hidden}");
+        let hidden_columns = pages_with_second_sheet(|sheet| {
+            for col in first_hidden..first_hidden + 3 {
+                sheet.get_cell_mut((col, 1)).set_value("secret");
+                sheet
+                    .get_column_dimension_by_number_mut(&col)
+                    .set_hidden(true);
+            }
+        });
+        assert_eq!(hidden_columns, (1, 1), "columns from {first_hidden}");
+    }
+}
+
+/// What keeps the page of a sheet whose values are all hidden: a merge that
+/// reaches a shown row, a shown formula with an empty result, or a print
+/// area. Excel prints the last two as blank pages.
+#[test]
+fn test_a_sheet_hiding_its_values_keeps_a_page_it_still_claims() {
+    let hide_first_row = |sheet: &mut umya_spreadsheet::Worksheet| {
+        sheet.get_cell_mut("A1").set_value("secret");
+        sheet.get_row_dimension_mut(&1).set_hidden(true);
+    };
+    let merged = pages_with_second_sheet(|sheet| {
+        hide_first_row(sheet);
+        sheet.add_merge_cells("A1:B2");
+    });
+    assert_eq!(merged, (2, 2), "merge");
+    let formula = pages_with_second_sheet(|sheet| {
+        hide_first_row(sheet);
+        sheet.get_cell_mut("A2").set_formula("\"\"");
+    });
+    assert_eq!(formula, (2, 2), "formula");
+    let print_area = pages_with_second_sheet(|sheet| {
+        hide_first_row(sheet);
+        sheet
+            .add_defined_name("_xlnm.Print_Area", "Second!$A$1:$B$1")
+            .unwrap();
+    });
+    assert_eq!(print_area, (2, 2), "print area");
+}
+
+/// Manual breaks around groups of rows: Excel prints a hidden group with a
+/// break after it as a blank page, and ends the sheet at its last shown row,
+/// so trailing hidden groups print none.
+#[test]
+fn test_page_break_segments_of_hidden_rows() {
     let cells: Vec<(String, String)> = (1..=30)
         .map(|row| (format!("A{row}"), format!("Row{row}")))
         .collect();
@@ -2056,30 +2182,39 @@ fn test_a_page_break_segment_of_hidden_rows_prints_no_page() {
         .iter()
         .map(|(coord, value)| (coord.as_str(), value.as_str()))
         .collect();
-    let data = build_xlsx_with_row_breaks(&cell_refs, &[10, 20]);
-    let data = rewrite_part(&data, "xl/worksheets/sheet1.xml", |xml| {
-        (11..=20).fold(xml, |xml, row| {
-            xml.replace(
-                &format!("<row r=\"{row}\""),
-                &format!("<row r=\"{row}\" hidden=\"1\""),
-            )
-        })
-    });
-    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
-    let firsts: Vec<String> = doc
-        .pages
-        .iter()
-        .enumerate()
-        .map(|(index, _)| cell_text(&get_sheet_page(&doc, index).table.rows[0].cells[0]))
-        .collect();
-    assert_eq!(firsts, vec!["Row1", "Row21"]);
+    let with_breaks = build_xlsx_with_row_breaks(&cell_refs, &[10, 20]);
+    // The first text of each page, empty for a page whose rows are all hidden.
+    let firsts = |hidden: std::ops::RangeInclusive<u32>, options: &ConvertOptions| {
+        let data = rewrite_part(&with_breaks, "xl/worksheets/sheet1.xml", |xml| {
+            hidden.clone().fold(xml, |xml, row| {
+                xml.replace(
+                    &format!("<row r=\"{row}\""),
+                    &format!("<row r=\"{row}\" hidden=\"1\""),
+                )
+            })
+        });
+        let (doc, _) = XlsxParser.parse(&data, options).unwrap();
+        (0..doc.pages.len())
+            .map(|index| {
+                let rows = &get_sheet_page(&doc, index).table.rows;
+                rows.iter()
+                    .map(|row| cell_text(&row.cells[0]))
+                    .find(|text| !text.is_empty())
+                    .unwrap_or_default()
+            })
+            .collect::<Vec<String>>()
+    };
+    let default = ConvertOptions::default();
+    assert_eq!(firsts(11..=20, &default), ["Row1", "", "Row21"]);
+    assert_eq!(firsts(1..=10, &default), ["", "Row11", "Row21"]);
+    assert_eq!(firsts(21..=30, &default), ["Row1", "Row11"]);
+    assert_eq!(firsts(11..=30, &default), ["Row1"]);
 
-    let options = ConvertOptions {
+    let include = ConvertOptions {
         include_hidden_rows: true,
         ..ConvertOptions::default()
     };
-    let (all, _) = XlsxParser.parse(&data, &options).unwrap();
-    assert_eq!(all.pages.len(), 3);
+    assert_eq!(firsts(11..=20, &include), ["Row1", "Row11", "Row21"]);
 }
 
 /// The workbook with one zip part rewritten.

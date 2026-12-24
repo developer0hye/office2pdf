@@ -247,9 +247,9 @@ pub(super) fn augment_page_with_print_headings(
     // strip|data rule), gray rule at every column boundary — codegen's
     // exterior frame band overrides the last one, where GT paints the black
     // frame right edge.
-    for data_column_index in 0..data_column_count {
+    for (data_column_index, column_width) in page.table.column_widths.iter().enumerate() {
         // Nor does a column left out at zero width print its letter.
-        let letters: String = if page.table.column_widths[data_column_index] <= 0.0 {
+        let letters: String = if *column_width <= 0.0 {
             String::new()
         } else {
             column_letters(first_sheet_column + data_column_index as u32)

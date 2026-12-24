@@ -1652,14 +1652,15 @@ impl Parser for XlsxParser {
                 if !current_segment.is_empty() {
                     segments.push((current_segment_start, current_segment));
                 }
-                // A segment whose rows are all left out prints no page, as in
-                // Excel: a page break before and after a filtered-out group
-                // gave an empty page (issue #2527). One segment always stays.
+                // Excel ends the sheet at its last shown row, so trailing
+                // segments left out whole print no page. One with a manual
+                // break after it still prints, as a blank page (Excel for Mac
+                // 16.118 exports, rows hidden by hand or by a filter).
                 let segment_shows = |(start, rows): &(u32, Vec<TableRow>)| {
                     (*start..*start + rows.len() as u32).any(|row| !ctx.hidden.rows.contains(&row))
                 };
-                if segments.iter().any(segment_shows) {
-                    segments.retain(segment_shows);
+                while segments.len() > 1 && !segments.last().is_some_and(segment_shows) {
+                    segments.pop();
                 }
 
                 // For page-break segments, attach all charts to the first segment
