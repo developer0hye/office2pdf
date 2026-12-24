@@ -392,6 +392,22 @@ mod wasm_tests {
 
     /// Helper: create a minimal valid PPTX.
     fn make_minimal_pptx() -> Vec<u8> {
+        make_pptx_with_slide(
+            r#"      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="0" y="0"/><a:ext cx="9144000" cy="1000000"/></a:xfrm>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr/>
+          <a:p><a:r><a:t>Hello WASM</a:t></a:r></a:p>
+        </p:txBody>
+      </p:sp>"#,
+        )
+    }
+
+    /// A one-slide deck whose shape tree holds `shapes`.
+    fn make_pptx_with_slide(shapes: &str) -> Vec<u8> {
         use std::io::{Cursor, Write};
         let cursor = Cursor::new(Vec::new());
         let mut zip = zip::ZipWriter::new(cursor);
@@ -438,7 +454,8 @@ mod wasm_tests {
 
         zip.start_file("ppt/slides/slide1.xml", options).unwrap();
         zip.write_all(
-            br#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            format!(
+                r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
        xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"
        xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
@@ -446,19 +463,12 @@ mod wasm_tests {
     <p:spTree>
       <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
       <p:grpSpPr/>
-      <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
-        <p:spPr>
-          <a:xfrm><a:off x="0" y="0"/><a:ext cx="9144000" cy="1000000"/></a:xfrm>
-        </p:spPr>
-        <p:txBody>
-          <a:bodyPr/>
-          <a:p><a:r><a:t>Hello WASM</a:t></a:r></a:p>
-        </p:txBody>
-      </p:sp>
+{shapes}
     </p:spTree>
   </p:cSld>
-</p:sld>"#,
+</p:sld>"#
+            )
+            .as_bytes(),
         )
         .unwrap();
 
@@ -692,6 +702,33 @@ mod wasm_tests {
             pdf.starts_with(b"%PDF"),
             "Output should start with %PDF magic bytes"
         );
+    }
+
+    /// Choosing between alternate representations times itself, and
+    /// `std::time::Instant::now()` panics on wasm32-unknown-unknown (#2766).
+    #[wasm_bindgen_test]
+    fn wasm_convert_pptx_with_alternate_content() {
+        let shape = |id: u32, text: &str| {
+            format!(
+                r#"<p:sp>
+        <p:nvSpPr><p:cNvPr id="{id}" name="Shape {id}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="0" y="0"/><a:ext cx="9144000" cy="1000000"/></a:xfrm>
+        </p:spPr>
+        <p:txBody><a:bodyPr/><a:p><a:r><a:t>{text}</a:t></a:r></a:p></p:txBody>
+      </p:sp>"#
+            )
+        };
+        let pptx = make_pptx_with_slide(&format!(
+            r#"      <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+        <mc:Choice xmlns:future="urn:future" Requires="future">{}</mc:Choice>
+        <mc:Fallback>{}</mc:Fallback>
+      </mc:AlternateContent>"#,
+            shape(2, "Unsupported choice"),
+            shape(3, "Fallback shape"),
+        ));
+        let pdf = convert_pptx_to_pdf(&pptx).expect("a deck with alternate content converts");
+        assert!(pdf.starts_with(b"%PDF"));
     }
 
     #[wasm_bindgen_test]
