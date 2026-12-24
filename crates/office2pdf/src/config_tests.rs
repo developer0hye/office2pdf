@@ -327,3 +327,29 @@ fn test_hidden_rows_and_columns_are_left_out_by_default() {
     assert!(!options.include_hidden_rows);
     assert!(!options.include_hidden_columns);
 }
+
+#[test]
+fn test_max_page_columns_defaults_to_the_historical_cap() {
+    let options = ConvertOptions::default();
+    assert_eq!(options.max_page_columns, None);
+    assert_eq!(options.page_column_cap(), Some(DEFAULT_MAX_PAGE_COLUMNS));
+    assert_eq!(DEFAULT_MAX_PAGE_COLUMNS, 12);
+}
+
+#[test]
+fn test_max_page_columns_zero_removes_the_cap() {
+    let options = ConvertOptions {
+        max_page_columns: Some(0),
+        ..ConvertOptions::default()
+    };
+    assert_eq!(options.page_column_cap(), None);
+}
+
+#[test]
+fn test_max_page_columns_sets_the_cap() {
+    let options = ConvertOptions {
+        max_page_columns: Some(40),
+        ..ConvertOptions::default()
+    };
+    assert_eq!(options.page_column_cap(), Some(40));
+}

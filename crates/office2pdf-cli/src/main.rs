@@ -80,6 +80,12 @@ struct Cli {
     #[arg(long, value_parser = XlsxUiScript::parse)]
     xlsx_ui_script: Option<XlsxUiScript>,
 
+    /// Most pages one XLSX sheet prints across; columns past them are clipped,
+    /// with a warning. 0 prints every column (a cell far to the right can then
+    /// add thousands of pages). Default: 12
+    #[arg(long, value_name = "N")]
+    max_page_columns: Option<usize>,
+
     /// Print XLSX rows the workbook hides, AutoFilter-hidden rows among them;
     /// default: omitted, as Excel and LibreOffice print
     #[arg(long)]
@@ -354,6 +360,7 @@ fn build_convert_options(
         pdf_ua: cli.pdf_ua,
         streaming: cli.streaming,
         streaming_chunk_size: cli.streaming_chunk_size,
+        max_page_columns: cli.max_page_columns,
     }
 }
 

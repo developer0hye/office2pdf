@@ -272,6 +272,31 @@ pub struct ConvertOptions {
     /// extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.
     /// Only used when `streaming` is `true`.
     pub streaming_chunk_size: Option<usize>,
+    /// Most page-columns one XLSX sheet prints across. Excel prints every
+    /// column of a sheet wider than the page on further pages; past this cap,
+    /// office2pdf leaves the remaining columns on the last page-column,
+    /// clipped at its edge (on a sheet holding only drawings, the drawings'
+    /// parts past the cap are dropped), and reports a
+    /// [`crate::error::ConvertWarning`] when that loses anything printable.
+    /// `None` uses [`DEFAULT_MAX_PAGE_COLUMNS`]; `Some(0)` prints every column.
+    /// The cap bounds the pages a sheet whose used range runs thousands of
+    /// columns wide can produce.
+    pub max_page_columns: Option<usize>,
+}
+
+/// The default of [`ConvertOptions::max_page_columns`]: page-columns one XLSX
+/// sheet prints across before the remaining columns are clipped.
+pub const DEFAULT_MAX_PAGE_COLUMNS: usize = 12;
+
+impl ConvertOptions {
+    /// The page-column cap to apply: `None` when every column prints.
+    pub(crate) fn page_column_cap(&self) -> Option<usize> {
+        match self.max_page_columns {
+            None => Some(DEFAULT_MAX_PAGE_COLUMNS),
+            Some(0) => None,
+            Some(cap) => Some(cap),
+        }
+    }
 }
 
 #[cfg(test)]

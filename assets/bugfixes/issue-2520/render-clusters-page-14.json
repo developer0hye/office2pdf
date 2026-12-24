@@ -1,0 +1,631 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 79.6032,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 16.08,
+        "x": 104.4,
+        "y": 57.12
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-8ae290320c64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.2272,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 8.88,
+        "x": 132.0,
+        "y": 59.52
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-2a56d761377f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.3408,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 8.64,
+        "x": 73.44,
+        "y": 59.52
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-64f48da14a3a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.152,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.68,
+        "x": 64.8,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-c27d116106ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.0576,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.68,
+        "x": 114.48,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-ef4fcc6e7488",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.5968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 64.8,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-bfb052593c17",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.3664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 114.48,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-e40022b80fe3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.1616,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 7.68,
+        "x": 114.48,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-044f7dbe1865",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.7632,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 7.68,
+        "x": 64.8,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-b258ed6eddad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.7056,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 6.48,
+        "x": 95.76,
+        "y": 57.6
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-033dc567d86b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 5.76,
+        "x": 99.36,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-2f97bf2e00c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 4.56,
+        "x": 75.36,
+        "y": 85.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-729370392971",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8624,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 7.68,
+        "x": 114.48,
+        "y": 73.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-dcc0f2f03974",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.7472,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.76,
+        "x": 99.36,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-0e7f646df8ab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.6896,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 99.36,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-e3b88bf0bcd5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 83.28,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-d27c607d0279",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.056,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.28,
+        "x": 136.8,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-4dc68dea9fb1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.9408,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 120.72,
+        "y": 57.36
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-be2f6d68a4f5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.5952,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.28,
+        "x": 59.04,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-3234e5c35b1f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.5952,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 5.76,
+        "x": 99.36,
+        "y": 73.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-85b62962da92",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.5952,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.28,
+        "x": 83.28,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-8ee03654c399",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.5376,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 5.28,
+        "x": 59.04,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-c727200f6e38",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.3648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 136.8,
+        "y": 99.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-fd0ce2f63331",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.3648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 59.04,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-1d77371e2b77",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.0192,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 5.52,
+        "x": 82.32,
+        "y": 59.52
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-2111a8f67f54",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.616,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 5.28,
+        "x": 83.28,
+        "y": 87.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-6cb5c7e1d034",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.328,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 5.04,
+        "x": 53.52,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-020a35570767",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.1552,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.28,
+        "x": 136.8,
+        "y": 85.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-6dbc815857ed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 5.28,
+        "x": 67.68,
+        "y": 59.52
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-3e2002614d0b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.04,
+        "x": 53.52,
+        "y": 114.0
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-89330ae42ebd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.56,
+        "x": 75.36,
+        "y": 71.76
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-78c2185b35d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.04,
+        "x": 53.52,
+        "y": 85.92
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-a1b4692eec87",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.7728,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 4.56,
+        "x": 123.36,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-b88ff1847f20",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.3696,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.56,
+        "x": 123.36,
+        "y": 101.52
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-e01f4353ddd8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 90.72,
+        "y": 57.6
+      },
+      "disposition": {
+        "class": "glyph-edge-rasterization",
+        "kind": "accepted-rendering",
+        "note": "Row 1 text: glyph outlines only; the line sits within 0.5pt of Excel's in the layout audit."
+      },
+      "id": "p14-d85ad38297fa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.0816,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.56,
+        "x": 75.36,
+        "y": 116.4
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-ee7301348c30",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.6784,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.04,
+        "x": 75.12,
+        "y": 99.6
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-c251953c5a44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5632,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 5.28,
+        "x": 83.28,
+        "y": 73.68
+      },
+      "disposition": {
+        "issue": "#2517",
+        "kind": "issue",
+        "note": "Rows 2-5 text: the same glyphs offset by the row pitch, 14.0pt here against Windows Excel's 14.52pt (Windows row heights), growing to 2.5pt by row 5."
+      },
+      "id": "p14-40c459ed3ec2",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 14,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 38,
+    "duplicate": 0,
+    "total": 38,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1047,24 +1047,28 @@ impl XlsxParser {
                             metadata: metadata.clone(),
                             // Drawings past the printable width split into
                             // page-columns as Excel prints them (issue #713).
-                            pages: xlsx_pagination::split_drawing_only_page(SheetPage {
-                                name: sheet_name,
-                                size: sheet_page_size(
-                                    sheet,
-                                    pristine_paper_sheets.contains(sheet.get_name()),
-                                ),
-                                margins: sheet_print_margins(
-                                    sheet,
-                                    declared_print_margins.get(sheet.get_name()),
-                                ),
-                                table: Table::default(),
-                                header: None,
-                                footer: None,
-                                charts,
-                                images,
-                                text_boxes,
-                                shapes,
-                            })
+                            pages: xlsx_pagination::split_drawing_only_page(
+                                SheetPage {
+                                    name: sheet_name,
+                                    size: sheet_page_size(
+                                        sheet,
+                                        pristine_paper_sheets.contains(sheet.get_name()),
+                                    ),
+                                    margins: sheet_print_margins(
+                                        sheet,
+                                        declared_print_margins.get(sheet.get_name()),
+                                    ),
+                                    table: Table::default(),
+                                    header: None,
+                                    footer: None,
+                                    charts,
+                                    images,
+                                    text_boxes,
+                                    shapes,
+                                },
+                                options.page_column_cap(),
+                            )
+                            .into_pages(&mut warnings)
                             .into_iter()
                             .map(Page::Sheet)
                             .collect(),
@@ -1263,7 +1267,9 @@ impl XlsxParser {
                         title_columns,
                         fit,
                         header_footer_scales_with_doc,
+                        options.page_column_cap(),
                     )
+                    .into_pages(&mut warnings)
                     .into_iter()
                     .map(Page::Sheet)
                     .collect(),
@@ -1438,24 +1444,28 @@ impl Parser for XlsxParser {
                         // Drawings past the printable width split into
                         // page-columns as Excel prints them (issue #713).
                         pages.extend(
-                            xlsx_pagination::split_drawing_only_page(SheetPage {
-                                name: sheet_name,
-                                size: sheet_page_size(
-                                    sheet,
-                                    pristine_paper_sheets.contains(sheet.get_name()),
-                                ),
-                                margins: sheet_print_margins(
-                                    sheet,
-                                    declared_print_margins.get(sheet.get_name()),
-                                ),
-                                table: Table::default(),
-                                header: None,
-                                footer: None,
-                                charts,
-                                images,
-                                text_boxes,
-                                shapes,
-                            })
+                            xlsx_pagination::split_drawing_only_page(
+                                SheetPage {
+                                    name: sheet_name,
+                                    size: sheet_page_size(
+                                        sheet,
+                                        pristine_paper_sheets.contains(sheet.get_name()),
+                                    ),
+                                    margins: sheet_print_margins(
+                                        sheet,
+                                        declared_print_margins.get(sheet.get_name()),
+                                    ),
+                                    table: Table::default(),
+                                    header: None,
+                                    footer: None,
+                                    charts,
+                                    images,
+                                    text_boxes,
+                                    shapes,
+                                },
+                                options.page_column_cap(),
+                            )
+                            .into_pages(&mut warnings)
                             .into_iter()
                             .map(Page::Sheet),
                         );
@@ -1622,7 +1632,9 @@ impl Parser for XlsxParser {
                         title_columns,
                         fit,
                         header_footer_scales_with_doc,
+                        options.page_column_cap(),
                     )
+                    .into_pages(&mut warnings)
                     .into_iter()
                     .map(Page::Sheet),
                 );
@@ -1769,7 +1781,9 @@ impl Parser for XlsxParser {
                             title_columns,
                             fit,
                             header_footer_scales_with_doc,
+                            options.page_column_cap(),
                         )
+                        .into_pages(&mut warnings)
                         .into_iter()
                         .map(Page::Sheet),
                     );
