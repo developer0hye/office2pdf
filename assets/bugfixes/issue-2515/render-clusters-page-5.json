@@ -1,0 +1,407 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 126.144,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 26.64,
+        "x": 518.4,
+        "y": 808.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-cd229e243de2",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 52.1856,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 10.56,
+        "x": 529.68,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-edaef89e7e92",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 46.8864,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 11.28,
+        "x": 56.64,
+        "y": 808.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-cde137a876e6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.44,
+        "x": 500.16,
+        "y": 809.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-7652c9cfe37c",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 43.7184,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 7.2,
+        "x": 487.68,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-1e9ebba4015c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.52,
+        "x": 496.56,
+        "y": 26.4
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-bf420e7e098e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.3408,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 6.0,
+        "x": 61.92,
+        "y": 24.24
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-01c6de9c2940",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.04,
+        "x": 314.88,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-7008148ab55b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.6752,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 87.36,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-d9b1097a8806",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.2928,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.2,
+        "x": 493.2,
+        "y": 809.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-5f89b2ba44f2",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 33.0624,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 6.48,
+        "x": 265.92,
+        "y": 24.24
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-9900e30a6261",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.7744,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.52,
+        "x": 513.36,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-de17fcc50540",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.1984,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.04,
+        "x": 502.56,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-486e637a5a40",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.1984,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.04,
+        "x": 70.8,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-b6db01d473ca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.9104,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 4.8,
+        "x": 298.56,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-3c43a33aa9eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.1504,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.28,
+        "x": 507.84,
+        "y": 809.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-b01083d716fe",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 297.84,
+        "y": 809.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-ac3cec69506c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 25.5168,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 317.28,
+        "y": 809.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-5702e9a603c2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.9408,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 87.36,
+        "y": 810.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-67ade76aaba2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.9824,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.04,
+        "x": 278.64,
+        "y": 810.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-10fa10238485",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.2912,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 289.68,
+        "y": 810.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-229942f6c3f9",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.0608,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 6.48,
+        "x": 53.52,
+        "y": 56.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-6e8ad4f7fb83",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.9456,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 5.76,
+        "x": 272.4,
+        "y": 809.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer and cell text within 0.6-0.8pt vertically and 1.6pt horizontally of Excel; glyph outlines otherwise coincide in the crops. Sub-material per AGENTS.md."
+      },
+      "id": "p5-c38f0b936ca4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.16,
+      "bbox_pt": {
+        "height": 13.2,
+        "width": 5.04,
+        "x": 51.6,
+        "y": 24.48
+      },
+      "disposition": {
+        "issue": "#1731",
+        "kind": "issue",
+        "note": "Header runs sit 5.2-6.0pt below Excel: office2pdf seats the sheet header at Typst header-ascent and ignores the header margin; the mapped page reproduces the same offset at the mapped scale."
+      },
+      "id": "p5-12e4adebe460",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 5,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 24,
+    "duplicate": 0,
+    "total": 24,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

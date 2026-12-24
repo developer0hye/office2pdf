@@ -34,6 +34,18 @@ pub enum Page {
     Sheet(SheetPage),
 }
 
+/// Where Excel's A4/Letter mapping prints a sheet page laid out on other
+/// paper (`SheetPage::paper_map`).
+#[derive(Debug, Clone, Copy)]
+pub struct PaperMap {
+    /// The paper the page prints on.
+    pub paper: PageSize,
+    /// What the page is shrunk by: a whole percentage (0.10 to 1.0), floored,
+    /// that Excel works out from the margins along the long side as the file
+    /// states them, not from the whole points the page is laid out with.
+    pub scale: f64,
+}
+
 /// Page dimensions.
 #[derive(Debug, Clone, Copy)]
 pub struct PageSize {
@@ -265,6 +277,11 @@ pub struct SheetPage {
     pub text_boxes: Vec<SheetTextBox>,
     /// Drawing shapes with no text of their own anchored within this sheet.
     pub shapes: Vec<SheetShape>,
+    /// The paper Excel's "Scale content for A4 or 8.5 x 11" paper sizes"
+    /// (`MapPaperSize`) prints this page on, when that differs from `size`.
+    /// The page is laid out on `size` and shrunk onto this paper afterwards
+    /// (`render::excel_paper_map`). `None` prints on `size`.
+    pub paper_map: Option<PaperMap>,
 }
 
 /// A worksheet drawing shape anchored to a sheet row: a DrawingML

@@ -609,8 +609,10 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     super::word_table_border_paint::paint_auto_cell_edges(&mut pages);
     super::excel_glyph_pacing::pace_sheet_glyphs_on_whole_points(&mut pages);
     super::word_justified_gap_phases::spread_justified_gaps_as_word_does(&mut pages);
-    // Last: it only removes pages, and only those codegen marked.
+    // It only removes pages, and only those codegen marked.
     super::sheet_blank_pages::drop_blank_sheet_pages(&mut pages);
+    // Last: the other passes work in the page's own coordinates.
+    super::excel_paper_map::map_marked_pages(&mut pages);
     let info: typst::model::DocumentInfo = typst::model::Document::info(document).clone();
     *document = PagedDocument::new(pages.into_iter().collect(), info);
 }

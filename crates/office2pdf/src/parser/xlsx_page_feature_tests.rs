@@ -2388,6 +2388,76 @@ fn test_a_gap_narrower_than_a_page_is_kept() {
     assert!(printed_widths(&doc).iter().all(|width| *width > 0.0));
 }
 
+/// The collapse threshold is the printable width of the paper the sheet is
+/// laid out on: a gap wider than A4's but narrower than Letter's collapses on
+/// A4 and stays once `map_paper_size` lays the sheet out on Letter (issue
+/// #2515).
+#[test]
+fn test_the_collapse_threshold_follows_the_mapped_paper() {
+    // One empty column B between A and C, on a declared A4 sheet that fits to
+    // a page, which the mapping lays out afresh on Letter.
+    let build = |gap_characters: f64| -> Vec<u8> {
+        let mut book = umya_spreadsheet::new_file();
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        sheet.get_cell_mut("A1").set_value("Left");
+        sheet.get_cell_mut("C1").set_value("Far");
+        sheet
+            .get_column_dimension_mut("B")
+            .set_width(gap_characters);
+        sheet.get_page_setup_mut().set_paper_size(9);
+        let mut cursor = Cursor::new(Vec::new());
+        umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+        rewrite_part(&cursor.into_inner(), "xl/worksheets/sheet1.xml", |xml| {
+            let start = xml
+                .find("<sheetPr")
+                .or_else(|| xml.find("<dimension"))
+                .unwrap();
+            let end = xml[start..].find('>').unwrap() + start + 1;
+            assert!(xml[start..end].ends_with("/>"), "{}", &xml[start..end]);
+            let kept = if xml[start..].starts_with("<sheetPr") {
+                ""
+            } else {
+                &xml[start..end]
+            };
+            format!(
+                "{}<sheetPr><pageSetUpPr fitToPage=\"1\"/></sheetPr>{kept}{}",
+                &xml[..start],
+                &xml[end..]
+            )
+        })
+    };
+    let gap_width = |data: &[u8], options: &ConvertOptions| -> (f64, f64) {
+        let (doc, _) = XlsxParser.parse(data, options).unwrap();
+        let page = get_sheet_page(&doc, 0);
+        let scale = page.table.print_scale.unwrap_or(1.0);
+        let printable = page.size.width - page.margins.left - page.margins.right;
+        (page.table.column_widths[1] / scale, printable)
+    };
+    let default = ConvertOptions::default();
+    let letter = ConvertOptions {
+        default_paper_size: Some(crate::config::PaperSize::Letter),
+        map_paper_size: true,
+        ..ConvertOptions::default()
+    };
+    // Size the gap halfway between the two printable widths.
+    let (points_per_hundred, a4_printable) = gap_width(&build(100.0), &default);
+    let (_, letter_printable) = gap_width(&build(100.0), &letter);
+    assert!(a4_printable < letter_printable);
+    let data = build(100.0 * (a4_printable + letter_printable) / 2.0 / points_per_hundred);
+    let (gap, _) = gap_width(&data, &default);
+    assert!(
+        a4_printable < gap && gap < letter_printable,
+        "{a4_printable} < {gap} < {letter_printable}"
+    );
+
+    let skipping = |options: ConvertOptions| ConvertOptions {
+        skip_empty_columns: true,
+        ..options
+    };
+    assert_eq!(gap_width(&data, &skipping(default)).0, 0.0);
+    assert!(gap_width(&data, &skipping(letter)).0 > 0.0);
+}
+
 #[test]
 fn test_a_filled_cell_keeps_its_column_and_splits_the_run() {
     let data = build_far_cell_xlsx(|sheet| {

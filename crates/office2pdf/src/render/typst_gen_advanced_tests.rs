@@ -50,6 +50,7 @@ fn test_data_bar_codegen() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -150,6 +151,7 @@ fn test_data_bar_fixed_row_height_codegen() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -205,6 +207,7 @@ fn test_icon_text_codegen() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1040,6 +1043,7 @@ fn test_spill_continuation_redraws_the_line_shifted_left_and_clipped_at_the_grid
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1092,6 +1096,7 @@ fn test_spill_width_codegen() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1145,6 +1150,7 @@ fn test_table_default_vertical_align_codegen() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1249,6 +1255,7 @@ fn test_non_repeating_header_rows_emit_a_separate_header_block() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1307,6 +1314,7 @@ fn test_header_without_non_repeating_rows_stays_a_single_block() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1359,6 +1367,7 @@ fn test_data_bar_is_inset_from_the_row_edges() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1412,6 +1421,7 @@ fn test_data_bar_in_a_short_row_keeps_a_visible_height() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -1462,6 +1472,7 @@ fn icon_sheet(cell: TableCell) -> Page {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     })
 }
 
@@ -2170,6 +2181,7 @@ fn sheet_page_with_text_boxes(text_boxes: Vec<crate::ir::SheetTextBox>) -> Page 
         images: Vec::new(),
         text_boxes,
         shapes: Vec::new(),
+        paper_map: None,
     })
 }
 

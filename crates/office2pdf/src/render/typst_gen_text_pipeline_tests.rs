@@ -328,6 +328,7 @@ fn test_generate_table_page_empty_rows() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     })]);
     let output = generate_typst(&doc).unwrap();
     assert!(!output.source.is_empty());
@@ -3225,6 +3226,7 @@ fn sheet_page_with_aligned_cell(
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     })
 }
 

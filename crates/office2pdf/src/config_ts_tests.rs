@@ -71,6 +71,14 @@ fn test_convert_options_ts_declaration() {
         decl.contains("xlsx_ui_script: XlsxUiScript"),
         "should expose the spreadsheet UI script: {decl}"
     );
+    assert!(
+        decl.contains("default_paper_size: PaperSize | null"),
+        "should expose the spreadsheet default paper: {decl}"
+    );
+    assert!(
+        decl.contains("map_paper_size: boolean"),
+        "should expose Excel's A4/Letter paper mapping: {decl}"
+    );
 }
 
 #[test]

@@ -529,6 +529,48 @@ fn test_cli_include_hidden_slides_flag_sets_option() {
 }
 
 #[test]
+fn test_cli_default_paper_is_unset_by_default() {
+    let cli = Cli::try_parse_from(["office2pdf", "prices.xlsx"]).unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert_eq!(options.default_paper_size, None);
+}
+
+#[test]
+fn test_cli_default_paper_flag_sets_option() {
+    let cli =
+        Cli::try_parse_from(["office2pdf", "--default-paper", "letter", "prices.xlsx"]).unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert_eq!(options.default_paper_size, Some(PaperSize::Letter));
+    assert_eq!(
+        options.paper_size, None,
+        "--default-paper must not force every sheet"
+    );
+}
+
+#[test]
+fn test_cli_map_paper_is_off_unless_asked() {
+    let cli = Cli::try_parse_from(["office2pdf", "prices.xlsx"]).unwrap();
+    assert!(!build_convert_options(&cli, None, None, None).map_paper_size);
+    let cli = Cli::try_parse_from([
+        "office2pdf",
+        "--default-paper",
+        "letter",
+        "--map-paper",
+        "prices.xlsx",
+    ])
+    .unwrap();
+    let options = build_convert_options(&cli, None, None, None);
+    assert!(options.map_paper_size);
+    assert_eq!(options.paper_size, None);
+}
+
+#[test]
+fn test_cli_default_paper_rejects_an_unknown_paper() {
+    let result = Cli::try_parse_from(["office2pdf", "--default-paper", "b5", "prices.xlsx"]);
+    assert!(result.is_err());
+}
+
+#[test]
 fn test_cli_xlsx_ui_script_defaults_to_hangul() {
     let cli = Cli::try_parse_from(["office2pdf", "prices.xlsx"]).unwrap();
     let options = build_convert_options(&cli, None, None, None);

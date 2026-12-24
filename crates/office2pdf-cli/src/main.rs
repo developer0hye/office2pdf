@@ -138,6 +138,20 @@ struct Cli {
     #[arg(long)]
     paper: Option<String>,
 
+    /// XLSX paper for a sheet with no print settings of its own, standing in
+    /// for Excel's own default paper (a4, letter, legal). Default: a4.
+    /// Sheets that set their paper keep it; --paper overrides both.
+    #[arg(long, value_parser = PaperSize::parse)]
+    default_paper: Option<PaperSize>,
+
+    /// With --default-paper letter, print XLSX sheets that declare A4 on
+    /// Letter, shrunk unless fitted to pages or declaring
+    /// usePrinterDefaults="0", as Excel's "Scale content for A4 or 8.5 x 11"
+    /// paper sizes" does (on by default in US English Office). --paper and
+    /// --landscape turn it off
+    #[arg(long)]
+    map_paper: bool,
+
     /// Additional font directory to search (can be repeated)
     #[arg(long = "font-path")]
     font_path: Vec<PathBuf>,
@@ -366,6 +380,8 @@ fn build_convert_options(
         include_hidden_columns: cli.include_hidden_columns,
         pdf_standard,
         paper_size,
+        default_paper_size: cli.default_paper.clone(),
+        map_paper_size: cli.map_paper,
         font_paths: cli.font_path.clone(),
         font_bytes: Vec::new(),
         last_resort_font_family: None,

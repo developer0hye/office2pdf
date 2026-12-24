@@ -718,6 +718,7 @@ fn test_table_page_with_header() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -770,6 +771,7 @@ fn test_table_page_with_page_number_footer() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -867,6 +869,7 @@ fn sheet_page_with_footer_sections(
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     })
 }
 
@@ -2016,6 +2019,7 @@ fn test_table_page_no_header_footer() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
     let doc = make_doc(vec![page]);
     let output = generate_typst(&doc).unwrap();
@@ -2121,6 +2125,7 @@ fn test_table_page_with_anchored_chart_overlays_the_grid() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
 
     let doc = make_doc(vec![page]);
@@ -2194,6 +2199,7 @@ fn test_a_chart_continued_onto_a_page_column_is_clipped_to_its_window() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
 
     let output = generate_typst(&make_doc(vec![page])).unwrap();
@@ -2248,6 +2254,7 @@ fn test_a_chart_continued_after_repeated_title_columns_starts_its_window_there()
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
 
     let output = generate_typst(&make_doc(vec![page])).unwrap();
@@ -2400,6 +2407,7 @@ fn sheet_page_with_chart_print_scale(print_scale: f64) -> SheetPage {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     }
 }
 
@@ -2482,6 +2490,7 @@ fn test_table_page_with_chart_at_end() {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     });
 
     let doc = make_doc(vec![page]);
@@ -7650,6 +7659,7 @@ fn centered_sheet_page(centers: bool, column_widths: Vec<f64>) -> Page {
         images: Vec::new(),
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     })
 }
 
@@ -7971,6 +7981,7 @@ fn sheet_with_a_picture_over_a_filled_panel() -> Page {
         }],
         text_boxes: Vec::new(),
         shapes: Vec::new(),
+        paper_map: None,
     })
 }
 
