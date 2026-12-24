@@ -172,3 +172,63 @@ fn test_streaming_memory_bounded() {
         "PDF should have substantial content"
     );
 }
+
+/// `A1` and `AZ1` hold text: six page-columns, four of them blank.
+fn build_far_cell_xlsx() -> Vec<u8> {
+    let mut book = umya_spreadsheet::new_file();
+    let sheet = book.get_sheet_mut(&0).unwrap();
+    sheet.get_cell_mut("A1").set_value("Left");
+    sheet.get_cell_mut("AZ1").set_value("Far");
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+fn page_count(data: &[u8], options: &config::ConvertOptions) -> u32 {
+    convert_bytes(data, config::Format::Xlsx, options)
+        .unwrap()
+        .metrics
+        .expect("metrics")
+        .page_count
+}
+
+/// Streaming compiles each page-column on its own; a chunk of nothing but
+/// blank pages is left out like any blank page (issue #2524).
+#[test]
+fn test_streaming_skips_empty_pages_like_batch() {
+    let data = build_far_cell_xlsx();
+    let batch = config::ConvertOptions {
+        skip_empty_pages: true,
+        ..Default::default()
+    };
+    let streaming = config::ConvertOptions {
+        streaming: true,
+        ..batch.clone()
+    };
+    assert_eq!(page_count(&data, &batch), 2);
+    assert_eq!(page_count(&data, &streaming), 2);
+    let unskipped = config::ConvertOptions {
+        streaming: true,
+        ..Default::default()
+    };
+    assert!(page_count(&data, &unskipped) > 2);
+}
+
+/// A sheet with nothing printed still converts to one page when streaming.
+#[test]
+fn test_streaming_keeps_one_page_when_every_page_is_blank() {
+    let mut book = umya_spreadsheet::new_file();
+    let sheet = book.get_sheet_mut(&0).unwrap();
+    sheet.get_style_mut("A1").get_font_mut().set_bold(true);
+    sheet.get_cell_mut("AZ1").set_value(" ");
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let options = config::ConvertOptions {
+        streaming: true,
+        skip_empty_pages: true,
+        ..Default::default()
+    };
+    let result = convert_bytes(&cursor.into_inner(), config::Format::Xlsx, &options).unwrap();
+    assert!(result.pdf.starts_with(b"%PDF"));
+    assert_eq!(result.metrics.expect("metrics").page_count, 1);
+}

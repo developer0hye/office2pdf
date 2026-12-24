@@ -4256,13 +4256,13 @@ fn gridline_rule_count(widths: Vec<f64>, row_heights: Vec<f64>) -> usize {
         .count()
 }
 
-/// A zero-width column (a hidden one, issue #2527) rules nothing: its
-/// neighbours rule the seam, so the gridlines are those of the same grid
-/// without it.
+/// A zero-width column (hidden, issue #2527, or collapsed by
+/// `skip_empty_columns`, issue #2524) rules nothing: its neighbours rule the
+/// seam, so the gridlines are those of the same grid without it.
 #[test]
 fn test_printed_gridlines_skip_zero_width_columns() {
     assert_eq!(
-        gridline_rule_count(vec![100.0, 0.0, 100.0], vec![20.0, 20.0]),
+        gridline_rule_count(vec![100.0, 0.0, 0.0, 0.0, 100.0], vec![20.0, 20.0]),
         gridline_rule_count(vec![100.0, 100.0], vec![20.0, 20.0])
     );
 }
