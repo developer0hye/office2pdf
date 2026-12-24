@@ -2524,16 +2524,33 @@ fn test_a_picture_over_the_gap_keeps_the_columns_under_it() {
 }
 
 /// Rich text is priced run by run: a large run spills much further than the
-/// cell's own font size suggests, and the columns it reaches stay.
+/// cell's own font size suggests, and the columns it reaches stay. How far a
+/// run reaches depends on the installed fonts, so plain cells holding the same
+/// text at each size set the expected column counts.
 #[test]
 fn test_rich_text_spill_keeps_the_columns_its_large_run_reaches() {
-    let data = build_far_cell_xlsx(|sheet| {
+    const TEXT: &str = "LARGE RICH RUN";
+    let kept = |edit: &dyn Fn(&mut umya_spreadsheet::Worksheet)| -> usize {
+        let data = build_far_cell_xlsx(edit);
+        let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
+        let widths = printed_widths(&doc);
+        // The run is contiguous from B; the far cell's column is not in it.
+        widths[1..].iter().take_while(|width| **width > 0.0).count()
+    };
+    let plain = |size: f64| {
+        kept(&|sheet| {
+            let cell = sheet.get_cell_mut("A1");
+            cell.set_value(TEXT);
+            cell.get_style_mut().get_font_mut().set_size(size);
+        })
+    };
+    let rich = kept(&|sheet| {
         let mut rich = umya_spreadsheet::RichText::default();
         let mut small = umya_spreadsheet::TextElement::default();
         small.set_text("a ");
         rich.add_rich_text_elements(small);
         let mut large = umya_spreadsheet::TextElement::default();
-        large.set_text("LARGE RICH RUN");
+        large.set_text(TEXT);
         large.get_run_properties_mut().set_size(48.0);
         rich.add_rich_text_elements(large);
         sheet
@@ -2541,11 +2558,16 @@ fn test_rich_text_spill_keeps_the_columns_its_large_run_reaches() {
             .get_cell_value_mut()
             .set_rich_text(rich);
     });
-    let (doc, _) = XlsxParser.parse(&data, &skipping_empty_columns()).unwrap();
-    let widths = printed_widths(&doc);
-    // The 48pt run is several hundred points wide: well past B:D, which the
-    // cell's 11pt size alone would cover.
-    assert!(widths[1..8].iter().all(|width| *width > 0.0), "{widths:?}");
+    let (at_cell_size, at_run_size) = (plain(11.0), plain(48.0));
+    assert!(
+        at_cell_size + 2 < at_run_size,
+        "{at_cell_size} columns at 11pt, {at_run_size} at 48pt"
+    );
+    // The small run before it can add one more column.
+    assert!(
+        (at_run_size..=at_run_size + 1).contains(&rich),
+        "{rich} columns for the rich text, {at_run_size} for plain 48pt"
+    );
 }
 
 /// A line of rich text runs across run boundaries: the second line here ends
