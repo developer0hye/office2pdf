@@ -28,7 +28,7 @@ DOCX packages with conflicting ASCII ZIP part names are rejected.
 
 ```toml
 [dependencies]
-office2pdf = "0.12.0"
+office2pdf = "0.12.1"
 ```
 
 ### Native builds without Typst's bundled fonts
@@ -39,7 +39,7 @@ default features (available since 0.8.0):
 
 ```toml
 [dependencies]
-office2pdf = { version = "0.12.0", default-features = false }
+office2pdf = { version = "0.12.1", default-features = false }
 ```
 
 For the CLI:
@@ -81,7 +81,7 @@ Every [GitHub release](https://github.com/developer0hye/office2pdf/releases) shi
 On Linux and macOS, download, extract, and place the binary on your `PATH`:
 
 ```sh
-VERSION=v0.12.0
+VERSION=v0.12.1
 TARGET=x86_64-unknown-linux-gnu  # pick your platform's target from the table above
 curl -L "https://github.com/developer0hye/office2pdf/releases/download/${VERSION}/office2pdf-${VERSION}-${TARGET}.tar.gz" | tar xz
 sudo install "office2pdf-${VERSION}-${TARGET}/office2pdf" /usr/local/bin/
@@ -141,6 +141,7 @@ office2pdf slides.pptx --include-hidden-slides
 office2pdf spreadsheet.xlsx --sheets "Sheet1,Summary"
 office2pdf spreadsheet.xlsx --xlsx-ui-script latin
 office2pdf wide-sheet.xlsx --max-page-columns 0
+office2pdf filtered.xlsx --include-hidden-rows --include-hidden-columns
 office2pdf document.docx --pdf-a
 office2pdf document.docx --pdf-a=a-3b
 office2pdf report.docx --font-path /usr/share/fonts/custom
@@ -250,6 +251,8 @@ Native Rust callers can use the same per-conversion path through
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |
 | `--xlsx-ui-script <SCRIPT>` | UI script of the Excel to reproduce: `hangul` (default) or `latin`; picks the theme face for theme (scheme) fonts |
 | `--max-page-columns <N>` | Most pages one XLSX sheet prints across (default 12); columns past them are clipped, with a warning. `0` prints every column, so a cell far to the right can add thousands of pages |
+| `--include-hidden-rows` | Print XLSX rows the workbook hides, AutoFilter-hidden rows among them (default: left out, as Excel and LibreOffice print) |
+| `--include-hidden-columns` | Print XLSX columns the workbook hides (default: left out) |
 | `--slides <RANGE>` | PPTX slide range by source ordinal (e.g. `1-5` or `3`); hidden slides are omitted unless opted in |
 | `--include-hidden-slides` | Include PPTX slides marked `show="0"` or `show="false"` (default: omitted) |
 | `--font-path <DIR>` | Additional font directory override (repeatable) |
@@ -269,6 +272,9 @@ line, in run order, with its bottom edge on the baseline; in the IR it rides
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit DOCX picture rotation.
+
+Vertical borders on automatic-height DOCX table cells follow the laid-out cell
+bounds, including split rows and continuation fragments of merged cells.
 
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews

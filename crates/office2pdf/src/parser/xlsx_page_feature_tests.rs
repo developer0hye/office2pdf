@@ -1807,6 +1807,435 @@ mod scaled_sheet_pagination {
     }
 }
 
+// ----- Hidden rows and columns (issue #2527) -----
+
+/// `A1:C3` hold text; `edit` hides tracks before the sheet is written.
+fn build_hidden_tracks_xlsx(edit: impl FnOnce(&mut umya_spreadsheet::Worksheet)) -> Vec<u8> {
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        for row in 1..=3u32 {
+            for (col, letter) in ["A", "B", "C"].iter().enumerate() {
+                sheet
+                    .get_cell_mut(format!("{letter}{row}").as_str())
+                    .set_value(format!("R{row}C{}", col + 1));
+            }
+        }
+        edit(sheet);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+fn row_texts(page: &SheetPage, row: usize) -> Vec<String> {
+    page.table.rows[row].cells.iter().map(cell_text).collect()
+}
+
+/// One printed row: its cell texts and its height.
+type PrintedRow = (Vec<String>, Option<f64>);
+
+/// Every printed row of every page, plus each page's column widths.
+fn printed_grid(docs: &[Document]) -> (Vec<PrintedRow>, Vec<Vec<f64>>) {
+    let pages: Vec<&SheetPage> = docs
+        .iter()
+        .flat_map(|doc| (0..doc.pages.len()).map(move |index| get_sheet_page(doc, index)))
+        .collect();
+    let rows = pages
+        .iter()
+        .flat_map(|page| {
+            (0..page.table.rows.len())
+                .map(move |row| (row_texts(page, row), page.table.rows[row].height))
+        })
+        .collect();
+    let widths = pages
+        .iter()
+        .map(|page| page.table.column_widths.clone())
+        .collect();
+    (rows, widths)
+}
+
+#[test]
+fn test_streaming_leaves_out_hidden_rows_and_columns_like_batch() {
+    // Ten rows; rows 3 and 4 are hidden across the boundary of three-row
+    // chunks, and column B is hidden.
+    let mut book = umya_spreadsheet::new_file();
+    {
+        let sheet = book.get_sheet_mut(&0).unwrap();
+        for row in 1..=10u32 {
+            for (col, letter) in ["A", "B", "C"].iter().enumerate() {
+                sheet
+                    .get_cell_mut(format!("{letter}{row}").as_str())
+                    .set_value(format!("R{row}C{}", col + 1));
+            }
+        }
+        sheet.get_row_dimension_mut(&3).set_hidden(true);
+        sheet.get_row_dimension_mut(&4).set_hidden(true);
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = cursor.into_inner();
+
+    for (include_hidden_rows, include_hidden_columns) in
+        [(false, false), (true, false), (false, true), (true, true)]
+    {
+        let options = ConvertOptions {
+            include_hidden_rows,
+            include_hidden_columns,
+            ..ConvertOptions::default()
+        };
+        let (batch, _) = XlsxParser.parse(&data, &options).unwrap();
+        let (chunks, _) = XlsxParser.parse_streaming(&data, &options, 3).unwrap();
+        assert!(chunks.len() > 1, "three-row chunks split the sheet");
+        let case = format!("rows {include_hidden_rows}, columns {include_hidden_columns}");
+        let (batch_rows, batch_widths) = printed_grid(std::slice::from_ref(&batch));
+        let (streamed_rows, streamed_widths) = printed_grid(&chunks);
+        assert_eq!(streamed_rows, batch_rows, "{case}");
+        for widths in &streamed_widths {
+            assert_eq!(widths, &batch_widths[0], "{case}");
+        }
+
+        for row in [2usize, 3] {
+            let (texts, height) = &streamed_rows[row];
+            if include_hidden_rows {
+                assert_ne!(*height, Some(0.0), "{case}: row {}", row + 1);
+            } else {
+                assert_eq!(*height, Some(0.0), "{case}: row {}", row + 1);
+                assert!(texts.iter().all(String::is_empty), "{case}: {texts:?}");
+            }
+        }
+        let column_b_shows: bool = streamed_widths[0][1] > 0.0;
+        assert_eq!(column_b_shows, include_hidden_columns, "{case}");
+        assert_eq!(
+            streamed_rows[0].0[1].is_empty(),
+            !include_hidden_columns,
+            "{case}: {:?}",
+            streamed_rows[0].0
+        );
+    }
+}
+
+#[test]
+fn test_a_hidden_row_prints_at_zero_height_with_nothing_in_it() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(page.table.rows.len(), 3, "the hidden row keeps its track");
+    assert_eq!(page.table.rows[1].height, Some(0.0));
+    assert!(
+        row_texts(page, 1).iter().all(String::is_empty),
+        "{:?}",
+        row_texts(page, 1)
+    );
+    assert_eq!(row_texts(page, 0), vec!["R1C1", "R1C2", "R1C3"]);
+    assert_eq!(row_texts(page, 2), vec!["R3C1", "R3C2", "R3C3"]);
+}
+
+#[test]
+fn test_include_hidden_rows_prints_a_hidden_row() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    });
+    let options = ConvertOptions {
+        include_hidden_rows: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(row_texts(page, 1), vec!["R2C1", "R2C2", "R2C3"]);
+    assert_ne!(page.table.rows[1].height, Some(0.0));
+}
+
+#[test]
+fn test_a_hidden_column_prints_at_zero_width_with_nothing_in_it() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    let widths = &page.table.column_widths;
+    assert_eq!(widths.len(), 3, "the hidden column keeps its track");
+    assert_eq!(widths[1], 0.0);
+    assert!(widths[0] > 0.0 && widths[2] > 0.0, "{widths:?}");
+    for row in 0..3 {
+        assert_eq!(row_texts(page, row)[1], "", "row {row}");
+    }
+    assert_eq!(row_texts(page, 0)[2], "R1C3");
+}
+
+#[test]
+fn test_include_hidden_columns_prints_a_hidden_column() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    let options = ConvertOptions {
+        include_hidden_columns: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert!(page.table.column_widths[1] > 0.0);
+    assert_eq!(row_texts(page, 0)[1], "R1C2");
+}
+
+/// The two options are separate: printing hidden rows still leaves hidden
+/// columns out.
+#[test]
+fn test_include_hidden_rows_leaves_hidden_columns_out() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    let options = ConvertOptions {
+        include_hidden_rows: true,
+        ..ConvertOptions::default()
+    };
+    let (doc, _) = XlsxParser.parse(&data, &options).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(row_texts(page, 1), vec!["R2C1", "", "R2C3"]);
+    assert_eq!(page.table.column_widths[1], 0.0);
+}
+
+/// A merge that reaches a visible row still prints its text, in the part of
+/// it that shows.
+#[test]
+fn test_a_merge_reaching_a_visible_row_keeps_its_text() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.add_merge_cells("A1:A2");
+        sheet.get_row_dimension_mut(&1).set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(page.table.rows[0].height, Some(0.0));
+    assert_eq!(row_texts(page, 0), vec!["R1C1", "", ""]);
+    assert_eq!(page.table.rows[0].cells[0].row_span, 2);
+}
+
+/// Long text in a row left out spills nowhere, so it adds no columns or
+/// pages to the printed range.
+#[test]
+fn test_long_text_in_a_hidden_row_does_not_widen_the_range() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_cell_mut("C2").set_value("long ".repeat(200));
+        sheet.get_row_dimension_mut(&2).set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    assert_eq!(get_sheet_page(&doc, 0).table.column_widths.len(), 3);
+}
+
+/// Nor does long text in a column left out.
+#[test]
+fn test_long_text_in_a_hidden_column_does_not_widen_the_range() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_cell_mut("C2").set_value("long ".repeat(200));
+        sheet.get_column_dimension_mut("C").set_hidden(true);
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert_eq!(doc.pages.len(), 1);
+    assert_eq!(get_sheet_page(&doc, 0).table.column_widths.len(), 3);
+}
+
+/// Every column right of C hidden, the usual "hide the rest of the sheet":
+/// text overflowing C is clipped at C's own edge, as in Excel for Mac 16.118,
+/// and adds no column to the grid. (Excel also prints a blank second page.)
+#[test]
+fn test_overflow_into_a_hidden_rest_of_the_sheet_is_clipped() {
+    let data = build_hidden_tracks_xlsx(|sheet| {
+        sheet.get_cell_mut("C1").set_value("long ".repeat(200));
+    });
+    let data = rewrite_part(&data, "xl/worksheets/sheet1.xml", |xml| {
+        xml.replace(
+            "<sheetData>",
+            "<cols><col min=\"4\" max=\"16384\" width=\"9.140625\" hidden=\"1\" \
+             customWidth=\"1\"/></cols><sheetData>",
+        )
+    });
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let page = get_sheet_page(&doc, 0);
+
+    assert_eq!(doc.pages.len(), 1);
+    let widths = &page.table.column_widths;
+    assert_eq!(widths.len(), 3, "{} columns", widths.len());
+    assert_eq!(page.table.rows[0].cells[2].spill_width, Some(widths[2]));
+}
+
+/// Overflowing text runs past a hidden cell to the visible columns behind it,
+/// whether or not the hidden cell holds a value: Excel for Mac 16.118 prints
+/// both the same.
+#[test]
+fn test_overflow_runs_past_a_hidden_cell() {
+    let spill = |hidden_value: &str| -> (Option<f64>, Vec<f64>) {
+        let data = build_hidden_tracks_xlsx(|sheet| {
+            sheet.get_cell_mut("A1").set_value("long ".repeat(20));
+            sheet.get_cell_mut("B1").set_value(hidden_value);
+            sheet.get_cell_mut("C1").set_value("");
+            sheet.get_cell_mut("D1").set_value("stop");
+            sheet.get_column_dimension_mut("B").set_hidden(true);
+        });
+        let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let page = get_sheet_page(&doc, 0);
+        (
+            page.table.rows[0].cells[0].spill_width,
+            page.table.column_widths.clone(),
+        )
+    };
+    let (over_value, widths) = spill("hidden");
+    let (over_blank, _) = spill("");
+    assert_eq!(over_value, Some(widths[0] + widths[2]));
+    assert_eq!(over_blank, over_value);
+}
+
+/// Pages printed for a workbook of one shown sheet and one built by `edit`,
+/// parsed whole and streamed.
+fn pages_with_second_sheet(edit: impl FnOnce(&mut umya_spreadsheet::Worksheet)) -> (usize, usize) {
+    let mut book = umya_spreadsheet::new_file();
+    book.get_sheet_mut(&0)
+        .unwrap()
+        .get_cell_mut("A1")
+        .set_value("Shown");
+    edit(book.new_sheet("Second").unwrap());
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = cursor.into_inner();
+
+    let options = ConvertOptions::default();
+    let (batch, _) = XlsxParser.parse(&data, &options).unwrap();
+    let (chunks, _) = XlsxParser.parse_streaming(&data, &options, 10).unwrap();
+    (
+        batch.pages.len(),
+        chunks.iter().map(|chunk| chunk.pages.len()).sum(),
+    )
+}
+
+/// A sheet with every value in hidden rows, or in hidden columns, prints no
+/// page, even where blank rows or columns before them show: Excel leaves the
+/// sheet out of the export.
+#[test]
+fn test_a_sheet_hiding_all_it_holds_prints_no_page() {
+    for first_hidden in [1u32, 3] {
+        let hidden_rows = pages_with_second_sheet(|sheet| {
+            for row in first_hidden..first_hidden + 3 {
+                sheet.get_cell_mut((1, row)).set_value("secret");
+                sheet.get_row_dimension_mut(&row).set_hidden(true);
+            }
+        });
+        assert_eq!(hidden_rows, (1, 1), "rows from {first_hidden}");
+        let hidden_columns = pages_with_second_sheet(|sheet| {
+            for col in first_hidden..first_hidden + 3 {
+                sheet.get_cell_mut((col, 1)).set_value("secret");
+                sheet
+                    .get_column_dimension_by_number_mut(&col)
+                    .set_hidden(true);
+            }
+        });
+        assert_eq!(hidden_columns, (1, 1), "columns from {first_hidden}");
+    }
+}
+
+/// What keeps the page of a sheet whose values are all hidden: a merge that
+/// reaches a shown row, a shown formula with an empty result, or a print
+/// area. Excel prints the last two as blank pages.
+#[test]
+fn test_a_sheet_hiding_its_values_keeps_a_page_it_still_claims() {
+    let hide_first_row = |sheet: &mut umya_spreadsheet::Worksheet| {
+        sheet.get_cell_mut("A1").set_value("secret");
+        sheet.get_row_dimension_mut(&1).set_hidden(true);
+    };
+    let merged = pages_with_second_sheet(|sheet| {
+        hide_first_row(sheet);
+        sheet.add_merge_cells("A1:B2");
+    });
+    assert_eq!(merged, (2, 2), "merge");
+    let formula = pages_with_second_sheet(|sheet| {
+        hide_first_row(sheet);
+        sheet.get_cell_mut("A2").set_formula("\"\"");
+    });
+    assert_eq!(formula, (2, 2), "formula");
+    let print_area = pages_with_second_sheet(|sheet| {
+        hide_first_row(sheet);
+        sheet
+            .add_defined_name("_xlnm.Print_Area", "Second!$A$1:$B$1")
+            .unwrap();
+    });
+    assert_eq!(print_area, (2, 2), "print area");
+}
+
+/// Manual breaks around groups of rows: Excel prints a hidden group with a
+/// break after it as a blank page, and ends the sheet at its last shown row,
+/// so trailing hidden groups print none.
+#[test]
+fn test_page_break_segments_of_hidden_rows() {
+    let cells: Vec<(String, String)> = (1..=30)
+        .map(|row| (format!("A{row}"), format!("Row{row}")))
+        .collect();
+    let cell_refs: Vec<(&str, &str)> = cells
+        .iter()
+        .map(|(coord, value)| (coord.as_str(), value.as_str()))
+        .collect();
+    let with_breaks = build_xlsx_with_row_breaks(&cell_refs, &[10, 20]);
+    // The first text of each page, empty for a page whose rows are all hidden.
+    let firsts = |hidden: std::ops::RangeInclusive<u32>, options: &ConvertOptions| {
+        let data = rewrite_part(&with_breaks, "xl/worksheets/sheet1.xml", |xml| {
+            hidden.clone().fold(xml, |xml, row| {
+                xml.replace(
+                    &format!("<row r=\"{row}\""),
+                    &format!("<row r=\"{row}\" hidden=\"1\""),
+                )
+            })
+        });
+        let (doc, _) = XlsxParser.parse(&data, options).unwrap();
+        (0..doc.pages.len())
+            .map(|index| {
+                let rows = &get_sheet_page(&doc, index).table.rows;
+                rows.iter()
+                    .map(|row| cell_text(&row.cells[0]))
+                    .find(|text| !text.is_empty())
+                    .unwrap_or_default()
+            })
+            .collect::<Vec<String>>()
+    };
+    let default = ConvertOptions::default();
+    assert_eq!(firsts(11..=20, &default), ["Row1", "", "Row21"]);
+    assert_eq!(firsts(1..=10, &default), ["", "Row11", "Row21"]);
+    assert_eq!(firsts(21..=30, &default), ["Row1", "Row11"]);
+    assert_eq!(firsts(11..=30, &default), ["Row1"]);
+
+    let include = ConvertOptions {
+        include_hidden_rows: true,
+        ..ConvertOptions::default()
+    };
+    assert_eq!(firsts(11..=20, &include), ["Row1", "Row11", "Row21"]);
+}
+
+/// The workbook with one zip part rewritten.
+fn rewrite_part(data: &[u8], part: &str, edit: impl Fn(String) -> String) -> Vec<u8> {
+    let mut archive = zip::ZipArchive::new(Cursor::new(data)).unwrap();
+    let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index).unwrap();
+        let name = entry.name().unwrap().into_owned();
+        let mut bytes = Vec::new();
+        std::io::Read::read_to_end(&mut entry, &mut bytes).unwrap();
+        if name == part {
+            bytes = edit(String::from_utf8(bytes).unwrap()).into_bytes();
+        }
+        out.start_file(name, zip::write::SimpleFileOptions::default())
+            .unwrap();
+        std::io::Write::write_all(&mut out, &bytes).unwrap();
+    }
+    out.finish().unwrap().into_inner()
+}
+
 // ----- Page-column cap (issue #2520) -----
 
 /// One row across `columns` columns, each wide enough to print on its own

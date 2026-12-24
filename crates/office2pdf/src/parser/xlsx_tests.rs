@@ -2160,6 +2160,62 @@ fn test_drawing_only_sheet_resolves_anchors_with_normal_font_metric() {
     }
 }
 
+// ----- Drawings over hidden columns (issue #2527) -----
+
+/// The picture anchored C1:F9 of `splice_picture_drawing`, on a sheet that
+/// `edit` shapes first.
+fn picture_over_sheet(
+    edit: impl FnOnce(&mut umya_spreadsheet::Worksheet),
+) -> crate::ir::SheetImage {
+    let mut book = umya_spreadsheet::new_file();
+    edit(book.get_sheet_mut(&0).unwrap());
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    let data = splice_picture_drawing(&cursor.into_inner(), &one_pixel_png());
+    let (doc, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    get_sheet_page(&doc, 0).images[0].clone()
+}
+
+/// A drawing-only sheet hiding column B places the picture one column to
+/// the left, as Excel does: B takes no width.
+#[test]
+fn test_drawing_only_sheet_leaves_out_a_hidden_column() {
+    let column_pt: f64 = default_column_width_pt(None, 8, 6.0);
+    let image = picture_over_sheet(|sheet| {
+        sheet.get_column_dimension_mut("B").set_hidden(true);
+    });
+    assert!(
+        (image.x_offset_pt - column_pt).abs() < 0.01,
+        "x_offset_pt {} != {column_pt}",
+        image.x_offset_pt
+    );
+}
+
+/// A hidden column past the sheet's cells still takes no width under a
+/// picture: D inside the C:F anchor leaves it two of its three equal columns
+/// wide, and the picture stays where it was.
+#[test]
+fn test_picture_spanning_a_hidden_column_past_the_cells_narrows() {
+    let with_cell = |hide_d: bool| {
+        picture_over_sheet(|sheet| {
+            sheet.get_cell_mut("A1").set_value("Data");
+            if hide_d {
+                sheet.get_column_dimension_mut("D").set_hidden(true);
+            }
+        })
+    };
+    let shown = with_cell(false);
+    let hidden = with_cell(true);
+    let width = |image: &crate::ir::SheetImage| image.image.width.expect("twoCellAnchor width");
+    assert!((hidden.x_offset_pt - shown.x_offset_pt).abs() < 0.01);
+    assert!(
+        (width(&hidden) - width(&shown) * 2.0 / 3.0).abs() < 0.01,
+        "{} against {}",
+        width(&hidden),
+        width(&shown)
+    );
+}
+
 // ── Overrunning `to` column offsets (issue #1149) ────────────────────
 
 /// The width `anchored_image` resolves for the anchor of
@@ -2199,7 +2255,14 @@ fn overrun_sweep_picture_width_pt(
         theme_scheme: None,
         theme_ui_script_faces: ThemeUiScriptFaces::default(),
     };
-    let ctx: SheetContext = empty_sheet_context(sheet, Some(&normal_font), None, None, true);
+    let ctx: SheetContext = empty_sheet_context(
+        sheet,
+        Some(&normal_font),
+        None,
+        None,
+        true,
+        HiddenTracks::default(),
+    );
     let placed: crate::ir::SheetImage = anchored_image(
         xlsx_drawing::RawImageAnchor {
             from_row: 6,
@@ -2300,7 +2363,14 @@ fn test_empty_sheet_context_derives_metric_from_normal_font() {
         theme_scheme: None,
         theme_ui_script_faces: ThemeUiScriptFaces::default(),
     };
-    let calibri_ctx = empty_sheet_context(sheet, Some(&calibri_11), None, None, true);
+    let calibri_ctx = empty_sheet_context(
+        sheet,
+        Some(&calibri_11),
+        None,
+        None,
+        true,
+        HiddenTracks::default(),
+    );
     assert_eq!(resolve_column_unit_pt(sheet, Some(&calibri_11)), 6.0);
     assert_eq!(calibri_ctx.default_column_width_pt, 53.0);
     assert_eq!(calibri_ctx.normal_font, Some(calibri_11));
@@ -2318,14 +2388,22 @@ fn test_empty_sheet_context_derives_metric_from_normal_font() {
     };
     assert_eq!(resolve_column_unit_pt(sheet, Some(&calibri_8)), 4.0);
     assert_eq!(
-        empty_sheet_context(sheet, Some(&calibri_8), None, None, true).default_column_width_pt,
+        empty_sheet_context(
+            sheet,
+            Some(&calibri_8),
+            None,
+            None,
+            true,
+            HiddenTracks::default()
+        )
+        .default_column_width_pt,
         35.0
     );
 
     // No readable Normal font: the shared cell-font fallback finds no cells
     // on an empty sheet and keeps the legacy 5.25pt unit (7px × 0.75); the
     // #621 probes never covered a stylesheet-less workbook.
-    let fallback_ctx = empty_sheet_context(sheet, None, None, None, true);
+    let fallback_ctx = empty_sheet_context(sheet, None, None, None, true, HiddenTracks::default());
     assert_eq!(resolve_column_unit_pt(sheet, None), 5.25);
     assert_eq!(fallback_ctx.default_column_width_pt, 8.0 * 5.25 + 5.0);
     assert_eq!(fallback_ctx.normal_font, None);
@@ -2512,7 +2590,14 @@ fn test_empty_sheet_context_reads_declared_column_widths() {
         theme_ui_script_faces: ThemeUiScriptFaces::default(),
     };
 
-    let ctx = empty_sheet_context(sheet, Some(&calibri_11), None, None, true);
+    let ctx = empty_sheet_context(
+        sheet,
+        Some(&calibri_11),
+        None,
+        None,
+        true,
+        HiddenTracks::default(),
+    );
 
     assert_eq!((ctx.col_start, ctx.col_end), (1, 3));
     assert_eq!(ctx.column_widths.len(), 3);
@@ -2533,7 +2618,7 @@ fn test_empty_sheet_context_without_cols_keeps_the_default_window() {
     let book = umya_spreadsheet::new_file();
     let sheet: &umya_spreadsheet::Worksheet = book.get_sheet(&0).unwrap();
 
-    let ctx = empty_sheet_context(sheet, None, None, None, true);
+    let ctx = empty_sheet_context(sheet, None, None, None, true, HiddenTracks::default());
 
     assert!(ctx.column_widths.is_empty());
     assert_eq!(ctx.num_cols, 0);

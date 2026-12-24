@@ -23,6 +23,18 @@ sheet_names: Array<string> | null,
  */
 xlsx_ui_script: XlsxUiScript, 
 /**
+ * Print XLSX rows the workbook hides (`<row hidden="1">`), rows an
+ * AutoFilter hides among them. Defaults to `false`, matching Excel and
+ * LibreOffice: a hidden row prints at zero height with nothing in it.
+ */
+include_hidden_rows: boolean, 
+/**
+ * Print XLSX columns the workbook hides (`<col hidden="1">`). Defaults to
+ * `false`, matching Excel and LibreOffice: a hidden column prints at zero
+ * width with nothing in it.
+ */
+include_hidden_columns: boolean, 
+/**
  * Filter PPTX slides by range (1-indexed). If `None`, all visible slides
  * are included unless `include_hidden_slides` is enabled.
  */

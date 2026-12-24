@@ -322,6 +322,13 @@ fn test_convert_options_xlsx_ui_script_defaults_to_hangul() {
 }
 
 #[test]
+fn test_hidden_rows_and_columns_are_left_out_by_default() {
+    let options = ConvertOptions::default();
+    assert!(!options.include_hidden_rows);
+    assert!(!options.include_hidden_columns);
+}
+
+#[test]
 fn test_max_page_columns_defaults_to_the_historical_cap() {
     let options = ConvertOptions::default();
     assert_eq!(options.max_page_columns, None);
