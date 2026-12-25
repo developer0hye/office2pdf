@@ -1,0 +1,1063 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 287.7696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 300.48,
+        "x": 49.92,
+        "y": 200.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-e69c070b5ba9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 287.5392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 300.48,
+        "x": 49.92,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-73e9b65aee4f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 193.0752,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 300.48,
+        "x": 49.92,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-c7988d0b1bac",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.84,
+        "x": 50.4,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-4c3961f15560",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.84,
+        "x": 50.4,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-2c924e252950",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.84,
+        "x": 50.4,
+        "y": 241.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-f33e61c3a778",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.36,
+        "x": 150.72,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-e1073cf58898",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.36,
+        "x": 250.56,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-c65bc8d6df34",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.36,
+        "x": 150.72,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-cc256ed0d27c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.36,
+        "x": 250.56,
+        "y": 241.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-edb4f7ea5f9d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 99.36,
+        "x": 150.72,
+        "y": 241.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-dc0cf91611f5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 269.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-f2ce863ff638",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 236.16,
+        "y": 210.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-a89cce050e07",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.56,
+        "x": 159.36,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-c23c62718491",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 83.04,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-06528c08b3a3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 72.0,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-a090475a195f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 62.88,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-94b9fcbae195",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 205.92,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-0a899db440ff",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 56.64,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-c2bc561d82e6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 101.28,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-06e89ce6e3bc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 49.92,
+        "y": 269.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-2704da4161a9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 200.64,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-86a6e5469fc4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 127.2,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-6e8e0bdb0b08",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.88,
+        "y": 94.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-30d3cfe6283b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 111.36,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-e57a2665cacd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 196.32,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-fe61afa88ad1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 102.72,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-b3fd204e3ce1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 230.4,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-a3018a610f5d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 299.52,
+        "y": 246.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-74786530fe7d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 185.76,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-d1f297df5c64",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 149.76,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-a68138913763",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 51.36,
+        "y": 244.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-ac0eab64fb18",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 156.48,
+        "y": 246.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-c89a5c811aa1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 215.52,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-ae6a23b218ea",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 223.2,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-9e4c8592f2ec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 107.52,
+        "y": 94.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-aea176730e34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 120.48,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-648db2a4d743",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 271.68,
+        "y": 246.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-a52d43e4d943",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 283.2,
+        "y": 246.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-467a83aeccfd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 225.12,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-b06fedb39360",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 50.88,
+        "y": 257.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-af4b5e309fa7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 69.6,
+        "y": 94.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-576e8792a358",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 206.88,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-b7b8ecc3ebf0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 71.52,
+        "y": 257.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-6dd2c4b4864e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 102.24,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-cbe5b11dc1cd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 125.28,
+        "y": 94.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-6daecc3b5722",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 108.96,
+        "y": 259.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-ac1c3fa2113f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 150.72,
+        "y": 94.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-6c76b112c860",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 145.44,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-cf4852ef6672",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 57.12,
+        "y": 269.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-9a9b57482ed9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 76.32,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-b0804bb31566",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 76.8,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-eeb8e849ee28",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.64,
+        "x": 85.92,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-0dcce6b9f0dc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 215.04,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-d2e2584d6238",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 75.36,
+        "y": 245.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-1acdba2e0921",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 184.32,
+        "y": 114.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-d43cd40a3f35",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 133.44,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-80a945e6e560",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 95.52,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-1e52166a68de",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 180.0,
+        "y": 244.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-835f2e88fff6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 62.4,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-04a609d5f7cf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 83.52,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-9ded278ef680",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 78.72,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-30885b575b18",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 58.56,
+        "y": 246.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-33ca7413ab91",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 144.0,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-9be73bb2a1b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 139.68,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and table rules. The second table's first row is 0.5pt less high than Word's and the second about 0.1pt, so its lower rules are 0.5-0.6pt high and \"The end.\" below is 1.1pt high; that is row height with rules, not the spacing this change is about. Checked in the 150 DPI images of the whole page: every line and rule is there, and every row has Word's gaps."
+      },
+      "id": "p1-038325518ba3",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 65,
+    "duplicate": 0,
+    "total": 65,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

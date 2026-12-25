@@ -210,7 +210,7 @@ fn tracked_property_change_does_not_count() {
 }
 
 #[test]
-fn table_cell_is_a_flow_of_its_own() {
+fn paragraphs_of_one_cell_are_neighbours() {
     // Probe c22.
     let body: String = table(&[
         paragraph(Some("ListParagraph"), "", "Cell item one"),
@@ -225,8 +225,8 @@ fn table_cell_is_a_flow_of_its_own() {
 #[test]
 fn paragraph_above_a_table_neighbours_its_first_paragraph() {
     // Probes c23/c25: both gaps across the top edge drop. Probe c27: the last
-    // paragraph of a cell meets nothing below it, and a non-default style
-    // below the table follows no same-style paragraph (c23).
+    // paragraph of the last cell meets the row's end mark, and so does the
+    // paragraph below the table (c23), which has another style here.
     let body: String = [
         paragraph(Some("ListParagraph"), "", "Above the table"),
         table(&[
@@ -240,6 +240,104 @@ fn paragraph_above_a_table_neighbours_its_first_paragraph() {
         drops(&body, Some(&styles_xml())),
         vec![(false, true), (true, true), (true, false), (false, false)]
     );
+}
+
+/// The rows of a table with one paragraph of each given style per cell.
+fn rows(style_ids: &[&[Option<&str>]]) -> String {
+    let rows = style_ids.iter().map(|row| {
+        let cells = row.iter().map(|style_id| {
+            let cell: String = paragraph(*style_id, "<w:contextualSpacing/>", "Cell");
+            format!("<w:tc>{cell}</w:tc>")
+        });
+        format!("<w:tr>{}</w:tr>", cells.collect::<String>())
+    });
+    format!("<w:tbl>{}</w:tbl>", rows.collect::<String>())
+}
+
+/// Word for Mac 16.118 (issue #2889): the first paragraph of a cell follows the last one
+/// of the cell before it, and the last cell of a row comes before the row's end mark.
+#[test]
+fn paragraphs_of_adjacent_cells_are_neighbours() {
+    const LIST: Option<&str> = Some("ListParagraph");
+    let body: String = [
+        paragraph(None, "", "Above"),
+        rows(&[&[LIST, LIST, LIST], &[LIST, None, LIST]]),
+        paragraph(None, "", "Between"),
+        rows(&[&[None, None], &[None, LIST]]),
+    ]
+    .concat();
+    assert_eq!(
+        drops(&body, Some(&styles_xml())),
+        vec![
+            (false, false),
+            (false, true),
+            (true, true),
+            (true, false),
+            (false, false),
+            (false, false),
+            (false, false),
+            (false, false),
+            (true, true),
+            (true, true),
+            (true, false),
+            (false, false),
+        ]
+    );
+}
+
+/// Word for Mac 16.118: a nested table's rows end as those of any table, and the edge of
+/// a cell comes between its last paragraph and the next cell.
+#[test]
+fn a_nested_table_keeps_the_order_of_the_document() {
+    const LIST: Option<&str> = Some("ListParagraph");
+    let last: String = paragraph(LIST, "", "Last");
+    let body: String = format!(
+        "{}<w:tbl><w:tr><w:tc>{}{last}</w:tc><w:tc>{last}</w:tc><w:tc>{}</w:tc></w:tr></w:tbl>",
+        paragraph(LIST, "", "Above"),
+        rows(&[&[LIST, LIST]]),
+        paragraph(None, "<w:contextualSpacing/>", "Default"),
+    );
+    assert_eq!(
+        drops(&body, Some(&styles_xml())),
+        vec![
+            (false, true),
+            (true, true),
+            (true, false),
+            (false, true),
+            (true, false),
+            (false, true),
+        ]
+    );
+}
+
+/// Word for Mac 16.118 leaves the whole 15pt above the second cell, where the same
+/// paragraphs in one cell leave 5pt.
+#[test]
+fn a_gap_dropped_across_the_edge_of_a_cell_does_not_offset_the_next_one() {
+    let first = paragraph(Some("ListParagraph"), "", "First");
+    let second = paragraph(
+        Some("ListParagraph"),
+        r#"<w:contextualSpacing w:val="0"/>"#,
+        "Second",
+    );
+    let gap_above_second = |body: &str| -> Option<f64> {
+        let context =
+            ContextualSpacingContext::from_xml(Some(&document_xml(body)), Some(&styles_xml()));
+        let mut gaps: Vec<Option<f64>> = Vec::new();
+        for (before, after) in [(0.0, 10.0), (15.0, 0.0)] {
+            let (mut before, mut after) = (Some(before), Some(after));
+            context
+                .next_paragraph(Some("ListParagraph"))
+                .apply(&mut before, &mut after);
+            gaps.push(before);
+        }
+        gaps[1]
+    };
+    let one_cell = format!("<w:tbl><w:tr><w:tc>{first}{second}</w:tc></w:tr></w:tbl>");
+    let two_cells =
+        format!("<w:tbl><w:tr><w:tc>{first}</w:tc><w:tc>{second}</w:tc></w:tr></w:tbl>");
+    assert_eq!(gap_above_second(&one_cell), Some(5.0));
+    assert_eq!(gap_above_second(&two_cells), Some(15.0));
 }
 
 #[test]

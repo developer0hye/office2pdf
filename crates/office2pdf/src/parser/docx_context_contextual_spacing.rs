@@ -19,11 +19,14 @@
 //!   `w:after` from the `w:before`, and the subtraction outlives the drop.
 //!   With `w:doNotUseHTMLParagraphAutoSpacing` the gaps add up, so nothing is
 //!   subtracted (see `docx_paragraph_gaps`).
-//! - A table cell is a flow of its own, like the body. The paragraph directly
-//!   above a table and the table's first paragraph are neighbours, but their
-//!   gaps add up across the boundary instead of collapsing, so no offset
-//!   applies there. The paragraph directly below a table follows the table's
-//!   end-of-row mark, which has the default paragraph style.
+//! - Neighbours are neighbours in document order, also across the edges of
+//!   table cells: the paragraph above a table and the table's first one, the
+//!   last paragraph of a cell and the first one of the next cell in the row.
+//!   The gaps on the two sides of such an edge add up instead of collapsing,
+//!   so no offset applies there.
+//! - A row ends with a mark in the default paragraph style. It stands between
+//!   the last paragraph of the row and the first one of the next row or below
+//!   the table (issue #2889).
 //!
 //! The published `docx-rs` parses none of this, and reading a fork field would
 //! make the crate unpublishable (issue #1041), so the flag is scanned from the
@@ -32,8 +35,8 @@
 //! Paragraphs are counted in document order exactly as the converter reaches
 //! them, using the skip set and the drift-guarded cursor of
 //! [`super::paragraph_cursor`] (issue #1689). The walk is this module's own
-//! because the flag also needs the flows a table opens, which no other
-//! paragraph property reads.
+//! because the flag also needs the edges of table cells and rows, which no
+//! other paragraph property reads.
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -202,27 +205,20 @@ impl StyleSheet {
     }
 }
 
-/// Where a flow stands, as seen by the next paragraph to arrive in it.
-#[derive(Clone, Copy)]
-enum FlowCursor {
-    Start,
-    Paragraph(usize),
-    TableEnd,
-}
-
-/// What a paragraph's `w:before` meets.
+/// What stands beside a paragraph in document order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Above {
-    /// The paragraph directly above in the same flow.
+enum Neighbour {
+    /// The paragraph directly beside this one in the same flow.
     Paragraph(usize),
-    /// The paragraph directly above the table this paragraph opens. Word
-    /// drops both gaps across the boundary (probe c25), but adds them rather
-    /// than collapsing them when they stand (c26).
-    ParagraphAboveTable(usize),
-    /// A table's end-of-row mark, which has the default paragraph style: a
-    /// flagged default-style paragraph below a table drops its `w:before`
-    /// (probes c29/c30), one of another style keeps it (c23).
-    TableEnd,
+    /// A paragraph on the other side of the edge of a cell. Word drops both
+    /// gaps across the edge (probe c25), but adds them rather than collapsing
+    /// them when they stand (c26).
+    ParagraphAcrossEdge(usize),
+    /// A table's end-of-row mark, which has the default paragraph style and
+    /// stands between the last paragraph of a row and the first one of the next
+    /// row or below the table: a flagged default-style paragraph drops its gap
+    /// toward it (probes c29/c30), one of another style keeps it (c23).
+    RowEnd,
 }
 
 /// A `w:p` as this module's flow-aware scan saw it.
@@ -232,49 +228,31 @@ struct BodyParagraph {
     style_id: Option<String>,
     /// The paragraph's own `w:contextualSpacing`, if it states one.
     contextual_spacing: Option<bool>,
-    above: Option<Above>,
-    /// The paragraph its `w:after` meets: the one directly below in its flow,
-    /// or the first paragraph of a table directly below. The last paragraph
-    /// of a cell meets none (probes c27/c28).
-    next: Option<usize>,
+    /// What its `w:before` meets.
+    above: Option<Neighbour>,
+    /// What its `w:after` meets.
+    below: Option<Neighbour>,
 }
 
 fn scan_paragraphs(xml: &str) -> Vec<BodyParagraph> {
     let mut reader = Reader::from_str(xml);
     reader.config_mut().trim_text(true);
     let mut paragraphs: Vec<BodyParagraph> = Vec::new();
-    // One cursor per open flow: the body, a table cell, a text box.
-    let mut flows: Vec<FlowCursor> = Vec::new();
+    // What came last in each open story: the body, and a text box in it.
+    let mut stories: Vec<Option<Neighbour>> = Vec::new();
     let mut open_paragraphs: Vec<usize> = Vec::new();
-    // The paragraph above a table, until the table's first paragraph arrives.
-    let mut paragraph_above_table: Option<usize> = None;
     let mut in_body = false;
     let mut in_paragraph_properties = false;
     let mut skipped_depth: usize = 0;
 
-    let open_paragraph = |paragraphs: &mut Vec<BodyParagraph>,
-                          flows: &[FlowCursor],
-                          paragraph_above_table: &mut Option<usize>|
-     -> usize {
-        let index = paragraphs.len();
-        let above = match (paragraph_above_table.take(), flows.last()) {
-            (Some(above), _) => {
-                paragraphs[above].next = Some(index);
-                Some(Above::ParagraphAboveTable(above))
-            }
-            (None, Some(&FlowCursor::Paragraph(above))) => {
-                paragraphs[above].next = Some(index);
-                Some(Above::Paragraph(above))
-            }
-            (None, Some(FlowCursor::TableEnd)) => Some(Above::TableEnd),
-            (None, Some(FlowCursor::Start) | None) => None,
-        };
-        paragraphs.push(BodyParagraph {
-            above,
-            ..BodyParagraph::default()
-        });
-        index
-    };
+    // The next paragraph is on the other side of the edge of a cell.
+    fn cross_edge(stories: &mut [Option<Neighbour>]) {
+        if let Some(last) = stories.last_mut()
+            && let Some(Neighbour::Paragraph(above)) = *last
+        {
+            *last = Some(Neighbour::ParagraphAcrossEdge(above));
+        }
+    }
 
     loop {
         let (element, is_empty) = match reader.read_event() {
@@ -289,22 +267,28 @@ fn scan_paragraphs(xml: &str) -> Vec<BodyParagraph> {
                 match name.as_ref() {
                     b"body" => {
                         in_body = false;
-                        flows.pop();
+                        stories.pop();
                     }
-                    b"tc" | b"txbxContent" if in_body => {
-                        flows.pop();
+                    b"txbxContent" if in_body => {
+                        stories.pop();
                     }
-                    b"tbl" if in_body => {
-                        paragraph_above_table = None;
-                        if let Some(flow) = flows.last_mut() {
-                            *flow = FlowCursor::TableEnd;
+                    b"tc" if in_body => cross_edge(&mut stories),
+                    b"tr" if in_body => {
+                        if let Some(last) = stories.last_mut() {
+                            if let Some(
+                                Neighbour::Paragraph(above) | Neighbour::ParagraphAcrossEdge(above),
+                            ) = *last
+                            {
+                                paragraphs[above].below = Some(Neighbour::RowEnd);
+                            }
+                            *last = Some(Neighbour::RowEnd);
                         }
                     }
                     b"p" if in_body => {
                         if let Some(index) = open_paragraphs.pop()
-                            && let Some(flow) = flows.last_mut()
+                            && let Some(last) = stories.last_mut()
                         {
-                            *flow = FlowCursor::Paragraph(index);
+                            *last = Some(Neighbour::Paragraph(index));
                         }
                         in_paragraph_properties = false;
                     }
@@ -324,22 +308,29 @@ fn scan_paragraphs(xml: &str) -> Vec<BodyParagraph> {
         match name.as_ref() {
             b"body" if !is_empty => {
                 in_body = true;
-                flows.push(FlowCursor::Start);
+                stories.push(None);
             }
-            b"tc" | b"txbxContent" if in_body && !is_empty => flows.push(FlowCursor::Start),
-            b"tbl" if in_body => {
-                // A nested table opening a cell leaves the outer table's
-                // pending paragraph waiting: the first paragraph in document
-                // order is the one Word meets.
-                if let Some(&FlowCursor::Paragraph(above)) = flows.last() {
-                    paragraph_above_table = Some(above);
-                }
-            }
+            b"txbxContent" if in_body && !is_empty => stories.push(None),
+            b"tbl" if in_body => cross_edge(&mut stories),
             b"p" if in_body => {
-                let index = open_paragraph(&mut paragraphs, &flows, &mut paragraph_above_table);
+                let index: usize = paragraphs.len();
+                let above: Option<Neighbour> = stories.last().copied().flatten();
+                match above {
+                    Some(Neighbour::Paragraph(above)) => {
+                        paragraphs[above].below = Some(Neighbour::Paragraph(index));
+                    }
+                    Some(Neighbour::ParagraphAcrossEdge(above)) => {
+                        paragraphs[above].below = Some(Neighbour::ParagraphAcrossEdge(index));
+                    }
+                    Some(Neighbour::RowEnd) | None => {}
+                }
+                paragraphs.push(BodyParagraph {
+                    above,
+                    ..BodyParagraph::default()
+                });
                 if is_empty {
-                    if let Some(flow) = flows.last_mut() {
-                        *flow = FlowCursor::Paragraph(index);
+                    if let Some(last) = stories.last_mut() {
+                        *last = Some(Neighbour::Paragraph(index));
                     }
                 } else {
                     open_paragraphs.push(index);
@@ -371,7 +362,8 @@ fn scan_paragraphs(xml: &str) -> Vec<BodyParagraph> {
 struct ParagraphContextualRule {
     drops_before: bool,
     drops_after: bool,
-    /// The paragraph above, when it dropped its `w:after` toward this one.
+    /// The paragraph above in the same cell or story, when it dropped its
+    /// `w:after` toward this one.
     after_dropped_above: Option<usize>,
 }
 
@@ -389,40 +381,34 @@ fn resolve_rules(
         .collect();
     let row_end_style_id: Option<&str> = sheet.effective_style_id(None);
 
+    let has_style_of = |index: usize, neighbour: Option<Neighbour>| match neighbour {
+        Some(Neighbour::Paragraph(other) | Neighbour::ParagraphAcrossEdge(other)) => {
+            style_ids[other] == style_ids[index]
+        }
+        Some(Neighbour::RowEnd) => style_ids[index] == row_end_style_id,
+        None => false,
+    };
+
     let drops_after: Vec<bool> = paragraphs
         .iter()
         .enumerate()
-        .map(|(index, paragraph)| {
-            flags[index]
-                && paragraph
-                    .next
-                    .is_some_and(|next| style_ids[next] == style_ids[index])
-        })
+        .map(|(index, paragraph)| flags[index] && has_style_of(index, paragraph.below))
         .collect();
     paragraphs
         .iter()
         .enumerate()
-        .map(|(index, paragraph)| {
-            let has_same_style_above = match paragraph.above {
-                Some(Above::Paragraph(above) | Above::ParagraphAboveTable(above)) => {
-                    style_ids[above] == style_ids[index]
-                }
-                Some(Above::TableEnd) => style_ids[index] == row_end_style_id,
-                None => false,
-            };
-            ScannedParagraph {
-                style_id: paragraph.style_id.clone(),
-                value: ParagraphContextualRule {
-                    drops_before: flags[index] && has_same_style_above,
-                    drops_after: drops_after[index],
-                    // `drops_after[above]` already means the paragraph above
-                    // shares this one's style, because this is its `next`.
-                    after_dropped_above: match paragraph.above {
-                        Some(Above::Paragraph(above)) if drops_after[above] => Some(above),
-                        _ => None,
-                    },
+        .map(|(index, paragraph)| ScannedParagraph {
+            style_id: paragraph.style_id.clone(),
+            value: ParagraphContextualRule {
+                drops_before: flags[index] && has_style_of(index, paragraph.above),
+                drops_after: drops_after[index],
+                // `drops_after[above]` already means the paragraph above
+                // shares this one's style, because this is what it meets.
+                after_dropped_above: match paragraph.above {
+                    Some(Neighbour::Paragraph(above)) if drops_after[above] => Some(above),
+                    _ => None,
                 },
-            }
+            },
         })
         .collect()
 }
