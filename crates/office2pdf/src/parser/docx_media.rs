@@ -2,7 +2,7 @@ use super::contexts::DocxConversionContext;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
     HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, StyleMap,
-    VmlTextBoxInfo, WrapContext, convert_paragraph_blocks, convert_table,
+    VmlTextBoxInfo, WrapContext, convert_labelled_paragraph_blocks, convert_table,
     convert_table_in_text_box, withheld_paragraph_block,
 };
 use crate::parser::units::emu_to_pt;
@@ -281,6 +281,7 @@ pub(super) fn extract_drawing_text_box_blocks(
     };
 
     let layout: DrawingTextBoxInfo = ctx.drawing_text_boxes.consume_next();
+    let _text_box = ctx.numbering.enter_text_box();
     let mut blocks: Vec<Block> = Vec::new();
     let is_anchored: bool = text_box.position_type == docx_rs::DrawingPositionType::Anchor;
     for child in &text_box.children {
@@ -288,7 +289,7 @@ pub(super) fn extract_drawing_text_box_blocks(
             docx_rs::TextBoxContentChild::Paragraph(para) => {
                 // A text box carries its own flow: Word lays its paragraphs
                 // out as body text even when the box is anchored in a cell.
-                convert_paragraph_blocks(
+                convert_labelled_paragraph_blocks(
                     para,
                     &mut blocks,
                     images,
@@ -296,6 +297,7 @@ pub(super) fn extract_drawing_text_box_blocks(
                     style_map,
                     ctx,
                     None,
+                    true,
                 );
             }
             docx_rs::TextBoxContentChild::Table(table) => {

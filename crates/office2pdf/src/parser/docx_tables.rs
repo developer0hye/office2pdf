@@ -2,7 +2,7 @@ use super::contexts::{DocxConversionContext, ResolvedTableStyle, apply_table_tex
 use super::{
     Alignment, Block, BorderLineStyle, BorderSide, CellBorder, CellVerticalAlign, Color,
     HyperlinkMap, ImageMap, Insets, LineCap, LineJoin, MAX_TABLE_DEPTH, StyleMap, Table, TableCell,
-    TableRow, convert_paragraph_blocks, parse_hex_color, withheld_paragraph_block,
+    TableRow, convert_labelled_paragraph_blocks, parse_hex_color, withheld_paragraph_block,
 };
 use crate::ir::TableBorderPaintModel;
 use crate::parser::units::{emu_to_pt, twips_to_pt};
@@ -46,6 +46,8 @@ struct CellContentExtractionContext<'a> {
     style_map: &'a StyleMap,
     ctx: &'a DocxConversionContext,
     depth: usize,
+    /// Whether the cell continues a vertical merge, so nothing of it is drawn.
+    is_hidden: bool,
 }
 
 fn extract_margin_side_points(side_json: &serde_json::Value) -> Option<f64> {
@@ -254,6 +256,7 @@ fn convert_table_with_context(
         style_map,
         ctx,
         depth,
+        is_hidden: false,
     };
     let mut raw_rows = extract_raw_rows(
         table,
@@ -432,7 +435,14 @@ fn extract_raw_rows(
                     column_count,
                 )
             });
-            let content = extract_cell_content(cell, cell_content_context, table_space_after);
+            let content = extract_cell_content(
+                cell,
+                CellContentExtractionContext {
+                    is_hidden: vmerge.as_deref() == Some("continue"),
+                    ..cell_content_context
+                },
+                table_space_after,
+            );
             if let Some(picture_height) = in_cell_floating_picture_height(cell) {
                 in_cell_picture_floor = Some(
                     in_cell_picture_floor.map_or(picture_height, |floor| floor.max(picture_height)),
@@ -1173,12 +1183,13 @@ fn extract_cell_content(
         style_map,
         ctx,
         depth,
+        is_hidden,
     } = cell_content_context;
     let mut blocks: Vec<Block> = Vec::new();
     for content in &cell.children {
         match content {
             docx_rs::TableCellContent::Paragraph(para) => {
-                convert_paragraph_blocks(
+                convert_labelled_paragraph_blocks(
                     para,
                     &mut blocks,
                     images,
@@ -1186,6 +1197,7 @@ fn extract_cell_content(
                     style_map,
                     ctx,
                     table_style_space_after,
+                    !is_hidden,
                 );
             }
             docx_rs::TableCellContent::Table(nested_table) if depth < MAX_TABLE_DEPTH => {
@@ -1233,11 +1245,12 @@ fn extend_with_cell_sdt_content(
         style_map,
         ctx,
         depth,
+        is_hidden,
     } = cell_content_context;
     for child in &sdt.children {
         match child {
             docx_rs::StructuredDataTagChild::Paragraph(para) => {
-                convert_paragraph_blocks(
+                convert_labelled_paragraph_blocks(
                     para,
                     blocks,
                     images,
@@ -1245,6 +1258,7 @@ fn extend_with_cell_sdt_content(
                     style_map,
                     ctx,
                     table_style_space_after,
+                    !is_hidden,
                 );
             }
             docx_rs::StructuredDataTagChild::Table(nested_table) if depth < MAX_TABLE_DEPTH => {

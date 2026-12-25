@@ -4080,6 +4080,7 @@ fn generate_cell_paragraph(
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     let style: &ParagraphStyle = &para.style;
+    let metric_runs: &[Run] = runs_after_inline_list_number(para);
     let alignment = style.alignment;
     let align_str: Option<&str> = match alignment {
         Some(Alignment::Left) => Some("left"),
@@ -4091,7 +4092,7 @@ fn generate_cell_paragraph(
         // PowerPoint table rows retain the plain line's descent gap as their
         // horizontal rules sit on track boundaries; slide text boxes scale a
         // full 1.2em line instead (issues #663 and #1914).
-        powerpoint_table_line_height_settings(&para.runs, style)
+        powerpoint_table_line_height_settings(metric_runs, style)
     } else {
         // Off-slide, table-cell text occupies the font's full single-spacing
         // (hhea) line as a fixed box: a single-line cell must fill the whole
@@ -4102,7 +4103,7 @@ fn generate_cell_paragraph(
         // cell in it shares a baseline, the numeric ones included
         // (issues #498, #518).
         word_cell_line_box_settings(
-            &para.runs,
+            metric_runs,
             style,
             cell.line_grid_pitch,
             cell.row_east_asian,
@@ -4120,7 +4121,7 @@ fn generate_cell_paragraph(
     // mutually exclusive: `word_cell_line_box` bails on a paragraph that
     // declares a `LineBox`.
     let word_line_box: Option<CellLineBox> = word_cell_line_box(
-        &para.runs,
+        metric_runs,
         style,
         cell.line_grid_pitch,
         cell.row_east_asian,
@@ -4182,7 +4183,7 @@ fn generate_cell_paragraph(
     let paragraph_metric_runs: Option<&[Run]> = if para.runs.is_empty() {
         cell.paragraph_mark_metric_runs.as_deref()
     } else {
-        Some(&para.runs)
+        Some(metric_runs)
     };
     let interparagraph_line_advance_pt: Option<f64> = if cell.has_following_flow_content
         && !cell.uses_powerpoint_line_box
@@ -4282,7 +4283,7 @@ fn generate_cell_paragraph(
         );
         out.push_str(")[\n");
         write_line_box_settings(out, style.line_box);
-        write_par_settings(out, style, &para.runs, true);
+        write_par_settings(out, style, metric_runs, true);
         if let Some(align_str) = align_str {
             let _ = writeln!(out, "  #set align({align_str})");
         }

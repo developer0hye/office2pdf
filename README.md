@@ -316,6 +316,10 @@ Numbering-level run properties format marker fonts, sizes, weight and color
 without changing body text. Inline prefixes retain ancestor counters, decimal
 and zero-padded decimal, alphabetic and Roman formats, and literal label text.
 Inline markers retain their size without stretching body line spacing.
+Table cells and text boxes draw list labels in the first line of the paragraph.
+Numbers run in document order through tables and sections; text boxes share a
+sequence of their own. List paragraphs directly in a header or footer have no
+labels yet (#2893), nor do items that hold only a picture or a break (#2895).
 Custom `TextStyle` values use `line_box: None` for automatic run edges.
 
 DOCX child numbering supports never-restart and earlier-level restart rules;

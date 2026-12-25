@@ -1789,66 +1789,17 @@ fn renderable_unordered_marker(
     marker_text: &str,
     marker_style: Option<&TextStyle>,
 ) -> (String, Option<TextStyle>) {
-    let mut normalized_text: String = marker_text.to_string();
-    let mut normalized_style: Option<TextStyle> = marker_style.cloned();
-
-    if let Some(font_family) = marker_style.and_then(|style| style.font_family.as_deref())
-        && let Some(mapped_text) = map_symbol_font_marker(font_family, marker_text)
-    {
-        normalized_text = mapped_text.to_string();
-        if let Some(style) = normalized_style.as_mut() {
+    let font_family: Option<&str> = marker_style.and_then(|style| style.font_family.as_deref());
+    let (text, replaces_symbol_font) =
+        crate::numbering::displayable_bullet(marker_text, font_family);
+    let mut style: Option<TextStyle> = marker_style.cloned();
+    if replaces_symbol_font {
+        if let Some(style) = style.as_mut() {
             style.font_family = None;
         }
-        if normalized_style
-            .as_ref()
-            .is_some_and(|style| !has_text_properties(style))
-        {
-            normalized_style = None;
-        }
+        style = style.filter(has_text_properties);
     }
-
-    // Symbol-font bullets without their font metadata arrive as Unicode
-    // private-use codepoints; map the common Word defaults and fall back to
-    // a disc so no tofu box reaches the page.
-    if normalized_text
-        .chars()
-        .any(|ch| ('\u{E000}'..='\u{F8FF}').contains(&ch))
-    {
-        normalized_text = match normalized_text.chars().next() {
-            Some('\u{F0B7}') => "•".to_string(),
-            Some('\u{F0A7}') => "▪".to_string(),
-            Some('\u{F0D8}') => "➢".to_string(),
-            Some('\u{F076}') => "❖".to_string(),
-            _ => "•".to_string(),
-        };
-    }
-
-    (normalized_text, normalized_style)
-}
-
-fn map_symbol_font_marker(font_family: &str, marker_text: &str) -> Option<&'static str> {
-    let mut chars = marker_text.chars();
-    let marker_char = chars.next()?;
-    if chars.next().is_some() {
-        return None;
-    }
-
-    let normalized_family: String = font_family
-        .chars()
-        .filter(|character| !character.is_whitespace() && *character != '-')
-        .flat_map(char::to_lowercase)
-        .collect();
-
-    match (normalized_family.as_str(), marker_char) {
-        ("symbol", '\u{F0B7}') => Some("•"),
-        ("wingdings", '\u{00D8}') => Some("➢"),
-        ("wingdings", '\u{00E8}') => Some("➔"),
-        ("wingdings", '\u{00FB}') => Some("✖"),
-        ("wingdings", '\u{00FC}') => Some("✔"),
-        ("wingdings", '\u{00FD}') => Some("☒"),
-        ("wingdings", '\u{00FE}') => Some("☑"),
-        _ => None,
-    }
+    (text, style)
 }
 
 /// Carry a Word boundary's collapsed gap or a PowerPoint item's own gap.

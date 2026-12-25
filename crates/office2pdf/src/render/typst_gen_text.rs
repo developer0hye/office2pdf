@@ -224,6 +224,15 @@ fn inline_numbering_prefix_len(style: &ParagraphStyle) -> Option<usize> {
     )
 }
 
+/// The runs that size a paragraph's lines: those after its list label, or the label
+/// when the item has no text of its own.
+pub(super) fn runs_after_inline_list_number(para: &Paragraph) -> &[Run] {
+    inline_numbering_prefix_len(&para.style)
+        .and_then(|label_len| para.runs.get(label_len..))
+        .filter(|runs| !runs.is_empty())
+        .unwrap_or(&para.runs)
+}
+
 fn word_inline_numbering_runs(para: &Paragraph, line_grid_pitch: Option<f64>) -> Option<Vec<Run>> {
     if para.style.line_box.is_some()
         || matches!(
