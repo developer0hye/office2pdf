@@ -850,6 +850,7 @@ fn test_codegen_display_math() {
         MathEquation {
             content: "frac(a, b)".to_string(),
             display: true,
+            alignment: None,
         },
     )])]);
 
@@ -867,6 +868,7 @@ fn test_codegen_inline_math() {
         MathEquation {
             content: "x^2".to_string(),
             display: false,
+            alignment: None,
         },
     )])]);
 
@@ -884,6 +886,7 @@ fn test_codegen_complex_math() {
         MathEquation {
             content: "sum_(i=1)^n i".to_string(),
             display: true,
+            alignment: None,
         },
     )])]);
 

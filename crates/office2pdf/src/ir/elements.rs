@@ -1182,8 +1182,11 @@ impl ChartSeries {
 pub struct MathEquation {
     /// Typst math notation content (without surrounding `$` delimiters).
     pub content: String,
-    /// Whether this is a display equation (centered, on its own line) vs inline.
+    /// Whether this is a display equation (on its own line) vs inline.
     pub display: bool,
+    /// Where a display equation stands in a line of a paragraph that has other
+    /// lines. `None` leaves it where the paragraph's alignment puts it.
+    pub alignment: Option<super::style::Alignment>,
 }
 
 /// How text wraps around a floating image.
@@ -1292,6 +1295,10 @@ pub struct FloatingTextBox {
 /// the outline, so the box travels with the run it was anchored to (issues
 /// #1690, #1889). An inline cached diagram, and an inline picture that shares
 /// its paragraph with text, ride the line in the same box (issue #2227).
+///
+/// A box that holds one [`Block::MathEquation`] and nothing else is the
+/// equation itself: it is set in the line without a box, so its size is not
+/// used (issue #2859).
 #[derive(Debug, Clone)]
 pub struct InlineTextBox {
     /// The box's own flow, including paragraphs, tables, and pictures.
@@ -1557,8 +1564,8 @@ pub struct Run {
     /// the content is rendered at the bottom of the page.
     pub footnote: Option<Vec<Run>>,
     /// A DrawingML text box, diagram or picture anchored inline at this run
-    /// (`wp:inline`). Boxed because every run carries the field while almost
-    /// none carries a box.
+    /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because
+    /// every run carries the field while almost none carries a box.
     pub inline_box: Option<Box<InlineTextBox>>,
 }
 

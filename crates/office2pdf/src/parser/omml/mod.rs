@@ -23,7 +23,9 @@ use unicode::unicode_to_typst;
 /// Convert an OMML XML fragment to Typst math notation.
 ///
 /// The input should be the inner content of an `<m:oMath>` element.
-/// Returns the Typst math notation string (without `$` delimiters).
+/// Returns the Typst math notation string (without `$` delimiters). Every line
+/// of an equation array in it calls [`ARRAY_LINE_STYLE`], which the caller has to
+/// replace with the style the equation is set in.
 pub(crate) fn omml_to_typst(xml: &str) -> String {
     let wrapped = format!(
         "<root xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\">{xml}</root>"
@@ -158,6 +160,17 @@ fn ensure_math_separator(out: &mut String) {
 /// around the box ends the code expression: a delimiter after a bare `#box(..)`
 /// would be read as its arguments.
 const EMPTY_OPERAND: &str = "upright(#box(width: 0.919em, height: 0.778em))";
+
+/// Stands for the Typst function that sets a line of an equation array at the
+/// size of the line the array stands in: `display` or `inline`. Only the
+/// paragraph shows which (issue #2859).
+pub(crate) const ARRAY_LINE_STYLE: char = '\u{FDD2}';
+
+/// The line box of Cambria, above and below the baseline in em. Word gives it
+/// to every equation and to every line of an equation array, whatever the text
+/// around is set in (issue #2859).
+pub(crate) const EQUATION_LINE_ASCENT_EM: f64 = 0.9502;
+pub(crate) const EQUATION_LINE_DESCENT_EM: f64 = 0.2222;
 
 /// `typst`, or the blank for an operand that holds nothing.
 fn operand(typst: &str) -> &str {
@@ -837,12 +850,22 @@ fn parse_eq_array(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    for (i, eq) in equations.iter().enumerate() {
-        if i > 0 {
-            out.push_str(" \\ ");
-        }
-        out.push_str(operand(eq));
-    }
+    // Word stacks the lines around the axis of the line they stand in, at the
+    // size of that line and each as high as Cambria's line box. A Typst matrix
+    // stacks its rows so and aligns them at `&` too, but sets them smaller. The
+    // empty box gives a row its height; as a closing sign it adds no space.
+    let strut: String = format!(
+        "class(\"closing\", #box(height: {}em, baseline: {EQUATION_LINE_DESCENT_EM}em))",
+        EQUATION_LINE_ASCENT_EM + EQUATION_LINE_DESCENT_EM
+    );
+    let lines: Vec<String> = equations
+        .iter()
+        .map(|equation| format!("{ARRAY_LINE_STYLE}({} {strut})", operand(equation)))
+        .collect();
+    out.push_str(&format!(
+        "mat(delim: #none, row-gap: #0pt, {})",
+        lines.join("; ")
+    ));
 }
 
 /// `func(body, lim)` when `base` is exactly one `func(body)` call.
@@ -930,82 +953,6 @@ fn wrap_if_needed(s: &str) -> String {
     } else {
         format!("({trimmed})")
     }
-}
-
-/// Scan `word/document.xml` for math equations.
-///
-/// Returns `(body_child_index, typst_math, is_display)` tuples.
-pub(crate) fn scan_math_equations(xml: &str) -> Vec<(usize, String, bool)> {
-    let mut results = Vec::new();
-    let mut reader = Reader::from_str(xml);
-
-    let mut in_body = false;
-    let mut body_child_index: usize = 0;
-    let mut depth_in_body: u32 = 0;
-
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref e)) => {
-                let local = e.local_name();
-                let name = local.as_ref();
-
-                if name == b"body" {
-                    in_body = true;
-                    depth_in_body = 0;
-                    body_child_index = 0;
-                    continue;
-                }
-
-                if in_body {
-                    depth_in_body += 1;
-
-                    if name == b"oMathPara" {
-                        let Ok(inner) = reader.read_text(e.name()) else {
-                            break;
-                        };
-                        let typst = inner
-                            .decode()
-                            .map(|inner| omml_to_typst(&inner))
-                            .unwrap_or_default();
-                        if !typst.is_empty() {
-                            results.push((body_child_index, typst, true));
-                        }
-                        // `read_text` consumed the End event, adjust depth
-                        depth_in_body -= 1;
-                    } else if name == b"oMath" {
-                        let Ok(inner) = reader.read_text(e.name()) else {
-                            break;
-                        };
-                        let typst = inner
-                            .decode()
-                            .map(|inner| omml_to_typst(&inner))
-                            .unwrap_or_default();
-                        if !typst.is_empty() {
-                            results.push((body_child_index, typst, false));
-                        }
-                        // `read_text` consumed the End event, adjust depth
-                        depth_in_body -= 1;
-                    }
-                }
-            }
-            Ok(Event::End(ref e)) => {
-                let name = e.local_name();
-                if name.as_ref() == b"body" {
-                    in_body = false;
-                } else if in_body && depth_in_body > 0 {
-                    depth_in_body -= 1;
-                    if depth_in_body == 0 {
-                        body_child_index += 1;
-                    }
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
-        }
-    }
-
-    results
 }
 
 #[cfg(test)]

@@ -74,69 +74,6 @@ fn test_quadratic_formula() {
     );
 }
 
-#[test]
-fn test_scan_display_math() {
-    let xml = r#"<?xml version="1.0"?>
-        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-                    xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
-            <w:body>
-                <w:p>
-                    <m:oMathPara>
-                        <m:oMath><m:r><m:t>E</m:t></m:r><m:r><m:t>=</m:t></m:r><m:r><m:t>m</m:t></m:r><m:sSup><m:e><m:r><m:t>c</m:t></m:r></m:e><m:sup><m:r><m:t>2</m:t></m:r></m:sup></m:sSup></m:oMath>
-                    </m:oMathPara>
-                </w:p>
-            </w:body>
-        </w:document>"#;
-
-    let results = scan_math_equations(xml);
-    assert_eq!(results.len(), 1);
-    assert_eq!(results[0].0, 0);
-    assert_eq!(results[0].1, "E=m c^2");
-    assert!(results[0].2);
-}
-
-#[test]
-fn test_scan_inline_math() {
-    let xml = r#"<?xml version="1.0"?>
-        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-                    xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
-            <w:body>
-                <w:p><w:r><w:t>Text</w:t></w:r></w:p>
-                <w:p>
-                    <m:oMath><m:r><m:t>x</m:t></m:r><m:r><m:t>=</m:t></m:r><m:r><m:t>5</m:t></m:r></m:oMath>
-                </w:p>
-            </w:body>
-        </w:document>"#;
-
-    let results = scan_math_equations(xml);
-    assert_eq!(results.len(), 1);
-    assert_eq!(results[0].0, 1);
-    assert_eq!(results[0].1, "x=5");
-    assert!(!results[0].2);
-}
-
-#[test]
-fn test_scan_multiple_equations() {
-    let xml = r#"<?xml version="1.0"?>
-        <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-                    xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">
-            <w:body>
-                <w:p><m:oMathPara><m:oMath><m:r><m:t>a=1</m:t></m:r></m:oMath></m:oMathPara></w:p>
-                <w:p><w:r><w:t>text</w:t></w:r></w:p>
-                <w:p><m:oMath><m:r><m:t>b=2</m:t></m:r></m:oMath></w:p>
-            </w:body>
-        </w:document>"#;
-
-    let results = scan_math_equations(xml);
-    assert_eq!(results.len(), 2);
-    assert_eq!(results[0].0, 0);
-    assert_eq!(results[0].1, "a=1");
-    assert!(results[0].2);
-    assert_eq!(results[1].0, 2);
-    assert_eq!(results[1].1, "b=2");
-    assert!(!results[1].2);
-}
-
 // --- map_math_text tests ---
 
 #[test]
@@ -769,7 +706,7 @@ fn an_empty_operand_keeps_the_size_word_gives_it() {
         ),
         (
             format!("<m:eqArr><m:e>{x}</m:e><m:e/></m:eqArr>"),
-            format!("x \\ {blank}"),
+            equation_array(&["x", blank]),
         ),
     ] {
         assert_eq!(omml_to_typst(&omml), expected, "{omml}");
@@ -913,16 +850,6 @@ fn any_character_can_be_a_bracket() {
     }
 }
 
-/// XML writes `<`, `>` and `&` as references, which split the text of a run.
-#[test]
-fn references_in_an_equation_are_characters() {
-    let xml = r#"<w:document><w:body><w:p><m:oMath><m:r><m:t>x&lt;5&#38;y&#x3E;1</m:t></m:r><m:d><m:dPr><m:begChr m:val="&lt;"/><m:endChr m:val="&gt;"/></m:dPr><m:e><m:r><m:t>a</m:t></m:r></m:e></m:d></m:oMath></w:p></w:body></w:document>"#;
-    assert_eq!(
-        scan_math_equations(xml),
-        [(0, r"x\<5\&y\>1⟨a⟩".to_string(), false)]
-    );
-}
-
 /// Word sets a typed space on top of the space around an operator. It absorbs
 /// one after a comma and nearly so after a colon, where Typst leaves a space of
 /// its own. After a full stop Word leaves a space and Typst does not, so the
@@ -959,6 +886,19 @@ fn typed_spaces_of_an_equation_are_set() {
     }
 }
 
+/// The Typst math for an equation array with these lines.
+fn equation_array(lines: &[&str]) -> String {
+    let lines: Vec<String> = lines
+        .iter()
+        .map(|line| {
+            format!(
+                "{ARRAY_LINE_STYLE}({line} class(\"closing\", #box(height: 1.1724em, baseline: 0.2222em)))"
+            )
+        })
+        .collect();
+    format!("mat(delim: #none, row-gap: #0pt, {})", lines.join("; "))
+}
+
 /// In an array `&` aligns the lines and `#` starts the equation's number. In a
 /// structure inside a line, and anywhere else, both are characters.
 #[test]
@@ -969,13 +909,13 @@ fn alignment_marks_of_an_equation_array_are_not_set() {
     for (omml, typst) in [
         (
             format!("<m:eqArr><m:e>{marked}</m:e><m:e>{marked}</m:e></m:eqArr>"),
-            r"x&=51 \ x&=51".to_string(),
+            equation_array(&["x&=51", "x&=51"]),
         ),
         (
             format!(
                 "<m:eqArr><m:e><m:f><m:num>{marked}</m:num><m:den>{marked}</m:den></m:f></m:e></m:eqArr>"
             ),
-            format!("frac({plain}, {plain})"),
+            equation_array(&[&format!("frac({plain}, {plain})")]),
         ),
         (marked.clone(), plain.to_string()),
     ] {

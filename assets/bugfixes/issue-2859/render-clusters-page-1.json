@@ -1,0 +1,1431 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 290.0736,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 61.2,
+        "x": 300.48,
+        "y": 74.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-6bb1c1f57000",
+      "region": "top"
+    },
+    {
+      "area_pt2": 288.0,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 300.48,
+        "x": 72.0,
+        "y": 311.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A horizontal table rule, 0.5pt higher than in Word: the lines above it add up to 0.5pt less, a rounding of each line height."
+      },
+      "id": "p1-14dd008ce362",
+      "region": "center"
+    },
+    {
+      "area_pt2": 287.7696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 300.48,
+        "x": 72.0,
+        "y": 272.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A horizontal table rule, 0.5pt higher than in Word: the lines above it add up to 0.5pt less, a rounding of each line height."
+      },
+      "id": "p1-f7b5d8a29aea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 143.5392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 149.52,
+        "x": 72.48,
+        "y": 292.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A horizontal table rule, 0.5pt higher than in Word: the lines above it add up to 0.5pt less, a rounding of each line height."
+      },
+      "id": "p1-2b68b0088a68",
+      "region": "left"
+    },
+    {
+      "area_pt2": 143.5392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 149.52,
+        "x": 222.48,
+        "y": 292.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A horizontal table rule, 0.5pt higher than in Word: the lines above it add up to 0.5pt less, a rounding of each line height."
+      },
+      "id": "p1-46a4c89794a2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 135.936,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 28.56,
+        "x": 230.16,
+        "y": 370.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-d1b538d27b3b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 131.4432,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 25.44,
+        "x": 211.68,
+        "y": 390.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-7fe1a6c1511e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 94.5792,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 18.72,
+        "x": 256.56,
+        "y": 74.4
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-1ba792cec86e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 79.8336,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 17.04,
+        "x": 259.68,
+        "y": 370.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-84c7779caac4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 73.0368,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 13.44,
+        "x": 265.2,
+        "y": 390.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-1d3a373d76af",
+      "region": "center"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 745.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator or a footnote letter above or below its place in Word: the space around the separator, and its length, are the engine's defaults."
+      },
+      "id": "p1-bbde27af418d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 64.9728,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 135.36,
+        "x": 72.0,
+        "y": 751.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator or a footnote letter above or below its place in Word: the space around the separator, and its length, are the engine's defaults."
+      },
+      "id": "p1-388b01abb955",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 18.48,
+        "x": 375.36,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-ef685ad1f0c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 55.5264,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 13.68,
+        "x": 283.44,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-097901a67179",
+      "region": "center"
+    },
+    {
+      "area_pt2": 55.1232,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 11.52,
+        "x": 279.36,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-0b5f16f592c1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 53.9136,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 11.04,
+        "x": 238.32,
+        "y": 390.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-184001dc5292",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.8192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.52,
+        "x": 302.16,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-4471e49e011e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.5888,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 279.6,
+        "y": 74.64
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-c35de8757c41",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.4944,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 10.56,
+        "x": 252.96,
+        "y": 390.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-8c7ba59842ed",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 120.72,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-50a82142db73",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.2896,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 7.92,
+        "x": 102.48,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-bbe74af65181",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.912,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 416.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-40e8671387c1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.2784,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.76,
+        "x": 219.84,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-51c726c6f1cb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.0528,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 6.0,
+        "x": 225.84,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-af3914ffdd9f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.0528,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 6.0,
+        "x": 198.48,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-33fe9d6d42fe",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.0528,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 6.0,
+        "x": 162.24,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-9f918c7c692d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.9952,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.52,
+        "x": 149.76,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-afc3d05f0778",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.9952,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 8.64,
+        "x": 122.16,
+        "y": 753.6
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-bdec45b658e1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.9952,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.52,
+        "x": 93.6,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-ededc73151c6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.4608,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.52,
+        "x": 125.28,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-78c3f7485e5d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.288,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.64,
+        "x": 97.68,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-62c121afa114",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.52,
+        "x": 91.92,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-b194461e47d4",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.0,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.52,
+        "x": 137.52,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-2143cee57aae",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 12.24,
+        "width": 5.76,
+        "x": 174.48,
+        "y": 416.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-072e48f8be05",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.3664,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 6.0,
+        "x": 213.6,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-882c42548d14",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.984,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.0,
+        "x": 184.56,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-3b5ccce36ba9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.52,
+        "x": 208.08,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-257e3ab950f3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.0048,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.28,
+        "x": 131.76,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-573c91d2c760",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.3136,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 6.48,
+        "x": 84.72,
+        "y": 753.6
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-be08efdc767e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.3136,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 7.2,
+        "x": 365.76,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-aab4994706a7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 131.52,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-53b8ab35f460",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 109.92,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-ee39c8355c49",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0832,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.52,
+        "x": 140.64,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-061d7b6f2026",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.8528,
+      "bbox_pt": {
+        "height": 11.76,
+        "width": 5.52,
+        "x": 107.04,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-0d8100216ae9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.392,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 5.52,
+        "x": 90.24,
+        "y": 351.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-58d9d3755b80",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.2192,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.08,
+        "x": 240.24,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-6cd267691d13",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.1616,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.52,
+        "x": 180.72,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-356f81efc475",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.52,
+        "x": 114.24,
+        "y": 334.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-9387f6da9855",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.7008,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 162.0,
+        "y": 334.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-fbd40a7c3336",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 89.76,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-5ef183999d2c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 143.04,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-37a2a20b595e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.5856,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.52,
+        "x": 127.68,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-7967de1df8ed",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.5856,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.52,
+        "x": 115.44,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-8ba329bfd32f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4704,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 192.72,
+        "y": 416.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-24ac9a8c0490",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4704,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.52,
+        "x": 161.28,
+        "y": 390.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-944f4775f048",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.3552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 98.64,
+        "y": 275.76
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-55aaafef450c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.3552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 280.08,
+        "y": 275.76
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-ac24fa3ceac0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1248,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.52,
+        "x": 116.4,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-eb76e6011d9c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.0096,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 207.84,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-46c033742478",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 186.48,
+        "y": 334.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-921c6e20bda5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.6064,
+      "bbox_pt": {
+        "height": 11.28,
+        "width": 8.4,
+        "x": 143.52,
+        "y": 756.24
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-86638b397e1f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.4336,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.52,
+        "x": 84.24,
+        "y": 315.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-aac2546e9621",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2032,
+      "bbox_pt": {
+        "height": 6.48,
+        "width": 6.72,
+        "x": 292.08,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-a982722bfbeb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.7424,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.04,
+        "x": 98.4,
+        "y": 315.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-4dc6ead10362",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 168.96,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-db232d253b04",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.4544,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.52,
+        "x": 113.04,
+        "y": 753.84
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-8d0886a838e7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.1664,
+      "bbox_pt": {
+        "height": 13.68,
+        "width": 5.52,
+        "x": 173.28,
+        "y": 753.84
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-ee0727e42776",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.52,
+        "x": 179.04,
+        "y": 755.52
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The footnote: its number has another face and size and stands 9pt further right, so its text starts further right."
+      },
+      "id": "p1-9674f0640adb",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 134.88,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-ba112e989cf9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 87.84,
+        "y": 418.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-732947b9e1e1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.92,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 116.64,
+        "y": 416.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-e92dd1dd81f5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.0,
+        "x": 174.48,
+        "y": 370.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-e92dce56ab49",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.52,
+        "x": 139.92,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-7c749088ff66",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.52,
+        "x": 100.8,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-41ac0b55741f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1712,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 149.04,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-1d68a44d4fd5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.52,
+        "x": 174.24,
+        "y": 332.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-d4f33797d6c4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.48,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.04,
+        "x": 153.6,
+        "y": 332.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-1b4cfb9c6ccd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.2496,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 119.28,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-90433f22daf5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.2496,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.52,
+        "x": 190.08,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-7c44a0ea3142",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 6.24,
+        "x": 149.04,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-b0b4c5cf571f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.616,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 5.52,
+        "x": 159.84,
+        "y": 372.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-6eaf51e81ea2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5584,
+      "bbox_pt": {
+        "height": 6.96,
+        "width": 5.52,
+        "x": 137.28,
+        "y": 372.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-e120c1583754",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.0608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.04,
+        "x": 107.04,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-ccc6c3918a47",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.0608,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.68,
+        "x": 72.48,
+        "y": 395.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-043db722224d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.7152,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.68,
+        "x": 72.48,
+        "y": 390.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-5b766431c6d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.2544,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.0,
+        "x": 267.6,
+        "y": 114.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, and the text after an equation starts up to 1pt further left or right."
+      },
+      "id": "p1-1857b92fb8f2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9088,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.52,
+        "x": 192.48,
+        "y": 334.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the lines below the table, 1pt higher than in Word: the rounding of the line heights, and the rule at the end of the table, which Word adds to its height."
+      },
+      "id": "p1-7f5e990e3a75",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.448,
+      "bbox_pt": {
+        "height": 7.44,
+        "width": 5.04,
+        "x": 184.56,
+        "y": 372.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "A fraction in the line, or text beside or below it. New Computer Modern Math sets the fraction smaller, so the text after it starts 2.3pt further right, the line of one and a half is 2.5pt less high and the line after it stands higher."
+      },
+      "id": "p1-a1f2a8d15dcb",
+      "region": "left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 88,
+    "duplicate": 0,
+    "total": 88,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

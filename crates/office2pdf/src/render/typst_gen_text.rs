@@ -2,6 +2,7 @@ use std::fmt::Write;
 
 use unicode_normalization::UnicodeNormalization;
 
+use crate::parser::omml::{EQUATION_LINE_ASCENT_EM, EQUATION_LINE_DESCENT_EM};
 use crate::render::font_subst;
 
 use super::*;
@@ -596,6 +597,7 @@ pub(super) fn generate_paragraph(
                 InlineBoxLine {
                     line_spacing: style.line_spacing,
                     exact_ascent_pt: exact_line_ascent_pt,
+                    equation_line_spacing: style.line_spacing,
                 },
                 ctx,
             )?;
@@ -2125,6 +2127,16 @@ pub(super) fn word_header_line_box_pt(runs: &[Run]) -> Option<(f64, f64)> {
     let ascent_pt: f64 = word_header_line_ascent_em(runs, family)? * paragraph_font_size_pt(runs);
     let advance_pt: f64 = word_line_advance_pt(runs)?;
     Some((ascent_pt, (advance_pt - ascent_pt).max(0.0)))
+}
+
+/// The ascent and descent, in points, of a header line that holds only `runs`
+/// of equations: Cambria's line box.
+pub(super) fn word_equation_line_box_pt(runs: &[Run]) -> (f64, f64) {
+    let font_size_pt: f64 = paragraph_font_size_pt(runs);
+    (
+        EQUATION_LINE_ASCENT_EM * font_size_pt,
+        EQUATION_LINE_DESCENT_EM * font_size_pt,
+    )
 }
 
 /// The line advance Word gives this paragraph before any grid is consulted:
@@ -4346,6 +4358,7 @@ fn generate_word_runs_with_tabs_in_context(
         InlineBoxLine {
             line_spacing: style.line_spacing,
             exact_ascent_pt: exact_line_ascent_pt,
+            equation_line_spacing: style.line_spacing,
         },
         ctx,
     )
@@ -4408,13 +4421,23 @@ struct TabLineWrap {
 
 /// What a paragraph's line box asks of the inline boxes riding its runs.
 #[derive(Clone, Copy, Default)]
-struct InlineBoxLine {
+pub(super) struct InlineBoxLine {
     /// The paragraph's `w:spacing` rule: an expanded proportional line
     /// reserves room below a tall inline diagram.
-    line_spacing: Option<LineSpacing>,
+    pub(super) line_spacing: Option<LineSpacing>,
     /// How far an exact line reaches above its baseline, from
     /// [`exact_line_ascent_pt`].
-    exact_ascent_pt: Option<f64>,
+    pub(super) exact_ascent_pt: Option<f64>,
+    /// The paragraph's `w:spacing` rule for the equations on the line.
+    pub(super) equation_line_spacing: Option<LineSpacing>,
+}
+
+/// The equation a run stands for (see [`InlineTextBox`]).
+pub(super) fn run_equation(run: &Run) -> Option<&MathEquation> {
+    match run.inline_box.as_deref()?.content.as_slice() {
+        [Block::MathEquation(equation)] => Some(equation),
+        _ => None,
+    }
 }
 
 /// How far above its baseline a paragraph's line reaches when the paragraph
@@ -4696,14 +4719,13 @@ pub(super) fn generate_runs_with_context(
     )
 }
 
-/// `exact_line_ascent_pt` is the paragraph's [`exact_line_ascent_pt`].
 pub(super) fn generate_runs_with_tabs_context(
     out: &mut String,
     runs: &[Run],
     tab_stops: Option<&[TabStop]>,
     default_tab_width_pt: f64,
     eojeol_wrap: EojeolWrap,
-    exact_line_ascent_pt: Option<f64>,
+    inline_box_line: InlineBoxLine,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     generate_runs_with_tabs_and_metrics_in_context(
@@ -4714,10 +4736,7 @@ pub(super) fn generate_runs_with_tabs_context(
         TabPen::default(),
         eojeol_wrap,
         None,
-        InlineBoxLine {
-            line_spacing: None,
-            exact_ascent_pt: exact_line_ascent_pt,
-        },
+        inline_box_line,
         ctx,
     )
 }
@@ -4752,6 +4771,10 @@ pub(super) fn generate_run_with_context(
     run: &Run,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
+    if let Some(equation) = run_equation(run) {
+        write_line_equation(out, equation, run.style.font_size, None);
+        return Ok(());
+    }
     if let Some(inline_box) = run.inline_box.as_deref() {
         return write_inline_text_box(out, inline_box, 0.0, None, ctx);
     }
@@ -4786,7 +4809,14 @@ fn generate_runs_with_metrics_in_context(
     // image registry and table context used by boxes in the anchor paragraph.
     if runs.iter().any(run_needs_generation_context) {
         for (index, run) in runs.iter().enumerate() {
-            if let Some(inline_box) = run.inline_box.as_deref() {
+            if let Some(equation) = run_equation(run) {
+                write_line_equation(
+                    out,
+                    equation,
+                    run.style.font_size,
+                    inline_box_line.equation_line_spacing,
+                );
+            } else if let Some(inline_box) = run.inline_box.as_deref() {
                 write_inline_text_box(
                     out,
                     inline_box,
@@ -6271,6 +6301,74 @@ fn write_inline_text_box(
         out.push_str("]]");
     }
     Ok(())
+}
+
+/// Write an equation that stands in a line of a paragraph.
+///
+/// Measured in Word (issue #2859): the line is as tall as the tallest of the
+/// text, Cambria's line box and the equation. A proportional line spacing
+/// above 1 adds its share of Cambria's line box below that, however tall the
+/// equation is. An exact line keeps its height, and a taller equation reaches out of it.
+fn write_line_equation(
+    out: &mut String,
+    equation: &MathEquation,
+    font_size_pt: Option<f64>,
+    line_spacing: Option<LineSpacing>,
+) {
+    let math: String = if equation.display {
+        format!("$display({})$", equation.content)
+    } else {
+        format!("${}$", equation.content)
+    };
+    let is_seated =
+        |alignment: Alignment| equation.display && equation.alignment == Some(alignment);
+    if is_seated(Alignment::Center) || is_seated(Alignment::Right) {
+        out.push_str("#h(1fr)");
+    }
+    if let Some(font_size_pt) = font_size_pt {
+        let _ = write!(out, "#text(size: {}pt)[", format_f64(font_size_pt));
+    }
+    match line_spacing {
+        Some(LineSpacing::Exact(line_pt)) => {
+            // Hang the equation from a line far above its own, whose baseline
+            // is known, so its box takes no height on this line. The word
+            // joiner before it keeps the height of the line's text.
+            let _ = write!(
+                out,
+                "#context {{ let eq = {math}; let size = measure(eq); \
+                 if size.height > {}pt {{ sym.wj + box(width: size.width, height: 0pt, \
+                 place(top + left, dy: -99em, block(width: size.width + 1em)[\
+                 #box(height: 99em)#sym.wj#eq])) }} else {{ eq }} }}",
+                format_f64(line_pt + 0.01)
+            );
+        }
+        Some(LineSpacing::Proportional(proportion)) if proportion > 1.0 => {
+            // `measure` gives no descent, but a line of a known ascent does.
+            let _ = write!(
+                out,
+                "#context {{ let eq = {math}; let line = measure(text(bottom-edge: \"baseline\")[\
+                 #box(height: 99em)#sym.wj#eq]); let below = calc.max(line.height - \
+                 99em.to-absolute(), {EQUATION_LINE_DESCENT_EM}em.to-absolute()) + {}em; \
+                 box(height: {EQUATION_LINE_ASCENT_EM}em + below, baseline: below) + sym.wj + eq }}",
+                format_f64(
+                    (proportion - 1.0) * (EQUATION_LINE_ASCENT_EM + EQUATION_LINE_DESCENT_EM)
+                )
+            );
+        }
+        _ => {
+            let _ = write!(
+                out,
+                "#box(height: {}em, baseline: {EQUATION_LINE_DESCENT_EM}em)#sym.wj{math}",
+                format_f64(EQUATION_LINE_ASCENT_EM + EQUATION_LINE_DESCENT_EM)
+            );
+        }
+    }
+    if font_size_pt.is_some() {
+        out.push(']');
+    }
+    if is_seated(Alignment::Center) || is_seated(Alignment::Left) {
+        out.push_str("#h(1fr)");
+    }
 }
 
 fn write_inline_text_box_without_context(out: &mut String, inline_box: &InlineTextBox) {

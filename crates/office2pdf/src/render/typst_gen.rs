@@ -3778,8 +3778,7 @@ fn hf_content_height_pt(
         }
         let extra_lines: usize = line_count - 1;
         if extra_lines > 0 {
-            total += extra_lines as f64
-                * text::word_line_advance_pt(&hf_paragraph_metric_runs(paragraph))?;
+            total += extra_lines as f64 * hf_natural_line_pt(&hf_paragraph_metric_runs(paragraph))?;
         }
     }
     Some(total + pending_after_pt.unwrap_or(0.0))
@@ -3811,7 +3810,7 @@ fn hf_boxed_story_height_pt(hf: &HeaderFooter, text_width_pt: f64) -> Option<f64
 ///
 /// Word lays every line of an exact paragraph out at exactly that height,
 /// whatever its face, so the height needs no face metrics. A proportional
-/// (`w:lineRule="auto"`) one scales the face's natural line, as a body line
+/// (`w:lineRule="auto"`) one scales its [`hf_natural_line_pt`], as a body line
 /// does (issue #2056). An empty flow paragraph is measured by
 /// [`hf_empty_paragraph_line_pt`] instead, which honours these as well. One
 /// holding only a picture or a positioned tab still takes the natural-line
@@ -3831,7 +3830,7 @@ fn hf_paragraph_declared_line_pt(paragraph: &crate::ir::HeaderFooterParagraph) -
             Some(line_pt)
         }
         Some(crate::ir::LineSpacing::Proportional(factor)) if factor > 0.0 => {
-            Some(text::word_line_advance_pt(&runs)? * factor)
+            Some(hf_natural_line_pt(&runs)? * factor)
         }
         _ => None,
     }
@@ -4028,7 +4027,7 @@ fn hf_last_flow_paragraph_height_pt(
         .find_map(|paragraph| hf_paragraph_height_pt(paragraph, default_text, true))
 }
 
-/// The height one header or footer paragraph takes: Word's line for its face,
+/// The height one header or footer paragraph takes: its [`hf_natural_line_pt`]
 /// plus whatever its `w:pBdr` rules and their `w:space` gaps reserve. For an
 /// empty flow paragraph retained after a page-anchored overlay, missing face
 /// metrics fall back to its paragraph-mark/default font size and line spacing.
@@ -4049,7 +4048,7 @@ fn hf_paragraph_height_pt(
     if runs.is_empty() && use_default_for_empty {
         runs.push(hf_empty_paragraph_mark_run(paragraph, default_text));
     }
-    let line_pt: f64 = text::word_line_advance_pt(&runs).or_else(|| {
+    let line_pt: f64 = hf_natural_line_pt(&runs).or_else(|| {
         if !is_empty_flow_paragraph {
             return None;
         }
@@ -4871,10 +4870,11 @@ enum HfStoryEdge {
 /// The flowed story advances every line by one leading and drops what Word
 /// stacks between them, so a story needs Word's boxes once it states an exact
 /// line (issue #2214), a `w:lineRule="auto"` multiple other than 1, a
-/// paragraph gap, or an empty paragraph (issue #2062). Each paragraph it draws
-/// must have a box to give, so a face that does not resolve keeps the flowed
-/// story's estimates. A ruled story keeps its stacked form, which seats each
-/// rule against the face's natural line (issue #1824).
+/// paragraph gap, or an empty paragraph (issue #2062), or once it holds an
+/// equation, which brings a line box of its own (issue #2859). Each paragraph
+/// it draws must have a box to give, so a face that does not resolve keeps the
+/// flowed story's estimates. A ruled story keeps its stacked form, which seats
+/// each rule against the face's natural line (issue #1824).
 ///
 /// A story drawn for its exact lines alone is drawn as it was before the
 /// rest joined. The rest also leave a story flowed where it holds an inline
@@ -4929,6 +4929,9 @@ fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
             Some(crate::ir::LineSpacing::Proportional(factor))
                 if factor > 0.0 && (factor - 1.0).abs() > 1e-6
         ) || hf_paragraph_is_empty_flow_line(paragraph)
+            || paragraph.elements.iter().any(|element| {
+                matches!(element, HFInline::Run(run) if text::run_equation(run).is_some())
+            })
     }) || hf_boxed_paragraph_gaps_pt(&drawn, edge)
         .iter()
         .any(|gap_pt| *gap_pt > 0.0)
@@ -4990,30 +4993,58 @@ fn hf_paragraph_box_runs(paragraph: &crate::ir::HeaderFooterParagraph) -> Vec<Ru
 /// footer paragraph.
 ///
 /// An exact line takes its stated height whatever the face
-/// ([`text::word_exact_line_box_pt`]). Any other starts from the face's
-/// natural line, which a `w:lineRule="auto"` multiple scales. Native Word for
-/// Mac probes of a Courier New 48pt header line (issue #2062) seat its baseline
-/// 39.96pt below the line top at 1 and 1.5, 30.00pt at 0.75 and 19.92pt at 0.5:
-/// a multiple above 1 adds its extra below the line, and one below 1 scales the
-/// whole box, ascent included. Footers stack the same boxes up from their
-/// anchor. An at-least line keeps its natural box (`TODO(at-least lines)`).
+/// ([`text::word_exact_line_box_pt`]). Any other starts from the natural line
+/// of the face, or of an equation where the line holds no text, which a
+/// `w:lineRule="auto"` multiple scales. Native Word for Mac probes of a Courier
+/// New 48pt header line (issue #2062) seat its baseline 39.96pt below the line
+/// top at 1 and 1.5, 30.00pt at 0.75 and 19.92pt at 0.5: a multiple above 1
+/// adds its extra below the line, and one below 1 scales the whole box, ascent
+/// included. Footers stack the same boxes up from their anchor. An at-least
+/// line keeps its natural box (`TODO(at-least lines)`).
 fn hf_paragraph_line_box_pt(paragraph: &crate::ir::HeaderFooterParagraph) -> Option<(f64, f64)> {
     let runs: Vec<Run> = hf_paragraph_box_runs(paragraph);
     if runs.is_empty() {
         return None;
     }
+    let natural_line_box_pt = || {
+        hf_equation_line_box_pt(&runs).or_else(|| {
+            let text_runs: Vec<Run> = runs
+                .iter()
+                .filter(|run| text::run_equation(run).is_none())
+                .cloned()
+                .collect();
+            text::word_header_line_box_pt(&text_runs)
+        })
+    };
     match paragraph.style.line_spacing {
         Some(crate::ir::LineSpacing::Exact(line_pt)) if line_pt > 0.0 => {
             Some(text::word_exact_line_box_pt(line_pt))
         }
         Some(crate::ir::LineSpacing::Proportional(factor)) if factor > 0.0 => {
-            let (ascent_pt, descent_pt) = text::word_header_line_box_pt(&runs)?;
+            let (ascent_pt, descent_pt) = natural_line_box_pt()?;
             let line_pt: f64 = (ascent_pt + descent_pt) * factor;
             let scaled_ascent_pt: f64 = ascent_pt * factor.min(1.0);
             Some((scaled_ascent_pt, line_pt - scaled_ascent_pt))
         }
-        _ => text::word_header_line_box_pt(&runs),
+        _ => natural_line_box_pt(),
     }
+}
+
+/// The ascent and descent, in points, of a header or footer line that holds
+/// equations and no text. `None` for any other.
+///
+/// TODO(tall equations): one taller than its line box, such as a fraction, is
+/// drawn at its height but does not push the body down by it.
+fn hf_equation_line_box_pt(runs: &[Run]) -> Option<(f64, f64)> {
+    (!runs.is_empty() && runs.iter().all(|run| text::run_equation(run).is_some()))
+        .then(|| text::word_equation_line_box_pt(runs))
+}
+
+/// The natural line of a header or footer paragraph with these runs, in points.
+fn hf_natural_line_pt(runs: &[Run]) -> Option<f64> {
+    hf_equation_line_box_pt(runs)
+        .map(|(ascent_pt, descent_pt)| ascent_pt + descent_pt)
+        .or_else(|| text::word_line_advance_pt(runs))
 }
 
 /// Emit a header or footer story as one block per paragraph, each line in
