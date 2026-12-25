@@ -1,0 +1,3543 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 2633.472,
+      "bbox_pt": {
+        "height": 50.4,
+        "width": 332.64,
+        "x": 43.68,
+        "y": 195.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e9b2021425d8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 1514.88,
+      "bbox_pt": {
+        "height": 46.08,
+        "width": 332.64,
+        "x": 43.68,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-04196fdea2a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 465.1776,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 323.04,
+        "x": 48.48,
+        "y": 269.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a88c3aa5bcff",
+      "region": "center"
+    },
+    {
+      "area_pt2": 316.5696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 329.76,
+        "x": 45.12,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-71d519bece37",
+      "region": "top"
+    },
+    {
+      "area_pt2": 310.1184,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 323.04,
+        "x": 48.48,
+        "y": 313.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0aff63d282a9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 310.1184,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 323.04,
+        "x": 48.48,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-23f198ce9edf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 310.1184,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 323.04,
+        "x": 48.48,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5c1d52280214",
+      "region": "center"
+    },
+    {
+      "area_pt2": 180.864,
+      "bbox_pt": {
+        "height": 22.56,
+        "width": 332.64,
+        "x": 43.68,
+        "y": 66.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8357150d7eb6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 178.0992,
+      "bbox_pt": {
+        "height": 20.64,
+        "width": 330.72,
+        "x": 44.64,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-108b9d6ccf48",
+      "region": "top"
+    },
+    {
+      "area_pt2": 159.2064,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 331.68,
+        "x": 44.16,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-7bdf391e0a17",
+      "region": "top"
+    },
+    {
+      "area_pt2": 158.2848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 329.76,
+        "x": 45.12,
+        "y": 67.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-6d4b5be88432",
+      "region": "top"
+    },
+    {
+      "area_pt2": 127.1808,
+      "bbox_pt": {
+        "height": 25.44,
+        "width": 16.32,
+        "x": 77.76,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-cd4f76ec2c25",
+      "region": "left"
+    },
+    {
+      "area_pt2": 104.3712,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 14.88,
+        "x": 183.84,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-def0f4c6faa8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 92.3904,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 13.92,
+        "x": 104.64,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e1f163d13be3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 79.9488,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-04387eea17f7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 79.2576,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0775fb7569db",
+      "region": "top"
+    },
+    {
+      "area_pt2": 78.5664,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.28,
+        "x": 109.44,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-02ae353d0cf0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 77.8752,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 84.0,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-eb63f767772d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 76.4928,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-21dd2e848254",
+      "region": "center"
+    },
+    {
+      "area_pt2": 70.272,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 162.72,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-7aec570da089",
+      "region": "center"
+    },
+    {
+      "area_pt2": 65.2032,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 121.92,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-81b4dbb2bc29",
+      "region": "left"
+    },
+    {
+      "area_pt2": 63.5904,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 137.76,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-633b43b338ca",
+      "region": "center"
+    },
+    {
+      "area_pt2": 63.36,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 12.48,
+        "x": 99.36,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2a6754e155ea",
+      "region": "left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 202.08,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-fa4a520f2eff",
+      "region": "center"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 217.92,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-057bccc95128",
+      "region": "center"
+    },
+    {
+      "area_pt2": 59.2128,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 184.32,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-01009c45f889",
+      "region": "center"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a72c76fe01b2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 121.92,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-6eaabca9f26e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 137.76,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8e0604555c3d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.64,
+        "x": 97.44,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a1edbcfde5a6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 200.16,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8c92019c152d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.1392,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.64,
+        "x": 97.44,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0765188a33c5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.12,
+        "x": 199.68,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2deba6b747a3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 156.96,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4729e333f6ec",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.6784,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 162.24,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-be4a7949d41f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.52,
+        "x": 104.64,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b4ac49a7b505",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 54.8352,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 324.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-069abdbd1217",
+      "region": "left"
+    },
+    {
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 72.96,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5227fd60d3a9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 53.9136,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.64,
+        "x": 148.32,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-403bdb4e87b9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 53.4528,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 81.12,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0745d904baf2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.2224,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.6,
+        "x": 110.4,
+        "y": 146.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-eee786b0ca8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.992,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 50.4,
+        "y": 298.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-be155abec652",
+      "region": "left"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 162.24,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f48ce6292a51",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 131.52,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5f1fa18f3a8e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.12,
+        "x": 152.64,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-9af4846eec3d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 81.12,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5579a8de0cac",
+      "region": "left"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 193.92,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-db8690649dc5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.2272,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-366c59bded64",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 131.52,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ccb5407c9c5b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 211.68,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-77ff8bc36872",
+      "region": "center"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 62.4,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-bdd1969acb1b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 97.44,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c53c86ef8466",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b7c0b8bb128e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 78.24,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-78a38c6fc80a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 153.6,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-daceaf65db75",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-d8f7370d635b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 115.68,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-43f1aeaae698",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 91.2,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a878850bf3e7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 154.56,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-965515738b6c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 131.52,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-75880635db47",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 212.16,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-45fb8a52a9ee",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 103.68,
+        "y": 215.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2606a260ef44",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 195.84,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0b8c6c26950e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 156.48,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-32c09318e65f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.2,
+        "x": 50.4,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8b93311775c6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 130.56,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-7975123a8e4e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 182.4,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-74cbb7a73be4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b9cb8c693719",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 133.44,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-06b722ee7f4a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 49.92,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-21fcf1f1a123",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 78.72,
+        "y": 215.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-cebdd08c18bd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.16,
+        "x": 121.92,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a5bab7c06b99",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-3a7849b32058",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 178.08,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-02cf2080612b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 115.68,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5cc791cca3ce",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 77.76,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4c651b37addd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-37709dc28e0c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 91.2,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-1016ed174247",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-040b704771d1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.76,
+        "x": 90.24,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f800ed728025",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 212.16,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-6413a6f9aa0e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 133.44,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-d7b83d011e73",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-83683448adf4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 72.0,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c18477a9bccb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 49.92,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-cb9d46cb5bcf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 96.0,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f81692545e12",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 162.24,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e2462196392f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 142.56,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-435056d31910",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 62.88,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-eec41ffe936d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 132.0,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2e9fbef847b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 121.44,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a94201abe1a5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 177.12,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-606eb9683815",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.76,
+        "x": 209.28,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-d559c7cbe6b0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.76,
+        "x": 171.36,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-781ca2e806b6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 161.76,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-cc9a37194c72",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 84.48,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8082a25564fa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 91.2,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0d4e42439a36",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 130.56,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-04b999c607ee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4b4fdd3debfb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a0f312d2b79a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 182.4,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a40767a807e8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 97.44,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e7a1b966292e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.64,
+        "x": 72.96,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f46367c23abc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 212.16,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ea320c2b2013",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 125.76,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-23e0f4353574",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8ab1b01817e2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 125.28,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c1d98dc8a36e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 127.2,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-92666bd6dc93",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 77.76,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4626437ab166",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 96.96,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-99602fda989d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 147.84,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-6b4b19eacf81",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 172.32,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5428ffc154fa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8755b4cb4131",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 210.24,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ee7cd2aa3865",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 239.04,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f7aeccfe8289",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 137.76,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c49f5b9e6aad",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 131.52,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-fb0382ab1df8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 92.64,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-d78f232df695",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 195.36,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-16ca749c239b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 100.8,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-08e83bb62c78",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 180.48,
+        "y": 298.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-1f931bb5cf45",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 72.96,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-12420b1df0d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 76.32,
+        "y": 324.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2d6fc9d48185",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 207.84,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f0fd32f35cfa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 62.88,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c1efb70902db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-7887a9a34388",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 95.04,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-15fdebf61d28",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 127.2,
+        "y": 298.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-63309668d715",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 151.2,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-38bf2f958ef3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 182.4,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-cddaf5c08549",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 119.04,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8bcbfaa7df57",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 100.8,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-bf28e3ddeae9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 99.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-cd0f3e65fb63",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 72.48,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e65b40a846f1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 115.68,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-6147a1c119eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 200.64,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b7c4f6296273",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 101.28,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-17e9568a336b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 131.52,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b58f5acc0d8e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 72.48,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-401e26c59438",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 200.64,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-49c745b8163a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 139.2,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-08f0c224a9bd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 119.04,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5fd2d7a834f7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 72.0,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-5b33de84ba1e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 200.64,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-3b2645b29b06",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 91.2,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-1dc18d11b76a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 153.6,
+        "y": 324.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-57ec8a0fd956",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-3c2b425c526a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 212.16,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2351349d0706",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 125.28,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0db5466ad6b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 162.24,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-33d2f2bbfdd9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 139.2,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f67fedc6523a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 141.12,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-59afc368ed10",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 188.64,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-a6ea7e6208cc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 57.6,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-9c575acf1932",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 147.84,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2c6f4dfd1349",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b5b1d9dac736",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 174.72,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-117afc2c5c82",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 175.2,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-7a04244af0fd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 95.04,
+        "y": 298.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ed8d4ca438ab",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 60.48,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-adc7cab1cf35",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 112.8,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-227cb256b684",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 190.08,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-930db93353ba",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 228.0,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4694a3125ff7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 223.68,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-577edd8148e4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 141.12,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-517eda963a2b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 85.44,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-77f6f679b035",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 85.44,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-db03a5f90092",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 6.72,
+        "x": 49.92,
+        "y": 146.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-3dc73400b9a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0c128024e6c4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 233.76,
+        "y": 298.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2f842ee91f60",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 115.68,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-1f866996d6bd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 105.6,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c3badb35b440",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 154.56,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-3c56813e28d9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 233.28,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-00becb0b20f5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 49.92,
+        "y": 125.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ac756a2718e5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 80.16,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-650d5aa0852e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 138.72,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-65c2ed1e1e29",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 200.64,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-43172624f8c2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 200.64,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-1074ffefc6c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 71.52,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b05c7e16ba1e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.8,
+        "x": 176.64,
+        "y": 324.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4bdbb77b95cf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 169.92,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b21efd1d3f93",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 56.64,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4b92af38ac65",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 261.12,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-34e26f601988",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 64.8,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-7ad845137c45",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 57.12,
+        "y": 146.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b5c58a72971c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 57.6,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ebb94c194726",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 188.64,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-fe17e1e0e40f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 221.28,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-4f4626ba1175",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e4b579dcf993",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 66.24,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-fe6963700c0b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 224.64,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2bbe21ce418d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 182.4,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-dcc705132b81",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 161.28,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c2ca45febad6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 57.12,
+        "y": 125.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-34d73b4923cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 107.52,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-fc3108c83589",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 58.56,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-6b9dd351a8a4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 89.76,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b900d559f63d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 125.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-fc81e3186067",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 72.96,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-e906fc576d6d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 138.72,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-93b2135b1312",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 74.4,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ecbc9e893082",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 153.6,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-1f66edc58682",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 216.0,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c5cef8e1b749",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 112.32,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-81743b190168",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 85.44,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-07eb6a9913b3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 147.36,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-679650fa5ba8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 107.52,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-f3ecf8e4d9d3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 58.56,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-ef51fb6c963e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 147.84,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-0a3f9eb6ecb6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 148.32,
+        "y": 215.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-c80a33934fc1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 3.36,
+        "x": 91.2,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-8c71e1a8b0fd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 230.4,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-9579aff6e40f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 3.36,
+        "x": 91.2,
+        "y": 277.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2b22afcaf040",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 118.08,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-04f25f4272fe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 3.84,
+        "x": 72.96,
+        "y": 125.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2b2fa00bb206",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 139.2,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-d1b431111b26",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 73.44,
+        "y": 215.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-2c3ec6d810af",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 269.76,
+        "y": 74.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-86532ccdb97a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 3.36,
+        "x": 142.56,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, frames and rules. Each horizontal rule adds 0.25-0.5pt less height than in Word, the same for a single paragraph as before this change, so the shift grows from -0.3pt at the first frame to -3.9pt below the eighth rule. Checked in the 150 DPI images of the whole page and 400 DPI crops of the shaded frame: every frame, rule, fill and line is there, and the gaps around the frames are Word's."
+      },
+      "id": "p1-b8e73fd4d24b",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 220,
+    "duplicate": 0,
+    "total": 220,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

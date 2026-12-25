@@ -3514,10 +3514,14 @@ pub(super) fn paragraph_border_horizontal_outsets(
 
 /// Draw one pair of paragraph-border sides around adjacent matching
 /// paragraphs. Their individual fills remain on the inner paragraph blocks;
-/// this frame carries the shared sides through the spacing between them.
+/// this frame carries the shared sides through the spacing between them, and
+/// stands off the text around it by the space above the first paragraph,
+/// whose `style` this is, and below the last one, which Typst drops at the
+/// frame's own edges.
 pub(super) fn write_joined_paragraph_border_frame_open(
     out: &mut String,
     style: &ParagraphStyle,
+    space_below_last: Option<f64>,
 ) -> bool {
     if paragraph_indent_pt(style).is_some() {
         return false;
@@ -3537,8 +3541,13 @@ pub(super) fn write_joined_paragraph_border_frame_open(
         return false;
     }
 
-    out.push_str("#block(width: 100%, above: 0pt, below: 0pt");
-    let _ = write!(out, ", stroke: ({})", strokes.join(", "));
+    let _ = write!(
+        out,
+        "#block(width: 100%, above: {}pt, below: {}pt, stroke: ({})",
+        format_f64(style.space_before.unwrap_or(0.0)),
+        format_f64(space_below_last.unwrap_or(0.0)),
+        strokes.join(", ")
+    );
     let (left_outset_pt, right_outset_pt) = paragraph_horizontal_decoration_outsets(style);
     if (left_outset_pt - right_outset_pt).abs() < 0.0001 {
         let _ = write!(out, ", outset: (x: {}pt)", format_f64(left_outset_pt));

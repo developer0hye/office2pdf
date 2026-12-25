@@ -1766,6 +1766,48 @@ fn matching_adjacent_paragraph_borders_join_without_merging_shading() {
     assert!(source.contains("fill: rgb(222, 234, 246)"));
 }
 
+/// Word for Mac 16.118 keeps 10pt above the first and 12pt below the last of the
+/// paragraphs in one frame, as it does around a single bordered paragraph.
+#[test]
+fn a_frame_around_joined_paragraphs_keeps_the_outer_gaps() {
+    let side = || {
+        Some(BorderSide {
+            width: 1.0,
+            color: Color::black(),
+            style: BorderLineStyle::Solid,
+            join: LineJoin::Round,
+            cap: LineCap::Flat,
+        })
+    };
+    let bordered = |text: &str, space_before: f64, space_after: f64| -> Block {
+        let Block::Paragraph(mut paragraph) = make_paragraph(text) else {
+            unreachable!();
+        };
+        paragraph.style.border = Some(Box::new(CellBorder {
+            top: side(),
+            bottom: side(),
+            left: side(),
+            right: side(),
+        }));
+        paragraph.style.space_before = Some(space_before);
+        paragraph.style.space_after = Some(space_after);
+        Block::Paragraph(paragraph)
+    };
+    let document: Document = make_doc(vec![make_flow_page(vec![
+        make_paragraph("above"),
+        bordered("first", 10.0, 4.0),
+        bordered("second", 5.0, 6.0),
+        bordered("last", 7.0, 12.0),
+        make_paragraph("below"),
+    ])]);
+    let source: String = generate_typst(&document).unwrap().source;
+    let frame: usize = source
+        .find("#block(width: 100%, above: 10pt, below: 12pt, stroke: (left:")
+        .unwrap_or_else(|| panic!("the frame has the outer gaps: {source}"));
+    let first: usize = source.find("first").unwrap();
+    assert!(source.find("above").unwrap() < frame && frame < first);
+}
+
 #[test]
 fn matching_paragraph_borders_join_across_layout_breaks() {
     let make_border = || {
