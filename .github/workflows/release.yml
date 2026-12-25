@@ -190,7 +190,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y musl-tools
 
       - name: Build
+        if: "!endsWith(matrix.target, '-linux-gnu')"
         run: cargo build --locked --release -p office2pdf-cli --target ${{ matrix.target }}
+
+      # Linked on the runner, these can need a glibc as new as the runner's
+      # (#2692).
+      - name: Build for old glibc
+        if: endsWith(matrix.target, '-linux-gnu')
+        run: scripts/release/build-linux-gnu.sh ${{ matrix.target }}
 
       - name: Package (tar.gz)
         if: matrix.archive == 'tar.gz'
