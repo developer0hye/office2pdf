@@ -1261,6 +1261,26 @@ pub(super) fn fixed_text_paragraph_hanging_indent_pt(style: &ParagraphStyle) -> 
     (hanging_indent_pt > 0.0001).then_some(hanging_indent_pt)
 }
 
+/// The tab stops of a Word list item in a fixed text box, counted from its first line's left
+/// edge (without a positive first-line indent), as that path does. Word counts the stated ones
+/// from the edge of the text, and the hanging indent makes one too, so the tab after the label
+/// ends there at the latest. An empty list leaves the default stops.
+pub(super) fn fixed_text_label_tab_stops(style: &ParagraphStyle) -> Vec<TabStop> {
+    let first_line_origin_pt: f64 = fixed_text_paragraph_inset(style).left;
+    let mut from_first_line: ParagraphStyle = style.clone();
+    if let Some(tab_stops) = &mut from_first_line.tab_stops {
+        for stop in tab_stops.iter_mut() {
+            stop.position -= first_line_origin_pt;
+        }
+        tab_stops.retain(|stop| stop.position > 0.0);
+    }
+    fixed_text_list_tab_stops(
+        &from_first_line,
+        fixed_text_paragraph_hanging_indent_pt(style),
+    )
+    .unwrap_or_default()
+}
+
 fn fixed_text_list_tab_stops(
     style: &ParagraphStyle,
     hanging_indent_pt: Option<f64>,
