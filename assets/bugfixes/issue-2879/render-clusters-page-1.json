@@ -1,0 +1,1111 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 188.4672,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 24.96,
+        "x": 211.68,
+        "y": 47.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-8bb119d1e8c0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 124.6464,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.68,
+        "x": 177.12,
+        "y": 160.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-fc460809955d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 123.0336,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 25.44,
+        "x": 117.12,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-0b26f42a032c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 102.9888,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.28,
+        "x": 166.56,
+        "y": 65.76
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-1eb4ae5dbadd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 99.9936,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.68,
+        "x": 157.44,
+        "y": 104.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-be7ccdfd01d8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 94.464,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 18.24,
+        "x": 180.48,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-13cea5ba6215",
+      "region": "center"
+    },
+    {
+      "area_pt2": 92.3904,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 19.68,
+        "x": 210.24,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-a8af19d80ec9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 87.7824,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 16.32,
+        "x": 180.0,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-08d74802e7ce",
+      "region": "top"
+    },
+    {
+      "area_pt2": 79.9488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 17.76,
+        "x": 138.72,
+        "y": 104.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-f2d157970380",
+      "region": "top"
+    },
+    {
+      "area_pt2": 79.0272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 17.28,
+        "x": 175.68,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-6335f50c4c3f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 73.9584,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 14.4,
+        "x": 224.16,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-e5e625995824",
+      "region": "center"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 13.44,
+        "x": 207.36,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-75d5bbe49ef4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 69.5808,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 16.32,
+        "x": 110.88,
+        "y": 104.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-4d1611875622",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 68.8896,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 14.4,
+        "x": 229.44,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-0ad30e1d1c04",
+      "region": "center"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 14.4,
+        "x": 263.52,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-4902ca4230ab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 135.36,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-f01b30be62ec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.56,
+        "x": 176.16,
+        "y": 47.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-37d02c91787f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.48,
+        "x": 167.52,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-8f1d582a9bb1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.5312,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 174.24,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-1cbd95ec323f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 145.44,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-2f17a717f499",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 215.04,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-30fa1a97a2f4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 249.12,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-7dbcc292251a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 50.4,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-92a1ebae1a1f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 209.76,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-8b981bc1fe7e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 151.2,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-20457d3f419b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 149.28,
+        "y": 160.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-5bf8057c1e96",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 160.8,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-9dc6b010be9b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 193.44,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-060a10306574",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 193.44,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-d58b45e04ef4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 168.48,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-bb4b432a9b50",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 157.44,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-d52ba8852207",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 201.6,
+        "y": 48.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-911495fccb52",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 156.96,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-f14744af297c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 3.84,
+        "x": 203.04,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-df3f9b12ac6d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 182.4,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-fe1bc5e577ce",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 103.2,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-3f00ef121e0a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 98.4,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-29fcd2e657ab",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 89.76,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-71057f2c6f6b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.0,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-973f42dd8398",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 192.0,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-f6e0ae6916cc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 77.76,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-ec51e2ffce6a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 91.2,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-9ad8cdd27675",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 86.4,
+        "y": 22.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-f86eb0029fce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 61.92,
+        "y": 22.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-b7f2070f8a8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 81.12,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-dec43d335565",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 241.44,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-43b1006ac7be",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 84.0,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-b84f0a362d5d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 68.16,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-d6b4be6fa0dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 103.68,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-b9fe854ba147",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 97.92,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-03fab962dcc8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 56.16,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-c85b104cf93c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 150.24,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-6f17b442d553",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 200.16,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-3a5edd12c78e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 159.36,
+        "y": 143.04
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-0bec058721b1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 201.12,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-4354210462bb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 76.8,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-5ff5ab4af5f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 141.6,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-dec56762fcfa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 109.92,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-25279fd84e1a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 96.48,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-193e2f9dcd8b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 102.24,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-d5a6af93cedc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 65.76,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-302a9247bfc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 62.4,
+        "y": 160.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-06700d3e3f74",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 83.52,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-8817372467b1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 205.92,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-292fb3e09afd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 156.48,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-97810b1d38af",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 91.2,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-c6dd0b87dfa1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 50.4,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text after an equation, and ordinary text in one. The text after an equation starts further left or right as the letters of the equation have other widths. Ordinary text of an equation is set in the math font instead of the font of its run."
+      },
+      "id": "p1-40c1c2ebb579",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 169.44,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters and signs of equations: New Computer Modern Math instead of Cambria Math. The letters have other shapes and widths, so they stand elsewhere by a few points."
+      },
+      "id": "p1-0c4129b79882",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 68,
+    "duplicate": 0,
+    "total": 68,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
