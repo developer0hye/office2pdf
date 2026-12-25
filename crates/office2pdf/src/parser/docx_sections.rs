@@ -506,6 +506,7 @@ pub(super) fn build_flow_page_from_section(
     );
     if let Some(header) = &mut header {
         header.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.header));
+        header.body_keeps_margin = section_prop.page_margin.top < 0;
         apply_doc_default_text_style(header, doc_default_style);
         resolve_hf_overlay_page_positions(header, &size, &margins, false);
     }
@@ -517,6 +518,7 @@ pub(super) fn build_flow_page_from_section(
     );
     if let Some(footer) = &mut footer {
         footer.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.footer));
+        footer.body_keeps_margin = section_prop.page_margin.bottom < 0;
         apply_doc_default_text_style(footer, doc_default_style);
         resolve_hf_overlay_page_positions(footer, &size, &margins, true);
     }
@@ -530,6 +532,7 @@ pub(super) fn build_flow_page_from_section(
     );
     if let Some(first_header) = &mut linked_first_header {
         first_header.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.header));
+        first_header.body_keeps_margin = section_prop.page_margin.top < 0;
         apply_doc_default_text_style(first_header, doc_default_style);
         resolve_hf_overlay_page_positions(first_header, &size, &margins, false);
     }
@@ -541,6 +544,7 @@ pub(super) fn build_flow_page_from_section(
     );
     if let Some(first_footer) = &mut linked_first_footer {
         first_footer.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.footer));
+        first_footer.body_keeps_margin = section_prop.page_margin.bottom < 0;
         apply_doc_default_text_style(first_footer, doc_default_style);
         resolve_hf_overlay_page_positions(first_footer, &size, &margins, true);
     }
@@ -815,6 +819,7 @@ fn convert_docx_header_with_context(
     Some(HeaderFooter {
         paragraphs,
         distance_from_edge: None,
+        body_keeps_margin: false,
         sheet_print_scale: None,
         shapes,
     })
@@ -951,6 +956,7 @@ fn convert_docx_footer_with_context(
     Some(HeaderFooter {
         paragraphs,
         distance_from_edge: None,
+        body_keeps_margin: false,
         sheet_print_scale: None,
         shapes,
     })
@@ -2999,10 +3005,13 @@ pub(super) fn extract_page_size(page_size: &docx_rs::PageSize) -> PageSize {
 
 /// Extract margins from docx-rs PageMargin.
 /// PageMargin fields are public i32 values in twips.
+///
+/// A negative `w:top` or `w:bottom` states a margin of its absolute value that
+/// no header or footer moves ([`HeaderFooter::body_keeps_margin`]).
 fn extract_margins(page_margin: &docx_rs::PageMargin) -> Margins {
     Margins {
-        top: twips_to_pt(page_margin.top),
-        bottom: twips_to_pt(page_margin.bottom),
+        top: twips_to_pt(page_margin.top).abs(),
+        bottom: twips_to_pt(page_margin.bottom).abs(),
         left: twips_to_pt(page_margin.left),
         right: twips_to_pt(page_margin.right),
     }

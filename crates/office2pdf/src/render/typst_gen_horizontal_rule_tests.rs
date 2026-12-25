@@ -303,6 +303,7 @@ fn story(paragraphs: Vec<HeaderFooterParagraph>) -> HeaderFooter {
         distance_from_edge: Some(HEADER_DISTANCE_PT),
         sheet_print_scale: None,
         shapes: Vec::new(),
+        ..HeaderFooter::default()
     }
 }
 

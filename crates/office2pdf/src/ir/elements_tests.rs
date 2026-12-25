@@ -212,6 +212,7 @@ fn test_header_footer_with_text() {
             sheet_section_is_rich: false,
             frame: None,
         }],
+        ..HeaderFooter::default()
     };
     assert_eq!(hf.paragraphs.len(), 1);
     assert_eq!(hf.paragraphs[0].elements.len(), 1);
@@ -244,6 +245,7 @@ fn test_header_footer_with_page_number() {
             sheet_section_is_rich: false,
             frame: None,
         }],
+        ..HeaderFooter::default()
     };
     assert_eq!(hf.paragraphs[0].elements.len(), 2);
     assert!(matches!(

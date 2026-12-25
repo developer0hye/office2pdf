@@ -1389,6 +1389,7 @@ fn footer_with_runs(runs: Vec<Run>) -> HeaderFooter {
         }],
         distance_from_edge: None,
         sheet_print_scale: None,
+        ..HeaderFooter::default()
     }
 }
 

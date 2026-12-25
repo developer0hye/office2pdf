@@ -110,6 +110,8 @@ fn first_table(doc: &Document) -> &crate::ir::Table {
     panic!("No Table block found");
 }
 
+#[path = "docx_negative_margin_tests.rs"]
+mod negative_margin_tests;
 #[path = "docx_table_tests.rs"]
 mod table_tests;
 
@@ -2673,6 +2675,7 @@ fn test_docx_page_borders_back_layer_stays_behind_header_artwork() {
             behind_text: true,
             flows_in_story: false,
         }],
+        ..HeaderFooter::default()
     });
     let output = crate::render::typst_gen::generate_typst(&document).unwrap();
     let paints = compiled_paint_sequence(&output.source, &output.images, 0).unwrap();
@@ -3171,6 +3174,7 @@ fn docx_section_alignment_keeps_header_and_footer_anchors() {
             frame: None,
             sheet_section_is_rich: false,
         }],
+        ..HeaderFooter::default()
     };
     let Page::Flow(page) = &mut document.pages[0] else {
         panic!("flow section")
