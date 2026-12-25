@@ -1,8 +1,8 @@
 use super::contexts::DocxConversionContext;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
-    HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, StyleMap,
-    VmlTextBoxInfo, WrapContext, convert_paragraph_blocks, convert_table,
+    HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, ParagraphPlace,
+    StyleMap, VmlTextBoxInfo, WrapContext, convert_paragraph_blocks, convert_table,
     convert_table_in_text_box, withheld_paragraph_block,
 };
 use crate::parser::units::emu_to_pt;
@@ -295,7 +295,7 @@ pub(super) fn extract_drawing_text_box_blocks(
                     hyperlinks,
                     style_map,
                     ctx,
-                    None,
+                    ParagraphPlace::default(),
                 );
             }
             docx_rs::TextBoxContentChild::Table(table) => {

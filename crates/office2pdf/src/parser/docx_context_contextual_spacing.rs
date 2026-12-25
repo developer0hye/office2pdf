@@ -39,171 +39,15 @@
 //! other paragraph property reads.
 
 use std::cell::RefCell;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use quick_xml::Reader;
-use quick_xml::events::{BytesStart, Event};
+use quick_xml::events::Event;
 
 use super::paragraph_cursor::{
     ParagraphCursor, ScannedParagraph, attribute_value, is_skipped_subtree,
 };
-
-/// `w:contextualSpacing`'s ST_OnOff value; an absent `w:val` means on.
-fn contextual_spacing_value(reader: &Reader<&[u8]>, element: &BytesStart<'_>) -> bool {
-    !matches!(
-        attribute_value(reader, element, b"val").as_deref(),
-        Some("0" | "false" | "off")
-    )
-}
-
-/// One paragraph style's own link in the flag's `w:basedOn` chain.
-#[derive(Default)]
-struct ParagraphStyleDefinition {
-    based_on: Option<String>,
-    contextual_spacing: Option<bool>,
-}
-
-/// What `styles.xml` contributes: each paragraph's flag, and which style a
-/// paragraph effectively has.
-#[derive(Default)]
-struct StyleSheet {
-    styles: HashMap<String, ParagraphStyleDefinition>,
-    default_style_id: Option<String>,
-    /// `w:docDefaults/w:pPrDefault`'s flag, where every chain ends.
-    document_default: Option<bool>,
-}
-
-impl StyleSheet {
-    fn scan(xml: &str) -> Self {
-        let mut reader = Reader::from_str(xml);
-        reader.config_mut().trim_text(true);
-        let mut sheet = StyleSheet::default();
-        let mut current_style: Option<(String, ParagraphStyleDefinition)> = None;
-        let mut in_paragraph_defaults = false;
-        let mut in_paragraph_properties = false;
-        let mut skipped_depth: usize = 0;
-
-        loop {
-            let (element, is_empty) = match reader.read_event() {
-                Ok(Event::Start(element)) => (element, false),
-                Ok(Event::Empty(element)) => (element, true),
-                Ok(Event::End(element)) => {
-                    let name = element.local_name();
-                    if skipped_depth > 0 {
-                        skipped_depth -= usize::from(is_skipped_subtree(name.as_ref()));
-                        continue;
-                    }
-                    match name.as_ref() {
-                        b"style" => {
-                            if let Some((style_id, definition)) = current_style.take() {
-                                sheet.styles.insert(style_id, definition);
-                            }
-                        }
-                        b"pPrDefault" => in_paragraph_defaults = false,
-                        b"pPr" => in_paragraph_properties = false,
-                        _ => {}
-                    }
-                    continue;
-                }
-                Ok(Event::Eof) | Err(_) => break,
-                _ => continue,
-            };
-            let name = element.local_name();
-            if skipped_depth > 0 || is_skipped_subtree(name.as_ref()) {
-                skipped_depth += usize::from(!is_empty && is_skipped_subtree(name.as_ref()));
-                continue;
-            }
-            match name.as_ref() {
-                b"style" => {
-                    // Paragraph styles only: `w:pStyle` cannot name any other
-                    // type, and a character style's flag would be noise.
-                    let is_paragraph_style =
-                        attribute_value(&reader, &element, b"type").as_deref() == Some("paragraph");
-                    let style_id = attribute_value(&reader, &element, b"styleId")
-                        .filter(|_| is_paragraph_style);
-                    let is_default = matches!(
-                        attribute_value(&reader, &element, b"default").as_deref(),
-                        Some("1" | "true")
-                    );
-                    if let Some(style_id) = style_id {
-                        // The first default wins, as it does for the style map.
-                        if is_default && sheet.default_style_id.is_none() {
-                            sheet.default_style_id = Some(style_id.clone());
-                        }
-                        if is_empty {
-                            sheet
-                                .styles
-                                .insert(style_id, ParagraphStyleDefinition::default());
-                        } else {
-                            current_style = Some((style_id, ParagraphStyleDefinition::default()));
-                        }
-                    }
-                }
-                b"basedOn" if !in_paragraph_properties => {
-                    if let Some((_, definition)) = current_style.as_mut() {
-                        definition.based_on = attribute_value(&reader, &element, b"val");
-                    }
-                }
-                b"pPrDefault" if !is_empty => in_paragraph_defaults = true,
-                b"pPr" if !is_empty => in_paragraph_properties = true,
-                b"contextualSpacing" if in_paragraph_properties => {
-                    let value = contextual_spacing_value(&reader, &element);
-                    if let Some((_, definition)) = current_style.as_mut() {
-                        definition.contextual_spacing = Some(value);
-                    } else if in_paragraph_defaults {
-                        sheet.document_default = Some(value);
-                    }
-                }
-                _ => {}
-            }
-        }
-
-        sheet
-    }
-
-    /// The style a paragraph takes its formatting from: its `w:pStyle` when
-    /// that names a defined paragraph style, else the default style (`None`
-    /// when the document defines none, which every bare paragraph shares).
-    fn effective_style_id<'a>(&'a self, style_id: Option<&'a str>) -> Option<&'a str> {
-        match style_id {
-            Some(style_id) if self.styles.contains_key(style_id) => Some(style_id),
-            _ => self.default_style_id.as_deref(),
-        }
-    }
-
-    /// The flag a style's `w:basedOn` chain states, nearest link first. A
-    /// cycle drops the parents, as it does for the style map (issue #1453).
-    fn style_contextual_spacing(&self, style_id: &str) -> Option<bool> {
-        let mut chain: Vec<&ParagraphStyleDefinition> = Vec::new();
-        let mut seen: HashSet<&str> = HashSet::new();
-        let mut current: Option<&str> = Some(style_id);
-        while let Some(id) = current {
-            let Some(definition) = self.styles.get(id) else {
-                break;
-            };
-            if !seen.insert(id) {
-                chain.truncate(1);
-                break;
-            }
-            chain.push(definition);
-            current = definition.based_on.as_deref();
-        }
-        chain
-            .iter()
-            .find_map(|definition| definition.contextual_spacing)
-    }
-
-    fn paragraph_contextual_spacing(&self, paragraph: &BodyParagraph) -> bool {
-        paragraph
-            .contextual_spacing
-            .or_else(|| {
-                self.effective_style_id(paragraph.style_id.as_deref())
-                    .and_then(|style_id| self.style_contextual_spacing(style_id))
-            })
-            .or(self.document_default)
-            .unwrap_or(false)
-    }
-}
+use super::paragraph_flag::{ParagraphFlagStyles, on_off_value};
 
 /// What stands beside a paragraph in document order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -346,8 +190,7 @@ fn scan_paragraphs(xml: &str) -> Vec<BodyParagraph> {
             }
             b"contextualSpacing" if in_paragraph_properties => {
                 if let Some(&index) = open_paragraphs.last() {
-                    paragraphs[index].contextual_spacing =
-                        Some(contextual_spacing_value(&reader, &element));
+                    paragraphs[index].contextual_spacing = Some(on_off_value(&reader, &element));
                 }
             }
             _ => {}
@@ -369,7 +212,7 @@ struct ParagraphContextualRule {
 
 fn resolve_rules(
     paragraphs: Vec<BodyParagraph>,
-    sheet: &StyleSheet,
+    sheet: &ParagraphFlagStyles,
 ) -> Vec<ScannedParagraph<ParagraphContextualRule>> {
     let style_ids: Vec<Option<&str>> = paragraphs
         .iter()
@@ -377,7 +220,7 @@ fn resolve_rules(
         .collect();
     let flags: Vec<bool> = paragraphs
         .iter()
-        .map(|paragraph| sheet.paragraph_contextual_spacing(paragraph))
+        .map(|paragraph| sheet.resolve(paragraph.style_id.as_deref(), paragraph.contextual_spacing))
         .collect();
     let row_end_style_id: Option<&str> = sheet.effective_style_id(None);
 
@@ -433,7 +276,9 @@ impl ContextualSpacingContext {
     pub(in super::super) fn from_xml(document_xml: Option<&str>, styles_xml: Option<&str>) -> Self {
         let rules = match document_xml {
             Some(document_xml) => {
-                let sheet = styles_xml.map(StyleSheet::scan).unwrap_or_default();
+                let sheet = styles_xml
+                    .map(|xml| ParagraphFlagStyles::scan(xml, b"contextualSpacing"))
+                    .unwrap_or_default();
                 resolve_rules(scan_paragraphs(document_xml), &sheet)
             }
             None => Vec::new(),
