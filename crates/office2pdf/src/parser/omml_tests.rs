@@ -259,7 +259,7 @@ fn test_limit_on_the_far_side_of_a_brace_stays_an_attachment() {
     // An annotation is drawn on the brace's own side, so a limit below an
     // overbrace cannot become one.
     let xml = r#"<m:limLow><m:e><m:groupChr><m:groupChrPr><m:chr m:val="⏞"/><m:pos m:val="top"/></m:groupChrPr><m:e><m:r><m:t>x+y</m:t></m:r></m:e></m:groupChr></m:e><m:lim><m:r><m:t>k</m:t></m:r></m:lim></m:limLow>"#;
-    assert_eq!(omml_to_typst(xml), "overbrace(x+y)_k");
+    assert_eq!(omml_to_typst(xml), "attach(limits(overbrace(x+y)), b: k)");
 }
 
 // --- US-311: subscript/superscript parentheses tests ---
@@ -585,7 +585,7 @@ fn test_big_and_via_omml() {
 
 /// Each structure with an operand slot per `{}`, and the number of slots.
 #[cfg(not(target_arch = "wasm32"))]
-const STRUCTURES: [(&str, usize); 31] = [
+const STRUCTURES: [(&str, usize); 35] = [
     ("<m:sSup><m:e>{}</m:e><m:sup>{}</m:sup></m:sSup>", 2),
     ("<m:sSub><m:e>{}</m:e><m:sub>{}</m:sub></m:sSub>", 2),
     (
@@ -593,6 +593,22 @@ const STRUCTURES: [(&str, usize); 31] = [
         3,
     ),
     ("<m:f><m:num>{}</m:num><m:den>{}</m:den></m:f>", 2),
+    (
+        r#"<m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>{}</m:num><m:den>{}</m:den></m:f>"#,
+        2,
+    ),
+    (
+        r#"<m:f><m:fPr><m:type m:val="lin"/></m:fPr><m:num>{}</m:num><m:den>{}</m:den></m:f>"#,
+        2,
+    ),
+    (
+        r#"<m:f><m:fPr><m:type m:val="skw"/></m:fPr><m:num>{}</m:num><m:den>{}</m:den></m:f>"#,
+        2,
+    ),
+    (
+        "<m:sSup><m:e><m:limLow><m:e>{}</m:e><m:lim>{}</m:lim></m:limLow></m:e><m:sup>{}</m:sup></m:sSup>",
+        3,
+    ),
     ("<m:rad><m:deg>{}</m:deg><m:e>{}</m:e></m:rad>", 2),
     (
         "<m:nary><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:nary>",
@@ -1523,4 +1539,116 @@ fn a_document_keeps_the_signs_of_its_large_operators() {
         .filter(|character| "∑∫∯⨁⨂".contains(*character))
         .collect();
     assert_eq!(signs, "∫∯⨁∫∫∑∑⨂", "{text}");
+}
+
+/// Word sets a limit below or above a letter in a line of text too.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_limit_stands_below_or_above_its_base() {
+    let limited = |structure: &str, base: &str, limit: &str| {
+        format!("<m:{structure}><m:e>{base}</m:e><m:lim>{limit}</m:lim></m:{structure}>")
+    };
+    for base in [run("A"), run("W")] {
+        let letter: &str = if base == run("A") { "𝐴" } else { "𝑊" };
+        for structure in ["limLow", "limUpp"] {
+            let omml: String = limited(structure, &base, &run("7"));
+            let runs = set_runs(&omml);
+            let place = |text: &str| runs.iter().find(|run| run.text == text).unwrap();
+            let (base, limit) = (place(letter), place("7"));
+            let is_below: bool = limit.baseline_pt > base.baseline_pt;
+            assert_eq!(is_below, structure == "limLow", "{omml}");
+            // Centred: both start within the width of the letter.
+            assert!(limit.left_pt > base.left_pt, "{omml}");
+            assert!(limit.left_pt < base.left_pt + 8.0, "{omml}");
+        }
+    }
+
+    // An exponent of the whole stands at its side and does not become a limit.
+    let base: String = limited("limLow", &run("A"), &run("7"));
+    let squared: String = format!(
+        "<m:sSup><m:e>{base}</m:e><m:sup>{}</m:sup></m:sSup>",
+        run("2")
+    );
+    let (letter_left, letter_line) = place_of(&squared, "𝐴");
+    let (exponent_left, exponent_line) = place_of(&squared, "2");
+    assert!(exponent_left > letter_left + 7.0 && exponent_line < letter_line);
+}
+
+/// `m:type` of a fraction: `lin` and `skw` have a slash, `noBar` has nothing between
+/// its parts.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_fraction_is_set_in_the_way_its_type_says() {
+    let fraction = |kind: &str| {
+        format!(
+            r#"<m:f><m:fPr><m:type m:val="{kind}"/></m:fPr><m:num>{}</m:num><m:den>{}</m:den></m:f>"#,
+            run("3"),
+            run("7")
+        )
+    };
+    // How far the second part stands below the first and to the right of it.
+    let offset = |kind: &str| {
+        let omml: String = fraction(kind);
+        let (numerator, denominator) = (place_of(&omml, "3"), place_of(&omml, "7"));
+        (denominator.0 - numerator.0, denominator.1 - numerator.1)
+    };
+    let (right, below) = offset("lin");
+    assert!(right > 5.0 && below.abs() < 0.01, "{right} {below}");
+    let (right, below) = offset("skw");
+    assert!(right > 5.0 && below > 3.0, "{right} {below}");
+    for kind in ["bar", "noBar"] {
+        let (right, below) = offset(kind);
+        assert!(right.abs() < 0.1 && below > 7.0, "{kind} {right} {below}");
+    }
+    let text = |kind: &str| -> String {
+        set_runs(&fraction(kind))
+            .into_iter()
+            .map(|run| run.text)
+            .collect()
+    };
+    for (kind, has_slash) in [
+        ("bar", false),
+        ("noBar", false),
+        ("lin", true),
+        ("skw", true),
+    ] {
+        assert_eq!(text(kind).contains(['/', '\u{2044}']), has_slash, "{kind}");
+    }
+    assert!(!omml_to_typst(&fraction("noBar")).contains("frac("));
+}
+
+/// A binomial coefficient is a fraction without a bar in round brackets. Word puts
+/// its parts 15.84pt apart in a displayed equation and 9.12pt in a line at 11pt.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_parts_of_a_binomial_are_as_far_apart_as_in_word() {
+    let binomial: String = delimited(
+        "",
+        &[format!(
+            r#"<m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>{}</m:num><m:den>{}</m:den></m:f>"#,
+            run("3"),
+            run("7")
+        )],
+    );
+    for (style, expected) in [("display", 15.84), ("inline", 9.12)] {
+        let typst: String = omml_to_typst(&binomial).replace(ARRAY_LINE_STYLE, style);
+        let runs =
+            crate::render::pdf::compiled_text_runs(&format!("${style}({typst})$"), 0).unwrap();
+        let line = |text: &str| {
+            let run = runs.iter().find(|run| run.text == text);
+            run.unwrap().baseline_pt
+        };
+        let distance: f64 = line("7") - line("3");
+        assert!((distance - expected).abs() < 0.5, "{style}: {distance}pt");
+    }
+}
+
+/// Two linear fractions and a skewed one have a slash. All used to have a bar instead.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_keeps_the_types_of_its_fractions() {
+    let text: String = converted_text(include_bytes!(
+        "../../../../tests/fixtures/docx/issue-2861-limits-and-fractions.docx"
+    ));
+    assert_eq!(text.matches(['/', '\u{2044}']).count(), 3, "{text}");
 }

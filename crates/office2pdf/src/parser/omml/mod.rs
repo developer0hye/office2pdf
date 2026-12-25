@@ -22,9 +22,9 @@ use unicode::unicode_to_typst;
 /// Convert an OMML XML fragment to Typst math notation.
 ///
 /// The input should be the inner content of an `<m:oMath>` element.
-/// Returns the Typst math notation string (without `$` delimiters). Every part
-/// of it that keeps the size of the line calls [`ARRAY_LINE_STYLE`], which the
-/// caller has to replace with the style the equation is set in.
+/// Returns the Typst math notation string (without `$` delimiters). It holds
+/// [`ARRAY_LINE_STYLE`] wherever it depends on the style the equation is set in,
+/// and the caller has to replace each with that style's name.
 pub(crate) fn omml_to_typst(xml: &str) -> String {
     let wrapped = format!(
         "<root xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\">{xml}</root>"
@@ -208,8 +208,9 @@ const EMPTY_OPERAND: &str = "upright(#box(width: 0.919em, height: 0.778em))";
 
 /// Stands for the Typst function that sets a line of an equation array, a cell of
 /// a matrix, or the content of a frame or of a phantom without width at the size of
-/// the line it stands in: `display` or `inline`. Only the paragraph shows which
-/// (issue #2859).
+/// the line it stands in: `display` or `inline`. Quoted, it is that function's name,
+/// by which a fraction without a bar chooses its gap. Only the paragraph shows
+/// which (issue #2859).
 pub(crate) const ARRAY_LINE_STYLE: char = '\u{FDD2}';
 
 /// The line box of Cambria, above and below the baseline in em. Word gives it to
@@ -237,6 +238,7 @@ fn parse_sub_element(reader: &mut Reader<&[u8]>, end_tag: &[u8]) -> String {
 }
 
 fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
+    let mut kind = FractionKind::Bar;
     let mut num = String::new();
     let mut den = String::new();
 
@@ -245,7 +247,7 @@ fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
             Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
                 b"num" => num = parse_sub_element(reader, b"num"),
                 b"den" => den = parse_sub_element(reader, b"den"),
-                b"fPr" => xml_util::skip_element(reader, b"fPr"),
+                b"fPr" => kind = parse_fraction_props(reader),
                 other => xml_util::skip_element(reader, other),
             },
             Ok(Event::End(ref e)) if e.local_name().as_ref() == b"f" => break,
@@ -254,10 +256,51 @@ fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    let _ = std::fmt::Write::write_fmt(
-        out,
-        format_args!("frac({}, {})", operand(&num), operand(&den)),
-    );
+    let parts: String = format!("{}, {}", operand(&num), operand(&den));
+    out.push_str(&match kind {
+        FractionKind::Bar => format!("frac({parts})"),
+        FractionKind::Linear => format!("frac({parts}, style: \"horizontal\")"),
+        FractionKind::Skewed => format!("frac({parts}, style: \"skewed\")"),
+        // Typst has no fraction without a bar but `binom`, which adds brackets. A
+        // vector sets its two cells as small as a fraction does. The gaps put the
+        // baselines as far apart as Word does, in a displayed equation and in a line.
+        FractionKind::NoBar => format!(
+            "vec(delim: #none, gap: #(if \"{ARRAY_LINE_STYLE}\" == \"display\" {{ 0.44em }} else {{ 0.13em }}), {parts})"
+        ),
+    });
+}
+
+/// How the two parts of an `m:f` stand to each other.
+enum FractionKind {
+    /// One above the other with a bar between them.
+    Bar,
+    /// One above the other, as in a binomial coefficient.
+    NoBar,
+    /// Side by side on the line, with a slash between them.
+    Linear,
+    /// The first raised and the second lowered, with a slash between them.
+    Skewed,
+}
+
+fn parse_fraction_props(reader: &mut Reader<&[u8]>) -> FractionKind {
+    let mut kind = FractionKind::Bar;
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
+                if e.local_name().as_ref() == b"type" {
+                    kind = match xml_util::get_attr_str(e, b"val").as_deref() {
+                        Some("noBar") => FractionKind::NoBar,
+                        Some("lin") => FractionKind::Linear,
+                        Some("skw") => FractionKind::Skewed,
+                        _ => FractionKind::Bar,
+                    };
+                }
+            }
+            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"fPr" => return kind,
+            Ok(Event::Eof) | Err(_) => return kind,
+            _ => {}
+        }
+    }
 }
 
 fn parse_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -278,7 +321,7 @@ fn parse_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    out.push_str(operand(&base));
+    out.push_str(&scripted_base(operand(&base)));
     let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(operand(&sup))));
 }
 
@@ -300,7 +343,7 @@ fn parse_subscript(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    out.push_str(operand(&base));
+    out.push_str(&scripted_base(operand(&base)));
     let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(operand(&sub))));
 }
 
@@ -324,7 +367,7 @@ fn parse_sub_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    out.push_str(operand(&base));
+    out.push_str(&scripted_base(operand(&base)));
     let _ = std::fmt::Write::write_fmt(
         out,
         format_args!(
@@ -895,6 +938,22 @@ fn parse_function(reader: &mut Reader<&[u8]>, out: &mut String) {
     );
 }
 
+/// `base` with `limit` centred below (`b`) or above (`t`) it. Word keeps it there in
+/// a line of text too, where Typst moves it to the side of the base.
+fn with_limit(base: &str, position: &str, limit: &str) -> String {
+    format!("attach(limits({base}), {position}: {limit})")
+}
+
+/// `base` for an index or an exponent. One at the side of a base with a limit would
+/// become another limit of it, so such a base is closed first.
+fn scripted_base(base: &str) -> String {
+    if base.contains("limits(") {
+        format!("class(\"normal\", {base})")
+    } else {
+        base.to_string()
+    }
+}
+
 fn parse_lim_low(reader: &mut Reader<&[u8]>, out: &mut String) {
     let mut base = String::new();
     let mut lim = String::new();
@@ -918,8 +977,7 @@ fn parse_lim_low(reader: &mut Reader<&[u8]>, out: &mut String) {
         out.push_str(&annotated);
         return;
     }
-    out.push_str(operand(&base));
-    let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(lim)));
+    out.push_str(&with_limit(operand(&base), "b", lim));
 }
 
 fn parse_lim_upp(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -945,8 +1003,7 @@ fn parse_lim_upp(reader: &mut Reader<&[u8]>, out: &mut String) {
         out.push_str(&annotated);
         return;
     }
-    out.push_str(operand(&base));
-    let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(lim)));
+    out.push_str(&with_limit(operand(&base), "t", lim));
 }
 
 fn parse_accent(reader: &mut Reader<&[u8]>, out: &mut String) {
