@@ -18,6 +18,8 @@ const LEGAL_FROM_FIVE: usize = 5;
 const LEGAL_REDEFINED: usize = 6;
 /// The same with a `w:startOverride` of 5 besides.
 const LEGAL_REDEFINED_FROM_FIVE: usize = 7;
+/// The same, but its own first level has no `w:start`.
+const LEGAL_WITHOUT_START_FROM_FIVE: usize = 8;
 
 fn level(index: usize, format: &str, text: &str, left: usize, run_properties: &str) -> String {
     format!(
@@ -36,8 +38,9 @@ fn document(body: &str, styles: &str) -> Vec<u8> {
         level(0, "decimal", "%1.", 720, "") + &level(1, "decimal", "%1.%2", 1080, ""),
     ];
     let start_override = |start: usize| format!(r#"<w:startOverride w:val="{start}"/>"#);
-    let own_level: String = level(0, "decimal", "%1.", 720, "")
-        .replace(r#"<w:start w:val="1"/>"#, r#"<w:start w:val="4"/>"#);
+    let own_level =
+        |start: &str| level(0, "decimal", "%1.", 720, "").replace(r#"<w:start w:val="1"/>"#, start);
+    let from_four: String = own_level(r#"<w:start w:val="4"/>"#);
     let numbering: String =
         (1..)
             .zip(&definitions)
@@ -51,8 +54,12 @@ fn document(body: &str, styles: &str) -> Vec<u8> {
                 [
                     (LEGAL_AGAIN, start_override(1)),
                     (LEGAL_FROM_FIVE, start_override(5)),
-                    (LEGAL_REDEFINED, own_level.clone()),
-                    (LEGAL_REDEFINED_FROM_FIVE, start_override(5) + &own_level),
+                    (LEGAL_REDEFINED, from_four.clone()),
+                    (LEGAL_REDEFINED_FROM_FIVE, start_override(5) + &from_four),
+                    (
+                        LEGAL_WITHOUT_START_FROM_FIVE,
+                        start_override(5) + &own_level(""),
+                    ),
                 ]
                 .map(|(id, content)| {
                     format!(r#"<w:num w:numId="{id}"><w:abstractNumId w:val="{LEGAL}"/><w:lvlOverride w:ilvl="0">{content}</w:lvlOverride></w:num>"#)
@@ -266,7 +273,7 @@ fn a_start_override_follows_an_implicit_parent() {
 }
 
 /// A list's own definition of a level starts it again only with a `w:startOverride`,
-/// at its own `w:start`.
+/// at its own `w:start` if it has one.
 #[test]
 fn a_level_of_its_own_does_not_start_again() {
     let list = LEGAL_REDEFINED;
@@ -277,6 +284,11 @@ fn a_level_of_its_own_does_not_start_again() {
         ["1. x", "4. x", "5. x", "6. x"]
     );
     assert_eq!(numbers(&[(list, 1), (list, 0)]), ["1.1 x", "4. x"]);
+    let list = LEGAL_WITHOUT_START_FROM_FIVE;
+    assert_eq!(
+        numbers(&[(LEGAL, 0), (list, 0), (list, 0)]),
+        ["1. x", "5. x", "6. x"]
+    );
 }
 
 /// A body list starts again in the same places.

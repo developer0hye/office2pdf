@@ -30,7 +30,7 @@ pub(super) struct StyleSuppliedIndents {
 struct StartOverride {
     start: u32,
     /// Whether the `w:numId` also has a definition of its own for the level, whose
-    /// `w:start` Word takes then. It does not restart the level by itself.
+    /// `w:start`, if any, Word takes then. It does not restart the level by itself.
     has_own_level: bool,
 }
 
@@ -391,7 +391,10 @@ fn resolve_numbering(
         }
         if let Some(start) = override_level.override_start {
             let start_override = StartOverride {
-                start: own_start.unwrap_or(start as u32),
+                // The library reads a missing `w:start` as 0; Word then takes the
+                // `w:startOverride`. TODO(explicit zero start): a stated 0 is read as
+                // missing too, but Word starts at 0.
+                start: own_start.filter(|own| *own > 0).unwrap_or(start as u32),
                 has_own_level: own_start.is_some(),
             };
             raw_levels
