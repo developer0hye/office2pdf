@@ -1,0 +1,87 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 148.2624,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 308.88,
+        "x": 70.56,
+        "y": 55.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The red rule below the paragraph stands 0.5pt higher than in Word, as it does without a table; same width, thickness and colour."
+      },
+      "id": "p2-7a1ee50c5588",
+      "region": "top"
+    },
+    {
+      "area_pt2": 148.2624,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 308.88,
+        "x": 70.56,
+        "y": 56.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The red rule below the paragraph stands 0.5pt higher than in Word, as it does without a table; same width, thickness and colour."
+      },
+      "id": "p2-0ee1609d88ef",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.52,
+        "x": 107.76,
+        "y": 33.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the header table's cells stand 0.4pt lower than in Word; same shape, size and colour."
+      },
+      "id": "p2-0018851a98ce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.52,
+        "x": 254.64,
+        "y": 33.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the header table's cells stand 0.4pt lower than in Word; same shape, size and colour."
+      },
+      "id": "p2-898b3e72fcea",
+      "region": "top"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 4,
+    "duplicate": 0,
+    "total": 4,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

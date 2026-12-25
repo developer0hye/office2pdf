@@ -5128,7 +5128,7 @@ fn header_table(
         width: width_pt,
         height: 0.0,
         behind_text: true,
-        flows_in_story,
+        story_position: flows_in_story.then_some(0),
     }
 }
 
@@ -6822,7 +6822,7 @@ fn a_page_anchored_header_shape_reserves_space_without_measurable_text_metrics()
             width: 100.0,
             height: 72.16,
             behind_text: true,
-            flows_in_story: false,
+            story_position: None,
         });
 
     let top_margin_pt: f64 = flow_page_top_margin_pt(page, &page.size, None, true);
@@ -7332,7 +7332,7 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
             bottom_offset: None,
         },
         behind_text: true,
-        flows_in_story: false,
+        story_position: None,
     };
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
@@ -9194,7 +9194,7 @@ fn header_and_footer_boxes_and_their_text_sit_where_word_puts_them() {
                     .expect("every box has a place");
                 let origin_y = match frame.vertical_anchor {
                     FrameAnchor::Text => {
-                        hf_story_paragraph_span_pt(story, 1, &page.size, 468.0, is_footer)
+                        hf_story_paragraph_span_pt(story, 1, &page.size, 468.0, None, is_footer)
                             .expect("a second paragraph")
                             .0
                     }

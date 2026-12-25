@@ -10,16 +10,16 @@ use crate::ir::{
     BorderSide, BreakClear, CellBorder, CellVerticalAlign, Chart, ChartGrouping, ChartType, Color,
     ColumnLayout, Document, FixedElement, FixedElementKind, FixedPage, FloatingImage,
     FloatingImageVerticalAnchor, FloatingShape, FloatingTable, FloatingTextBox, FlowPage,
-    FrameAnchor, GradientFill, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterShapeContent,
-    HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData,
-    ImageFormat, ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets,
-    LegendPosition, LineBox, LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind,
-    Margins, MathEquation, Metadata, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize,
-    PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset,
-    PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage,
-    SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table,
-    TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign,
-    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
+    FrameAnchor, GradientFill, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
+    HeaderFooterShapeContent, HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth,
+    IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
+    InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin, LineSpacing, LinkArea,
+    LinkTarget, List, ListKind, Margins, MathEquation, Metadata, PAGE_NUMBER_FIELD_CHAR, Page,
+    PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill,
+    PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind,
+    SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop,
+    Table, TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData,
+    TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
@@ -3177,15 +3177,17 @@ fn round_to_hundredths(value_pt: f64) -> f64 {
 /// 8pt there, which is why an unreserved band printed a whole `w:after` low
 /// (issue #1195).
 ///
-/// The paragraph asked is the last one the story actually draws: a placed
-/// frame (see `is_placed_frame`) is drawn on the page layer rather than laid
-/// out above the anchor, so its gap is not what sits there, and a trailing empty
-/// paragraph is drawn only where the story is drawn as Word's line boxes
-/// (issue #2062). A story stating no gap at all — every format but DOCX —
-/// reserves nothing and keeps the band it had.
+/// The paragraph asked is the last one the story actually draws below its last
+/// table: a placed frame (see `is_placed_frame`) is drawn on the page layer
+/// rather than laid out above the anchor, so its gap is not what sits there, and
+/// a trailing empty paragraph is drawn only where the story is drawn as Word's
+/// line boxes (issue #2062). A story stating no gap at all — every format but
+/// DOCX — reserves nothing and keeps the band it had.
 fn hf_trailing_space_after_pt(hf: &HeaderFooter) -> f64 {
     let boxed: bool = hf_story_draws_line_boxes(hf, HfStoryEdge::Bottom);
-    hf.paragraphs
+    hf_story_segments(hf)
+        .last()
+        .map_or([].as_slice(), |segment| segment.paragraphs)
         .iter()
         .rev()
         .find(|paragraph| {
@@ -3270,6 +3272,7 @@ fn flow_footer_value(
 ) -> FlowFooterValue {
     let mut value = String::new();
     let text_width: f64 = page.size.width - page.margins.left - page.margins.right;
+    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
     // `w:sectPr/w:pgMar/@w:footer` is the distance from the bottom page
     // edge to the *bottom* of the footer, which then grows upward.
     // `footer-descent: 0pt` puts Typst's footer origin on the bottom margin
@@ -3341,13 +3344,20 @@ fn flow_footer_value(
         // probes stack a footer's boxes, gaps and empty lines up from its
         // anchor exactly as a header's go down (issue #2062).
         if hf_story_draws_line_boxes(footer, HfStoryEdge::Bottom) {
-            generate_line_boxed_hf_paragraphs(&mut value, footer, HfStoryEdge::Bottom, ctx);
+            generate_line_boxed_hf_paragraphs(
+                &mut value,
+                footer,
+                HfStoryEdge::Bottom,
+                line_grid_pitch,
+                ctx,
+            );
         } else {
             generate_flow_hf_content(
                 &mut value,
                 footer,
                 descent_em.unwrap_or(0.0),
                 text_width,
+                line_grid_pitch,
                 ctx,
             );
         }
@@ -3386,14 +3396,14 @@ fn flow_footer_value(
     }
     if hf_needs_stack_offset(footer) {
         value.push_str("context { let footer_content = block(width: 100%)[");
-        generate_flow_hf_content(&mut value, footer, 0.0, text_width, ctx);
+        generate_flow_hf_content(&mut value, footer, 0.0, text_width, line_grid_pitch, ctx);
         value.push_str("]; move(dy: -measure(footer_content).height / 2)[#footer_content] }");
     } else {
         if hf_needs_context(footer) {
             value.push_str("context ");
         }
         value.push('[');
-        generate_flow_hf_content(&mut value, footer, 0.0, text_width, ctx);
+        generate_flow_hf_content(&mut value, footer, 0.0, text_width, line_grid_pitch, ctx);
         value.push(']');
     }
     FlowFooterValue {
@@ -3558,8 +3568,12 @@ fn flow_header_value(
         .distance_from_edge
         // Keep float noise out of the emitted source.
         .map(|distance| ((top_margin_pt - distance) * 100.0).round() / 100.0);
-    if let Some(room) = header_room.filter(|_| header.body_keeps_margin) {
-        write_fixed_margin_header(&mut out, header, room, text_width, ctx);
+    // A story that holds a table is as tall as Word's, so its margin has no
+    // room for the shift that a clamped band would need.
+    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
+    let is_unclamped: bool = header.body_keeps_margin || hf_story_holds_a_table(header);
+    if let Some(room) = header_room.filter(|_| is_unclamped) {
+        write_unclamped_header(&mut out, header, room, text_width, line_grid_pitch, ctx);
         return FlowHeaderValue {
             markup: out,
             wants_zero_ascent: true,
@@ -3579,7 +3593,7 @@ fn flow_header_value(
                     "block(width: 100%, height: {}pt)[#place(top, block(width: 100%)[",
                     format_f64(band)
                 );
-                generate_flow_header_content(&mut out, header, text_width, ctx);
+                generate_flow_header_content(&mut out, header, text_width, line_grid_pitch, ctx);
                 out.push_str("])]");
             }
         }
@@ -3593,12 +3607,17 @@ fn flow_header_value(
     } else {
         out.push('[');
     }
-    generate_flow_header_content(&mut out, header, text_width, ctx);
+    generate_flow_header_content(&mut out, header, text_width, line_grid_pitch, ctx);
     out.push(']');
     FlowHeaderValue {
         markup: out,
         wants_zero_ascent: false,
     }
+}
+
+/// The pitch of the grid a flow page's lines snap to, if they do.
+fn flow_page_line_grid_pitch(page: &FlowPage) -> Option<f64> {
+    page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines)
 }
 
 /// The top margin the page needs, in points.
@@ -3650,10 +3669,7 @@ fn flow_page_top_margin_pt(
             // first-page story, and that one-page resume ran to two. Reserve
             // tables there once the margin is per page (#2300).
             let story_tables_pt: f64 = if first_header.is_none() {
-                hf_story_tables_height_pt(
-                    header,
-                    page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines),
-                )
+                hf_story_tables_height_pt(header, flow_page_line_grid_pitch(page))
             } else {
                 0.0
             };
@@ -3698,8 +3714,8 @@ fn flow_page_top_margin_pt(
             };
             let drawn_reach: Option<f64> = content_reach(drawn_lines);
             // Word stacks the story's flow tables with its paragraphs. The
-            // drawn story leaves them out: they are placed at `w:header` in the
-            // page background, so its band shift does not ride on them.
+            // drawn reach leaves them out because it only makes room for the
+            // band shift, which nothing clamps in a story that holds a table.
             let word_reach: Option<f64> =
                 content_reach(HfLineHeights::Declared).map(|reach| reach + story_tables_pt);
             if drawn_reach.is_none() && word_reach.is_none() && overlay_bottom.is_none() {
@@ -3799,10 +3815,7 @@ fn hf_story_reach_pt(
         text_width_pt,
         HfLineHeights::Declared,
     )?;
-    let tables_pt: f64 = hf_story_tables_height_pt(
-        story,
-        page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines),
-    );
+    let tables_pt: f64 = hf_story_tables_height_pt(story, flow_page_line_grid_pitch(page));
     let height_pt: f64 = lines_pt + tables_pt;
     (height_pt > 0.0).then(|| story.distance_from_edge.unwrap_or(0.0) + height_pt)
 }
@@ -3882,6 +3895,9 @@ enum HfLineHeights {
 /// multiple of 1.5 or 0.5 scaled each 13.8pt line by it, within Word's 0.24pt
 /// export grid. An empty paragraph with a `w:pBdr` rule retains its existing
 /// behavior.
+///
+/// The tables in the story's flow are left out ([`hf_story_tables_height_pt`]
+/// has them), but the gaps above and below one do not collapse into each other.
 fn hf_content_height_pt(
     hf: &HeaderFooter,
     default_text: Option<&TextStyle>,
@@ -3892,11 +3908,34 @@ fn hf_content_height_pt(
     if let HfLineHeights::Boxed = line_heights {
         return hf_boxed_story_height_pt(hf, text_width_pt);
     }
+    hf_story_segments(hf)
+        .iter()
+        .try_fold(0.0, |total, segment| {
+            let height_pt: f64 = hf_paragraphs_height_pt(
+                segment.paragraphs,
+                default_text,
+                include_empty_flow_paragraphs,
+                text_width_pt,
+                line_heights,
+            )?;
+            Some(total + height_pt)
+        })
+}
+
+/// The height of the paragraphs between two tables of a header or footer story,
+/// for [`hf_content_height_pt`].
+fn hf_paragraphs_height_pt(
+    paragraphs: &[HeaderFooterParagraph],
+    default_text: Option<&TextStyle>,
+    include_empty_flow_paragraphs: bool,
+    text_width_pt: f64,
+    line_heights: HfLineHeights,
+) -> Option<f64> {
     let mut total: f64 = 0.0;
     // The `w:after` below the paragraph last measured, which the next one's
     // `w:before` collapses against.
     let mut pending_after_pt: Option<f64> = None;
-    for paragraph in &hf.paragraphs {
+    for paragraph in paragraphs {
         // Word gives a drawing's text no line in the story (issue #2852).
         if paragraph.frame.as_ref().is_some_and(|frame| {
             frame.anchor_paragraph_index.is_some()
@@ -3943,25 +3982,25 @@ fn hf_content_height_pt(
     Some(total + pending_after_pt.unwrap_or(0.0))
 }
 
-/// Height a header story drawn as Word's line boxes takes, in points: each
-/// paragraph's lines in its [`hf_paragraph_line_box_pt`] and the gaps
+/// Height a header story drawn as Word's line boxes takes, in points, without
+/// the tables in its flow: each paragraph's lines in its
+/// [`hf_paragraph_line_box_pt`] and the gaps
 /// [`generate_line_boxed_hf_paragraphs`] draws between them, from the same
 /// helpers so the band and the drawing cannot disagree. `None` where a
 /// paragraph has no box, which such a story never holds.
 fn hf_boxed_story_height_pt(hf: &HeaderFooter, text_width_pt: f64) -> Option<f64> {
-    let drawn: Vec<&crate::ir::HeaderFooterParagraph> = hf
-        .paragraphs
+    let segments: Vec<HfBoxedSegment<'_>> = hf_boxed_segments(hf, HfStoryEdge::Top);
+    let gaps_above_tables_pt: f64 = segments
         .iter()
-        .filter(|paragraph| hf_paragraph_is_boxed_line(paragraph))
-        .collect();
-    let gaps_pt: f64 = hf_boxed_paragraph_gaps_pt(&drawn, HfStoryEdge::Top)
-        .iter()
+        .rev()
+        .skip(1)
+        .map(|segment| segment.space_after_pt)
         .sum();
-    drawn.iter().try_fold(gaps_pt, |total, paragraph| {
-        let (ascent_pt, descent_pt) = hf_paragraph_line_box_pt(paragraph)?;
-        let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
-        Some(total + line_count as f64 * (ascent_pt + descent_pt))
-    })
+    segments
+        .iter()
+        .try_fold(gaps_above_tables_pt, |total, segment| {
+            Some(total + segment.lines_height_pt(text_width_pt)?)
+        })
 }
 
 /// The line height a header or footer paragraph with text states for each of
@@ -4138,7 +4177,7 @@ fn page_anchored_header_shape_bottom_pt(
     header
         .shapes
         .iter()
-        .filter(|shape| !shape.flows_in_story)
+        .filter(|shape| shape.story_position.is_none())
         .filter(|shape| shape.frame.vertical_anchor == crate::ir::FrameAnchor::Page)
         .filter_map(|shape| {
             if shape.height <= 0.0 {
@@ -4153,29 +4192,156 @@ fn page_anchored_header_shape_bottom_pt(
         .max_by(f64::total_cmp)
 }
 
-/// The height of the tables in a header or footer story's flow, in points, which Word
-/// stacks with the story's paragraphs (issue #2250). A table that cannot be
-/// measured adds nothing, so the margin never grows on a guess.
-fn hf_story_tables_height_pt(story: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
+/// The tables in a header or footer story's flow, each with the number of
+/// paragraphs above it ([`HeaderFooterShape::story_position`]).
+///
+/// [`HeaderFooterShape::story_position`]: crate::ir::HeaderFooterShape::story_position
+fn hf_story_tables(story: &HeaderFooter) -> impl Iterator<Item = (usize, &Table)> {
     story
         .shapes
         .iter()
-        .filter(|shape| shape.flows_in_story)
         .filter_map(|shape| match &shape.content {
-            HeaderFooterShapeContent::Table(table) => {
-                let height_pt: Option<f64> =
-                    tables::word_story_table_height_pt(table, line_grid_pitch);
-                if height_pt.is_none() {
-                    tracing::debug!(
-                        rows = table.rows.len(),
-                        "table in a header or footer story is not measurable; not reserved"
-                    );
-                }
-                height_pt
-            }
+            HeaderFooterShapeContent::Table(table) => Some((shape.story_position?, table)),
             HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => None,
         })
+}
+
+fn hf_story_holds_a_table(story: &HeaderFooter) -> bool {
+    hf_story_tables(story).next().is_some()
+}
+
+/// The height of the tables in a header or footer story's flow, in points, which Word
+/// stacks with the story's paragraphs (issue #2250).
+fn hf_story_tables_height_pt(story: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
+    hf_story_tables(story)
+        .map(|(_, table)| hf_story_table_height_pt(table, line_grid_pitch))
         .sum()
+}
+
+/// The height Word gives a table in a story's flow, in points. One that cannot
+/// be measured takes none, so that a margin never grows on a guess.
+fn hf_story_table_height_pt(table: &Table, line_grid_pitch: Option<f64>) -> f64 {
+    tables::word_story_table_height_pt(table, line_grid_pitch).unwrap_or_else(|| {
+        tracing::debug!(
+            rows = table.rows.len(),
+            "table in a header or footer story is not measurable; not reserved"
+        );
+        0.0
+    })
+}
+
+/// A part of a header or footer story: a table in its flow, which only the first
+/// part lacks, and the paragraphs below it down to the next table.
+struct HfStorySegment<'a> {
+    table: Option<&'a Table>,
+    paragraphs: &'a [HeaderFooterParagraph],
+}
+
+/// The parts of a header or footer story, in the order Word stacks them
+/// (issue #2411).
+fn hf_story_segments(story: &HeaderFooter) -> Vec<HfStorySegment<'_>> {
+    let mut segments: Vec<HfStorySegment<'_>> = Vec::new();
+    let mut table_above: Option<&Table> = None;
+    let mut rest: &[HeaderFooterParagraph] = &story.paragraphs;
+    for (position, table) in hf_story_tables(story) {
+        let consumed: usize = story.paragraphs.len() - rest.len();
+        let (above, below) = rest.split_at(position.saturating_sub(consumed).min(rest.len()));
+        segments.push(HfStorySegment {
+            table: table_above.replace(table),
+            paragraphs: above,
+        });
+        rest = below;
+    }
+    segments.push(HfStorySegment {
+        table: table_above,
+        paragraphs: rest,
+    });
+    segments
+}
+
+/// How far a table in a story's flow stands from the page edge that the story is
+/// pinned to, in points: its top from the top edge in a header, and its bottom
+/// from the bottom edge in a footer. The story's paragraphs between the two are
+/// measured as they are drawn, or in Word's measure where the story draws none.
+fn hf_story_table_distance_pt(
+    story: &HeaderFooter,
+    table: &Table,
+    page: &FlowPage,
+    page_size: &PageSize,
+    default_text: Option<&TextStyle>,
+    is_footer: bool,
+) -> f64 {
+    let edge: HfStoryEdge = if is_footer {
+        HfStoryEdge::Bottom
+    } else {
+        HfStoryEdge::Top
+    };
+    let text_width_pt: f64 = page_size.width - page.margins.left - page.margins.right;
+    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
+    let segments: Vec<HfStorySegment<'_>> = hf_story_segments(story);
+    let table_pt = |segment: &HfStorySegment<'_>| {
+        segment.table.map_or(0.0, |table| {
+            hf_story_table_height_pt(table, line_grid_pitch)
+        })
+    };
+    let paragraph_heights_pt: Vec<f64> = if hf_story_draws_line_boxes(story, edge) {
+        hf_boxed_segments(story, edge)
+            .iter()
+            .map(|segment| {
+                segment.lines_height_pt(text_width_pt).unwrap_or(0.0) + segment.space_after_pt
+            })
+            .collect()
+    } else {
+        let line_heights: HfLineHeights = if hf_has_flow_content(story) {
+            HfLineHeights::Natural
+        } else {
+            HfLineHeights::Declared
+        };
+        segments
+            .iter()
+            .map(|segment| {
+                hf_paragraphs_height_pt(
+                    segment.paragraphs,
+                    default_text,
+                    false,
+                    text_width_pt,
+                    line_heights,
+                )
+                .unwrap_or(0.0)
+            })
+            .collect()
+    };
+    let index: usize = segments
+        .iter()
+        .position(|segment| {
+            segment
+                .table
+                .is_some_and(|other| std::ptr::eq(other, table))
+        })
+        .unwrap_or(0);
+    let between_pt: f64 = if is_footer {
+        segments.iter().skip(index + 1).map(table_pt).sum::<f64>()
+            + paragraph_heights_pt.iter().skip(index).sum::<f64>()
+    } else {
+        segments.iter().take(index).map(table_pt).sum::<f64>()
+            + paragraph_heights_pt.iter().take(index).sum::<f64>()
+    };
+    story.distance_from_edge.unwrap_or(0.0) + between_pt
+}
+
+/// Leave the room of a table in the story's flow, which is drawn in the page
+/// background ([`generate_page_anchored_hf_elements`]).
+fn write_hf_story_table_space(
+    out: &mut String,
+    table: Option<&Table>,
+    line_grid_pitch: Option<f64>,
+) {
+    let height_pt: f64 = table.map_or(0.0, |table| {
+        hf_story_table_height_pt(table, line_grid_pitch)
+    });
+    if height_pt > 0.0 {
+        let _ = writeln!(out, "\n#v({}pt)", format_f64(height_pt));
+    }
 }
 
 /// Reserve one line of the last flowing header paragraph below its
@@ -4676,8 +4842,10 @@ fn page_anchored_layer_markup(
 }
 
 /// Place header/footer elements in the page overlay. Drawing shapes sit where
-/// [`hf_frame_placement`] resolves their frame, tables use converted dimensions
-/// and frame anchors, and pictures sit at their resolved frame position.
+/// [`hf_frame_placement`] resolves their frame, tables in the story's flow
+/// between its paragraphs ([`hf_story_table_distance_pt`]), other tables use
+/// converted dimensions and frame anchors, and pictures sit at their resolved
+/// frame position.
 fn generate_page_anchored_hf_elements(
     out: &mut String,
     hf: &HeaderFooter,
@@ -4712,13 +4880,37 @@ fn generate_page_anchored_hf_elements(
                     continue;
                 }
                 let x: f64 = page_relative_hf_table_x(element, page, page_size);
-                let y: f64 = page_relative_hf_table_y(element, hf, page, page_size, is_footer);
+                let (edge, y): (&str, f64) = if element.story_position.is_some() {
+                    let distance_pt: f64 = hf_story_table_distance_pt(
+                        hf,
+                        table,
+                        page,
+                        page_size,
+                        ctx.document_default_text.as_ref(),
+                        is_footer,
+                    );
+                    if is_footer {
+                        // Word's table ends below its last border, and the
+                        // drawn one ends above it.
+                        let border_pt: f64 = tables::word_story_table_outer_border_pt(table);
+                        ("bottom", -(distance_pt + border_pt))
+                    } else {
+                        ("top", distance_pt)
+                    }
+                } else {
+                    let y: f64 = page_relative_hf_table_y(element, hf, page, page_size, is_footer);
+                    ("top", y)
+                };
                 let _ = write!(
                     out,
-                    "#place(top + left, dx: {}pt, dy: {}pt)[",
+                    "#place({edge} + left, dx: {}pt, dy: {}pt)[",
                     format_f64(x),
                     format_f64(y)
                 );
+                if edge == "bottom" {
+                    // The cells would inherit the edge as their alignment.
+                    out.push_str("#set align(top)\n");
+                }
                 let previous_preference: bool =
                     ctx.prefer_sibling_metrics_for_empty_cell_paragraphs;
                 ctx.prefer_sibling_metrics_for_empty_cell_paragraphs = true;
@@ -4800,6 +4992,7 @@ fn generate_flow_hf_content(
     hf: &HeaderFooter,
     bottom_edge_em: f64,
     text_width_pt: f64,
+    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     // `par(leading:)` is what separates a paragraph's lines. Typst advances a
@@ -4832,7 +5025,14 @@ fn generate_flow_hf_content(
     // laid out as the stack of blocks it already is, each as tall as Word's
     // lines, so the flow advances by them and needs no shift to seat it.
     if hf_story_rules_a_paragraph(hf) {
-        generate_stacked_hf_paragraphs(out, hf, bottom_edge_em, text_width_pt, ctx);
+        generate_stacked_hf_paragraphs(
+            out,
+            hf,
+            bottom_edge_em,
+            text_width_pt,
+            line_grid_pitch,
+            ctx,
+        );
         return;
     }
     let mut emitted = hf
@@ -4861,15 +5061,20 @@ fn generate_flow_hf_content(
         out.push_str("#set block(breakable: false)\n");
     }
     let mut is_first: bool = true;
-    for paragraph in &hf.paragraphs {
-        if !hf_paragraph_is_emitted(paragraph) {
-            continue;
+    for segment in hf_story_segments(hf) {
+        // The spacings of the paragraphs around it still collapse into one, so
+        // this moves the lines below it by exactly its height.
+        write_hf_story_table_space(out, segment.table, line_grid_pitch);
+        for paragraph in segment.paragraphs {
+            if !hf_paragraph_is_emitted(paragraph) {
+                continue;
+            }
+            if !is_first {
+                out.push_str("\n#parbreak()\n");
+            }
+            generate_hf_styled_paragraph(out, paragraph, ctx);
+            is_first = false;
         }
-        if !is_first {
-            out.push_str("\n#parbreak()\n");
-        }
-        generate_hf_styled_paragraph(out, paragraph, ctx);
-        is_first = false;
     }
 }
 
@@ -4928,6 +5133,7 @@ fn hf_frame_placement(
                 frame.anchor_paragraph_index?,
                 page_size,
                 text_width_pt,
+                flow_page_line_grid_pitch(page),
                 is_footer,
             )?
         }
@@ -4954,10 +5160,18 @@ fn hf_story_paragraph_span_pt(
     paragraph_index: usize,
     page_size: &PageSize,
     text_width_pt: f64,
+    line_grid_pitch: Option<f64>,
     is_footer: bool,
 ) -> Option<(f64, f64)> {
     let mut story_height: f64 = 0.0;
     let mut preceding_height: f64 = 0.0;
+    for (position, table) in hf_story_tables(hf) {
+        let table_height: f64 = hf_story_table_height_pt(table, line_grid_pitch);
+        story_height += table_height;
+        if position <= paragraph_index {
+            preceding_height += table_height;
+        }
+    }
     for (index, paragraph) in hf.paragraphs.iter().enumerate() {
         if paragraph.frame.as_ref().is_some_and(is_placed_frame) {
             continue;
@@ -5037,35 +5251,39 @@ fn generate_stacked_hf_paragraphs(
     hf: &HeaderFooter,
     bottom_edge_em: f64,
     text_width_pt: f64,
+    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
-    for paragraph in &hf.paragraphs {
-        if !hf_paragraph_is_emitted(paragraph) {
-            continue;
+    for segment in hf_story_segments(hf) {
+        write_hf_story_table_space(out, segment.table, line_grid_pitch);
+        for paragraph in segment.paragraphs {
+            if !hf_paragraph_is_emitted(paragraph) {
+                continue;
+            }
+            out.push_str("#block(width: 100%, above: 0pt, below: 0pt");
+            let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
+            if let Some(height) = hf_paragraph_lines_height_pt(paragraph, None, false, line_count) {
+                let _ = write!(out, ", height: {}pt", format_f64(height));
+            }
+            out.push_str(")[");
+            let leading: Option<f64> = (line_count > 1)
+                .then(|| {
+                    let runs: Vec<Run> = hf_paragraph_metric_runs(paragraph);
+                    // Above or below a rule, the lines have their box's own bottom
+                    // edge ([`generate_hf_paragraph`]).
+                    let edge_em: f64 = hf_paragraph_stacks_rules(paragraph)
+                        .then(|| text::word_line_box_descent_em(&runs))
+                        .flatten()
+                        .unwrap_or(bottom_edge_em);
+                    text::word_hf_line_leading_pt(&runs, edge_em)
+                })
+                .flatten();
+            if let Some(leading) = leading {
+                let _ = writeln!(out, "#set par(leading: {}pt)", format_f64(leading));
+            }
+            generate_hf_styled_paragraph(out, paragraph, ctx);
+            out.push_str("]\n");
         }
-        out.push_str("#block(width: 100%, above: 0pt, below: 0pt");
-        let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
-        if let Some(height) = hf_paragraph_lines_height_pt(paragraph, None, false, line_count) {
-            let _ = write!(out, ", height: {}pt", format_f64(height));
-        }
-        out.push_str(")[");
-        let leading: Option<f64> = (line_count > 1)
-            .then(|| {
-                let runs: Vec<Run> = hf_paragraph_metric_runs(paragraph);
-                // Above or below a rule, the lines have their box's own bottom
-                // edge ([`generate_hf_paragraph`]).
-                let edge_em: f64 = hf_paragraph_stacks_rules(paragraph)
-                    .then(|| text::word_line_box_descent_em(&runs))
-                    .flatten()
-                    .unwrap_or(bottom_edge_em);
-                text::word_hf_line_leading_pt(&runs, edge_em)
-            })
-            .flatten();
-        if let Some(leading) = leading {
-            let _ = writeln!(out, "#set par(leading: {}pt)", format_f64(leading));
-        }
-        generate_hf_styled_paragraph(out, paragraph, ctx);
-        out.push_str("]\n");
     }
 }
 
@@ -5075,12 +5293,13 @@ fn generate_flow_header_content(
     out: &mut String,
     header: &HeaderFooter,
     text_width_pt: f64,
+    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     if hf_story_draws_line_boxes(header, HfStoryEdge::Top) {
-        generate_line_boxed_hf_paragraphs(out, header, HfStoryEdge::Top, ctx);
+        generate_line_boxed_hf_paragraphs(out, header, HfStoryEdge::Top, line_grid_pitch, ctx);
     } else {
-        generate_flow_hf_content(out, header, 0.0, text_width_pt, ctx);
+        generate_flow_hf_content(out, header, 0.0, text_width_pt, line_grid_pitch, ctx);
     }
 }
 
@@ -5163,9 +5382,7 @@ fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
             || paragraph.elements.iter().any(|element| {
                 matches!(element, HFInline::Run(run) if text::run_equation(run).is_some())
             })
-    }) || hf_boxed_paragraph_gaps_pt(&drawn, edge)
-        .iter()
-        .any(|gap_pt| *gap_pt > 0.0)
+    }) || hf_story_leaves_gaps(hf, edge)
 }
 
 /// Whether a story drawn as Word's line boxes draws this paragraph: whatever
@@ -5174,28 +5391,77 @@ fn hf_paragraph_is_boxed_line(paragraph: &crate::ir::HeaderFooterParagraph) -> b
     hf_paragraph_is_emitted(paragraph) || hf_paragraph_is_empty_flow_line(paragraph)
 }
 
-/// The gap Word leaves above each of `drawn`, in points: the larger of the
-/// `w:after` above it and its own `w:before`, and for a header's first
-/// paragraph its `w:before`. Native Word for Mac probes (issues #2056 and
-/// #2062) moved later lines by exactly these gaps in headers and footers
-/// alike; a footer's first `w:before` moved none of its lines.
-fn hf_boxed_paragraph_gaps_pt(
-    drawn: &[&crate::ir::HeaderFooterParagraph],
-    edge: HfStoryEdge,
-) -> Vec<f64> {
+/// A [`HfStorySegment`] of a story drawn as Word's line boxes.
+struct HfBoxedSegment<'a> {
+    table: Option<&'a Table>,
+    /// Each paragraph the story draws, below the gap Word leaves above it.
+    paragraphs: Vec<(f64, &'a HeaderFooterParagraph)>,
+    /// The last paragraph's `w:after`, which stands above the next table. Below
+    /// the story it is the band's own business ([`hf_trailing_space_after_pt`]).
+    space_after_pt: f64,
+}
+
+impl HfBoxedSegment<'_> {
+    /// The height of the lines and the gaps above them, in points.
+    fn lines_height_pt(&self, text_width_pt: f64) -> Option<f64> {
+        self.paragraphs
+            .iter()
+            .try_fold(0.0, |total, (gap_pt, paragraph)| {
+                let (ascent_pt, descent_pt) = hf_paragraph_line_box_pt(paragraph)?;
+                let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
+                Some(total + gap_pt + line_count as f64 * (ascent_pt + descent_pt))
+            })
+    }
+}
+
+/// The parts of a story drawn as Word's line boxes. The gap above a paragraph is
+/// the larger of the `w:after` above it and its own `w:before`, and below a table
+/// or at the top of a header its `w:before`. Native Word for Mac probes (issues
+/// #2056, #2062 and #2411) moved later lines by exactly these gaps in headers and
+/// footers alike; a footer's first `w:before` moved none of its lines.
+fn hf_boxed_segments(hf: &HeaderFooter, edge: HfStoryEdge) -> Vec<HfBoxedSegment<'_>> {
     let gap = |gap_pt: Option<f64>| gap_pt.unwrap_or(0.0).max(0.0);
-    drawn
-        .iter()
-        .enumerate()
-        .map(|(index, paragraph)| {
-            let before_pt: f64 = gap(paragraph.style.space_before);
-            match index.checked_sub(1) {
-                Some(above) => gap(drawn[above].style.space_after).max(before_pt),
-                None if edge == HfStoryEdge::Top => before_pt,
-                None => 0.0,
+    hf_story_segments(hf)
+        .into_iter()
+        .map(|segment| {
+            let mut after_above_pt: Option<f64> =
+                (segment.table.is_some() || edge == HfStoryEdge::Top).then_some(0.0);
+            let paragraphs: Vec<(f64, &HeaderFooterParagraph)> = segment
+                .paragraphs
+                .iter()
+                .filter(|paragraph| hf_paragraph_is_boxed_line(paragraph))
+                .map(|paragraph| {
+                    let gap_pt: f64 = after_above_pt.map_or(0.0, |after_pt| {
+                        after_pt.max(gap(paragraph.style.space_before))
+                    });
+                    after_above_pt = Some(gap(paragraph.style.space_after));
+                    (gap_pt, paragraph)
+                })
+                .collect();
+            HfBoxedSegment {
+                table: segment.table,
+                space_after_pt: paragraphs
+                    .last()
+                    .map_or(0.0, |(_, paragraph)| gap(paragraph.style.space_after)),
+                paragraphs,
             }
         })
         .collect()
+}
+
+/// Whether Word leaves a gap above any paragraph or table of the story.
+fn hf_story_leaves_gaps(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
+    let segments: Vec<HfBoxedSegment<'_>> = hf_boxed_segments(hf, edge);
+    let leaves_a_gap_above_a_table: bool = segments
+        .iter()
+        .rev()
+        .skip(1)
+        .any(|segment| segment.space_after_pt > 0.0);
+    leaves_a_gap_above_a_table
+        || segments
+            .iter()
+            .flat_map(|segment| &segment.paragraphs)
+            .any(|(gap_pt, _)| *gap_pt > 0.0)
 }
 
 /// The runs a paragraph drawn as Word's line box measures against: its own,
@@ -5303,40 +5569,43 @@ fn generate_line_boxed_hf_paragraphs(
     out: &mut String,
     hf: &HeaderFooter,
     edge: HfStoryEdge,
+    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
-    let drawn: Vec<&crate::ir::HeaderFooterParagraph> = hf
-        .paragraphs
-        .iter()
-        .filter(|paragraph| hf_paragraph_is_boxed_line(paragraph))
-        .collect();
-    let gaps: Vec<f64> = hf_boxed_paragraph_gaps_pt(&drawn, edge);
     // A story taller than its band overflows it, as Word lets it, where a
     // breakable block would carry its last lines into a region the band does
     // not have: a three-line footer with a 12pt gap in its 36pt band lost its
     // last line (issue #2222 met the flowed story's form of this).
     out.push_str("#set block(breakable: false)\n");
-    for (paragraph, gap_pt) in drawn.into_iter().zip(gaps) {
-        if gap_pt > 0.0 {
-            let _ = writeln!(out, "#v({}pt)", format_f64(gap_pt));
+    let mut space_above_table_pt: f64 = 0.0;
+    for segment in hf_boxed_segments(hf, edge) {
+        if space_above_table_pt > 0.0 {
+            let _ = writeln!(out, "#v({}pt)", format_f64(space_above_table_pt));
         }
-        out.push_str("#block(width: 100%, above: 0pt, below: 0pt)[");
-        if let Some((ascent_pt, descent_pt)) = hf_paragraph_line_box_pt(paragraph) {
-            let _ = write!(
-                out,
-                "#set text(top-edge: {}pt, bottom-edge: -{}pt)\n#set par(leading: 0pt)\n",
-                format_f64(ascent_pt),
-                format_f64(descent_pt)
-            );
+        write_hf_story_table_space(out, segment.table, line_grid_pitch);
+        for (gap_pt, paragraph) in segment.paragraphs {
+            if gap_pt > 0.0 {
+                let _ = writeln!(out, "#v({}pt)", format_f64(gap_pt));
+            }
+            out.push_str("#block(width: 100%, above: 0pt, below: 0pt)[");
+            if let Some((ascent_pt, descent_pt)) = hf_paragraph_line_box_pt(paragraph) {
+                let _ = write!(
+                    out,
+                    "#set text(top-edge: {}pt, bottom-edge: -{}pt)\n#set par(leading: 0pt)\n",
+                    format_f64(ascent_pt),
+                    format_f64(descent_pt)
+                );
+            }
+            ctx.hf_lines_are_word_boxes = true;
+            if hf_paragraph_is_empty_flow_line(paragraph) {
+                write_hf_mark_line(out, paragraph, None, true);
+            } else {
+                generate_hf_styled_paragraph(out, paragraph, ctx);
+            }
+            ctx.hf_lines_are_word_boxes = false;
+            out.push_str("]\n");
         }
-        ctx.hf_lines_are_word_boxes = true;
-        if hf_paragraph_is_empty_flow_line(paragraph) {
-            write_hf_mark_line(out, paragraph, None, true);
-        } else {
-            generate_hf_styled_paragraph(out, paragraph, ctx);
-        }
-        ctx.hf_lines_are_word_boxes = false;
-        out.push_str("]\n");
+        space_above_table_pt = segment.space_after_pt;
     }
 }
 
@@ -5371,12 +5640,12 @@ const MIN_HEADER_BAND_SHIFT_PT: f64 = 0.02;
 /// story states its leading separately (issue #735), so a placement fix and a
 /// line-advance fix stay independent of each other.
 ///
-/// The band is sized by the first paragraph the story actually emits, which is
-/// the one whose top the header distance pins. `None` when that paragraph gives
-/// nothing to measure: no styled text at all, a family that does not resolve,
-/// or an image, whose height rather than the text's would set the compiler's
-/// line ascent. Also `None` for a story drawn as Word's line boxes, whose
-/// first line seats its own baseline (issue #2214).
+/// The band is sized by the first paragraph the story actually emits; the
+/// header distance pins its top, or that of a table above it. `None` when that
+/// paragraph gives nothing to measure: no styled text at all, a family that does
+/// not resolve, or an image, whose height rather than the text's would set the
+/// compiler's line ascent. Also `None` for a story drawn as Word's line boxes,
+/// whose first line seats its own baseline (issue #2214).
 fn header_band_shift_pt(hf: &HeaderFooter) -> Option<f64> {
     if hf_story_draws_line_boxes(hf, HfStoryEdge::Top) {
         return None;
@@ -5438,15 +5707,16 @@ fn hf_paragraph_metric_runs(paragraph: &crate::ir::HeaderFooterParagraph) -> Vec
         .collect()
 }
 
-/// Emit a header whose page keeps its top margin whatever the story needs
-/// ([`HeaderFooter::body_keeps_margin`]). The story starts `w:header` below the
-/// page edge, which is `room` points above the margin, or below it where that is
-/// negative, and may run on into the body.
-fn write_fixed_margin_header(
+/// Emit a header that starts `w:header` below the page edge whatever its height:
+/// one whose page keeps its top margin ([`HeaderFooter::body_keeps_margin`]), or
+/// one that holds a table. That is `room` points above the margin, or below it
+/// where that is negative, and the story may run on into the body.
+fn write_unclamped_header(
     out: &mut String,
     header: &HeaderFooter,
     room: f64,
     text_width: f64,
+    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     if hf_needs_context(header) {
@@ -5459,7 +5729,7 @@ fn write_fixed_margin_header(
         format_f64(room.max(0.0)),
         format_f64(shift)
     );
-    generate_flow_header_content(out, header, text_width, ctx);
+    generate_flow_header_content(out, header, text_width, line_grid_pitch, ctx);
     out.push_str("])]");
 }
 
@@ -5492,7 +5762,8 @@ fn write_shifted_header_band(
     // Keep float noise (595.28 - 70.85 - 70.85) out of the emitted source.
     let text_width: f64 = (text_width * 100.0).round() / 100.0;
     out.push_str("context { let header_content = block(width: 100%)[");
-    generate_flow_header_content(out, header, text_width, ctx);
+    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
+    generate_flow_header_content(out, header, text_width, line_grid_pitch, ctx);
     let _ = write!(
         out,
         "]; block(width: 100%, height: {band}pt)[#place(top, dy: calc.min({shift}pt, calc.max(0pt, {band}pt - measure(header_content, width: {text_width}pt).height)), header_content)] }}",

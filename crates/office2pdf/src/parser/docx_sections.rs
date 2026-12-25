@@ -759,13 +759,12 @@ fn convert_docx_header_with_context(
     let mut source_to_rendered_paragraphs: Vec<usize> = Vec::new();
     let mut paragraphs: Vec<HeaderFooterParagraph> = Vec::new();
     let mut index: usize = 0;
-    let mut follows_flow_table: bool = false;
     for child in story_children {
         let paragraph = match child {
             StoryChild::Table(table) => {
-                follows_flow_table |= !table_is_positioned(table);
                 shapes.push(convert_hf_table(
                     table,
+                    paragraphs.len(),
                     images,
                     hyperlinks,
                     styles.style_map,
@@ -796,7 +795,6 @@ fn convert_docx_header_with_context(
                 .get(index)
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
-            follows_flow_table,
         );
         let anchor_paragraph_index: usize = paragraphs.len();
         paragraphs.push(converted);
@@ -892,13 +890,12 @@ fn convert_docx_footer_with_context(
     let mut source_to_rendered_paragraphs: Vec<usize> = Vec::new();
     let mut paragraphs: Vec<HeaderFooterParagraph> = Vec::new();
     let mut index: usize = 0;
-    let mut follows_flow_table: bool = false;
     for child in story_children {
         let paragraph = match child {
             StoryChild::Table(table) => {
-                follows_flow_table |= !table_is_positioned(table);
                 shapes.push(convert_hf_table(
                     table,
+                    paragraphs.len(),
                     images,
                     hyperlinks,
                     styles.style_map,
@@ -933,7 +930,6 @@ fn convert_docx_footer_with_context(
                 .get(index)
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
-            follows_flow_table,
         );
         let anchor_paragraph_index: usize = paragraphs.len();
         paragraphs.push(converted);
@@ -965,15 +961,9 @@ fn convert_docx_footer_with_context(
 /// Give a header or footer paragraph whose only content is one horizontal
 /// rule that rule, which is drawn on the paragraph's line as a body
 /// paragraph's is (issue #2251).
-///
-/// TODO(#2411): a paragraph after a table in the story's flow is drawn at the
-/// top of the story, over the table's rows, so its rule would cross the
-/// table's text. Such a paragraph keeps its blank line until it is drawn
-/// below the table.
 fn attach_story_horizontal_rule(
     paragraph: &mut HeaderFooterParagraph,
     horizontal_rules: &[HorizontalRule],
-    follows_flow_table: bool,
 ) {
     let [rule] = horizontal_rules else {
         if !horizontal_rules.is_empty() {
@@ -986,8 +976,6 @@ fn attach_story_horizontal_rule(
     };
     if !paragraph.elements.is_empty() {
         tracing::debug!("horizontal rule shares its story paragraph with content; drawing none");
-    } else if follows_flow_table {
-        tracing::debug!("horizontal rule follows a table in the story's flow; drawing none");
     } else {
         paragraph.style.horizontal_rule = Some(Box::new(*rule));
     }
@@ -1060,8 +1048,10 @@ fn scan_story_horizontal_rules(xml: &str) -> Vec<Vec<HorizontalRule>> {
     paragraphs
 }
 
+/// `paragraphs_above` is how many paragraphs the story has above the table.
 fn convert_hf_table(
     source_table: &docx_rs::Table,
+    paragraphs_above: usize,
     images: &ImageMap,
     hyperlinks: &HashMap<String, String>,
     style_map: &StyleMap,
@@ -1082,11 +1072,12 @@ fn convert_hf_table(
             .map(|row_height| height + row_height)
     });
     let frame: HeaderFooterFrame = hf_table_frame(source_table, &table, width_pt, height_pt);
-    let flows_in_story: bool = !table_is_positioned(source_table);
+    let story_position: Option<usize> =
+        (!table_is_positioned(source_table)).then_some(paragraphs_above);
     tracing::debug!(
         table_width_pt = width_pt,
         has_declared_height = height_pt.is_some(),
-        flows_in_story,
+        story_position,
         "parsed DOCX header/footer table"
     );
     HeaderFooterShape {
@@ -1095,7 +1086,7 @@ fn convert_hf_table(
         width: width_pt,
         height: height_pt.unwrap_or_default(),
         behind_text: true,
-        flows_in_story,
+        story_position,
     }
 }
 
@@ -1862,7 +1853,7 @@ fn hf_picture_overlay(
         }),
         frame,
         behind_text: wrap_mode == WrapMode::Behind,
-        flows_in_story: false,
+        story_position: None,
     }
 }
 
@@ -2172,7 +2163,7 @@ fn hf_anchored_shapes(anchors: &[HfAnchorBox]) -> Vec<crate::ir::HeaderFooterSha
                 height: anchor.height_pt?,
                 frame: anchor.to_shape_frame(),
                 behind_text: anchor.behind_doc,
-                flows_in_story: false,
+                story_position: None,
             })
         })
         .collect()
