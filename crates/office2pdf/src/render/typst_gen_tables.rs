@@ -4417,9 +4417,10 @@ fn generate_cell_paragraph(
                     .flatten();
                 let tab_stops: Option<Vec<TabStop>> =
                     with_hanging_indent_stop(style.tab_stops.as_deref(), tab_lines);
-                generate_runs_with_tabs_context(
+                generate_cell_runs_with_tabs_context(
                     out,
                     &para.runs,
+                    style,
                     tab_stops.as_deref(),
                     paragraph_default_tab_width_pt(style, cell.default_tab_width_pt),
                     tab_lines,
@@ -4429,6 +4430,8 @@ fn generate_cell_paragraph(
                         exact_ascent_pt: exact_line_ascent_pt,
                         equation_line_spacing: style.line_spacing,
                     },
+                    cell.line_grid_pitch,
+                    cell.row_east_asian,
                     ctx,
                 )?;
                 if let Some(space_pt) = sheet_trailing_advance_space_pt(style, &para.runs) {

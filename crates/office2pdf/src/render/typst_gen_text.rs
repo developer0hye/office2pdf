@@ -226,10 +226,7 @@ fn inline_numbering_prefix_len(style: &ParagraphStyle) -> Option<usize> {
 
 fn word_inline_numbering_runs(para: &Paragraph, line_grid_pitch: Option<f64>) -> Option<Vec<Run>> {
     if para.style.line_box.is_some()
-        || matches!(
-            para.style.line_spacing,
-            Some(LineSpacing::Exact(_) | LineSpacing::AtLeast(_))
-        )
+        || matches!(para.style.line_spacing, Some(LineSpacing::Exact(_)))
     {
         return None;
     }
@@ -327,16 +324,17 @@ pub(super) fn generate_paragraph(
     let has_para_style = needs_block_wrapper(style) || line_height_settings.is_some();
     let empty_paragraph_line_height_pt: f64 = if is_empty_paragraph {
         match style.line_spacing {
-            Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) if points > 0.0 => {
-                points
-            }
+            Some(LineSpacing::Exact(points)) if points > 0.0 => points,
             // An absent `w:line` is single spacing, so a paragraph that
             // states none still takes its mark's line, as a proportional one
             // does; a flat 12pt fell 1.8pt short for a 12pt Arial mark.
-            Some(LineSpacing::Proportional(_)) | None => {
+            Some(LineSpacing::Proportional(_) | LineSpacing::AtLeast(_)) | None => {
                 word_line_box_em(line_metric_runs, style, line_grid_pitch)
                     .map(|(top, bottom)| (top + bottom) * paragraph_font_size_pt(line_metric_runs))
-                    .unwrap_or(12.0)
+                    .unwrap_or(match style.line_spacing {
+                        Some(LineSpacing::AtLeast(points)) => points.max(12.0),
+                        _ => 12.0,
+                    })
             }
             _ => 12.0,
         }
@@ -925,10 +923,11 @@ pub(super) fn needs_block_wrapper(style: &ParagraphStyle) -> bool {
 /// ascender + lineGap` below the box top — bare `hhea ascender` for an East
 /// Asian line, which leaves the gap out entirely (issue #1638) — never at the
 /// font's ascender/descender proportion of it. Extra East Asian or grid
-/// height accrues below the baseline (issues #508, #518). For exact spacing,
-/// extra height is split above and below the natural font box; when the
-/// declared advance is shorter, the descent is preserved and the top edge is
-/// reduced, which can clip glyphs.
+/// height accrues below the baseline (issues #508, #518). An at-least height
+/// above that advance adds the difference above the baseline (issue #2285).
+/// For exact spacing, extra height is split above and below the natural font
+/// box; when the declared advance is shorter, the descent is preserved and the
+/// top edge is reduced, which can clip glyphs.
 ///
 /// Carrying the advance inside the box, rather than recovering the
 /// remainder as `par(leading:)`, is what makes a paragraph's height match
@@ -964,7 +963,7 @@ pub(super) fn word_line_box_em(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
 ) -> Option<(f64, f64)> {
-    if let Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) = style.line_spacing
+    if let Some(LineSpacing::Exact(points)) = style.line_spacing
         && points > 0.0
     {
         let family: &str = word_paragraph_metric_family(runs, style)?;
@@ -999,7 +998,27 @@ pub(super) fn word_line_box_em(
     }
     let pitch_em: f64 = metric_em + leading_em;
     let top_em: f64 = ascender_em + east_asian_ascent_excess_em(runs, metric_em);
-    Some((top_em, pitch_em - top_em))
+    let extra_em: f64 = least_line_extra_em(style, pitch_em, paragraph_font_size_pt(runs));
+    Some((top_em + extra_em, pitch_em - top_em))
+}
+
+/// What a `w:lineRule="atLeast"` adds to a line that is `line_em` high without it, in em
+/// of `font_size_pt`; zero for any other rule.
+///
+/// Word gives the line the larger of the two heights and puts what the rule adds above the
+/// baseline. Word for Mac 16.118 did so for Arial, Times New Roman, Calibri and Malgun
+/// Gothic at 8, 16 and 24pt with 1.15, 6, 12, 18 and 40pt, in the text, cells, text boxes,
+/// headers and footers, and on a document grid, whose line counts as the natural one.
+///
+/// TODO(list labels in another size): the label of a list in the text takes these em
+/// edges at its own size, so a larger label makes its line higher than Word's.
+fn least_line_extra_em(style: &ParagraphStyle, line_em: f64, font_size_pt: f64) -> f64 {
+    match style.line_spacing {
+        Some(LineSpacing::AtLeast(points)) if font_size_pt > 0.0 => {
+            (points / font_size_pt - line_em).max(0.0)
+        }
+        _ => 0.0,
+    }
 }
 
 /// The Word line-box context applied to each declared font run in a mixed-face
@@ -1012,13 +1031,54 @@ pub(super) fn word_line_box_em(
 /// that actually land on each line. Giving those runs their own numeric edges
 /// lets Typst perform that per-line maximum without consulting glyph fallback
 /// or imposing a paragraph-wide maximum on every line (issue #638).
+///
+/// The same holds for the sizes of a `w:lineRule="atLeast"` paragraph: the least height is
+/// in points, so its em edges differ from size to size.
 #[derive(Clone, Copy)]
 struct WordRunLineMetrics<'a> {
     paragraph_style: &'a ParagraphStyle,
     line_grid_pitch: Option<f64>,
+    /// The row's metrics where the paragraph is in a table cell.
+    cell_row: Option<RowEastAsianMetrics>,
 }
 
 impl<'a> WordRunLineMetrics<'a> {
+    /// `None` for a paragraph whose own edges serve all its runs.
+    fn for_mixed_runs(
+        runs: &[Run],
+        paragraph_style: &'a ParagraphStyle,
+        line_grid_pitch: Option<f64>,
+    ) -> Option<Self> {
+        Self::for_mixed_least_lines(runs, paragraph_style, line_grid_pitch, None)
+            .or_else(|| Self::for_mixed_declared_families(runs, paragraph_style, line_grid_pitch))
+    }
+
+    fn for_mixed_least_lines(
+        runs: &[Run],
+        paragraph_style: &'a ParagraphStyle,
+        line_grid_pitch: Option<f64>,
+        cell_row: Option<RowEastAsianMetrics>,
+    ) -> Option<Self> {
+        if !matches!(paragraph_style.line_spacing, Some(LineSpacing::AtLeast(_))) {
+            return None;
+        }
+        let mut faces = runs
+            .iter()
+            .filter(|run| run.footnote.is_none() && !run.text.is_empty())
+            .map(|run| {
+                (
+                    east_asian_aware_metric_family(std::slice::from_ref(run)),
+                    run.style.font_size,
+                )
+            });
+        let first_face = faces.next()?;
+        faces.any(|face| face != first_face).then_some(Self {
+            paragraph_style,
+            line_grid_pitch,
+            cell_row,
+        })
+    }
+
     fn for_mixed_declared_families(
         runs: &[Run],
         paragraph_style: &'a ParagraphStyle,
@@ -1034,10 +1094,26 @@ impl<'a> WordRunLineMetrics<'a> {
             .then_some(Self {
                 paragraph_style,
                 line_grid_pitch,
+                cell_row: None,
             })
     }
 
     fn line_box_em(self, run: &Run) -> Option<(f64, f64)> {
+        if let Some(row) = self.cell_row {
+            return word_cell_line_box(
+                std::slice::from_ref(run),
+                self.paragraph_style,
+                self.line_grid_pitch,
+                row,
+                None,
+                false,
+                None,
+                None,
+                None,
+                false,
+            )
+            .map(|line| (line.top_em, line.bottom_em));
+        }
         word_line_box_em(
             std::slice::from_ref(run),
             self.paragraph_style,
@@ -2919,12 +2995,12 @@ pub(super) fn word_cell_line_box(
     let advance_em: f64 = match style.line_spacing {
         None => advance_em,
         Some(LineSpacing::Proportional(factor)) if factor > 0.0 => advance_em * factor,
-        Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) if points > 0.0 => {
-            points / font_size
-        }
+        Some(LineSpacing::Exact(points)) if points > 0.0 => points / font_size,
         // A non-positive rule states nothing usable; Word ignores it.
         Some(_) => advance_em,
     };
+    let least_line_extra_em: f64 = least_line_extra_em(style, advance_em, font_size);
+    let advance_em: f64 = advance_em + least_line_extra_em;
     let excess_em: f64 = if row_east_asian.takes_east_asian_metrics {
         EAST_ASIAN_ASCENT_EXCESS * word_pitch_em
     } else {
@@ -2943,7 +3019,7 @@ pub(super) fn word_cell_line_box(
     let top_em: f64 = if centres_compressed_word_line {
         advance_em / 2.0
     } else {
-        ascender_em + excess_em
+        ascender_em + excess_em + least_line_extra_em
     };
     // Excel rests a bottom-aligned cell's last line on its descender: the
     // descent bottom sits on the row's bottom inset edge with all slack above.
@@ -3138,10 +3214,7 @@ pub(super) fn word_cell_line_box(
     if in_top_aligned_floating_text_box
         && vertical_align.unwrap_or(CellVerticalAlign::Top) == CellVerticalAlign::Top
         && sheet_print_scale.is_none()
-        && matches!(
-            style.line_spacing,
-            Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) if points > 0.0
-        )
+        && matches!(style.line_spacing, Some(LineSpacing::Exact(points)) if points > 0.0)
         && advance_em > metric_em
     {
         let extra_em: f64 = advance_em - metric_em;
@@ -3190,6 +3263,7 @@ pub(super) fn word_cell_line_box(
 /// lines of one paragraph and every paragraph then came up one top-up short
 /// (issues #354, #452). A proportional `w:lineRule="auto"` scales the result
 /// rather than replacing it, because that is what Word's own rule means.
+/// What a `w:lineRule="atLeast"` adds is left to [`least_line_extra_em`].
 /// `None` when the paragraph states an exact advance, carries its own line
 /// box, or the font's metrics are unknown — the treatment does not apply
 /// then.
@@ -3209,7 +3283,7 @@ pub(super) fn word_line_leading_pt(
     // the advance outright and is handled by fixed text-edge geometry in
     // `word_line_box_em`, so it adds no `par(leading:)` here.
     let proportion: f64 = match style.line_spacing {
-        None => 1.0,
+        None | Some(LineSpacing::AtLeast(_)) => 1.0,
         Some(LineSpacing::Proportional(factor)) if factor > 0.0 => factor,
         Some(_) => return None,
     };
@@ -3810,8 +3884,16 @@ pub(super) fn write_par_settings(
                 let leading = factor * 0.65;
                 let _ = writeln!(out, "  #set par(leading: {}em)", format_f64(leading));
             }
-            LineSpacing::Exact(pts) | LineSpacing::AtLeast(pts) => {
+            LineSpacing::Exact(pts) => {
                 let _ = writeln!(out, "  #set par(leading: {}pt)", format_f64(*pts));
+            }
+            // Word's line box replaces this where the metrics of the face are known. Else
+            // the lines keep Typst's own leading unless the least height needs more.
+            LineSpacing::AtLeast(pts) => {
+                let font_size_pt: f64 = paragraph_font_size_pt(runs);
+                let leading_pt: f64 =
+                    (super::lists::TYPST_DEFAULT_LEADING_EM * font_size_pt).max(pts - font_size_pt);
+                let _ = writeln!(out, "  #set par(leading: {}pt)", format_f64(leading_pt));
             }
         }
     }
@@ -4347,7 +4429,7 @@ fn generate_word_runs_with_tabs_in_context(
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     let metrics: Option<WordRunLineMetrics<'_>> =
-        WordRunLineMetrics::for_mixed_declared_families(runs, style, line_grid_pitch);
+        WordRunLineMetrics::for_mixed_runs(runs, style, line_grid_pitch);
     generate_runs_with_tabs_and_metrics_in_context(
         out,
         runs,
@@ -4720,17 +4802,28 @@ pub(super) fn generate_runs_with_context(
     )
 }
 
+/// Write the runs of a cell paragraph in `style` with their tabs. Each size and face meets
+/// a least line height on its own.
 #[allow(clippy::too_many_arguments)]
-pub(super) fn generate_runs_with_tabs_context(
+pub(super) fn generate_cell_runs_with_tabs_context(
     out: &mut String,
     runs: &[Run],
+    style: &ParagraphStyle,
     tab_stops: Option<&[TabStop]>,
     default_tab_width_pt: f64,
     tab_lines: Option<WordTabLines>,
     eojeol_wrap: EojeolWrap,
     inline_box_line: InlineBoxLine,
+    line_grid_pitch: Option<f64>,
+    row_east_asian: RowEastAsianMetrics,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
+    let metrics: Option<WordRunLineMetrics<'_>> = WordRunLineMetrics::for_mixed_least_lines(
+        runs,
+        style,
+        line_grid_pitch,
+        Some(row_east_asian),
+    );
     generate_runs_with_tabs_and_metrics_in_context(
         out,
         runs,
@@ -4738,13 +4831,13 @@ pub(super) fn generate_runs_with_tabs_context(
         default_tab_width_pt,
         TabPen::from_word_lines(tab_lines),
         eojeol_wrap,
-        None,
+        metrics.map(RunLineMetrics::Word),
         inline_box_line,
         ctx,
     )
 }
 
-/// As [`generate_runs_with_tabs_context`], for runs whose first line starts
+/// As [`generate_cell_runs_with_tabs_context`], for runs whose first line starts
 /// `tab_origin` (a Typst length expression) past the origin the stops count
 /// from, such as a Word list item's body after its marker.
 pub(super) fn generate_runs_with_tabs_from_origin_context(

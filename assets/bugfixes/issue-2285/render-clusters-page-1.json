@@ -1,0 +1,3927 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 151.8336,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 158.4,
+        "x": 71.52,
+        "y": 453.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-938e18c52b02",
+      "region": "left"
+    },
+    {
+      "area_pt2": 76.4928,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 158.4,
+        "x": 71.52,
+        "y": 548.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0689000fbca4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 69.5808,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 15.36,
+        "x": 374.4,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f316a297936c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.1392,
+      "bbox_pt": {
+        "height": 60.0,
+        "width": 0.96,
+        "x": 471.84,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-81991b8b254f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.04,
+        "x": 205.92,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7023661dbf4c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 313.44,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-626a5a4e55e7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.7664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.48,
+        "x": 126.24,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-70e5ae7f4239",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.7664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 168.48,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-be1513fe14aa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.52,
+        "x": 396.96,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bad7d463a5ee",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 123.84,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-19e1138bbfff",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 304.8,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c7ea24ce1393",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 215.04,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-8508a2de8752",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 272.64,
+        "y": 445.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-99f1802b0a19",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 186.24,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c7b9c9965929",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 12.96,
+        "x": 410.4,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6c2f3b1e7fb3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 123.36,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-e4bedd347cb4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 331.68,
+        "y": 423.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-da0f0e911723",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 9.6,
+        "x": 73.44,
+        "y": 397.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-972c085e9727",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 453.12,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-14373cf523a9",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 460.8,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-72ce0226bdc5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 108.0,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-2f0ad2e3863f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 9.6,
+        "x": 140.16,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-21b530a3e87a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.08,
+        "x": 84.96,
+        "y": 483.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a6c8ec4c5bc8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 150.72,
+        "y": 483.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f65de8a5c93e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 272.64,
+        "y": 423.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-152ecb0145f1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 77.76,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-45c4d8e4799a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 444.96,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-007dae6725f0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 494.4,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4d1f6e025a1f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 238.08,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-189edb5c5e22",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 88.32,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-960dbfe4f596",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 409.92,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b4e20cc11c53",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 313.92,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f41c221037c4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.52,
+        "x": 447.84,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-efa4fac62969",
+      "region": "right"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 196.32,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-030da22eb06e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 408.0,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-58eba507f34c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 200.64,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-df8513b9f138",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 150.72,
+        "y": 397.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-14c7718a8227",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 393.6,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-eea33290a4eb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 72.0,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-5a3b53f4efed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 178.56,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3ca4011a854a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 436.32,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7631fb9921f5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 188.64,
+        "y": 304.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b2e4111679d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 143.52,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-8da17b6acfc3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 348.96,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-73bb15401fd0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 436.32,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b6b748718afa",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 180.0,
+        "y": 303.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f264813897d3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 245.76,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-023827f24d43",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 263.04,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7bbe1e5fed97",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 267.84,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-9873657d78a6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.64,
+        "x": 272.64,
+        "y": 397.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-04582fa535cd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 331.68,
+        "y": 397.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f685619cf253",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 338.88,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-ecc231a8c0ad",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 388.32,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-fa493ee68444",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 339.84,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-15c1b4cdcb5b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 402.24,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0ea632ff9657",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 427.68,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-117cbeeff991",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 441.6,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a438d8e7525d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-ff71f7cbe9cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 98.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d772a02577e4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.48,
+        "x": 304.32,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-ef19e71e5d20",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 364.8,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c500c2a2e3e7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 335.52,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-78c03226214f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 126.72,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f8b50b657f5a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 373.44,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-8cc38ba299a1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 150.24,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a339a233a473",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 261.12,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-fbabd2a2fde9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 145.44,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a65fe7937437",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 321.12,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3b5e083fc7a3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 349.44,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3cfcc81a1716",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 324.96,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-81dd0d9379c9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 398.88,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-fe460e79482b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 300.0,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-965dc9ce6df3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 226.56,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-298f8df09835",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 173.76,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-382513a3e028",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 226.56,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4e18182550b9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 395.04,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-29b122b649f0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 162.72,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4de47540b403",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 110.88,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-9f0a1271001f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 367.68,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-176d2880934e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 461.76,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a26a4c79cdf8",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 339.36,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-31d08e5ddba6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 110.88,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-59eeee2afa83",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 401.28,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-719b08563c55",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 184.8,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-75b4d1645bda",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 257.28,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4ec7b6bd6241",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 322.08,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c9c725437d04",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 156.96,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f5c723a9efee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 213.12,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0d9884f69232",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 118.08,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d445a3dffed5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-07de84e8e338",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.8,
+        "x": 283.2,
+        "y": 397.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-e0d375f4f10a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 126.72,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-1dde054f8aae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 295.2,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3dd2c6a3197b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 415.2,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-e008aed7f645",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 469.44,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c25d136b8aa7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 284.64,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d6df0b65f9c5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 140.16,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-8179ffe962f1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 161.76,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3612a78a9c68",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c56fb0905629",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 172.8,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f9dd1b5d77e7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 220.8,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a57fd95677cb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 288.48,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7a64c5a93f35",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 225.6,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-64ec2ca65fa1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 422.4,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6a3afa917b96",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 256.8,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-2e50e7696aa6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 141.12,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-832d6c0e752e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 72.0,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d6757914c83c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 281.76,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-e54eb28368ac",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 342.72,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-08dbb8b4ca50",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 86.88,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4d88a73e386d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 357.6,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4d4bcb783434",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 86.88,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d8658ac5fd0e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 86.88,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-848319efb7c0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 255.84,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7b37b0dbad48",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 412.32,
+        "y": 145.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0e174aab3587",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 72.48,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-83d89c3c61e2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 189.12,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-2489c7e3c89f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 506.88,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4a3cc258feb6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 172.32,
+        "y": 483.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d1765bb386f8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 304.32,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-48b5c4c53801",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 386.88,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-06bfd252eac4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 389.76,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-77b81780f93b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 167.04,
+        "y": 483.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-9b0757186009",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 151.2,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-463183dbb2db",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-86c105243660",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 161.28,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bde95fbd7e2f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c8d4cb6c16a8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4f193701e4ce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0ba5751e28e1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-dda88d1ecd1d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 296.16,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-339d20a0c591",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bbe557b67e0c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 131.52,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4b6541b897df",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 131.52,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a3055a927bd5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 86.88,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-cf256fd704d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 420.48,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b7f53f3affd0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 135.36,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-06860825ca9e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 403.2,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-75488a169d8c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 251.52,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-20143043fe5f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 351.36,
+        "y": 423.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7561e934f69c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 132.0,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-88e5874c9331",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 362.4,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-993fdc37d8fc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 170.88,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-56d50f82c787",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 131.52,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-327e7b614db3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 501.12,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-720b5306b63e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 486.72,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f85386080dd3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 132.0,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-27ab9aa022b3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 294.24,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7513977f6e10",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 430.56,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3ec9f453a821",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 244.32,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-200f2b7e84d5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 326.88,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c11810101b45",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 232.32,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-58b9075a7da1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 376.32,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6858acda54e4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b17e1e5fef06",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 408.96,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-aa2cf231804a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 312.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-8c4d9b11b53d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 88.8,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6c6e2598c7a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-c1f37a1a215a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 92.64,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f0e60cd1512b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 434.4,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-60fcc208d077",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 181.44,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6c8d30b63664",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 121.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b75ab4d49f9d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 84.48,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-96aa3cbd09d5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 384.48,
+        "y": 423.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-870e9a5b5356",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 72.0,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-5616eee3ac1d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 131.52,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7984403c645a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 374.4,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-e4bfe99fdd3e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a3adb7fd241b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 265.44,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-70eda484b61a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 159.36,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-9a1ed160072c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 137.76,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-53cee4762a19",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 119.04,
+        "y": 483.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f8d9926bec30",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 149.76,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-724625f1fc8d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 437.28,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f71d69e75f92",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 489.12,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-5a6d57d434f7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 387.84,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-06965b03fb65",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 500.16,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7c8dd5bd73a8",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 299.04,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-763ccfd75feb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 242.88,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-915931563a88",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 475.68,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-934b15b36489",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 187.68,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-718e82901cfb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 327.84,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-03375d912075",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 204.96,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bc777f9dea39",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-e224d5846b96",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 254.4,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-db1a2a0d852c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 381.12,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-ffa09e894c47",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3280590336a5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b09f116c9ee7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 348.96,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f5b24f42864c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 363.36,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-5b00584445ae",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 447.84,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-daf67cc44a42",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 96.48,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-4bb3b3c27729",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 296.64,
+        "y": 403.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-58e1181ed9ae",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 193.92,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-eb9b4fe6f118",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-783caabb111b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 232.32,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-36669fb59996",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0ddbdbd8b96d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 186.72,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-256d96f2f073",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-94e130a9f349",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 102.72,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-5e2286e94069",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 1.92,
+        "x": 292.8,
+        "y": 397.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-271c612c8835",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 453.6,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3542ecc18951",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 162.72,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6215dac97db1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 345.12,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6ddc523fe031",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 102.72,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-544d008b0483",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 102.72,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6ac34b99b48a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 221.76,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-213c5ebfd88e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 404.64,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f0bdb0aae006",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 102.72,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-1e79464c8b22",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 351.84,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-620a74f6bad4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 516.96,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-ee550066f7cd",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 326.88,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-2379a8a9e8c3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 95.04,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-145c56e1738a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 210.72,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-a4097c4ae942",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 95.04,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bd551e027143",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 235.2,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-2b859b83b71d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 305.76,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3b84f2c1774c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 383.04,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-2712e231e8b9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 333.6,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-883750ea022e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 333.6,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bfc2bd20eae0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 172.32,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-1f2a569c4212",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 266.88,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-ad1233b74234",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 85.44,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6dd4f6f2a743",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 362.88,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-fccf34291dfb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.72,
+        "x": 209.76,
+        "y": 304.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7ac9108128a3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 93.6,
+        "y": 403.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-6fe7061ac7cf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 79.2,
+        "y": 485.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-cc6eedd52991",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 439.2,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-30625a63abf4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 396.0,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d5210bd58dba",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 194.4,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-d238d182d2f7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.24,
+        "x": 162.24,
+        "y": 304.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-7f3c8133a58b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 197.28,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-9ecb675a580c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 92.64,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-600caf3e432e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 496.8,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-b70344c68868",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 407.04,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-3443eae15088",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 409.44,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f773641f864c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 175.2,
+        "y": 303.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-9c6e07eed06f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 305.28,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-fd025806e79a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.72,
+        "x": 262.56,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-5e66a745e130",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 114.72,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-46f73f9192e7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 420.96,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-0c5fcbab7f61",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.76,
+        "x": 456.96,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-f341ab461cb8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 330.24,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-bba252d983c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 360.0,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and of the table and text box rules, which sit within 0.62pt of Word's in the layout audit: the text within 0.35pt, the two lines in the text box 0.62pt higher, the table rules within 0.4pt. Checked in the 150 DPI crops of the whole page: every line of the text, header, footer, cells and text box is there, breaks at the same word and stands free of its neighbours."
+      },
+      "id": "p1-975f04c0e896",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 244,
+    "duplicate": 0,
+    "total": 244,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
