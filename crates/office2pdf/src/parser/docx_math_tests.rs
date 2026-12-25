@@ -538,15 +538,14 @@ fn a_displayed_equation_is_seated_across_the_line() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn a_line_with_an_equation_keeps_its_place_in_a_header() {
-    let story = |lines: &[String]| -> Vec<(String, f64)> {
-        let header: String = lines.iter().map(|line| paragraph("", line)).collect();
+    let story_of = |header: &str| -> Vec<(String, f64)> {
         let body: String = paragraph("", &text("body"))
             + r#"<w:sectPr><w:headerReference w:type="default" r:id="header1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720"/></w:sectPr>"#;
         let document = parse(&package(
             &body,
             &[
                 ("styles", "styles", "w:styles", STYLES),
-                ("header1", "header", "w:hdr", &header),
+                ("header1", "header", "w:hdr", header),
             ],
         ));
         let source = crate::render::typst_gen::generate_typst(&document).unwrap();
@@ -555,6 +554,10 @@ fn a_line_with_an_equation_keeps_its_place_in_a_header() {
             .into_iter()
             .map(|run| (run.text.trim().to_string(), run.baseline_pt))
             .collect()
+    };
+    let story = |lines: &[String]| -> Vec<(String, f64)> {
+        let paragraphs = lines.iter().map(|line| paragraph("", line));
+        story_of(&paragraphs.collect::<String>())
     };
     let at = |runs: &[(String, f64)], text: &str| runs.iter().find(|run| run.0 == text).unwrap().1;
     let plain = story(&[text("a"), text("b"), text("c")]);
@@ -569,4 +572,19 @@ fn a_line_with_an_equation_keeps_its_place_in_a_header() {
     let moved_pt: f64 = at(&of_equations, "body") - at(&of_text, "body");
     assert!(moved_pt.abs() < 2.0, "{of_text:?} {of_equations:?}");
     assert!(at(&of_text, "body") > at(&plain, "body") + 20.0);
+    // Lines a break makes stand where those of paragraphs do.
+    let without_gaps = |line: &str| paragraph(r#"<w:spacing w:before="0" w:after="0"/>"#, line);
+    let places = |header: &str| -> Vec<f64> {
+        let runs = story_of(header).into_iter();
+        runs.filter(|run| !run.0.is_empty())
+            .map(|run| run.1)
+            .collect()
+    };
+    let equations: [String; 6] = ["1"; 6].map(math);
+    let apart = places(&equations.each_ref().map(|line| without_gaps(line)).concat());
+    let broken = places(&without_gaps(&equations.join("<w:r><w:br/></w:r>")));
+    assert_eq!(broken.len(), 7);
+    for (broken_pt, apart_pt) in broken.iter().zip(&apart) {
+        assert!((broken_pt - apart_pt).abs() < 0.1, "{broken:?} {apart:?}");
+    }
 }

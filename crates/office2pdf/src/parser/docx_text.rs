@@ -700,9 +700,9 @@ fn marked_clear(ch: char) -> Option<BreakClear> {
         .map(|(_, clear)| *clear)
 }
 
-/// [`extract_run_text`], writing each line break the next of `clears` says
-/// clears floats as that clear's marker. A page or column break takes no
-/// entry: it never clears.
+/// [`extract_run_text`], writing each `w:br` line break the next of `clears`
+/// says clears floats as that clear's marker. A page or column break takes no
+/// entry: it never clears. Nor does a `w:cr`, which cannot state a clear.
 pub(super) fn extract_run_text_marking_clears(
     run: &docx_rs::Run,
     clears: &mut impl Iterator<Item = Option<BreakClear>>,
@@ -765,7 +765,7 @@ pub(super) fn extract_run_text_reading_fields(
                 });
                 marker.unwrap_or('\n')
             }
-            docx_rs::RunChild::Break(_) => '\n',
+            docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => '\n',
             _ => continue,
         };
         match fields.content() {

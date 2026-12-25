@@ -2051,7 +2051,8 @@ pub(super) fn word_header_band_shift_pt(runs: &[Run]) -> Option<f64> {
 /// where it was and confines this to the advance *between* lines.
 /// `bottom_edge_em` is how far below the baseline the caller set the bottom
 /// edge, which is nonzero where a pinned footer band sets its last line's
-/// descent there (issue #2326).
+/// descent there (issue #2326) and where a paragraph with a rule above or
+/// below it sets its line box's (issue #2416).
 ///
 /// Not to be confused with [`word_line_leading_pt`], which answers a different
 /// question for body paragraphs: that one is folded into a fixed line box,
@@ -2129,8 +2130,8 @@ pub(super) fn word_header_line_box_pt(runs: &[Run]) -> Option<(f64, f64)> {
     Some((ascent_pt, (advance_pt - ascent_pt).max(0.0)))
 }
 
-/// The ascent and descent, in points, of a header line that holds only `runs`
-/// of equations: Cambria's line box.
+/// The ascent and descent, in points, of a header or footer line whose `runs`
+/// hold equations and no text: Cambria's line box.
 pub(super) fn word_equation_line_box_pt(runs: &[Run]) -> (f64, f64) {
     let font_size_pt: f64 = paragraph_font_size_pt(runs);
     (

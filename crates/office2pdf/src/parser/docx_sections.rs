@@ -2824,7 +2824,9 @@ struct HeaderFieldState {
 }
 
 /// Extract inline elements from a run's children for header/footer use.
-/// Recognizes text, tabs, and PAGE/NUMPAGES field codes.
+/// Recognizes text, tabs, line breaks, and PAGE/NUMPAGES field codes. A page
+/// or column break starts a line too: native Word has no other page or column
+/// to go to in a header or footer.
 ///
 /// `field` carries the enclosing paragraph's field state, so a field split
 /// across runs resolves as one.
@@ -2908,6 +2910,20 @@ fn extract_hf_run_elements(
                         footnote: None,
                         inline_box: None,
                     }));
+                }
+            }
+            docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => {
+                let line_break = Run {
+                    text: "\n".to_string(),
+                    style: style.clone(),
+                    href: None,
+                    footnote: None,
+                    inline_box: None,
+                };
+                if !*in_field {
+                    elements.push(HFInline::Run(line_break));
+                } else if *past_separate {
+                    cached_result.push(line_break);
                 }
             }
             docx_rs::RunChild::Tab(_) if !*in_field => {
