@@ -1,0 +1,2343 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 236.6208,
+      "bbox_pt": {
+        "height": 30.72,
+        "width": 21.6,
+        "x": 212.64,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-d4d206d3175c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 165.1968,
+      "bbox_pt": {
+        "height": 31.2,
+        "width": 17.28,
+        "x": 175.68,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-d4399d73858b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 127.6416,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 21.6,
+        "x": 118.08,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-7d46cbbab628",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 117.9648,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 17.76,
+        "x": 164.16,
+        "y": 48.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c5b55e6867e2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 104.832,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 19.2,
+        "x": 121.44,
+        "y": 48.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-8fec19f6ae64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 104.1408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.68,
+        "x": 155.04,
+        "y": 92.64
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-29834e6f2de7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 99.9936,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.2,
+        "x": 204.48,
+        "y": 71.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-b88e9297af58",
+      "region": "top"
+    },
+    {
+      "area_pt2": 98.6112,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 20.16,
+        "x": 207.36,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-06184b439199",
+      "region": "top"
+    },
+    {
+      "area_pt2": 96.0768,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 16.32,
+        "x": 227.04,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-250962b92e73",
+      "region": "top"
+    },
+    {
+      "area_pt2": 90.5472,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 19.2,
+        "x": 205.92,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-7abeeb9208f3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 90.0864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 16.32,
+        "x": 178.08,
+        "y": 92.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-0277cc4b6383",
+      "region": "top"
+    },
+    {
+      "area_pt2": 87.552,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 11.52,
+        "x": 211.68,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-cdc201aab3b1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 85.7088,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 10.56,
+        "x": 176.64,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-2a4daf32e2dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 84.7872,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 14.88,
+        "x": 191.52,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-d332c4736903",
+      "region": "center"
+    },
+    {
+      "area_pt2": 72.3456,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 18.72,
+        "x": 184.32,
+        "y": 70.56
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-4f39f7876cae",
+      "region": "top"
+    },
+    {
+      "area_pt2": 70.272,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.52,
+        "x": 68.16,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5d988c56f902",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 68.6592,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 80.64,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-bc5767ba5ebe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 120.0,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-45b5a2ed96d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 64.512,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.04,
+        "x": 80.64,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-8a2c0a810513",
+      "region": "left"
+    },
+    {
+      "area_pt2": 62.6688,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 12.0,
+        "x": 107.52,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-6e615ec3cb5a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 7.2,
+        "x": 50.4,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-373088cbd332",
+      "region": "left"
+    },
+    {
+      "area_pt2": 55.296,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 143.52,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-7a4c7aadb018",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 50.4,
+        "y": 111.36
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5a4079b534a8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 12.0,
+        "x": 142.08,
+        "y": 92.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-c10810416452",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 62.4,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-0bac07c78e77",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 5.28,
+        "x": 66.24,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-9adf294d4dd9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 5.28,
+        "x": 202.08,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-271bd1104a84",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 158.88,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-afcbbd7dc5d3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 5.28,
+        "x": 149.76,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-34f2cc461109",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 5.76,
+        "x": 92.16,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-7c7f635a4f52",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 220.8,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-1a6ef5d55332",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 50.4,
+        "y": 165.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c7e3bf7e2e67",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-f051d4132eae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 154.56,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-46eee76353e3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 75.84,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-4e4d21d37e32",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 7.2,
+        "x": 192.0,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-ea3cc0c34e83",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 187.68,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-1e37b842fd7e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 92.16,
+        "y": 165.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-1addbe136ce8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 10.56,
+        "x": 108.96,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-1e5b880c580d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 137.28,
+        "y": 70.56
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-eb5a4326f9cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 48.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e03cd17edbc9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 85.92,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-aede337cbd92",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 92.16,
+        "y": 111.36
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-4d4d94ba38ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 66.24,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-74b990147ae4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 139.68,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c9df725a0da1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 172.32,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-098f55173c9f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 113.76,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e240ad1e34d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 50.4,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-827227a5f9dd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 119.04,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ca3fa27da9d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 195.84,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5eb1aae51164",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 144.96,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-6564d97c66ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-af1c77620690",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 14.88,
+        "x": 191.52,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-fb248cd3353c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 292.8,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ce458abe2105",
+      "region": "right"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 5.28,
+        "x": 80.64,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c3d11993937e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 229.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-03f5e4db649a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 150.72,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-6348913069d3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 80.16,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e6cec8926990",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 150.72,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-192e5a24f091",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 113.76,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-398c430d8e8e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 241.44,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-a4df140368d9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 139.68,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-0b148962a49f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 60.48,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-9a309b65933e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 181.44,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5a328ef2b8dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 74.4,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-34e999248ef3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 69.6,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-a96d122d8f91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 196.32,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-8bcb9151f196",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 217.44,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e4785c5a2582",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 60.48,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-56e9943fe5ba",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 163.2,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-60af31d3fa6c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 142.56,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-666860d83899",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 163.2,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-37bfea3b3056",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 74.4,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-f2d5885a9ee4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 95.52,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-0780f92316cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 278.4,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-7fdec096e12b",
+      "region": "right"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 60.48,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-de4063e689b4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 94.08,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-fe93e93f629f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 250.56,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5aa10e0a01f0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 74.4,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-3242c4cde640",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 205.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ac372bca81d0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 189.6,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-90562f036673",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 240.96,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-77b11d59a049",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 113.76,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-d048bce503c0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 92.16,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-3f686c25908a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 85.92,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-6f14ffae444f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 103.2,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ae461ff67add",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 217.44,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-9e7dba2833cf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 263.04,
+        "y": 165.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-d040017d20fa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 66.24,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5651016ff6ff",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 56.16,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-b2e7eb12f54e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 60.48,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-d26027f55906",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 226.56,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-8866fa61f978",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 172.32,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ff7bc1328b28",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 60.0,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-03b0189e04cc",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 5.76,
+        "x": 198.72,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-b5fd1ec13556",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 125.76,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-faf4aa5b7d55",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 125.76,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c9b50795b374",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 150.72,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-458218128e67",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-d65f11730927",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 93.6,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-3136c10089fa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-d187356159d9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 74.4,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5a46fd4da231",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 137.28,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5fef14fe6925",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 128.16,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-a230ad5ef4bc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 72.0,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-6e380519f399",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 137.76,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-1b6e6c1c1285",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 197.76,
+        "y": 152.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-cc441bde6230",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 80.64,
+        "y": 232.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-bb1d471fffe3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 104.64,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ce5abc5904bb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 85.92,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-de639dda59bc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 3.36,
+        "x": 235.2,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-8c9c5668f959",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 158.88,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ced1dbede6c3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 3.36,
+        "x": 168.0,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-7e0ccb13ec5e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 74.4,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5b2efc9c20c7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 171.36,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-3b337e9f2371",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 113.28,
+        "y": 56.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-1f80b28b95e8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 158.88,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-2319b1c9097a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 171.36,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-fd4e37cf2b5d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 86.4,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-bb8c27f22094",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e13aac83fd43",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 192.48,
+        "y": 313.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-5b115357d081",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 152.16,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-5321ba04ae23",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.76,
+        "x": 194.4,
+        "y": 204.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-6e936905e9a2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 196.32,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-72905c87f047",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-4b2b8ab7a629",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 128.16,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-882b38a636cc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 234.72,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-b48f5cc7ee92",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 51.36,
+        "y": 92.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-046e5ed3b027",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 257.28,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c0f92193643f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 195.84,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-62f1ab716005",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 66.24,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-181efc8a19be",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 1.44,
+        "x": 72.48,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-bb495eb7dc42",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 81.12,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e0cd157e0be7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 112.32,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-231fcf48b94d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 237.12,
+        "y": 311.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-eae0e07e19e8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 194.88,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-76f2cca49283",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 233.76,
+        "y": 298.56
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Signs and letters of an equation: New Computer Modern Math instead of Cambria Math. The integral leans more, the sum is lower and the circled signs are smaller, so they and their limits stand elsewhere by a few points."
+      },
+      "id": "p1-ac3d05e5093f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 113.76,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-c697108fb127",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 60.48,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-a19bdd46c8b3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 113.76,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-ec5a0f978737",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 183.36,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-72436c333a13",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 189.12,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-0b1c144f4818",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 60.48,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-7aa50e3e54eb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 183.36,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-8e0f120dd0ab",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 189.12,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Text lines around equations. The large signs of New Computer Modern Math have other heights than those of Cambria Math, so a displayed line is up to 7.7pt lower in height than in Word (a sum with its limits at the side) and the lines below stand higher. The text after an equation starts up to 3.3pt further left or right, as the letters have other widths."
+      },
+      "id": "p1-e95162744c3e",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 145,
+    "duplicate": 0,
+    "total": 145,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

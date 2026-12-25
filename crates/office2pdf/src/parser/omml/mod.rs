@@ -776,8 +776,9 @@ fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String, map_text: fn(&st
     }
 }
 
+/// `m:nary`: a large operator, its limits and what it applies to.
 fn parse_nary(reader: &mut Reader<&[u8]>, out: &mut String) {
-    let mut chr = "\u{2211}".to_string();
+    let mut operator = String::new();
     let mut sub = String::new();
     let mut sup = String::new();
     let mut content = String::new();
@@ -785,7 +786,7 @@ fn parse_nary(reader: &mut Reader<&[u8]>, out: &mut String) {
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
-                b"naryPr" => parse_nary_props(reader, &mut chr),
+                b"naryPr" => operator = parse_nary_props(reader),
                 b"sub" => sub = parse_sub_element(reader, b"sub"),
                 b"sup" => sup = parse_sub_element(reader, b"sup"),
                 b"e" => content = parse_sub_element(reader, b"e"),
@@ -797,8 +798,10 @@ fn parse_nary(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    let op = map_nary_operator(&chr);
-    out.push_str(op);
+    if operator.is_empty() {
+        operator = map_nary_operator(DEFAULT_NARY_OPERATOR);
+    }
+    out.push_str(&operator);
     if !sub.is_empty() {
         let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(&sub)));
     }
@@ -809,29 +812,41 @@ fn parse_nary(reader: &mut Reader<&[u8]>, out: &mut String) {
     out.push_str(operand(&content));
 }
 
-fn parse_nary_props(reader: &mut Reader<&[u8]>, chr: &mut String) {
+/// The sign of an `m:nary` that names none. Word leaves it out for an integral.
+const DEFAULT_NARY_OPERATOR: &str = "\u{222B}";
+
+/// The Typst math of the sign, with its limits where `m:limLoc` puts them.
+fn parse_nary_props(reader: &mut Reader<&[u8]>) -> String {
+    let mut chr: String = DEFAULT_NARY_OPERATOR.to_string();
+    let mut limit_location: Option<String> = None;
     loop {
         match reader.read_event() {
-            Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
-                if e.local_name().as_ref() == b"chr" {
-                    for attr in e.attributes().flatten() {
-                        if attr.key.local_name().as_ref() == b"val"
-                            && let Ok(v) = attr.normalized_value(OOXML_XML_VERSION)
-                        {
-                            *chr = v.to_string();
-                        }
-                    }
-                }
-            }
+            Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => match e.local_name().as_ref() {
+                b"chr" => chr = xml_util::get_attr_str(e, b"val").unwrap_or_default(),
+                b"limLoc" => limit_location = xml_util::get_attr_str(e, b"val"),
+                _ => {}
+            },
             Ok(Event::End(ref e)) if e.local_name().as_ref() == b"naryPr" => break,
             Ok(Event::Eof) | Err(_) => break,
             _ => {}
         }
     }
+    let operator: String = map_nary_operator(&chr);
+    // Without `m:limLoc` Word sets the limits of ∫ at its side and those of ∑ above
+    // and below. Typst does the same, and treats every other integral sign like ∫
+    // and every other large operator like ∑. In a line of text Word sets all
+    // limits at the side, even with `undOvr`.
+    match limit_location.as_deref() {
+        Some("undOvr") => format!("limits({operator}, inline: #false)"),
+        Some("subSup") => format!("scripts({operator})"),
+        _ => operator,
+    }
 }
 
-fn map_nary_operator(chr: &str) -> &str {
-    match chr {
+/// The Typst math of a large operator. Any character can be one, and Word draws none
+/// where the document states an empty sign.
+fn map_nary_operator(chr: &str) -> String {
+    let name: &str = match chr {
         "\u{2211}" => "sum",
         "\u{220F}" => "product",
         "\u{222B}" => "integral",
@@ -843,8 +858,17 @@ fn map_nary_operator(chr: &str) -> &str {
         "\u{2210}" => "product.co",
         "\u{22C0}" => "and.big",
         "\u{22C1}" => "or.big",
-        _ => "sum",
-    }
+        "" => "class(\"large\", #box())",
+        // Typst takes a character of this class for an operator by itself.
+        _ if chr
+            .chars()
+            .all(|ch| default_math_class(ch) == default_math_class('\u{2211}')) =>
+        {
+            chr
+        }
+        _ => return format!("class(\"large\", {})", operand(&map_math_text(chr))),
+    };
+    name.to_string()
 }
 
 fn parse_function(reader: &mut Reader<&[u8]>, out: &mut String) {
