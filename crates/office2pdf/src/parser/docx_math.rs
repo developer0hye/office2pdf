@@ -449,7 +449,8 @@ fn display_equations_alone_on_a_line(runs: &mut Vec<Run>, style: &mut ParagraphS
     }
 }
 
-/// Set the lines of the equation arrays in `runs` at the size of the equation.
+/// Set the parts of the equations in `runs` that call [`ARRAY_LINE_STYLE`] at the
+/// size of their equation.
 fn set_equation_style(runs: &mut [Run]) {
     for equation in runs.iter_mut().filter_map(run_equation_mut) {
         let style: &str = if equation.display {

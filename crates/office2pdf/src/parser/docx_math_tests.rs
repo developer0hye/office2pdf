@@ -369,8 +369,8 @@ fn an_equation_alone_in_a_header_is_displayed() {
 fn the_lines_of_an_array_take_the_size_of_the_equation() {
     let array = "<m:oMath><m:eqArr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:eqArr></m:oMath>";
     for (content, style) in [
-        (array.to_string(), "display(x "),
-        (text("a ") + array, "inline(x "),
+        (array.to_string(), "display(x)"),
+        (text("a ") + array, "inline(x)"),
     ] {
         let document = parse(&package(&paragraph("", &content), &[]));
         let described: String = describe(&body_paragraphs(&document)[0].runs);

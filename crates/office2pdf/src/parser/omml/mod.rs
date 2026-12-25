@@ -9,6 +9,7 @@ mod unicode;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::Reader;
 use quick_xml::events::Event;
+use typst::utils::default_math_class;
 
 use super::xml_util;
 
@@ -21,9 +22,9 @@ use unicode::unicode_to_typst;
 /// Convert an OMML XML fragment to Typst math notation.
 ///
 /// The input should be the inner content of an `<m:oMath>` element.
-/// Returns the Typst math notation string (without `$` delimiters). Every line
-/// of an equation array in it calls [`ARRAY_LINE_STYLE`], which the caller has to
-/// replace with the style the equation is set in.
+/// Returns the Typst math notation string (without `$` delimiters). Every part
+/// of it that keeps the size of the line calls [`ARRAY_LINE_STYLE`], which the
+/// caller has to replace with the style the equation is set in.
 pub(crate) fn omml_to_typst(xml: &str) -> String {
     let wrapped = format!(
         "<root xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\">{xml}</root>"
@@ -121,11 +122,35 @@ fn parse_omml_children(
                         ensure_math_separator(out);
                         parse_group_chr(reader, out);
                     }
+                    b"sPre" => {
+                        ensure_math_separator(out);
+                        parse_left_scripts(reader, out);
+                    }
+                    b"box" => {
+                        ensure_math_separator(out);
+                        parse_box(reader, out);
+                    }
+                    b"borderBox" => {
+                        ensure_math_separator(out);
+                        parse_border_box(reader, out);
+                    }
+                    b"phant" => {
+                        ensure_math_separator(out);
+                        parse_phantom(reader, out);
+                    }
                     b"d" => parse_delimiter(reader, out),
                     b"r" => parse_math_run(reader, out, map_text),
-                    b"oMath" => parse_omml_children(reader, out, b"oMath", map_text),
-                    b"oMathPara" => parse_omml_children(reader, out, b"oMathPara", map_text),
-                    _ => xml_util::skip_element(reader, name),
+                    name if holds_equation_parts(name) => {
+                        parse_omml_children(reader, out, name, map_text);
+                    }
+                    name if name.ends_with(b"Pr") => xml_util::skip_element(reader, name),
+                    name => {
+                        tracing::debug!(
+                            element = %String::from_utf8_lossy(name),
+                            "element of an equation is not read"
+                        );
+                        xml_util::skip_element(reader, name);
+                    }
                 }
             }
             Ok(Event::End(ref e)) => {
@@ -138,6 +163,28 @@ fn parse_omml_children(
             _ => {}
         }
     }
+}
+
+/// Whether the element is only a wrapper: its parts stand in the equation as if
+/// it were not there. The `w:` elements come between the parts of an equation as
+/// they do between the runs of a paragraph. Those around deleted text and at the
+/// place text was moved from (`w:del`, `w:moveFrom`) are not among them.
+fn holds_equation_parts(local_name: &[u8]) -> bool {
+    matches!(
+        local_name,
+        b"oMath"
+            | b"oMathPara"
+            | b"ins"
+            | b"moveTo"
+            | b"sdt"
+            | b"sdtContent"
+            | b"smartTag"
+            | b"customXml"
+            | b"hyperlink"
+            | b"fldSimple"
+            | b"dir"
+            | b"bdo"
+    )
 }
 
 /// Add a space separator if `out` ends with an alphanumeric character,
@@ -159,14 +206,17 @@ fn ensure_math_separator(out: &mut String) {
 /// is read as part of it.
 const EMPTY_OPERAND: &str = "upright(#box(width: 0.919em, height: 0.778em))";
 
-/// Stands for the Typst function that sets a line of an equation array at the
-/// size of the line the array stands in: `display` or `inline`. Only the
-/// paragraph shows which (issue #2859).
+/// Stands for the Typst function that sets a line of an equation array, a cell of
+/// a matrix, or the content of a frame or of a phantom without width at the size of
+/// the line it stands in: `display` or `inline`. Only the paragraph shows which
+/// (issue #2859).
 pub(crate) const ARRAY_LINE_STYLE: char = '\u{FDD2}';
 
-/// The line box of Cambria, above and below the baseline in em. Word gives it
-/// to every equation and to every line of an equation array, whatever the text
-/// around is set in (issue #2859).
+/// The line box of Cambria, above and below the baseline in em. Word gives it to
+/// every equation in a line, whatever the text around is set in (issue #2859), and
+/// sets the rows of an equation array or a matrix at least that far apart. The top
+/// of the first row and the bottom of the last are those of their characters (see
+/// [`stacked_lines`]).
 pub(crate) const EQUATION_LINE_ASCENT_EM: f64 = 0.9502;
 pub(crate) const EQUATION_LINE_DESCENT_EM: f64 = 0.2222;
 
@@ -285,6 +335,211 @@ fn parse_sub_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
     );
 }
 
+/// `m:sPre`: a subscript and a superscript to the left of the base.
+fn parse_left_scripts(reader: &mut Reader<&[u8]>, out: &mut String) {
+    let mut base = String::new();
+    let mut sub = String::new();
+    let mut sup = String::new();
+
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
+                b"e" => base = parse_sub_element(reader, b"e"),
+                b"sub" => sub = parse_sub_element(reader, b"sub"),
+                b"sup" => sup = parse_sub_element(reader, b"sup"),
+                other => xml_util::skip_element(reader, other),
+            },
+            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"sPre" => break,
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
+
+    let _ = std::fmt::Write::write_fmt(
+        out,
+        format_args!(
+            "attach({}, bl: {}, tl: {})",
+            operand(&base),
+            operand(&sub),
+            operand(&sup)
+        ),
+    );
+}
+
+/// `m:box`: content that Word can keep on one line or space as an operator,
+/// which is not modelled.
+fn parse_box(reader: &mut Reader<&[u8]>, out: &mut String) {
+    let mut content = String::new();
+
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
+                b"e" => content = parse_sub_element(reader, b"e"),
+                other => xml_util::skip_element(reader, other),
+            },
+            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"box" => break,
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
+    out.push_str(operand(&content));
+}
+
+/// What an `m:borderBox` draws around and across its content.
+#[derive(Default)]
+struct BorderBoxLines {
+    hide_top: bool,
+    hide_bottom: bool,
+    hide_left: bool,
+    hide_right: bool,
+    strike_horizontal: bool,
+    strike_vertical: bool,
+    strike_rising: bool,
+    strike_falling: bool,
+}
+
+/// How thick Word draws the lines of a border box, in em: as thick as the bar of
+/// a fraction in Cambria Math.
+const BORDER_BOX_LINE_EM: f64 = 0.065;
+/// How far the middle of a line of a border box is from the content, in em. Word
+/// leaves 0.165em between the two, and nothing on a side without a line.
+const BORDER_BOX_INSET_EM: f64 = 0.2;
+
+fn parse_border_box(reader: &mut Reader<&[u8]>, out: &mut String) {
+    let mut lines = BorderBoxLines::default();
+    let mut content = String::new();
+
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
+                b"borderBoxPr" => lines = parse_border_box_props(reader),
+                b"e" => content = parse_sub_element(reader, b"e"),
+                other => xml_util::skip_element(reader, other),
+            },
+            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"borderBox" => break,
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
+    out.push_str(&border_box(&lines, operand(&content)));
+}
+
+/// `content` in the frame of an `m:borderBox`.
+fn border_box(lines: &BorderBoxLines, content: &str) -> String {
+    let drawn_sides = |length_em: f64| -> String {
+        let sides: Vec<String> = [
+            ("top", lines.hide_top),
+            ("bottom", lines.hide_bottom),
+            ("left", lines.hide_left),
+            ("right", lines.hide_right),
+        ]
+        .iter()
+        .filter(|(_, is_hidden)| !is_hidden)
+        .map(|(side, _)| format!("{side}: {length_em}em"))
+        .collect();
+        // Typst writes a dictionary without entries as `(:)`.
+        if sides.is_empty() {
+            "(:)".to_string()
+        } else {
+            format!("({})", sides.join(", "))
+        }
+    };
+    let stroke: String = drawn_sides(BORDER_BOX_LINE_EM);
+    let inset: String = drawn_sides(BORDER_BOX_INSET_EM);
+    // The frame stands around the ink of the content, not around a line of text.
+    let body: String = format!(
+        "{{ set par(leading: 0pt); set text(top-edge: \"bounds\", bottom-edge: \"bounds\"); ${ARRAY_LINE_STYLE}({content})$ }}"
+    );
+    let strikes: String = [
+        (
+            lines.strike_horizontal,
+            "(0pt, height / 2), end: (width, height / 2)",
+        ),
+        (
+            lines.strike_vertical,
+            "(width / 2, 0pt), end: (width / 2, height)",
+        ),
+        (lines.strike_rising, "(0pt, height), end: (width, 0pt)"),
+        (lines.strike_falling, "(0pt, 0pt), end: (width, height)"),
+    ]
+    .iter()
+    .filter(|(is_drawn, _)| *is_drawn)
+    .map(|(_, ends)| format!("place(line(stroke: {BORDER_BOX_LINE_EM}em, start: {ends})); "))
+    .collect();
+    if strikes.is_empty() {
+        return format!("class(\"normal\", #box(stroke: {stroke}, inset: {inset}, {body}))");
+    }
+    format!(
+        "class(\"normal\", #context {{ let framed = box(inset: {inset}, {body}); let (width, height) = measure(framed); box(stroke: {stroke}, {{ {strikes}framed }}) }})"
+    )
+}
+
+fn parse_border_box_props(reader: &mut Reader<&[u8]>) -> BorderBoxLines {
+    let mut lines = BorderBoxLines::default();
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
+                let is_set: bool = is_switched_on(e);
+                match e.local_name().as_ref() {
+                    b"hideTop" => lines.hide_top = is_set,
+                    b"hideBot" => lines.hide_bottom = is_set,
+                    b"hideLeft" => lines.hide_left = is_set,
+                    b"hideRight" => lines.hide_right = is_set,
+                    b"strikeH" => lines.strike_horizontal = is_set,
+                    b"strikeV" => lines.strike_vertical = is_set,
+                    b"strikeBLTR" => lines.strike_rising = is_set,
+                    b"strikeTLBR" => lines.strike_falling = is_set,
+                    _ => {}
+                }
+            }
+            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"borderBoxPr" => return lines,
+            Ok(Event::Eof) | Err(_) => return lines,
+            _ => {}
+        }
+    }
+}
+
+/// Whether an on/off element of an equation is on, which it is without a value.
+fn is_switched_on(element: &quick_xml::events::BytesStart<'_>) -> bool {
+    xml_util::get_attr_str(element, b"val")
+        .is_none_or(|value| matches!(value.as_str(), "1" | "true" | "on"))
+}
+
+/// `m:phant`: content that only keeps its place, or that is drawn but takes no
+/// width.
+///
+/// `m:zeroAsc` and `m:zeroDesc`, which take the height of the content from the
+/// line, and `m:transp` are not modelled.
+fn parse_phantom(reader: &mut Reader<&[u8]>, out: &mut String) {
+    let mut is_shown: bool = true;
+    let mut has_no_width: bool = false;
+    let mut content = String::new();
+
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
+                b"phantPr" => {}
+                b"show" => is_shown = is_switched_on(e),
+                b"zeroWid" => has_no_width = is_switched_on(e),
+                b"e" => content = parse_sub_element(reader, b"e"),
+                other => xml_util::skip_element(reader, other),
+            },
+            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"phant" => break,
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
+
+    let mut drawn: String = operand(&content).to_string();
+    if !is_shown {
+        drawn = format!("class(\"normal\", #hide(${drawn}$))");
+    }
+    if has_no_width {
+        drawn = format!("class(\"normal\", #box(width: 0pt, ${ARRAY_LINE_STYLE}({drawn})$))");
+    }
+    out.push_str(&drawn);
+}
+
 fn parse_radical(reader: &mut Reader<&[u8]>, out: &mut String) {
     let mut deg = String::new();
     let mut content = String::new();
@@ -336,14 +591,17 @@ fn parse_radical_props(reader: &mut Reader<&[u8]>) -> bool {
 }
 
 fn parse_delimiter(reader: &mut Reader<&[u8]>, out: &mut String) {
-    let mut beg_chr = "(".to_string();
-    let mut end_chr = ")".to_string();
+    let mut signs = DelimiterSigns {
+        begin: "(".to_string(),
+        separator: "|".to_string(),
+        end: ")".to_string(),
+    };
     let mut elements: Vec<String> = Vec::new();
 
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
-                b"dPr" => parse_delimiter_props(reader, &mut beg_chr, &mut end_chr),
+                b"dPr" => parse_delimiter_props(reader, &mut signs),
                 b"e" => elements.push(parse_sub_element(reader, b"e")),
                 other => xml_util::skip_element(reader, other),
             },
@@ -353,26 +611,54 @@ fn parse_delimiter(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    let beg = map_delimiter(&beg_chr);
-    let end = map_delimiter(&end_chr);
-    let content = elements
-        .iter()
-        .map(|element| operand(element))
-        .collect::<Vec<_>>()
-        .join(r"\, ");
+    let begin: String = map_delimiter(&signs.begin);
+    let end: String = map_delimiter(&signs.end);
+    let separator: String = map_separator(&signs.separator);
+    let mut content = String::new();
+    for (index, element) in elements.iter().enumerate() {
+        if index > 0 {
+            push_math(&mut content, &separator);
+        }
+        push_math(&mut content, operand(element));
+    }
     ensure_math_separator(out);
-    // TODO(#2861): draw the bracket on the one side that has one.
-    if beg.is_empty() || end.is_empty() {
+    if begin.is_empty() && end.is_empty() && elements.len() < 2 {
         out.push_str(&content);
         return;
     }
     // Word lets any two characters stand around the content, `[a;b[` included,
     // and grows them with it. `lr` does the same with escaped ones, while plain
-    // ones would open and close Typst's own groups.
-    let mut delimited: String = beg;
+    // ones would open and close Typst's own groups. It grows the first and the
+    // last sign inside, so where Word draws no bracket an empty box keeps it
+    // from growing a bracket of the content.
+    let or_nothing = |sign: String, class: &str| {
+        if sign.is_empty() {
+            format!("class(\"{class}\", #box())")
+        } else {
+            sign
+        }
+    };
+    let mut delimited: String = or_nothing(begin, "opening");
     push_math(&mut delimited, &content);
-    push_math(&mut delimited, &end);
-    let _ = std::fmt::Write::write_fmt(out, format_args!("lr({delimited})"));
+    push_math(&mut delimited, &or_nothing(end, "closing"));
+    let _ = std::fmt::Write::write_fmt(
+        out,
+        format_args!("lr(size: #{BRACKET_SIZE_PERCENT}%, {delimited})"),
+    );
+}
+
+/// How much of the height of the content a bracket covers at least. Word makes it
+/// as high as the content. The math font has a few heights only, and the next one
+/// above the content is up to 5pt too high at 11pt, which moves the lines below.
+/// TeX lets a bracket be a tenth shorter as well.
+const BRACKET_SIZE_PERCENT: u32 = 90;
+
+/// The characters an `m:d` puts around and between its operands, each empty
+/// where Word draws none.
+struct DelimiterSigns {
+    begin: String,
+    separator: String,
+    end: String,
 }
 
 /// Append `typst` to `out` without joining two names or numbers into one.
@@ -394,30 +680,34 @@ fn map_delimiter(chr: &str) -> String {
     }
 }
 
-fn parse_delimiter_props(reader: &mut Reader<&[u8]>, beg: &mut String, end: &mut String) {
+/// What stands between two operands of an `m:d`: a comma or another punctuation
+/// mark as in text, or a sign as high as the brackets, without space around it as
+/// Word sets a bar.
+fn map_separator(chr: &str) -> String {
+    let is_punctuation: bool = chr
+        .chars()
+        .all(|ch| default_math_class(ch) == default_math_class(','));
+    if is_punctuation {
+        map_math_text(chr)
+    } else {
+        format!("class(\"normal\", mid({}))", map_delimiter(chr))
+    }
+}
+
+fn parse_delimiter_props(reader: &mut Reader<&[u8]>, signs: &mut DelimiterSigns) {
     loop {
         match reader.read_event() {
-            Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => match e.local_name().as_ref() {
-                b"begChr" => {
-                    for attr in e.attributes().flatten() {
-                        if attr.key.local_name().as_ref() == b"val"
-                            && let Ok(v) = attr.normalized_value(OOXML_XML_VERSION)
-                        {
-                            *beg = v.to_string();
-                        }
-                    }
+            Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
+                let sign: &mut String = match e.local_name().as_ref() {
+                    b"begChr" => &mut signs.begin,
+                    b"sepChr" => &mut signs.separator,
+                    b"endChr" => &mut signs.end,
+                    _ => continue,
+                };
+                if let Some(value) = xml_util::get_attr_str(e, b"val") {
+                    *sign = value;
                 }
-                b"endChr" => {
-                    for attr in e.attributes().flatten() {
-                        if attr.key.local_name().as_ref() == b"val"
-                            && let Ok(v) = attr.normalized_value(OOXML_XML_VERSION)
-                        {
-                            *end = v.to_string();
-                        }
-                    }
-                }
-                _ => {}
-            },
+            }
             Ok(Event::End(ref e)) if e.local_name().as_ref() == b"dPr" => break,
             Ok(Event::Eof) | Err(_) => break,
             _ => {}
@@ -805,15 +1095,60 @@ fn parse_matrix(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    out.push_str("mat(");
-    for (i, row) in rows.iter().enumerate() {
-        if i > 0 {
-            out.push_str("; ");
-        }
-        let cells: Vec<&str> = row.iter().map(|cell| operand(cell)).collect();
-        out.push_str(&cells.join(", "));
-    }
-    out.push(')');
+    // Word draws no bracket of its own around the cells. It leaves an em between
+    // two columns.
+    out.push_str(&stacked_lines(rows, "column-gap: #1em, "));
+}
+
+/// A Typst matrix of `rows`, for lines that Word stacks around the axis of the
+/// line they stand in, at the size of that line.
+///
+/// Word sets two rows as far apart as two lines of Cambria, or farther where their
+/// characters need it, and measures the whole from the top of the characters in the
+/// first row to the bottom of those in the last (issue #2861).
+///
+/// A matrix stacks its rows so and aligns them at `&` too, but sets them smaller
+/// and as close as their characters allow. The empty box in a row keeps it from
+/// the rows next to it; as a closing sign it adds no space.
+fn stacked_lines(rows: Vec<Vec<String>>, arguments: &str) -> String {
+    let last: usize = rows.len().saturating_sub(1);
+    let rows: Vec<String> = rows
+        .iter()
+        .enumerate()
+        .map(|(index, row)| {
+            let ascent_em: f64 = if index > 0 {
+                EQUATION_LINE_ASCENT_EM
+            } else {
+                0.0
+            };
+            let descent_em: f64 = if index < last {
+                EQUATION_LINE_DESCENT_EM
+            } else {
+                0.0
+            };
+            let strut: String = if last == 0 {
+                String::new()
+            } else {
+                format!(
+                    " class(\"closing\", #box(height: {}em, baseline: {descent_em}em))",
+                    ascent_em + descent_em
+                )
+            };
+            let cells: Vec<String> = row
+                .iter()
+                .enumerate()
+                .map(|(column, cell)| {
+                    let strut: &str = if column == 0 { &strut } else { "" };
+                    format!("{ARRAY_LINE_STYLE}({}{strut})", operand(cell))
+                })
+                .collect();
+            cells.join(", ")
+        })
+        .collect();
+    format!(
+        "mat(delim: #none, {arguments}row-gap: #0pt, {})",
+        rows.join("; ")
+    )
 }
 
 fn parse_matrix_row(reader: &mut Reader<&[u8]>) -> Vec<String> {
@@ -857,22 +1192,11 @@ fn parse_eq_array(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    // Word stacks the lines around the axis of the line they stand in, at the
-    // size of that line and each as high as Cambria's line box. A Typst matrix
-    // stacks its rows so and aligns them at `&` too, but sets them smaller. The
-    // empty box gives a row its height; as a closing sign it adds no space.
-    let strut: String = format!(
-        "class(\"closing\", #box(height: {}em, baseline: {EQUATION_LINE_DESCENT_EM}em))",
-        EQUATION_LINE_ASCENT_EM + EQUATION_LINE_DESCENT_EM
-    );
-    let lines: Vec<String> = equations
-        .iter()
-        .map(|equation| format!("{ARRAY_LINE_STYLE}({} {strut})", operand(equation)))
+    let lines: Vec<Vec<String>> = equations
+        .into_iter()
+        .map(|equation| vec![equation])
         .collect();
-    out.push_str(&format!(
-        "mat(delim: #none, row-gap: #0pt, {})",
-        lines.join("; ")
-    ));
+    out.push_str(&stacked_lines(lines, ""));
 }
 
 /// `func(body, lim)` when `base` is exactly one `func(body)` call.

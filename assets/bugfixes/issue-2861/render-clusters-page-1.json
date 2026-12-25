@@ -1,0 +1,3399 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 124.1856,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 19.2,
+        "x": 202.56,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-09b934198fb2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 120.2688,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 19.2,
+        "x": 186.72,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-a5904ddb16aa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 118.1952,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 19.2,
+        "x": 226.08,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-27765d615d0e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 117.2736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 39.84,
+        "x": 192.96,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-192dee915ce0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 112.896,
+      "bbox_pt": {
+        "height": 25.44,
+        "width": 11.04,
+        "x": 211.68,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-f4ffa6e7bf0b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 104.1408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.68,
+        "x": 250.56,
+        "y": 47.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-4e01cbfca30e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 103.68,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 18.24,
+        "x": 136.8,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6e052c9b6aad",
+      "region": "center"
+    },
+    {
+      "area_pt2": 94.2336,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 21.12,
+        "x": 202.08,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-e6d80ae5d5cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 91.2384,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 42.72,
+        "x": 186.24,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-76a6538bb4f6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 88.9344,
+      "bbox_pt": {
+        "height": 24.0,
+        "width": 10.08,
+        "x": 231.84,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-3f5674bcd9c0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 88.9344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 16.32,
+        "x": 273.12,
+        "y": 47.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-00a650ba4d8e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 86.1696,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.96,
+        "x": 111.36,
+        "y": 201.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-60ba4584fe46",
+      "region": "left"
+    },
+    {
+      "area_pt2": 84.7872,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 11.52,
+        "x": 184.8,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-0a68931e4796",
+      "region": "center"
+    },
+    {
+      "area_pt2": 82.4832,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 13.92,
+        "x": 297.12,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-3359937a3769",
+      "region": "right"
+    },
+    {
+      "area_pt2": 82.4832,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.48,
+        "x": 86.88,
+        "y": 258.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-f64f6e3ba42f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 76.4928,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 11.04,
+        "x": 153.12,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-34a297d24546",
+      "region": "center"
+    },
+    {
+      "area_pt2": 76.2624,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 14.88,
+        "x": 261.12,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5f34505d1230",
+      "region": "top"
+    },
+    {
+      "area_pt2": 76.032,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 215.04,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-f8e4a37446c4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 14.4,
+        "x": 147.36,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-0dfc204bc2cf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 70.272,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.96,
+        "x": 170.88,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-537731bb55dd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 70.0416,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 14.4,
+        "x": 147.36,
+        "y": 92.64
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-3e8a0069a24e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 67.7376,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.48,
+        "x": 256.8,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-c9c4d351e7a8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 13.44,
+        "x": 271.68,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c706d5ad90ba",
+      "region": "top"
+    },
+    {
+      "area_pt2": 64.9728,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 11.52,
+        "x": 234.24,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-32f2e018d7f7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 63.5904,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 164.16,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-dcde17bd2513",
+      "region": "center"
+    },
+    {
+      "area_pt2": 63.36,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 137.76,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-921f6df0f881",
+      "region": "center"
+    },
+    {
+      "area_pt2": 63.1296,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 129.12,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-8da7a5dc12a2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.8992,
+      "bbox_pt": {
+        "height": 14.4,
+        "width": 48.48,
+        "x": 184.32,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-d2a96f9f952f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 62.208,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.6,
+        "x": 99.36,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c6b3bb239a8f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 61.9776,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 148.32,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-78d765d2a509",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 91.2,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-0210bc38b5ec",
+      "region": "left"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.64,
+        "x": 119.52,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6807f8db9bff",
+      "region": "left"
+    },
+    {
+      "area_pt2": 58.9824,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 20.16,
+        "x": 221.76,
+        "y": 48.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-175ac196b4dc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 205.44,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-9a5f70c5c578",
+      "region": "center"
+    },
+    {
+      "area_pt2": 58.0608,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 166.08,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-e26f94936d01",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 60.96,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-29f2a63328dc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 60.96,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ea5e5071ef27",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 54.8352,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 220.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-10a710a91de8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 54.8352,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-06d3adea0d73",
+      "region": "left"
+    },
+    {
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 25.44,
+        "width": 2.4,
+        "x": 162.72,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-d3402716a2a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 93.12,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2b5e4f4cc7b6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.9136,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.64,
+        "x": 103.68,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-bdd338e38a2b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-8226e5456523",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-981e4765ae1f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 201.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c492ffc4c749",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-9bf6941006fa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.5312,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 125.28,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-9e0ab8ff4147",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 181.92,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ea02952dec1e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 86.88,
+        "y": 47.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-f86bdc6970e3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 74.88,
+        "y": 47.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-be059ebdb566",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.6,
+        "x": 246.24,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-91af0d7ffd4d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 246.72,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-fbc3f42e3738",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 6.24,
+        "x": 195.84,
+        "y": 163.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-c6bdb08caf97",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.64,
+        "x": 139.2,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-744e65bdd143",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 21.12,
+        "width": 5.28,
+        "x": 178.56,
+        "y": 65.28
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-933c56f50fbf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.16,
+        "x": 256.8,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2842c5d2b528",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.2,
+        "x": 192.96,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-702a9a625c32",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 99.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6daee5683249",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.72,
+        "x": 177.12,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-19dd613f69d0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 114.72,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-503281118281",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 60.96,
+        "y": 99.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-39e014cb0ba4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.2,
+        "x": 216.48,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-cce8c531b904",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 282.72,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-32b78a1d9665",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-48a21e2198d0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.7712,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 91.68,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1bd111df836c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 197.28,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-7294d5618326",
+      "region": "center"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 247.2,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-8b90859db7e1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 72.48,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-cd3ff5c93310",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 217.44,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-abb4d9188265",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 133.92,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c0ca0cf05c82",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 267.36,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-07b8ed256550",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 102.72,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-31ca7d0cce22",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 168.48,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-3f327bdff245",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 102.72,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2aaa92fe01b4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 81.12,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-778fe9200116",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 122.88,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-3addd148e7b3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 69.6,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-4ea63e2ed737",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 81.12,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-9334acf6df86",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 69.6,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-b358abd9e459",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 155.04,
+        "y": 223.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-98fe574afd5e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 189.12,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-d511fa1be9d6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 130.08,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2d8c8e42d3be",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 153.12,
+        "y": 261.12
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-bd9a5e94cd7b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 49.44,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-318ba3246d5c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 200.64,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-bd0ce98aca4c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 179.04,
+        "y": 153.12
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-cb766e303b06",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 79.2,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ba6328fa279f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 247.68,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-40fc439fd37c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 103.2,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-9ff5c4006f21",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 96.96,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-e5aef3c095c9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 127.2,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5b5fdb1fba11",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1636681c9b91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 138.72,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2d198fa13ebf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 6.24,
+        "x": 121.44,
+        "y": 258.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-baa329cbc59f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 103.68,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-088faa7ea01f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 91.2,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-006d3081f579",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 145.92,
+        "y": 204.48
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-e62555ae02bc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.76,
+        "x": 131.52,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-21d948a9d25d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 237.6,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-49c3d0c10271",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 120.96,
+        "y": 99.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-768ed9e1dee0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.76,
+        "x": 99.36,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-b1aaeae99276",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 60.96,
+        "y": 201.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6f2603e494fb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 6.24,
+        "x": 72.96,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6c13a7434866",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 82.08,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2e1322bc7a04",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 164.16,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-a0fde80d3f9e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 115.68,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-7a6f49701471",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 130.56,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-d3828d35195b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-84c6bd3738e1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 106.56,
+        "y": 220.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-42d54886b9da",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.76,
+        "x": 108.96,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-99ba3d1e30a4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 60.96,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6eed661800f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 60.96,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1bac2bf25dfe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.16,
+        "x": 211.68,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-0023506cbdad",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 196.8,
+        "y": 150.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-c4b23debffec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 142.08,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-a1d1f7d990da",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.16,
+        "x": 220.32,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-e2e4ad78c661",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 111.84,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5b4dca5b7a2c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-b46a4d7b0883",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 76.32,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-fde3c368c6a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.76,
+        "x": 166.56,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-4a1841c34de9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 60.96,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-4c330f0760f6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 75.36,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ad1be77ab8f8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 112.8,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c82089f378ea",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 79.2,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-3872d269d2df",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.76,
+        "x": 110.4,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-385f673ad4dc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 79.2,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5d0df834a846",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 261.6,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-f43a76cc3b5a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 114.72,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-b59fc7caf99f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 66.72,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-49fd0498a64a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 75.36,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5c2b27fe1fff",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 108.96,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5d4d6467dfb2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 69.12,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-d3bb43746dd3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 93.6,
+        "y": 201.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-d62f8e9e3575",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 178.08,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-d5fc065bee4c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 124.8,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-f924363342e4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 105.12,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-e0d5fe4c44f6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 6.24,
+        "x": 132.96,
+        "y": 261.6
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-5b84a08817bd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 163.68,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-509a47a19523",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 192.0,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-f91f65955ba3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 117.12,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1e01666fc286",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 13.44,
+        "x": 185.76,
+        "y": 79.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-71942dc403f0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 180.0,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-89b60d4ff0c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 87.84,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-accc6b9e530b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 274.08,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-84ae37138a31",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 132.48,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-587481147435",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 82.56,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-3ab350e1bc94",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 70.08,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c3e5d7a0164f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 221.76,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-cd2c7311d45f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 188.16,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-a299acbf3514",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-28ea3cc7d6d3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 226.08,
+        "y": 76.8
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-a5b624055605",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 238.08,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-99f65e3b04ef",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 57.6,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-cbc60d2efa1b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 211.68,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-a7b1ccca2f44",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 87.84,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-d72ea23ff8c0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 62.88,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-b83894f7789e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 204.96,
+        "y": 79.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-1c1e9449a291",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 91.2,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-88e42619f985",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 200.64,
+        "y": 66.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-38e7521cca12",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.72,
+        "x": 49.92,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-37fa7ae08f64",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 14.4,
+        "width": 47.04,
+        "x": 186.24,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-a8871a9cf6a9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 84.48,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-96109ee1417c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 147.36,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5ef5ba20164c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 140.64,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-fa6e6bff2f0a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 84.48,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-e08704ae8958",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 57.12,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-799b6b28befd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 157.44,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-82e7233a2b03",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 204.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-16031cc72e62",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 50.4,
+        "y": 21.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-12693ebf0cc4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 100.8,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-2b65e94b119e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.64,
+        "x": 174.24,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-ea20f0647f00",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 157.92,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-8ad52128000d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 69.6,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-85d1519089ae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 111.84,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ac1c737a4443",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 130.08,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ad9b5689065e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 96.48,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-bd4e1272af87",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 186.72,
+        "y": 66.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-5d1fe82186f4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 153.6,
+        "y": 73.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-8844403b5f07",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 113.28,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c444d93ce589",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.68,
+        "x": 142.08,
+        "y": 259.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-2c683ed65f90",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.68,
+        "x": 144.96,
+        "y": 221.76
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-39ef05c71ea8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 58.56,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5c62c2eefb47",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 151.68,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-42f35c4cdefc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 129.6,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-7e8b9f68784f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 139.2,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-ce0ef3ea8a3d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 96.48,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-84c034e4c4e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 135.84,
+        "y": 223.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-a856d303e133",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 70.56,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1a431feda2e9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 157.44,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1df74c9a1066",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 69.6,
+        "y": 23.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1080a4a63fce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 214.56,
+        "y": 78.24
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-b11ea20b46f0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 175.68,
+        "y": 223.68
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-2869a6e61510",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 145.44,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-60b113eaa081",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 53.28,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6450ebc3a7eb",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 98.4,
+        "y": 101.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-1c8ea6445ccf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 80.64,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-3dbb0695aa0e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 79.2,
+        "y": 443.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-6307a535c7ca",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 123.84,
+        "y": 24.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-9365abd4583e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 85.92,
+        "y": 443.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-06687f6a1758",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.24,
+        "x": 232.32,
+        "y": 135.36
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-02282a462d94",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 6.24,
+        "x": 84.48,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-a230c78e4392",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 3.36,
+        "x": 75.36,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-d8ed91c51db9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 3.36,
+        "x": 75.36,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-aa78cbdb66eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.52,
+        "x": 189.12,
+        "y": 49.44
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-7d9a13996248",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 3.36,
+        "x": 87.84,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-26551878b2fa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 1.92,
+        "x": 160.8,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-6b08fd4b6d31",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 3.36,
+        "x": 96.96,
+        "y": 70.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-c115f20b5f2f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 173.76,
+        "y": 258.72
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-b4f1252cb8f3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 179.52,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#2860",
+        "kind": "issue",
+        "note": "Letters, signs, brackets and the frame of an equation: New Computer Modern Math instead of Cambria Math, so they have another shape, weight and width. They also stand up to 4.2pt higher with their line, see the other group."
+      },
+      "id": "p1-ca9ea4e17954",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 443.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-dee52cf559ce",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 3.36,
+        "x": 85.44,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a line with an equation. A line with left scripts, a two-line array or a frame is up to 1.3pt lower in height than in Word, which adds up to 4.2pt after five such lines. The text after an equation starts up to 2.8pt further left or right, as the letters of the other math font have other widths (#2860)."
+      },
+      "id": "p1-5ded5fc28321",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 211,
+    "duplicate": 0,
+    "total": 211,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
