@@ -200,6 +200,7 @@ fn a_page_anchored_footer_frame_paints_below_body_content() {
                 sheet_section_is_rich: false,
                 frame: Some(HeaderFooterFrame {
                     wraps_text: true,
+                    anchor_paragraph_index: None,
                     x: Some(71.8),
                     y: Some(198.5),
                     width: None,
@@ -209,6 +210,7 @@ fn a_page_anchored_footer_frame_paints_below_body_content() {
                     horizontal_align: None,
                     vertical_align: None,
                     inset_left: 0.0,
+                    inset_right: 0.0,
                     inset_top: 0.0,
                     bottom_offset: None,
                 }),
@@ -263,6 +265,7 @@ fn test_page_anchored_frame_page_number_compiles() {
                 sheet_section_is_rich: false,
                 frame: Some(HeaderFooterFrame {
                     wraps_text: true,
+                    anchor_paragraph_index: None,
                     x: Some(50.0),
                     y: Some(25.0),
                     width: None,
@@ -272,6 +275,7 @@ fn test_page_anchored_frame_page_number_compiles() {
                     horizontal_align: None,
                     vertical_align: None,
                     inset_left: 0.0,
+                    inset_right: 0.0,
                     inset_top: 0.0,
                     bottom_offset: None,
                 }),
@@ -5087,11 +5091,12 @@ fn header_table(
             horizontal_align: None,
             vertical_align: None,
             inset_left: 0.0,
+            inset_right: 0.0,
             inset_top: 0.0,
             bottom_offset: None,
             wraps_text: true,
+            anchor_paragraph_index: None,
         },
-        anchor_paragraph_index: None,
         width: width_pt,
         height: 0.0,
         behind_text: true,
@@ -6779,11 +6784,12 @@ fn a_page_anchored_header_shape_reserves_space_without_measurable_text_metrics()
                 horizontal_align: None,
                 vertical_align: None,
                 inset_left: 0.0,
+                inset_right: 0.0,
                 inset_top: 0.0,
                 bottom_offset: None,
                 wraps_text: true,
+                anchor_paragraph_index: None,
             },
-            anchor_paragraph_index: None,
             width: 100.0,
             height: 72.16,
             behind_text: true,
@@ -7280,6 +7286,7 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
         height: 327.6,
         frame: HeaderFooterFrame {
             wraps_text: true,
+            anchor_paragraph_index: None,
             x: None,
             y: None,
             width: Some(609.12),
@@ -7289,10 +7296,10 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
             horizontal_align: Some(crate::ir::FrameAlign::Center),
             vertical_align: Some(crate::ir::FrameAlign::Start),
             inset_left: 0.0,
+            inset_right: 0.0,
             inset_top: 0.0,
             bottom_offset: None,
         },
-        anchor_paragraph_index: None,
         behind_text: true,
         flows_in_story: false,
     };
@@ -7398,9 +7405,11 @@ fn a_non_wrapping_anchored_frame_sizes_to_its_content() {
         horizontal_align: None,
         vertical_align: None,
         inset_left: 0.0,
+        inset_right: 0.0,
         inset_top: 0.0,
         bottom_offset: None,
         wraps_text,
+        anchor_paragraph_index: None,
     };
     let page = |wraps_text: bool| {
         Page::Flow(FlowPage {
@@ -7498,9 +7507,11 @@ fn a_bottom_seated_anchored_frame_keeps_one_em_above_its_bottom_inset() {
                         horizontal_align: Some(FrameAlign::Start),
                         vertical_align: Some(FrameAlign::End),
                         inset_left: 20.0,
+                        inset_right: 0.0,
                         inset_top: 0.0,
                         bottom_offset: Some(15.0),
                         wraps_text: false,
+                        anchor_paragraph_index: None,
                     }),
                 }],
             }),
@@ -7568,9 +7579,11 @@ fn a_page_left_aligned_wps_footer_uses_the_writer_text_origin_seat() {
                     horizontal_align: Some(FrameAlign::Start),
                     vertical_align: Some(FrameAlign::End),
                     inset_left: 20.0,
+                    inset_right: 0.0,
                     inset_top: 0.0,
                     bottom_offset: Some(15.0),
                     wraps_text: false,
+                    anchor_paragraph_index: None,
                 }),
             }],
         }),
@@ -7616,12 +7629,14 @@ fn an_explicit_header_footer_x_offset_does_not_take_the_writer_aligned_seat() {
         horizontal_align: Some(FrameAlign::Start),
         vertical_align: None,
         inset_left: 20.0,
+        inset_right: 0.0,
         inset_top: 0.0,
         bottom_offset: None,
         wraps_text: false,
+        anchor_paragraph_index: None,
     };
 
-    assert_eq!(page_anchored_hf_text_origin_x(&frame, 612.0), 32.5);
+    assert_eq!(hf_frame_text_x_pt(&frame, 12.5), 32.5);
 }
 
 /// A 5 × 60pt grid on A4 portrait with 0.7in margins: the probe workbook of
@@ -9091,4 +9106,123 @@ fn a_filled_header_box_in_front_of_the_text_hides_no_text() {
         background < last_fill && last_fill < first_label,
         "{source}"
     );
+}
+
+/// Word for Mac 16.118 export of ten header and six footer text boxes, placed
+/// by offset or alignment against the page, its margins, the four margin strips,
+/// the column and the paragraph. Each box is 70 by 18pt with an 8pt left inset
+/// (issue #2852).
+///
+/// Boxes 1, 2, 11 and 12 are measured from the story's second paragraph, whose
+/// own place depends on the host's fonts, so their heights are read from it.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn header_and_footer_boxes_and_their_text_sit_where_word_puts_them() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2852-header-footer-box-anchors.docx");
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let Page::Flow(page) = &document.pages[0] else {
+        panic!("a flow page");
+    };
+    let word_boxes: [(f64, f64); 16] = [
+        (300.0, 0.0),
+        (425.3, 20.0),
+        (272.6, 100.0),
+        (525.3, 0.0),
+        (262.6, 132.0),
+        (25.0, 150.0),
+        (510.3, 426.9),
+        (500.3, 703.9),
+        (10.0, 721.9),
+        (0.0, 411.9),
+        (300.0, 0.0),
+        (425.3, -20.0),
+        (272.6, 726.9),
+        (525.3, 823.9),
+        (262.6, 823.9),
+        (425.3, 650.0),
+    ];
+    let header = page.header.as_ref().expect("a header");
+    let footer = page.footer.as_ref().expect("a footer");
+    let boxes: Vec<(HfFramePlacement, f64)> = [(header, false), (footer, true)]
+        .into_iter()
+        .flat_map(|(story, is_footer)| {
+            story.shapes.iter().map(move |element| {
+                let frame = &element.frame;
+                let size = (element.width, element.height);
+                let placement = hf_frame_placement(story, frame, size, page, &page.size, is_footer)
+                    .expect("every box has a place");
+                let origin_y = match frame.vertical_anchor {
+                    FrameAnchor::Text => {
+                        hf_story_paragraph_span_pt(story, 1, &page.size, is_footer)
+                            .expect("a second paragraph")
+                            .0
+                    }
+                    _ => 0.0,
+                };
+                (placement, origin_y)
+            })
+        })
+        .collect();
+    assert_eq!(boxes.len(), word_boxes.len());
+    let runs = placed_runs(&document);
+    for (((placement, origin_y), (word_x, word_y)), label) in boxes.iter().zip(word_boxes).zip(1..)
+    {
+        let y: f64 = placement.y - origin_y;
+        assert!(
+            (placement.x - word_x).abs() < 0.3 && (y - word_y).abs() < 0.3,
+            "box {label} is at ({}, {y}), not Word's ({word_x}, {word_y})",
+            placement.x,
+        );
+        let run = runs
+            .iter()
+            .find(|run| run.text == label.to_string())
+            .unwrap_or_else(|| panic!("box {label} lost its text"));
+        assert!(
+            (run.left_pt - placement.x - 8.0).abs() < 0.3,
+            "the text of box {label} starts at {}, not 8pt inside {}",
+            run.left_pt,
+            placement.x
+        );
+        assert!(
+            (placement.y..placement.y + 18.0).contains(&run.baseline_pt),
+            "the text of box {label} is at {}, outside its box at {}",
+            run.baseline_pt,
+            placement.y
+        );
+    }
+}
+
+/// A drawing's text takes no line in its story, so a tall header of page
+/// anchored boxes leaves the body where it is (issue #2852).
+#[test]
+fn the_text_of_a_header_box_adds_nothing_to_the_header_height() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2691-header-footer-box-paint.docx");
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let Page::Flow(page) = &document.pages[0] else {
+        panic!("a flow page");
+    };
+    let header = page.header.as_ref().expect("a header");
+    let mut without_boxes = header.clone();
+    without_boxes
+        .paragraphs
+        .retain(|paragraph| paragraph.frame.is_none());
+    assert_eq!(header.paragraphs.len(), without_boxes.paragraphs.len() + 12);
+    for line_heights in [HfLineHeights::Natural, HfLineHeights::Declared] {
+        assert_eq!(
+            hf_content_height_pt(header, None, false, 400.0, line_heights),
+            hf_content_height_pt(&without_boxes, None, false, 400.0, line_heights)
+        );
+    }
 }

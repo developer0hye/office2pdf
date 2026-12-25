@@ -620,3 +620,46 @@ mod rendered {
         assert_eq!(lift_pt(narrow), 0.0, "room beside the picture");
     }
 }
+
+/// A drawing in a table and an inline picture before a text box do not take the
+/// box's place: only the anchors of its own paragraph are matched to it, and an
+/// inline drawing has none (issue #2852).
+#[test]
+fn a_text_box_keeps_its_place_after_other_drawings() {
+    let in_table = Anchor::new(
+        Position::Offset("page", 10 * EMU_PER_PT),
+        Position::Offset("page", 10 * EMU_PER_PT),
+        (20, 20),
+    );
+    let inline_picture = r#"<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="101600" cy="101600"/><wp:docPr id="7" name="Inline"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="7" name="Inline"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImage1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="101600" cy="101600"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"#;
+    let text_box = format!(
+        r#"<w:r><w:drawing><wp:anchor behindDoc="0">{horizontal}{vertical}<wp:extent cx="1270000" cy="254000"/><wp:wrapNone/><wp:docPr id="8" name="Box"/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:spPr/><wps:txbx><w:txbxContent>{text}</w:txbxContent></wps:txbx><wps:bodyPr/></wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#,
+        horizontal = Position::Offset("rightMargin", 3 * EMU_PER_PT).markup("positionH"),
+        vertical = Position::Offset("bottomMargin", 4 * EMU_PER_PT).markup("positionV"),
+        text = text_paragraph("Confidential"),
+    );
+    let story = format!(
+        "<w:tbl><w:tr><w:tc>{table_drawing}</w:tc></w:tr></w:tbl><w:p>{inline_picture}{text_box}</w:p>",
+        table_drawing = anchor_paragraph(&[&in_table]),
+    );
+    let document = parse(&story, &story);
+    let page = flow_page(&document);
+    for story in [&page.header, &page.footer] {
+        let story = story.as_ref().expect("a story");
+        let frames: Vec<&crate::ir::HeaderFooterFrame> = story
+            .paragraphs
+            .iter()
+            .filter_map(|paragraph| paragraph.frame.as_ref())
+            .collect();
+        assert_eq!(frames.len(), 1, "the box keeps its text: {story:?}");
+        let frame = frames[0];
+        assert_eq!((frame.x, frame.y), (Some(3.0), Some(4.0)));
+        assert_eq!(
+            (frame.horizontal_anchor, frame.vertical_anchor),
+            (
+                crate::ir::FrameAnchor::TrailingMargin,
+                crate::ir::FrameAnchor::TrailingMargin
+            )
+        );
+    }
+}
