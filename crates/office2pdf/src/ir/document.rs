@@ -106,12 +106,16 @@ pub struct FlowPage {
     pub header: Option<super::elements::HeaderFooter>,
     pub footer: Option<super::elements::HeaderFooter>,
     /// The header this section's **first** page takes, where `<w:titlePg/>`
-    /// asks for one. `None` means every page takes [`FlowPage::header`]
-    /// (issue #846); an empty story means page one has no header
+    /// asks for one. `None` means that page takes what any other page of its
+    /// number would (issue #846); an empty story means it has no header
     /// (issue #2224).
     pub first_header: Option<super::elements::HeaderFooter>,
     /// The footer this section's first page takes, under the same rule.
     pub first_footer: Option<super::elements::HeaderFooter>,
+    /// The header and footer of this section's pages with an even number, where
+    /// the document tells even pages from odd ones (`w:evenAndOddHeaders`).
+    /// `None` means they take the ones above.
+    pub even_pages: Option<EvenPageStories>,
     /// Optional multi-column layout for the page.
     pub columns: Option<ColumnLayout>,
     /// Word document-grid line pitch in points (`w:docGrid w:linePitch`),
@@ -135,6 +139,52 @@ pub struct FlowPage {
     pub line_numbering: Option<LineNumbering>,
     /// Body alignment within each section page’s text area; None means top.
     pub vertical_alignment: Option<PageVerticalAlignment>,
+}
+
+impl FlowPage {
+    /// Every header and footer of the section, whichever pages show it.
+    pub(crate) fn stories(&self) -> impl Iterator<Item = &super::elements::HeaderFooter> {
+        let even_pages = self
+            .even_pages
+            .iter()
+            .flat_map(|even| [&even.header, &even.footer]);
+        [
+            &self.header,
+            &self.footer,
+            &self.first_header,
+            &self.first_footer,
+        ]
+        .into_iter()
+        .chain(even_pages)
+        .flatten()
+    }
+
+    /// [`FlowPage::stories`], to change them.
+    pub(crate) fn stories_mut(
+        &mut self,
+    ) -> impl Iterator<Item = &mut super::elements::HeaderFooter> {
+        let even_pages = self
+            .even_pages
+            .iter_mut()
+            .flat_map(|even| [&mut even.header, &mut even.footer]);
+        [
+            &mut self.header,
+            &mut self.footer,
+            &mut self.first_header,
+            &mut self.first_footer,
+        ]
+        .into_iter()
+        .chain(even_pages)
+        .flatten()
+    }
+}
+
+/// The header and footer of a section's even pages. `None` leaves the even
+/// pages without one, whatever the odd pages have.
+#[derive(Debug, Clone, Default)]
+pub struct EvenPageStories {
+    pub header: Option<super::elements::HeaderFooter>,
+    pub footer: Option<super::elements::HeaderFooter>,
 }
 
 /// Word's section line-numbering policy; distances are in points.

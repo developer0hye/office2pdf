@@ -332,6 +332,7 @@ fn test_edge_image_only_docx() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),

@@ -42,6 +42,7 @@ fn test_render_document_with_tab_leader() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -86,6 +87,7 @@ fn test_render_document_styled_text() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -143,6 +145,7 @@ fn test_render_document_multiple_flow_pages() {
         pages: vec![
             Page::Flow(FlowPage {
                 first_header: None,
+                even_pages: None,
                 first_footer: None,
                 size: PageSize::default(),
                 margins: Margins::default(),
@@ -168,6 +171,7 @@ fn test_render_document_multiple_flow_pages() {
             }),
             Page::Flow(FlowPage {
                 first_header: None,
+                even_pages: None,
                 first_footer: None,
                 size: PageSize::default(),
                 margins: Margins::default(),
@@ -205,6 +209,7 @@ fn test_render_document_page_break() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -254,6 +259,7 @@ fn test_render_document_with_image() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -298,6 +304,7 @@ fn test_render_document_image_mixed_with_text() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -504,6 +511,7 @@ fn test_render_document_with_system_font_in_ir() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -543,6 +551,7 @@ fn test_render_document_with_multiple_font_families() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -594,6 +603,7 @@ fn test_render_document_with_list() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -656,6 +666,7 @@ fn test_render_document_with_header() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -711,6 +722,7 @@ fn test_render_document_with_page_number_footer() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -769,6 +781,7 @@ fn test_render_document_with_landscape_page() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize {
                 width: 841.9,
@@ -811,6 +824,7 @@ fn test_render_multipage_document_size() {
     for i in 1..=10 {
         pages.push(Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),

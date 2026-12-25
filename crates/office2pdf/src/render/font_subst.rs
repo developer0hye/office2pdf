@@ -2095,11 +2095,8 @@ fn collect_document_font_requests(doc: &Document) -> BTreeSet<FontRequest> {
     for page in &doc.pages {
         match page {
             Page::Flow(page) | Page::FlowContinuous(page) => {
-                if let Some(header) = &page.header {
-                    collect_header_footer_fonts(header, &mut fonts);
-                }
-                if let Some(footer) = &page.footer {
-                    collect_header_footer_fonts(footer, &mut fonts);
+                for story in page.stories() {
+                    collect_header_footer_fonts(story, &mut fonts);
                 }
                 for block in &page.content {
                     collect_block_fonts(block, &mut fonts);
@@ -2183,13 +2180,7 @@ pub(crate) fn document_requests_bundled_selawik(doc: &Document) -> bool {
 pub(crate) fn document_requests_font_families(doc: &Document) -> bool {
     doc.pages.iter().any(|page| match page {
         Page::Flow(page) | Page::FlowContinuous(page) => {
-            page.header
-                .as_ref()
-                .is_some_and(header_footer_requests_font_family)
-                || page
-                    .footer
-                    .as_ref()
-                    .is_some_and(header_footer_requests_font_family)
+            page.stories().any(header_footer_requests_font_family)
                 || page.content.iter().any(block_requests_font_family)
         }
         Page::Fixed(page) => page.elements.iter().any(|element| match &element.kind {

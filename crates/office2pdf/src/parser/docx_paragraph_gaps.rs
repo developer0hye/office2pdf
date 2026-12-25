@@ -17,15 +17,7 @@ pub(super) fn add_up_paragraph_gaps(pages: &mut [Page]) {
             continue;
         };
         add_up_in_blocks(&mut flow.content);
-        for story in [
-            &mut flow.header,
-            &mut flow.footer,
-            &mut flow.first_header,
-            &mut flow.first_footer,
-        ]
-        .into_iter()
-        .flatten()
-        {
+        for story in flow.stories_mut() {
             // The paragraphs on either side of a table are no neighbours.
             let tables: Vec<usize> = story
                 .shapes

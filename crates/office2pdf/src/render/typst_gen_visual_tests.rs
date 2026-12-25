@@ -48,6 +48,7 @@ fn page_anchored_text_box_position_does_not_follow_flow_position() {
             metadata: Metadata::default(),
             pages: vec![Page::Flow(FlowPage {
                 first_header: None,
+                even_pages: None,
                 first_footer: None,
                 header: None,
                 footer: None,
@@ -245,6 +246,7 @@ fn floating_text_box_margin_alignment_tracks_a_different_page_geometry() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: page_size,
             margins,
@@ -374,6 +376,7 @@ fn test_floating_image_square_wrap_codegen() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -438,6 +441,7 @@ fn test_floating_image_top_and_bottom_codegen() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -497,6 +501,7 @@ fn test_floating_image_behind_codegen() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),

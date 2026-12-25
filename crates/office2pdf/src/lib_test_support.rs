@@ -5,6 +5,7 @@ pub(super) fn make_simple_document(text: &str) -> Document {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),

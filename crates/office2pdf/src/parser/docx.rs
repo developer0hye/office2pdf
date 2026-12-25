@@ -46,7 +46,7 @@ use self::media::{
 #[cfg(test)]
 use self::sections::extract_page_size;
 use self::sections::{
-    HeaderFooterAssets, HeaderFooterStyleContext, LinkedFirstStories, SectionHeaderFooterInputs,
+    HeaderFooterAssets, HeaderFooterStyleContext, LinkedStories, SectionHeaderFooterInputs,
     SectionOverrides, body_text_frame, build_flow_page_from_section, build_header_footer_assets,
     fixed_text_frame, top_margin_frame_box,
 };
@@ -555,10 +555,11 @@ impl Parser for DocxParser {
             .unwrap_or_default();
         let mut elements: Vec<TaggedElement> = Vec::new();
         let mut pages: Vec<Page> = Vec::new();
-        // Each section's `first` stories as the next section links to them,
-        // kept apart from `pages` because a section without `w:titlePg` passes
-        // them on without showing them (issue #2224).
-        let mut linked_first_stories = LinkedFirstStories::default();
+        // Each section's headers and footers as the next section links to them,
+        // kept apart from `pages` because a section passes on types it does not
+        // show, such as a `first` one without `w:titlePg` (issue #2224).
+        let mut linked_stories = LinkedStories::default();
+        let even_pages_differ: bool = setting_is_on(data, &[b"settings", b"evenAndOddHeaders"]);
         let mut section_layout_index: usize = 0;
         // The body index at which the frame of the last top-margin frame box
         // opened starts, so the frame's later lines join that box.
@@ -754,19 +755,14 @@ impl Parser for DocxParser {
                     Some(layout) => layout.clone(),
                     None => extract_column_layout_from_section_property(section_prop),
                 };
-                let previous_flow_page = pages.last().and_then(|previous| match previous {
-                    Page::Flow(flow_page) | Page::FlowContinuous(flow_page) => Some(flow_page),
-                    _ => None,
-                });
-                let (flow_page, section_first_stories) = build_flow_page_from_section(
+                let (flow_page, section_stories) = build_flow_page_from_section(
                     section_prop,
                     std::mem::take(&mut elements),
                     ctx.numbering.numberings(),
                     SectionHeaderFooterInputs {
                         assets: &header_footer_assets,
-                        inherited_header: previous_flow_page.and_then(|page| page.header.as_ref()),
-                        inherited_footer: previous_flow_page.and_then(|page| page.footer.as_ref()),
-                        inherited_first: &linked_first_stories,
+                        inherited: &linked_stories,
+                        even_pages_differ,
                     },
                     SectionOverrides {
                         column_layout,
@@ -781,7 +777,7 @@ impl Parser for DocxParser {
                     header_footer_styles,
                     &mut warnings,
                 );
-                linked_first_stories = section_first_stories;
+                linked_stories = section_stories;
                 section_start = idx + 1;
                 pages.push(
                     if section_prop.section_type == Some(docx_rs::SectionType::Continuous) {
@@ -803,19 +799,14 @@ impl Parser for DocxParser {
             Some(layout) => layout.clone(),
             None => extract_column_layout_from_section_property(&docx.document.section_property),
         };
-        let previous_flow_page = pages.last().and_then(|previous| match previous {
-            Page::Flow(flow_page) | Page::FlowContinuous(flow_page) => Some(flow_page),
-            _ => None,
-        });
         let (final_flow_page, _) = build_flow_page_from_section(
             &docx.document.section_property,
             elements,
             ctx.numbering.numberings(),
             SectionHeaderFooterInputs {
                 assets: &header_footer_assets,
-                inherited_header: previous_flow_page.and_then(|page| page.header.as_ref()),
-                inherited_footer: previous_flow_page.and_then(|page| page.footer.as_ref()),
-                inherited_first: &linked_first_stories,
+                inherited: &linked_stories,
+                even_pages_differ,
             },
             SectionOverrides {
                 column_layout: final_column_layout,
