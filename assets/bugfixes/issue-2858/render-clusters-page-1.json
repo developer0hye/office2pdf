@@ -1,0 +1,1351 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 61.8624,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 21.12,
+        "x": 287.76,
+        "y": 266.88
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-3ce8f23af1fb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 16.56,
+        "width": 5.04,
+        "x": 103.68,
+        "y": 132.24
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-b9ac4e914cdd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.6912,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 270.96,
+        "y": 220.56
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-552669692c7c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.136,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 11.04,
+        "x": 289.2,
+        "y": 221.28
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-0e3508321ab5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 6.24,
+        "x": 72.72,
+        "y": 292.56
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-c446c06915c1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1664,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 6.24,
+        "x": 72.72,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-303ae1d4d369",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.92,
+        "x": 298.8,
+        "y": 221.52
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-d0ee924dc6ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.6896,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 6.48,
+        "x": 72.48,
+        "y": 205.2
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-7da062e235e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.632,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 6.48,
+        "x": 72.48,
+        "y": 233.28
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-fe71fa5dcdbf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.9984,
+      "bbox_pt": {
+        "height": 11.28,
+        "width": 6.72,
+        "x": 279.84,
+        "y": 221.52
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-a5cf2b01d343",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.9408,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 134.4,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-057dd9c0c509",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.9408,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 103.68,
+        "y": 244.8
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-f3f282efcc57",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.9408,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 94.56,
+        "y": 244.8
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-27422f732dfa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.9408,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 94.56,
+        "y": 132.24
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-55a28918be34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8256,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 112.56,
+        "y": 391.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-eb1a0607da3b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8256,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 147.36,
+        "y": 343.68
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-810c63d8ccdb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8256,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 169.92,
+        "y": 187.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-7008f2334330",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8256,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 391.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-187f6553a468",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.768,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 332.16
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-8aea806d000d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.768,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 112.56,
+        "y": 332.16
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-c42a21169a09",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.768,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 169.92,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-55cf8950cbfa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.768,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 147.36,
+        "y": 294.48
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-cb6889bfc4df",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.48,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 294.24,
+        "y": 149.76
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-bd292885c504",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 134.4,
+        "y": 187.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-a9a00eb907b1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 103.68,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-7901f0498cfe",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 94.56,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-3efc35b05cbb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 7.92,
+        "x": 94.56,
+        "y": 140.4
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-3aaf571924b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.4432,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 6.72,
+        "x": 310.56,
+        "y": 223.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-317ee2f8f11f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.0976,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 6.24,
+        "x": 79.2,
+        "y": 379.2
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-444b2b27db0c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 6.24,
+        "x": 79.2,
+        "y": 450.48
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-7bbf924269a7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 130.32
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-fb7b80061aee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-0e55f229b441",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 450.72
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-290fd9a45d20",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-9aea26946f3e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-1ecd7b78543c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 186.0
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-11b6577902ac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 138.48
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-ad2c9d72efd3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.0032,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 7.44,
+        "x": 72.0,
+        "y": 379.44
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-50fe8a6afd40",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4848,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 294.0,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-9727d273adab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4848,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 4.56,
+        "x": 276.0,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "An equation glyph, lower than in Word for the same reason."
+      },
+      "id": "p1-98b8e95f662e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 130.32,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-09394e1a46d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 148.08,
+        "y": 205.44
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-38643c577bfa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 130.8,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-c5121e2bba3a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 147.84,
+        "y": 233.52
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-2bdf6cbe6727",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 197.52,
+        "y": 186.0
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-39070bec813a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 130.32,
+        "y": 292.56
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-db6c4ec67167",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 126.48,
+        "y": 233.52
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-55596ea2c1b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 126.48,
+        "y": 205.44
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-9b54c4436ccf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 197.52,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-58b967aae375",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 130.8,
+        "y": 390.0
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-030952309b6d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.2544,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 206.64,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-6ed8b5febcaa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.2544,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 122.88,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-e92ecd61e407",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.2544,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 206.64,
+        "y": 187.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-2e8a9b25ed31",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.2544,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.28,
+        "x": 122.88,
+        "y": 381.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-57b517f5775a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 124.8,
+        "y": 391.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-4e0a0561e026",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 228.0,
+        "y": 187.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-eb7ed9db6b1e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 154.08,
+        "y": 235.44
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-3b40336ffe67",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 86.88,
+        "y": 391.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-a63ddb6b9c63",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 100.32,
+        "y": 343.68
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-0e743157f068",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 99.6,
+        "y": 235.44
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-91376832710d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 100.32,
+        "y": 187.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-9137bd91e9e1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 166.32,
+        "y": 140.4
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-a581e84c101b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 107.52,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-6eb5ae9f69b9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 85.68,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-d5d7519af117",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 184.56,
+        "y": 235.44
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-b5dbd16e0b36",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 149.04,
+        "y": 187.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-70e0cdb8ef46",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 192.0,
+        "y": 343.68
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-03b68d0938bf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 116.64,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-92e60c706a11",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 116.64,
+        "y": 381.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-3844bcf1507d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 124.8,
+        "y": 332.16
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-26d12aed1a31",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 85.68,
+        "y": 381.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-d22afd0169cd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 99.6,
+        "y": 207.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-09d5ea5f0403",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 86.88,
+        "y": 332.16
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-e41a62afdf57",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 166.32,
+        "y": 132.24
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-8097658e1454",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 228.0,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-bbaa6880c013",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 100.32,
+        "y": 294.48
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-7a2c76fc875c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 184.8,
+        "y": 207.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-b5b8af4fa062",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 107.52,
+        "y": 381.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-83f62f7890bd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 149.28,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-9e66f3357c57",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 192.0,
+        "y": 294.48
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-d9e31b00fac2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 154.08,
+        "y": 207.36
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-78f8e950293c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 100.32,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-fa7f01770392",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.1024,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.04,
+        "x": 83.04,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#2859",
+        "kind": "issue",
+        "note": "Letters of the text lines. Each line sits lower than in Word by the blank lines the equations above it add; the line itself is unchanged."
+      },
+      "id": "p1-1d280fa6c4f1",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 83,
+    "duplicate": 0,
+    "total": 83,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
