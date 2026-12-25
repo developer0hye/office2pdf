@@ -3882,8 +3882,9 @@ enum HfLineHeights {
     /// flowed drawn story lays out.
     Natural,
     /// Each line in its [`hf_paragraph_line_box_pt`], empty paragraphs
-    /// included, with Word's paragraph gaps between them, which is what a
-    /// story drawn as Word's line boxes lays out (issue #2062).
+    /// included, with the paragraphs' `w:pBdr` rules and Word's gaps between
+    /// them, which is what a story drawn as Word's line boxes lays out
+    /// (issue #2062).
     Boxed,
     /// Word's own: the paragraph's exact, at-least or proportional
     /// `w:spacing w:line` where it states one, and its `w:before`/`w:after`
@@ -3896,8 +3897,9 @@ enum HfLineHeights {
 /// Reserve each measurable wrapped line plus its paragraph border rules. An
 /// empty paragraph is a line of its paragraph mark in Word's own measure
 /// (`Declared`) and nothing in the flowed drawn story's (`Natural`), which
-/// leaves it out. A horizontal rule's paragraph is a line of its mark in both,
-/// because the flowed story draws it (issue #2251). A story drawn as Word's
+/// leaves it out. A paragraph that holds only a horizontal rule, or stands empty
+/// between `w:pBdr` rules, is a line of its mark in both, because the flowed story
+/// draws it (issues #2251 and #2906). A story drawn as Word's
 /// line boxes (`Boxed`) keeps empty lines, paragraph gaps and proportional
 /// boxes, and [`hf_boxed_story_height_pt`] measures it (issue #2062).
 ///
@@ -3908,8 +3910,7 @@ enum HfLineHeights {
 /// `w:after`/`w:before` pair (12pt after against 6, 12 and 18pt before gave
 /// 12, 12 and 18pt), and the last paragraph's `w:after`. A `w:lineRule="auto"`
 /// multiple of 1.5 or 0.5 scaled each 13.8pt line by it, within Word's 0.24pt
-/// export grid. An empty paragraph with a `w:pBdr` rule retains its existing
-/// behavior.
+/// export grid.
 ///
 /// The tables in the story's flow are left out ([`hf_story_tables_height_pt`]
 /// has them), but the gaps above and below one do not collapse into each other.
@@ -3963,9 +3964,8 @@ fn hf_paragraphs_height_pt(
             total += pending_after_pt.map_or(before_pt, |after_pt| after_pt.max(before_pt));
             pending_after_pt = Some(paragraph.style.space_after.unwrap_or(0.0).max(0.0));
         }
-        // A rule's paragraph is a line of its mark in Word's measure and in
-        // the drawn story alike, which draws it (issue #2251), and so is one
-        // that anchors a drawing (issue #2327).
+        // Such a paragraph is a line of its mark in Word's measure and in the
+        // drawn story alike, which draws it.
         if hf_paragraph_is_mark_line(paragraph) {
             total += hf_empty_paragraph_line_pt(paragraph, default_text, line_heights)?;
             continue;
@@ -3999,7 +3999,7 @@ fn hf_paragraphs_height_pt(
 
 /// Height a header story drawn as Word's line boxes takes, in points, without
 /// the tables in its flow: each paragraph's lines in its
-/// [`hf_paragraph_line_box_pt`] and the gaps
+/// [`hf_paragraph_line_box_pt`], its `w:pBdr` rules and the gaps
 /// [`generate_line_boxed_hf_paragraphs`] draws between them, from the same
 /// helpers so the band and the drawing cannot disagree. `None` where a
 /// paragraph has no box, which such a story never holds.
@@ -4062,17 +4062,20 @@ fn hf_paragraph_is_empty_flow_line(paragraph: &crate::ir::HeaderFooterParagraph)
 /// 12pt Times New Roman mark, have Word start the body 1.25pt apart. An exact
 /// `w:spacing w:line` sets it whatever the face, an at-least one is a floor
 /// under it, and in Word's measure a
-/// proportional one scales it, as they do a line of text.
+/// proportional one scales it, as they do a line of text. The paragraph's
+/// `w:pBdr` rules and their gaps come on top (issue #2906).
 fn hf_empty_paragraph_line_pt(
     paragraph: &crate::ir::HeaderFooterParagraph,
     default_text: Option<&TextStyle>,
     line_heights: HfLineHeights,
 ) -> Option<f64> {
+    let rules_pt: f64 = hf_paragraph_border_extent_pt(paragraph);
     match paragraph.style.line_spacing {
-        Some(crate::ir::LineSpacing::Exact(line_pt)) if line_pt > 0.0 => Some(line_pt),
+        Some(crate::ir::LineSpacing::Exact(line_pt)) if line_pt > 0.0 => Some(line_pt + rules_pt),
         Some(crate::ir::LineSpacing::AtLeast(line_pt)) if line_pt > 0.0 => {
             let mark_run: Run = hf_empty_paragraph_mark_run(paragraph, default_text);
-            Some(text::word_line_advance_pt(&[mark_run]).map_or(line_pt, |line| line.max(line_pt)))
+            let natural_pt: Option<f64> = text::word_line_advance_pt(&[mark_run]);
+            Some(natural_pt.map_or(line_pt, |natural_pt| natural_pt.max(line_pt)) + rules_pt)
         }
         // The flowed story sets a rule's mark line at the face's natural
         // line, so only Word's measure scales it here; a story drawn as
@@ -4084,7 +4087,7 @@ fn hf_empty_paragraph_line_pt(
                 paragraph,
                 default_text,
             )]) {
-                Some(line_pt) => Some(line_pt * factor),
+                Some(line_pt) => Some(line_pt * factor + rules_pt),
                 // Without the face's metrics, the mark's size stands in for its
                 // line, and that fallback already scales it.
                 None => hf_paragraph_height_pt(paragraph, default_text, true),
@@ -4379,7 +4382,7 @@ fn hf_last_flow_paragraph_height_pt(
 /// [`hf_natural_line_pt`] for each further one.
 ///
 /// Shared with [`generate_stacked_hf_paragraphs`], which states it on the
-/// paragraph's block, so the height a ruled story reserves in the band is the
+/// paragraph's block, so the height a stacked story reserves in the band is the
 /// height it actually lays out (issue #1824).
 fn hf_paragraph_lines_height_pt(
     paragraph: &crate::ir::HeaderFooterParagraph,
@@ -4409,8 +4412,8 @@ fn hf_paragraph_height_pt(
     use_default_for_empty: bool,
 ) -> Option<f64> {
     let mut runs: Vec<Run> = hf_paragraph_metric_runs(paragraph);
-    // A paragraph holding only a rule or anchored drawings is measured as the
-    // empty line of its mark it is.
+    // A paragraph that is a line of its mark ([`hf_paragraph_is_mark_line`]) is
+    // measured as the empty line it is.
     let is_empty_flow_paragraph: bool =
         (runs.is_empty() || hf_paragraph_is_mark_line(paragraph)) && use_default_for_empty;
     if runs.is_empty() && use_default_for_empty {
@@ -4786,10 +4789,13 @@ fn hf_paragraph_has_content(paragraph: &crate::ir::HeaderFooterParagraph) -> boo
 
 /// Whether a header or footer paragraph with no runs is still a line of its
 /// paragraph mark: one whose only content is a horizontal rule (issue #2251)
-/// or drawings the story draws at their anchors (issue #2327).
+/// or drawings the story draws at their anchors (issue #2327), or that is empty
+/// between its `w:pBdr` rules (issue #2906).
 fn hf_paragraph_is_mark_line(paragraph: &crate::ir::HeaderFooterParagraph) -> bool {
     paragraph.elements.is_empty()
-        && (paragraph.style.horizontal_rule.is_some() || paragraph.style.holds_anchored_drawing)
+        && (paragraph.style.horizontal_rule.is_some()
+            || paragraph.style.holds_anchored_drawing
+            || paragraph.border.is_some())
 }
 
 /// The horizontal rule a header or footer paragraph holds as its only
@@ -5335,8 +5341,13 @@ enum HfStoryEdge {
 /// paragraph gap, or an empty paragraph (issue #2062), or once it holds an
 /// equation, which brings a line box of its own (issue #2859). Each paragraph
 /// it draws must have a box to give, so a face that does not resolve keeps the
-/// flowed story's estimates. A ruled story keeps its stacked form, which seats
-/// each rule against the paragraph's natural line (issue #1824).
+/// flowed story's estimates. A story with `w:pBdr` rules keeps its stacked form,
+/// which seats each rule against the paragraph's natural line (issue #1824), unless
+/// a ruled paragraph is empty: the rules then stand around the box of its mark's
+/// line (issue #2906).
+///
+/// TODO(#2909): Word draws the rules of adjacent paragraphs with the same borders
+/// once, around all of them.
 ///
 /// A story drawn for its exact lines alone is drawn as it was before the
 /// rest joined. The rest also leave a story flowed where it holds an inline
@@ -5347,7 +5358,11 @@ enum HfStoryEdge {
 /// docxide-pdf lease form's footer, a right-aligned frame over an empty
 /// paragraph, rose a line above Word's when both were stacked.
 fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
-    if hf_story_rules_a_paragraph(hf) || !hf_has_flow_content(hf) {
+    let holds_an_empty_ruled_line: bool = hf
+        .paragraphs
+        .iter()
+        .any(|paragraph| paragraph.border.is_some() && hf_paragraph_is_mark_line(paragraph));
+    if !hf_has_flow_content(hf) || (hf_story_rules_a_paragraph(hf) && !holds_an_empty_ruled_line) {
         return false;
     }
     let drawn: Vec<&crate::ir::HeaderFooterParagraph> = hf
@@ -5385,8 +5400,9 @@ fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
     if holds_a_flow_frame || holds_a_picture {
         return false;
     }
-    drawn.iter().any(|paragraph| {
-        matches!(
+    holds_an_empty_ruled_line
+        || drawn.iter().any(|paragraph| {
+            matches!(
             paragraph.style.line_spacing,
             Some(crate::ir::LineSpacing::Proportional(factor))
                 if factor > 0.0 && (factor - 1.0).abs() > 1e-6
@@ -5395,7 +5411,8 @@ fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
             || paragraph.elements.iter().any(|element| {
                 matches!(element, HFInline::Run(run) if text::run_equation(run).is_some())
             })
-    }) || hf_story_leaves_gaps(hf, edge)
+        })
+        || hf_story_leaves_gaps(hf, edge)
 }
 
 /// Whether a story drawn as Word's line boxes draws this paragraph: whatever
@@ -5415,14 +5432,16 @@ struct HfBoxedSegment<'a> {
 }
 
 impl HfBoxedSegment<'_> {
-    /// The height of the lines and the gaps above them, in points.
+    /// The height of the lines, their paragraphs' `w:pBdr` rules and the gaps
+    /// above them, in points.
     fn lines_height_pt(&self, text_width_pt: f64) -> Option<f64> {
         self.paragraphs
             .iter()
             .try_fold(0.0, |total, (gap_pt, paragraph)| {
                 let (ascent_pt, descent_pt) = hf_paragraph_line_box_pt(paragraph)?;
                 let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
-                Some(total + gap_pt + line_count as f64 * (ascent_pt + descent_pt))
+                let lines_pt: f64 = line_count as f64 * (ascent_pt + descent_pt);
+                Some(total + gap_pt + lines_pt + hf_paragraph_border_extent_pt(paragraph))
             })
     }
 }
@@ -5705,9 +5724,9 @@ fn header_band_shift_pt(hf: &HeaderFooter) -> Option<f64> {
 /// and shapes as digits, so it folds in as a synthetic run: a header whose first
 /// paragraph is nothing but a page number still has an ascent to seat, and
 /// without this the decision would leak onto the second paragraph (issue #629).
-/// Positioned tabs contribute no glyphs. A paragraph whose only content is a
-/// horizontal rule or anchored drawings is a line of its paragraph mark, so it
-/// measures as an empty run in the mark's style (issues #2251 and #2327).
+/// Positioned tabs contribute no glyphs. A paragraph that is a line of its
+/// paragraph mark ([`hf_paragraph_is_mark_line`]) measures as an empty run in the
+/// mark's style.
 fn hf_paragraph_metric_runs(paragraph: &crate::ir::HeaderFooterParagraph) -> Vec<Run> {
     if hf_paragraph_is_mark_line(paragraph) {
         return vec![Run {
@@ -6786,12 +6805,13 @@ fn generate_hf_paragraph(
     // 0.2002em for Malgun Gothic (OS/2 410/2048) against the 0.4412em its line
     // box carries — which left a Korean header's rule 1.98pt high, 51.30pt
     // against Word's 53.28pt (issue #737). Only a story that stacks rules pins
-    // it; the rest keep Typst's baseline bottom edge.
-    let metric_runs: Vec<Run> = hf_paragraph_metric_runs(paragraph);
-    let bottom_edge_em: Option<f64> = stacks_rules
-        .then(|| text::word_line_box_descent_em(&metric_runs))
-        .flatten();
-    if stacks_rules {
+    // it; the rest keep Typst's baseline bottom edge, or the edges of Word's
+    // line box where the story is drawn as those.
+    if stacks_rules && ctx.hf_lines_are_word_boxes {
+        out.push('[');
+    } else if stacks_rules {
+        let bottom_edge_em: Option<f64> =
+            text::word_line_box_descent_em(&hf_paragraph_metric_runs(paragraph));
         let bottom_edge: String = bottom_edge_em
             .map(|descent_em| format!("-{}em", format_f64(descent_em)))
             .unwrap_or_else(|| "\"descender\"".to_string());
