@@ -394,27 +394,13 @@ pub(super) fn expand(data: &[u8]) -> Result<(Cow<'_, [u8]>, Vec<ConvertWarning>)
         return Ok((Cow::Borrowed(data), warnings));
     }
     let document = suppress_opening_auto_spacing(&writer.into_inner())?;
-    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
-    for index in 0..archive.len() {
-        let entry = archive.by_index(index).map_err(crate::parser::parse_err)?;
-        let entry_name = entry.name().map_err(crate::parser::parse_err)?.into_owned();
-        if entry_name == "word/document.xml" {
-            zip.start_file(
-                entry_name,
-                zip::write::SimpleFileOptions::default().compression_method(entry.compression()),
-            )
-            .map_err(crate::parser::parse_err)?;
-            zip.write_all(&document).map_err(crate::parser::parse_err)?;
-        } else {
-            zip.raw_copy_file(entry).map_err(crate::parser::parse_err)?;
-        }
-    }
+    let expanded: Vec<u8> = super::replace_zip_parts(
+        &mut archive,
+        &HashMap::from([("word/document.xml".to_string(), document)]),
+    )?;
     tracing::debug!(
         skipped_imports = warnings.len(),
         "Expanded DOCX imported content"
     );
-    Ok((
-        Cow::Owned(zip.finish().map_err(crate::parser::parse_err)?.into_inner()),
-        warnings,
-    ))
+    Ok((Cow::Owned(expanded), warnings))
 }

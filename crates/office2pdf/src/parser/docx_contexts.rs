@@ -12,8 +12,6 @@ mod docx_context_shape;
 mod drawing;
 #[path = "docx_context_fields.rs"]
 mod fields;
-#[path = "docx_context_math.rs"]
-mod math;
 #[path = "docx_context_notes.rs"]
 mod notes;
 #[path = "docx_context_page_borders.rs"]
@@ -53,7 +51,6 @@ pub(super) use fields::{
     FieldContent, FieldContext, PageFieldScan, seq_identifier, toc_caption_identifier,
     toc_heading_depth,
 };
-pub(super) use math::{MathContext, build_math_context_from_xml};
 pub(super) use notes::{
     NoteContent, NoteContext, build_note_context_from_xml, is_note_reference_run, read_zip_text,
 };

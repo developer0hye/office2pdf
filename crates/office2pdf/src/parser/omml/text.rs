@@ -3,6 +3,8 @@
 //! Handles mapping of Unicode characters, splitting multi-letter sequences,
 //! and recognizing known math function names.
 
+use typst::utils::default_math_class;
+
 use super::unicode::unicode_to_typst;
 
 /// Map Unicode characters in math text to Typst math identifiers.
@@ -149,7 +151,9 @@ fn flush_spaces(result: &mut String, spaces: &mut String, last_was_name: &mut bo
 /// `<m:t>` holds characters, never markup, but Typst math reads ASCII
 /// punctuation as syntax: `/` makes a fraction, `#` starts code, `,` ends an
 /// argument, and `<=` is one sign. The root signs take what follows them under
-/// the root. An escaped character is set like a plain one (issue #2858).
+/// the root, and a bracket, `⌈` and `⟨` included, opens or closes a group, so
+/// one without its partner breaks what stands around it. An escaped character
+/// is set like a plain one (issue #2858).
 ///
 /// The rest of ASCII punctuation is safe as it is. `-`, `*`, `'` and `~` have to
 /// stay plain: Typst sets them as the minus, asterisk, prime and tilde signs,
@@ -157,6 +161,10 @@ fn flush_spaces(result: &mut String, spaces: &mut String, last_was_name: &mut bo
 /// row of primes, every longer sign they or `=` are part of has a character that is
 /// escaped here.
 fn is_typst_syntax(ch: char) -> bool {
+    let class = default_math_class(ch);
+    if class == default_math_class('(') || class == default_math_class(')') {
+        return true;
+    }
     matches!(
         ch,
         '\\' | '#'
@@ -174,12 +182,6 @@ fn is_typst_syntax(ch: char) -> bool {
             | '<'
             | '>'
             | '|'
-            | '('
-            | ')'
-            | '['
-            | ']'
-            | '{'
-            | '}'
             | '√'
             | '∛'
             | '∜'

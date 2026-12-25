@@ -6,6 +6,7 @@ pub(crate) mod cond_fmt;
 pub mod docx;
 mod docx_alt_chunk;
 mod docx_html_import;
+mod docx_math;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;
 #[path = "pptx_emf.rs"]
@@ -21,7 +22,8 @@ pub mod xlsx;
 pub(crate) mod xlsx_formula;
 pub(crate) mod xml_util;
 
-use std::io::Cursor;
+use std::collections::HashMap;
+use std::io::{Cursor, Write};
 
 use zip::ZipArchive;
 
@@ -48,6 +50,27 @@ pub(crate) fn open_zip(data: &[u8]) -> Result<ZipArchive<Cursor<&[u8]>>, Convert
     let cursor: Cursor<&[u8]> = Cursor::new(data);
     ZipArchive::new(cursor)
         .map_err(|error| parse_err(format!("Failed to open ZIP archive: {error}")))
+}
+
+/// The package `archive` with the parts named in `parts` replaced.
+pub(crate) fn replace_zip_parts(
+    archive: &mut ZipArchive<Cursor<&[u8]>>,
+    parts: &HashMap<String, Vec<u8>>,
+) -> Result<Vec<u8>, ConvertError> {
+    let mut writer = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for index in 0..archive.len() {
+        let entry = archive.by_index(index).map_err(parse_err)?;
+        let name: String = entry.name().map_err(parse_err)?.into_owned();
+        if let Some(part) = parts.get(&name) {
+            let options =
+                zip::write::SimpleFileOptions::default().compression_method(entry.compression());
+            writer.start_file(name, options).map_err(parse_err)?;
+            writer.write_all(part).map_err(parse_err)?;
+        } else {
+            writer.raw_copy_file(entry).map_err(parse_err)?;
+        }
+    }
+    Ok(writer.finish().map_err(parse_err)?.into_inner())
 }
 
 /// Convenience constructor for `ConvertError::Parse`.
