@@ -2,10 +2,11 @@
 //!
 //! Several paragraph properties reach the IR through a scan of the raw
 //! `document.xml` rather than through docx-rs: `w:shd`, `w:wordWrap`
-//! (issue #1041), `w:bidi`, `w:contextualSpacing` (issue #1684), and the
-//! paragraph mark's own revision state (issue #1710). Each scan records one
-//! entry per paragraph and hands them out through a cursor the converter
-//! advances once per `w:p`, so the two sequences have to agree.
+//! (issue #1041), `w:bidi`, `w:contextualSpacing` (issue #1684),
+//! `w:pageBreakBefore` (issue #2903), and the paragraph mark's own revision
+//! state (issue #1710). Each scan records one entry per paragraph and hands
+//! them out through a cursor the converter advances once per `w:p`, so the two
+//! sequences have to agree.
 //!
 //! `document.xml` holds `w:p` elements the converter never reaches. docx-rs
 //! reads and discards `mc:Fallback`, which is where Word puts the VML copy of
