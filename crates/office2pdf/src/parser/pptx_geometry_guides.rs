@@ -124,7 +124,7 @@ fn divided_builtin(name: &str, width: f64, height: f64, short_side: f64) -> Opti
         .into_iter()
         .find_map(|(prefix, side)| name.strip_prefix(prefix).map(|rest| (side, rest)))?;
     let divisor: f64 = rest.parse::<f64>().ok()?;
-    (divisor != 0.0).then(|| side / divisor)
+    (divisor != 0.0).then_some(side / divisor)
 }
 
 /// `cd2`, `cd4`, `3cd4`, `7cd8` — that many of a circle divided that many
@@ -136,7 +136,7 @@ fn angle_constant(name: &str) -> Option<f64> {
         None => return None,
     };
     let divisor: f64 = rest.strip_prefix("cd")?.parse::<f64>().ok()?;
-    (divisor != 0.0).then(|| numerator * ANGLE_UNITS_PER_TURN / divisor)
+    (divisor != 0.0).then_some(numerator * ANGLE_UNITS_PER_TURN / divisor)
 }
 
 /// Apply one formula operator to its operands, or `None` when the operator is

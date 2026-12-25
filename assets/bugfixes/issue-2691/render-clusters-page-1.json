@@ -1,0 +1,338 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 58.6944,
+      "bbox_pt": {
+        "height": 25.92,
+        "width": 217.92,
+        "x": 302.88,
+        "y": 170.88
+      },
+      "disposition": {
+        "class": "shape-edge-antialiasing",
+        "kind": "accepted-rendering",
+        "note": "One-pixel hairline at 300 DPI along the left and top edge of box 10; both PDFs state a 2pt line centred on the same rectangle at (304, 172)."
+      },
+      "id": "p1-f8ad0d60674c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.6544,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 311.28,
+        "y": 107.52
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-aafa1e9226de",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.424,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 6.24,
+        "x": 311.28,
+        "y": 681.36
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-feb1f3fe17d4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 311.28,
+        "y": 141.36
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-87c3b4c76554",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.5808,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.76,
+        "x": 311.28,
+        "y": 715.44
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-26b46f142692",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.12,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 6.24,
+        "x": 316.8,
+        "y": 749.52
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-a1b88b63b122",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.0048,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 316.8,
+        "y": 175.44
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-1a0788934270",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 79.44,
+        "y": 107.52
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-0751a37b4880",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.7376,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.76,
+        "x": 79.44,
+        "y": 681.36
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-775109126a60",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.24,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 79.2,
+        "y": 175.44
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-08a7eea2cd15",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.24,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 79.2,
+        "y": 749.52
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-5915b139e0dd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.8944,
+      "bbox_pt": {
+        "height": 9.36,
+        "width": 5.28,
+        "x": 311.28,
+        "y": 39.36
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-64a91973ebba",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 316.8,
+        "y": 783.36
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-a021a8022baa",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 311.28,
+        "y": 613.44
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-de67774dcd92",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.2032,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 6.0,
+        "x": 311.04,
+        "y": 73.44
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-838a848db42b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2032,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 6.0,
+        "x": 311.04,
+        "y": 647.52
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-ad0f8aa68d0f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 316.8,
+        "y": 209.52
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-0ff76f0535ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.04,
+        "x": 79.68,
+        "y": 715.44
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-4016cb69b692",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.1344,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.04,
+        "x": 79.68,
+        "y": 141.36
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box numbers sit 2.1 to 3.3pt above Word's; the boxes themselves coincide."
+      },
+      "id": "p1-492fb14b4d6f",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [
+    {
+      "bbox_pt": {
+        "height": 16.0,
+        "width": 345.0,
+        "x": 70.0,
+        "y": 378.0
+      },
+      "class": "glyph-edge-rasterization",
+      "note": "The body sentence differs only along glyph edges."
+    }
+  ],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 19,
+    "duplicate": 0,
+    "total": 19,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
