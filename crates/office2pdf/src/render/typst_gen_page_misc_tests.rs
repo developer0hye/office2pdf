@@ -9007,3 +9007,88 @@ fn drawn_footer_lines_stack_words_boxes_gaps_and_empty_lines_up_from_the_anchor(
         assert_probe_baselines(name, &got, &word, carries_before);
     }
 }
+
+/// Word for Mac 16.118 export of twelve header and twelve footer text boxes.
+/// Boxes 1 to 5 and 11 paint nothing; the others paint what they state, or
+/// what their `<wps:style>` references where they state nothing (issues #2691
+/// and #2426). An unpainted box used to reach Typst as a bare `rect`, which
+/// strokes itself in black.
+#[test]
+fn header_and_footer_boxes_paint_only_what_word_paints() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2691-header-footer-box-paint.docx");
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let Page::Flow(page) = &document.pages[0] else {
+        panic!("a flow page");
+    };
+    let accent = Color::new(0x4F, 0x81, 0xBD);
+    let red = Color::new(0xFF, 0, 0);
+    let expected = [
+        (None, None, Some((2.0, accent))),
+        (None, None, Some((1.0, accent))),
+        (None, None, Some((1.0, red))),
+        (Some(Color::new(0xFF, 0xFF, 0)), None, None),
+        (
+            Some(Color::new(0xB9, 0xCD, 0xE5)),
+            None,
+            Some((2.0, accent)),
+        ),
+        (Some(red), Some(0.5), None),
+    ];
+    for story in [&page.header, &page.footer] {
+        let painted: Vec<_> = story
+            .as_ref()
+            .expect("a story")
+            .shapes
+            .iter()
+            .map(|element| match &element.content {
+                crate::ir::HeaderFooterShapeContent::Shape(shape) => (
+                    shape.fill,
+                    shape.opacity,
+                    shape.stroke.as_ref().map(|line| (line.width, line.color)),
+                ),
+                other => panic!("only shapes are anchored: {other:?}"),
+            })
+            .collect();
+        assert_eq!(painted, expected);
+    }
+}
+
+/// Word for Mac 16.118 paints both stories before the body, a `behindDoc="0"`
+/// box and its text included, so neither a filled box's own text nor the body
+/// text it crosses is hidden (issue #2691).
+#[test]
+fn a_filled_header_box_in_front_of_the_text_hides_no_text() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2691-header-footer-box-paint.docx");
+    let (mut document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let Page::Flow(page) = &mut document.pages[0] else {
+        panic!("a flow page");
+    };
+    for story in [&mut page.header, &mut page.footer] {
+        for shape in &mut story.as_mut().expect("a story").shapes {
+            shape.behind_text = false;
+        }
+    }
+    let source = generate_typst(&document)
+        .expect("the source generates")
+        .source;
+    let background = source.find("background: ").expect("a background layer");
+    let last_fill = source.rfind("rgb(255, 255, 0").expect("the yellow boxes");
+    let first_label = source.find("[1]").expect("the first box's text");
+    assert!(!source.contains("foreground: "), "{source}");
+    assert!(
+        background < last_fill && last_fill < first_label,
+        "{source}"
+    );
+}
