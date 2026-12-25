@@ -12,8 +12,8 @@ pub struct HeaderFooter {
     /// box. `None` for flow-page stories and sheets whose story is not scaled.
     pub sheet_print_scale: Option<f64>,
     /// Drawing shapes, tables and anchored pictures placed in the page
-    /// overlay. Shapes may be page-relative or anchored to a header/footer
-    /// paragraph; a decorative header banner carries no text (issue #961). A table with
+    /// overlay. Shapes may be relative to the page, its margins or a
+    /// header/footer paragraph; a decorative header banner carries no text (issue #961). A table with
     /// [`HeaderFooterShape::flows_in_story`] is drawn there too, but counts
     /// toward the story's height (issue #2250).
     pub shapes: Vec<HeaderFooterShape>,
@@ -26,9 +26,6 @@ pub struct HeaderFooter {
 pub struct HeaderFooterShape {
     pub content: HeaderFooterShapeContent,
     pub frame: HeaderFooterFrame,
-    /// Header/footer paragraph a text-flow-relative drawing is anchored to.
-    /// Page-relative drawings and floating tables leave this unset.
-    pub anchor_paragraph_index: Option<usize>,
     /// On-page size in points. Drawing shapes use `wp:extent`; pictures
     /// their image's size; tables converted column widths and declared row
     /// heights.
@@ -90,7 +87,8 @@ pub struct HeaderFooterParagraph {
     pub sheet_section_is_rich: bool,
 }
 
-/// Page- or margin-relative positioning for a header/footer paragraph frame.
+/// Where a header/footer paragraph frame or overlay element is positioned,
+/// relative to the page, its margins or a story paragraph.
 #[derive(Debug, Clone, PartialEq)]
 pub struct HeaderFooterFrame {
     pub x: Option<f64>,
@@ -105,15 +103,16 @@ pub struct HeaderFooterFrame {
     /// (issue #847).
     pub horizontal_align: Option<FrameAlign>,
     pub vertical_align: Option<FrameAlign>,
-    /// The text box's own left/top padding in points, applied *after* the
+    /// The text box's own left/right/top padding in points, applied *after* the
     /// alignment above resolves — the alignment pins the box, the padding sits
     /// inside it. Zero for a `w:framePr` frame, which has no padding of its
     /// own (issue #847).
     pub inset_left: f64,
+    pub inset_right: f64,
     pub inset_top: f64,
     /// When the shape seats its text at its own bottom edge (`<a:bodyPr
     /// anchor="b">`), the gap between that edge and the reference frame's
-    /// bottom — so the block is placed upward from the page rather than
+    /// bottom — so the block is placed upward from that bottom rather than
     /// downward from the box's top, which is the only way its height enters
     /// the position (issue #847).
     pub bottom_offset: Option<f64>,
@@ -122,6 +121,12 @@ pub struct HeaderFooterFrame {
     /// which the same element's `horzOverflow="overflow"` then permits
     /// (issue #967). True for everything else, including a `w:framePr` frame.
     pub wraps_text: bool,
+    /// The story paragraph whose run holds the drawing this frame places,
+    /// which a [`FrameAnchor::Text`] position is measured from. Word lays such
+    /// a drawing out beside the story, so its text never takes one of the
+    /// story's lines (issue #2852). `None` for a `w:framePr` frame, which is a
+    /// story paragraph itself, and for a table or a picture.
+    pub anchor_paragraph_index: Option<usize>,
 }
 
 /// Which edge of the reference frame a `<wp:align>` pins a shape to.
@@ -135,9 +140,36 @@ pub enum FrameAlign {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum FrameAnchor {
     Page,
+    /// The area between the page's margins.
     Margin,
+    /// The page margin before that area: `leftMargin` or `topMargin`.
+    LeadingMargin,
+    /// The page margin after it: `rightMargin` or `bottomMargin`.
+    TrailingMargin,
     #[default]
     Text,
+}
+
+impl FrameAnchor {
+    /// Where on the page this reference starts along one axis and how long it
+    /// is, in points. [`Self::Text`] takes the area between the margins; a
+    /// caller that knows its column or paragraph measures from that instead.
+    pub(crate) fn page_span(
+        self,
+        page_extent: f64,
+        leading_margin: f64,
+        trailing_margin: f64,
+    ) -> (f64, f64) {
+        match self {
+            Self::Page => (0.0, page_extent),
+            Self::Margin | Self::Text => (
+                leading_margin,
+                (page_extent - leading_margin - trailing_margin).max(0.0),
+            ),
+            Self::LeadingMargin => (0.0, leading_margin),
+            Self::TrailingMargin => (page_extent - trailing_margin, trailing_margin),
+        }
+    }
 }
 
 /// A position-relative tab (`w:ptab`) inside header/footer content.

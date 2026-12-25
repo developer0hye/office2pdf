@@ -3168,9 +3168,9 @@ fn round_to_hundredths(value_pt: f64) -> f64 {
 /// 8pt there, which is why an unreserved band printed a whole `w:after` low
 /// (issue #1195).
 ///
-/// The paragraph asked is the last one the story actually draws: a
-/// page-anchored frame is positioned against the page rather than laid out
-/// above the anchor, so its gap is not what sits there, and a trailing empty
+/// The paragraph asked is the last one the story actually draws: a placed
+/// frame (see `is_placed_frame`) is drawn on the page layer rather than laid
+/// out above the anchor, so its gap is not what sits there, and a trailing empty
 /// paragraph is drawn only where the story is drawn as Word's line boxes
 /// (issue #2062). A story stating no gap at all — every format but DOCX —
 /// reserves nothing and keeps the band it had.
@@ -3736,9 +3736,11 @@ fn hf_content_height_pt(
     // `w:before` collapses against.
     let mut pending_after_pt: Option<f64> = None;
     for paragraph in &hf.paragraphs {
-        if include_empty_flow_paragraphs
-            && paragraph.frame.as_ref().is_some_and(is_page_anchored_frame)
-        {
+        // Word gives a drawing's text no line in the story (issue #2852).
+        if paragraph.frame.as_ref().is_some_and(|frame| {
+            frame.anchor_paragraph_index.is_some()
+                || (include_empty_flow_paragraphs && is_placed_frame(frame))
+        }) {
             continue;
         }
         if let HfLineHeights::Declared = line_heights {
@@ -4023,7 +4025,7 @@ fn hf_last_flow_paragraph_height_pt(
         .paragraphs
         .iter()
         .rev()
-        .filter(|paragraph| !paragraph.frame.as_ref().is_some_and(is_page_anchored_frame))
+        .filter(|paragraph| !paragraph.frame.as_ref().is_some_and(is_placed_frame))
         .find_map(|paragraph| hf_paragraph_height_pt(paragraph, default_text, true))
 }
 
@@ -4386,27 +4388,13 @@ fn aligned_offset(
     }
 }
 
-/// Resolve the page-space x origin of an anchored header/footer text column.
-///
-/// An explicit `posOffset` is already a concrete coordinate and is left exact.
-/// A page-left `<wp:align>` WPS box takes Writer's measured inner text-origin
-/// seat in addition to its declared inset; keeping this correction here rather
-/// than changing the inset preserves the box's parsed natural width.
-fn page_anchored_hf_text_origin_x(frame: &HeaderFooterFrame, page_width: f64) -> f64 {
-    let aligned_x: f64 = frame
-        .x
-        .unwrap_or_else(|| aligned_offset(frame.horizontal_align, page_width, frame.width));
-    let writer_seat: f64 =
-        if frame.x.is_none() && frame.horizontal_align == Some(crate::ir::FrameAlign::Start) {
-            WRITER_PAGE_LEFT_TEXT_ORIGIN_SEAT_PT
-        } else {
-            0.0
-        };
-    aligned_x + frame.inset_left + writer_seat
-}
-
-fn is_page_anchored_frame(frame: &HeaderFooterFrame) -> bool {
-    frame.horizontal_anchor == FrameAnchor::Page && frame.vertical_anchor == FrameAnchor::Page
+/// Whether the page layer draws this frame, so that it is not in the story's
+/// flow: a drawing's text box wherever it is anchored, and a `w:framePr` frame
+/// that both axes place on the page.
+fn is_placed_frame(frame: &HeaderFooterFrame) -> bool {
+    frame.anchor_paragraph_index.is_some()
+        || (frame.horizontal_anchor == FrameAnchor::Page
+            && frame.vertical_anchor == FrameAnchor::Page)
 }
 
 fn hf_has_flow_content(header_footer: &HeaderFooter) -> bool {
@@ -4447,12 +4435,12 @@ fn hf_paragraph_has_flow_content(paragraph: &crate::ir::HeaderFooterParagraph) -
         && paragraph
             .frame
             .as_ref()
-            .is_none_or(|frame| !is_page_anchored_frame(frame))
+            .is_none_or(|frame| !is_placed_frame(frame))
 }
 
-/// The page background's markup for both stories: their page-anchored elements,
-/// `behindDoc="1"` ones first, then their framed paragraphs, which include the
-/// text of those elements' boxes.
+/// The page background's markup for both stories: their overlay elements,
+/// `behindDoc="1"` ones first, then the paragraphs of their placed frames, which
+/// include the text of those elements' boxes.
 ///
 /// Empty when neither story draws anything there, which is the caller's signal
 /// to leave the layer off the `#set page` entirely.
@@ -4484,17 +4472,16 @@ fn page_anchored_layer_markup(
                 )?;
             }
         }
-        for (hf, _) in &stories {
-            generate_page_anchored_hf_frames(&mut markup, hf, size, page.margins.right, ctx);
+        for (hf, is_footer) in &stories {
+            generate_placed_hf_frames(&mut markup, hf, page, size, *is_footer, ctx);
         }
         Ok(markup)
     })
 }
 
-/// Place header/footer elements in the page overlay. Paragraph-relative
-/// drawing shapes use their anchor paragraph's position; page-relative shapes
-/// use their stored extent, tables use converted dimensions and frame anchors,
-/// and pictures sit at their resolved frame position.
+/// Place header/footer elements in the page overlay. Drawing shapes sit where
+/// [`hf_frame_placement`] resolves their frame, tables use converted dimensions
+/// and frame anchors, and pictures sit at their resolved frame position.
 fn generate_page_anchored_hf_elements(
     out: &mut String,
     hf: &HeaderFooter,
@@ -4510,32 +4497,16 @@ fn generate_page_anchored_hf_elements(
                 if element.behind_text != behind_text {
                     continue;
                 }
-                if element.anchor_paragraph_index.is_some() {
-                    let Some((x, y)) = page_relative_hf_paragraph_shape_position(
-                        hf, element, page, page_size, is_footer,
-                    ) else {
-                        continue;
-                    };
-                    generate_page_anchored_hf_shape(out, element, shape, x, y, ctx);
+                let Some(HfFramePlacement { x, y, .. }) = hf_frame_placement(
+                    hf,
+                    &element.frame,
+                    (element.width, element.height),
+                    page,
+                    page_size,
+                    is_footer,
+                ) else {
                     continue;
-                }
-                if !is_page_anchored_frame(&element.frame) {
-                    continue;
-                }
-                let x: f64 = element.frame.x.unwrap_or_else(|| {
-                    aligned_offset(
-                        element.frame.horizontal_align,
-                        page_size.width,
-                        Some(element.width),
-                    )
-                });
-                let y: f64 = element.frame.y.unwrap_or_else(|| {
-                    aligned_offset(
-                        element.frame.vertical_align,
-                        page_size.height,
-                        Some(element.height),
-                    )
-                });
+                };
                 // A box keeps transforms centred on the shape's own extent,
                 // including artwork that hangs past the page edge.
                 generate_page_anchored_hf_shape(out, element, shape, x, y, ctx);
@@ -4586,13 +4557,10 @@ fn page_relative_hf_table_x(
     page_size: &PageSize,
 ) -> f64 {
     let frame: &HeaderFooterFrame = &element.frame;
-    let (origin, available): (f64, f64) = match frame.horizontal_anchor {
-        FrameAnchor::Page => (0.0, page_size.width),
-        FrameAnchor::Margin | FrameAnchor::Text => (
-            page.margins.left,
-            (page_size.width - page.margins.left - page.margins.right).max(0.0),
-        ),
-    };
+    let (origin, available): (f64, f64) =
+        frame
+            .horizontal_anchor
+            .page_span(page_size.width, page.margins.left, page.margins.right);
     origin
         + frame.x.unwrap_or_else(|| {
             aligned_offset(
@@ -4611,13 +4579,10 @@ fn page_relative_hf_table_y(
     is_footer: bool,
 ) -> f64 {
     let frame: &HeaderFooterFrame = &element.frame;
-    let (origin, available): (f64, f64) = match frame.vertical_anchor {
-        FrameAnchor::Page => (0.0, page_size.height),
-        FrameAnchor::Margin | FrameAnchor::Text => (
-            page.margins.top,
-            (page_size.height - page.margins.top - page.margins.bottom).max(0.0),
-        ),
-    };
+    let (origin, available): (f64, f64) =
+        frame
+            .vertical_anchor
+            .page_span(page_size.height, page.margins.top, page.margins.bottom);
     if let Some(offset) = frame.y {
         return origin + offset;
     }
@@ -4626,10 +4591,8 @@ fn page_relative_hf_table_y(
     }
     match frame.vertical_anchor {
         FrameAnchor::Page => 0.0,
-        FrameAnchor::Margin | FrameAnchor::Text if is_footer => {
-            page_size.height - hf.distance_from_edge.unwrap_or(0.0) - element.height
-        }
-        FrameAnchor::Margin | FrameAnchor::Text => hf.distance_from_edge.unwrap_or(0.0),
+        _ if is_footer => page_size.height - hf.distance_from_edge.unwrap_or(0.0) - element.height,
+        _ => hf.distance_from_edge.unwrap_or(0.0),
     }
 }
 
@@ -4733,64 +4696,86 @@ fn generate_page_anchored_hf_shape(
     out.push_str("]]\n");
 }
 
-fn page_relative_hf_paragraph_shape_position(
+/// Where a header or footer drawing's box sits on the page, in points.
+struct HfFramePlacement {
+    x: f64,
+    y: f64,
+    /// The bottom of the span the box's vertical position is measured in.
+    reference_bottom: f64,
+}
+
+/// Resolve the position `frame` states for a box of the given size. `None`
+/// when it is measured from a paragraph the story does not hold.
+///
+/// Word for Mac 16.118 measures `<wp:align>` and `<wp:posOffset>` alike inside
+/// the span `relativeFrom` names; a header paragraph's span starts at its own
+/// top (issue #2852).
+fn hf_frame_placement(
     hf: &HeaderFooter,
-    element: &crate::ir::HeaderFooterShape,
+    frame: &HeaderFooterFrame,
+    (width, height): (f64, f64),
     page: &FlowPage,
     page_size: &PageSize,
     is_footer: bool,
-) -> Option<(f64, f64)> {
-    let anchor_paragraph_index: usize = element.anchor_paragraph_index?;
-    let frame: &HeaderFooterFrame = &element.frame;
-    let horizontal_available: f64 =
-        (page_size.width - page.margins.left - page.margins.right).max(0.0);
-    let horizontal_origin: f64 = match frame.horizontal_anchor {
-        FrameAnchor::Page => 0.0,
-        FrameAnchor::Margin | FrameAnchor::Text => page.margins.left,
+) -> Option<HfFramePlacement> {
+    let margins: &Margins = &page.margins;
+    let (left, available_width) =
+        frame
+            .horizontal_anchor
+            .page_span(page_size.width, margins.left, margins.right);
+    let (top, available_height) = match frame.vertical_anchor {
+        FrameAnchor::Text => {
+            hf_story_paragraph_span_pt(hf, frame.anchor_paragraph_index?, page_size, is_footer)?
+        }
+        anchor => anchor.page_span(page_size.height, margins.top, margins.bottom),
     };
-    let x: f64 = horizontal_origin
+    let x: f64 = left
         + frame.x.unwrap_or_else(|| {
-            aligned_offset(
-                frame.horizontal_align,
-                match frame.horizontal_anchor {
-                    FrameAnchor::Page => page_size.width,
-                    FrameAnchor::Margin | FrameAnchor::Text => horizontal_available,
-                },
-                frame.width.or(Some(element.width)),
-            )
+            aligned_offset(frame.horizontal_align, available_width, Some(width))
         });
+    let y: f64 = top
+        + frame.y.unwrap_or_else(|| {
+            aligned_offset(frame.vertical_align, available_height, Some(height))
+        });
+    Some(HfFramePlacement {
+        x,
+        y,
+        reference_bottom: top + available_height,
+    })
+}
 
+/// Where a story's paragraph starts on the page and how tall it is, in points.
+fn hf_story_paragraph_span_pt(
+    hf: &HeaderFooter,
+    paragraph_index: usize,
+    page_size: &PageSize,
+    is_footer: bool,
+) -> Option<(f64, f64)> {
     let mut story_height: f64 = 0.0;
     let mut preceding_height: f64 = 0.0;
-    for (paragraph_index, paragraph) in hf.paragraphs.iter().enumerate() {
-        if paragraph.frame.as_ref().is_some_and(is_page_anchored_frame) {
+    for (index, paragraph) in hf.paragraphs.iter().enumerate() {
+        if paragraph.frame.as_ref().is_some_and(is_placed_frame) {
             continue;
         }
         let paragraph_height: f64 = hf_paragraph_story_height_pt(paragraph);
         let paragraph_before: f64 = paragraph.style.space_before.unwrap_or(0.0).max(0.0);
         let paragraph_after: f64 = paragraph.style.space_after.unwrap_or(0.0).max(0.0);
         story_height += paragraph_before + paragraph_height + paragraph_after;
-        if paragraph_index < anchor_paragraph_index {
+        if index < paragraph_index {
             preceding_height += paragraph_before + paragraph_height + paragraph_after;
         }
     }
-    let paragraph: &crate::ir::HeaderFooterParagraph = hf.paragraphs.get(anchor_paragraph_index)?;
-    let paragraph_height: f64 = hf_paragraph_story_height_pt(paragraph);
-    let vertical_available: f64 = paragraph_height;
-    let vertical_offset: f64 = frame.y.unwrap_or_else(|| {
-        aligned_offset(
-            frame.vertical_align,
-            vertical_available,
-            frame.height.or(Some(element.height)),
-        )
-    });
-    let story_origin_y: f64 = if is_footer {
-        page_size.height - hf.distance_from_edge.unwrap_or(0.0) - story_height
+    let paragraph: &crate::ir::HeaderFooterParagraph = hf.paragraphs.get(paragraph_index)?;
+    let distance_from_edge: f64 = hf.distance_from_edge.unwrap_or(0.0);
+    let story_top: f64 = if is_footer {
+        page_size.height - distance_from_edge - story_height
     } else {
-        hf.distance_from_edge.unwrap_or(0.0)
+        distance_from_edge
     };
-    let y: f64 = story_origin_y + preceding_height + vertical_offset;
-    Some((x, y))
+    Some((
+        story_top + preceding_height,
+        hf_paragraph_story_height_pt(paragraph),
+    ))
 }
 
 fn hf_paragraph_story_height_pt(paragraph: &crate::ir::HeaderFooterParagraph) -> f64 {
@@ -4912,7 +4897,7 @@ fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
         paragraph
             .frame
             .as_ref()
-            .is_some_and(|frame| !is_page_anchored_frame(frame))
+            .is_some_and(|frame| !is_placed_frame(frame))
     });
     let holds_a_picture: bool = drawn.iter().any(|paragraph| {
         paragraph
@@ -5103,14 +5088,13 @@ fn generate_line_boxed_hf_paragraphs(
 
 /// Whether [`generate_flow_hf_content`] writes this paragraph into the story.
 ///
-/// Page-anchored frames are drawn separately in the page background, and an
+/// Placed frames are drawn separately in the page background, and an
 /// empty paragraph carrying neither content, a border, a horizontal rule nor
 /// an anchored drawing produces nothing.
 /// Shared with the band placement so the two cannot disagree about which
 /// paragraph comes first (issue #629).
 fn hf_paragraph_is_emitted(paragraph: &crate::ir::HeaderFooterParagraph) -> bool {
-    !paragraph.frame.as_ref().is_some_and(is_page_anchored_frame)
-        && hf_paragraph_has_content(paragraph)
+    !paragraph.frame.as_ref().is_some_and(is_placed_frame) && hf_paragraph_has_content(paragraph)
 }
 
 /// Below this the shift is not worth an extra `context` block: it is under a
@@ -5239,21 +5223,40 @@ fn write_shifted_header_band(
     );
 }
 
-fn generate_page_anchored_hf_frames(
+/// The page-space x of a placed frame's text, whose box starts at `box_x`.
+///
+/// An explicit `posOffset` is already a concrete coordinate and is left exact.
+/// A page-left `<wp:align>` WPS box takes Writer's measured inner text-origin
+/// seat in addition to its declared inset; keeping this correction here rather
+/// than changing the inset preserves the box's parsed natural width.
+fn hf_frame_text_x_pt(frame: &HeaderFooterFrame, box_x: f64) -> f64 {
+    let writer_seat: f64 = if frame.x.is_none()
+        && frame.horizontal_anchor == FrameAnchor::Page
+        && frame.horizontal_align == Some(crate::ir::FrameAlign::Start)
+    {
+        WRITER_PAGE_LEFT_TEXT_ORIGIN_SEAT_PT
+    } else {
+        0.0
+    };
+    box_x + frame.inset_left + writer_seat
+}
+
+/// Draw the text of a story's placed frames on the page layer.
+fn generate_placed_hf_frames(
     out: &mut String,
     hf: &HeaderFooter,
+    page: &FlowPage,
     page_size: &PageSize,
-    right_margin: f64,
+    is_footer: bool,
     ctx: &mut GenCtx,
 ) {
-    let page_width: f64 = page_size.width;
     let mut index: usize = 0;
     while index < hf.paragraphs.len() {
         let Some(frame) = hf.paragraphs[index].frame.as_ref() else {
             index += 1;
             continue;
         };
-        if !is_page_anchored_frame(frame) {
+        if !is_placed_frame(frame) {
             index += 1;
             continue;
         }
@@ -5261,24 +5264,32 @@ fn generate_page_anchored_hf_frames(
         while end < hf.paragraphs.len() && hf.paragraphs[end].frame.as_ref() == Some(frame) {
             end += 1;
         }
-        // `<wp:align>` states the edge rather than an offset, and only the
-        // renderer knows the page it is measured against (issue #847).
-        let x: f64 = page_anchored_hf_text_origin_x(frame, page_size.width);
+        // The alignment pins the box, and the text sits inside its padding.
+        let box_width: f64 = frame.width.unwrap_or(0.0) + frame.inset_left + frame.inset_right;
+        let Some(placement) = hf_frame_placement(
+            hf,
+            frame,
+            (box_width, frame.height.unwrap_or(0.0)),
+            page,
+            page_size,
+            is_footer,
+        ) else {
+            index = end;
+            continue;
+        };
+        let x: f64 = hf_frame_text_x_pt(frame, placement.x);
         // A box that seats its text at its own bottom edge is placed upward
-        // from the page. In the issue #1370 reference, the final 8pt run's
-        // baseline is one em above the bottom inset; putting the baseline on
-        // the inset itself left that run 8.05pt too low.
+        // from the bottom of its reference. In the issue #1370 reference, the
+        // final 8pt run's baseline is one em above the bottom inset; putting
+        // the baseline on the inset itself left that run 8.05pt too low.
         let (anchor, y): (&str, f64) = match frame.bottom_offset {
             Some(gap) => (
                 "bottom + left",
-                -bottom_seated_frame_baseline_offset_pt(&hf.paragraphs[index..end], gap),
+                placement.reference_bottom
+                    - page_size.height
+                    - bottom_seated_frame_baseline_offset_pt(&hf.paragraphs[index..end], gap),
             ),
-            None => (
-                "top + left",
-                frame.y.unwrap_or_else(|| {
-                    aligned_offset(frame.vertical_align, page_size.height, frame.height)
-                }) + frame.inset_top,
-            ),
+            None => ("top + left", placement.y + frame.inset_top),
         };
         // `<a:bodyPr wrap="none">` keeps the paragraph whole, so the box takes
         // its content's natural width instead of the column's. A `#box` shrinks
@@ -5297,7 +5308,7 @@ fn generate_page_anchored_hf_frames(
         if frame.wraps_text {
             let width: f64 = frame
                 .width
-                .unwrap_or_else(|| (page_width - x - right_margin).max(0.0));
+                .unwrap_or_else(|| (page_size.width - x - page.margins.right).max(0.0));
             let _ = write!(out, "width: {}pt", format_f64(width));
         }
         out.push_str(")[#stack(dir: ttb, spacing: 4pt");
@@ -5315,8 +5326,8 @@ fn generate_page_anchored_hf_frames(
     }
 }
 
-/// Distance from the page bottom to the last baseline of a bottom-seated WPS
-/// text box.
+/// Distance from the bottom of a bottom-seated WPS text box's reference up to
+/// its last baseline.
 ///
 /// DrawingML's `bodyPr anchor="b"` aligns the text area's bottom, not a
 /// typographic baseline. The issue #1370 reference leaves the stated bottom
@@ -8329,13 +8340,9 @@ fn floating_text_box_aligned_page_x(ftb: &FloatingTextBox, ctx: &GenCtx) -> Opti
     let alignment: crate::ir::FrameAlign = ftb.horizontal_align?;
     let page_size: PageSize = ctx.active_page_size?;
     let margins: Margins = ctx.active_page_margins?;
-    let (origin, available): (f64, f64) = match ftb.horizontal_anchor {
-        FrameAnchor::Page => (0.0, page_size.width),
-        FrameAnchor::Margin | FrameAnchor::Text => (
-            margins.left,
-            (page_size.width - margins.left - margins.right).max(0.0),
-        ),
-    };
+    let (origin, available): (f64, f64) =
+        ftb.horizontal_anchor
+            .page_span(page_size.width, margins.left, margins.right);
     Some(origin + aligned_offset(Some(alignment), available, Some(ftb.width)))
 }
 
@@ -8344,12 +8351,8 @@ fn floating_text_box_page_y(ftb: &FloatingTextBox, ctx: &GenCtx) -> Option<f64> 
     let margins: Margins = ctx.active_page_margins?;
     let alignment: Option<crate::ir::FrameAlign> = ftb.vertical_position_align;
     let (origin, available): (f64, f64) = match ftb.vertical_anchor {
-        FrameAnchor::Page => (0.0, page_size.height),
-        FrameAnchor::Margin => (
-            margins.top,
-            (page_size.height - margins.top - margins.bottom).max(0.0),
-        ),
         FrameAnchor::Text => return None,
+        anchor => anchor.page_span(page_size.height, margins.top, margins.bottom),
     };
     let aligned_y: f64 = aligned_offset(alignment, available, Some(ftb.height));
     Some(

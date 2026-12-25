@@ -1,0 +1,247 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 508.32,
+        "y": 706.8
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-bd00196f4b65",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 33.696,
+      "bbox_pt": {
+        "height": 10.32,
+        "width": 5.76,
+        "x": 438.96,
+        "y": 652.8
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-6c95d6f3f622",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 33.0048,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 33.12,
+        "y": 152.88
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-4f6c5adacacb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.6016,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 270.72,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-533f7ef98ca2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.6016,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 276.24,
+        "y": 826.8
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-f7c957e166fe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.0672,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.76,
+        "x": 438.96,
+        "y": 735.84
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-75ba525d2fe2",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 30.0672,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.76,
+        "x": 433.44,
+        "y": 77.28
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-f4f4d4496c56",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 13.92,
+        "y": 414.72
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-999ee1619624",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.4544,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 18.24,
+        "y": 724.8
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-8496494d4de0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.3024,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.52,
+        "x": 280.8,
+        "y": 102.96
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-c6f5d3ee0f29",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.3808,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.52,
+        "x": 286.32,
+        "y": 729.84
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-9e0c3a83da3f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.76,
+        "x": 538.8,
+        "y": 826.8
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-e340e301c4ad",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.76,
+        "x": 533.28,
+        "y": 2.88
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-623967d1be6e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.6736,
+      "bbox_pt": {
+        "height": 9.84,
+        "width": 5.52,
+        "x": 518.64,
+        "y": 429.84
+      },
+      "disposition": {
+        "issue": "#2853",
+        "kind": "issue",
+        "note": "The box label sits 2 to 3pt above Word's and about 0.5pt left of it, inside the same box."
+      },
+      "id": "p1-3dd48b8ae4d3",
+      "region": "right"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 14,
+    "duplicate": 0,
+    "total": 14,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

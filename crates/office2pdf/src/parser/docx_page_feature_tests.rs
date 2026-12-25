@@ -352,7 +352,7 @@ fn issue_1990_parses_the_anchored_footer_line() {
     assert_eq!(line.frame.vertical_anchor, FrameAnchor::Text);
     assert_eq!(line.frame.x, Some(-24.0));
     assert!((line.frame.y.unwrap_or_default() - 12.25).abs() < 0.01);
-    assert_eq!(line.anchor_paragraph_index, Some(0));
+    assert_eq!(line.frame.anchor_paragraph_index, Some(0));
     let HeaderFooterShapeContent::Shape(shape) = &line.content else {
         unreachable!("the selected shape is the DrawingML line")
     };
