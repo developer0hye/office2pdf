@@ -42,6 +42,7 @@ fn test_generate_bulleted_list() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -97,6 +98,7 @@ fn a_list_marker_sits_on_the_baseline_of_a_taller_first_line() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -190,6 +192,7 @@ fn test_generate_numbered_list() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -624,6 +627,7 @@ fn test_generate_nested_list() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -686,6 +690,7 @@ fn test_nested_list_single_content_block() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),

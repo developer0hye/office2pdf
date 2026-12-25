@@ -188,15 +188,7 @@ impl Equations {
                 continue;
             };
             self.set_in_blocks(&mut flow.content);
-            for story in [
-                &mut flow.header,
-                &mut flow.footer,
-                &mut flow.first_header,
-                &mut flow.first_footer,
-            ]
-            .into_iter()
-            .flatten()
-            {
+            for story in flow.stories_mut() {
                 self.set_in_story(story);
             }
         }

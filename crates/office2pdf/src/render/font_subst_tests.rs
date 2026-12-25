@@ -354,6 +354,7 @@ fn only_office_poster_requests_select_the_bundled_noto_serif() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -391,6 +392,69 @@ fn only_office_poster_requests_select_the_bundled_noto_serif() {
         assert!(document_requests_bundled_noto_serif(&document(family)));
     }
     assert!(!document_requests_bundled_noto_serif(&document("Calibri")));
+}
+
+/// A face only one header or footer names is a request like any other,
+/// whichever pages show that story (issue #2914).
+#[test]
+fn a_face_named_in_any_header_or_footer_of_a_section_is_requested() {
+    use crate::ir::{
+        EvenPageStories, HFInline, HeaderFooterParagraph, ParagraphStyle, Run, TextStyle,
+    };
+
+    let story = |family: &str| HeaderFooter {
+        paragraphs: vec![HeaderFooterParagraph {
+            style: ParagraphStyle::default(),
+            elements: vec![HFInline::Run(Run {
+                text: "Annual report".to_string(),
+                style: TextStyle {
+                    font_family: Some(family.to_string()),
+                    ..TextStyle::default()
+                },
+                href: None,
+                footnote: None,
+                inline_box: None,
+            })],
+            border: None,
+            border_space: None,
+            frame: None,
+            sheet_section_is_rich: false,
+        }],
+        ..HeaderFooter::default()
+    };
+    type Place = fn(&mut crate::ir::FlowPage, HeaderFooter);
+    let places: [(&str, Place); 6] = [
+        ("header", |page, story| page.header = Some(story)),
+        ("footer", |page, story| page.footer = Some(story)),
+        ("first header", |page, story| {
+            page.first_header = Some(story);
+        }),
+        ("first footer", |page, story| {
+            page.first_footer = Some(story);
+        }),
+        ("even header", |page, story| {
+            page.even_pages = Some(EvenPageStories {
+                header: Some(story),
+                footer: None,
+            });
+        }),
+        ("even footer", |page, story| {
+            page.even_pages = Some(EvenPageStories {
+                header: None,
+                footer: Some(story),
+            });
+        }),
+    ];
+    for (name, place) in places {
+        let mut document: Document = korean_document_requesting("Calibri", "");
+        let Page::Flow(page) = &mut document.pages[0] else {
+            unreachable!("the helper builds a flow page");
+        };
+        page.content.clear();
+        place(page, story("Aptos"));
+        assert!(document_requests_bundled_noto_sans(&document), "{name}");
+        assert!(document_requests_font_families(&document), "{name}");
+    }
 }
 
 #[test]
@@ -890,6 +954,7 @@ fn test_detect_missing_font_fallbacks_with_context_prefers_office_font() {
         metadata: crate::ir::Metadata::default(),
         pages: vec![Page::Flow(crate::ir::FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: crate::ir::PageSize::default(),
             margins: crate::ir::Margins::default(),
@@ -1019,6 +1084,7 @@ fn korean_document_requesting(font_family: &str, text: &str) -> Document {
         metadata: crate::ir::Metadata::default(),
         pages: vec![Page::Flow(crate::ir::FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: crate::ir::PageSize::default(),
             margins: crate::ir::Margins::default(),
@@ -1055,6 +1121,7 @@ fn test_document_requests_font_families_false_when_all_runs_use_defaults() {
         metadata: crate::ir::Metadata::default(),
         pages: vec![Page::Flow(crate::ir::FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: crate::ir::PageSize::default(),
             margins: crate::ir::Margins::default(),
@@ -1099,6 +1166,7 @@ fn test_document_requests_font_families_false_for_context_free_families() {
             metadata: crate::ir::Metadata::default(),
             pages: vec![Page::Flow(crate::ir::FlowPage {
                 first_header: None,
+                even_pages: None,
                 first_footer: None,
                 size: crate::ir::PageSize::default(),
                 margins: crate::ir::Margins::default(),
@@ -1141,6 +1209,7 @@ fn test_document_requests_font_families_true_when_any_run_sets_family() {
         metadata: crate::ir::Metadata::default(),
         pages: vec![Page::Flow(crate::ir::FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: crate::ir::PageSize::default(),
             margins: crate::ir::Margins::default(),
@@ -1701,6 +1770,7 @@ fn test_document_requests_font_families_true_for_a_chart_only_document() {
         metadata: crate::ir::Metadata::default(),
         pages: vec![Page::Flow(crate::ir::FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: crate::ir::PageSize::default(),
             margins: crate::ir::Margins::default(),
@@ -1789,6 +1859,7 @@ fn test_document_requests_font_families_true_for_a_chart_only_document() {
         metadata: crate::ir::Metadata::default(),
         pages: vec![Page::Flow(crate::ir::FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: crate::ir::PageSize::default(),
             margins: crate::ir::Margins::default(),

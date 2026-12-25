@@ -4,11 +4,11 @@ use std::io::{Cursor, Read, Seek};
 
 use crate::error::ConvertWarning;
 use crate::ir::{
-    Block, Color, ColumnLayout, FloatingTableFrame, FlowPage, FrameAlign, FrameAnchor, HFInline,
-    HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterPicture, HeaderFooterShape,
-    HeaderFooterShapeContent, HorizontalRule, ImageData, Margins, PageNumbering, PageSize,
-    PositionedTab, PositionedTabAlignment, PositionedTabRelativeTo, Run, TabLeader, Table,
-    TextDirection, TextFrame, TextStyle, WrapMode,
+    Block, Color, ColumnLayout, EvenPageStories, FloatingTableFrame, FlowPage, FrameAlign,
+    FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
+    HeaderFooterPicture, HeaderFooterShape, HeaderFooterShapeContent, HorizontalRule, ImageData,
+    Margins, PageNumbering, PageSize, PositionedTab, PositionedTabAlignment,
+    PositionedTabRelativeTo, Run, TabLeader, Table, TextDirection, TextFrame, TextStyle, WrapMode,
 };
 
 use super::contexts::{
@@ -38,22 +38,26 @@ pub(super) struct HeaderFooterAssets {
 
 pub(super) struct SectionHeaderFooterInputs<'a> {
     pub(super) assets: &'a HeaderFooterAssets,
-    pub(super) inherited_header: Option<&'a HeaderFooter>,
-    pub(super) inherited_footer: Option<&'a HeaderFooter>,
-    /// The `first` stories the previous section passes on, whether or not it
-    /// showed them (issue #2224).
-    pub(super) inherited_first: &'a LinkedFirstStories,
+    /// The stories the previous section passes on.
+    pub(super) inherited: &'a LinkedStories,
+    /// Whether even pages show stories of their own (`w:evenAndOddHeaders`).
+    pub(super) even_pages_differ: bool,
 }
 
-/// A section's `first` header and footer as the next section links to them.
+/// A section's headers and footers of every type, as the next section links to
+/// them.
 ///
 /// A section that omits a header or footer type links to the previous
-/// section's story of that type. This holds for `first` even through a section
-/// without `w:titlePg`, which keeps the story without showing it (issue #2224).
+/// section's story of that type, whether or not that section showed it: a
+/// `first` story passes through a section without `w:titlePg` (issue #2224).
 #[derive(Debug, Clone, Default)]
-pub(super) struct LinkedFirstStories {
-    pub(super) header: Option<HeaderFooter>,
-    pub(super) footer: Option<HeaderFooter>,
+pub(super) struct LinkedStories {
+    header: Option<HeaderFooter>,
+    footer: Option<HeaderFooter>,
+    first_header: Option<HeaderFooter>,
+    first_footer: Option<HeaderFooter>,
+    even_header: Option<HeaderFooter>,
+    even_footer: Option<HeaderFooter>,
 }
 
 /// What a header or footer paragraph resolves its unstated paragraph
@@ -460,7 +464,7 @@ pub(super) fn build_flow_page_from_section(
     overrides: SectionOverrides,
     styles: HeaderFooterStyleContext<'_>,
     warnings: &mut Vec<ConvertWarning>,
-) -> (FlowPage, LinkedFirstStories) {
+) -> (FlowPage, LinkedStories) {
     let (size, margins) = extract_page_setup(section_prop);
     let doc_default_style: Option<&ResolvedStyle> = styles.style_map.get(DOC_DEFAULT_STYLE_ID);
     let mut content = group_into_lists(elements, numberings);
@@ -489,89 +493,95 @@ pub(super) fn build_flow_page_from_section(
         });
     }
 
-    // A `first` variant is honoured now, so only the `even` ones still collapse
-    // onto the default. A first variant without `w:titlePg` is not a variant at
-    // all — Word ignores it — so it does not warn either (issue #846).
-    if section_prop.even_header_reference.is_some()
-        || section_prop.even_footer_reference.is_some()
-        || section_prop.even_header.is_some()
-        || section_prop.even_footer.is_some()
-    {
-        warnings.push(ConvertWarning::FallbackUsed {
-            format: "DOCX".to_string(),
-            from: "even-page header/footer".to_string(),
-            to: "the section's default header/footer".to_string(),
-        });
-    }
-
-    let mut header = extract_docx_header(
-        section_prop,
-        header_footer.assets,
-        styles,
-        header_footer.inherited_header,
-    );
-    if let Some(header) = &mut header {
-        header.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.header));
-        header.body_keeps_margin = section_prop.page_margin.top < 0;
-        apply_doc_default_text_style(header, doc_default_style);
-        resolve_hf_overlay_page_positions(header, &size, &margins, false);
-    }
-    let mut footer = extract_docx_footer(
-        section_prop,
-        header_footer.assets,
-        styles,
-        header_footer.inherited_footer,
-    );
-    if let Some(footer) = &mut footer {
-        footer.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.footer));
-        footer.body_keeps_margin = section_prop.page_margin.bottom < 0;
-        apply_doc_default_text_style(footer, doc_default_style);
-        resolve_hf_overlay_page_positions(footer, &size, &margins, true);
-    }
-    // The first-page stories take the same edge distance and default style the
-    // whole-section ones do; only which story is chosen differs (issue #846).
-    let mut linked_first_header = extract_docx_first_header(
-        section_prop,
-        header_footer.assets,
-        styles,
-        header_footer.inherited_first.header.as_ref(),
-    );
-    if let Some(first_header) = &mut linked_first_header {
-        first_header.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.header));
-        first_header.body_keeps_margin = section_prop.page_margin.top < 0;
-        apply_doc_default_text_style(first_header, doc_default_style);
-        resolve_hf_overlay_page_positions(first_header, &size, &margins, false);
-    }
-    let mut linked_first_footer = extract_docx_first_footer(
-        section_prop,
-        header_footer.assets,
-        styles,
-        header_footer.inherited_first.footer.as_ref(),
-    );
-    if let Some(first_footer) = &mut linked_first_footer {
-        first_footer.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.footer));
-        first_footer.body_keeps_margin = section_prop.page_margin.bottom < 0;
-        apply_doc_default_text_style(first_footer, doc_default_style);
-        resolve_hf_overlay_page_positions(first_footer, &size, &margins, true);
-    }
-    // `w:titlePg` shows those stories on the section's first page. Where none
-    // is linked, that page is blank: Word's references print no header or
+    let inherited: &LinkedStories = header_footer.inherited;
+    let finish_header = |header: Option<HeaderFooter>| -> Option<HeaderFooter> {
+        header.map(|mut header| {
+            header.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.header));
+            header.body_keeps_margin = section_prop.page_margin.top < 0;
+            apply_doc_default_text_style(&mut header, doc_default_style);
+            resolve_hf_overlay_page_positions(&mut header, &size, &margins, false);
+            header
+        })
+    };
+    let finish_footer = |footer: Option<HeaderFooter>| -> Option<HeaderFooter> {
+        footer.map(|mut footer| {
+            footer.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.footer));
+            footer.body_keeps_margin = section_prop.page_margin.bottom < 0;
+            apply_doc_default_text_style(&mut footer, doc_default_style);
+            resolve_hf_overlay_page_positions(&mut footer, &size, &margins, true);
+            footer
+        })
+    };
+    let assets: &HeaderFooterAssets = header_footer.assets;
+    let linked = LinkedStories {
+        header: finish_header(linked_header(
+            section_prop.header_reference.as_ref(),
+            section_prop.header.as_ref(),
+            assets,
+            styles,
+            inherited.header.as_ref(),
+        )),
+        footer: finish_footer(linked_footer(
+            section_prop.footer_reference.as_ref(),
+            section_prop.footer.as_ref(),
+            assets,
+            styles,
+            inherited.footer.as_ref(),
+        )),
+        first_header: finish_header(linked_header(
+            section_prop.first_header_reference.as_ref(),
+            section_prop.first_header.as_ref(),
+            assets,
+            styles,
+            inherited.first_header.as_ref(),
+        )),
+        first_footer: finish_footer(linked_footer(
+            section_prop.first_footer_reference.as_ref(),
+            section_prop.first_footer.as_ref(),
+            assets,
+            styles,
+            inherited.first_footer.as_ref(),
+        )),
+        even_header: finish_header(linked_header(
+            section_prop.even_header_reference.as_ref(),
+            section_prop.even_header.as_ref(),
+            assets,
+            styles,
+            inherited.even_header.as_ref(),
+        )),
+        even_footer: finish_footer(linked_footer(
+            section_prop.even_footer_reference.as_ref(),
+            section_prop.even_footer.as_ref(),
+            assets,
+            styles,
+            inherited.even_footer.as_ref(),
+        )),
+    };
+    // `w:titlePg` shows the `first` stories on the section's first page. Where
+    // none is linked, that page is blank: Word's references print no header or
     // footer there, not the default one (issue #2224).
     let first_header: Option<HeaderFooter> = section_prop
         .title_pg
-        .then(|| linked_first_header.clone().unwrap_or_default());
+        .then(|| linked.first_header.clone().unwrap_or_default());
     let first_footer: Option<HeaderFooter> = section_prop
         .title_pg
-        .then(|| linked_first_footer.clone().unwrap_or_default());
+        .then(|| linked.first_footer.clone().unwrap_or_default());
+    // `w:evenAndOddHeaders` does the same for the even pages (issue #2914).
+    let even_pages: Option<EvenPageStories> =
+        header_footer.even_pages_differ.then(|| EvenPageStories {
+            header: linked.even_header.clone(),
+            footer: linked.even_footer.clone(),
+        });
 
     let flow_page = FlowPage {
         size,
         margins,
         content,
-        header,
-        footer,
+        header: linked.header.clone(),
+        footer: linked.footer.clone(),
         first_header,
         first_footer,
+        even_pages,
         page_numbering: overrides.page_numbering,
         page_borders: overrides.page_borders,
         line_numbering: overrides.line_numbering,
@@ -582,13 +592,7 @@ pub(super) fn build_flow_page_from_section(
         line_grid_pitch: extract_line_grid_pitch(section_prop),
         line_grid_snaps_lines: line_grid_snaps_lines(section_prop),
     };
-    (
-        flow_page,
-        LinkedFirstStories {
-            header: linked_first_header,
-            footer: linked_first_footer,
-        },
-    )
+    (flow_page, linked)
 }
 
 /// Resolve floating table and picture anchors against the section that
@@ -1470,156 +1474,45 @@ fn append_story_sdt_children<'a>(
     }
 }
 
-/// The `first` variant of a section's header: the section's own, else the one
-/// the previous section links on.
+/// A section's header of one type: its own, else the one the section before it
+/// links on.
 ///
-/// Unlike [`extract_docx_header`] this does not fall back to the other
-/// variants: `w:titlePg` names the first-page story specifically, and standing
-/// the default in for it would draw page one the same as the rest rather than
-/// differently, which is the bug (issue #846). Nor does it ask for
-/// `w:titlePg`, which only decides whether this section shows the story; a
-/// later section links to it either way (issue #2224).
-fn extract_docx_first_header(
-    section_prop: &docx_rs::SectionProperty,
+/// No type stands in for another. A page whose own type is missing everywhere
+/// has no header in Word, not the first-page or the even-page one
+/// (issues #846, #2915).
+fn linked_header(
+    reference: Option<&docx_rs::HeaderReference>,
+    own: Option<&(String, docx_rs::Header)>,
     assets: &HeaderFooterAssets,
     styles: HeaderFooterStyleContext<'_>,
-    inherited_first_header: Option<&HeaderFooter>,
+    inherited: Option<&HeaderFooter>,
 ) -> Option<HeaderFooter> {
-    section_prop
-        .first_header_reference
-        .as_ref()
+    reference
         .and_then(|reference| assets.headers.get(&reference.id).cloned())
         .or_else(|| {
-            section_prop
-                .first_header
-                .as_ref()
-                .and_then(|(_relationship_id, header)| {
-                    convert_docx_header(header, &ImageMap::new(), &[], &[], styles)
-                })
+            own.and_then(|(_relationship_id, header)| {
+                convert_docx_header(header, &ImageMap::new(), &[], &[], styles)
+            })
         })
-        .or_else(|| inherited_first_header.cloned())
+        .or_else(|| inherited.cloned())
 }
 
-/// The `first` variant of a section's footer, under the same rule.
-fn extract_docx_first_footer(
-    section_prop: &docx_rs::SectionProperty,
+/// A section's footer of one type, under the same rule.
+fn linked_footer(
+    reference: Option<&docx_rs::FooterReference>,
+    own: Option<&(String, docx_rs::Footer)>,
     assets: &HeaderFooterAssets,
     styles: HeaderFooterStyleContext<'_>,
-    inherited_first_footer: Option<&HeaderFooter>,
+    inherited: Option<&HeaderFooter>,
 ) -> Option<HeaderFooter> {
-    section_prop
-        .first_footer_reference
-        .as_ref()
+    reference
         .and_then(|reference| assets.footers.get(&reference.id).cloned())
         .or_else(|| {
-            section_prop
-                .first_footer
-                .as_ref()
-                .and_then(|(_relationship_id, footer)| {
-                    convert_docx_footer(footer, &ImageMap::new(), &[], &[], &[], styles)
-                })
+            own.and_then(|(_relationship_id, footer)| {
+                convert_docx_footer(footer, &ImageMap::new(), &[], &[], &[], styles)
+            })
         })
-        .or_else(|| inherited_first_footer.cloned())
-}
-
-/// Extract the default header, linking it to the preceding section when omitted.
-fn extract_docx_header(
-    section_prop: &docx_rs::SectionProperty,
-    assets: &HeaderFooterAssets,
-    styles: HeaderFooterStyleContext<'_>,
-    inherited_header: Option<&HeaderFooter>,
-) -> Option<HeaderFooter> {
-    section_prop
-        .header_reference
-        .as_ref()
-        .and_then(|reference| assets.headers.get(&reference.id).cloned())
-        .or_else(|| {
-            section_prop
-                .header
-                .as_ref()
-                .and_then(|(_relationship_id, header)| {
-                    convert_docx_header(header, &ImageMap::new(), &[], &[], styles)
-                })
-        })
-        .or_else(|| inherited_header.cloned())
-        .or_else(|| {
-            section_prop
-                .first_header_reference
-                .as_ref()
-                .and_then(|reference| assets.headers.get(&reference.id).cloned())
-        })
-        .or_else(|| {
-            section_prop
-                .first_header
-                .as_ref()
-                .and_then(|(_relationship_id, header)| {
-                    convert_docx_header(header, &ImageMap::new(), &[], &[], styles)
-                })
-        })
-        .or_else(|| {
-            section_prop
-                .even_header_reference
-                .as_ref()
-                .and_then(|reference| assets.headers.get(&reference.id).cloned())
-        })
-        .or_else(|| {
-            section_prop
-                .even_header
-                .as_ref()
-                .and_then(|(_relationship_id, header)| {
-                    convert_docx_header(header, &ImageMap::new(), &[], &[], styles)
-                })
-        })
-}
-
-/// Extract the default footer, linking it to the preceding section when omitted.
-fn extract_docx_footer(
-    section_prop: &docx_rs::SectionProperty,
-    assets: &HeaderFooterAssets,
-    styles: HeaderFooterStyleContext<'_>,
-    inherited_footer: Option<&HeaderFooter>,
-) -> Option<HeaderFooter> {
-    section_prop
-        .footer_reference
-        .as_ref()
-        .and_then(|reference| assets.footers.get(&reference.id).cloned())
-        .or_else(|| {
-            section_prop
-                .footer
-                .as_ref()
-                .and_then(|(_relationship_id, footer)| {
-                    convert_docx_footer(footer, &ImageMap::new(), &[], &[], &[], styles)
-                })
-        })
-        .or_else(|| inherited_footer.cloned())
-        .or_else(|| {
-            section_prop
-                .first_footer_reference
-                .as_ref()
-                .and_then(|reference| assets.footers.get(&reference.id).cloned())
-        })
-        .or_else(|| {
-            section_prop
-                .first_footer
-                .as_ref()
-                .and_then(|(_relationship_id, footer)| {
-                    convert_docx_footer(footer, &ImageMap::new(), &[], &[], &[], styles)
-                })
-        })
-        .or_else(|| {
-            section_prop
-                .even_footer_reference
-                .as_ref()
-                .and_then(|reference| assets.footers.get(&reference.id).cloned())
-        })
-        .or_else(|| {
-            section_prop
-                .even_footer
-                .as_ref()
-                .and_then(|(_relationship_id, footer)| {
-                    convert_docx_footer(footer, &ImageMap::new(), &[], &[], &[], styles)
-                })
-        })
+        .or_else(|| inherited.cloned())
 }
 
 /// Resolve a header or footer's runs, and its empty paragraphs' marks, against
@@ -2029,8 +1922,7 @@ impl HfAnchorAxis {
             Some("page") => FrameAnchor::Page,
             Some("margin") => FrameAnchor::Margin,
             // TODO(facing pages): `insideMargin` and `outsideMargin` swap on
-            // even pages, which a story shared by all pages does not tell
-            // apart here.
+            // even pages, which a drawing's frame does not tell apart here.
             Some("leftMargin" | "topMargin" | "insideMargin") => FrameAnchor::LeadingMargin,
             Some("rightMargin" | "bottomMargin" | "outsideMargin") => FrameAnchor::TrailingMargin,
             // TODO(position in the line): `character` and `line` start from

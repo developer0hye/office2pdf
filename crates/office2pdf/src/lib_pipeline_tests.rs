@@ -112,6 +112,7 @@ fn test_should_resolve_font_context_true_when_document_requests_font_family() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -153,6 +154,7 @@ fn bundled_noto_serif_is_loaded_only_for_the_poster_families() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -217,6 +219,7 @@ fn bundled_sans_families_are_loaded_only_for_their_document_requests() {
         metadata: Metadata::default(),
         pages: vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),

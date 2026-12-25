@@ -577,6 +577,7 @@ fn empty_paragraph_border_insets_do_not_shrink_its_shaded_line_box() {
 fn test_generate_page_setup() {
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize {
             width: 612.0,

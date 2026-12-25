@@ -80,6 +80,7 @@ fn test_escape_typst_already_nfc_unchanged() {
 fn test_generate_flow_page_with_equal_columns() {
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -114,6 +115,7 @@ fn test_generate_flow_page_with_equal_columns() {
 fn test_generate_flow_page_with_three_columns() {
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -144,6 +146,7 @@ fn test_generate_flow_page_with_three_columns() {
 fn test_generate_flow_page_with_unequal_columns() {
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -174,6 +177,7 @@ fn test_generate_flow_page_with_unequal_columns() {
 fn test_generate_column_break() {
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -2756,6 +2760,7 @@ fn test_header_field_never_states_kerning_false() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -2806,6 +2811,7 @@ fn test_unembedded_aptos_footer_uses_noto_sans_on_an_aptos_host() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -4137,6 +4143,7 @@ fn test_centred_sheet_line_seat_is_scoped_to_fitting_single_lines() {
 fn column_section_layout(content: Vec<Block>, columns: Option<ColumnLayout>) -> (String, u32) {
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),

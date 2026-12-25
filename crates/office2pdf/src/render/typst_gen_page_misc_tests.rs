@@ -7,6 +7,7 @@ fn test_generate_flow_page_with_text_header() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -51,6 +52,7 @@ fn test_generate_flow_page_with_page_number_footer() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -106,6 +108,7 @@ fn test_generate_footer_with_compound_border_and_right_positioned_tab() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -180,6 +183,7 @@ fn a_page_anchored_footer_frame_paints_below_body_content() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -253,6 +257,7 @@ fn test_page_anchored_frame_page_number_compiles() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -319,6 +324,7 @@ fn test_generate_flow_page_with_header_and_footer() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -381,6 +387,7 @@ fn test_generate_flow_page_without_header_footer() {
 fn test_generate_typst_inserts_pagebreak_between_flow_pages() {
     let first = Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -397,6 +404,7 @@ fn test_generate_typst_inserts_pagebreak_between_flow_pages() {
     });
     let second = Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -2585,6 +2593,7 @@ fn test_generate_header_with_bottom_border_draws_rule_below_text() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -2755,6 +2764,7 @@ fn a_right_aligned_header_does_not_drag_its_rule_left() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -2824,6 +2834,7 @@ fn test_generate_header_with_top_and_bottom_borders_draws_both_rules() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -2880,6 +2891,7 @@ fn test_flow_page_footer_is_pinned_to_the_word_edge_distance() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins {
@@ -2953,6 +2965,7 @@ fn test_flow_page_footer_without_edge_distance_keeps_default_placement() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -3000,6 +3013,7 @@ fn test_flow_page_footer_distance_beyond_margin_falls_back() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins {
@@ -3058,6 +3072,7 @@ fn test_first_document_paragraph_keeps_its_space_before() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -3105,6 +3120,7 @@ fn test_later_paragraph_space_before_stays_block_spacing() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -3192,6 +3208,7 @@ fn test_generate_header_border_uses_declared_pbdr_space() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -3261,6 +3278,7 @@ fn a_header_border_without_space_leaves_no_gap() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -3328,6 +3346,7 @@ fn test_flow_page_header_is_pinned_to_the_word_edge_distance() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins {
@@ -3392,6 +3411,7 @@ fn test_flow_page_header_without_edge_distance_keeps_default_placement() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -3478,6 +3498,7 @@ fn doc_with_header(
 
     make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins {
@@ -4060,6 +4081,7 @@ fn test_header_band_shift_leaves_the_footer_where_it_was() {
     let page = |header: Option<HeaderFooter>| {
         make_doc(vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins {
@@ -4151,6 +4173,7 @@ fn test_page_number_field_uses_its_run_style() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -4216,6 +4239,7 @@ fn test_unstyled_page_number_field_stays_bare() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -4418,6 +4442,7 @@ fn test_contents_entries_number_in_the_target_sections_format() {
 
     let front_matter = Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -4452,6 +4477,7 @@ fn test_contents_entries_number_in_the_target_sections_format() {
     });
     let body = Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -4516,6 +4542,7 @@ fn test_caption_list_numbers_in_the_target_sections_format() {
 
     let page = Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -4598,6 +4625,7 @@ fn doc_with_spaced_footer_run(
 
     make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins {
@@ -4789,6 +4817,7 @@ fn a_header_rule_is_spaced_from_the_line_box_bottom() {
     };
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -7348,6 +7377,7 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
@@ -7457,6 +7487,7 @@ fn a_non_wrapping_anchored_frame_sizes_to_its_content() {
     let page = |wraps_text: bool| {
         Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -7520,6 +7551,7 @@ fn a_bottom_seated_anchored_frame_keeps_one_em_above_its_bottom_inset() {
     for (declared_size, expected_size) in [(Some(8.0), 8.0), (Some(12.0), 12.0), (None, 11.0)] {
         let doc = make_doc(vec![Page::Flow(FlowPage {
             first_header: None,
+            even_pages: None,
             first_footer: None,
             size: PageSize::default(),
             margins: Margins::default(),
@@ -7593,6 +7625,7 @@ fn a_page_left_aligned_wps_footer_uses_the_writer_text_origin_seat() {
 
     let doc = make_doc(vec![Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),

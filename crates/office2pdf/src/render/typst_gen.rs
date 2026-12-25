@@ -3569,8 +3569,8 @@ fn per_page_story_choice(
 
 /// Build the `#set page(header: …)` value for one header story.
 ///
-/// Split out of the page setup so `<w:titlePg/>`'s two stories are built the
-/// same way and differ only in which one a page picks (issue #846).
+/// Split out of the page setup so the stories of a section are built the same
+/// way and differ only in which one a page picks (issue #846).
 fn flow_header_value(
     header: &HeaderFooter,
     page: &FlowPage,
@@ -3673,10 +3673,16 @@ fn flow_page_top_margin_pt(
     // One margin serves the whole section, so where `w:titlePg` gives the first
     // page its own story both have to fit it — taking the default story alone
     // would leave a taller first-page header overprinting page one, which is
-    // the same defect one page in (#846 added that second story).
+    // the same defect one page in (#846 added that second story). So does the
+    // header of the even pages.
+    // TODO(#2216): Word starts the body of each page below the header it shows.
     let first_header: Option<&HeaderFooter> =
         page.first_header.as_ref().filter(|_| !continuation_page);
-    [page.header.as_ref(), first_header]
+    let even_header: Option<&HeaderFooter> = page
+        .even_pages
+        .as_ref()
+        .and_then(|even| even.header.as_ref());
+    [page.header.as_ref(), first_header, even_header]
         .into_iter()
         .flatten()
         .filter(|header| !header.body_keeps_margin)
@@ -3785,7 +3791,8 @@ const MIN_BODY_HEIGHT_PT: f64 = 72.0;
 /// plus the height of the footer's story where that is more than `w:bottom`, an
 /// empty paragraph's line and the story's tables included (issue #2866), unless
 /// the body may overlap the story ([`HeaderFooter::body_keeps_margin`]). One
-/// margin serves the section, so it is the one the default footer needs, and
+/// margin serves the section, so it is the one the default footer needs, or
+/// the footer of the even pages where that is taller, and
 /// [`write_first_page_bottom_reserve`] makes the difference where `w:titlePg`
 /// gives the first page a footer of another height. Typst sets the footnotes of
 /// a page on its margin all the same, so a section that has one takes the
@@ -3808,7 +3815,12 @@ fn flow_page_bottom_margins_pt(
             .min(size.height - top_margin_pt - MIN_BODY_HEIGHT_PT)
             .max(page.margins.bottom)
     };
-    let default_pt: f64 = needed_pt(page.footer.as_ref());
+    let default_pt: f64 = page
+        .even_pages
+        .as_ref()
+        .and_then(|even| even.footer.as_ref())
+        .map_or(0.0, |footer| needed_pt(Some(footer)))
+        .max(needed_pt(page.footer.as_ref()));
     let first_pt: f64 = page
         .first_footer
         .as_ref()
@@ -4515,13 +4527,19 @@ fn write_flow_page_setup(
     ctx.active_page_margins = Some(page.margins);
     // A section may declare only a first-page story — `w:titlePg` with just a
     // `first` reference means pages after the first carry none — so the
-    // shortcut has to ask about those too (issue #846), and about the first
-    // stories of the continuous sections sharing this setup (issue #2254).
+    // shortcut has to ask about those too (issue #846), about the stories of
+    // the even pages, which may be the only ones as well (issue #2915), and
+    // about the first stories of the continuous sections sharing this setup
+    // (issue #2254).
     let members: Vec<TitlePageRunMember> = ctx.flow_run_title_page_members.clone();
     if page.header.is_none()
         && page.footer.is_none()
         && page.first_header.is_none()
         && page.first_footer.is_none()
+        && page
+            .even_pages
+            .as_ref()
+            .is_none_or(|even| even.header.is_none() && even.footer.is_none())
         && page.page_borders.is_none()
         && members.is_empty()
     {
@@ -4578,21 +4596,31 @@ fn write_flow_page_setup(
         "here().page() == {}",
         section_first_page_expression(ctx.flow_section_index)
     );
+    // The pages with an even number come last in the choice, because a first
+    // page keeps its own story whatever its number (issue #2914).
+    let even_page: String = format!("calc.even({})", ctx.page_fields.number_expression());
     let default_header = page
         .header
         .as_ref()
         .filter(|header| hf_has_flow_content(header));
-    let first_headers = first_page_story_choices(
+    let mut chosen_headers = first_page_story_choices(
         (&own_first_page, page.first_header.as_ref()),
         &members,
         |member| member.first_header.as_ref(),
         top_margin_pt,
     );
-    if default_header.is_some() || first_headers.iter().any(|(_, story)| story.is_some()) {
+    chosen_headers.extend(page.even_pages.as_ref().map(|even| {
+        let header = even.header.as_ref();
+        (
+            even_page.clone(),
+            header.filter(|header| hf_has_flow_content(header)),
+        )
+    }));
+    if default_header.is_some() || chosen_headers.iter().any(|(_, story)| story.is_some()) {
         let default_value = default_header
             .map(|header| flow_header_value(header, page, size, top_margin_pt, ctx))
             .unwrap_or_default();
-        let first_values: Vec<(String, FlowHeaderValue)> = first_headers
+        let chosen_values: Vec<(String, FlowHeaderValue)> = chosen_headers
             .iter()
             .map(|(condition, header)| {
                 let value = header
@@ -4604,16 +4632,16 @@ fn write_flow_page_setup(
         // The ascent is a page property, so it is set when any story wants
         // it; a story that does not is unaffected by it.
         if default_value.wants_zero_ascent
-            || first_values
+            || chosen_values
                 .iter()
                 .any(|(_, value)| value.wants_zero_ascent)
         {
             out.push_str(", header-ascent: 0pt");
         }
-        if first_values.is_empty() {
+        if chosen_values.is_empty() {
             let _ = write!(out, ", header: {}", default_value.markup);
         } else {
-            let branches: Vec<(String, String)> = first_values
+            let branches: Vec<(String, String)> = chosen_values
                 .into_iter()
                 .map(|(condition, value)| (condition, value.markup))
                 .collect();
@@ -4625,22 +4653,29 @@ fn write_flow_page_setup(
         }
     }
 
-    // The footer takes the same first-page choice the header does (issue #846).
+    // The footer takes the same per-page choice the header does (issue #846).
     let default_footer = page
         .footer
         .as_ref()
         .filter(|footer| hf_has_flow_content(footer));
-    let first_footers = first_page_story_choices(
+    let mut chosen_footers = first_page_story_choices(
         (&own_first_page, page.first_footer.as_ref()),
         &members,
         |member| member.first_footer.as_ref(),
         top_margin_pt,
     );
-    if default_footer.is_some() || first_footers.iter().any(|(_, story)| story.is_some()) {
+    chosen_footers.extend(page.even_pages.as_ref().map(|even| {
+        let footer = even.footer.as_ref();
+        (
+            even_page.clone(),
+            footer.filter(|footer| hf_has_flow_content(footer)),
+        )
+    }));
+    if default_footer.is_some() || chosen_footers.iter().any(|(_, story)| story.is_some()) {
         let default_value = default_footer
             .map(|footer| flow_footer_value(footer, page, bottom_margin_pt, ctx))
             .unwrap_or_default();
-        let first_values: Vec<(String, FlowFooterValue)> = first_footers
+        let chosen_values: Vec<(String, FlowFooterValue)> = chosen_footers
             .iter()
             .map(|(condition, footer)| {
                 let value = footer
@@ -4650,16 +4685,16 @@ fn write_flow_page_setup(
             })
             .collect();
         if default_value.wants_zero_descent
-            || first_values
+            || chosen_values
                 .iter()
                 .any(|(_, value)| value.wants_zero_descent)
         {
             out.push_str(", footer-descent: 0pt");
         }
-        if first_values.is_empty() {
+        if chosen_values.is_empty() {
             let _ = write!(out, ", footer: {}", default_value.markup);
         } else {
-            let branches: Vec<(String, String)> = first_values
+            let branches: Vec<(String, String)> = chosen_values
                 .into_iter()
                 .map(|(condition, value)| (condition, value.markup))
                 .collect();
@@ -4679,7 +4714,7 @@ fn write_flow_page_setup(
         .enumerate()
     {
         let mut default_markup = String::new();
-        let mut first_branches: Vec<(String, String)> = Vec::new();
+        let mut chosen_layers: Vec<(String, String)> = Vec::new();
         if behind_text {
             // `<w:titlePg/>` gives page one its own stories, and on this
             // invoice they are the only ones carrying a banner, so the layer is
@@ -4695,7 +4730,7 @@ fn write_flow_page_setup(
             // The continuous title-page sections sharing this setup draw their
             // first stories' artwork on their own first pages (issue #2254).
             if page.first_header.is_some() || page.first_footer.is_some() {
-                first_branches.push((
+                chosen_layers.push((
                     own_first_page.clone(),
                     page_anchored_layer_markup(
                         page.first_header.as_ref().or(page.header.as_ref()),
@@ -4707,7 +4742,7 @@ fn write_flow_page_setup(
                 ));
             }
             for member in &members {
-                first_branches.push((
+                chosen_layers.push((
                     continuous_section_first_page_condition(member.section_index, top_margin_pt),
                     page_anchored_layer_markup(
                         member.first_header.as_ref().or(member.header.as_ref()),
@@ -4718,11 +4753,23 @@ fn write_flow_page_setup(
                     )?,
                 ));
             }
+            if let Some(even) = &page.even_pages {
+                chosen_layers.push((
+                    even_page.clone(),
+                    page_anchored_layer_markup(
+                        even.header.as_ref(),
+                        even.footer.as_ref(),
+                        page,
+                        size,
+                        ctx,
+                    )?,
+                ));
+            }
         }
         let border_markup =
             page_border_layer_markup(page, size, behind_text, ctx.flow_section_index);
         for markup in std::iter::once(&mut default_markup)
-            .chain(first_branches.iter_mut().map(|(_, markup)| markup))
+            .chain(chosen_layers.iter_mut().map(|(_, markup)| markup))
         {
             if behind_text {
                 // Back borders also sit below page-anchored header/footer artwork.
@@ -4733,19 +4780,19 @@ fn write_flow_page_setup(
         }
         let had_border: bool = ctx.flow_border_layers[layer_index];
         ctx.flow_border_layers[layer_index] = !border_markup.is_empty();
-        if default_markup.is_empty() && first_branches.iter().all(|(_, markup)| markup.is_empty()) {
+        if default_markup.is_empty() && chosen_layers.iter().all(|(_, markup)| markup.is_empty()) {
             if had_border {
                 let _ = write!(out, ", {layer}: none");
             }
             continue;
         }
-        if first_branches.is_empty() {
+        if chosen_layers.is_empty() {
             let _ = write!(out, ", {layer}: [{default_markup}]");
         } else {
             let _ = write!(
                 out,
                 ", {layer}: {}",
-                per_page_story_choice(&first_branches, &default_markup, "[", "]")
+                per_page_story_choice(&chosen_layers, &default_markup, "[", "]")
             );
         }
     }

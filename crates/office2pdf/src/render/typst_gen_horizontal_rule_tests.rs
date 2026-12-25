@@ -14,6 +14,7 @@ const LINE_PT: f64 = 20.0;
 fn letter_page(content: Vec<Block>) -> Page {
     Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize {
             width: 612.0,

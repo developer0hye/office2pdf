@@ -28,6 +28,15 @@ pub(super) struct PageFields {
 }
 
 impl PageFields {
+    /// Code for the number of the current page.
+    pub(super) fn number_expression(self) -> &'static str {
+        if self.numbers_restart {
+            "o2p-page-number()"
+        } else {
+            "counter(page).get().first()"
+        }
+    }
+
     pub(super) const fn new() -> Self {
         Self {
             format: PageNumberFormat::Decimal,
@@ -39,7 +48,10 @@ impl PageFields {
     pub(super) fn number_markup(self) -> String {
         let pattern: &str = self.format.typst_pattern();
         if self.numbers_restart {
-            format!("#context numbering(\"{pattern}\", o2p-page-number())")
+            format!(
+                "#context numbering(\"{pattern}\", {})",
+                self.number_expression()
+            )
         } else {
             format!("#context counter(page).display(\"{pattern}\")")
         }

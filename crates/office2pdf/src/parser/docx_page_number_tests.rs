@@ -4,14 +4,14 @@
 
 use super::*;
 
-const NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships""#;
-const PAGE_BREAK: &str = r#"<w:p><w:r><w:br w:type="page"/></w:r></w:p>"#;
+pub(super) const NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships""#;
+pub(super) const PAGE_BREAK: &str = r#"<w:p><w:r><w:br w:type="page"/></w:r></w:p>"#;
 
-fn text(text: &str) -> String {
+pub(super) fn text(text: &str) -> String {
     format!(r#"<w:p><w:r><w:t>{text}</w:t></w:r></w:p>"#)
 }
 
-fn field(code: &str) -> String {
+pub(super) fn field(code: &str) -> String {
     format!(
         r#"<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> {code} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>?</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>"#
     )
@@ -102,7 +102,7 @@ fn two_sections(
 }
 
 /// The text of each page, without spaces, from the top down.
-fn page_texts(data: &[u8], page_count: usize) -> Vec<String> {
+pub(super) fn page_texts(data: &[u8], page_count: usize) -> Vec<String> {
     let (document, _warnings) = DocxParser
         .parse(data, &ConvertOptions::default())
         .expect("document parses");

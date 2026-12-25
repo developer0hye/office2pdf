@@ -19,6 +19,7 @@ fn make_doc(pages: Vec<Page>) -> Document {
 fn make_flow_page(content: Vec<Block>) -> Page {
     Page::Flow(FlowPage {
         first_header: None,
+        even_pages: None,
         first_footer: None,
         size: PageSize::default(),
         margins: Margins::default(),
