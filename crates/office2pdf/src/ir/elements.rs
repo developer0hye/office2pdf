@@ -34,9 +34,9 @@ pub struct HeaderFooterShape {
     /// heights.
     pub width: f64,
     pub height: f64,
-    /// Drawing-shape and picture z-order from `<wp:anchor behindDoc="1">`.
-    /// Header/footer tables are placed behind the main story to match Word's
-    /// paint order.
+    /// Drawing-shape and picture z-order from `<wp:anchor behindDoc="1">`,
+    /// among the header/footer elements themselves. Word paints all of them
+    /// behind the main story, whatever this says (issue #2691).
     pub behind_text: bool,
     /// Whether this is a table in the story's text flow — a top-level `w:tbl`
     /// that no `w:tblpPr` positions — whose rows Word stacks with the story's
