@@ -1,0 +1,196 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 25,
+    "out": 25,
+    "matched": 16,
+    "missing": 9,
+    "extra": 9,
+    "deviant": 6,
+    "missing_text": [
+     "!",
+     "\"#$",
+     "!",
+     "\"",
+     "$",
+     "%",
+     "*+\ud835\udc65,+-0",
+     "&'(",
+     "%"
+    ],
+    "extra_text": [
+     "2",
+     "\ud835\udc4e+\ud835\udc4f",
+     "2",
+     "\ud835\udc4e",
+     "\ud835\udc4f",
+     "\ud835\udc5b",
+     "(\u2211\ud835\udc65)+()",
+     "\ud835\udc56=1",
+     "\u221a"
+    ]
+   },
+   "baseline": {
+    "mean_abs_dy": 0.1269692222222167,
+    "worst_dy": 0.6257599999999854,
+    "worst_dy_signed": 0.6257599999999854,
+    "worst_line": "\u221a"
+   },
+   "dx0": {
+    "mean_abs": 0.5220074666666695,
+    "worst": 2.1011860000000127
+   },
+   "width": {
+    "mean_abs_pct": 0.19573578918354775,
+    "worst_pct": 0.4975124378109342
+   },
+   "instances": {
+    "compared": 18,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 5,
+    "fine_shifts": [
+     {
+      "label": "\u221a",
+      "gt_x": 94.56,
+      "gt_y": 102.00003000000001,
+      "out_x": 94.60904,
+      "out_y": 102.62579,
+      "dx": 0.04903999999999087,
+      "dy": 0.6257599999999854,
+      "width_pct": -0.36231884057970803
+     },
+     {
+      "label": "1",
+      "gt_x": 208.522944,
+      "gt_y": 273.84003,
+      "out_x": 210.62413,
+      "out_y": 273.85096,
+      "dx": 2.1011860000000127,
+      "dy": 0.010929999999973461,
+      "width_pct": -0.4975124378109342
+     },
+     {
+      "label": "\ud835\udc65=",
+      "gt_x": 178.681152,
+      "gt_y": 285.84003,
+      "out_x": 180.78212,
+      "out_y": 285.96034,
+      "dx": 2.1009679999999946,
+      "dy": 0.12030999999996084,
+      "width_pct": -0.23434066163100392
+     },
+     {
+      "label": "\ud835\udc66",
+      "gt_x": 231.931872,
+      "gt_y": 285.84003,
+      "out_x": 229.99132,
+      "out_y": 285.96034,
+      "dx": -1.9405519999999967,
+      "dy": 0.12030999999996084,
+      "width_pct": -0.4975124378107333
+     },
+     {
+      "label": "2",
+      "gt_x": 208.522944,
+      "gt_y": 296.64003,
+      "out_x": 210.62413,
+      "out_y": 296.66346,
+      "dx": 2.1011860000000127,
+      "dy": 0.023429999999962092,
+      "width_pct": -0.4975124378109342
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 15,
+    "worst_delta": 0.7685999999999922
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 6,
+    "out_count": 6,
+    "canonical_gt_count": 6,
+    "canonical_out_count": 6,
+    "matched": 0,
+    "unmatched_gt": 6,
+    "unmatched_out": 6,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}

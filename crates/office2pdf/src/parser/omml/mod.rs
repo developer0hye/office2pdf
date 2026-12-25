@@ -221,6 +221,10 @@ pub(crate) const ARRAY_LINE_STYLE: char = '\u{FDD2}';
 pub(crate) const EQUATION_LINE_ASCENT_EM: f64 = 0.9502;
 pub(crate) const EQUATION_LINE_DESCENT_EM: f64 = 0.2222;
 
+/// The `MathLeading` of Cambria Math, which Word keeps free above every equation in a
+/// line. Most are low enough to have it within the line box.
+pub(crate) const EQUATION_LEADING_EM: f64 = 300.0 / 2048.0;
+
 /// `typst`, or the blank for an operand that holds nothing.
 fn operand(typst: &str) -> &str {
     if typst.is_empty() {
@@ -265,7 +269,7 @@ fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
         // vector sets its two cells as small as a fraction does. The gaps put the
         // baselines as far apart as Word does, in a displayed equation and in a line.
         FractionKind::NoBar => format!(
-            "vec(delim: #none, gap: #(if \"{ARRAY_LINE_STYLE}\" == \"display\" {{ 0.44em }} else {{ 0.13em }}), {parts})"
+            "vec(delim: #none, gap: #(if \"{ARRAY_LINE_STYLE}\" == \"display\" {{ 0.514em }} else {{ 0.153em }}), {parts})"
         ),
     });
 }
@@ -686,15 +690,17 @@ fn parse_delimiter(reader: &mut Reader<&[u8]>, out: &mut String) {
     push_math(&mut delimited, &or_nothing(end, "closing"));
     let _ = std::fmt::Write::write_fmt(
         out,
-        format_args!("lr(size: #{BRACKET_SIZE_PERCENT}%, {delimited})"),
+        format_args!("lr(size: #({BRACKET_SIZE}), {delimited})"),
     );
 }
 
-/// How much of the height of the content a bracket covers at least. Word makes it
-/// as high as the content. The math font has a few heights only, and the next one
-/// above the content is up to 5pt too high at 11pt, which moves the lines below.
-/// TeX lets a bracket be a tenth shorter as well.
-const BRACKET_SIZE_PERCENT: u32 = 90;
+/// How much of the height of the content a bracket covers at least, the content taken
+/// to reach as far above the axis of the line as below it. Word draws the smallest
+/// bracket of the font that covers it: measured with brackets that cover 0.823 of it
+/// or more, while one that would cover 0.821 is passed over (issue #2860).
+///
+/// Typst accepts a bracket 0.1em shorter than the size it is asked for.
+const BRACKET_SIZE: &str = "82.2% + 0.1em";
 
 /// The characters an `m:d` puts around and between its operands, each empty
 /// where Word draws none.
@@ -766,6 +772,8 @@ struct RunProperties {
     is_text: bool,
     is_word_bold: bool,
     is_word_italic: bool,
+    color: Option<[u8; 3]>,
+    size_pt: Option<f64>,
 }
 
 impl RunProperties {
@@ -788,6 +796,16 @@ impl RunProperties {
                     b"nor" => self.is_text = is_switched_on(e),
                     b"b" => self.is_word_bold = is_switched_on(e),
                     b"i" => self.is_word_italic = is_switched_on(e),
+                    b"color" => {
+                        self.color = xml_util::get_attr_str(e, b"val")
+                            .and_then(|value| xml_util::parse_hex_color(&value))
+                            .map(|color| [color.r, color.g, color.b]);
+                    }
+                    b"sz" => {
+                        self.size_pt = xml_util::get_attr_str(e, b"val")
+                            .and_then(|value| value.parse::<f64>().ok())
+                            .map(|half_points| half_points / 2.0);
+                    }
                     // It holds the `w:rPr` from before a tracked change.
                     b"rPrChange" => xml_util::skip_element(reader, b"rPrChange"),
                     _ => {}
@@ -807,6 +825,8 @@ impl RunProperties {
                 is_upright: !self.is_word_italic,
                 is_bold: self.is_word_bold,
                 is_text: true,
+                color: self.color,
+                size_pt: self.size_pt,
             };
         }
         LetterStyle {
@@ -814,6 +834,8 @@ impl RunProperties {
             is_upright: matches!(self.style.as_str(), "p" | "b"),
             is_bold: matches!(self.style.as_str(), "b" | "bi"),
             is_text: false,
+            color: self.color,
+            size_pt: self.size_pt,
         }
     }
 }
