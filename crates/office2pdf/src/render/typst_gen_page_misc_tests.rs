@@ -4293,7 +4293,7 @@ fn test_section_page_numbering_updates_the_counter_and_its_numerals() {
     assert!(
         output
             .source
-            .contains(r#"#context counter(page).display("i")"#),
+            .contains(r#"#context numbering("i", o2p-page-number())"#),
         "the PAGE field renders the section's numerals: {}",
         output.source
     );
