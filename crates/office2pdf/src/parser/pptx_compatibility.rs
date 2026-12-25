@@ -1,4 +1,8 @@
 use std::borrow::Cow;
+#[cfg(not(target_arch = "wasm32"))]
+use std::time::Instant;
+#[cfg(target_arch = "wasm32")]
+use web_time::Instant;
 
 use quick_xml::events::Event;
 use quick_xml::name::{QName, ResolveResult};
@@ -15,7 +19,7 @@ pub(super) fn select_alternate_content(xml: &str) -> Result<Cow<'_, str>, Conver
     if !xml.contains("AlternateContent") {
         return Ok(Cow::Borrowed(xml));
     }
-    let started = std::time::Instant::now();
+    let started = Instant::now();
     let mut reader = NsReader::from_str(xml);
     let mut scopes = Vec::new();
     let mut depth = 0usize;
