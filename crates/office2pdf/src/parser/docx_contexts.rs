@@ -80,6 +80,7 @@ pub(super) use vml::{VmlTextBoxContext, VmlTextBoxInfo, horizontal_rule};
 pub(super) use word_wrap::{WordWrapContext, scan_style_word_wrap};
 pub(super) use wrap::{WrapContext, build_wrap_context_from_xml};
 
+use super::lists::NumberingContext;
 use super::text::ThemeFonts;
 
 /// Bundled conversion contexts threaded through the recursive DOCX call tree.
@@ -88,6 +89,7 @@ use super::text::ThemeFonts;
 /// parameters, eliminating `#[allow(clippy::too_many_arguments)]` annotations.
 pub(super) struct DocxConversionContext {
     pub(super) theme_fonts: ThemeFonts,
+    pub(super) numbering: NumberingContext,
     pub(super) notes: NoteContext,
     pub(super) wraps: WrapContext,
     pub(super) picture_crops: PictureCropContext,
@@ -133,10 +135,12 @@ impl DocxConversionContext {
         paragraph_property_defaults_are_declared: bool,
         theme_fonts: ThemeFonts,
         theme_xml: Option<&str>,
+        numbering: NumberingContext,
     ) -> Self {
         let story_xml: Option<&str> = Some(story_xml);
         Self {
             theme_fonts,
+            numbering,
             smartart: super::smartart::SmartArtContext::default(),
             notes: NoteContext::empty(),
             wraps: build_wrap_context_from_xml(story_xml),

@@ -126,7 +126,8 @@ pub struct ParagraphStyle {
     /// The line breaks in the runs' text that resume the next line below
     /// the floating objects beside it (`w:br w:clear`), in text order.
     pub clearing_breaks: Box<[ClearingBreak]>,
-    /// Leading runs carry a list number and source separator inside the paragraph frame.
+    /// Leading runs carry a list label, number or bullet, and its separator inside the
+    /// paragraph frame.
     pub has_inline_list_number: bool,
     /// Resolved numbering suffix; absent for generic list paragraphs.
     pub numbering_suffix: Option<ListMarkerSuffix>,
@@ -225,9 +226,11 @@ pub struct ParagraphStyle {
     ///
     /// Word formats the label with the paragraph mark's run properties,
     /// resolved over the paragraph style and document defaults, whatever the
-    /// item's runs state (issue #2337). The renderer formats numbers with it;
-    /// bullets keep the formatting their runs share until a native probe
-    /// settles which mark properties Word gives them. Boxed as
+    /// item's runs state (issue #2337). A label drawn in the line, as in a
+    /// table cell or a text box, takes it, number or bullet. In a list the
+    /// renderer formats numbers with it; bullets keep the formatting their
+    /// runs share until a native probe settles which mark properties Word
+    /// gives them. Boxed as
     /// `paragraph_mark_text_style` is. `None` for a paragraph without Word
     /// numbering, and for a format whose labels take the item's run
     /// formatting.

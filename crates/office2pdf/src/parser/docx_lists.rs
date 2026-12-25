@@ -1,4 +1,6 @@
-use std::collections::{BTreeMap, HashMap};
+use std::cell::{Cell, RefCell};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::rc::Rc;
 
 use crate::ir::{
     Block, List, ListItem, ListKind, ListLevelStyle, ListMarkerSuffix, NumberingPattern, Paragraph,
@@ -23,12 +25,23 @@ pub(super) struct StyleSuppliedIndents {
     pub(super) first_line: bool,
 }
 
+/// The start of a level with a `w:startOverride`.
+#[derive(Debug, Clone, Copy)]
+struct StartOverride {
+    start: u32,
+    /// Whether the `w:numId` also has a definition of its own for the level, whose
+    /// `w:start`, if any, Word takes then. It does not restart the level by itself.
+    has_own_level: bool,
+}
+
 #[derive(Debug, Clone)]
 struct ResolvedListLevel {
     style: ListLevelStyle,
     paragraph_style: ParagraphStyle,
+    /// The start of the abstract definition.
     start: u32,
-    has_start_override: bool,
+    /// The start that the `w:numId` states instead.
+    start_override: Option<StartOverride>,
     restart_trigger: Option<u32>,
     /// Raw Word `lvlText` (e.g. "제%1조") for inline-numbered paragraphs.
     level_text: String,
@@ -49,7 +62,7 @@ struct RawListLevel {
     level_text: String,
     paragraph_style: ParagraphStyle,
     marker_style: Option<TextStyle>,
-    has_start_override: bool,
+    start_override: Option<StartOverride>,
     uses_legal_numbering: bool,
     restart_trigger: Option<u32>,
 }
@@ -64,9 +77,124 @@ enum NumberingSeries {
 struct NumberingCounter {
     value: u32,
     is_implicit: bool,
+    /// Whether the first item of the series, a descendant, counted it implicitly.
+    opens_series: bool,
 }
 
 pub(super) type NumberingMap = HashMap<usize, ResolvedNumbering>;
+
+/// What the counters of one story's lists have reached.
+#[derive(Default)]
+struct StoryCounters {
+    counters: HashMap<NumberingSeries, BTreeMap<u32, NumberingCounter>>,
+    /// Each `w:numId` that has had an item, by series.
+    used_num_ids: HashMap<NumberingSeries, HashSet<usize>>,
+    /// The levels of each `w:numId` that have had an item, whose start override is spent.
+    used_levels: HashSet<(usize, u32)>,
+}
+
+/// The number Word gives a list paragraph.
+#[derive(Debug, Clone)]
+pub(super) struct ListNumber {
+    /// Its level's counter; `None` at a bulleted level.
+    value: Option<u32>,
+    /// Whether the counter did more than continue from the item before.
+    starts_run: bool,
+    /// The label of a numbered level, with the counters of the levels it names.
+    label: String,
+}
+
+/// The document's list definitions and the counters of the story being converted.
+///
+/// Word counts a story's list paragraphs in document order, through the cells of its
+/// tables and across its sections. It counts the document's text boxes together, apart
+/// from the text around them (measured in Word for Mac 16.118).
+#[derive(Default)]
+pub(super) struct NumberingContext {
+    numberings: Rc<NumberingMap>,
+    /// The `w:numId` and `w:ilvl` of each paragraph style that states them.
+    styles: Rc<HashMap<String, (usize, u32)>>,
+    text: RefCell<StoryCounters>,
+    text_boxes: RefCell<StoryCounters>,
+    text_box_depth: Cell<usize>,
+}
+
+/// Counts list paragraphs as a text box's until it is dropped.
+pub(super) struct TextBoxNumbering<'a>(&'a Cell<usize>);
+
+impl Drop for TextBoxNumbering<'_> {
+    fn drop(&mut self) {
+        self.0.set(self.0.get() - 1);
+    }
+}
+
+impl NumberingContext {
+    pub(super) fn new(numberings: NumberingMap, styles: &docx_rs::Styles) -> Self {
+        let mut levels: HashMap<String, (usize, u32)> = HashMap::new();
+        // The first of several styles with one ID is the one the style lookups take.
+        for style in styles.styles.iter().rev() {
+            let property = style.paragraph_property.numbering_property.as_ref();
+            match property.and_then(numbered_level) {
+                Some(level) => levels.insert(style.style_id.clone(), level),
+                None => levels.remove(&style.style_id),
+            };
+        }
+        Self {
+            numberings: Rc::new(numberings),
+            styles: Rc::new(levels),
+            ..Self::default()
+        }
+    }
+
+    /// The same definitions for a header or footer, whose lists count from the start.
+    pub(super) fn for_new_story(&self) -> Self {
+        Self {
+            numberings: Rc::clone(&self.numberings),
+            styles: Rc::clone(&self.styles),
+            ..Self::default()
+        }
+    }
+
+    pub(super) fn numberings(&self) -> &NumberingMap {
+        &self.numberings
+    }
+
+    pub(super) fn enter_text_box(&self) -> TextBoxNumbering<'_> {
+        self.text_box_depth.set(self.text_box_depth.get() + 1);
+        TextBoxNumbering(&self.text_box_depth)
+    }
+
+    /// The list level of a paragraph: its own `w:numPr`, or its style's, as Word's
+    /// built-in "List Bullet" and "List Number" have it. `w:numId="0"` takes it out.
+    pub(super) fn num_info(&self, para: &docx_rs::Paragraph) -> Option<NumInfo> {
+        let (num_id, level) = if para.has_numbering {
+            numbered_level(para.property.numbering_property.as_ref()?)?
+        } else {
+            *self.styles.get(&para.property.style.as_ref()?.val)?
+        };
+        Some(NumInfo {
+            num_id,
+            level,
+            style_supplied_indents: StyleSuppliedIndents::default(),
+        })
+    }
+
+    /// Counts the story's next list paragraph.
+    pub(super) fn count(&self, info: &NumInfo) -> ListNumber {
+        let story = if self.text_box_depth.get() == 0 {
+            &self.text
+        } else {
+            &self.text_boxes
+        };
+        story.borrow_mut().count(info, &self.numberings)
+    }
+}
+
+fn numbered_level(property: &docx_rs::NumberingProperty) -> Option<(usize, u32)> {
+    let num_id = property.id.as_ref()?.id;
+    let level = property.level.as_ref().map_or(0, |level| level.val as u32);
+    (num_id != 0).then_some((num_id, level))
+}
 
 fn serialize_string<T: serde::Serialize>(value: &T) -> Option<String> {
     serde_json::to_value(value)
@@ -214,7 +342,7 @@ fn extract_raw_level(
         level_text: serialize_string(&level.text).unwrap_or_default(),
         paragraph_style,
         marker_style: (marker_style != TextStyle::default()).then_some(marker_style),
-        has_start_override: false,
+        start_override: None,
         uses_legal_numbering: level.is_lgl.is_some(),
         restart_trigger,
     }
@@ -248,34 +376,40 @@ fn resolve_numbering(
 
     for override_level in &num.level_overrides {
         let level_index = override_level.level as u32;
+        let mut own_start: Option<u32> = None;
         if let Some(level) = &override_level.override_level {
-            let abstract_restart_trigger = raw_levels
-                .get(&level_index)
-                .and_then(|level| level.restart_trigger);
+            let abstract_level = raw_levels.get(&level_index);
+            let abstract_restart_trigger = abstract_level.and_then(|level| level.restart_trigger);
+            let abstract_start = abstract_level.map(|level| level.start);
             let mut raw_level = extract_raw_level(level, style_map, theme_fonts);
-            raw_level.has_start_override = true;
+            own_start = Some(raw_level.start);
+            raw_level.start = abstract_start.unwrap_or(raw_level.start);
             // Word ignores lvlRestart in complete level overrides (MS-OI29500
             // 2.1.282); the abstract policy remains in force.
             raw_level.restart_trigger = abstract_restart_trigger;
             raw_levels.insert(level_index, raw_level);
         }
         if let Some(start) = override_level.override_start {
+            let start_override = StartOverride {
+                // The library reads a missing `w:start` as 0; Word then takes the
+                // `w:startOverride`. TODO(explicit zero start): a stated 0 is read as
+                // missing too, but Word starts at 0.
+                start: own_start.filter(|own| *own > 0).unwrap_or(start as u32),
+                has_own_level: own_start.is_some(),
+            };
             raw_levels
                 .entry(level_index)
-                .and_modify(|level| {
-                    level.start = start as u32;
-                    level.has_start_override = true;
-                })
                 .or_insert_with(|| RawListLevel {
                     start: start as u32,
                     number_format: "decimal".to_string(),
                     level_text: format!("%{}.", level_index + 1),
                     paragraph_style: ParagraphStyle::default(),
                     marker_style: None,
-                    has_start_override: true,
+                    start_override: None,
                     uses_legal_numbering: false,
                     restart_trigger: None,
-                });
+                })
+                .start_override = Some(start_override);
         }
     }
 
@@ -311,7 +445,7 @@ fn resolve_numbering(
                     },
                     paragraph_style: level.paragraph_style.clone(),
                     start: level.start,
-                    has_start_override: level.has_start_override,
+                    start_override: level.start_override,
                     restart_trigger: level.restart_trigger,
                 },
             )
@@ -341,68 +475,18 @@ pub(super) fn build_numbering_map(
         .collect()
 }
 
-/// Extract numbering info from a paragraph, if it has numPr.
-///
-/// Falls back to the style definition when the paragraph carries no inline
-/// `<w:numPr>` — this handles Word built-in list styles such as "List Bullet"
-/// and "List Number" whose numbering is defined on the style, not the paragraph.
-pub(super) fn extract_num_info(
-    para: &docx_rs::Paragraph,
-    styles: &docx_rs::Styles,
-) -> Option<NumInfo> {
-    if para.has_numbering {
-        let numbering_property = para.property.numbering_property.as_ref()?;
-        let num_id = numbering_property.id.as_ref()?.id;
-        let level = numbering_property
-            .level
-            .as_ref()
-            .map_or(0, |level| level.val as u32);
-        if num_id == 0 {
-            return None;
-        }
-        return Some(NumInfo {
-            num_id,
-            level,
-            style_supplied_indents: StyleSuppliedIndents::default(),
-        });
-    }
-
-    let style_id = para
-        .property
-        .style
-        .as_ref()
-        .map(|style| style.val.as_str())?;
-    let style = styles
-        .styles
-        .iter()
-        .find(|style| style.style_id == style_id)?;
-    let numbering_property = style.paragraph_property.numbering_property.as_ref()?;
-    let num_id = numbering_property.id.as_ref()?.id;
-    let level = numbering_property
-        .level
-        .as_ref()
-        .map_or(0, |level| level.val as u32);
-    if num_id == 0 {
-        return None;
-    }
-    Some(NumInfo {
-        num_id,
-        level,
-        style_supplied_indents: StyleSuppliedIndents::default(),
-    })
-}
-
 /// An intermediate element that carries optional numbering info alongside blocks.
 pub(super) enum TaggedElement {
     /// A regular block (non-list paragraph, table, image, page break, etc.)
     Plain(Vec<Block>),
-    /// A list paragraph with its numbering info and the paragraph IR.
+    /// A list paragraph with its numbering info, its number and the paragraph IR.
     ///
     /// Boxed because a `Paragraph` is an order of magnitude larger than the
     /// `Plain` variant's vector, and every element of the stream would
     /// otherwise be sized for the larger one.
     ListParagraph {
         info: NumInfo,
+        number: ListNumber,
         paragraph: Box<Paragraph>,
     },
 }
@@ -509,25 +593,33 @@ fn reset_deeper_numbering_counters(
 
 // Word counts a missing resettable ancestor before its descendant. Never-
 // restarting ancestors initialize only on physical items, as native probes show.
+// The start is the list's override of it, except at the list's first item.
 fn initialize_implicit_numbering_ancestors(
     counters: &mut BTreeMap<u32, NumberingCounter>,
     used_level: u32,
     numbering: &ResolvedNumbering,
+    opens_list: bool,
+    opens_series: bool,
 ) {
     for (ancestor_level, level) in numbering.levels.range(..used_level) {
         if level.style.kind != ListKind::Ordered || level.restart_trigger == Some(0) {
             continue;
         }
         counters.entry(*ancestor_level).or_insert_with(|| {
+            let start: u32 = level
+                .start_override
+                .filter(|_| !opens_list)
+                .map_or(level.start, |start_override| start_override.start);
             tracing::trace!(
                 used_level,
                 ancestor_level,
-                start = level.start,
+                start,
                 "Initialized implicit DOCX numbering ancestor"
             );
             NumberingCounter {
-                value: level.start,
+                value: start,
                 is_implicit: true,
+                opens_series,
             }
         });
     }
@@ -615,6 +707,187 @@ fn finalize_list(numbered_items: Vec<NumberedItem>, numberings: &NumberingMap) -
     }
 }
 
+impl StoryCounters {
+    fn count(&mut self, info: &NumInfo, numberings: &NumberingMap) -> ListNumber {
+        let series = numbering_series(info.num_id, numberings);
+        let used_num_ids = self.used_num_ids.entry(series).or_default();
+        let opens_series: bool = used_num_ids.is_empty();
+        let opens_list: bool = used_num_ids.insert(info.num_id);
+        let is_only_list: bool = used_num_ids.len() == 1;
+        let numbering = numberings.get(&info.num_id);
+        if let Some(counters) = self.counters.get_mut(&series) {
+            reset_deeper_numbering_counters(counters, info.level, numbering);
+        }
+        let ordered = numbering.and_then(|numbering| {
+            let level = numbering.levels.get(&info.level)?;
+            (level.style.kind == ListKind::Ordered).then_some((numbering, level))
+        });
+        let Some((numbering, level)) = ordered else {
+            return ListNumber {
+                value: None,
+                starts_run: false,
+                label: String::new(),
+            };
+        };
+        let counters = self.counters.entry(series).or_default();
+        initialize_implicit_numbering_ancestors(
+            counters,
+            info.level,
+            numbering,
+            opens_list,
+            opens_series,
+        );
+        let is_first_use: bool = self.used_levels.insert((info.num_id, info.level));
+        let previous: Option<NumberingCounter> = counters.get(&info.level).copied();
+        // Word starts a level again at its override once, at the first item of the
+        // `w:numId` there. That item takes the override's second number if the series
+        // opened with a descendant of the same `w:numId` and has no other list, unless
+        // the `w:numId` defines the level itself (measured in Word for Mac 16.118).
+        let first_use: Option<StartOverride> = level.start_override.filter(|_| is_first_use);
+        let restart: Option<u32> = first_use.map(|start_override| {
+            let takes_second: bool = is_only_list
+                && !start_override.has_own_level
+                && previous.is_some_and(|counter| counter.is_implicit && counter.opens_series);
+            start_override.start.saturating_add(u32::from(takes_second))
+        });
+        let value: u32 = restart.unwrap_or_else(|| match previous {
+            Some(counter) => counter.value.saturating_add(1),
+            None => level
+                .start_override
+                .map_or(level.start, |start_override| start_override.start),
+        });
+        counters.insert(
+            info.level,
+            NumberingCounter {
+                value,
+                is_implicit: false,
+                opens_series: false,
+            },
+        );
+        ListNumber {
+            value: Some(value),
+            starts_run: level.restart_trigger.is_some()
+                || restart.is_some()
+                || previous.is_none_or(|counter| counter.is_implicit),
+            label: format_inline_number(info.level, numbering, counters),
+        }
+    }
+}
+
+/// Whether Word leaves out a level's label and indent. Within its documented 0..=7
+/// range, a `w:lvlRestart` of the level itself or a later one does so at a child
+/// level; the root's is ignored. The paragraph keeps the formatting it states.
+fn level_is_unlabelled(level: u32, resolved: Option<&ResolvedListLevel>) -> bool {
+    let trigger: Option<u32> = resolved.and_then(|resolved| resolved.restart_trigger);
+    let is_unlabelled: bool =
+        level > 0 && trigger.is_some_and(|trigger| (1..=7).contains(&trigger) && trigger >= level);
+    if is_unlabelled {
+        tracing::trace!(
+            level,
+            restart_trigger = ?trigger,
+            "Suppressed DOCX numbering marker and level indentation"
+        );
+    }
+    is_unlabelled
+}
+
+/// Draws a list paragraph's label as text at the start of its first line, before the
+/// level's separator. The paragraph stays one, with its own frame, alignment and gaps.
+/// `replaces_symbol_font` is [`crate::numbering::displayable_bullet`]'s.
+fn put_label_in_line(
+    paragraph: &mut Paragraph,
+    label: String,
+    replaces_symbol_font: bool,
+    level: &ResolvedListLevel,
+) {
+    paragraph.style.has_inline_list_number = true;
+    paragraph.style.numbering_suffix = level.paragraph_style.numbering_suffix;
+    // The paragraph mark formats the number, not the first run (issue #2337).
+    let mut label_style: TextStyle = paragraph
+        .style
+        .numbering_label_style
+        .as_deref()
+        .or_else(|| paragraph.runs.first().map(|run| &run.style))
+        .cloned()
+        .unwrap_or_default();
+    if let Some(marker_style) = &level.style.marker_style {
+        let text_family: Option<String> = label_style.font_family.clone();
+        label_style.merge_from(marker_style);
+        if replaces_symbol_font {
+            label_style.font_family = text_family;
+        }
+    }
+    let suffix = paragraph
+        .style
+        .numbering_suffix
+        .unwrap_or(ListMarkerSuffix::Tab);
+    let label_run = |text: String, style: TextStyle| Run {
+        text,
+        style,
+        href: None,
+        footnote: None,
+        inline_box: None,
+    };
+    if suffix == ListMarkerSuffix::Space {
+        // Word's generated separator uses Arial at the marker's size,
+        // independently of its label family.
+        let separator_style = TextStyle {
+            font_family: Some("Arial".to_string()),
+            font_size: label_style.font_size,
+            ..TextStyle::default()
+        };
+        paragraph
+            .runs
+            .insert(0, label_run(" ".to_string(), separator_style));
+    }
+    let text: String = if suffix == ListMarkerSuffix::Tab {
+        format!("{label}\t")
+    } else {
+        label
+    };
+    paragraph.runs.insert(0, label_run(text, label_style));
+    tracing::trace!(?suffix, "Rendered DOCX inline numbering separator");
+}
+
+/// Draws the label of a list paragraph that stays a paragraph, in a table cell or a
+/// text box, and gives it the indents of its level.
+pub(super) fn label_paragraph(
+    paragraph: &mut Paragraph,
+    info: &NumInfo,
+    number: ListNumber,
+    numberings: &NumberingMap,
+) {
+    let Some(level) = numberings
+        .get(&info.num_id)
+        .and_then(|numbering| numbering.levels.get(&info.level))
+        .filter(|level| !level_is_unlabelled(info.level, Some(level)))
+    else {
+        return;
+    };
+    // Under a direct `w:numPr` the level's indents outrank the style's.
+    if info.style_supplied_indents.left && level.paragraph_style.indent_left.is_some() {
+        paragraph.style.indent_left = None;
+    }
+    if info.style_supplied_indents.first_line && level.paragraph_style.indent_first_line.is_some() {
+        paragraph.style.indent_first_line = None;
+    }
+    apply_numbering_level_indentation(paragraph, Some(&level.paragraph_style));
+    let (label, replaces_symbol_font): (String, bool) = match level.style.kind {
+        ListKind::Ordered => (number.label, false),
+        ListKind::Unordered => crate::numbering::displayable_bullet(
+            level.style.marker_text.as_deref().unwrap_or_default(),
+            level
+                .style
+                .marker_style
+                .as_ref()
+                .and_then(|style| style.font_family.as_deref()),
+        ),
+    };
+    if !label.is_empty() {
+        put_label_in_line(paragraph, label, replaces_symbol_font, level);
+    }
+}
+
 /// Group consecutive list paragraphs into List blocks. Compatible adjacent list
 /// paragraphs are merged even when their `numId` differs, so ordered numbering
 /// continues and `ilvl` nesting is preserved (issue #176). A top-level change
@@ -626,23 +899,18 @@ pub(super) fn group_into_lists(
 ) -> Vec<Block> {
     let mut result: Vec<Block> = Vec::new();
     let mut current_list: Vec<NumberedItem> = Vec::new();
-    let mut counters: HashMap<NumberingSeries, BTreeMap<u32, NumberingCounter>> = HashMap::new();
-    let mut last_num_id: HashMap<NumberingSeries, usize> = HashMap::new();
 
     for element in elements {
         match element {
-            TaggedElement::ListParagraph { info, paragraph } => {
+            TaggedElement::ListParagraph {
+                info,
+                number,
+                mut paragraph,
+            } => {
                 let series = numbering_series(info.num_id, numberings);
-                let resolved_numbering = numberings.get(&info.num_id);
-                let resolved_level =
-                    resolved_numbering.and_then(|numbering| numbering.levels.get(&info.level));
-                let is_ordered =
-                    resolved_level.is_some_and(|level| level.style.kind == ListKind::Ordered);
-                let is_num_id_change = last_num_id
-                    .get(&series)
-                    .is_some_and(|previous| *previous != info.num_id);
-                let has_explicit_restart = resolved_level
-                    .is_some_and(|level| level.has_start_override && is_num_id_change);
+                let resolved_level = numberings
+                    .get(&info.num_id)
+                    .and_then(|numbering| numbering.levels.get(&info.level));
                 let changes_series = current_list
                     .last()
                     .is_some_and(|numbered| numbered.series != series);
@@ -672,64 +940,14 @@ pub(super) fn group_into_lists(
                     )));
                 }
                 let is_first_in_block = current_list.is_empty();
-                let mut paragraph = paragraph;
-                if let Some(series_counters) = counters.get_mut(&series) {
-                    reset_deeper_numbering_counters(
-                        series_counters,
-                        info.level,
-                        resolved_numbering,
-                    );
-                }
 
-                if is_ordered {
-                    initialize_implicit_numbering_ancestors(
-                        counters.entry(series).or_default(),
-                        info.level,
-                        resolved_numbering.expect("ordered numbering must be resolved"),
-                    );
-                }
-
-                // Within Word's documented 0..=7 range, same/later triggers
-                // suppress a child level's marker and numbering indent. Root
-                // flags are ignored; paragraph-owned formatting remains intact.
-                let suppresses_marker: bool = info.level > 0
-                    && resolved_level.is_some_and(|level| {
-                        level.restart_trigger.is_some_and(|trigger| {
-                            (1..=7).contains(&trigger) && trigger >= info.level
-                        })
-                    });
-                if suppresses_marker {
-                    if is_ordered {
-                        let level = resolved_level.expect("ordered level must be resolved");
-                        let series_counters = counters.entry(series).or_default();
-                        let number: u32 = if has_explicit_restart {
-                            level.start
-                        } else {
-                            series_counters
-                                .get(&info.level)
-                                .map_or(level.start, |counter| counter.value.saturating_add(1))
-                        };
-                        series_counters.insert(
-                            info.level,
-                            NumberingCounter {
-                                value: number,
-                                is_implicit: false,
-                            },
-                        );
-                    }
-                    last_num_id.insert(series, info.num_id);
+                if level_is_unlabelled(info.level, resolved_level) {
                     if !current_list.is_empty() {
                         result.push(Block::List(finalize_list(
                             std::mem::take(&mut current_list),
                             numberings,
                         )));
                     }
-                    tracing::trace!(
-                        num_id = info.num_id,
-                        level = info.level,
-                        restart_trigger = ?resolved_level.and_then(|level| level.restart_trigger),
-                        "Suppressed DOCX numbering marker and level indentation"
-                    );
                     result.push(Block::Paragraph(*paragraph));
                     continue;
                 }
@@ -738,27 +956,23 @@ pub(super) fn group_into_lists(
                 // number, source separator, first-line text, and continuation
                 // lines wrap back to the margin. A hanging-indent list would
                 // indent every continuation line instead (issue #357).
-                let is_flush_numbered = is_ordered
-                    && resolved_level.is_some_and(|level| {
-                        level.paragraph_style.indent_left == Some(0.0)
-                            && level.paragraph_style.indent_first_line == Some(0.0)
-                    })
-                    && paragraph.style.indent_left.unwrap_or(0.0) == 0.0
+                let is_flush_numbered = resolved_level.is_some_and(|level| {
+                    level.paragraph_style.indent_left == Some(0.0)
+                        && level.paragraph_style.indent_first_line == Some(0.0)
+                }) && paragraph.style.indent_left.unwrap_or(0.0) == 0.0
                     && paragraph.style.indent_first_line.unwrap_or(0.0) == 0.0;
                 let has_paragraph_frame: bool =
                     paragraph.style.background.is_some() || paragraph.style.border.is_some();
-                let is_inline_numbered: bool =
-                    is_flush_numbered || (is_ordered && has_paragraph_frame);
-                if is_inline_numbered {
-                    let level = resolved_level.expect("ordered level must be resolved");
-                    paragraph.style.has_inline_list_number = true;
-                    paragraph.style.numbering_suffix = level.paragraph_style.numbering_suffix;
+                if number.value.is_some()
+                    && (is_flush_numbered || has_paragraph_frame)
+                    && let Some(level) = resolved_level
+                {
                     if !is_flush_numbered {
                         // The list renderer emits item runs without their paragraph frame.
                         // Inline numbering lets normal paragraph codegen keep shading and borders.
                         apply_numbering_level_indentation(
                             &mut paragraph,
-                            resolved_level.map(|level| &level.paragraph_style),
+                            Some(&level.paragraph_style),
                         );
                     }
                     let number_tab_position: f64 = paragraph.style.indent_left.unwrap_or(0.0);
@@ -775,88 +989,13 @@ pub(super) fn group_into_lists(
                         );
                         paragraph.style.tab_stops = Some(tab_stops);
                     }
-                    let series_counters = counters.entry(series).or_default();
-                    let should_restart =
-                        has_explicit_restart || !series_counters.contains_key(&info.level);
-                    let number = if should_restart {
-                        level.start
-                    } else {
-                        series_counters[&info.level].value.saturating_add(1)
-                    };
-                    series_counters.insert(
-                        info.level,
-                        NumberingCounter {
-                            value: number,
-                            is_implicit: false,
-                        },
-                    );
-                    last_num_id.insert(series, info.num_id);
-
                     if !current_list.is_empty() {
                         result.push(Block::List(finalize_list(
                             std::mem::take(&mut current_list),
                             numberings,
                         )));
                     }
-                    let label = format_inline_number(
-                        info.level,
-                        resolved_numbering.expect("ordered numbering must be resolved"),
-                        series_counters,
-                    );
-                    // The paragraph mark formats the number, not the first
-                    // run (issue #2337).
-                    let mut prefix_style = paragraph
-                        .style
-                        .numbering_label_style
-                        .as_deref()
-                        .or_else(|| paragraph.runs.first().map(|run| &run.style))
-                        .cloned()
-                        .unwrap_or_default();
-                    if let Some(marker_style) = &level.style.marker_style {
-                        prefix_style.merge_from(marker_style);
-                    }
-                    let suffix = level
-                        .paragraph_style
-                        .numbering_suffix
-                        .unwrap_or(ListMarkerSuffix::Tab);
-                    if suffix == ListMarkerSuffix::Space {
-                        // Word's generated separator uses Arial at the
-                        // marker's size, independently of its label family.
-                        paragraph.runs.insert(
-                            0,
-                            Run {
-                                text: " ".to_string(),
-                                style: crate::ir::TextStyle {
-                                    font_family: Some("Arial".to_string()),
-                                    font_size: prefix_style.font_size,
-                                    ..crate::ir::TextStyle::default()
-                                },
-                                href: None,
-                                footnote: None,
-                                inline_box: None,
-                            },
-                        );
-                    }
-                    paragraph.runs.insert(
-                        0,
-                        Run {
-                            text: if suffix == ListMarkerSuffix::Tab {
-                                format!("{label}\t")
-                            } else {
-                                label
-                            },
-                            style: prefix_style,
-                            href: None,
-                            footnote: None,
-                            inline_box: None,
-                        },
-                    );
-                    tracing::trace!(
-                        num_id = info.num_id,
-                        level = info.level,
-                        ?suffix,
-                        "Rendered DOCX inline numbering separator"
-                    );
+                    put_label_in_line(&mut paragraph, number.label, false, level);
                     result.push(Block::Paragraph(*paragraph));
                     continue;
                 }
@@ -875,45 +1014,15 @@ pub(super) fn group_into_lists(
                 ) {
                     clamp_list_indent_at_margin(&mut paragraph.style);
                 }
-                let mut item = ListItem {
-                    content: vec![*paragraph],
-                    level: info.level,
-                    start_at: None,
-                };
-                if is_ordered {
-                    let level = resolved_level.expect("ordered level must be resolved");
-                    let series_counters = counters.entry(series).or_default();
-                    let should_restart =
-                        has_explicit_restart || !series_counters.contains_key(&info.level);
-                    let number = if should_restart {
-                        level.start
-                    } else {
-                        series_counters[&info.level].value.saturating_add(1)
-                    };
-                    let was_implicit: bool = series_counters
-                        .get(&info.level)
-                        .is_some_and(|counter| counter.is_implicit);
-                    series_counters.insert(
-                        info.level,
-                        NumberingCounter {
-                            value: number,
-                            is_implicit: false,
-                        },
-                    );
-                    if should_restart
-                        || is_first_in_block
-                        || changes_series
-                        || level.restart_trigger.is_some()
-                        || was_implicit
-                    {
-                        item.start_at = Some(number);
-                    }
-                }
-                last_num_id.insert(series, info.num_id);
+                let starts_run: bool = number.starts_run || is_first_in_block || changes_series;
                 current_list.push(NumberedItem {
                     num_id: info.num_id,
                     series,
-                    item,
+                    item: ListItem {
+                        content: vec![*paragraph],
+                        level: info.level,
+                        start_at: number.value.filter(|_| starts_run),
+                    },
                 });
             }
             TaggedElement::Plain(blocks) => {

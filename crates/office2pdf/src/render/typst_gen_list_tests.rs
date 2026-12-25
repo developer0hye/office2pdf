@@ -2388,3 +2388,35 @@ fn a_justified_word_list_item_fills_every_line_but_its_last() {
         body_start(left)
     );
 }
+
+/// Word for Mac 16.118 starts the text of a list item in an anchored text box at its hanging
+/// indent, also when the item states a tab stop further right.
+#[test]
+fn the_tab_after_a_label_in_a_fixed_text_box_ends_at_the_hanging_indent() {
+    let stops_of = |indent_left: f64, hanging: f64, stated: &[f64]| -> Vec<f64> {
+        let style = ParagraphStyle {
+            indent_left: Some(indent_left),
+            indent_first_line: Some(-hanging),
+            tab_stops: Some(
+                stated
+                    .iter()
+                    .map(|position| TabStop {
+                        position: *position,
+                        alignment: TabAlignment::Left,
+                        leader: TabLeader::None,
+                    })
+                    .collect(),
+            ),
+            has_inline_list_number: true,
+            ..ParagraphStyle::default()
+        };
+        fixed_text_label_tab_stops(&style)
+            .iter()
+            .map(|stop| stop.position)
+            .collect()
+    };
+    assert_eq!(stops_of(36.0, 18.0, &[]), [18.0]);
+    assert_eq!(stops_of(36.0, 18.0, &[229.5]), [18.0, 211.5]);
+    assert_eq!(stops_of(36.0, 18.0, &[10.0, 25.0]), [7.0, 18.0]);
+    assert!(stops_of(36.0, 0.0, &[10.0]).is_empty());
+}
