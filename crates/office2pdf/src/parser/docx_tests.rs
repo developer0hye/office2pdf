@@ -1235,7 +1235,7 @@ fn test_preserves_empty_paragraph_after_drawing_only_anchor() {
     let parser = DocxParser;
     let (doc, _warnings) = parser
         .parse(
-            &build_docx_with_math(document_xml),
+            &build_docx_with_document_xml(document_xml),
             &ConvertOptions::default(),
         )
         .unwrap();
@@ -1408,10 +1408,10 @@ fn test_hyperlink_multiple_links_in_paragraph() {
 #[path = "docx_notes_textbox_tests.rs"]
 mod notes_textbox_tests;
 
-// ── OMML math equation tests ──
+// ── Packages built from document.xml ──
 
-/// Build a DOCX ZIP with a custom document.xml containing OMML math.
-fn build_docx_with_math(document_xml: &str) -> Vec<u8> {
+/// Build a DOCX ZIP with a custom document.xml.
+fn build_docx_with_document_xml(document_xml: &str) -> Vec<u8> {
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
     let options = zip::write::SimpleFileOptions::default();
 
@@ -1459,7 +1459,7 @@ fn build_docx_with_math(document_xml: &str) -> Vec<u8> {
 
 /// Helper: build a DOCX from raw document.xml using the minimal ZIP scaffold.
 fn build_docx_with_columns(document_xml: &str) -> Vec<u8> {
-    build_docx_with_math(document_xml)
+    build_docx_with_document_xml(document_xml)
 }
 
 /// Helper: build a DOCX from raw `document.xml`, `styles.xml`, and
@@ -1569,6 +1569,8 @@ fn build_docx_with_styles_xml(document_xml: &str, styles_xml: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
+#[path = "docx_chart_metadata_tests.rs"]
+mod chart_metadata_tests;
 #[path = "docx_clearing_break_tests.rs"]
 mod clearing_break_tests;
 #[path = "docx_contextual_spacing_tests.rs"]
@@ -1590,8 +1592,6 @@ mod layout_rtl_tests;
 mod line_break_tests;
 #[path = "docx_list_label_tests.rs"]
 mod list_label_tests;
-#[path = "docx_math_chart_metadata_tests.rs"]
-mod math_chart_metadata_tests;
 #[path = "docx_paragraph_cursor_tests.rs"]
 mod paragraph_cursor_tests;
 #[path = "docx_paragraph_tab_tests.rs"]
@@ -2880,7 +2880,7 @@ fn docx_line_number_page_start_matches_native_word() {
 #[test]
 fn docx_line_number_default_start_displays_one() {
     let xml = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>First numbered line of a filing.</w:t></w:r></w:p><w:sectPr><w:pgMar w:left="1800" w:right="1800" w:top="1440" w:bottom="1440"/><w:lnNumType w:countBy="1"/></w:sectPr></w:body></w:document>"#;
-    let data = build_docx_with_math(xml);
+    let data = build_docx_with_document_xml(xml);
     let (document, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
     let numbers = compiled_margin_numbers(&document, 0);
     assert_eq!(
@@ -3132,7 +3132,7 @@ fn docx_section_alignment_reads_only_current_namespace_properties() {
 #[test]
 fn docx_section_vertical_justification_warns_without_losing_text() {
     let xml = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Filing body retained.</w:t></w:r></w:p><w:sectPr><w:vAlign w:val="both"/></w:sectPr></w:body></w:document>"#;
-    let data = build_docx_with_math(xml);
+    let data = build_docx_with_document_xml(xml);
     let (document, warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
     assert!(
         warnings

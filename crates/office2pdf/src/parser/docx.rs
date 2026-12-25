@@ -24,11 +24,11 @@ use self::contexts::scan_table_headers;
 use self::contexts::{
     BidiContext, ChartContext, ContextualSpacingContext, DocxConversionContext,
     DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
-    MathContext, NoteContent, NoteContext, PageFieldScan, ParagraphContextualSpacing,
-    ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan,
-    RunScanContext, SmallCapsContext, TableHeaderContext, TableStyleContext, VmlTextBoxContext,
-    VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext, build_chart_context_from_xml,
-    build_math_context_from_xml, build_note_context_from_xml, build_wrap_context_from_xml,
+    NoteContent, NoteContext, PageFieldScan, ParagraphContextualSpacing, ParagraphMarkContext,
+    ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan, RunScanContext,
+    SmallCapsContext, TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo,
+    WordWrapContext, WpgDrawingInfo, WrapContext, build_chart_context_from_xml,
+    build_note_context_from_xml, build_wrap_context_from_xml,
     extract_column_layout_from_section_property, is_note_reference_run, read_zip_text,
     scan_column_layouts, scan_line_numbering, scan_page_borders, scan_page_numbering,
     scan_section_alignment, scan_style_paragraph_shading, scan_style_word_wrap, seq_identifier,
@@ -252,7 +252,6 @@ fn build_document_metafile_image_map<R: Read + std::io::Seek>(
 struct ZipPreParseAssets {
     metadata: crate::ir::Metadata,
     ctx: DocxConversionContext,
-    math: MathContext,
     chart_ctx: ChartContext,
     column_layouts: Vec<Option<ColumnLayout>>,
     page_numbering: Vec<Option<PageNumbering>>,
@@ -318,7 +317,6 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
             let table_styles =
                 TableStyleContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref());
             let vml_text_boxes = VmlTextBoxContext::from_xml(doc_xml.as_deref());
-            let math = build_math_context_from_xml(doc_xml.as_deref());
             let chart_ctx = build_chart_context_from_xml(doc_xml.as_deref(), &mut archive);
             let column_layouts = doc_xml
                 .as_deref()
@@ -381,7 +379,6 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
             ZipPreParseAssets {
                 metadata,
                 ctx,
-                math,
                 chart_ctx,
                 column_layouts,
                 page_numbering,
@@ -423,7 +420,6 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 default_paragraph_style_is_defined: false,
                 paragraph_property_defaults_are_declared: false,
             },
-            math: MathContext::empty(),
             chart_ctx: ChartContext::empty(),
             column_layouts: Vec::new(),
             page_numbering: Vec::new(),
@@ -451,14 +447,14 @@ impl Parser for DocxParser {
         _options: &ConvertOptions,
     ) -> Result<(Document, Vec<ConvertWarning>), ConvertError> {
         let (expanded, mut warnings) = super::docx_alt_chunk::expand(data)?;
-        let data = expanded.as_ref();
+        let (marked, equations) = super::docx_math::mark_equations(expanded.as_ref())?;
+        let data = marked.as_ref();
         let default_tab_stop_pt: Option<f64> = extract_default_tab_stop_pt(data);
         let word_compatibility_mode: WordCompatibilityMode = extract_compatibility_mode(data);
         let hyphenates_automatically: bool = extract_auto_hyphenation(data);
         let ZipPreParseAssets {
             metadata,
             mut ctx,
-            mut math,
             mut chart_ctx,
             column_layouts,
             page_numbering,
@@ -645,11 +641,6 @@ impl Parser for DocxParser {
                         tagged = vec![TaggedElement::Plain(vec![Block::TextFrame(Box::new(
                             frame,
                         ))])];
-                    }
-                    // Inject math equations for this body child
-                    let eqs = math.take(idx);
-                    for eq in eqs {
-                        tagged.push(TaggedElement::Plain(vec![Block::MathEquation(eq)]));
                     }
                     // Inject charts for this body child
                     let chs = chart_ctx.take(idx);
@@ -873,6 +864,8 @@ impl Parser for DocxParser {
                 reason: "Mixed continuous section alignment is approximate during automatic pagination; explicit page breaks delimit the top-aligned shared segment".to_string(),
             });
         }
+
+        equations.set_in(&mut pages);
 
         Ok((
             Document {

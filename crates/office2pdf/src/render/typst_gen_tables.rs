@@ -4348,7 +4348,11 @@ fn generate_cell_paragraph(
                     style.tab_stops.as_deref(),
                     paragraph_default_tab_width_pt(style, cell.default_tab_width_pt),
                     eojeol_wrap,
-                    exact_line_ascent_pt,
+                    InlineBoxLine {
+                        line_spacing: None,
+                        exact_ascent_pt: exact_line_ascent_pt,
+                        equation_line_spacing: style.line_spacing,
+                    },
                     ctx,
                 )?;
                 if let Some(space_pt) = sheet_trailing_advance_space_pt(style, &para.runs) {
