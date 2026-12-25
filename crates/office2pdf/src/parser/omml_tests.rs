@@ -42,13 +42,13 @@ fn test_nth_root() {
 #[test]
 fn test_parentheses() {
     let xml = r#"<m:d><m:dPr><m:begChr m:val="("/><m:endChr m:val=")"/></m:dPr><m:e><m:r><m:t>x+y</m:t></m:r></m:e></m:d>"#;
-    assert_eq!(omml_to_typst(xml), "(x+y)");
+    assert_eq!(omml_to_typst(xml), r"lr(\(x+y\))");
 }
 
 #[test]
 fn test_complex_equation() {
     let xml = "<m:f><m:num><m:sSup><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sup><m:r><m:t>2</m:t></m:r></m:sup></m:sSup></m:num><m:den><m:d><m:e><m:r><m:t>b</m:t></m:r><m:r><m:t>+</m:t></m:r><m:r><m:t>c</m:t></m:r></m:e></m:d></m:den></m:f>";
-    assert_eq!(omml_to_typst(xml), "frac(a^2, (b+c))");
+    assert_eq!(omml_to_typst(xml), r"frac(a^2, lr(\(b+c\)))");
 }
 
 #[test]
@@ -517,22 +517,22 @@ fn test_operators_in_math_text() {
 
 #[test]
 fn test_floor_ceiling_delimiters() {
-    assert_eq!(map_delimiter("⌈"), "⌈");
-    assert_eq!(map_delimiter("⌉"), "⌉");
-    assert_eq!(map_delimiter("⌊"), "⌊");
-    assert_eq!(map_delimiter("⌋"), "⌋");
+    assert_eq!(map_delimiter("⌈"), r"\⌈");
+    assert_eq!(map_delimiter("⌉"), r"\⌉");
+    assert_eq!(map_delimiter("⌊"), r"\⌊");
+    assert_eq!(map_delimiter("⌋"), r"\⌋");
 }
 
 #[test]
 fn test_floor_delimiter_via_omml() {
     let xml = r#"<m:d><m:dPr><m:begChr m:val="⌊"/><m:endChr m:val="⌋"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d>"#;
-    assert_eq!(omml_to_typst(xml), "⌊x⌋");
+    assert_eq!(omml_to_typst(xml), r"lr(\⌊x\⌋)");
 }
 
 #[test]
 fn test_ceiling_delimiter_via_omml() {
     let xml = r#"<m:d><m:dPr><m:begChr m:val="⌈"/><m:endChr m:val="⌉"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d>"#;
-    assert_eq!(omml_to_typst(xml), "⌈x⌉");
+    assert_eq!(omml_to_typst(xml), r"lr(\⌈x\⌉)");
 }
 
 // --- Extended accent mappings ---
@@ -847,6 +847,106 @@ fn any_character_can_be_a_bracket() {
                 "{begin}{end} gave `{typst}`"
             );
         }
+    }
+}
+
+/// The brackets a document can pair in any way, `[a;b[` for one.
+#[cfg(not(target_arch = "wasm32"))]
+const BRACKETS: &str = "()[]{}|‖∥<>⟨⟩〈〉⌈⌉⌊⌋⟦⟧⟪⟫⟮⟯⎰⎱⦃⦄⦅⦆/";
+
+/// A part of an equation can stand in a function call, as a displayed equation
+/// does as a whole, so a bracket or a comma that Typst takes for its own ends
+/// the call or adds an argument.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn any_two_brackets_can_stand_around_the_content() {
+    let run = |text: char| format!("<m:r><m:t>{text}</m:t></m:r>");
+    let delimited = |begin: char, end: char| -> String {
+        let [begin, end] = [begin, end]
+            .map(|character| quick_xml::escape::escape(character.to_string()).into_owned());
+        format!(
+            r#"<m:d><m:dPr><m:begChr m:val="{begin}"/><m:endChr m:val="{end}"/></m:dPr><m:e>{}</m:e><m:e>{}</m:e></m:d>"#,
+            run('a'),
+            run('b')
+        )
+    };
+    for wrap in [
+        "{}".to_string(),
+        format!("<m:f><m:num>{{}}</m:num><m:den>{}</m:den></m:f>", run('2')),
+        format!(
+            "<m:sSup><m:e>{}</m:e><m:sup>{{}}</m:sup></m:sSup>",
+            run('x')
+        ),
+        format!(
+            "<m:m><m:mr><m:e>{{}}</m:e><m:e>{}</m:e></m:mr></m:m>",
+            run('c')
+        ),
+        r#"<m:d><m:dPr><m:begChr m:val="]"/><m:endChr m:val="("/></m:dPr><m:e>{}</m:e></m:d>"#
+            .to_string(),
+    ] {
+        let source: String = BRACKETS
+            .chars()
+            .flat_map(|begin| BRACKETS.chars().map(move |end| (begin, end)))
+            .map(|(begin, end)| {
+                let omml: String = wrap.replace("{}", &delimited(begin, end));
+                format!("$inline({})$ ", omml_to_typst(&omml))
+            })
+            .collect();
+        let text: String = crate::render::pdf::compiled_text_runs(&source, 0)
+            .unwrap_or_else(|error| panic!("{wrap}: {error}"))
+            .into_iter()
+            .map(|run| run.text)
+            .collect();
+        assert!(text.contains('𝑎'), "{wrap}: {text}");
+    }
+}
+
+/// The same for brackets written as text of a run, where nothing pairs them.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_bracket_in_the_text_of_an_equation_needs_no_partner() {
+    for bracket in BRACKETS.chars() {
+        for text in [
+            format!("{bracket}a"),
+            format!("a{bracket}"),
+            bracket.to_string(),
+        ] {
+            let typst: String = map_math_text(&text);
+            for source in [
+                format!("$inline({typst})$"),
+                format!("$frac({typst}, 2)$"),
+                format!("$x^({typst})$"),
+            ] {
+                let set: String = crate::render::pdf::compiled_text_runs(&source, 0)
+                    .unwrap_or_else(|error| panic!("`{source}`: {error}"))
+                    .into_iter()
+                    .map(|run| run.text)
+                    .collect();
+                assert!(set.contains(bracket), "`{source}` set {set}");
+            }
+        }
+    }
+}
+
+/// Word grows both brackets with their content, whichever way they face.
+#[test]
+fn brackets_grow_with_their_content_whichever_way_they_face() {
+    let fraction =
+        "<m:f><m:num><m:r><m:t>x</m:t></m:r></m:num><m:den><m:r><m:t>y</m:t></m:r></m:den></m:f>";
+    for (begin, end, expected) in [
+        ("[", "[", r"lr(\[frac(x, y)\[)"),
+        ("]", "[", r"lr(\]frac(x, y)\[)"),
+        ("|", "|", r"lr(\|frac(x, y)\|)"),
+        ("∥", "∥", "lr(‖frac(x, y)‖)"),
+        ("〈", "〉", r"lr(\⟨frac(x, y)\⟩)"),
+        ("a", "a", "lr(a frac(x, y)a)"),
+    ] {
+        assert_eq!(
+            omml_to_typst(&format!(
+                r#"<m:d><m:dPr><m:begChr m:val="{begin}"/><m:endChr m:val="{end}"/></m:dPr><m:e>{fraction}</m:e></m:d>"#
+            )),
+            expected
+        );
     }
 }
 
