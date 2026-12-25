@@ -2676,13 +2676,13 @@ fn auto_row_frame_height_estimate_pt(
 
 /// The height a table in a header or footer story's flow takes, in points:
 /// each row's exact height, or the taller of its `atLeast` floor and its
-/// tallest cell (issue #2250).
+/// tallest cell (issue #2250), and the whole of its outer borders.
 ///
 /// A cell is its insets plus its paragraphs, each on the line box this file
 /// draws it in, with as many lines as its words wrap to and its `w:spacing`
 /// gaps. A docxide-pdf lesson plan's one-row header table of 12pt Calibri
-/// lines and 43-twip cell margins measures 19.20pt this way; Word draws the
-/// row's bottom border 19.03pt below `w:header`.
+/// lines and 43-twip cell margins measures 19.45pt this way, 0.5pt of it the
+/// bottom border; Word draws that border 19.03pt below `w:header`.
 ///
 /// `None` when the table holds anything else — a vertically merged cell, a
 /// picture or text box in a run, a nested table or a drawing — or a face does
@@ -2707,7 +2707,7 @@ pub(super) fn word_story_table_height_pt(
         bottom: 5.0,
         left: 5.0,
     });
-    table.rows.iter().try_fold(0.0, |height_pt, row| {
+    let rows_pt: f64 = table.rows.iter().try_fold(0.0, |height_pt, row| {
         let row_pt: f64 = match row.height {
             Some(exact_pt) => exact_pt,
             None => {
@@ -2738,7 +2738,27 @@ pub(super) fn word_story_table_height_pt(
             }
         };
         Some(height_pt + row_pt)
-    })
+    })?;
+    Some(rows_pt + word_story_table_outer_border_pt(table))
+}
+
+/// What the top border of a story table's first row and the bottom border of its
+/// last add to its rows, in points. The rows hold half of each
+/// ([`cell_inset_with_border`]) and Word sets the lines above and below the table
+/// clear of them: around tables of one, two and four rows with 0.5pt borders, and
+/// one of 3pt, native Word for Mac leaves one border more than there are rows
+/// (issue #2411).
+pub(super) fn word_story_table_outer_border_pt(table: &Table) -> f64 {
+    let widest_pt = |row: Option<&TableRow>, side: fn(&CellBorder) -> &Option<BorderSide>| -> f64 {
+        row.into_iter()
+            .flat_map(|row| &row.cells)
+            .filter_map(|cell| side(cell.border.as_ref()?).as_ref())
+            .map(|side| side.width)
+            .fold(0.0, f64::max)
+    };
+    let top_pt: f64 = widest_pt(table.rows.first(), |border| &border.top);
+    let bottom_pt: f64 = widest_pt(table.rows.last(), |border| &border.bottom);
+    (top_pt + bottom_pt) / 2.0
 }
 
 /// The height of a story table cell's paragraphs, as

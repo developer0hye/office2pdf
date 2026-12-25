@@ -18,14 +18,14 @@ pub struct HeaderFooter {
     /// Drawing shapes, tables and anchored pictures placed in the page
     /// overlay. Shapes may be relative to the page, its margins or a
     /// header/footer paragraph; a decorative header banner carries no text (issue #961). A table with
-    /// [`HeaderFooterShape::flows_in_story`] is drawn there too, but counts
-    /// toward the story's height (issue #2250).
+    /// a [`HeaderFooterShape::story_position`] is drawn there too, but between
+    /// the story's paragraphs.
     pub shapes: Vec<HeaderFooterShape>,
 }
 
 /// An element a header or footer story draws in the page overlay: a drawing,
 /// a picture or a table, which may still sit in the story's flow
-/// ([`Self::flows_in_story`]).
+/// ([`Self::story_position`]).
 #[derive(Debug, Clone)]
 pub struct HeaderFooterShape {
     pub content: HeaderFooterShapeContent,
@@ -39,11 +39,11 @@ pub struct HeaderFooterShape {
     /// among the header/footer elements themselves. Word paints all of them
     /// behind the main story, whatever this says (issue #2691).
     pub behind_text: bool,
-    /// Whether this is a table in the story's text flow — a top-level `w:tbl`
-    /// that no `w:tblpPr` positions — whose rows Word stacks with the story's
-    /// paragraphs, so they count toward the story's height (issue #2250).
-    /// False for drawings and positioned tables.
-    pub flows_in_story: bool,
+    /// How many of [`HeaderFooter::paragraphs`] stand above this table in the
+    /// story's text flow: a top-level `w:tbl` that no `w:tblpPr` positions,
+    /// whose rows Word stacks with the story's paragraphs (issue #2411).
+    /// `None` for drawings and positioned tables.
+    pub story_position: Option<usize>,
 }
 
 /// Content drawn in a header/footer's page overlay.

@@ -1,0 +1,87 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 22.8672,
+      "bbox_pt": {
+        "height": 8.4,
+        "width": 5.76,
+        "x": 222.72,
+        "y": 57.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the header table's cells stand 0.4pt lower than in Word; same shape, size and colour."
+      },
+      "id": "p1-e5a15b5cc29d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.52,
+        "x": 107.76,
+        "y": 45.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the header table's cells stand 0.4pt lower than in Word; same shape, size and colour."
+      },
+      "id": "p1-e8474a714c23",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.52,
+        "x": 93.12,
+        "y": 59.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the header table's cells stand 0.4pt lower than in Word; same shape, size and colour."
+      },
+      "id": "p1-ffd5e659c313",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.52,
+        "x": 254.64,
+        "y": 45.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the header table's cells stand 0.4pt lower than in Word; same shape, size and colour."
+      },
+      "id": "p1-9884e415c7fd",
+      "region": "top"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 4,
+    "duplicate": 0,
+    "total": 4,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

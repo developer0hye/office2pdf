@@ -293,11 +293,8 @@ fn header_and_footer(header_body: &str, footer_body: &str) -> (HeaderFooter, Hea
 /// story paragraph whose only content is one rule now carries it, counted
 /// among the story's own paragraphs: a table's cell paragraphs and a text
 /// box's are not story paragraphs and shift nothing.
-///
-/// TODO(#2411): a paragraph after a table in the story's flow is drawn at the
-/// top of the story, over the table, so its rule is not carried until that
-/// paragraph is drawn below the table. A positioned table is out of the flow
-/// and leaves the paragraph after it its rule.
+/// A paragraph after a table carries its rule as well, whether the table is in
+/// the story's flow or positioned (issue #2411).
 #[test]
 fn a_header_or_footer_rule_only_paragraph_carries_its_rule() {
     let shaded_rule = r##"style="width:0;height:1.5pt" o:hralign="center" o:hrstd="t" o:hr="t" fillcolor="#a0a0a0""##;
@@ -358,7 +355,7 @@ fn a_header_or_footer_rule_only_paragraph_carries_its_rule() {
                 })
             ),
             (String::new(), Some(full_width)),
-            (String::new(), None),
+            (String::new(), Some(full_width)),
         ],
         "{header:#?}"
     );

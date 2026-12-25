@@ -1600,6 +1600,8 @@ mod paragraph_tab_tests;
 mod section_mark_tests;
 #[path = "docx_story_picture_tests.rs"]
 mod story_picture_tests;
+#[path = "docx_story_table_tests.rs"]
+mod story_table_tests;
 #[path = "docx_tall_footer_tests.rs"]
 mod tall_footer_tests;
 #[path = "docx_text_frame_tests.rs"]
@@ -2671,7 +2673,7 @@ fn test_docx_page_borders_back_layer_stays_behind_header_artwork() {
             width: 80.0,
             height: 80.0,
             behind_text: true,
-            flows_in_story: false,
+            story_position: None,
         }],
         ..HeaderFooter::default()
     });

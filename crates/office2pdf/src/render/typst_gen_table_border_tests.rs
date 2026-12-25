@@ -230,7 +230,7 @@ fn word_auto_header_story_table_paints_continuous_vertical_borders() {
                 width: 200.0,
                 height: 0.0,
                 behind_text: true,
-                flows_in_story: true,
+                story_position: Some(0),
             }],
             ..HeaderFooter::default()
         });
