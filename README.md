@@ -333,10 +333,11 @@ indent, advance from where its text starts to the paragraph's next stop,
 counted from the margin.
 
 DOCX body paragraph tabs also count stops and the default grid from the margin,
-past the paragraph's left and first-line indents. When a tab's left or default
-stop leaves no room for the next word before the line's end, the tab and that
-word start the next line. A line left holding only tabs keeps their runs'
-height. Centred, right and decimal stops keep their field on the line.
+and those of a table cell from the cell's text edge, past the paragraph's left
+and first-line indents. When a tab's left or default stop leaves no room for the
+next word before the line's end, the tab and that word start the next line. A
+line left holding only tabs keeps their runs' height. Centred, right and decimal
+stops keep their field on the line.
 A negative left or right indent widens a body paragraph's lines into the
 margin, as Word does; table cells still clamp it to zero until they clip their
 content at the cell edge (#2261). A body list item's marker likewise starts at

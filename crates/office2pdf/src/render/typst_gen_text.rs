@@ -753,8 +753,8 @@ pub(super) fn powerpoint_trailing_letter_space_pt(
         .filter(|spacing| *spacing != 0.0)
 }
 
-/// Where a Word paragraph's lines start and end from the margin, as
-/// [`generate_paragraph`] lays them out: `indent` is the paragraph's
+/// Where a Word paragraph's lines start and end from the margin, or in a table cell
+/// from its text edge, as the caller lays them out: `indent` is the paragraph's
 /// [`paragraph_indent_pt`], `first_line_indent` the first-line indent it
 /// emits, and `container_measure_pt` the width the container gives a line.
 ///
@@ -788,7 +788,7 @@ pub(super) fn word_paragraph_tab_lines(
 /// first-line tab to the left indent before any default stop, unless an
 /// explicit stop comes first (issue #2226). Later lines start at that indent,
 /// so the stop only ever serves the first.
-fn with_hanging_indent_stop(
+pub(super) fn with_hanging_indent_stop(
     tab_stops: Option<&[TabStop]>,
     tab_lines: Option<WordTabLines>,
 ) -> Option<Vec<TabStop>> {
@@ -4365,8 +4365,8 @@ fn generate_word_runs_with_tabs_in_context(
     )
 }
 
-/// Where a Word body paragraph's lines start and end, measured from the
-/// margin its tab stops count from (issue #2226).
+/// Where a Word paragraph's lines start and end, measured from the margin its tab
+/// stops count from (issue #2226), or in a table cell from the cell's text edge.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct WordTabLines {
     /// Where the first line starts: the left indent plus the signed
@@ -4385,7 +4385,7 @@ struct TabPen<'a> {
     /// measured from the origin the stops count from; `None` measures from
     /// the runs' own start.
     origin: Option<&'a str>,
-    /// Where a Word body paragraph's lines start and end. With it, each tab
+    /// Where a Word paragraph's lines start and end. With it, each tab
     /// carries its run's line height, and a tab that runs past the line's
     /// end starts the next line.
     word_lines: Option<WordTabLines>,
@@ -4720,11 +4720,13 @@ pub(super) fn generate_runs_with_context(
     )
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn generate_runs_with_tabs_context(
     out: &mut String,
     runs: &[Run],
     tab_stops: Option<&[TabStop]>,
     default_tab_width_pt: f64,
+    tab_lines: Option<WordTabLines>,
     eojeol_wrap: EojeolWrap,
     inline_box_line: InlineBoxLine,
     ctx: &mut super::GenCtx,
@@ -4734,7 +4736,7 @@ pub(super) fn generate_runs_with_tabs_context(
         runs,
         tab_stops,
         default_tab_width_pt,
-        TabPen::default(),
+        TabPen::from_word_lines(tab_lines),
         eojeol_wrap,
         None,
         inline_box_line,

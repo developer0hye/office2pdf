@@ -1,7 +1,7 @@
-//! Tabs in a Word body paragraph: stops count from the margin, a tab that
-//! runs past the line moves to the next line with the word after it (issue
-//! #2226), and a leader is drawn in the tab's own run formatting (issue
-//! #2244).
+//! Tabs in a Word paragraph: stops count from the margin, or in a table cell
+//! from the cell's text edge (issue #2891), a tab that runs past the line
+//! moves to the next line with the word after it (issue #2226), and a leader
+//! is drawn in the tab's own run formatting (issue #2244).
 
 use super::*;
 
@@ -243,6 +243,45 @@ fn a_hanging_indent_is_the_first_line_tab_stop() {
         "contents page number",
     );
     assert_close(page.baseline_pt, title.baseline_pt, "one contents line");
+}
+
+/// Word for Mac 16.118 lays a cell's paragraphs out as the body's: in a cell whose text
+/// edges are the page's margins, a tab reaches as far as in the body.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn cell_paragraph_tab_stops_count_from_the_cells_text_edge() {
+    let probes = [
+        (r#"<w:ind w:left="720" w:hanging="360"/>"#, "1."),
+        (r#"<w:ind w:left="720" w:hanging="360"/>"#, "12345."),
+        (r#"<w:ind w:left="500"/>"#, "Lead"),
+        (r#"<w:ind w:left="300" w:firstLine="200"/>"#, "Lead"),
+        (
+            r#"<w:tabs><w:tab w:val="left" w:pos="2880"/></w:tabs><w:ind w:left="1440"/>"#,
+            "Lead",
+        ),
+        (
+            r#"<w:tabs><w:tab w:val="right" w:pos="9026"/></w:tabs><w:ind w:left="1440"/>"#,
+            "Lead",
+        ),
+        ("", "Lead"),
+    ];
+    for (properties, lead) in probes {
+        let body = paragraph(
+            properties,
+            &run(28, &format!("<w:t>{lead}</w:t><w:tab/><w:t>Next</w:t>")),
+        );
+        let cell = format!(
+            r#"<w:tbl><w:tblPr><w:tblW w:w="9026" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="9026"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="9026" w:type="dxa"/></w:tcPr>{body}</w:tc></w:tr></w:tbl>"#
+        );
+        // The cell's own edge stands up to 0.1pt off the margin, so the gap the tab
+        // leaves is what has to agree.
+        let [in_body, in_cell] = [body, cell].map(|content| {
+            let runs = placed(&tab_docx(&[content]));
+            let left = |text: &str| find(&runs, text).0.left_pt;
+            left("Next") - left(lead)
+        });
+        assert_close(in_cell, in_body, &format!("{lead:?} with {properties:?}"));
+    }
 }
 
 /// `probe` is a paragraph whose tabs run past the line; `lines` lists the

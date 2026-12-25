@@ -4362,11 +4362,27 @@ fn generate_cell_paragraph(
                     let _ = write!(out, "#h({}pt)", format_f64(spacing));
                 }
             } else {
+                // Word counts a cell paragraph's stops from the cell's text
+                // edge, as it counts a body paragraph's from the margin.
+                let tab_lines: Option<WordTabLines> = cell
+                    .breaks_hangul_at_eojeol
+                    .then(|| {
+                        word_paragraph_tab_lines(
+                            style,
+                            indent,
+                            first_line_indent_pt,
+                            cell.available_measure_pt,
+                        )
+                    })
+                    .flatten();
+                let tab_stops: Option<Vec<TabStop>> =
+                    with_hanging_indent_stop(style.tab_stops.as_deref(), tab_lines);
                 generate_runs_with_tabs_context(
                     out,
                     &para.runs,
-                    style.tab_stops.as_deref(),
+                    tab_stops.as_deref(),
                     paragraph_default_tab_width_pt(style, cell.default_tab_width_pt),
+                    tab_lines,
                     eojeol_wrap,
                     InlineBoxLine {
                         line_spacing: None,
