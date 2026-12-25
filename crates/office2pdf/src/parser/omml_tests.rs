@@ -585,7 +585,7 @@ fn test_big_and_via_omml() {
 
 /// Each structure with an operand slot per `{}`, and the number of slots.
 #[cfg(not(target_arch = "wasm32"))]
-const STRUCTURES: [(&str, usize); 30] = [
+const STRUCTURES: [(&str, usize); 31] = [
     ("<m:sSup><m:e>{}</m:e><m:sup>{}</m:sup></m:sSup>", 2),
     ("<m:sSub><m:e>{}</m:e><m:sub>{}</m:sub></m:sSub>", 2),
     (
@@ -596,6 +596,10 @@ const STRUCTURES: [(&str, usize); 30] = [
     ("<m:rad><m:deg>{}</m:deg><m:e>{}</m:e></m:rad>", 2),
     (
         "<m:nary><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:nary>",
+        3,
+    ),
+    (
+        r#"<m:nary><m:naryPr><m:chr m:val="+"/><m:limLoc m:val="undOvr"/></m:naryPr><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:nary>"#,
         3,
     ),
     ("<m:func><m:fName>{}</m:fName><m:e>{}</m:e></m:func>", 2),
@@ -1377,16 +1381,12 @@ fn a_bracket_is_not_much_higher_than_its_content() {
     assert!(bracketed - bare < 3.0, "{bare}pt and {bracketed}pt");
 }
 
-/// Ten lines with a structure each. All but the hidden part used to lose
-/// something or to get a sign that Word does not draw.
+/// The text of the first page of a DOCX file, without spaces.
 #[cfg(not(target_arch = "wasm32"))]
-#[test]
-fn a_document_with_every_equation_structure_keeps_its_text() {
-    let fixture: &[u8] =
-        include_bytes!("../../../../tests/fixtures/docx/issue-2861-equation-structures.docx");
+fn converted_text(docx: &[u8]) -> String {
     let (document, _) = crate::parser::Parser::parse(
         &crate::parser::docx::DocxParser,
-        fixture,
+        docx,
         &crate::config::ConvertOptions::default(),
     )
     .expect("the fixture parses");
@@ -1396,6 +1396,17 @@ fn a_document_with_every_equation_structure_keeps_its_text() {
         .into_iter()
         .map(|run| run.text)
         .collect();
+    text.split_whitespace().collect()
+}
+
+/// Ten lines with a structure each. All but the hidden part used to lose
+/// something or to get a sign that Word does not draw.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_with_every_equation_structure_keeps_its_text() {
+    let text: String = converted_text(include_bytes!(
+        "../../../../tests/fixtures/docx/issue-2861-equation-structures.docx"
+    ));
     for part in [
         "𝐶146→𝑁147+𝑒−",
         "{𝑥,𝑥≥0",
@@ -1408,7 +1419,108 @@ fn a_document_with_every_equation_structure_keeps_its_text() {
         "1+3",
         "𝑝+𝑞=1",
     ] {
-        let text: String = text.split_whitespace().collect();
         assert!(text.contains(part), "no {part} in {text}");
     }
+}
+
+// --- Issue #2878: large operators that were printed as sums ---
+
+/// An `m:nary` with a lower limit `3`, an upper one `7` and the letter `f`.
+fn nary(properties: &str) -> String {
+    format!(
+        "<m:nary><m:naryPr>{properties}</m:naryPr><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:nary>",
+        run("3"),
+        run("7"),
+        run("f")
+    )
+}
+
+/// Word writes no sign for an integral, the default of `m:chr`.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn an_operator_without_a_sign_is_an_integral() {
+    let without_properties: String = nary("").replace("<m:naryPr></m:naryPr>", "");
+    for omml in [
+        nary(""),
+        nary(r#"<m:limLoc m:val="subSup"/>"#),
+        nary(r#"<m:limLoc m:val="undOvr"/><m:ctrlPr/>"#),
+        without_properties,
+    ] {
+        let text: String = characters_of(&omml);
+        assert!(text.contains('∫') && !text.contains('∑'), "{omml}: {text}");
+    }
+    for unsigned in ["<m:chr/>", r#"<m:chr m:val=""/>"#] {
+        let text: String = characters_of(&nary(unsigned));
+        assert!(!text.contains(['∫', '∑']), "{unsigned}: {text}");
+    }
+}
+
+/// Signs of large operators, and `+`, which is none: each is printed as itself.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_large_operator_keeps_its_sign() {
+    for sign in "∑∏∐∫∬∭∮∯∰∱∲∳⋀⋁⋂⋃⨀⨁⨂⨄⨆⨿+".chars() {
+        let omml: String = nary(&format!(r#"<m:chr m:val="{sign}"/>"#));
+        let text: String = characters_of(&omml);
+        assert!(text.contains(sign), "{sign} became {text}");
+        assert_eq!(text.contains('∑'), sign == '∑', "{sign} became {text}");
+    }
+}
+
+/// `m:limLoc` moves the limits in a displayed equation. In a line of text Word sets
+/// them at the side of the sign, whatever it says.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_limits_of_an_operator_stand_where_the_equation_puts_them() {
+    // At the side of the sign the lower limit starts where the sign ends, below it
+    // well before that. The signs are wide, but an integral is not.
+    let is_above_and_below = |properties: &str, style: &str| -> bool {
+        let typst: String = omml_to_typst(&nary(properties));
+        let runs =
+            crate::render::pdf::compiled_text_runs(&format!("${style}({typst})$"), 0).unwrap();
+        let sign = &runs
+            .iter()
+            .find(|run| run.text.contains(['∑', '∫', '⨁']))
+            .unwrap_or_else(|| panic!("no sign in `{typst}`"));
+        let limit = runs.iter().find(|run| run.text == "3").unwrap();
+        let reach_pt: f64 = if sign.text.contains('∫') { 3.0 } else { 9.0 };
+        limit.left_pt < sign.left_pt + reach_pt
+    };
+    let integral = "";
+    let sum = r#"<m:chr m:val="∑"/>"#;
+    let direct_sum = r#"<m:chr m:val="⨁"/>"#;
+    let above_and_below = r#"<m:limLoc m:val="undOvr"/>"#;
+    let at_the_side = r#"<m:limLoc m:val="subSup"/>"#;
+    for (sign, location, expected) in [
+        (integral, "", false),
+        (integral, at_the_side, false),
+        (integral, above_and_below, true),
+        (sum, "", true),
+        (sum, at_the_side, false),
+        (sum, above_and_below, true),
+        (direct_sum, "", true),
+        (direct_sum, at_the_side, false),
+    ] {
+        let properties: String = format!("{sign}{location}");
+        assert_eq!(
+            is_above_and_below(&properties, "display"),
+            expected,
+            "{properties}"
+        );
+        assert!(!is_above_and_below(&properties, "inline"), "{properties}");
+    }
+}
+
+/// Six of the eight signs used to be sums as the other two are.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_keeps_the_signs_of_its_large_operators() {
+    let text: String = converted_text(include_bytes!(
+        "../../../../tests/fixtures/docx/issue-2878-large-operators.docx"
+    ));
+    let signs: String = text
+        .chars()
+        .filter(|character| "∑∫∯⨁⨂".contains(*character))
+        .collect();
+    assert_eq!(signs, "∫∯⨁∫∫∑∑⨂", "{text}");
 }

@@ -1,0 +1,243 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 26,
+    "out": 26,
+    "matched": 9,
+    "missing": 17,
+    "extra": 17,
+    "deviant": 7,
+    "missing_text": [
+     "!",
+     "\"",
+     "#",
+     "$",
+     "%&!",
+     "!",
+     "(\ud835\udc65\ud835\udc51\ud835\udc65",
+     "\"",
+     "!",
+     "(\ud835\udc65\ud835\udc51\ud835\udc65",
+     "\"",
+     "$",
+     ")\ud835\udc4e",
+     "%&!",
+     "$",
+     ")\ud835\udc4e+,\ud835\udc49",
+     "%&!'"
+    ],
+    "extra_text": [
+     "1",
+     "0",
+     "\ud835\udc46",
+     "\ud835\udc5b",
+     "\ud835\udc56=1",
+     "1",
+     "\u222b\ud835\udc65\ud835\udc51\ud835\udc65",
+     "0",
+     "1",
+     "\u222b\ud835\udc65\ud835\udc51\ud835\udc65",
+     "0",
+     "\ud835\udc5b",
+     "\u2211\ud835\udc4e",
+     "\ud835\udc56=1",
+     "\ud835\udc5b",
+     "\u2211\ud835\udc4e+\u2a02\ud835\udc49",
+     "\ud835\udc56=1\ud835\udc57"
+    ]
+   },
+   "baseline": {
+    "mean_abs_dy": 1.556749299999994,
+    "worst_dy": 6.848549999999989,
+    "worst_dy_signed": -6.848549999999989,
+    "worst_line": "Displayed,asumandatensorproduct:"
+   },
+   "dx0": {
+    "mean_abs": 0.402188000000001,
+    "worst": 3.301231999999999
+   },
+   "width": {
+    "mean_abs_pct": 0.934674001362597,
+    "worst_pct": 3.4592181496366905
+   },
+   "instances": {
+    "compared": 10,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 1,
+    "large_shifts": [
+     {
+      "label": "Displayed,asumandatensorproduct:",
+      "gt_x": 49.919928,
+      "gt_y": 288.96001,
+      "out_x": 50.0,
+      "out_y": 282.11146,
+      "dx": 0.08007200000000125,
+      "dy": -6.848549999999989,
+      "width_pct": -0.05903071133369178
+     }
+    ],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 7,
+    "fine_shifts": [
+     {
+      "label": "Anintegral:\u222b\ud835\udc65\ud835\udc51\ud835\udc65inaline.",
+      "gt_x": 49.919928,
+      "gt_y": 58.560010000000005,
+      "out_x": 50.0,
+      "out_y": 56.223299,
+      "dx": 0.08007200000000125,
+      "dy": -2.336711000000008,
+      "width_pct": 1.015931290352774
+     },
+     {
+      "label": "Aclosedsurfaceintegral:\u222f\ud835\udc39inaline.",
+      "gt_x": 49.919928,
+      "gt_y": 79.68001000000001,
+      "out_x": 50.0,
+      "out_y": 78.390018,
+      "dx": 0.08007200000000125,
+      "dy": -1.2899920000000122,
+      "width_pct": 2.227123619359646
+     },
+     {
+      "label": "\ud835\udc34inaline.",
+      "gt_x": 142.092528,
+      "gt_y": 100.80001000000001,
+      "out_x": 145.39376,
+      "out_y": 100.5567,
+      "dx": 3.301231999999999,
+      "dy": -0.24331000000000813,
+      "width_pct": 2.259678023728727
+     },
+     {
+      "label": "Displayed,thelimitsattheside:",
+      "gt_x": 49.919928,
+      "gt_y": 119.76001000000001,
+      "out_x": 50.0,
+      "out_y": 121.824588,
+      "dx": 0.08007200000000125,
+      "dy": 2.0645779999999974,
+      "width_pct": -0.05528864517059502
+     },
+     {
+      "label": "Displayed,thelimitsofanintegralaboveandbelow:",
+      "gt_x": 49.919928,
+      "gt_y": 174.00001,
+      "out_x": 50.0,
+      "out_y": 175.6323,
+      "dx": 0.08007200000000125,
+      "dy": 1.6322899999999834,
+      "width_pct": -0.06427057253688309
+     },
+     {
+      "label": "Displayed,thelimitsofasumattheside:",
+      "gt_x": 49.919928,
+      "gt_y": 238.32001,
+      "out_x": 50.0,
+      "out_y": 239.13982,
+      "dx": 0.08007200000000125,
+      "dy": 0.8198099999999897,
+      "width_pct": -0.04446235688689272
+     },
+     {
+      "label": "Displayed,asumandatensorproduct:",
+      "gt_x": 49.919928,
+      "gt_y": 288.96001,
+      "out_x": 50.0,
+      "out_y": 282.11146,
+      "dx": 0.08007200000000125,
+      "dy": -6.848549999999989,
+      "width_pct": -0.05903071133369178
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 8,
+    "worst_delta": 7.6683599999999785
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 0,
+    "out_count": 0,
+    "canonical_gt_count": 0,
+    "canonical_out_count": 0,
+    "matched": 0,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}
