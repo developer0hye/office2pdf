@@ -3581,6 +3581,9 @@ fn paragraph_horizontal_decoration_outsets(style: &ParagraphStyle) -> (f64, f64)
 /// spacing. When inline content follows, a word-joiner keeps Typst's block-level
 /// `place` attached without adding a line; empty paragraphs omit the joiner so
 /// their standalone overlay does not create empty inline text.
+///
+/// TODO(#2911): Word also fills the space between two paragraphs with the same
+/// shading and no shared side border, which stays white here.
 fn write_paragraph_before_spacing_overlay(
     out: &mut String,
     style: &ParagraphStyle,
@@ -3681,7 +3684,9 @@ fn write_paragraph_before_spacing_overlay(
     }
     out.push_str(")))");
     if should_attach_to_following_inline {
-        out.push_str("#sym.wj#h(0pt, weak: true)");
+        // The joiner is outside the text's own size, so its edges would give the line at least
+        // the height of the document's default size.
+        out.push_str("#text(top-edge: 0pt, bottom-edge: 0pt)[#sym.wj]#h(0pt, weak: true)");
     }
 }
 

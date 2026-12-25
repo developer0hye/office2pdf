@@ -2151,7 +2151,7 @@ fn test_paragraph_before_spacing_overlay_stays_inline_with_text() {
         .find("#box(place(")
         .expect("a placed rectangle paints the before spacing");
     let joiner_start: usize = source[overlay_start..]
-        .find("#sym.wj#h(0pt, weak: true)")
+        .find("[#sym.wj]#h(0pt, weak: true)")
         .map(|offset| overlay_start + offset)
         .expect("the place call is joined to the next word");
     let overlay_markup: &str = &source[overlay_start..joiner_start];
@@ -2799,6 +2799,72 @@ fn test_empty_indented_paragraph_closes_its_block() {
     );
 }
 
+/// Word for Mac 16.118 gives a shaded or side-bordered paragraph the lines of an undecorated
+/// one, also when its text is smaller than the document's default size (issue #2902).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_fill_of_the_space_before_leaves_the_line_height_alone() {
+    let third_baseline = |background: Option<Color>, border: Option<Box<CellBorder>>| -> f64 {
+        let block = |text: &str| {
+            Block::Paragraph(Paragraph {
+                style: ParagraphStyle {
+                    space_before: Some(5.0),
+                    space_after: Some(6.0),
+                    background,
+                    border: border.clone(),
+                    ..ParagraphStyle::default()
+                },
+                runs: vec![Run {
+                    text: text.to_string(),
+                    style: TextStyle {
+                        font_family: Some("Libertinus Serif".to_string()),
+                        font_size: Some(6.0),
+                        ..TextStyle::default()
+                    },
+                    href: None,
+                    footnote: None,
+                    inline_box: None,
+                }],
+            })
+        };
+        let blocks = vec![block("First"), block("Second"), block("Third")];
+        let source: String = generate_typst(&make_doc(vec![make_flow_page(blocks)]))
+            .unwrap()
+            .source;
+        crate::render::pdf::compiled_text_runs(&source, 0)
+            .unwrap()
+            .iter()
+            .find(|run| run.text.contains("Third"))
+            .expect("the third paragraph is drawn")
+            .baseline_pt
+    };
+    let side = BorderSide {
+        width: 1.0,
+        color: Color::black(),
+        style: BorderLineStyle::Solid,
+        join: LineJoin::Round,
+        cap: LineCap::Flat,
+    };
+    let sides = Some(Box::new(CellBorder {
+        left: Some(side.clone()),
+        right: Some(side),
+        ..CellBorder::default()
+    }));
+    let plain: f64 = third_baseline(None, None);
+    for (case, decorated) in [
+        (
+            "shaded",
+            third_baseline(Some(Color::new(255, 255, 0)), None),
+        ),
+        ("side borders", third_baseline(None, sides)),
+    ] {
+        assert!(
+            (decorated - plain).abs() < 0.02,
+            "{case}: {decorated}pt, expected {plain}pt"
+        );
+    }
+}
+
 #[test]
 fn empty_shaded_paragraph_paints_background_through_before_spacing() {
     let mut empty_paragraph = make_paragraph("");
@@ -2820,7 +2886,7 @@ fn empty_shaded_paragraph_paints_background_through_before_spacing() {
         "empty paragraph shading must cover its before-spacing gap: {result}"
     );
     assert!(
-        !result.contains("#sym.wj#h(0pt, weak: true)#v(12pt)"),
+        !result.contains("#sym.wj"),
         "the placed shading must not create a text line before an empty paragraph's line box: {result}"
     );
 }
