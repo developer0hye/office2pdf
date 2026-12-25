@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "conversion_failed",
+  "fixture": "tests/fixtures/docx/issue-2154-empty-equation-operands.docx",
+  "source_sha256": "fbaec02de5ca2101a39f98d4ab1415577103d5e4e289ca73a8f4463df3960123",
+  "baseline_revision": "933d7866b258163dabfc236035bb5ed7394663a2",
+  "converter_sha256": "7c5883ba4372a3c2fcd5bba696f3444e31bb89aaaeadf45a7fbe07de3fdbe353",
+  "exit_code": 1,
+  "output_pdf_generated": false,
+  "diagnostic_path": "assets/bugfixes/issue-2154/conversion-failure.txt",
+  "diagnostic_sha256": "7b7cde7fb205948938ad9e6b57cba191dad089b4a0063fb184a11fad5d4b6b21"
+}

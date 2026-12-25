@@ -643,3 +643,166 @@ fn test_big_and_via_omml() {
     let xml = r#"<m:nary><m:naryPr><m:chr m:val="⋀"/></m:naryPr><m:sub><m:r><m:t>i</m:t></m:r></m:sub><m:sup/><m:e><m:r><m:t>p</m:t></m:r></m:e></m:nary>"#;
     assert_eq!(omml_to_typst(xml), "and.big_i p");
 }
+
+// --- Issue #2154: empty operands ---
+
+/// Each structure with an operand slot per `{}`, and the number of slots.
+#[cfg(not(target_arch = "wasm32"))]
+const STRUCTURES: [(&str, usize); 21] = [
+    ("<m:sSup><m:e>{}</m:e><m:sup>{}</m:sup></m:sSup>", 2),
+    ("<m:sSub><m:e>{}</m:e><m:sub>{}</m:sub></m:sSub>", 2),
+    (
+        "<m:sSubSup><m:e>{}</m:e><m:sub>{}</m:sub><m:sup>{}</m:sup></m:sSubSup>",
+        3,
+    ),
+    ("<m:f><m:num>{}</m:num><m:den>{}</m:den></m:f>", 2),
+    ("<m:rad><m:deg>{}</m:deg><m:e>{}</m:e></m:rad>", 2),
+    (
+        "<m:nary><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:nary>",
+        3,
+    ),
+    ("<m:func><m:fName>{}</m:fName><m:e>{}</m:e></m:func>", 2),
+    ("<m:limLow><m:e>{}</m:e><m:lim>{}</m:lim></m:limLow>", 2),
+    ("<m:limUpp><m:e>{}</m:e><m:lim>{}</m:lim></m:limUpp>", 2),
+    (
+        "<m:limLow><m:e><m:groupChr><m:e>{}</m:e></m:groupChr></m:e><m:lim>{}</m:lim></m:limLow>",
+        2,
+    ),
+    (
+        r#"<m:limUpp><m:e><m:groupChr><m:groupChrPr><m:chr m:val="⏞"/></m:groupChrPr><m:e>{}</m:e></m:groupChr></m:e><m:lim>{}</m:lim></m:limUpp>"#,
+        2,
+    ),
+    ("<m:acc><m:e>{}</m:e></m:acc>", 1),
+    ("<m:bar><m:e>{}</m:e></m:bar>", 1),
+    (
+        r#"<m:bar><m:barPr><m:pos m:val="bot"/></m:barPr><m:e>{}</m:e></m:bar>"#,
+        1,
+    ),
+    ("<m:groupChr><m:e>{}</m:e></m:groupChr>", 1),
+    ("<m:d><m:e>{}</m:e></m:d>", 1),
+    ("<m:d><m:e>{}</m:e><m:e>{}</m:e></m:d>", 2),
+    (
+        r#"<m:d><m:dPr><m:begChr m:val=""/><m:endChr m:val=""/></m:dPr><m:e>{}</m:e></m:d>"#,
+        1,
+    ),
+    ("<m:m><m:mr><m:e>{}</m:e><m:e>{}</m:e></m:mr></m:m>", 2),
+    ("<m:eqArr><m:e>{}</m:e><m:e>{}</m:e></m:eqArr>", 2),
+    (
+        "<m:f><m:num><m:eqArr><m:e>{}</m:e><m:e>{}</m:e></m:eqArr></m:num><m:den>{}</m:den></m:f>",
+        3,
+    ),
+];
+
+/// Every structure with `x` or `empty` in each of its slots, as OMML.
+#[cfg(not(target_arch = "wasm32"))]
+fn structures_with_empty_operands(empty: &str) -> Vec<String> {
+    let mut equations: Vec<String> = Vec::new();
+    for (structure, slots) in STRUCTURES {
+        for mask in 0..1_u32 << slots {
+            let mut equation: String = structure.to_string();
+            for slot in 0..slots {
+                let operand: &str = match mask >> slot & 1 {
+                    0 => "<m:r><m:t>x</m:t></m:r>",
+                    _ => empty,
+                };
+                equation = equation.replacen("{}", operand, 1);
+            }
+            equations.push(equation);
+        }
+    }
+    equations
+}
+
+/// An equation that is not valid Typst fails the whole document, so no
+/// structure may produce one, whichever of its operands are empty and however
+/// the package writes that.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn an_empty_operand_leaves_every_structure_valid() {
+    for empty in [
+        "",
+        "<m:r/>",
+        "<m:r><m:t/></m:r>",
+        "<m:r><m:t></m:t></m:r>",
+        r#"<m:r><m:t xml:space="preserve"> </m:t></m:r>"#,
+    ] {
+        for equation in structures_with_empty_operands(empty) {
+            for omml in [
+                equation.clone(),
+                equation.replace("<m:e></m:e>", "<m:e/>"),
+                equation.replace("<m:e></m:e>", ""),
+            ] {
+                // A delimiter right after the operand must not join it.
+                let typst: String = omml_to_typst(&format!("{omml}{omml}<m:d><m:e/></m:d>"));
+                let source: String = format!("before ${typst}$ after");
+                if let Err(error) = crate::render::pdf::compiled_text_runs(&source, 0) {
+                    panic!("{omml} became `{typst}`: {error}");
+                }
+            }
+        }
+    }
+}
+
+/// Word leaves an empty operand blank, the size of the dotted square it shows
+/// on screen.
+#[test]
+fn an_empty_operand_keeps_the_size_word_gives_it() {
+    let blank: &str = "upright(#box(width: 0.919em, height: 0.778em))";
+    let x: &str = "<m:r><m:t>x</m:t></m:r>";
+    for (omml, expected) in [
+        (
+            format!("<m:sSup><m:e>{x}</m:e><m:sup><m:r/></m:sup></m:sSup>"),
+            format!("x^({blank})"),
+        ),
+        (
+            format!("<m:sSub><m:e/><m:sub>{x}</m:sub></m:sSub>"),
+            format!("{blank}_x"),
+        ),
+        (
+            format!("<m:f><m:num>{x}</m:num><m:den/></m:f>"),
+            format!("frac(x, {blank})"),
+        ),
+        ("<m:acc><m:e/></m:acc>".to_string(), format!("hat({blank})")),
+        (
+            format!("<m:m><m:mr><m:e/><m:e>{x}</m:e></m:mr></m:m>"),
+            format!("mat({blank}, x)"),
+        ),
+        (
+            format!("<m:eqArr><m:e>{x}</m:e><m:e/></m:eqArr>"),
+            format!("x \\ {blank}"),
+        ),
+    ] {
+        assert_eq!(omml_to_typst(&omml), expected, "{omml}");
+    }
+}
+
+/// A space typed into an operand is content: Word draws the space and no blank.
+#[test]
+fn an_operand_holding_a_space_is_not_empty() {
+    let omml = r#"<m:sSup><m:e><m:r><m:t>x</m:t></m:r></m:e><m:sup><m:r><m:t xml:space="preserve"> </m:t></m:r></m:sup></m:sSup>"#;
+    assert_eq!(omml_to_typst(omml), "x^(\" \")");
+}
+
+/// Six display equations, each missing an operand, between lines of text. Any
+/// one of them used to fail the conversion of the whole document.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_with_empty_operands_converts() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2154-empty-equation-operands.docx");
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let output = crate::render::typst_gen::generate_typst(&document).expect("it generates");
+    let text: String = crate::render::pdf::compiled_text_runs(&output.source, 0)
+        .expect("it compiles")
+        .into_iter()
+        .map(|run| run.text)
+        .collect();
+    assert!(text.starts_with("Before the equations."), "{text}");
+    assert!(text.ends_with("After the equations."), "{text}");
+    assert_eq!(text.matches('𝑥').count(), 5, "{text}");
+}

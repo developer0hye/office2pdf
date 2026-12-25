@@ -27,6 +27,9 @@ pub(crate) fn omml_to_typst(xml: &str) -> String {
         "<root xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\">{xml}</root>"
     );
     let mut reader = Reader::from_str(&wrapped);
+    // `<m:e/>` is an operand like `<m:e></m:e>`: a matrix cell or an equation
+    // of an array keeps its place when it is empty.
+    reader.config_mut().expand_empty_elements = true;
     let mut result = String::new();
 
     // Skip the <root> wrapper start
@@ -137,10 +140,37 @@ fn ensure_math_separator(out: &mut String) {
     }
 }
 
+/// The blank Word leaves for an operand nobody filled in: the size of the dotted
+/// square it shows on screen, U+2B1A of Cambria Math (1882 wide and 1593 high of
+/// 2048 units).
+///
+/// Typst rejects `x^`, `frac(x, )` and `hat()`, and one invalid equation fails
+/// the whole document, so every operand Typst needs goes through [`operand`].
+/// An empty n-ary limit or radical degree is left out instead. The function
+/// around the box ends the code expression: a delimiter after a bare `#box(..)`
+/// would be read as its arguments.
+const EMPTY_OPERAND: &str = "upright(#box(width: 0.919em, height: 0.778em))";
+
+/// `typst`, or the blank for an operand that holds nothing.
+fn operand(typst: &str) -> &str {
+    if typst.is_empty() {
+        EMPTY_OPERAND
+    } else {
+        typst
+    }
+}
+
+/// The Typst math of one operand, empty when it holds nothing. White space is
+/// content: Word draws a typed space instead of the blank (at 11pt a bar over a
+/// space is 7.7pt narrower than a bar over nothing).
 fn parse_sub_element(reader: &mut Reader<&[u8]>, end_tag: &[u8]) -> String {
     let mut out = String::new();
     parse_omml_children(reader, &mut out, end_tag);
-    out.trim().to_string()
+    let trimmed: &str = out.trim();
+    if trimmed.is_empty() && !out.is_empty() {
+        return "\" \"".to_string();
+    }
+    trimmed.to_string()
 }
 
 fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -161,7 +191,10 @@ fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    let _ = std::fmt::Write::write_fmt(out, format_args!("frac({num}, {den})"));
+    let _ = std::fmt::Write::write_fmt(
+        out,
+        format_args!("frac({}, {})", operand(&num), operand(&den)),
+    );
 }
 
 fn parse_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -182,13 +215,8 @@ fn parse_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    // Empty base needs a placeholder to avoid bare `^` in Typst math
-    if base.is_empty() {
-        out.push_str("\"\"");
-    } else {
-        out.push_str(&base);
-    }
-    let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(&sup)));
+    out.push_str(operand(&base));
+    let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(operand(&sup))));
 }
 
 fn parse_subscript(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -209,13 +237,8 @@ fn parse_subscript(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    // Empty base needs a placeholder to avoid bare `_` in Typst math
-    if base.is_empty() {
-        out.push_str("\"\"");
-    } else {
-        out.push_str(&base);
-    }
-    let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(&sub)));
+    out.push_str(operand(&base));
+    let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(operand(&sub))));
 }
 
 fn parse_sub_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -238,15 +261,14 @@ fn parse_sub_superscript(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    // Empty base needs a placeholder to avoid bare `_` in Typst math
-    if base.is_empty() {
-        out.push_str("\"\"");
-    } else {
-        out.push_str(&base);
-    }
+    out.push_str(operand(&base));
     let _ = std::fmt::Write::write_fmt(
         out,
-        format_args!("_{}^{}", wrap_if_needed(&sub), wrap_if_needed(&sup)),
+        format_args!(
+            "_{}^{}",
+            wrap_if_needed(operand(&sub)),
+            wrap_if_needed(operand(&sup))
+        ),
     );
 }
 
@@ -269,8 +291,7 @@ fn parse_radical(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    // Use placeholder for empty radicand to avoid Typst "missing argument" error
-    let radicand = if content.is_empty() { "\"\"" } else { &content };
+    let radicand: &str = operand(&content);
     if deg_hide || deg.is_empty() {
         let _ = std::fmt::Write::write_fmt(out, format_args!("sqrt({radicand})"));
     } else {
@@ -321,12 +342,16 @@ fn parse_delimiter(reader: &mut Reader<&[u8]>, out: &mut String) {
 
     let beg = map_delimiter(&beg_chr);
     let end = map_delimiter(&end_chr);
-    let content = elements.join(", ");
-    // If either delimiter is empty, omit both to avoid unbalanced delimiters in Typst
-    if beg.is_empty() && end.is_empty() {
-        out.push_str(&content);
-    } else if beg.is_empty() || end.is_empty() {
-        // One-sided invisible delimiter: emit content without delimiters
+    let content = elements
+        .iter()
+        .map(|element| operand(element))
+        .collect::<Vec<_>>()
+        .join(", ");
+    // If either delimiter is empty, omit both to avoid unbalanced delimiters in
+    // Typst. The content then follows the preceding text directly, so two
+    // letters would join into one identifier.
+    if beg.is_empty() || end.is_empty() {
+        ensure_math_separator(out);
         out.push_str(&content);
     } else {
         let _ = std::fmt::Write::write_fmt(out, format_args!("{beg}{content}{end}"));
@@ -453,7 +478,7 @@ fn parse_nary(reader: &mut Reader<&[u8]>, out: &mut String) {
         let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(&sup)));
     }
     out.push(' ');
-    out.push_str(&content);
+    out.push_str(operand(&content));
 }
 
 fn parse_nary_props(reader: &mut Reader<&[u8]>, chr: &mut String) {
@@ -512,8 +537,10 @@ fn parse_function(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    let func_name = name.trim();
-    let _ = std::fmt::Write::write_fmt(out, format_args!("{func_name} {content}"));
+    let _ = std::fmt::Write::write_fmt(
+        out,
+        format_args!("{} {}", operand(&name), operand(&content)),
+    );
 }
 
 fn parse_lim_low(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -534,12 +561,13 @@ fn parse_lim_low(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    if let Some(annotated) = annotate_group_chr(&base, "underbrace", &lim) {
+    let lim: &str = operand(&lim);
+    if let Some(annotated) = annotate_group_chr(&base, "underbrace", lim) {
         out.push_str(&annotated);
         return;
     }
-    out.push_str(&base);
-    let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(&lim)));
+    out.push_str(operand(&base));
+    let _ = std::fmt::Write::write_fmt(out, format_args!("_{}", wrap_if_needed(lim)));
 }
 
 fn parse_lim_upp(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -560,12 +588,13 @@ fn parse_lim_upp(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
-    if let Some(annotated) = annotate_group_chr(&base, "overbrace", &lim) {
+    let lim: &str = operand(&lim);
+    if let Some(annotated) = annotate_group_chr(&base, "overbrace", lim) {
         out.push_str(&annotated);
         return;
     }
-    out.push_str(&base);
-    let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(&lim)));
+    out.push_str(operand(&base));
+    let _ = std::fmt::Write::write_fmt(out, format_args!("^{}", wrap_if_needed(lim)));
 }
 
 fn parse_accent(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -586,6 +615,7 @@ fn parse_accent(reader: &mut Reader<&[u8]>, out: &mut String) {
     }
 
     let accent = map_accent(&chr);
+    let content: &str = operand(&content);
     let _ = std::fmt::Write::write_fmt(out, format_args!("{accent}({content})"));
 }
 
@@ -645,6 +675,7 @@ fn parse_bar(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
+    let content: &str = operand(&content);
     if pos == "bot" {
         let _ = std::fmt::Write::write_fmt(out, format_args!("underline({content})"));
     } else {
@@ -690,6 +721,7 @@ fn parse_group_chr(reader: &mut Reader<&[u8]>, out: &mut String) {
         }
     }
 
+    let content: &str = operand(&content);
     let func = match chr.as_str() {
         "\u{23DE}" => "overbrace",  // ⏞
         "\u{23DF}" => "underbrace", // ⏟
@@ -740,7 +772,8 @@ fn parse_matrix(reader: &mut Reader<&[u8]>, out: &mut String) {
         if i > 0 {
             out.push_str("; ");
         }
-        out.push_str(&row.join(", "));
+        let cells: Vec<&str> = row.iter().map(|cell| operand(cell)).collect();
+        out.push_str(&cells.join(", "));
     }
     out.push(')');
 }
@@ -786,7 +819,7 @@ fn parse_eq_array(reader: &mut Reader<&[u8]>, out: &mut String) {
         if i > 0 {
             out.push_str(" \\ ");
         }
-        out.push_str(eq);
+        out.push_str(operand(eq));
     }
 }
 
