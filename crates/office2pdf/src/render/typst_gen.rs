@@ -3254,6 +3254,7 @@ fn hf_story_first_line_ascent_above_cap_pt(hf: &HeaderFooter) -> f64 {
 /// Build the `#set page(footer: …)` value for one footer story (issue #846).
 fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -> FlowFooterValue {
     let mut value = String::new();
+    let text_width: f64 = page.size.width - page.margins.left - page.margins.right;
     // `w:sectPr/w:pgMar/@w:footer` is the distance from the bottom page
     // edge to the *bottom* of the footer, which then grows upward.
     // `footer-descent: 0pt` puts Typst's footer origin on the bottom margin
@@ -3311,7 +3312,13 @@ fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -
         if hf_story_draws_line_boxes(footer, HfStoryEdge::Bottom) {
             generate_line_boxed_hf_paragraphs(&mut value, footer, HfStoryEdge::Bottom, ctx);
         } else {
-            generate_flow_hf_content(&mut value, footer, descent_em.unwrap_or(0.0), ctx);
+            generate_flow_hf_content(
+                &mut value,
+                footer,
+                descent_em.unwrap_or(0.0),
+                text_width,
+                ctx,
+            );
         }
         if obstacles.is_empty() {
             value.push_str("])]");
@@ -3322,7 +3329,6 @@ fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -
             // of each one that box then crosses (issue #2327).
             let page_height: f64 = page.size.height;
             let story_bottom: f64 = page_height - page.margins.bottom + drawn_band + space_after;
-            let text_width: f64 = page.size.width - page.margins.left - page.margins.right;
             // The measured story starts at its first line's cap height;
             // Word's line box reaches that face's ascent.
             let word_box_extra: f64 = hf_story_first_line_ascent_above_cap_pt(footer) + space_after;
@@ -3348,14 +3354,14 @@ fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -
     }
     if hf_needs_stack_offset(footer) {
         value.push_str("context { let footer_content = block(width: 100%)[");
-        generate_flow_hf_content(&mut value, footer, 0.0, ctx);
+        generate_flow_hf_content(&mut value, footer, 0.0, text_width, ctx);
         value.push_str("]; move(dy: -measure(footer_content).height / 2)[#footer_content] }");
     } else {
         if hf_needs_context(footer) {
             value.push_str("context ");
         }
         value.push('[');
-        generate_flow_hf_content(&mut value, footer, 0.0, ctx);
+        generate_flow_hf_content(&mut value, footer, 0.0, text_width, ctx);
         value.push(']');
     }
     FlowFooterValue {
@@ -3509,6 +3515,7 @@ fn flow_header_value(
     ctx: &mut GenCtx,
 ) -> FlowHeaderValue {
     let mut out = String::new();
+    let text_width: f64 = size.width - page.margins.left - page.margins.right;
     // `w:sectPr/w:pgMar/@w:header` is the distance from the top page edge to
     // the *top* of the header, which then grows downward. Typst anchors
     // header content by its bottom, so anything added below the text — a
@@ -3534,7 +3541,7 @@ fn flow_header_value(
                     "block(width: 100%, height: {}pt)[#place(top, block(width: 100%)[",
                     format_f64(band)
                 );
-                generate_flow_header_content(&mut out, header, ctx);
+                generate_flow_header_content(&mut out, header, text_width, ctx);
                 out.push_str("])]");
             }
         }
@@ -3548,7 +3555,7 @@ fn flow_header_value(
     } else {
         out.push('[');
     }
-    generate_flow_header_content(&mut out, header, ctx);
+    generate_flow_header_content(&mut out, header, text_width, ctx);
     out.push(']');
     FlowHeaderValue {
         markup: out,
@@ -3773,16 +3780,11 @@ fn hf_content_height_pt(
             total += line_count as f64 * line_pt + hf_paragraph_border_extent_pt(paragraph);
             continue;
         }
-        if include_empty_flow_paragraphs {
-            total += hf_paragraph_height_pt(paragraph, default_text, true)?;
+        total += if include_empty_flow_paragraphs {
+            hf_paragraph_lines_height_pt(paragraph, default_text, true, line_count)?
         } else {
-            total += hf_paragraph_height_pt(paragraph, None, false)?;
-        }
-        let extra_lines: usize = line_count - 1;
-        if extra_lines > 0 {
-            total += extra_lines as f64
-                * text::word_line_advance_pt(&hf_paragraph_metric_runs(paragraph))?;
-        }
+            hf_paragraph_lines_height_pt(paragraph, None, false, line_count)?
+        };
     }
     Some(total + pending_after_pt.unwrap_or(0.0))
 }
@@ -3901,10 +3903,15 @@ fn hf_paragraph_line_count(paragraph: &crate::ir::HeaderFooterParagraph, width_p
 /// fills them, and a hard break starts a line. Kerning is ignored, which the
 /// one-line-per-paragraph estimate this replaced ignored as well. A paragraph
 /// that cannot be measured — a run without a face, a tab, a face that does
-/// not resolve — counts one line, so the margin never grows on a guess.
+/// not resolve — counts only the lines its hard breaks make, so the margin
+/// never grows on a guess.
 fn runs_line_count(runs: &[Run], available_pt: f64) -> usize {
+    let hard_lines: usize = 1 + runs
+        .iter()
+        .map(|run| run.text.matches(['\n', '\r', '\u{000B}']).count())
+        .sum::<usize>();
     if available_pt <= 0.0 || runs.iter().any(|run| run.text.contains('\t')) {
-        return 1;
+        return hard_lines;
     }
     let mut lines: usize = 1;
     let mut line_width_pt: f64 = 0.0;
@@ -3919,7 +3926,7 @@ fn runs_line_count(runs: &[Run], available_pt: f64) -> usize {
     };
     for run in runs {
         let Some(family) = run.style.font_family.as_deref() else {
-            return 1;
+            return hard_lines;
         };
         let is_bold: bool = matches!(run.style.bold, Some(true));
         let font_size_pt: f64 = run
@@ -3943,13 +3950,13 @@ fn runs_line_count(runs: &[Run], available_pt: f64) -> usize {
         for piece in run.text.split_inclusive([' ', '\n', '\r', '\u{000B}']) {
             let word: &str = piece.trim_end_matches([' ', '\n', '\r', '\u{000B}']);
             let Some(fragment_pt) = advance_pt(word) else {
-                return 1;
+                return hard_lines;
             };
             pending_word_pt += fragment_pt;
             if piece.ends_with(' ') {
                 place_word(pending_word_pt, &mut line_width_pt, &mut lines);
                 let Some(space_pt) = advance_pt(" ") else {
-                    return 1;
+                    return hard_lines;
                 };
                 line_width_pt += space_pt;
                 pending_word_pt = 0.0;
@@ -4017,7 +4024,11 @@ fn hf_story_tables_height_pt(header: &HeaderFooter, line_grid_pitch: Option<f64>
         .sum()
 }
 
-/// Reserve the final flowing header line below its page-anchored overlay.
+/// Reserve one line of the last flowing header paragraph below its
+/// page-anchored overlay.
+///
+/// `TODO(lines below an overlay)` a paragraph of several lines reserves only
+/// its first here; no reference export shows where Word sets the others.
 fn hf_last_flow_paragraph_height_pt(
     header: &HeaderFooter,
     default_text: Option<&TextStyle>,
@@ -4030,14 +4041,34 @@ fn hf_last_flow_paragraph_height_pt(
         .find_map(|paragraph| hf_paragraph_height_pt(paragraph, default_text, true))
 }
 
-/// The height one header or footer paragraph takes: Word's line for its face,
-/// plus whatever its `w:pBdr` rules and their `w:space` gaps reserve. For an
-/// empty flow paragraph retained after a page-anchored overlay, missing face
-/// metrics fall back to its paragraph-mark/default font size and line spacing.
+/// The height a header or footer paragraph of `line_count` lines takes: that of
+/// its first line and its rules ([`hf_paragraph_height_pt`]), and Word's line
+/// for its face for each further one.
 ///
 /// Shared with [`generate_stacked_hf_paragraphs`], which states it on the
 /// paragraph's block, so the height a ruled story reserves in the band is the
 /// height it actually lays out (issue #1824).
+fn hf_paragraph_lines_height_pt(
+    paragraph: &crate::ir::HeaderFooterParagraph,
+    default_text: Option<&TextStyle>,
+    use_default_for_empty: bool,
+    line_count: usize,
+) -> Option<f64> {
+    let first_line_pt: f64 =
+        hf_paragraph_height_pt(paragraph, default_text, use_default_for_empty)?;
+    let extra_lines: usize = line_count.saturating_sub(1);
+    if extra_lines == 0 {
+        return Some(first_line_pt);
+    }
+    let line_pt: f64 = text::word_line_advance_pt(&hf_paragraph_metric_runs(paragraph))?;
+    Some(first_line_pt + extra_lines as f64 * line_pt)
+}
+
+/// The height a header or footer paragraph of one line takes: Word's line for
+/// its face, plus whatever its `w:pBdr` rules and their `w:space` gaps reserve.
+/// For an empty flow paragraph retained after a page-anchored overlay, missing
+/// face metrics fall back to its paragraph-mark/default font size and line
+/// spacing.
 fn hf_paragraph_height_pt(
     paragraph: &crate::ir::HeaderFooterParagraph,
     default_text: Option<&TextStyle>,
@@ -4599,10 +4630,12 @@ fn page_relative_hf_table_y(
 
 /// `bottom_edge_em` is how far below the baseline the enclosing band set the
 /// text's bottom edge, in em; zero where it kept the baseline.
+/// `text_width_pt` is the width the story's lines are set in.
 fn generate_flow_hf_content(
     out: &mut String,
     hf: &HeaderFooter,
     bottom_edge_em: f64,
+    text_width_pt: f64,
     ctx: &mut GenCtx,
 ) {
     // `par(leading:)` is what separates a paragraph's lines. Typst advances a
@@ -4632,11 +4665,10 @@ fn generate_flow_hf_content(
     // breaks, the second line of a ruled header landed 20pt low, over the
     // first body line, and the taller measured story clamped the band shift
     // away and lifted the first line 2.49pt (issue #1824). Such a story is
-    // laid out as the stack of blocks it already is, each carrying Word's own
-    // line box, so the flow advances by Word's line and needs no shift to
-    // seat it.
+    // laid out as the stack of blocks it already is, each as tall as Word's
+    // lines, so the flow advances by them and needs no shift to seat it.
     if hf_story_rules_a_paragraph(hf) {
-        generate_stacked_hf_paragraphs(out, hf, ctx);
+        generate_stacked_hf_paragraphs(out, hf, bottom_edge_em, text_width_pt, ctx);
         return;
     }
     let mut emitted = hf
@@ -4726,7 +4758,14 @@ fn hf_frame_placement(
             .page_span(page_size.width, margins.left, margins.right);
     let (top, available_height) = match frame.vertical_anchor {
         FrameAnchor::Text => {
-            hf_story_paragraph_span_pt(hf, frame.anchor_paragraph_index?, page_size, is_footer)?
+            let text_width_pt: f64 = page_size.width - margins.left - margins.right;
+            hf_story_paragraph_span_pt(
+                hf,
+                frame.anchor_paragraph_index?,
+                page_size,
+                text_width_pt,
+                is_footer,
+            )?
         }
         anchor => anchor.page_span(page_size.height, margins.top, margins.bottom),
     };
@@ -4750,6 +4789,7 @@ fn hf_story_paragraph_span_pt(
     hf: &HeaderFooter,
     paragraph_index: usize,
     page_size: &PageSize,
+    text_width_pt: f64,
     is_footer: bool,
 ) -> Option<(f64, f64)> {
     let mut story_height: f64 = 0.0;
@@ -4758,7 +4798,7 @@ fn hf_story_paragraph_span_pt(
         if paragraph.frame.as_ref().is_some_and(is_placed_frame) {
             continue;
         }
-        let paragraph_height: f64 = hf_paragraph_story_height_pt(paragraph);
+        let paragraph_height: f64 = hf_paragraph_story_height_pt(paragraph, text_width_pt);
         let paragraph_before: f64 = paragraph.style.space_before.unwrap_or(0.0).max(0.0);
         let paragraph_after: f64 = paragraph.style.space_after.unwrap_or(0.0).max(0.0);
         story_height += paragraph_before + paragraph_height + paragraph_after;
@@ -4775,21 +4815,26 @@ fn hf_story_paragraph_span_pt(
     };
     Some((
         story_top + preceding_height,
-        hf_paragraph_story_height_pt(paragraph),
+        hf_paragraph_story_height_pt(paragraph, text_width_pt),
     ))
 }
 
-fn hf_paragraph_story_height_pt(paragraph: &crate::ir::HeaderFooterParagraph) -> f64 {
-    if let Some(height) = hf_paragraph_height_pt(paragraph, None, false) {
+fn hf_paragraph_story_height_pt(
+    paragraph: &crate::ir::HeaderFooterParagraph,
+    text_width_pt: f64,
+) -> f64 {
+    let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
+    if let Some(height) = hf_paragraph_lines_height_pt(paragraph, None, false, line_count) {
         return height;
     }
-    match paragraph.style.line_spacing {
+    let line_pt: f64 = match paragraph.style.line_spacing {
         Some(crate::ir::LineSpacing::Exact(height) | crate::ir::LineSpacing::AtLeast(height)) => {
             height.max(0.0)
         }
         Some(crate::ir::LineSpacing::Proportional(multiplier)) => (11.0 * multiplier).max(0.0),
         None => 11.0,
-    }
+    };
+    line_count as f64 * line_pt
 }
 
 /// Whether any paragraph this story emits rules itself off with a `w:pBdr`.
@@ -4800,12 +4845,20 @@ fn hf_story_rules_a_paragraph(hf: &HeaderFooter) -> bool {
         .any(|paragraph| paragraph.border.is_some())
 }
 
-/// Emit the story as one block per paragraph, each as tall as Word's line.
+/// Whether a header or footer paragraph has a `w:pBdr` rule above or below it.
+fn hf_paragraph_stacks_rules(paragraph: &crate::ir::HeaderFooterParagraph) -> bool {
+    paragraph
+        .border
+        .as_ref()
+        .is_some_and(|border| border.top.is_some() || border.bottom.is_some())
+}
+
+/// Emit the story as one block per paragraph, each as tall as Word's lines.
 ///
 /// Word seats a ruled paragraph's own line exactly where an unruled one sits,
 /// hangs the rule `w:pBdr w:space` below the line's bottom edge, and starts
-/// the next paragraph under the rule, so the story advances by the line plus
-/// whatever the rules and their gaps reserve. Measured on native Word 16.113.1
+/// the next paragraph under the rule, so the story advances by the paragraph's
+/// lines plus whatever the rules and their gaps reserve. Measured on native Word 16.113.1
 /// at `w:space` 0, 1 and 8, and with a `w:bottom` stating none (issue #1824).
 ///
 /// The height is stated rather than left to the content because the text cell
@@ -4813,17 +4866,40 @@ fn hf_story_rules_a_paragraph(hf: &HeaderFooter) -> bool {
 /// the seat the band shift already corrects for the story's first baseline.
 /// Stating it keeps every baseline exactly where the flowed story form puts
 /// it — [`hf_content_height_pt`] measures the band against these same terms —
-/// and only moves what the rule adds.
-fn generate_stacked_hf_paragraphs(out: &mut String, hf: &HeaderFooter, ctx: &mut GenCtx) {
+/// and only moves what the rule adds. The lines of a paragraph advance by the
+/// flowed story's leading as well (issue #2416).
+fn generate_stacked_hf_paragraphs(
+    out: &mut String,
+    hf: &HeaderFooter,
+    bottom_edge_em: f64,
+    text_width_pt: f64,
+    ctx: &mut GenCtx,
+) {
     for paragraph in &hf.paragraphs {
         if !hf_paragraph_is_emitted(paragraph) {
             continue;
         }
         out.push_str("#block(width: 100%, above: 0pt, below: 0pt");
-        if let Some(height) = hf_paragraph_height_pt(paragraph, None, false) {
+        let line_count: usize = hf_paragraph_line_count(paragraph, text_width_pt);
+        if let Some(height) = hf_paragraph_lines_height_pt(paragraph, None, false, line_count) {
             let _ = write!(out, ", height: {}pt", format_f64(height));
         }
         out.push_str(")[");
+        let leading: Option<f64> = (line_count > 1)
+            .then(|| {
+                let runs: Vec<Run> = hf_paragraph_metric_runs(paragraph);
+                // Above or below a rule, the lines have their box's own bottom
+                // edge ([`generate_hf_paragraph`]).
+                let edge_em: f64 = hf_paragraph_stacks_rules(paragraph)
+                    .then(|| text::word_line_box_descent_em(&runs))
+                    .flatten()
+                    .unwrap_or(bottom_edge_em);
+                text::word_hf_line_leading_pt(&runs, edge_em)
+            })
+            .flatten();
+        if let Some(leading) = leading {
+            let _ = writeln!(out, "#set par(leading: {}pt)", format_f64(leading));
+        }
         generate_hf_styled_paragraph(out, paragraph, ctx);
         out.push_str("]\n");
     }
@@ -4831,11 +4907,16 @@ fn generate_stacked_hf_paragraphs(out: &mut String, hf: &HeaderFooter, ctx: &mut
 
 /// Write a header story's content, as Word's own line boxes where the flowed
 /// story cannot draw it (see [`hf_story_draws_line_boxes`]).
-fn generate_flow_header_content(out: &mut String, header: &HeaderFooter, ctx: &mut GenCtx) {
+fn generate_flow_header_content(
+    out: &mut String,
+    header: &HeaderFooter,
+    text_width_pt: f64,
+    ctx: &mut GenCtx,
+) {
     if hf_story_draws_line_boxes(header, HfStoryEdge::Top) {
         generate_line_boxed_hf_paragraphs(out, header, HfStoryEdge::Top, ctx);
     } else {
-        generate_flow_hf_content(out, header, 0.0, ctx);
+        generate_flow_hf_content(out, header, 0.0, text_width_pt, ctx);
     }
 }
 
@@ -5182,7 +5263,7 @@ fn write_shifted_header_band(
     // Keep float noise (595.28 - 70.85 - 70.85) out of the emitted source.
     let text_width: f64 = (text_width * 100.0).round() / 100.0;
     out.push_str("context { let header_content = block(width: 100%)[");
-    generate_flow_header_content(out, header, ctx);
+    generate_flow_header_content(out, header, text_width, ctx);
     let _ = write!(
         out,
         "]; block(width: 100%, height: {band}pt)[#place(top, dy: calc.min({shift}pt, calc.max(0pt, {band}pt - measure(header_content, width: {text_width}pt).height)), header_content)] }}",
@@ -6113,14 +6194,6 @@ fn generate_hf_paragraph(
     paragraph: &crate::ir::HeaderFooterParagraph,
     ctx: &mut GenCtx,
 ) {
-    let right_tab = paragraph.elements.iter().position(|element| {
-        matches!(
-            element,
-            HFInline::PositionedTab(tab)
-                if tab.alignment == PositionedTabAlignment::Right
-                    && tab.relative_to == PositionedTabRelativeTo::Margin
-        )
-    });
     let top_border = paragraph
         .border
         .as_ref()
@@ -6131,7 +6204,7 @@ fn generate_hf_paragraph(
         .border
         .as_ref()
         .and_then(|border| border.bottom.as_ref());
-    let stacks_rules: bool = top_border.is_some() || bottom_border.is_some();
+    let stacks_rules: bool = hf_paragraph_stacks_rules(paragraph);
     let border_space: Insets = paragraph.border_space.unwrap_or_default();
     let (left_border_outset_pt, right_border_outset_pt): (f64, f64) =
         text::paragraph_border_horizontal_outsets(paragraph.border.as_ref(), border_space);
@@ -6207,52 +6280,8 @@ fn generate_hf_paragraph(
             hf_paragraph_rule(paragraph),
             ctx.hf_lines_are_word_boxes,
         );
-    } else if let Some(index) = right_tab {
-        out.push_str("#grid(columns: (1fr, auto), [");
-        generate_hf_elements(out, &paragraph.elements[..index], ctx);
-        out.push_str("], [");
-        generate_hf_elements(out, &paragraph.elements[index + 1..], ctx);
-        out.push_str("])");
-    } else if paragraph.elements.iter().any(is_hf_tab) {
-        // `generate_run` would write a `<w:tab/>` into the source as a literal
-        // tab, which Typst's markup lexer treats as a space, so the segment a
-        // stop should place sat beside the one before it (issue #579). The
-        // `#h(1em)` of `generate_hf_elements` is a different element: `w:ptab`,
-        // which states its own alignment rather than referring to a stop.
-        let segments: Vec<&[HFInline]> = paragraph.elements.split(is_hf_tab).collect();
-        let segment_runs: Vec<Vec<Run>> = segments
-            .iter()
-            .map(|segment| {
-                segment
-                    .iter()
-                    .filter_map(|element| match element {
-                        HFInline::Run(run) => Some(run.clone()),
-                        _ => None,
-                    })
-                    .collect()
-            })
-            .collect();
-        let tab_styles: Vec<&TextStyle> = paragraph
-            .elements
-            .iter()
-            .filter_map(|element| match element {
-                HFInline::Run(run) if is_hf_tab(element) => Some(&run.style),
-                _ => None,
-            })
-            .collect();
-        let default_tab_width_pt: f64 =
-            paragraph_default_tab_width_pt(&paragraph.style, ctx.default_tab_width_pt);
-        write_measured_tab_segments(
-            out,
-            &segment_runs,
-            &tab_styles,
-            paragraph.style.tab_stops.as_deref(),
-            default_tab_width_pt,
-            |out, index| generate_hf_elements(out, segments[index], ctx),
-            text::generate_run,
-        );
     } else {
-        generate_hf_elements(out, &paragraph.elements, ctx);
+        generate_hf_lines(out, paragraph, ctx);
     }
 
     if has_vertical_borders {
@@ -6267,6 +6296,101 @@ fn generate_hf_paragraph(
     }
     if stacks_rules {
         out.push(')');
+    }
+}
+
+/// Write the lines of a header or footer paragraph. The tabs of a line start
+/// over after a line break (issue #2416).
+fn generate_hf_lines(
+    out: &mut String,
+    paragraph: &crate::ir::HeaderFooterParagraph,
+    ctx: &mut GenCtx,
+) {
+    let is_only_line: bool = !paragraph.elements.iter().any(is_hf_line_break);
+    for line in paragraph.elements.split_inclusive(is_hf_line_break) {
+        let (line, line_break) = match line.split_last() {
+            Some((last, before)) if is_hf_line_break(last) => (before, Some(last)),
+            _ => (line, None),
+        };
+        generate_hf_line(out, line, &paragraph.style, is_only_line, ctx);
+        if let Some(line_break) = line_break {
+            generate_hf_elements(out, std::slice::from_ref(line_break), ctx);
+        }
+    }
+    // Word gives the empty line after a last break its height, which a word
+    // joiner in the style of the break holds here.
+    if let Some(HFInline::Run(last)) = paragraph.elements.last().filter(|e| is_hf_line_break(e)) {
+        write_hf_field(out, &last.style, "\u{2060}");
+    }
+}
+
+/// Write one line of a header or footer paragraph.
+fn generate_hf_line(
+    out: &mut String,
+    line: &[HFInline],
+    style: &ParagraphStyle,
+    is_only_line: bool,
+    ctx: &mut GenCtx,
+) {
+    let right_tab: Option<usize> = line.iter().position(|element| {
+        matches!(
+            element,
+            HFInline::PositionedTab(tab)
+                if tab.alignment == PositionedTabAlignment::Right
+                    && tab.relative_to == PositionedTabRelativeTo::Margin
+        )
+    });
+    if let Some(index) = right_tab {
+        // A grid is a block, which would end the paragraph between two lines.
+        let [open, between, close] = if is_only_line {
+            ["#grid(columns: (1fr, auto), [", "], [", "])"]
+        } else {
+            ["", "#h(1fr)", ""]
+        };
+        out.push_str(open);
+        generate_hf_elements(out, &line[..index], ctx);
+        out.push_str(between);
+        generate_hf_elements(out, &line[index + 1..], ctx);
+        out.push_str(close);
+    } else if line.iter().any(is_hf_tab) {
+        // `generate_run` would write a `<w:tab/>` into the source as a literal
+        // tab, which Typst's markup lexer treats as a space, so the segment a
+        // stop should place sat beside the one before it (issue #579). The
+        // `#h(1em)` of `generate_hf_elements` is a different element: `w:ptab`,
+        // which states its own alignment rather than referring to a stop.
+        let segments: Vec<&[HFInline]> = line.split(is_hf_tab).collect();
+        let segment_runs: Vec<Vec<Run>> = segments
+            .iter()
+            .map(|segment| {
+                segment
+                    .iter()
+                    .filter_map(|element| match element {
+                        HFInline::Run(run) => Some(run.clone()),
+                        _ => None,
+                    })
+                    .collect()
+            })
+            .collect();
+        let tab_styles: Vec<&TextStyle> = line
+            .iter()
+            .filter_map(|element| match element {
+                HFInline::Run(run) if is_hf_tab(element) => Some(&run.style),
+                _ => None,
+            })
+            .collect();
+        let default_tab_width_pt: f64 =
+            paragraph_default_tab_width_pt(style, ctx.default_tab_width_pt);
+        write_measured_tab_segments(
+            out,
+            &segment_runs,
+            &tab_styles,
+            style.tab_stops.as_deref(),
+            default_tab_width_pt,
+            |out, index| generate_hf_elements(out, segments[index], ctx),
+            text::generate_run,
+        );
+    } else {
+        generate_hf_elements(out, line, ctx);
     }
 }
 
@@ -6405,6 +6529,11 @@ fn write_hf_field(out: &mut String, style: &TextStyle, field: &str) {
     } else {
         out.push_str(field);
     }
+}
+
+/// A line break: the parser gives each one a run of its own.
+fn is_hf_line_break(element: &HFInline) -> bool {
+    matches!(element, HFInline::Run(run) if run.text == "\n")
 }
 
 /// A `<w:tab/>`: the parser gives each one a run of its own.
