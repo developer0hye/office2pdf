@@ -18,9 +18,27 @@ pub(crate) struct LetterStyle {
     pub(crate) is_bold: bool,
     /// `m:nor`: the run is ordinary text, not math.
     pub(crate) is_text: bool,
+    /// `w:color` and `w:sz` of the run, unless the whole equation has taken them (see
+    /// `lift_run_properties` in `docx_math.rs`).
+    pub(crate) color: Option<[u8; 3]>,
+    pub(crate) size_pt: Option<f64>,
 }
 
 impl LetterStyle {
+    /// `typst` in the colour and at the size of the run.
+    fn painted(&self, typst: String) -> String {
+        if typst.is_empty() || (self.color.is_none() && self.size_pt.is_none()) {
+            return typst;
+        }
+        let color: String = self.color.map_or_else(String::new, |[red, green, blue]| {
+            format!("fill: #rgb({red}, {green}, {blue}), ")
+        });
+        let size: String = self
+            .size_pt
+            .map_or_else(String::new, |size_pt| format!("size: #{size_pt}pt, "));
+        format!("text({color}{size}{typst})")
+    }
+
     /// Typst math that sets `letter` in this style: a letter, the Typst name of one, or
     /// several letters spaced apart. `character` is the letter or one of them.
     fn letter(&self, letter: &str, character: char) -> String {
@@ -91,9 +109,14 @@ impl LetterStyle {
 /// space around an operator, so they become quoted text (see
 /// [`quote_spaces`] for the exception).
 pub(crate) fn map_math_text(input: &str, style: LetterStyle) -> String {
-    if style.is_text {
-        return style.text(input);
-    }
+    style.painted(if style.is_text {
+        style.text(input)
+    } else {
+        map_characters(input, style)
+    })
+}
+
+fn map_characters(input: &str, style: LetterStyle) -> String {
     let mut result = String::new();
     let mut word_buf = String::new();
     let mut last_was_name = false;

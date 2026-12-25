@@ -2,6 +2,7 @@ use std::io::Write;
 
 use super::*;
 use crate::config::ConvertOptions;
+use crate::ir::Color;
 use crate::parser::Parser;
 use crate::parser::docx::DocxParser;
 
@@ -587,4 +588,135 @@ fn a_line_with_an_equation_keeps_its_place_in_a_header() {
     for (broken_pt, apart_pt) in broken.iter().zip(&apart) {
         assert!((broken_pt - apart_pt).abs() < 0.1, "{broken:?} {apart:?}");
     }
+}
+
+/// Native Word: the colour and the size of a run count for its letters. A bar, a
+/// bracket or a root has those of its `m:ctrlPr`, and those of the paragraph
+/// without one (issue #2860).
+#[test]
+fn an_equation_takes_the_size_and_the_colour_its_parts_agree_on() {
+    const RED: &str = r#"<w:rPr><w:color w:val="FF0000"/><w:sz w:val="40"/></w:rPr>"#;
+    const BLUE: &str = r#"<w:rPr><w:color w:val="0000FF"/></w:rPr>"#;
+    let letter = |properties: &str, text: &str| format!("<m:r>{properties}<m:t>{text}</m:t></m:r>");
+    let root = |control: &str, content: &str| {
+        format!(
+            r#"<m:rad><m:radPr><m:degHide m:val="1"/>{control}</m:radPr><m:deg/><m:e>{content}</m:e></m:rad>"#
+        )
+    };
+    let red_control: String = format!("<m:ctrlPr>{RED}</m:ctrlPr>");
+    let red = Some(Color::new(255, 0, 0));
+    let red_x = r"text(fill: #rgb(255, 0, 0), size: #20pt, x)";
+    let cases: [(String, Option<Color>, Option<f64>, String); 6] = [
+        (letter("", "x"), None, None, "x".to_string()),
+        (
+            letter(RED, "x") + &letter(RED, "+1"),
+            red,
+            Some(20.0),
+            "x+1".to_string(),
+        ),
+        (
+            root(&red_control, &letter(RED, "x")),
+            red,
+            Some(20.0),
+            "sqrt(x)".to_string(),
+        ),
+        (
+            root("", &letter(RED, "x")),
+            None,
+            None,
+            format!("sqrt({red_x})"),
+        ),
+        (
+            letter(RED, "x") + &letter("", "y"),
+            None,
+            None,
+            format!("{red_x}y"),
+        ),
+        (
+            letter(BLUE, "x") + &letter(RED, "+"),
+            None,
+            None,
+            "text(fill: #rgb(0, 0, 255), x)text(fill: #rgb(255, 0, 0), size: #20pt, +)".to_string(),
+        ),
+    ];
+    for (equation, color, size_pt, content) in cases {
+        let line: String = text("t ") + &format!("<m:oMath>{equation}</m:oMath>");
+        let document = parse(&package(&paragraph("", &line), &[]));
+        let runs = &body_paragraphs(&document)[0].runs;
+        let (run, found) = runs
+            .iter()
+            .find_map(|run| Some((run, run_equation(run)?)))
+            .unwrap();
+        assert_eq!(found.content, content, "{equation}");
+        assert_eq!(run.style.color, color, "{equation}");
+        assert_eq!(
+            run.style.font_size,
+            size_pt.or(runs[0].style.font_size),
+            "{equation}"
+        );
+    }
+}
+
+/// Word sets equations in Cambria Math, whatever the text around them is set in.
+#[test]
+fn equations_have_the_math_font_of_word() {
+    let source_of = |content: &str| {
+        let document = parse(&package(&paragraph("", content), &[]));
+        crate::render::typst_gen::generate_typst(&document)
+            .unwrap()
+            .source
+    };
+    let rule = r#"#show math.equation: set text(font: ("Cambria Math", "New Computer Modern Math""#;
+    let displayed: String = source_of(&math("x"));
+    assert!(displayed.contains(rule), "{displayed}");
+    assert!(source_of(&(text("t ") + &math("x"))).contains(rule));
+    assert!(!source_of(&text("t")).contains("math.equation"));
+}
+
+/// Native Word: an equation keeps the leading of Cambria Math, 0.146em, free above
+/// it. A low one has it within the line box of Cambria, which reaches 0.95em up.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_tall_equation_keeps_a_leading_above_it() {
+    let above = |half_points: u32| {
+        let equation: String = format!(
+            r#"<m:oMath><m:r><m:t>1</m:t></m:r><m:r><w:rPr><w:sz w:val="{half_points}"/></w:rPr><m:t>7</m:t></m:r></m:oMath>"#
+        );
+        let (runs, size_pt) = baselines(
+            &(paragraph("", &text("before")) + &paragraph("", &(text("t ") + &equation))),
+        );
+        let at = |text: &str| runs.iter().find(|run| run.0 == text).unwrap().1;
+        (at("t") - at("before"), size_pt)
+    };
+    let (low_pt, size_pt) = above(20);
+    let (tall_pt, _) = above(60);
+    let (taller_pt, _) = above(80);
+    // A digit is as many times as tall as its size: what is left at no size is the leading.
+    let leading_pt: f64 = tall_pt - (taller_pt - tall_pt) * 3.0;
+    let below_the_line_box_em: f64 = (low_pt - leading_pt) / size_pt;
+    assert!(
+        (below_the_line_box_em - (0.9502 - 0.1465)).abs() < 0.01,
+        "{below_the_line_box_em}"
+    );
+}
+
+/// Native Word: the sign after a fraction is as far from its bar as from a letter,
+/// 2/9 of the size. Typst alone would leave 0.1em more on each side.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_fraction_has_no_space_of_its_own() {
+    let digit = |text: &str| format!("<m:r><m:t>{text}</m:t></m:r>");
+    let equation: String = format!(
+        "<m:oMath><m:f><m:num>{}</m:num><m:den>{}</m:den></m:f>{}</m:oMath>",
+        digit("1"),
+        digit("2"),
+        digit("+7")
+    );
+    let line: String = paragraph("", &(text("t ") + &equation));
+    let document = parse(&package(&line, &[("styles", "styles", "w:styles", STYLES)]));
+    let source = crate::render::typst_gen::generate_typst(&document).unwrap();
+    let runs = crate::render::pdf::compiled_text_runs(&source.source, 0).unwrap();
+    let run = |text: &str| runs.iter().find(|run| run.text.trim() == text).unwrap();
+    let gap_em: f64 = (run("+").left_pt - run("1").ink_end_pt) / run("+").font_size_pt;
+    assert!((gap_em - 2.0 / 9.0).abs() < 0.01, "{gap_em}");
 }

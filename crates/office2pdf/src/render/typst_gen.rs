@@ -148,6 +148,8 @@ const CAPTION_ENTRY_SPACING_PT: f64 = 16.4;
 
 /// Internal context for tracking image assets during code generation.
 struct GenCtx {
+    /// Whether an equation was written, which needs [`text::write_equation_preamble`].
+    sets_equations: bool,
     /// Which flow section is being written, so a `<w:titlePg/>` header can
     /// label its own section's first page (issue #846).
     flow_section_index: usize,
@@ -370,6 +372,7 @@ impl GenCtx {
 
     fn new() -> Self {
         Self {
+            sets_equations: false,
             flow_section_index: 0,
             flow_run_title_page_members: Vec::new(),
             flow_border_layers: [false; 2],
@@ -768,6 +771,12 @@ pub(crate) fn generate_typst_with_options_and_font_context(
     generated
 }
 
+/// The math font of Word, which a new document names in its settings.
+///
+/// TODO(#1874): `m:mathFont` of the settings is not read, so a document that names
+/// another math font gets this one too.
+pub(crate) const EQUATION_FONT: &str = "Cambria Math";
+
 fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutput, ConvertError> {
     // Pre-allocate output string: ~2KB per page is a reasonable estimate
     let mut out = String::with_capacity(doc.pages.len() * 2048);
@@ -798,6 +807,7 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
         float_wrap::write_top_margin_frame_box_clearance_helper(&mut out);
     }
 
+    let preamble_end: usize = out.len();
     let mut ctx = GenCtx::new();
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
     ctx.document_default_text = doc.styles.default_text.clone();
@@ -810,6 +820,11 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
     with_linkable_pages(linkable_pages, || {
         generate_page_sequence(doc, &alignment_plan, &mut out, &mut ctx, options)
     })?;
+    if ctx.sets_equations {
+        let pages: String = out.split_off(preamble_end);
+        text::write_equation_preamble(&mut out);
+        out.push_str(&pages);
+    }
     Ok(TypstOutput {
         source: out,
         images: ctx.images,
@@ -8001,6 +8016,7 @@ fn generate_block_inner(
         }
         Block::MathEquation(math) => {
             generate_math_equation(out, math);
+            ctx.sets_equations = true;
             Ok(())
         }
         Block::Chart(chart) => {

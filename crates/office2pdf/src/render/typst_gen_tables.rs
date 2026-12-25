@@ -3764,7 +3764,10 @@ fn generate_cell_content(
                     )?;
                 }
             }
-            Block::MathEquation(math) => generate_math_equation(out, math),
+            Block::MathEquation(math) => {
+                generate_math_equation(out, math);
+                ctx.sets_equations = true;
+            }
             Block::Chart(chart) => generate_chart(out, chart),
             Block::PageBreak | Block::ColumnBreak => {}
         }
