@@ -1598,6 +1598,8 @@ mod paragraph_tab_tests;
 mod section_mark_tests;
 #[path = "docx_story_picture_tests.rs"]
 mod story_picture_tests;
+#[path = "docx_tall_footer_tests.rs"]
+mod tall_footer_tests;
 #[path = "docx_text_frame_tests.rs"]
 mod text_frame_tests;
 #[path = "docx_tracked_paragraph_mark_tests.rs"]
