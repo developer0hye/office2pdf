@@ -24,6 +24,17 @@ fn lines(word: &str, count: usize) -> String {
 /// A Letter document of `body` with an inch above it, `bottom_twips` below
 /// it, footers half an inch from the edge, and footnote 2.
 fn document(body: &str, bottom_twips: i32, footer: &str, first_footer: Option<&str>) -> Vec<u8> {
+    document_with_header(body, bottom_twips, footer, first_footer, None)
+}
+
+/// [`document`] with a header half an inch from the edge.
+fn document_with_header(
+    body: &str,
+    bottom_twips: i32,
+    footer: &str,
+    first_footer: Option<&str>,
+    header: Option<&str>,
+) -> Vec<u8> {
     use std::io::Write;
     use zip::{ZipWriter, write::SimpleFileOptions};
 
@@ -37,12 +48,17 @@ fn document(body: &str, bottom_twips: i32, footer: &str, first_footer: Option<&s
         None => ("", ""),
     };
     let first_footer: &str = first_footer.unwrap_or("<w:p/>");
+    let header_reference: &str = header.map_or(
+        "",
+        |_| r#"<w:headerReference w:type="default" r:id="rId4"/>"#,
+    );
+    let header: &str = header.unwrap_or("<w:p/>");
     let note: String = lines("note", 1);
-    let parts: [(&str, String); 7] = [
+    let parts: [(&str, String); 8] = [
         (
             "[Content_Types].xml",
             format!(
-                r#"<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="{word}.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="{word}.footer+xml"/><Override PartName="/word/footer2.xml" ContentType="{word}.footer+xml"/><Override PartName="/word/footnotes.xml" ContentType="{word}.footnotes+xml"/></Types>"#
+                r#"<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="{word}.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="{word}.footer+xml"/><Override PartName="/word/footer2.xml" ContentType="{word}.footer+xml"/><Override PartName="/word/header1.xml" ContentType="{word}.header+xml"/><Override PartName="/word/footnotes.xml" ContentType="{word}.footnotes+xml"/></Types>"#
             ),
         ),
         (
@@ -54,7 +70,7 @@ fn document(body: &str, bottom_twips: i32, footer: &str, first_footer: Option<&s
         (
             "word/_rels/document.xml.rels",
             format!(
-                r#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="{relation}/footer" Target="footer1.xml"/><Relationship Id="rId2" Type="{relation}/footer" Target="footer2.xml"/><Relationship Id="rId3" Type="{relation}/footnotes" Target="footnotes.xml"/></Relationships>"#
+                r#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="{relation}/footer" Target="footer1.xml"/><Relationship Id="rId2" Type="{relation}/footer" Target="footer2.xml"/><Relationship Id="rId3" Type="{relation}/footnotes" Target="footnotes.xml"/><Relationship Id="rId4" Type="{relation}/header" Target="header1.xml"/></Relationships>"#
             ),
         ),
         (
@@ -66,6 +82,10 @@ fn document(body: &str, bottom_twips: i32, footer: &str, first_footer: Option<&s
             format!("<w:ftr {NAMESPACES}>{first_footer}</w:ftr>"),
         ),
         (
+            "word/header1.xml",
+            format!("<w:hdr {NAMESPACES}>{header}</w:hdr>"),
+        ),
+        (
             "word/footnotes.xml",
             format!(
                 r#"<w:footnotes {NAMESPACES}><w:footnote w:id="2">{note}</w:footnote></w:footnotes>"#
@@ -74,7 +94,7 @@ fn document(body: &str, bottom_twips: i32, footer: &str, first_footer: Option<&s
         (
             "word/document.xml",
             format!(
-                r#"<w:document {NAMESPACES}><w:body>{body}<w:sectPr><w:footerReference w:type="default" r:id="rId1"/>{first_reference}<w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="{bottom_twips}" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>{title_page}</w:sectPr></w:body></w:document>"#
+                r#"<w:document {NAMESPACES}><w:body>{body}<w:sectPr>{header_reference}<w:footerReference w:type="default" r:id="rId1"/>{first_reference}<w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="{bottom_twips}" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>{title_page}</w:sectPr></w:body></w:document>"#
             ),
         ),
     ];
@@ -245,4 +265,121 @@ fn a_footer_that_fits_leaves_the_margin_alone() {
     ));
     assert!(source.contains("bottom: 72pt"));
     assert!(!source.contains("float: true"));
+}
+
+/// Native Word: an empty paragraph with rules above or below it is a line of its
+/// mark, in its line spacing, and the rules and their `w:space` come on top. The
+/// header above and the footer below push the body by that much, and draw their
+/// lines around it (issue #2906).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn an_empty_ruled_paragraph_takes_its_line_and_its_rules() {
+    let side = |name: &str, eighths: u32, space: u32| {
+        format!(r#"<w:{name} w:val="single" w:sz="{eighths}" w:space="{space}" w:color="auto"/>"#)
+    };
+    let ruled = |sides: &str, spacing: &str| {
+        let properties: String = LINE_PROPERTIES
+            .replace("<w:pPr>", &format!("<w:pPr><w:pBdr>{sides}</w:pBdr>"))
+            .replace(
+                r#"w:before="0" w:after="0" w:line="240" w:lineRule="auto""#,
+                spacing,
+            );
+        format!("<w:p>{properties}</w:p>")
+    };
+    const SINGLE: &str = r#"w:before="0" w:after="0" w:line="240" w:lineRule="auto""#;
+    let bottom: String = side("bottom", 4, 1);
+    let both: String = side("top", 24, 4) + &side("bottom", 24, 4);
+    // What the paragraph takes, as a multiple of a natural line and in points.
+    for (name, paragraph, natural_lines, fixed_pt) in [
+        ("a rule below", ruled(&bottom, SINGLE), 1.0, 1.5),
+        ("a rule above", ruled(&side("top", 4, 1), SINGLE), 1.0, 1.5),
+        ("thick rules", ruled(&both, SINGLE), 1.0, 14.0),
+        (
+            "an at-least line",
+            ruled(
+                &bottom,
+                r#"w:before="0" w:after="0" w:line="600" w:lineRule="atLeast""#,
+            ),
+            0.0,
+            31.5,
+        ),
+        (
+            "an exact line",
+            ruled(
+                &bottom,
+                r#"w:before="0" w:after="0" w:line="500" w:lineRule="exact""#,
+            ),
+            0.0,
+            26.5,
+        ),
+        (
+            "a double line",
+            ruled(
+                &bottom,
+                r#"w:before="0" w:after="0" w:line="480" w:lineRule="auto""#,
+            ),
+            2.0,
+            1.5,
+        ),
+        (
+            "gaps of its own",
+            ruled(
+                &bottom,
+                r#"w:before="200" w:after="100" w:line="240" w:lineRule="auto""#,
+            ),
+            1.0,
+            16.5,
+        ),
+    ] {
+        for ruled_paragraph_is_first in [true, false] {
+            let story = |word: &str| {
+                if ruled_paragraph_is_first {
+                    paragraph.clone() + &lines(word, 4)
+                } else {
+                    lines(word, 2) + &paragraph + &lines(&format!("{word}er"), 2)
+                }
+            };
+            let source: String = typst_source(&document_with_header(
+                &lines("body", 130),
+                1440,
+                &story("foot"),
+                None,
+                Some(&story("head")),
+            ));
+            let body: Vec<f64> = baselines(&source, 1, "body");
+            let header: Vec<f64> = baselines(&source, 1, "head");
+            let footer: Vec<f64> = baselines(&source, 1, "foot");
+            let line_pt: f64 = body[1] - body[0];
+            let ruled_pt: f64 = natural_lines * line_pt + fixed_pt;
+            let place = format!("{name}, first: {ruled_paragraph_is_first}");
+            assert_eq!((header.len(), footer.len()), (4, 4), "{place}");
+            // A quarter point is Word's own export grid.
+            let close = |actual: f64, expected: f64| (actual - expected).abs() < 0.25;
+
+            // The body starts right below the header and ends above the footer.
+            assert!(
+                close(body[0] - header[3], line_pt),
+                "{place}: the body starts {} below the header",
+                body[0] - header[3]
+            );
+            let body_pt: f64 = PAGE_HEIGHT_PT - 2.0 * (36.0 + 4.0 * line_pt + ruled_pt);
+            assert_eq!(
+                body.len(),
+                ((body_pt + 0.02) / line_pt).floor() as usize,
+                "{place}"
+            );
+            // The lines of the stories stand around the paragraph.
+            let gap_index: usize = if ruled_paragraph_is_first { 0 } else { 2 };
+            for (story, baselines) in [("header", &header), ("footer", &footer)] {
+                for index in 1..4 {
+                    let expected: f64 = line_pt + if index == gap_index { ruled_pt } else { 0.0 };
+                    let actual: f64 = baselines[index] - baselines[index - 1];
+                    assert!(
+                        close(actual, expected),
+                        "{place}: line {index} of the {story} is {actual} below the last, not {expected}"
+                    );
+                }
+            }
+        }
+    }
 }
