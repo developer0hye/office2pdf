@@ -6,13 +6,15 @@
 mod text;
 mod unicode;
 
+use std::borrow::Cow;
+
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::Reader;
 use quick_xml::events::Event;
 
 use super::xml_util;
 
-use text::map_math_text;
+use text::{map_equation_array_text, map_math_text, quote_spaces};
 
 // Re-export for test access via `use super::*`
 #[cfg(test)]
@@ -42,12 +44,18 @@ pub(crate) fn omml_to_typst(xml: &str) -> String {
         }
     }
 
-    parse_omml_children(&mut reader, &mut result, b"root");
+    parse_omml_children(&mut reader, &mut result, b"root", map_math_text);
     result.trim().to_string()
 }
 
-/// Recursively parse OMML children and append Typst math notation.
-fn parse_omml_children(reader: &mut Reader<&[u8]>, out: &mut String, end_tag: &[u8]) {
+/// Recursively parse OMML children and append Typst math notation. `map_text`
+/// turns the text of the runs directly inside into Typst.
+fn parse_omml_children(
+    reader: &mut Reader<&[u8]>,
+    out: &mut String,
+    end_tag: &[u8],
+    map_text: fn(&str) -> String,
+) {
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) => {
@@ -114,9 +122,9 @@ fn parse_omml_children(reader: &mut Reader<&[u8]>, out: &mut String, end_tag: &[
                         parse_group_chr(reader, out);
                     }
                     b"d" => parse_delimiter(reader, out),
-                    b"r" => parse_math_run(reader, out),
-                    b"oMath" => parse_omml_children(reader, out, b"oMath"),
-                    b"oMathPara" => parse_omml_children(reader, out, b"oMathPara"),
+                    b"r" => parse_math_run(reader, out, map_text),
+                    b"oMath" => parse_omml_children(reader, out, b"oMath", map_text),
+                    b"oMathPara" => parse_omml_children(reader, out, b"oMathPara", map_text),
                     _ => xml_util::skip_element(reader, name),
                 }
             }
@@ -160,17 +168,11 @@ fn operand(typst: &str) -> &str {
     }
 }
 
-/// The Typst math of one operand, empty when it holds nothing. White space is
-/// content: Word draws a typed space instead of the blank (at 11pt a bar over a
-/// space is 7.7pt narrower than a bar over nothing).
+/// The Typst math of one operand, empty when it holds nothing.
 fn parse_sub_element(reader: &mut Reader<&[u8]>, end_tag: &[u8]) -> String {
     let mut out = String::new();
-    parse_omml_children(reader, &mut out, end_tag);
-    let trimmed: &str = out.trim();
-    if trimmed.is_empty() && !out.is_empty() {
-        return "\" \"".to_string();
-    }
-    trimmed.to_string()
+    parse_omml_children(reader, &mut out, end_tag, map_math_text);
+    out.trim().to_string()
 }
 
 fn parse_fraction(reader: &mut Reader<&[u8]>, out: &mut String) {
@@ -358,15 +360,17 @@ fn parse_delimiter(reader: &mut Reader<&[u8]>, out: &mut String) {
     }
 }
 
-fn map_delimiter(chr: &str) -> &str {
+/// The bracket `chr` names. A document can put any character there, and one
+/// that is no bracket is text, as in a run.
+fn map_delimiter(chr: &str) -> Cow<'_, str> {
     match chr {
-        "(" | ")" | "[" | "]" | "{" | "}" | "|" => chr,
-        "\u{2016}" | "||" => "\u{2016}",
-        "\u{27E8}" | "<" => "\u{27E8}",
-        "\u{27E9}" | ">" => "\u{27E9}",
-        // Floor/ceiling delimiters — explicit arms for regression safety
-        "\u{2308}" | "\u{2309}" | "\u{230A}" | "\u{230B}" => chr,
-        _ => chr,
+        "" | "(" | ")" | "[" | "]" | "{" | "}" | "|" => chr.into(),
+        "\u{2016}" | "||" => "\u{2016}".into(),
+        "\u{27E8}" | "<" => "\u{27E8}".into(),
+        "\u{27E9}" | ">" => "\u{27E9}".into(),
+        // Ceiling, floor and double square brackets.
+        "\u{2308}" | "\u{2309}" | "\u{230A}" | "\u{230B}" | "\u{27E6}" | "\u{27E7}" => chr.into(),
+        _ => format!(" {} ", map_math_text(chr)).into(),
     }
 }
 
@@ -401,7 +405,7 @@ fn parse_delimiter_props(reader: &mut Reader<&[u8]>, beg: &mut String, end: &mut
     }
 }
 
-fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String) {
+fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String, map_text: fn(&str) -> String) {
     let mut in_text = false;
     let mut text_buf = String::new();
 
@@ -417,6 +421,11 @@ fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String) {
                     text_buf.push_str(s.as_ref());
                 }
             }
+            Ok(Event::GeneralRef(ref reference)) if in_text => {
+                if let Some(character) = xml_util::decode_general_ref(reference) {
+                    text_buf.push_str(&character);
+                }
+            }
             Ok(Event::End(ref e)) => match e.local_name().as_ref() {
                 b"t" => in_text = false,
                 b"r" => break,
@@ -428,7 +437,16 @@ fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String) {
     }
 
     if !text_buf.is_empty() {
-        let mapped = map_math_text(&text_buf);
+        let mut mapped = map_text(&text_buf);
+        // Every quoted text a run starts with is made of its typed spaces.
+        if let Some((spaces, rest)) = mapped
+            .strip_prefix('"')
+            .and_then(|quoted| quoted.split_once('"'))
+        {
+            mapped = quote_spaces(out, spaces) + rest;
+            // A separator next to quoted text would be set as one more space.
+            out.truncate(out.trim_end_matches(' ').len());
+        }
         // Prevent concatenation with preceding content
         if !mapped.is_empty()
             && out.chars().last().is_some_and(|c| c.is_alphanumeric())
@@ -805,7 +823,11 @@ fn parse_eq_array(reader: &mut Reader<&[u8]>, out: &mut String) {
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
-                b"e" => equations.push(parse_sub_element(reader, b"e")),
+                b"e" => {
+                    let mut equation = String::new();
+                    parse_omml_children(reader, &mut equation, b"e", map_equation_array_text);
+                    equations.push(equation.trim().to_string());
+                }
                 b"eqArrPr" => xml_util::skip_element(reader, b"eqArrPr"),
                 other => xml_util::skip_element(reader, other),
             },
@@ -938,20 +960,30 @@ pub(crate) fn scan_math_equations(xml: &str) -> Vec<(usize, String, bool)> {
                     depth_in_body += 1;
 
                     if name == b"oMathPara" {
-                        let inner = capture_element_inner(&mut reader, b"oMathPara");
-                        let typst = omml_to_typst(&inner);
+                        let Ok(inner) = reader.read_text(e.name()) else {
+                            break;
+                        };
+                        let typst = inner
+                            .decode()
+                            .map(|inner| omml_to_typst(&inner))
+                            .unwrap_or_default();
                         if !typst.is_empty() {
                             results.push((body_child_index, typst, true));
                         }
-                        // capture_element_inner consumed the End event, adjust depth
+                        // `read_text` consumed the End event, adjust depth
                         depth_in_body -= 1;
                     } else if name == b"oMath" {
-                        let inner = capture_element_inner(&mut reader, b"oMath");
-                        let typst = omml_to_typst(&inner);
+                        let Ok(inner) = reader.read_text(e.name()) else {
+                            break;
+                        };
+                        let typst = inner
+                            .decode()
+                            .map(|inner| omml_to_typst(&inner))
+                            .unwrap_or_default();
                         if !typst.is_empty() {
                             results.push((body_child_index, typst, false));
                         }
-                        // capture_element_inner consumed the End event, adjust depth
+                        // `read_text` consumed the End event, adjust depth
                         depth_in_body -= 1;
                     }
                 }
@@ -974,68 +1006,6 @@ pub(crate) fn scan_math_equations(xml: &str) -> Vec<(usize, String, bool)> {
     }
 
     results
-}
-
-fn capture_element_inner(reader: &mut Reader<&[u8]>, end_tag: &[u8]) -> String {
-    let mut depth = 1u32;
-    let mut content = String::new();
-
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref e)) => {
-                if e.local_name().as_ref() == end_tag {
-                    depth += 1;
-                }
-                content.push('<');
-                content.push_str(&String::from_utf8_lossy(e.name().as_ref()));
-                for attr in e.attributes().flatten() {
-                    content.push(' ');
-                    content.push_str(&String::from_utf8_lossy(attr.key.as_ref()));
-                    content.push_str("=\"");
-                    if let Ok(val) = attr.normalized_value(OOXML_XML_VERSION) {
-                        content.push_str(&val);
-                    }
-                    content.push('"');
-                }
-                content.push('>');
-            }
-            Ok(Event::Empty(ref e)) => {
-                content.push('<');
-                content.push_str(&String::from_utf8_lossy(e.name().as_ref()));
-                for attr in e.attributes().flatten() {
-                    content.push(' ');
-                    content.push_str(&String::from_utf8_lossy(attr.key.as_ref()));
-                    content.push_str("=\"");
-                    if let Ok(val) = attr.normalized_value(OOXML_XML_VERSION) {
-                        content.push_str(&val);
-                    }
-                    content.push('"');
-                }
-                content.push_str("/>");
-            }
-            Ok(Event::End(ref e)) => {
-                if e.local_name().as_ref() == end_tag {
-                    depth -= 1;
-                    if depth == 0 {
-                        return content;
-                    }
-                }
-                content.push_str("</");
-                content.push_str(&String::from_utf8_lossy(e.name().as_ref()));
-                content.push('>');
-            }
-            Ok(Event::Text(ref t)) => {
-                if let Ok(text) = t.xml_content(OOXML_XML_VERSION) {
-                    content.push_str(text.as_ref());
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
-        }
-    }
-
-    content
 }
 
 #[cfg(test)]

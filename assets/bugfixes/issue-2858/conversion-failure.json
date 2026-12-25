@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "conversion_failed",
+  "fixture": "tests/fixtures/docx/issue-2858-equation-literal-text.docx",
+  "source_sha256": "ebd98def828c4f442dc166743c8b4594b19cb6fa7e86a84b94935ff11215612c",
+  "baseline_revision": "657087659aa392315e12de413dbe398297c1e469",
+  "converter_sha256": "a63a33d7361723b6e7dd619028632d97355a53bf564e9a67529ddce89a94f326",
+  "exit_code": 1,
+  "output_pdf_generated": false,
+  "diagnostic_path": "assets/bugfixes/issue-2858/conversion-failure.txt",
+  "diagnostic_sha256": "39fe1f89354847346c178aaa64f1b6b6bf5a3020c3755287affd5a3807d5c6ba"
+}
