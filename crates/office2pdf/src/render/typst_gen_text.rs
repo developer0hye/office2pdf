@@ -6711,8 +6711,9 @@ fn generate_run_seated_with_metrics(
 ///
 /// A DOCX East Asian auto space becomes [`east_asian_auto_space`]. A DOCX
 /// page field marker, [`PAGE_NUMBER_FIELD_CHAR`] or
-/// [`TOTAL_PAGES_FIELD_CHAR`], becomes the page counter, set in the run's
-/// own text properties as a header paragraph's field is (issue #2338).
+/// [`TOTAL_PAGES_FIELD_CHAR`], becomes the page number or the page count, set
+/// in the run's own text properties as a header paragraph's field is
+/// (issue #2338).
 fn write_run_with_break_markers(
     out: &mut String,
     run: &Run,
@@ -6763,23 +6764,14 @@ fn write_run_with_break_markers(
     }
 }
 
-/// The page counter a page field marker in `run` stands for, in the numeral
-/// format of the section whose story is being written. The page's own restart
-/// wins over the counter, which the page background reads before the body
-/// restarts it (see [`PAGE_RESTART_LABEL`]).
+/// The page field a marker in `run` stands for, as the story being written has
+/// it (see [`with_page_fields`]).
 fn page_field_markup(run: &Run, marker: char) -> String {
+    let fields: PageFields = PAGE_FIELDS.with(std::cell::Cell::get);
     let field: String = if marker == TOTAL_PAGES_FIELD_CHAR {
-        "#context counter(page).final().first()".to_string()
+        fields.count_markup()
     } else {
-        let pattern: &str = PAGE_NUMBER_FORMAT
-            .with(std::cell::Cell::get)
-            .typst_pattern();
-        format!(
-            "#context {{ let restarts = query(<{PAGE_RESTART_LABEL}>).filter(restart => \
-             restart.location().page() == here().page()); if restarts.len() == 0 \
-             {{ counter(page).display(\"{pattern}\") }} else \
-             {{ numbering(\"{pattern}\", restarts.last().value) }} }}"
-        )
+        fields.number_markup()
     };
     let mut markup: String = String::new();
     super::write_hf_field(&mut markup, &run.style, &field);
@@ -7578,11 +7570,10 @@ thread_local! {
     /// Whether run emission is currently inside a fixed PowerPoint page and
     /// should use the 1/8pt nominal-advance grid (issue #661).
     static POWERPOINT_ADVANCE_GRID: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-    /// The numeral format of the section whose header and footer stories run
-    /// emission is writing, for the page field markers in their tables. See
-    /// [`with_page_number_format`].
-    static PAGE_NUMBER_FORMAT: std::cell::Cell<PageNumberFormat> =
-        const { std::cell::Cell::new(PageNumberFormat::Decimal) };
+    /// How the header and footer stories run emission is writing print their
+    /// page fields, for the markers in their tables. See [`with_page_fields`].
+    static PAGE_FIELDS: std::cell::Cell<PageFields> =
+        const { std::cell::Cell::new(PageFields::new()) };
     /// The printed-to-declared scale while run emission is inside a
     /// spreadsheet coordinate system. `None` off a sheet; `Some(1.0)` on an
     /// unscaled sheet or inside a drawing that is scaled as a whole.
@@ -7984,15 +7975,12 @@ pub(super) fn with_drawingml_highlight<T>(operation: impl FnOnce() -> T) -> T {
     })
 }
 
-/// Run `operation` with page field markers counting in `format`, restoring
-/// the enclosing format even when generation panics. The markers sit in runs,
-/// whose emission has no [`super::GenCtx`] to read the section's format from.
-pub(super) fn with_page_number_format<T>(
-    format: PageNumberFormat,
-    operation: impl FnOnce() -> T,
-) -> T {
-    PAGE_NUMBER_FORMAT.with(|current| {
-        let previous = current.replace(format);
+/// Run `operation` with page field markers written as `fields`, restoring the
+/// enclosing ones even when generation panics. The markers sit in runs, whose
+/// emission has no [`super::GenCtx`] to read the section's fields from.
+pub(super) fn with_page_fields<T>(fields: PageFields, operation: impl FnOnce() -> T) -> T {
+    PAGE_FIELDS.with(|current| {
+        let previous = current.replace(fields);
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(operation));
         current.set(previous);
         match result {

@@ -113,16 +113,6 @@ const WRITER_PAGE_LEFT_TEXT_ORIGIN_SEAT_PT: f64 = 0.15;
 /// has to travel with it (issue #605).
 const PAGE_FORMAT_STATE: &str = "o2p-page-format";
 
-/// The label of the `#metadata` that records a section's restarted page
-/// number on the page where its counter restarts.
-///
-/// Typst lays a page's background out before the page's body, so a page
-/// counter drawn there misses a `counter(page).update` on that same page; the
-/// header and footer, laid out after the body, see it. A page field in a
-/// header or footer table is drawn in the background, so it reads the restart
-/// from this record instead (issue #2338).
-const PAGE_RESTART_LABEL: &str = "o2p-page-restart";
-
 /// The indent a contents entry takes per level below the first.
 ///
 /// Word's built-in `TOC<n>` styles step the left indent by a flat amount; a
@@ -244,11 +234,11 @@ struct GenCtx {
     cell_sheet_seat: Option<SheetCellSeat>,
     /// Whether emission is inside a spill cell's clipped wrapper (issue #811).
     in_spill_cell: bool,
-    /// Numerals the active section's `PAGE` fields render in. A header is
-    /// generated as part of its page's setup, so the section's `w:pgNumType
-    /// w:fmt` reaches the field through the context rather than through the
-    /// inline, which carries only the run properties (issue #582).
-    page_number_format: PageNumberFormat,
+    /// How the active section's page fields are written. A header is generated
+    /// as part of its page's setup, so the section's `w:pgNumType w:fmt`
+    /// reaches the field through the context rather than through the inline,
+    /// which carries only the run properties (issue #582).
+    page_fields: PageFields,
     /// `w:docDefaults/w:rPrDefault` — the family and size a computed contents
     /// entry is laid out in, rather than the heading's own (issue #610).
     document_default_text: Option<crate::ir::TextStyle>,
@@ -413,7 +403,7 @@ impl GenCtx {
             cell_sheet_row_line: None,
             cell_sheet_seat: None,
             in_spill_cell: false,
-            page_number_format: PageNumberFormat::default(),
+            page_fields: PageFields::new(),
             document_default_text: None,
             document_default_tab_stop_pt: None,
             default_tab_width_pt: DEFAULT_TAB_WIDTH_PT,
@@ -807,8 +797,14 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
         float_wrap::write_top_margin_frame_box_clearance_helper(&mut out);
     }
 
+    let numbers_restart: bool = page_numbers::document_restarts_page_numbers(doc);
+    if numbers_restart {
+        page_numbers::write_page_number_helper(&mut out);
+    }
+
     let preamble_end: usize = out.len();
     let mut ctx = GenCtx::new();
+    ctx.page_fields.numbers_restart = numbers_restart;
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
     ctx.document_default_text = doc.styles.default_text.clone();
     let alignment_plan = section_alignment::alignment_plan(&doc.pages);
@@ -820,6 +816,9 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
     with_linkable_pages(linkable_pages, || {
         generate_page_sequence(doc, &alignment_plan, &mut out, &mut ctx, options)
     })?;
+    if numbers_restart {
+        page_numbers::write_document_end(&mut out);
+    }
     if ctx.sets_equations {
         let pages: String = out.split_off(preamble_end);
         text::write_equation_preamble(&mut out);
@@ -902,9 +901,14 @@ fn generate_flow_page(
     write_line_numbering(out, page, ctx);
     // The format has to be in place before the header is written, because the
     // header is part of the page setup and carries the `PAGE` field.
-    if let Some(numbering) = page.page_numbering {
-        ctx.page_number_format = numbering.format;
-    }
+    // A section that states no format counts in decimal, whatever the one
+    // before it does (issue #2912).
+    let page_format: PageNumberFormat = page
+        .page_numbering
+        .map(|numbering| numbering.format)
+        .unwrap_or_default();
+    let changes_page_format: bool = page_format != ctx.page_fields.format;
+    ctx.page_fields.format = page_format;
     ctx.breaks_hangul_at_eojeol = true;
     // Word's text column: what `#set page(margin:)` below leaves between the
     // left and right margins.
@@ -955,19 +959,22 @@ fn generate_flow_page(
     // Word restarts the counter at the section boundary; Typst counts pages
     // from the document start, so the section states its own first number.
     if let Some(start) = page.page_numbering.and_then(|numbering| numbering.start) {
-        let _ = writeln!(out, "#counter(page).update({start})");
-        let _ = writeln!(out, "#metadata({start}) <{PAGE_RESTART_LABEL}>");
+        page_numbers::write_page_number_restart(
+            out,
+            start,
+            ctx.active_body_top_pt.filter(|_| begins_continuously),
+        );
     }
     // A `PAGE` field takes the format from `ctx` at codegen time, but a
     // contents entry cannot: which section an entry lands in is only known
     // once the document is laid out. Record the format in a Typst state so the
     // outline can read back whatever was in force where each entry resolved
     // (issue #605).
-    if let Some(numbering) = page.page_numbering {
+    if page.page_numbering.is_some() || changes_page_format {
         let _ = writeln!(
             out,
             "#{PAGE_FORMAT_STATE}.update(\"{}\")",
-            numbering.format.typst_pattern()
+            page_format.typst_pattern()
         );
     }
     // Only a snapping grid reaches the line model: a `w:docGrid` whose type is
@@ -4485,6 +4492,10 @@ fn hf_paragraph_border_extent_pt(paragraph: &crate::ir::HeaderFooterParagraph) -
     .sum()
 }
 
+#[path = "typst_gen_page_numbers.rs"]
+mod page_numbers;
+use page_numbers::PageFields;
+
 #[path = "typst_gen_page_borders.rs"]
 mod page_borders;
 use page_borders::page_border_layer_markup;
@@ -4833,7 +4844,7 @@ fn page_anchored_layer_markup(
 ) -> Result<String, ConvertError> {
     // The stories' tables carry their page fields as markers in runs
     // (issue #2338).
-    with_page_number_format(ctx.page_number_format, || {
+    with_page_fields(ctx.page_fields, || {
         let mut markup = String::new();
         let stories: Vec<(&HeaderFooter, bool)> = [(header, false), (footer, true)]
             .into_iter()
@@ -7115,17 +7126,10 @@ fn generate_hf_elements(out: &mut String, elements: &[HFInline], ctx: &mut GenCt
             // where the page counter has no context of its own and Typst
             // refuses it. Inside a real header the value is the same.
             HFInline::PageNumber(style) => {
-                write_hf_field(
-                    out,
-                    style,
-                    &format!(
-                        "#context counter(page).display(\"{}\")",
-                        ctx.page_number_format.typst_pattern()
-                    ),
-                );
+                write_hf_field(out, style, &ctx.page_fields.number_markup());
             }
             HFInline::TotalPages(style) => {
-                write_hf_field(out, style, "#context counter(page).final().first()");
+                write_hf_field(out, style, &ctx.page_fields.count_markup());
             }
             HFInline::PositionedTab(_) => out.push_str("#h(1em)"),
         }
