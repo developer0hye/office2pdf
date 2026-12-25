@@ -19,8 +19,9 @@
 //! The scan counts the paragraph sequence of [`super::paragraph_cursor`] and,
 //! inside each paragraph, the runs docx-rs hands the converter in document
 //! order: every `w:r`, except those in `w:del` and `w:moveFrom`, which
-//! `flatten_tracked_changes` drops, and math. A positional run cursor still
-//! drifts wherever the two sides count runs differently, which is why
+//! `flatten_tracked_changes` drops. The `w:r` elements `docx_math` has put in
+//! place of an equation by then count like any other. A positional run cursor
+//! still drifts wherever the two sides count runs differently, which is why
 //! `PairKerningRules` leaves the run-level `w:kern` unread. Each scanned run
 //! therefore keeps its `w:t` text, and the converter takes a value only from
 //! the entry whose text matches its own run. The first mismatch stops the rest

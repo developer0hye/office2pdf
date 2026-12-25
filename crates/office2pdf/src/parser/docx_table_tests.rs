@@ -1209,7 +1209,7 @@ fn word_styleless_cell_margins_apply_when_the_package_has_no_styles_part() {
         <w:body>{TABLE_WITHOUT_STYLE}<w:sectPr/></w:body>
     </w:document>"#
     );
-    let data = build_docx_with_math(&document_xml);
+    let data = build_docx_with_document_xml(&document_xml);
     let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
 
     assert_eq!(

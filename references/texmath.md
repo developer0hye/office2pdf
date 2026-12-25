@@ -14,7 +14,7 @@ Converts between LaTeX math, MathML, OMML, Typst math, GNU eqn, and Pandoc's nat
 - **The single most relevant math conversion project.** Has both an OMML reader and a Typst math writer — exactly the pipeline office2pdf needs.
 - `Text.TeXMath.Readers.OMML` parses OMML (the math format inside DOCX files).
 - `Text.TeXMath.Writers.Typst` serializes to Typst math notation.
-- Symbol mappings and conversion rules are directly portable to our `omml.rs`.
+- Symbol mappings and conversion rules are directly portable to our `parser/omml/`.
 
 ## Key files to study
 

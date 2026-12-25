@@ -281,6 +281,11 @@ struct GenCtx {
     /// The top margin the active page setup writes, where a line that opens
     /// a page lands. A header taller than the section's margin grows it.
     active_body_top_pt: Option<f64>,
+    /// Where the body text ends as the bottom margin of the active page setup
+    /// sets it, from the top of the page. A footer taller than the section's
+    /// margin raises it; what [`write_first_page_bottom_reserve`] makes of a
+    /// first page is not in it.
+    active_body_bottom_pt: Option<f64>,
     /// Whether the flow section before the one being written ends at a page
     /// or column break, so the new section opens at a page or column top.
     previous_flow_ends_at_layout_break: bool,
@@ -413,6 +418,7 @@ impl GenCtx {
             active_page_size: None,
             active_page_margins: None,
             active_body_top_pt: None,
+            active_body_bottom_pt: None,
             previous_flow_ends_at_layout_break: false,
             next_page_top_gap_id: 0,
             sheet_cell_box: None,
@@ -909,8 +915,9 @@ fn generate_flow_page(
         }
     }
     if !begins_continuously {
-        write_flow_page_setup(out, page, &size, false, ctx)?;
+        let first_page_reserve_pt: f64 = write_flow_page_setup(out, page, &size, false, ctx)?;
         out.push('\n');
+        write_first_page_bottom_reserve(out, first_page_reserve_pt);
     }
     // The marker sits at the section's first page, so a first-page header can
     // resolve which page that is without assuming the section starts the
@@ -3252,7 +3259,13 @@ fn hf_story_first_line_ascent_above_cap_pt(hf: &HeaderFooter) -> f64 {
 }
 
 /// Build the `#set page(footer: …)` value for one footer story (issue #846).
-fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -> FlowFooterValue {
+/// `bottom_margin_pt` is the one the page is set up with.
+fn flow_footer_value(
+    footer: &HeaderFooter,
+    page: &FlowPage,
+    bottom_margin_pt: f64,
+    ctx: &mut GenCtx,
+) -> FlowFooterValue {
     let mut value = String::new();
     let text_width: f64 = page.size.width - page.margins.left - page.margins.right;
     // `w:sectPr/w:pgMar/@w:footer` is the distance from the bottom page
@@ -3260,12 +3273,13 @@ fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -
     // `footer-descent: 0pt` puts Typst's footer origin on the bottom margin
     // line, so a block spanning exactly that gap ends where Word's footer
     // ends; bottom-aligning the content inside it reproduces the upward
-    // growth without having to measure the content. What the band's text
+    // growth without having to measure the content; the margin that holds a
+    // tall one is measured in `flow_page_bottom_margins_pt`. What the band's text
     // bottom edge has to match is set below, from the footer face's own line
     // box.
     let footer_band: Option<f64> = footer
         .distance_from_edge
-        .map(|distance| round_to_hundredths(page.margins.bottom - distance))
+        .map(|distance| round_to_hundredths(bottom_margin_pt - distance))
         .filter(|band| *band > 0.0);
     if let Some(band) = footer_band {
         if hf_needs_context(footer) {
@@ -3328,7 +3342,7 @@ fn flow_footer_value(footer: &HeaderFooter, page: &FlowPage, ctx: &mut GenCtx) -
             // of the first picture its bottom-anchored lines would cross, and
             // of each one that box then crosses (issue #2327).
             let page_height: f64 = page.size.height;
-            let story_bottom: f64 = page_height - page.margins.bottom + drawn_band + space_after;
+            let story_bottom: f64 = page_height - bottom_margin_pt + drawn_band + space_after;
             // The measured story starts at its first line's cap height;
             // Word's line box reaches that face's ascent.
             let word_box_extra: f64 = hf_story_first_line_ascent_above_cap_pt(footer) + space_after;
@@ -3693,7 +3707,118 @@ fn flow_page_top_margin_pt(
         .fold(page.margins.top, f64::max)
 }
 
-/// Which layout [`hf_content_height_pt`] measures a header story in.
+/// The least height a page keeps for its body when its footer grows the bottom
+/// margin, in points. Below a 70-line Arial 11pt footer on A4, Word for Mac
+/// 16.118.1 set a 40-line body on 40 pages of one line each; an inch keeps such
+/// a document readable.
+const MIN_BODY_HEIGHT_PT: f64 = 72.0;
+
+/// The bottom margin a section's pages need, and by how much the first page's
+/// differs from it, in points.
+///
+/// Word ends the body above the footer the page shows: the margin is `w:footer`
+/// plus the height of the footer's story where that is more than `w:bottom`, an
+/// empty paragraph's line and the story's tables included (issue #2866). One
+/// margin serves the section, so it is the one the default footer needs, and
+/// [`write_first_page_bottom_reserve`] makes the difference where `w:titlePg`
+/// gives the first page a footer of another height. Typst sets the footnotes of
+/// a page on its margin all the same, so a section that has one takes the
+/// larger margin for all of its pages.
+///
+/// `TODO(#2373)` the first footer of a continuous section that shares this
+/// setup counts for neither.
+fn flow_page_bottom_margins_pt(
+    page: &FlowPage,
+    size: &PageSize,
+    top_margin_pt: f64,
+    default_text: Option<&TextStyle>,
+    continuation_page: bool,
+) -> (f64, f64) {
+    let needed_pt = |footer: Option<&HeaderFooter>| -> f64 {
+        footer
+            .and_then(|footer| hf_story_reach_pt(footer, page, size, default_text))
+            .unwrap_or(0.0)
+            .min(size.height - top_margin_pt - MIN_BODY_HEIGHT_PT)
+            .max(page.margins.bottom)
+    };
+    let default_pt: f64 = needed_pt(page.footer.as_ref());
+    let first_pt: f64 = page
+        .first_footer
+        .as_ref()
+        .filter(|_| !continuation_page)
+        .map_or(default_pt, |footer| needed_pt(Some(footer)));
+    if first_pt != default_pt && blocks_hold_a_footnote(&page.content) {
+        return (default_pt.max(first_pt), 0.0);
+    }
+    (default_pt, first_pt - default_pt)
+}
+
+/// How far a header or footer story reaches from its page edge in Word, in
+/// points. `None` where it takes no height or its lines cannot be measured, so
+/// that a margin never grows on a guess.
+fn hf_story_reach_pt(
+    story: &HeaderFooter,
+    page: &FlowPage,
+    size: &PageSize,
+    default_text: Option<&TextStyle>,
+) -> Option<f64> {
+    let text_width_pt: f64 = size.width - page.margins.left - page.margins.right;
+    let lines_pt: f64 = hf_content_height_pt(
+        story,
+        default_text,
+        false,
+        text_width_pt,
+        HfLineHeights::Declared,
+    )?;
+    let tables_pt: f64 = hf_story_tables_height_pt(
+        story,
+        page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines),
+    );
+    let height_pt: f64 = lines_pt + tables_pt;
+    (height_pt > 0.0).then(|| story.distance_from_edge.unwrap_or(0.0) + height_pt)
+}
+
+/// Whether a footnote is anchored in the text of `blocks`.
+fn blocks_hold_a_footnote(blocks: &[Block]) -> bool {
+    let in_paragraph =
+        |paragraph: &Paragraph| paragraph.runs.iter().any(|run| run.footnote.is_some());
+    let in_table = |table: &Table| {
+        table
+            .rows
+            .iter()
+            .flat_map(|row| &row.cells)
+            .any(|cell| blocks_hold_a_footnote(&cell.content))
+    };
+    blocks.iter().any(|block| match block {
+        Block::Paragraph(paragraph) => in_paragraph(paragraph),
+        Block::Caption(caption) => in_paragraph(&caption.paragraph),
+        Block::List(list) => list
+            .items
+            .iter()
+            .any(|item| item.content.iter().any(in_paragraph)),
+        Block::Table(table) => in_table(table),
+        Block::FloatingTable(floating) => in_table(&floating.table),
+        Block::TextFrame(frame) => blocks_hold_a_footnote(&frame.content),
+        _ => false,
+    })
+}
+
+/// Make the body of the section's first page end `reserve_pt` higher than its
+/// margin, or lower where it is negative. A float at the bottom of a page takes
+/// its height and clearance off that page only, so an empty one with nothing
+/// but a clearance moves the end of the text.
+fn write_first_page_bottom_reserve(out: &mut String, reserve_pt: f64) {
+    if reserve_pt.abs() < 0.005 {
+        return;
+    }
+    let _ = writeln!(
+        out,
+        "#place(bottom, float: true, clearance: {}pt, block(width: 0pt, height: 0pt))",
+        format_f64(reserve_pt)
+    );
+}
+
+/// Which layout [`hf_content_height_pt`] measures a header or footer story in.
 #[derive(Clone, Copy)]
 enum HfLineHeights {
     /// The face's natural line and no paragraph spacing, which is what the
@@ -3815,14 +3940,14 @@ fn hf_boxed_story_height_pt(hf: &HeaderFooter, text_width_pt: f64) -> Option<f64
 ///
 /// Word lays every line of an exact paragraph out at exactly that height,
 /// whatever its face, so the height needs no face metrics. A proportional
-/// (`w:lineRule="auto"`) one scales the face's natural line, as a body line
+/// (`w:lineRule="auto"`) one scales its [`hf_natural_line_pt`], as a body line
 /// does (issue #2056). An empty flow paragraph is measured by
 /// [`hf_empty_paragraph_line_pt`] instead, which honours these as well. One
 /// holding only a picture or a positioned tab still takes the natural-line
 /// path, which cannot measure it (issue #2164).
 ///
 /// TODO(at-least lines): an at-least height is only a floor under the face's
-/// natural line, but the top-margin measure still takes it as the line itself.
+/// natural line, but the margin measures still take it as the line itself.
 fn hf_paragraph_declared_line_pt(paragraph: &crate::ir::HeaderFooterParagraph) -> Option<f64> {
     let runs: Vec<Run> = hf_paragraph_metric_runs(paragraph);
     if runs.is_empty() {
@@ -3835,7 +3960,7 @@ fn hf_paragraph_declared_line_pt(paragraph: &crate::ir::HeaderFooterParagraph) -
             Some(line_pt)
         }
         Some(crate::ir::LineSpacing::Proportional(factor)) if factor > 0.0 => {
-            Some(text::word_line_advance_pt(&runs)? * factor)
+            Some(hf_natural_line_pt(&runs)? * factor)
         }
         _ => None,
     }
@@ -3999,11 +4124,11 @@ fn page_anchored_header_shape_bottom_pt(
         .max_by(f64::total_cmp)
 }
 
-/// The height of the tables in a header story's flow, in points, which Word
+/// The height of the tables in a header or footer story's flow, in points, which Word
 /// stacks with the story's paragraphs (issue #2250). A table that cannot be
 /// measured adds nothing, so the margin never grows on a guess.
-fn hf_story_tables_height_pt(header: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
-    header
+fn hf_story_tables_height_pt(story: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
+    story
         .shapes
         .iter()
         .filter(|shape| shape.flows_in_story)
@@ -4014,7 +4139,7 @@ fn hf_story_tables_height_pt(header: &HeaderFooter, line_grid_pitch: Option<f64>
                 if height_pt.is_none() {
                     tracing::debug!(
                         rows = table.rows.len(),
-                        "header table in the story flow is not measurable; not reserved"
+                        "table in a header or footer story is not measurable; not reserved"
                     );
                 }
                 height_pt
@@ -4042,8 +4167,8 @@ fn hf_last_flow_paragraph_height_pt(
 }
 
 /// The height a header or footer paragraph of `line_count` lines takes: that of
-/// its first line and its rules ([`hf_paragraph_height_pt`]), and Word's line
-/// for its face for each further one.
+/// its first line and its rules ([`hf_paragraph_height_pt`]), and its
+/// [`hf_natural_line_pt`] for each further one.
 ///
 /// Shared with [`generate_stacked_hf_paragraphs`], which states it on the
 /// paragraph's block, so the height a ruled story reserves in the band is the
@@ -4060,12 +4185,13 @@ fn hf_paragraph_lines_height_pt(
     if extra_lines == 0 {
         return Some(first_line_pt);
     }
-    let line_pt: f64 = text::word_line_advance_pt(&hf_paragraph_metric_runs(paragraph))?;
+    let line_pt: f64 = hf_natural_line_pt(&hf_paragraph_metric_runs(paragraph))?;
     Some(first_line_pt + extra_lines as f64 * line_pt)
 }
 
-/// The height a header or footer paragraph of one line takes: Word's line for
-/// its face, plus whatever its `w:pBdr` rules and their `w:space` gaps reserve.
+/// The height a header or footer paragraph of one line takes: its
+/// [`hf_natural_line_pt`], plus whatever its `w:pBdr` rules and their `w:space`
+/// gaps reserve.
 /// For an empty flow paragraph retained after a page-anchored overlay, missing
 /// face metrics fall back to its paragraph-mark/default font size and line
 /// spacing.
@@ -4082,7 +4208,7 @@ fn hf_paragraph_height_pt(
     if runs.is_empty() && use_default_for_empty {
         runs.push(hf_empty_paragraph_mark_run(paragraph, default_text));
     }
-    let line_pt: f64 = text::word_line_advance_pt(&runs).or_else(|| {
+    let line_pt: f64 = hf_natural_line_pt(&runs).or_else(|| {
         if !is_empty_flow_paragraph {
             return None;
         }
@@ -4163,7 +4289,7 @@ fn write_flow_page_setup(
     size: &PageSize,
     continuation_page: bool,
     ctx: &mut GenCtx,
-) -> Result<(), ConvertError> {
+) -> Result<f64, ConvertError> {
     ctx.active_page_size = Some(*size);
     ctx.active_page_margins = Some(page.margins);
     // A section may declare only a first-page story — `w:titlePg` with just a
@@ -4180,13 +4306,14 @@ fn write_flow_page_setup(
     {
         write_page_setup(out, size, &page.margins);
         ctx.active_body_top_pt = Some(page.margins.top);
+        ctx.active_body_bottom_pt = Some(size.height - page.margins.bottom);
         for (index, layer) in ["background", "foreground"].iter().enumerate() {
             if ctx.flow_border_layers[index] {
                 let _ = writeln!(out, "#set page({layer}: none)");
             }
         }
         ctx.flow_border_layers = [false; 2];
-        return Ok(());
+        return Ok(0.0);
     }
 
     // An overflowing header or a page-anchored overlay on a continuation page
@@ -4198,13 +4325,21 @@ fn write_flow_page_setup(
         continuation_page,
     );
     ctx.active_body_top_pt = Some(top_margin_pt);
+    let (bottom_margin_pt, first_page_reserve_pt): (f64, f64) = flow_page_bottom_margins_pt(
+        page,
+        size,
+        top_margin_pt,
+        ctx.document_default_text.as_ref(),
+        continuation_page,
+    );
+    ctx.active_body_bottom_pt = Some(size.height - bottom_margin_pt);
     let _ = write!(
         out,
         "#set page(width: {}pt, height: {}pt, margin: (top: {}pt, bottom: {}pt, left: {}pt, right: {}pt)",
         format_f64(size.width),
         format_f64(size.height),
         format_f64(top_margin_pt),
-        format_f64(page.margins.bottom),
+        format_f64(bottom_margin_pt),
         format_f64(page.margins.left),
         format_f64(page.margins.right),
     );
@@ -4282,13 +4417,13 @@ fn write_flow_page_setup(
     );
     if default_footer.is_some() || first_footers.iter().any(|(_, story)| story.is_some()) {
         let default_value = default_footer
-            .map(|footer| flow_footer_value(footer, page, ctx))
+            .map(|footer| flow_footer_value(footer, page, bottom_margin_pt, ctx))
             .unwrap_or_default();
         let first_values: Vec<(String, FlowFooterValue)> = first_footers
             .iter()
             .map(|(condition, footer)| {
                 let value = footer
-                    .map(|footer| flow_footer_value(footer, page, ctx))
+                    .map(|footer| flow_footer_value(footer, page, bottom_margin_pt, ctx))
                     .unwrap_or_default();
                 (condition.clone(), value)
             })
@@ -4395,7 +4530,7 @@ fn write_flow_page_setup(
     }
 
     out.push_str(")\n");
-    Ok(())
+    Ok(first_page_reserve_pt)
 }
 
 /// Where a `<wp:align>` puts a box of `extent` inside a reference frame of
@@ -4937,10 +5072,11 @@ enum HfStoryEdge {
 /// The flowed story advances every line by one leading and drops what Word
 /// stacks between them, so a story needs Word's boxes once it states an exact
 /// line (issue #2214), a `w:lineRule="auto"` multiple other than 1, a
-/// paragraph gap, or an empty paragraph (issue #2062). Each paragraph it draws
-/// must have a box to give, so a face that does not resolve keeps the flowed
-/// story's estimates. A ruled story keeps its stacked form, which seats each
-/// rule against the face's natural line (issue #1824).
+/// paragraph gap, or an empty paragraph (issue #2062), or once it holds an
+/// equation, which brings a line box of its own (issue #2859). Each paragraph
+/// it draws must have a box to give, so a face that does not resolve keeps the
+/// flowed story's estimates. A ruled story keeps its stacked form, which seats
+/// each rule against the paragraph's natural line (issue #1824).
 ///
 /// A story drawn for its exact lines alone is drawn as it was before the
 /// rest joined. The rest also leave a story flowed where it holds an inline
@@ -4995,6 +5131,9 @@ fn hf_story_draws_line_boxes(hf: &HeaderFooter, edge: HfStoryEdge) -> bool {
             Some(crate::ir::LineSpacing::Proportional(factor))
                 if factor > 0.0 && (factor - 1.0).abs() > 1e-6
         ) || hf_paragraph_is_empty_flow_line(paragraph)
+            || paragraph.elements.iter().any(|element| {
+                matches!(element, HFInline::Run(run) if text::run_equation(run).is_some())
+            })
     }) || hf_boxed_paragraph_gaps_pt(&drawn, edge)
         .iter()
         .any(|gap_pt| *gap_pt > 0.0)
@@ -5056,30 +5195,66 @@ fn hf_paragraph_box_runs(paragraph: &crate::ir::HeaderFooterParagraph) -> Vec<Ru
 /// footer paragraph.
 ///
 /// An exact line takes its stated height whatever the face
-/// ([`text::word_exact_line_box_pt`]). Any other starts from the face's
-/// natural line, which a `w:lineRule="auto"` multiple scales. Native Word for
-/// Mac probes of a Courier New 48pt header line (issue #2062) seat its baseline
-/// 39.96pt below the line top at 1 and 1.5, 30.00pt at 0.75 and 19.92pt at 0.5:
-/// a multiple above 1 adds its extra below the line, and one below 1 scales the
-/// whole box, ascent included. Footers stack the same boxes up from their
-/// anchor. An at-least line keeps its natural box (`TODO(at-least lines)`).
+/// ([`text::word_exact_line_box_pt`]). Any other starts from the natural line
+/// of the face, or of an equation where the line holds no text, which a
+/// `w:lineRule="auto"` multiple scales. Native Word for Mac probes of a Courier
+/// New 48pt header line (issue #2062) seat its baseline 39.96pt below the line
+/// top at 1 and 1.5, 30.00pt at 0.75 and 19.92pt at 0.5: a multiple above 1
+/// adds its extra below the line, and one below 1 scales the whole box, ascent
+/// included. Footers stack the same boxes up from their anchor. An at-least
+/// line keeps its natural box (`TODO(at-least lines)`).
 fn hf_paragraph_line_box_pt(paragraph: &crate::ir::HeaderFooterParagraph) -> Option<(f64, f64)> {
     let runs: Vec<Run> = hf_paragraph_box_runs(paragraph);
     if runs.is_empty() {
         return None;
     }
+    let natural_line_box_pt = || {
+        hf_equation_line_box_pt(&runs).or_else(|| {
+            let text_runs: Vec<Run> = runs
+                .iter()
+                .filter(|run| text::run_equation(run).is_none())
+                .cloned()
+                .collect();
+            text::word_header_line_box_pt(&text_runs)
+        })
+    };
     match paragraph.style.line_spacing {
         Some(crate::ir::LineSpacing::Exact(line_pt)) if line_pt > 0.0 => {
             Some(text::word_exact_line_box_pt(line_pt))
         }
         Some(crate::ir::LineSpacing::Proportional(factor)) if factor > 0.0 => {
-            let (ascent_pt, descent_pt) = text::word_header_line_box_pt(&runs)?;
+            let (ascent_pt, descent_pt) = natural_line_box_pt()?;
             let line_pt: f64 = (ascent_pt + descent_pt) * factor;
             let scaled_ascent_pt: f64 = ascent_pt * factor.min(1.0);
             Some((scaled_ascent_pt, line_pt - scaled_ascent_pt))
         }
-        _ => text::word_header_line_box_pt(&runs),
+        _ => natural_line_box_pt(),
     }
+}
+
+/// The ascent and descent, in points, of each line of a header or footer
+/// paragraph that holds equations and no text but its line breaks. `None` for
+/// any other.
+///
+/// TODO(tall equations): one taller than its line box, such as a fraction, is
+/// drawn at its height but does not push the body down by it.
+fn hf_equation_line_box_pt(runs: &[Run]) -> Option<(f64, f64)> {
+    let mut has_equation: bool = false;
+    for run in runs {
+        let is_equation: bool = text::run_equation(run).is_some();
+        if !is_equation && run.text != "\n" {
+            return None;
+        }
+        has_equation |= is_equation;
+    }
+    has_equation.then(|| text::word_equation_line_box_pt(runs))
+}
+
+/// The natural line of a header or footer paragraph with these runs, in points.
+fn hf_natural_line_pt(runs: &[Run]) -> Option<f64> {
+    hf_equation_line_box_pt(runs)
+        .map(|(ascent_pt, descent_pt)| ascent_pt + descent_pt)
+        .or_else(|| text::word_line_advance_pt(runs))
 }
 
 /// Emit a header or footer story as one block per paragraph, each line in
@@ -7356,9 +7531,7 @@ fn generate_block_inner(
             }
             // Read before the cells' own block lists overwrite the flag.
             let text_bottom_pt: Option<f64> = ctx
-                .active_page_size
-                .zip(ctx.active_page_margins)
-                .map(|(size, margins)| size.height - margins.bottom)
+                .active_body_bottom_pt
                 .filter(|_| clears_frame_boxes && ctx.top_margin_frame_box_follows);
             out.push_str("#block(width: 100%, above: 0pt, below: 0pt)[\n");
             if text_bottom_pt.is_some() {

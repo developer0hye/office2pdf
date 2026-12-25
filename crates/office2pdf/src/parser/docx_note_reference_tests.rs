@@ -13,7 +13,7 @@ fn document(body: &str) -> Vec<u8> {
     let relation = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
     let package = "http://schemas.openxmlformats.org/package/2006";
     let namespaces = format!(
-        r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="{relation}""#
+        r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="{relation}" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math""#
     );
     let notes = |kind: &str| -> String {
         let notes: String = (1..=4)
@@ -61,7 +61,8 @@ fn document(body: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
-/// The text of the paragraphs in `blocks`, each note in brackets at its place.
+/// The text of the paragraphs in `blocks`, each note in brackets and each
+/// equation as `(equation)` at its place.
 fn text_of(blocks: &[Block]) -> String {
     let paragraph_text = |paragraph: &Paragraph| -> String {
         paragraph
@@ -72,6 +73,7 @@ fn text_of(blocks: &[Block]) -> String {
                     let note: String = note.iter().map(|run| run.text.as_str()).collect();
                     format!("[{note}]")
                 }
+                None if run.inline_box.is_some() => "(equation)".to_string(),
                 None => run.text.clone(),
             })
             .collect()
@@ -277,4 +279,19 @@ fn a_note_keeps_its_text_behind_other_references() {
             );
         }
     }
+}
+
+/// Notes and equations keep their places beside each other, also where the
+/// reference shares its run with text.
+#[test]
+fn notes_and_equations_share_a_paragraph() {
+    let equation = "<m:oMath><m:r><m:t>x=1</m:t></m:r></m:oMath>";
+    let shared_run = r#"<w:r><w:t>c</w:t><w:footnoteReference w:id="1"/><w:t>d</w:t></w:r>"#;
+    let body = paragraph(
+        &(text("a") + equation + shared_run + equation + &styled("foot", 2) + &text("e")),
+    ) + &paragraph(&(equation.to_string() + &unstyled("end", 1) + &text("f")));
+    assert_eq!(
+        body_text(&body),
+        "a(equation)c[foot1]d(equation)[foot2]e|(equation)[end1]f"
+    );
 }
