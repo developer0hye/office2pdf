@@ -687,6 +687,7 @@ fn test_render_document_with_header() {
                     sheet_section_is_rich: false,
                     frame: None,
                 }],
+                ..HeaderFooter::default()
             }),
             footer: None,
             columns: None,
@@ -745,6 +746,7 @@ fn test_render_document_with_page_number_footer() {
                     sheet_section_is_rich: false,
                     frame: None,
                 }],
+                ..HeaderFooter::default()
             }),
             columns: None,
             line_grid_pitch: None,

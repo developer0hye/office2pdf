@@ -29,6 +29,7 @@ fn test_generate_flow_page_with_text_header() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -76,6 +77,7 @@ fn test_generate_flow_page_with_page_number_footer() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -153,6 +155,7 @@ fn test_generate_footer_with_compound_border_and_right_positioned_tab() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -215,6 +218,7 @@ fn a_page_anchored_footer_frame_paints_below_body_content() {
                     bottom_offset: None,
                 }),
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -280,6 +284,7 @@ fn test_page_anchored_frame_page_number_compiles() {
                     bottom_offset: None,
                 }),
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -336,6 +341,7 @@ fn test_generate_flow_page_with_header_and_footer() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: Some(HeaderFooter {
             shapes: Vec::new(),
@@ -349,6 +355,7 @@ fn test_generate_flow_page_with_header_and_footer() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -716,6 +723,7 @@ fn test_table_page_with_header() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         charts: vec![],
@@ -770,6 +778,7 @@ fn test_table_page_with_page_number_footer() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         charts: vec![],
         images: Vec::new(),
@@ -868,6 +877,7 @@ fn sheet_page_with_footer_sections(
                     },
                 )
                 .collect(),
+            ..HeaderFooter::default()
         }),
         charts: vec![],
         images: Vec::new(),
@@ -2608,6 +2618,7 @@ fn test_generate_header_with_bottom_border_draws_rule_below_text() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -2777,6 +2788,7 @@ fn a_right_aligned_header_does_not_drag_its_rule_left() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -2839,6 +2851,7 @@ fn test_generate_header_with_top_and_bottom_borders_draws_both_rules() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -2895,6 +2908,7 @@ fn test_flow_page_footer_is_pinned_to_the_word_edge_distance() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -2962,6 +2976,7 @@ fn test_flow_page_footer_without_edge_distance_keeps_default_placement() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -3013,6 +3028,7 @@ fn test_flow_page_footer_distance_beyond_margin_falls_back() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -3214,6 +3230,7 @@ fn test_generate_header_border_uses_declared_pbdr_space() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -3277,6 +3294,7 @@ fn a_header_border_without_space_leaves_no_gap() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -3337,6 +3355,7 @@ fn test_flow_page_header_is_pinned_to_the_word_edge_distance() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -3395,6 +3414,7 @@ fn test_flow_page_header_without_edge_distance_keeps_default_placement() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -3472,6 +3492,7 @@ fn doc_with_header(
             distance_from_edge: header_distance_pt,
             sheet_print_scale: None,
             paragraphs,
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -4054,6 +4075,7 @@ fn test_header_band_shift_leaves_the_footer_where_it_was() {
                 distance_from_edge: Some(35.4),
                 sheet_print_scale: None,
                 paragraphs: vec![footer_paragraph.clone()],
+                ..HeaderFooter::default()
             }),
             columns: None,
             line_grid_pitch: None,
@@ -4071,6 +4093,7 @@ fn test_header_band_shift_leaves_the_footer_where_it_was() {
         distance_from_edge: Some(35.4),
         sheet_print_scale: None,
         paragraphs: vec![header_text_paragraph("Header", arial(8.0))],
+        ..HeaderFooter::default()
     }));
 
     let alone: f64 = baselines_of(&without_header, "- 1 -")[0];
@@ -4154,6 +4177,7 @@ fn test_page_number_field_uses_its_run_style() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -4209,6 +4233,7 @@ fn test_unstyled_page_number_field_stays_bare() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -4251,6 +4276,7 @@ fn test_section_page_numbering_updates_the_counter_and_its_numerals() {
         }],
         distance_from_edge: None,
         sheet_print_scale: None,
+        ..HeaderFooter::default()
     });
     flow.page_numbering = Some(crate::ir::PageNumbering {
         start: Some(1),
@@ -4587,6 +4613,7 @@ fn doc_with_spaced_footer_run(
             distance_from_edge: Some(35.4),
             sheet_print_scale: None,
             paragraphs: vec![paragraph],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -4771,6 +4798,7 @@ fn a_header_rule_is_spaced_from_the_line_box_bottom() {
             distance_from_edge: None,
             sheet_print_scale: None,
             paragraphs: vec![paragraph],
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -5430,6 +5458,7 @@ fn a_title_page_section_does_not_reserve_its_default_header_table_yet() {
         distance_from_edge: Some(28.8),
         sheet_print_scale: None,
         shapes: Vec::new(),
+        ..HeaderFooter::default()
     });
     let margin_pt: f64 = flow_page_top_margin_pt(page, &page.size, None, false);
     assert!(
@@ -6842,6 +6871,7 @@ fn a_taller_first_page_header_also_grows_the_margin() {
             line("표지 셋째 줄"),
             line("표지 넷째 줄"),
         ],
+        ..HeaderFooter::default()
     });
 
     let last_first_page_baseline: f64 = *baselines_of(&doc, "표지 넷째 줄")
@@ -6958,6 +6988,7 @@ fn doc_with_footer(paragraphs: Vec<crate::ir::HeaderFooterParagraph>) -> Documen
         distance_from_edge: Some(36.0),
         sheet_print_scale: None,
         paragraphs,
+        ..HeaderFooter::default()
     });
     doc
 }
@@ -7315,6 +7346,7 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
             distance_from_edge: None,
             sheet_print_scale: None,
             paragraphs: Vec::new(),
+            ..HeaderFooter::default()
         }),
         footer: None,
         columns: None,
@@ -7437,6 +7469,7 @@ fn a_non_wrapping_anchored_frame_sizes_to_its_content() {
                     sheet_section_is_rich: false,
                     frame: Some(frame(wraps_text)),
                 }],
+                ..HeaderFooter::default()
             }),
             columns: None,
             line_grid_pitch: None,
@@ -7514,6 +7547,7 @@ fn a_bottom_seated_anchored_frame_keeps_one_em_above_its_bottom_inset() {
                         anchor_paragraph_index: None,
                     }),
                 }],
+                ..HeaderFooter::default()
             }),
             columns: None,
             line_grid_pitch: None,
@@ -7586,6 +7620,7 @@ fn a_page_left_aligned_wps_footer_uses_the_writer_text_origin_seat() {
                     anchor_paragraph_index: None,
                 }),
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,

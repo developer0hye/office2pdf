@@ -2773,6 +2773,7 @@ fn test_header_field_never_states_kerning_false() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,
@@ -2832,6 +2833,7 @@ fn test_unembedded_aptos_footer_uses_noto_sans_on_an_aptos_host() {
                 sheet_section_is_rich: false,
                 frame: None,
             }],
+            ..HeaderFooter::default()
         }),
         columns: None,
         line_grid_pitch: None,

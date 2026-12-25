@@ -379,6 +379,7 @@ pub(super) fn parse_hf_format_string(
         Some(HeaderFooter {
             paragraphs,
             distance_from_edge: None,
+            body_keeps_margin: false,
             sheet_print_scale: None,
             shapes: Vec::new(),
         })

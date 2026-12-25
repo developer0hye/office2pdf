@@ -279,12 +279,14 @@ struct GenCtx {
     active_page_size: Option<PageSize>,
     active_page_margins: Option<Margins>,
     /// The top margin the active page setup writes, where a line that opens
-    /// a page lands. A header taller than the section's margin grows it.
+    /// a page lands. A header taller than the section's margin grows it, unless
+    /// the body may overlap the header ([`HeaderFooter::body_keeps_margin`]).
     active_body_top_pt: Option<f64>,
     /// Where the body text ends as the bottom margin of the active page setup
     /// sets it, from the top of the page. A footer taller than the section's
-    /// margin raises it; what [`write_first_page_bottom_reserve`] makes of a
-    /// first page is not in it.
+    /// margin raises it, unless the body may overlap the footer
+    /// ([`HeaderFooter::body_keeps_margin`]); what
+    /// [`write_first_page_bottom_reserve`] makes of a first page is not in it.
     active_body_bottom_pt: Option<f64>,
     /// Whether the flow section before the one being written ends at a page
     /// or column break, so the new section opens at a page or column top.
@@ -3274,13 +3276,15 @@ fn flow_footer_value(
     // line, so a block spanning exactly that gap ends where Word's footer
     // ends; bottom-aligning the content inside it reproduces the upward
     // growth without having to measure the content; the margin that holds a
-    // tall one is measured in `flow_page_bottom_margins_pt`. What the band's text
-    // bottom edge has to match is set below, from the footer face's own line
-    // box.
+    // tall one is measured in `flow_page_bottom_margins_pt`. Where the page
+    // keeps its margin whatever the footer needs, that gap can be negative: the
+    // block is then empty and the story lifted above the margin line. What the
+    // band's text bottom edge has to match is set below, from the footer face's
+    // own line box.
     let footer_band: Option<f64> = footer
         .distance_from_edge
         .map(|distance| round_to_hundredths(bottom_margin_pt - distance))
-        .filter(|band| *band > 0.0);
+        .filter(|band| *band > 0.0 || footer.body_keeps_margin);
     if let Some(band) = footer_band {
         if hf_needs_context(footer) {
             value.push_str("context ");
@@ -3301,17 +3305,30 @@ fn flow_footer_value(
         // Word reserves the last paragraph's own `w:spacing w:after` between
         // its last line and that anchor, so the drawn band stops that far above
         // `w:pgMar/@w:footer` rather than on it. A gap deeper than the band
-        // itself would invert the block, so the band is as far as the story can
-        // be lifted (issue #1195).
+        // itself would invert the block, so the drawn band stops at zero
+        // (issue #1195).
         let space_after: f64 = hf_trailing_space_after_pt(footer);
         let drawn_band: f64 = round_to_hundredths((band - space_after).max(0.0));
+        // Only where the page keeps its margin whatever the footer needs does
+        // the story go up by the rest, over the margin line and into the body.
+        let lift: f64 = if footer.body_keeps_margin {
+            round_to_hundredths((space_after - band).max(0.0))
+        } else {
+            0.0
+        };
         let _ = write!(
             value,
             "block(width: 100%, height: {}pt)[#set text(bottom-edge: {bottom_edge}); ",
             format_f64(drawn_band)
         );
         let obstacles: Vec<(f64, f64)> = footer_line_obstacles(footer, page);
-        if obstacles.is_empty() {
+        if obstacles.is_empty() && lift > 0.0 {
+            let _ = write!(
+                value,
+                "#place(bottom, dy: -{}pt, block(width: 100%)[",
+                format_f64(lift)
+            );
+        } else if obstacles.is_empty() {
             value.push_str("#place(bottom, block(width: 100%)[");
         } else {
             value.push_str("#context { let story = block(width: 100%)[");
@@ -3342,7 +3359,8 @@ fn flow_footer_value(
             // of the first picture its bottom-anchored lines would cross, and
             // of each one that box then crosses (issue #2327).
             let page_height: f64 = page.size.height;
-            let story_bottom: f64 = page_height - bottom_margin_pt + drawn_band + space_after;
+            let band_bottom: f64 = page_height - bottom_margin_pt + drawn_band + space_after;
+            let story_bottom: f64 = band_bottom - lift;
             // The measured story starts at its first line's cap height;
             // Word's line box reaches that face's ascent.
             let word_box_extra: f64 = hf_story_first_line_ascent_above_cap_pt(footer) + space_after;
@@ -3358,7 +3376,7 @@ fn flow_footer_value(
                 format_f64(text_width),
                 format_f64(word_box_extra),
                 format_f64(story_bottom),
-                format_f64(story_bottom),
+                format_f64(band_bottom),
             );
         }
         return FlowFooterValue {
@@ -3536,12 +3554,18 @@ fn flow_header_value(
     // `w:pBdr` rule and its `w:space` gap — would otherwise push the text
     // up. `header-ascent: 0pt` puts the origin on the top margin line, and a
     // band of exactly that gap holds the content against Word's header top.
-    let header_band: Option<f64> = header
+    let header_room: Option<f64> = header
         .distance_from_edge
         // Keep float noise out of the emitted source.
-        .map(|distance| ((top_margin_pt - distance) * 100.0).round() / 100.0)
-        .filter(|band| *band > 0.0);
-    if let Some(band) = header_band {
+        .map(|distance| ((top_margin_pt - distance) * 100.0).round() / 100.0);
+    if let Some(room) = header_room.filter(|_| header.body_keeps_margin) {
+        write_fixed_margin_header(&mut out, header, room, text_width, ctx);
+        return FlowHeaderValue {
+            markup: out,
+            wants_zero_ascent: true,
+        };
+    }
+    if let Some(band) = header_room.filter(|room| *room > 0.0) {
         match header_band_shift_pt(header) {
             Some(shift) => {
                 write_shifted_header_band(&mut out, header, band, shift, page, size, ctx)
@@ -3594,9 +3618,11 @@ fn flow_header_value(
 /// the default story (issue #2224).
 ///
 /// Otherwise `w:top` is left alone, so the common case emits exactly what it
-/// always did. When a header face cannot be measured, its nonempty text cannot
-/// contribute a guessed height. Empty flow lines after a known overlay still
-/// reserve their declared/default font size and paragraph spacing.
+/// always did. A header the body may overlap
+/// ([`HeaderFooter::body_keeps_margin`]) leaves it alone as well. When a header
+/// face cannot be measured, its nonempty text cannot contribute a guessed
+/// height. Empty flow lines after a known overlay still reserve their
+/// declared/default font size and paragraph spacing.
 fn flow_page_top_margin_pt(
     page: &FlowPage,
     size: &PageSize,
@@ -3612,6 +3638,7 @@ fn flow_page_top_margin_pt(
     [page.header.as_ref(), first_header]
         .into_iter()
         .flatten()
+        .filter(|header| !header.body_keeps_margin)
         .filter_map(|header| {
             let overlay_bottom: Option<f64> = continuation_page
                 .then(|| page_anchored_header_shape_bottom_pt(header, size, page.margins.top))
@@ -3718,7 +3745,8 @@ const MIN_BODY_HEIGHT_PT: f64 = 72.0;
 ///
 /// Word ends the body above the footer the page shows: the margin is `w:footer`
 /// plus the height of the footer's story where that is more than `w:bottom`, an
-/// empty paragraph's line and the story's tables included (issue #2866). One
+/// empty paragraph's line and the story's tables included (issue #2866), unless
+/// the body may overlap the story ([`HeaderFooter::body_keeps_margin`]). One
 /// margin serves the section, so it is the one the default footer needs, and
 /// [`write_first_page_bottom_reserve`] makes the difference where `w:titlePg`
 /// gives the first page a footer of another height. Typst sets the footnotes of
@@ -3736,6 +3764,7 @@ fn flow_page_bottom_margins_pt(
 ) -> (f64, f64) {
     let needed_pt = |footer: Option<&HeaderFooter>| -> f64 {
         footer
+            .filter(|footer| !footer.body_keeps_margin)
             .and_then(|footer| hf_story_reach_pt(footer, page, size, default_text))
             .unwrap_or(0.0)
             .min(size.height - top_margin_pt - MIN_BODY_HEIGHT_PT)
@@ -5366,6 +5395,31 @@ fn hf_paragraph_metric_runs(paragraph: &crate::ir::HeaderFooterParagraph) -> Vec
             HFInline::Image(_) | HFInline::PositionedTab(_) => None,
         })
         .collect()
+}
+
+/// Emit a header whose page keeps its top margin whatever the story needs
+/// ([`HeaderFooter::body_keeps_margin`]). The story starts `w:header` below the
+/// page edge, which is `room` points above the margin, or below it where that is
+/// negative, and may run on into the body.
+fn write_fixed_margin_header(
+    out: &mut String,
+    header: &HeaderFooter,
+    room: f64,
+    text_width: f64,
+    ctx: &mut GenCtx,
+) {
+    if hf_needs_context(header) {
+        out.push_str("context ");
+    }
+    let shift: f64 = header_band_shift_pt(header).unwrap_or(0.0) - room.min(0.0);
+    let _ = write!(
+        out,
+        "block(width: 100%, height: {}pt)[#place(top, dy: {}pt, block(width: 100%)[",
+        format_f64(room.max(0.0)),
+        format_f64(shift)
+    );
+    generate_flow_header_content(out, header, text_width, ctx);
+    out.push_str("])]");
 }
 
 /// Emit a pinned header band whose content is moved down by `shift` points.

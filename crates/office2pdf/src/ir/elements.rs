@@ -8,6 +8,10 @@ pub struct HeaderFooter {
     pub paragraphs: Vec<HeaderFooterParagraph>,
     /// Distance in points from the page edge, when the source states one.
     pub distance_from_edge: Option<f64>,
+    /// Whether the body keeps its margin on this story's side of the page even
+    /// where the story reaches past it, so that the two may overlap. A flow page's
+    /// margin otherwise grows to hold the story (issue #2871).
+    pub body_keeps_margin: bool,
     /// Fit-to-page scale of a worksheet header/footer's horizontal coordinate
     /// box. `None` for flow-page stories and sheets whose story is not scaled.
     pub sheet_print_scale: Option<f64>,

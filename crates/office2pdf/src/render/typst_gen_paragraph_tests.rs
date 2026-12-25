@@ -3746,6 +3746,7 @@ fn a_header_tab_places_its_segment_exactly_like_a_body_tab() {
                 paragraphs: vec![head],
                 distance_from_edge: None,
                 sheet_print_scale: None,
+                ..HeaderFooter::default()
             });
             Page::Flow(flow)
         })
@@ -3841,6 +3842,7 @@ fn a_header_tab_leader_takes_the_tab_runs_formatting_like_a_body_tab() {
         paragraphs: vec![head],
         distance_from_edge: None,
         sheet_print_scale: None,
+        ..HeaderFooter::default()
     });
     let source: String = generate_typst(&make_doc(vec![Page::Flow(flow)]))
         .unwrap()
@@ -3905,6 +3907,7 @@ fn centered_header_page_field_uses_its_effective_left_and_right_indents() {
             paragraphs: vec![header_paragraph],
             distance_from_edge: None,
             sheet_print_scale: None,
+            ..HeaderFooter::default()
         });
         let document: Document = make_doc(vec![Page::Flow(flow)]);
         let source: String = generate_typst(&document).unwrap().source;
