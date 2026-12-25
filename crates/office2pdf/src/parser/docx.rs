@@ -36,8 +36,8 @@ use self::contexts::{
     scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
 };
 use self::lists::{
-    NumberingMap, StyleSuppliedIndents, TaggedElement, build_numbering_map, extract_num_info,
-    group_into_lists,
+    ListNumber, NumInfo, NumberingContext, NumberingMap, StyleSuppliedIndents, TaggedElement,
+    build_numbering_map, group_into_lists, label_paragraph,
 };
 use self::media::{
     DrawingTextBoxPlacement, extract_drawing_image, extract_drawing_text_box_blocks,
@@ -344,6 +344,8 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
             let metafile_images = build_document_metafile_image_map(&mut archive);
             let ctx = DocxConversionContext {
                 theme_fonts: theme_fonts.clone(),
+                // Read with the document's body below.
+                numbering: NumberingContext::default(),
                 smartart: smartart::SmartArtContext::from_archive(
                     doc_xml.as_deref(),
                     theme_xml.as_deref(),
@@ -402,6 +404,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
             metadata: crate::ir::Metadata::default(),
             ctx: DocxConversionContext {
                 theme_fonts: ThemeFonts::default(),
+                numbering: NumberingContext::default(),
                 smartart: smartart::SmartArtContext::default(),
                 notes: NoteContext::empty(),
                 wraps: WrapContext::empty(),
@@ -528,9 +531,13 @@ impl Parser for DocxParser {
             &pair_kerning,
             &ligatures,
         );
-        let numberings = build_numbering_map(&docx.numberings, &style_map, &theme_fonts);
+        ctx.numbering = NumberingContext::new(
+            build_numbering_map(&docx.numberings, &style_map, &theme_fonts),
+            &docx.styles,
+        );
 
         let header_footer_styles = HeaderFooterStyleContext {
+            numbering: &ctx.numbering,
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: ctx.paragraph_property_defaults_are_declared,
@@ -590,14 +597,8 @@ impl Parser for DocxParser {
             let mut dropped_mark_after: Option<f64> = None;
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| match child {
                 docx_rs::DocumentChild::Paragraph(para) => {
-                    let mut tagged: Vec<TaggedElement> = convert_paragraph_element(
-                        para,
-                        &images,
-                        &hyperlinks,
-                        &style_map,
-                        &ctx,
-                        &docx.styles,
-                    );
+                    let mut tagged: Vec<TaggedElement> =
+                        convert_paragraph_element(para, &images, &hyperlinks, &style_map, &ctx);
                     if let Some(frame) = body_frames[idx].as_ref().and_then(fixed_text_frame) {
                         tagged = join_fixed_text_frame(
                             &mut elements,
@@ -703,7 +704,7 @@ impl Parser for DocxParser {
                     }
                 }
                 docx_rs::DocumentChild::StructuredDataTag(sdt) => {
-                    convert_sdt_children(sdt, &images, &hyperlinks, &style_map, &ctx, &docx.styles)
+                    convert_sdt_children(sdt, &images, &hyperlinks, &style_map, &ctx)
                 }
                 docx_rs::DocumentChild::BookmarkStart(_)
                 | docx_rs::DocumentChild::BookmarkEnd(_)
@@ -760,7 +761,7 @@ impl Parser for DocxParser {
                 let (flow_page, section_first_stories) = build_flow_page_from_section(
                     section_prop,
                     std::mem::take(&mut elements),
-                    &numberings,
+                    ctx.numbering.numberings(),
                     SectionHeaderFooterInputs {
                         assets: &header_footer_assets,
                         inherited_header: previous_flow_page.and_then(|page| page.header.as_ref()),
@@ -809,7 +810,7 @@ impl Parser for DocxParser {
         let (final_flow_page, _) = build_flow_page_from_section(
             &docx.document.section_property,
             elements,
-            &numberings,
+            ctx.numbering.numberings(),
             SectionHeaderFooterInputs {
                 assets: &header_footer_assets,
                 inherited_header: previous_flow_page.and_then(|page| page.header.as_ref()),
@@ -1057,14 +1058,13 @@ fn convert_sdt_children(
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
-    styles: &docx_rs::Styles,
 ) -> Vec<TaggedElement> {
     let mut result = Vec::new();
     for child in &sdt.children {
         match child {
             docx_rs::StructuredDataTagChild::Paragraph(para) => {
                 result.extend(convert_paragraph_element(
-                    para, images, hyperlinks, style_map, ctx, styles,
+                    para, images, hyperlinks, style_map, ctx,
                 ));
             }
             docx_rs::StructuredDataTagChild::Table(table) => {
@@ -1074,7 +1074,7 @@ fn convert_sdt_children(
             }
             docx_rs::StructuredDataTagChild::StructuredDataTag(nested) => {
                 result.extend(convert_sdt_children(
-                    nested, images, hyperlinks, style_map, ctx, styles,
+                    nested, images, hyperlinks, style_map, ctx,
                 ));
             }
             _ => {}
@@ -1150,6 +1150,82 @@ fn numbering_label_style(
     style
 }
 
+/// A list paragraph's level, and which indents its style chain states over it.
+fn list_level_of(
+    para: &docx_rs::Paragraph,
+    style_map: &StyleMap,
+    ctx: &DocxConversionContext,
+) -> Option<NumInfo> {
+    let mut info: NumInfo = ctx.numbering.num_info(para)?;
+    info.style_supplied_indents = style_supplied_indents(para, style_map);
+    Some(info)
+}
+
+/// Which of the blocks a list paragraph became starts with its label: the first with
+/// text, or the first paragraph when none has any.
+fn labelled_block_index(blocks: &[Block]) -> Option<usize> {
+    let paragraph_index = |has_text: bool| {
+        blocks.iter().position(|block| {
+            matches!(block, Block::Paragraph(paragraph) if !has_text || !paragraph.runs.is_empty())
+        })
+    };
+    paragraph_index(true).or_else(|| paragraph_index(false))
+}
+
+/// [`convert_paragraph_blocks`], with the label of a list paragraph drawn in its first
+/// line. For table cells and text boxes, whose paragraphs are not grouped into lists.
+///
+/// `counts_empty` is false in a cell a vertical merge hides: Word counts the list
+/// paragraphs there that have text, but not an empty one (measured in Word for Mac
+/// 16.118).
+#[allow(clippy::too_many_arguments)]
+fn convert_labelled_paragraph_blocks(
+    para: &docx_rs::Paragraph,
+    out: &mut Vec<Block>,
+    images: &ImageMap,
+    hyperlinks: &HyperlinkMap,
+    style_map: &StyleMap,
+    ctx: &DocxConversionContext,
+    table_style_space_after: Option<f64>,
+    counts_empty: bool,
+) {
+    let start: usize = out.len();
+    convert_paragraph_blocks(
+        para,
+        out,
+        images,
+        hyperlinks,
+        style_map,
+        ctx,
+        table_style_space_after,
+    );
+    if ctx.paragraph_marks.is_withholding() {
+        return;
+    }
+    let Some(info) = list_level_of(para, style_map, ctx) else {
+        return;
+    };
+    let blocks: &mut [Block] = &mut out[start..];
+    let is_empty: bool =
+        matches!(blocks, [Block::Paragraph(paragraph)] if paragraph.runs.is_empty());
+    if is_empty && !counts_empty {
+        return;
+    }
+    let number = ctx.numbering.count(&info);
+    // TODO(#2895): a paragraph of only a picture or a break has no line for its label.
+    let Some(Block::Paragraph(paragraph)) =
+        labelled_block_index(blocks).map(|index| &mut blocks[index])
+    else {
+        return;
+    };
+    paragraph.style.numbering_label_style = Some(Box::new(numbering_label_style(
+        para,
+        style_map,
+        &ctx.theme_fonts,
+    )));
+    label_paragraph(paragraph, &info, number, ctx.numbering.numberings());
+}
+
 /// Convert one docx-rs paragraph into its ordered plain blocks and list paragraph.
 /// A numbered paragraph can produce multiple elements when breaks or images surround its text.
 fn convert_paragraph_element(
@@ -1158,12 +1234,8 @@ fn convert_paragraph_element(
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
-    styles: &docx_rs::Styles,
 ) -> Vec<TaggedElement> {
-    let num_info = extract_num_info(para, styles).map(|mut info| {
-        info.style_supplied_indents = style_supplied_indents(para, style_map);
-        info
-    });
+    let num_info: Option<NumInfo> = list_level_of(para, style_map, ctx);
 
     // Build the paragraph IR
     let mut blocks = Vec::new();
@@ -1186,27 +1258,23 @@ fn convert_paragraph_element(
         return vec![TaggedElement::Plain(blocks)];
     };
 
-    let has_text_fragment: bool = blocks
-        .iter()
-        .any(|block| matches!(block, Block::Paragraph(paragraph) if !paragraph.runs.is_empty()));
+    // Word neither counts nor labels an empty paragraph that ends a section (measured
+    // in Word for Mac 16.118).
+    if para.property.section_property.is_some() && paint_nothing(&blocks) {
+        return vec![TaggedElement::Plain(blocks)];
+    }
+
+    let number: ListNumber = ctx.numbering.count(&info);
+    let labelled_index: Option<usize> = labelled_block_index(&blocks);
     let mut tagged: Vec<TaggedElement> = Vec::new();
     let mut plain_blocks: Vec<Block> = Vec::new();
-    let mut list_paragraph_emitted: bool = false;
-    for block in blocks {
-        let paragraph: Option<Paragraph> = match block {
-            Block::Paragraph(paragraph)
-                if !list_paragraph_emitted
-                    && (!paragraph.runs.is_empty() || !has_text_fragment) =>
-            {
-                Some(paragraph)
-            }
+    for (index, block) in blocks.into_iter().enumerate() {
+        let mut paragraph: Paragraph = match block {
+            Block::Paragraph(paragraph) if labelled_index == Some(index) => paragraph,
             other => {
                 plain_blocks.push(other);
-                None
+                continue;
             }
-        };
-        let Some(mut paragraph) = paragraph else {
-            continue;
         };
 
         if !plain_blocks.is_empty() {
@@ -1223,9 +1291,9 @@ fn convert_paragraph_element(
         )));
         tagged.push(TaggedElement::ListParagraph {
             info: info.clone(),
+            number: number.clone(),
             paragraph: Box::new(paragraph),
         });
-        list_paragraph_emitted = true;
     }
     if !plain_blocks.is_empty() {
         tagged.push(TaggedElement::Plain(plain_blocks));
@@ -1636,12 +1704,13 @@ fn convert_wpg_drawing_blocks(
             result.push(Block::FloatingShape(shape));
         }
 
+        let _text_box = ctx.numbering.enter_text_box();
         let mut content: Vec<Block> = Vec::new();
         for document_child in &child.content {
             match document_child {
                 // A shape's text frame is its own flow, not the cell's, even
                 // when the shape is anchored inside one.
-                docx_rs::DocumentChild::Paragraph(paragraph) => convert_paragraph_blocks(
+                docx_rs::DocumentChild::Paragraph(paragraph) => convert_labelled_paragraph_blocks(
                     paragraph,
                     &mut content,
                     images,
@@ -1649,6 +1718,7 @@ fn convert_wpg_drawing_blocks(
                     style_map,
                     ctx,
                     None,
+                    true,
                 ),
                 docx_rs::DocumentChild::Table(table) => content.push(Block::Table(convert_table(
                     table, images, hyperlinks, style_map, ctx, 0,
@@ -2666,18 +2736,20 @@ fn pass_on_section_mark_after(converted: &mut [TaggedElement], mark_after: f64) 
     }
 }
 
-/// Whether a body paragraph converted to one paragraph that paints nothing:
-/// no text, link, note or inline box, and no border or shading.
+/// Whether a body paragraph converted to one that paints nothing.
 fn is_blank_paragraph_output(converted: &[TaggedElement]) -> bool {
+    matches!(converted, [TaggedElement::Plain(blocks)] if paint_nothing(blocks))
+}
+
+/// Whether the blocks of a paragraph are one paragraph that paints nothing: no text,
+/// link, note or inline box, and no border or shading.
+fn paint_nothing(blocks: &[Block]) -> bool {
     matches!(
-        converted,
-        [TaggedElement::Plain(blocks)] if matches!(
-            blocks.as_slice(),
-            [Block::Paragraph(paragraph)] if paragraph.runs.iter().all(|run| {
-                run.text.is_empty() && run_shows_only_spaces(run)
-            }) && paragraph.style.background.is_none()
-                && paragraph.style.border.is_none()
-        )
+        blocks,
+        [Block::Paragraph(paragraph)] if paragraph.runs.iter().all(|run| {
+            run.text.is_empty() && run_shows_only_spaces(run)
+        }) && paragraph.style.background.is_none()
+            && paragraph.style.border.is_none()
     )
 }
 

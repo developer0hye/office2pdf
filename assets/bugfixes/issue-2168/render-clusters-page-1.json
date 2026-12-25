@@ -1,0 +1,1623 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 307.1232,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 320.64,
+        "x": 49.92,
+        "y": 263.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-bb50e2601999",
+      "region": "center"
+    },
+    {
+      "area_pt2": 227.1744,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 157.92,
+        "x": 49.92,
+        "y": 278.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-41ad8095676c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 151.6032,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 157.92,
+        "x": 49.92,
+        "y": 372.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-bdc2674e29f8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 100.4544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 104.64,
+        "x": 165.6,
+        "y": 234.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-217a4d148f52",
+      "region": "center"
+    },
+    {
+      "area_pt2": 95.3856,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 99.36,
+        "x": 270.72,
+        "y": 234.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-405075a7c52e",
+      "region": "right"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 144.48,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-3b5947c1b133",
+      "region": "center"
+    },
+    {
+      "area_pt2": 55.0656,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.08,
+        "x": 152.16,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-c75d77382ce2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 115.68,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-2b80531ce82b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 130.56,
+        "y": 265.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-8a2fc29eb0e0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 102.24,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-a77e9acec8db",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 220.8,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-cad3f291ee4e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.12,
+        "x": 105.6,
+        "y": 176.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-a934649178be",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 210.24,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-32cb7c7fdcd1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 128.64,
+        "y": 409.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f7e569de3305",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 144.0,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-eafef4b45d52",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 202.56,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-2b802d0e49ed",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 132.96,
+        "y": 300.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f88f53a0110a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 154.08,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-5252df5ea1dd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 201.6,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-b58714ab0978",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 93.12,
+        "y": 315.84
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-f988fdcfeaca",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 229.44,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-ffd74530edfe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 201.6,
+        "y": 137.76
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-b95ff9f0c2ea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 317.76
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-4b0e242c078b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 201.6,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-e2e63ca0a98e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 68.16,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-2c36b8cb5fa4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 85.44,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-ad3c396e8178",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 107.52,
+        "y": 411.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-27652b2df210",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 122.88,
+        "y": 411.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-e53ba13bdbe8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 251.04,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-75a2a6f18e38",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 229.44,
+        "y": 80.64
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-7cb5bbc4742b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 136.32,
+        "y": 178.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-d3fb4cae2963",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 73.92,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-5f356493a5c1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 121.44,
+        "y": 266.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-78c68c68742c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 148.32,
+        "y": 266.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-6d6646f49774",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 145.92,
+        "y": 411.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-a7aad115aa83",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 109.44,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-d97c4030fba3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 140.16,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-4fae99e4124c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 246.24,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-3bbd6f7727a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 93.12,
+        "y": 300.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-4e37b32ef5f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 257.28,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-0b47698b33f6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 99.36,
+        "y": 266.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-40d526423286",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 122.88,
+        "y": 149.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-3db70ac47386",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 140.64,
+        "y": 411.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f35e7ef5d2a3",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 153.12,
+        "y": 149.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-c83ffeaf2f58",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 134.88,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-5a958c271699",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 115.2,
+        "y": 178.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-13927ae07349",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 92.16,
+        "y": 396.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-fd60d2cb29d8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 104.16,
+        "y": 427.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-24879483b507",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 103.68,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-b0bc16c76eec",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 104.16,
+        "y": 315.84
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-9f9bf2632a25",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 229.44,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f32e8094eb0c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 209.28,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-7c831356d673",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 145.92,
+        "y": 427.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-2d35d1f211cc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 121.44,
+        "y": 380.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-20f273558d27",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 157.44,
+        "y": 427.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-a0342fc23751",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 338.88,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-747786fb4c01",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.4,
+        "y": 427.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-20731ff85eb5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 133.92,
+        "y": 380.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-a3f9d67ecade",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 145.44,
+        "y": 396.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-017db8f0aa7e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 132.0,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-4edcdd82783c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 104.64,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-66b18c93f1de",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 215.52,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-34be8ef1452a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 68.64,
+        "y": 176.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-2216d0858bcc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 93.12,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-beb1473babdc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 111.84,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f2c109bff2d5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 93.6,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-5e4e432724a9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-6acb06a38be1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 163.2,
+        "y": 411.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-54595976776d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 131.04,
+        "y": 396.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-5810a524e97d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 99.84,
+        "y": 380.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-af0468c56d4c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 132.48,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-1de5ccb5b572",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.0,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-c1fd77c5bd28",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 125.28,
+        "y": 121.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-866776929c17",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 86.4,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-7dbf7c9c2dd5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 136.8,
+        "y": 121.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-38094a91be34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 294.24,
+        "y": 140.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-39d23747467e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 117.6,
+        "y": 286.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-8f867172a8b6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 134.88,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-03c398c29792",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 300.96,
+        "y": 140.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f7bbedbbb511",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 98.4,
+        "y": 396.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-baeaa1c11e53",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 238.08,
+        "y": 96.48
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-fa1aea542e83",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 123.84,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-10fb6a0e527a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 238.08,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-70ee7bff85bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 105.6,
+        "y": 286.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-5defd85cb890",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 75.36,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-c217c29e6336",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 101.76,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-8c611b2f6f1a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 168.96,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-b97ebd955249",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 135.84,
+        "y": 284.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-7f21b4e2f6e6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 87.36,
+        "y": 378.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-faa534e51694",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 411.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-ba74a326e16e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 162.24,
+        "y": 396.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-10414c3b821d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 212.64,
+        "y": 80.64
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-6beb89158671",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 94.08,
+        "y": 378.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-baefc106f341",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 380.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-f68172fd0b49",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 96.96,
+        "y": 286.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-77ad8afde2f9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 318.24
+      },
+      "disposition": {
+        "issue": "#2279",
+        "kind": "issue",
+        "note": "The bullets of the second table column and of the text box, with the text on their lines and below them. Word draws the Symbol bullet larger and its line taller; we substitute a smaller glyph, so \"A bullet that wraps\" and the text box's \"A bullet\" sit 1.2-1.6pt higher. The other lines here are within 0.55pt. Checked in the 200 DPI crops: every bullet, circle and word is there, none is clipped or re-wrapped."
+      },
+      "id": "p1-f70b14e4e278",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 147.36,
+        "y": 287.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-21bdd1cbcdce",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 86.4,
+        "y": 176.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-2ad149ae8315",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 183.84,
+        "y": 207.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-0e7a51b41c73",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 3.84,
+        "x": 74.4,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, digits and table rules of the numbered lines, which sit within 0.75pt of Word's in the layout audit. Checked in the 200 DPI crops: every label and word is there with the same wrap, and the labels 1-12, a), b), I-IV and 1, 2 are Word's."
+      },
+      "id": "p1-e48c97f5183a",
+      "region": "bottom-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 100,
+    "duplicate": 0,
+    "total": 100,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

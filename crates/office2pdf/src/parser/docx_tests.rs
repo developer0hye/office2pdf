@@ -1600,6 +1600,9 @@ mod paragraph_cursor_tests;
 mod paragraph_tab_tests;
 #[path = "docx_section_mark_tests.rs"]
 mod section_mark_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_story_numbering_tests.rs"]
+mod story_numbering_tests;
 #[path = "docx_story_picture_tests.rs"]
 mod story_picture_tests;
 #[path = "docx_story_table_tests.rs"]

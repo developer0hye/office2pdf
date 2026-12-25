@@ -15,6 +15,7 @@ use super::contexts::{
     AnchorAxisPlacement, AnchorPlacement, DocxConversionContext, PictureCropContext, WrapContext,
     doc_pr_states_hidden, horizontal_rule,
 };
+use super::lists::NumberingContext;
 use super::media::extract_drawing_image;
 use super::tables::convert_table;
 use super::text::ThemeFonts;
@@ -63,6 +64,9 @@ pub(super) struct LinkedFirstStories {
 /// converted (issue #1195).
 #[derive(Clone, Copy)]
 pub(super) struct HeaderFooterStyleContext<'a> {
+    /// The document's list definitions, for the tables and text boxes of a story.
+    // TODO(#2893): a list paragraph of the story itself has no label yet.
+    pub(super) numbering: &'a NumberingContext,
     pub(super) style_map: &'a StyleMap,
     pub(super) theme_fonts: &'a ThemeFonts,
     /// Whether `word/styles.xml` declares `w:docDefaults/w:pPrDefault`, which
@@ -153,6 +157,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             styles.paragraph_property_defaults_are_declared,
             styles.theme_fonts.clone(),
             theme_xml.as_deref(),
+            styles.numbering.for_new_story(),
         );
         let hyperlinks: HashMap<String, String> = HashMap::new();
         if let Some(converted) = convert_docx_header_with_context(
@@ -191,6 +196,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             styles.paragraph_property_defaults_are_declared,
             styles.theme_fonts.clone(),
             theme_xml.as_deref(),
+            styles.numbering.for_new_story(),
         );
         let hyperlinks: HashMap<String, String> = HashMap::new();
         if let Some(converted) = convert_docx_footer_with_context(
@@ -716,6 +722,7 @@ fn convert_docx_header(
         styles.paragraph_property_defaults_are_declared,
         styles.theme_fonts.clone(),
         None,
+        styles.numbering.for_new_story(),
     );
     let hyperlinks: HashMap<String, String> = HashMap::new();
     convert_docx_header_with_context(
@@ -838,6 +845,7 @@ fn convert_docx_footer(
         styles.paragraph_property_defaults_are_declared,
         styles.theme_fonts.clone(),
         None,
+        styles.numbering.for_new_story(),
     );
     let hyperlinks: HashMap<String, String> = HashMap::new();
     convert_docx_footer_with_context(
@@ -3481,7 +3489,9 @@ mod structured_tag_tests {
         let paragraph = docx_rs::Paragraph::new().add_run(run);
         let style_map = StyleMap::new();
         let theme_fonts = ThemeFonts::default();
+        let numbering = NumberingContext::default();
         let styles = HeaderFooterStyleContext {
+            numbering: &numbering,
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: false,
@@ -3517,7 +3527,9 @@ mod structured_tag_tests {
         };
         let style_map = StyleMap::new();
         let theme_fonts = ThemeFonts::default();
+        let numbering = NumberingContext::default();
         let styles = HeaderFooterStyleContext {
+            numbering: &numbering,
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: false,
@@ -3539,7 +3551,9 @@ mod structured_tag_tests {
         };
         let style_map = StyleMap::new();
         let theme_fonts = ThemeFonts::default();
+        let numbering = NumberingContext::default();
         let styles = HeaderFooterStyleContext {
+            numbering: &numbering,
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: false,

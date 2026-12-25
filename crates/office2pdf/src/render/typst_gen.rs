@@ -28,9 +28,9 @@ use self::diagrams::{
 use self::fmt::*;
 use self::lists::{
     ListEojeolWrap, can_render_fixed_text_list_inline, common_text_style,
-    fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset, generate_fixed_text_list,
-    generate_list, generate_list_with_spacing_model, write_common_text_settings,
-    write_fixed_text_default_par_settings,
+    fixed_text_label_tab_stops, fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset,
+    generate_fixed_text_list, generate_list, generate_list_with_spacing_model,
+    write_common_text_settings, write_fixed_text_default_par_settings,
 };
 use self::shapes::{
     clamp_ring_corner_radius, generate_shape, shadow_alpha, shadow_outline_outset,
@@ -9526,6 +9526,12 @@ fn generate_fixed_text_paragraph(
 
     let needs_cjk_line_start_guard: bool =
         starts_with_cjk_line_start_shrinkable_punctuation(&para.runs);
+    // TODO(stops counted from the first line): a Word paragraph without a label, in a floating
+    // text box, still counts its own stops from its first line instead of the text's edge.
+    let label_tab_stops: Option<Vec<TabStop>> = style
+        .has_inline_list_number
+        .then(|| fixed_text_label_tab_stops(style));
+    let tab_stops: Option<&[TabStop]> = label_tab_stops.as_deref().or(style.tab_stops.as_deref());
 
     if no_wrap {
         out.push_str("#box[");
@@ -9539,7 +9545,7 @@ fn generate_fixed_text_paragraph(
         generate_runs_with_tabs_no_wrap(
             out,
             &para.runs,
-            style.tab_stops.as_deref(),
+            tab_stops,
             paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
         );
     } else {
@@ -9550,7 +9556,7 @@ fn generate_fixed_text_paragraph(
             out,
             &para.runs,
             style,
-            style.tab_stops.as_deref(),
+            tab_stops,
             paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
             // PowerPoint splits Korean mid-word, so a slide's text box already
             // sits on the engine default.
