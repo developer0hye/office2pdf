@@ -1904,7 +1904,51 @@ fn expanded_word_bottom_cell_uses_the_native_quarter_point_last_line_seat() {
     );
 }
 
-/// Two stacked `<w:p>` in one `<w:tc>` are separated by the first paragraph's
+/// The larger of the space below one paragraph and the space above the next stands
+/// between them in a Word cell, as in the body; Word for Mac 16.118 leaves 10, 15 and
+/// 20pt here. The first and the last space of the cell stay.
+#[test]
+fn adjacent_cell_paragraphs_share_the_larger_gap() {
+    let make_para = |text: &str, space_before: f64, space_after: f64| -> Block {
+        let Block::Paragraph(mut paragraph) = make_paragraph(text) else {
+            unreachable!();
+        };
+        paragraph.style.space_before = Some(space_before);
+        paragraph.style.space_after = Some(space_after);
+        Block::Paragraph(paragraph)
+    };
+    let table = Table {
+        rows: vec![TableRow {
+            cant_split: false,
+            minimum_height: None,
+            cells: vec![TableCell {
+                content: vec![
+                    make_para("a", 4.0, 10.0),
+                    make_para("b", 10.0, 3.0),
+                    make_para("c", 15.0, 20.0),
+                    make_para("d", 5.0, 6.0),
+                ],
+                ..TableCell::default()
+            }],
+            height: None,
+        }],
+        column_widths: vec![225.0],
+        ..Table::default()
+    };
+    let gaps_of = |doc: &Document| -> Vec<f64> {
+        let source: String = generate_typst(doc).unwrap().source;
+        source
+            .split("#v(")
+            .skip(1)
+            .filter_map(|rest| rest.split_once("pt)")?.0.parse().ok())
+            .filter(|gap: &f64| gap.fract() == 0.0)
+            .collect()
+    };
+    let flow: Document = make_doc(vec![make_flow_page(vec![Block::Table(table)])]);
+    assert_eq!(gaps_of(&flow), [4.0, 10.0, 0.0, 3.0, 12.0, 20.0, 0.0, 6.0]);
+}
+
+/// The two stacked `<w:p>` in the `<w:tc>` here are separated by the first paragraph's
 /// `w:spacing w:after` alone. Each paragraph's `#block` wrapper must therefore
 /// carry `above: 0pt, below: 0pt`: sibling blocks otherwise pick up Typst's
 /// ambient default block spacing (1.2em at the document size — the +13.2pt of
