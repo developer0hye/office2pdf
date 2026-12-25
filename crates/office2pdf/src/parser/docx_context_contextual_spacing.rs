@@ -17,6 +17,8 @@
 //!   dropping 10pt above a kept 15pt leaves 5pt, and dropping 20pt leaves
 //!   none. Word collapses the two gaps to their maximum by subtracting the
 //!   `w:after` from the `w:before`, and the subtraction outlives the drop.
+//!   With `w:doNotUseHTMLParagraphAutoSpacing` the gaps add up, so nothing is
+//!   subtracted (see `docx_paragraph_gaps`).
 //! - A table cell is a flow of its own, like the body. The paragraph directly
 //!   above a table and the table's first paragraph are neighbours, but their
 //!   gaps add up across the boundary instead of collapsing, so no offset
@@ -436,6 +438,9 @@ pub(in super::super) struct ContextualSpacingContext {
     /// Each dropped `w:after` as it stood before the drop, for the offset it
     /// still applies to the `w:before` below it.
     dropped_space_after: RefCell<HashMap<usize, f64>>,
+    /// Whether the gaps of neighbours add up, so that a `w:before` does not
+    /// overlap the dropped `w:after` above it.
+    gaps_add_up: bool,
 }
 
 impl ContextualSpacingContext {
@@ -450,7 +455,13 @@ impl ContextualSpacingContext {
         Self {
             rules: ParagraphCursor::new("w:contextualSpacing", rules),
             dropped_space_after: RefCell::new(HashMap::new()),
+            gaps_add_up: false,
         }
+    }
+
+    pub(in super::super) fn with_gaps_that_add_up(mut self, gaps_add_up: bool) -> Self {
+        self.gaps_add_up = gaps_add_up;
+        self
     }
 
     /// The next paragraph's share of the context. Must be called exactly once
@@ -497,7 +508,8 @@ impl ParagraphContextualSpacing<'_> {
             if space_before.is_some() {
                 *space_before = Some(0.0);
             }
-        } else if let Some(above) = rule.after_dropped_above
+        } else if !self.context.gaps_add_up
+            && let Some(above) = rule.after_dropped_above
             && let Some(before) = *space_before
             && let Some(dropped) = self
                 .context

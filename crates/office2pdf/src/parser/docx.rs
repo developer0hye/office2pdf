@@ -365,7 +365,8 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 contextual_spacing: ContextualSpacingContext::from_xml(
                     doc_xml.as_deref(),
                     styles_xml.as_deref(),
-                ),
+                )
+                .with_gaps_that_add_up(paragraph_gaps_add_up(data)),
                 paragraph_marks: ParagraphMarkContext::from_xml(doc_xml.as_deref()),
                 fields: FieldContext::default(),
                 default_paragraph_style_is_defined: styles_xml
@@ -867,6 +868,9 @@ impl Parser for DocxParser {
         }
 
         equations.set_in(&mut pages);
+        if paragraph_gaps_add_up(data) {
+            super::docx_paragraph_gaps::add_up_paragraph_gaps(&mut pages);
+        }
 
         Ok((
             Document {
@@ -929,14 +933,28 @@ fn extract_compatibility_mode(data: &[u8]) -> WordCompatibilityMode {
     }
 }
 
-/// Whether `word/settings.xml` turns automatic hyphenation on. Read from the
-/// raw part because docx-rs does not parse `w:autoHyphenation`.
+/// Whether `word/settings.xml` turns automatic hyphenation on.
 ///
 /// TODO(docx-rs parses no hyphenation controls): the paragraph-level
 /// `w:suppressAutoHyphens` and the document's `w:doNotHyphenateCaps`,
 /// `w:hyphenationZone` and `w:consecutiveHyphenLimit` are not honoured yet, so
 /// a document that turns hyphenation on is hyphenated wherever Typst can.
 fn extract_auto_hyphenation(data: &[u8]) -> bool {
+    setting_is_on(data, &[b"settings", b"autoHyphenation"])
+}
+
+/// Whether Word leaves both the space below a paragraph and the space above the
+/// next one, instead of the larger of the two.
+fn paragraph_gaps_add_up(data: &[u8]) -> bool {
+    setting_is_on(
+        data,
+        &[b"settings", b"compat", b"doNotUseHTMLParagraphAutoSpacing"],
+    )
+}
+
+/// Whether `word/settings.xml` turns on the setting that stands at `path` from
+/// its root. Read from the raw part because docx-rs does not parse these.
+fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
     let Ok(mut archive) = crate::parser::open_zip(data) else {
         return false;
     };
@@ -955,6 +973,9 @@ fn extract_auto_hyphenation(data: &[u8]) -> bool {
     };
     let mut reader = quick_xml::reader::NsReader::from_str(&settings_xml);
     let mut depth: usize = 0;
+    // How many of the open elements are the ones that `path` names. A setting
+    // is never text in a comment or an identically named element elsewhere.
+    let mut on_path: usize = 0;
     loop {
         match reader.read_event() {
             Ok(event @ (Event::Start(_) | Event::Empty(_))) => {
@@ -963,13 +984,13 @@ fn extract_auto_hyphenation(data: &[u8]) -> bool {
                     unreachable!("matched above");
                 };
                 let (namespace, name) = reader.resolver().resolve_element(element.name());
-                let is_word_element: bool = is_word_namespace(namespace);
-                if depth == 0 && (!is_word_element || name.as_ref() != b"settings") {
+                let is_on_path: bool = on_path == depth
+                    && is_word_namespace(namespace)
+                    && path.get(depth).copied() == Some(name.as_ref());
+                if depth == 0 && !is_on_path {
                     return false;
                 }
-                // A setting is a direct child, never text in a comment or
-                // an identically named element in an extension subtree.
-                if depth == 1 && is_word_element && name.as_ref() == b"autoHyphenation" {
+                if is_on_path && depth + 1 == path.len() {
                     let value = element.attributes().flatten().find_map(|attribute| {
                         let (namespace, name) = reader.resolver().resolve_attribute(attribute.key);
                         (is_word_namespace(namespace) && name.as_ref() == b"val")
@@ -984,15 +1005,21 @@ fn extract_auto_hyphenation(data: &[u8]) -> bool {
                     let enabled: bool = value
                         .as_deref()
                         .is_none_or(|value| matches!(value, "1" | "true" | "on"));
-                    tracing::debug!(enabled, "Read DOCX automatic hyphenation setting");
+                    tracing::debug!(
+                        setting = %String::from_utf8_lossy(name.as_ref()),
+                        enabled,
+                        "Read DOCX setting"
+                    );
                     return enabled;
                 }
                 if has_children {
+                    on_path += usize::from(is_on_path);
                     depth += 1;
                 }
             }
             Ok(Event::End(_)) => {
                 depth = depth.saturating_sub(1);
+                on_path = on_path.min(depth);
                 if depth == 0 {
                     return false;
                 }

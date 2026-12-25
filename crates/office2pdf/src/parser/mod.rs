@@ -7,6 +7,7 @@ pub mod docx;
 mod docx_alt_chunk;
 mod docx_html_import;
 mod docx_math;
+mod docx_paragraph_gaps;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;
 #[path = "pptx_emf.rs"]
