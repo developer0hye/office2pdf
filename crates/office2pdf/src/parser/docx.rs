@@ -1309,7 +1309,7 @@ enum RunLayoutPart {
 
 /// What stands between the note references of a run, and the references.
 enum NotePart<'a> {
-    Content(Cow<'a, docx_rs::Run>),
+    Content(Box<Cow<'a, docx_rs::Run>>),
     Note(ScannedNoteReference),
 }
 
@@ -1324,10 +1324,10 @@ fn split_run_at_note_references<'a>(
     let mut parts: Vec<NotePart> = Vec::new();
     let content = |children: &[docx_rs::RunChild]| -> Option<NotePart<'a>> {
         (!children.is_empty()).then(|| {
-            NotePart::Content(Cow::Owned(docx_rs::Run {
+            NotePart::Content(Box::new(Cow::Owned(docx_rs::Run {
                 run_property: run.run_property.clone(),
                 children: children.to_vec(),
-            }))
+            })))
         })
     };
     for note in note_references.unwrap_or_default() {
@@ -1342,7 +1342,7 @@ fn split_run_at_note_references<'a>(
         rest = after;
     }
     if parts.is_empty() {
-        return vec![NotePart::Content(Cow::Borrowed(run))];
+        return vec![NotePart::Content(Box::new(Cow::Borrowed(run)))];
     }
     parts.extend(content(rest));
     parts
@@ -1872,7 +1872,7 @@ fn process_hyperlink_runs(
             let scanned: RunScan<'_> = run_scan.next_run(run);
             let mut line_break_clears = scanned.line_break_clears.iter().copied();
             for part in split_run_at_note_references(run, scanned.note_references) {
-                let content: Cow<'_, docx_rs::Run> = match part {
+                let content: Box<Cow<'_, docx_rs::Run>> = match part {
                     NotePart::Content(content) => content,
                     NotePart::Note(note) => {
                         runs.extend(note_run(run, note, style_map, ctx));
@@ -2087,7 +2087,6 @@ fn convert_paragraph_blocks(
                         NotePart::Content(run) => split_run_at_layout_breaks(run),
                         NotePart::Note(note) => vec![RunLayoutPart::Note(*note)],
                     })
-                    .into_iter()
                     .flat_map(split_content_at_inline_pictures)
                 {
                     match part {
