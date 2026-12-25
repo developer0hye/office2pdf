@@ -599,13 +599,9 @@ fn resolve_hf_overlay_page_positions(
         };
 
         let frame: &mut HeaderFooterFrame = &mut element.frame;
-        let (horizontal_origin, horizontal_available): (f64, f64) = match frame.horizontal_anchor {
-            FrameAnchor::Page => (0.0, page_size.width),
-            FrameAnchor::Margin | FrameAnchor::Text => (
-                margins.left,
-                (page_size.width - margins.left - margins.right).max(0.0),
-            ),
-        };
+        let (horizontal_origin, horizontal_available): (f64, f64) = frame
+            .horizontal_anchor
+            .page_span(page_size.width, margins.left, margins.right);
         frame.x = Some(
             horizontal_origin
                 + frame.x.unwrap_or_else(|| {
@@ -619,13 +615,10 @@ fn resolve_hf_overlay_page_positions(
         frame.horizontal_anchor = FrameAnchor::Page;
         frame.horizontal_align = None;
 
-        let (vertical_origin, vertical_available): (f64, f64) = match frame.vertical_anchor {
-            FrameAnchor::Page => (0.0, page_size.height),
-            FrameAnchor::Margin | FrameAnchor::Text => (
-                margins.top,
-                (page_size.height - margins.top - margins.bottom).max(0.0),
-            ),
-        };
+        let (vertical_origin, vertical_available): (f64, f64) =
+            frame
+                .vertical_anchor
+                .page_span(page_size.height, margins.top, margins.bottom);
         let requested_vertical_position: f64 = frame
             .y
             .map(|offset| vertical_origin + offset)
@@ -641,10 +634,8 @@ fn resolve_hf_overlay_page_positions(
             })
             .unwrap_or(match frame.vertical_anchor {
                 FrameAnchor::Page => 0.0,
-                FrameAnchor::Margin | FrameAnchor::Text if is_footer => {
-                    page_size.height - distance_from_edge - element.height
-                }
-                FrameAnchor::Margin | FrameAnchor::Text => distance_from_edge,
+                _ if is_footer => page_size.height - distance_from_edge - element.height,
+                _ => distance_from_edge,
             });
         // Word clamps a header table placed above the page to the physical
         // page top, while footer positioning may legitimately extend below it.
@@ -749,7 +740,6 @@ fn convert_docx_header_with_context(
 ) -> Option<HeaderFooter> {
     let shapes = hf_anchored_shapes(anchors);
     let mut shapes: Vec<HeaderFooterShape> = shapes;
-    let mut anchors = anchors.iter();
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
     for child in &header.children {
         match child {
@@ -804,10 +794,14 @@ fn convert_docx_header_with_context(
                 .unwrap_or(&[]),
             follows_flow_table,
         );
+        let anchor_paragraph_index: usize = paragraphs.len();
         paragraphs.push(converted);
         paragraphs.extend(hf_anchored_text_box_paragraphs(
             paragraph,
-            &mut anchors,
+            anchor_paragraph_index,
+            anchors
+                .iter()
+                .filter(|anchor| anchor.story_paragraph_index == Some(index)),
             styles,
         ));
         index += 1;
@@ -878,7 +872,6 @@ fn convert_docx_footer_with_context(
 ) -> Option<HeaderFooter> {
     let shapes = hf_anchored_shapes(anchors);
     let mut shapes: Vec<HeaderFooterShape> = shapes;
-    let mut anchors = anchors.iter();
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
     for child in &footer.children {
         match child {
@@ -937,10 +930,14 @@ fn convert_docx_footer_with_context(
                 .unwrap_or(&[]),
             follows_flow_table,
         );
+        let anchor_paragraph_index: usize = paragraphs.len();
         paragraphs.push(converted);
         paragraphs.extend(hf_anchored_text_box_paragraphs(
             paragraph,
-            &mut anchors,
+            anchor_paragraph_index,
+            anchors
+                .iter()
+                .filter(|anchor| anchor.story_paragraph_index == Some(index)),
             styles,
         ));
         index += 1;
@@ -1089,7 +1086,6 @@ fn convert_hf_table(
     HeaderFooterShape {
         content: HeaderFooterShapeContent::Table(table),
         frame,
-        anchor_paragraph_index: None,
         width: width_pt,
         height: height_pt.unwrap_or_default(),
         behind_text: true,
@@ -1292,13 +1288,10 @@ fn resolve_body_text_frame_positions(
         let Block::TextFrame(frame) = block else {
             continue;
         };
-        let (origin, available): (f64, f64) = match frame.horizontal_anchor {
-            FrameAnchor::Page => (0.0, page_size.width),
-            FrameAnchor::Margin | FrameAnchor::Text => (
-                margins.left,
-                (page_size.width - margins.left - margins.right).max(0.0),
-            ),
-        };
+        let (origin, available): (f64, f64) =
+            frame
+                .horizontal_anchor
+                .page_span(page_size.width, margins.left, margins.right);
         let offset: f64 = match frame.horizontal_align {
             Some(align) => hf_aligned_offset(Some(align), available, Some(frame.width)),
             None => frame.x,
@@ -1347,25 +1340,18 @@ fn resolve_body_floating_table_positions(
                 row.height.map(|row_height| height + row_height)
             });
 
-        let (horizontal_origin, horizontal_available): (f64, f64) = match frame.horizontal_anchor {
-            FrameAnchor::Page => (0.0, page_size.width),
-            FrameAnchor::Margin | FrameAnchor::Text => (
-                margins.left,
-                (page_size.width - margins.left - margins.right).max(0.0),
-            ),
-        };
+        let (horizontal_origin, horizontal_available): (f64, f64) = frame
+            .horizontal_anchor
+            .page_span(page_size.width, margins.left, margins.right);
         let page_x: f64 = horizontal_origin
             + frame.x.unwrap_or_else(|| {
                 hf_aligned_offset(frame.horizontal_align, horizontal_available, Some(width))
             });
 
-        let (vertical_origin, vertical_available): (f64, f64) = match frame.vertical_anchor {
-            FrameAnchor::Page => (0.0, page_size.height),
-            FrameAnchor::Margin | FrameAnchor::Text => (
-                margins.top,
-                (page_size.height - margins.top - margins.bottom).max(0.0),
-            ),
-        };
+        let (vertical_origin, vertical_available): (f64, f64) =
+            frame
+                .vertical_anchor
+                .page_span(page_size.height, margins.top, margins.bottom);
         let page_y: f64 = frame
             .y
             .map(|offset| vertical_origin + offset)
@@ -1435,9 +1421,11 @@ fn hf_table_frame(
         horizontal_align,
         vertical_align: position_str("positionYAlignment").and_then(frame_align),
         inset_left: 0.0,
+        inset_right: 0.0,
         inset_top: 0.0,
         bottom_offset: None,
         wraps_text: true,
+        anchor_paragraph_index: None,
     }
 }
 
@@ -1843,9 +1831,11 @@ fn hf_picture_frame(image: &ImageData, anchor: &AnchorPlacement) -> Option<Heade
         horizontal_align: anchor.horizontal.align,
         vertical_align: anchor.vertical.align,
         inset_left: 0.0,
+        inset_right: 0.0,
         inset_top: 0.0,
         bottom_offset: None,
         wraps_text: true,
+        anchor_paragraph_index: None,
     })
 }
 
@@ -1865,7 +1855,6 @@ fn hf_picture_overlay(
             wrap_distance: anchor.distance,
         }),
         frame,
-        anchor_paragraph_index: None,
         behind_text: wrap_mode == WrapMode::Behind,
         flows_in_story: false,
     }
@@ -1883,10 +1872,12 @@ fn extract_hf_frame(property: &docx_rs::ParagraphProperty) -> Option<HeaderFoote
         horizontal_align: None,
         vertical_align: None,
         inset_left: 0.0,
+        inset_right: 0.0,
         inset_top: 0.0,
         bottom_offset: None,
         // A `w:framePr` frame states no wrapping mode of its own.
         wraps_text: true,
+        anchor_paragraph_index: None,
     })
 }
 
@@ -1904,8 +1895,8 @@ const DEFAULT_VERTICAL_INSET_PT: f64 = 3.6;
 ///
 /// A header/footer story's anchored shapes never reach docx-rs' `Header`/
 /// `Footer` model with their positioning intact, so the `wp:anchor` attributes
-/// are scanned from the part directly and zipped with the drawings in document
-/// order (issue #847).
+/// are scanned from the part directly and matched in order to the anchored
+/// drawings of the story paragraph that holds them (issues #847, #2852).
 #[derive(Debug, Clone, Default)]
 struct HfAnchorBox {
     width_pt: Option<f64>,
@@ -2025,6 +2016,25 @@ struct HfAnchorAxis {
     offset_pt: Option<f64>,
 }
 
+impl HfAnchorAxis {
+    /// What the position is measured from. Every value resolves to something,
+    /// because a drawing with no frame loses its text (issue #2852).
+    fn reference(&self) -> FrameAnchor {
+        match self.relative_from.as_deref() {
+            Some("page") => FrameAnchor::Page,
+            Some("margin") => FrameAnchor::Margin,
+            // TODO(facing pages): `insideMargin` and `outsideMargin` swap on
+            // even pages, which a story shared by all pages does not tell
+            // apart here.
+            Some("leftMargin" | "topMargin" | "insideMargin") => FrameAnchor::LeadingMargin,
+            Some("rightMargin" | "bottomMargin" | "outsideMargin") => FrameAnchor::TrailingMargin,
+            // TODO(position in the line): `character` and `line` start from
+            // the paragraph too, not from the anchor's place in its text.
+            _ => FrameAnchor::Text,
+        }
+    }
+}
+
 fn paints_fill(shape: &crate::ir::Shape) -> bool {
     shape.fill.is_some() || shape.gradient_fill.is_some() || shape.pattern_fill.is_some()
 }
@@ -2097,77 +2107,44 @@ impl HfAnchorBox {
         }
     }
 
-    /// The text-box frame this anchor describes, or `None` when its position
-    /// is relative to something this text path does not model.
-    fn to_frame(&self) -> Option<HeaderFooterFrame> {
-        self.is_page_anchored()
-            .then(|| self.to_frame_at(FrameAnchor::Page, true))
-    }
-
-    fn is_page_anchored(&self) -> bool {
-        self.horizontal.relative_from.as_deref() == Some("page")
-            && self.vertical.relative_from.as_deref() == Some("page")
-    }
-
-    fn is_column_paragraph_anchored(&self) -> bool {
-        self.horizontal.relative_from.as_deref() == Some("column")
-            && self.vertical.relative_from.as_deref() == Some("paragraph")
-    }
-
-    /// The frame of the drawing box itself.
-    ///
-    /// [`Self::to_frame`] describes the *text column*, which the box's own
-    /// padding narrows and shifts. A shape is drawn against the box, so it
-    /// takes the untouched extent (issue #961).
-    fn to_shape_frame(&self) -> Option<HeaderFooterFrame> {
-        if self.is_page_anchored() {
-            Some(self.to_frame_at(FrameAnchor::Page, false))
-        } else if self.is_column_paragraph_anchored() {
-            Some(self.to_frame_at(FrameAnchor::Text, false))
-        } else {
-            None
+    /// The frame of this drawing's text, whose column the box's own padding
+    /// narrows and shifts.
+    fn to_text_frame(&self, anchor_paragraph_index: usize) -> HeaderFooterFrame {
+        HeaderFooterFrame {
+            width: self
+                .width_pt
+                .map(|width| (width - self.left_inset_pt - self.right_inset_pt).max(0.0)),
+            inset_left: self.left_inset_pt,
+            inset_right: self.right_inset_pt,
+            inset_top: self.top_inset_pt,
+            // Only a box pinned to the bottom of its reference frame can
+            // resolve this without knowing where the box itself landed.
+            bottom_offset: (self.seats_text_at_bottom
+                && self.vertical.align == Some(crate::ir::FrameAlign::End))
+            .then_some(self.bottom_inset_pt),
+            anchor_paragraph_index: Some(anchor_paragraph_index),
+            ..self.to_shape_frame()
         }
     }
 
-    fn to_frame_at(
-        &self,
-        reference_anchor: FrameAnchor,
-        includes_text_insets: bool,
-    ) -> HeaderFooterFrame {
+    /// The frame of the drawing box itself: a shape is drawn against the box,
+    /// so it takes the untouched extent (issue #961).
+    fn to_shape_frame(&self) -> HeaderFooterFrame {
         HeaderFooterFrame {
-            // A text box uses the inset-adjusted column; a shape uses its
-            // untouched extent as the drawing box.
             x: self.horizontal.offset_pt,
             y: self.vertical.offset_pt,
-            width: self.width_pt.map(|width| {
-                if includes_text_insets {
-                    (width - self.left_inset_pt - self.right_inset_pt).max(0.0)
-                } else {
-                    width
-                }
-            }),
+            width: self.width_pt,
             height: self.height_pt,
-            horizontal_anchor: reference_anchor,
-            vertical_anchor: reference_anchor,
+            horizontal_anchor: self.horizontal.reference(),
+            vertical_anchor: self.vertical.reference(),
             horizontal_align: self.horizontal.align,
             vertical_align: self.vertical.align,
-            inset_left: if includes_text_insets {
-                self.left_inset_pt
-            } else {
-                0.0
-            },
-            inset_top: if includes_text_insets {
-                self.top_inset_pt
-            } else {
-                0.0
-            },
-            // Only a box pinned to the bottom of its reference frame can
-            // resolve this without knowing where the box itself landed.
-            bottom_offset: (includes_text_insets
-                && self.seats_text_at_bottom
-                && self.vertical.align == Some(crate::ir::FrameAlign::End))
-            .then_some(self.bottom_inset_pt),
+            inset_left: 0.0,
+            inset_right: 0.0,
+            inset_top: 0.0,
+            bottom_offset: None,
             wraps_text: self.wraps_text,
+            anchor_paragraph_index: self.story_paragraph_index,
         }
     }
 }
@@ -2183,21 +2160,11 @@ fn hf_anchored_shapes(anchors: &[HfAnchorBox]) -> Vec<crate::ir::HeaderFooterSha
         .filter(|anchor| !anchor.hidden)
         .filter_map(|anchor| {
             let shape = anchor.shape.clone()?;
-            let frame = anchor.to_shape_frame()?;
-            let anchor_paragraph_index: Option<usize> = if frame.horizontal_anchor
-                != FrameAnchor::Page
-                || frame.vertical_anchor != FrameAnchor::Page
-            {
-                Some(anchor.story_paragraph_index?)
-            } else {
-                None
-            };
             Some(crate::ir::HeaderFooterShape {
                 content: HeaderFooterShapeContent::Shape(shape),
                 width: anchor.width_pt?,
                 height: anchor.height_pt?,
-                frame,
-                anchor_paragraph_index,
+                frame: anchor.to_shape_frame(),
                 behind_text: anchor.behind_doc,
                 flows_in_story: false,
             })
@@ -2210,8 +2177,8 @@ fn remap_hf_shape_paragraph_indices(
     source_to_rendered_paragraphs: &[usize],
 ) {
     for shape in shapes {
-        shape.anchor_paragraph_index = remap_hf_shape_paragraph_index(
-            shape.anchor_paragraph_index,
+        shape.frame.anchor_paragraph_index = remap_hf_shape_paragraph_index(
+            shape.frame.anchor_paragraph_index,
             source_to_rendered_paragraphs,
         );
     }
@@ -2230,10 +2197,13 @@ fn remap_hf_shape_paragraph_index(
 /// A `<wps:wsp>` in a header or footer produced nothing at all — neither its
 /// fill nor the text in its `w:txbxContent` — because the story path reads
 /// only inline runs and images. Its content is laid out as its own paragraphs,
-/// pinned to the page by the `wp:anchor` beside it (issue #847).
-fn hf_anchored_text_box_paragraphs(
+/// placed by the `wp:anchor` beside it (issue #847). `anchors` are the ones
+/// scanned from this paragraph, and `anchor_paragraph_index` is its place among
+/// the story's converted paragraphs.
+fn hf_anchored_text_box_paragraphs<'a>(
     paragraph: &docx_rs::Paragraph,
-    anchors: &mut std::slice::Iter<'_, HfAnchorBox>,
+    anchor_paragraph_index: usize,
+    mut anchors: impl Iterator<Item = &'a HfAnchorBox>,
     styles: HeaderFooterStyleContext<'_>,
 ) -> Vec<HeaderFooterParagraph> {
     let mut framed: Vec<HeaderFooterParagraph> = Vec::new();
@@ -2245,15 +2215,20 @@ fn hf_anchored_text_box_paragraphs(
             let docx_rs::RunChild::Drawing(drawing) = run_child else {
                 continue;
             };
-            // Every anchored drawing consumes one scanned anchor, so an image
-            // beside a shape does not shift the shape onto the wrong box.
+            // Every anchored drawing consumes one scanned anchor, and an inline
+            // one has none, so an image beside a shape does not shift the shape
+            // onto the wrong box.
+            if hf_drawing_is_inline(drawing) {
+                continue;
+            }
             let anchor: Option<&HfAnchorBox> = anchors.next().filter(|anchor| !anchor.hidden);
             let Some(docx_rs::DrawingData::TextBox(text_box)) = &drawing.data else {
                 continue;
             };
-            let Some(frame) = anchor.and_then(HfAnchorBox::to_frame) else {
+            let Some(anchor) = anchor else {
                 continue;
             };
+            let frame: HeaderFooterFrame = anchor.to_text_frame(anchor_paragraph_index);
             for text_box_child in &text_box.children {
                 let docx_rs::TextBoxContentChild::Paragraph(inner) = text_box_child else {
                     continue;
@@ -2278,6 +2253,17 @@ fn hf_anchored_text_box_paragraphs(
         }
     }
     framed
+}
+
+/// Whether a drawing sits in its line of text as a `wp:inline`. docx-rs keeps
+/// no position for a drawing it does not read, which counts as anchored.
+fn hf_drawing_is_inline(drawing: &docx_rs::Drawing) -> bool {
+    let position_type = match &drawing.data {
+        Some(docx_rs::DrawingData::Pic(picture)) => picture.position_type,
+        Some(docx_rs::DrawingData::TextBox(text_box)) => text_box.position_type,
+        None => return false,
+    };
+    position_type == docx_rs::DrawingPositionType::Inline
 }
 
 /// Whether a converted story paragraph carries any text at all, so an empty
@@ -3031,7 +3017,7 @@ mod anchor_tests {
     fn a_header_footer_anchor_is_scanned_from_the_part() {
         let anchors = scan_hf_anchors(FOOTER_ANCHOR, &HashMap::new(), &[]);
         assert_eq!(anchors.len(), 1, "one anchored shape: {anchors:?}");
-        let frame = anchors[0].to_frame().expect("a page-relative frame");
+        let frame = anchors[0].to_text_frame(0);
 
         assert_eq!(frame.horizontal_anchor, FrameAnchor::Page);
         assert_eq!(frame.vertical_anchor, FrameAnchor::Page);
@@ -3058,14 +3044,40 @@ mod anchor_tests {
         );
     }
 
-    /// An anchor measured against something other than the page — a column,
-    /// a margin, a character — is left alone rather than placed on a guess.
+    /// Every `relativeFrom` gives a frame, because a box without one loses its
+    /// text (issue #2852).
     #[test]
-    fn an_anchor_relative_to_something_else_yields_no_frame() {
-        let relative = FOOTER_ANCHOR.replace(r#"relativeFrom="page""#, r#"relativeFrom="column""#);
-        let anchors = scan_hf_anchors(&relative, &HashMap::new(), &[]);
-        assert_eq!(anchors.len(), 1);
-        assert!(anchors[0].to_frame().is_none());
+    fn every_anchor_reference_yields_a_frame() {
+        use FrameAnchor::{LeadingMargin, Margin, Page, Text, TrailingMargin};
+        for (axis, reference, expected) in [
+            ("H", "page", Page),
+            ("H", "margin", Margin),
+            ("H", "column", Text),
+            ("H", "character", Text),
+            ("H", "leftMargin", LeadingMargin),
+            ("H", "rightMargin", TrailingMargin),
+            ("H", "insideMargin", LeadingMargin),
+            ("H", "outsideMargin", TrailingMargin),
+            ("V", "page", Page),
+            ("V", "margin", Margin),
+            ("V", "paragraph", Text),
+            ("V", "line", Text),
+            ("V", "topMargin", LeadingMargin),
+            ("V", "bottomMargin", TrailingMargin),
+        ] {
+            let xml: String = FOOTER_ANCHOR.replace(
+                &format!(r#"position{axis} relativeFrom="page""#),
+                &format!(r#"position{axis} relativeFrom="{reference}""#),
+            );
+            let frame = scan_hf_anchors(&xml, &HashMap::new(), &[])[0].to_text_frame(3);
+            let (found, other) = match axis {
+                "H" => (frame.horizontal_anchor, frame.vertical_anchor),
+                _ => (frame.vertical_anchor, frame.horizontal_anchor),
+            };
+            assert_eq!(found, expected, "{axis} {reference}");
+            assert_eq!(other, Page, "{axis} {reference}");
+            assert_eq!(frame.anchor_paragraph_index, Some(3));
+        }
     }
 
     #[test]
@@ -3347,7 +3359,7 @@ mod anchor_tests {
             "",
         );
         let anchors = scan_hf_anchors(&bare, &HashMap::new(), &[]);
-        let frame = anchors[0].to_frame().expect("a frame");
+        let frame = anchors[0].to_text_frame(0);
         assert!((frame.inset_left - 7.2).abs() < 0.01, "91440 EMU is 7.2pt");
         assert!(
             frame.bottom_offset.is_none(),
@@ -3381,7 +3393,7 @@ mod body_pr_wrap_tests {
     #[test]
     fn a_body_pr_declaring_wrap_none_yields_a_non_wrapping_frame() {
         let anchors = scan_hf_anchors(LABEL, &HashMap::new(), &[]);
-        let frame = anchors[0].to_frame().expect("a page-relative frame");
+        let frame = anchors[0].to_text_frame(0);
         assert!(!frame.wraps_text);
     }
 
@@ -3394,7 +3406,7 @@ mod body_pr_wrap_tests {
             LABEL.replace(r#"wrap="none""#, ""),
         ] {
             let anchors = scan_hf_anchors(&markup, &HashMap::new(), &[]);
-            let frame = anchors[0].to_frame().expect("a page-relative frame");
+            let frame = anchors[0].to_text_frame(0);
             assert!(frame.wraps_text, "{markup}");
         }
     }
