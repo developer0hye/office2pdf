@@ -1597,6 +1597,9 @@ mod note_reference_tests;
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_page_break_before_tests.rs"]
 mod page_break_before_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_page_number_tests.rs"]
+mod page_number_tests;
 #[path = "docx_paragraph_cursor_tests.rs"]
 mod paragraph_cursor_tests;
 #[path = "docx_paragraph_tab_tests.rs"]

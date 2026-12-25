@@ -1,0 +1,935 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 435.9168,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edge of the rule below the header. Both rules of the page have the length and the left end of Word's and stand within 0.35pt of them: 89.89pt against 90.24pt from the top here, 731.30pt against 731.04pt above the footer. Checked in a 600 DPI crop."
+      },
+      "id": "p2-279044b077bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.48,
+        "x": 143.52,
+        "y": 797.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-cade5ee773f6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.48,
+        "x": 345.12,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-5c92728ac4c6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.48,
+        "x": 345.12,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-439f2b88649f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 121.44,
+        "y": 49.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-548436e576e8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 310.08,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-a9b44e4c8227",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 310.08,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-6274c7ba2549",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 388.32,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-52aadf15ce38",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 388.32,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-e913c6fdbe32",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 321.6,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-c0a546b5ba5c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 321.6,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-5812f6a1fd66",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 138.24,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-5682b99729c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-312f721a3597",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-c86d9186411a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 138.24,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-0d495b94a7e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 399.36,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-6939fc87149c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 399.36,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-1d69d6205e7e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 248.16,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-0d5e271a7533",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 248.16,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-46399662e22a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 156.96,
+        "y": 243.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-a4c0ef50dcbd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 156.96,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-782ec1a6d259",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 127.2,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-aec8ea0ebe09",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 94.08,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-26eb16a3d04e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 127.2,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-21277db9980f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 78.72,
+        "y": 49.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-ccba96bd05ca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 304.32,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-9352beb73231",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 304.32,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-41e7be002693",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 231.84,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-c0a857883f54",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 231.84,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-839268b46ff1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 273.6,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-e1cdf6aaea69",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 383.04,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-8d3e5f476b59",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 369.12,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-2bf08f847977",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 185.76,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-d9fe3978a526",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 337.44,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-4899cf7b6f0e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 383.04,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-59d0c25ddb1a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 337.44,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-59d763373020",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 273.6,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-c7d2d12aae1a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 369.12,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-0309b87be615",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 185.76,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-e104a35cb0c3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 209.76,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-7810f8f05a2f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 209.76,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-6a46c0d2f8c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 202.08,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-f31a24124c9a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 202.08,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-f978a998cf69",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 285.12,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-5cddfe758bd6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 285.12,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-a48f2ae42d31",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 147.36,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-4667aa683a65",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 109.44,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-50f7204567b6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 109.92,
+        "y": 49.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-9190e75a8a0b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 134.4,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-1ff6e74f5af6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 156.96,
+        "y": 778.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-8ed75a8f6039",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 134.4,
+        "y": 778.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-279a1cf1b0ac",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 109.44,
+        "y": 778.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-08f3a2ab3987",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 162.24,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-e68ac64c7cbf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 152.16,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-d91311d75a66",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 103.68,
+        "y": 798.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-2a44ea294bdd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 12.0,
+        "x": 258.24,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-477f3d7fe711",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 12.0,
+        "x": 258.24,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters. Every line of the page is within 0.16pt of Word's and no line is missing. Checked in the 150 DPI images of the whole page."
+      },
+      "id": "p2-000913c6360e",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 57,
+    "duplicate": 0,
+    "total": 57,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

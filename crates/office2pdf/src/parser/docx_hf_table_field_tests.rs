@@ -331,17 +331,10 @@ mod rendered {
             text(" of "),
             field("NUMPAGES", "8")
         )]);
-        // Under a restart the footer's page count is not checked: no Word
-        // reference here shows what `NUMPAGES` prints there, and the table
-        // draws the same count a story paragraph's `NUMPAGES` does.
-        for (page_numbering, numerals, counts_pages) in [
-            ("", ["1", "2", "3"], true),
-            (
-                r#"<w:pgNumType w:fmt="lowerRoman"/>"#,
-                ["i", "ii", "iii"],
-                true,
-            ),
-            (r#"<w:pgNumType w:start="5"/>"#, ["5", "6", "7"], false),
+        for (page_numbering, numerals) in [
+            ("", ["1", "2", "3"]),
+            (r#"<w:pgNumType w:fmt="lowerRoman"/>"#, ["i", "ii", "iii"]),
+            (r#"<w:pgNumType w:start="5"/>"#, ["5", "6", "7"]),
         ] {
             let pages = page_texts(&build_package(
                 &header,
@@ -353,11 +346,7 @@ mod rendered {
                     texts.iter().any(|text| text == numeral),
                     "`{page_numbering}`: the header cell must print {numeral}, got {texts:?}"
                 );
-                let footer_line: String = if counts_pages {
-                    format!("Page {numeral} of 3")
-                } else {
-                    format!("Page {numeral} of ")
-                };
+                let footer_line: String = format!("Page {numeral} of 3");
                 assert!(
                     texts.concat().contains(&footer_line),
                     "`{page_numbering}`: the footer must print {footer_line:?}, got {texts:?}"

@@ -126,7 +126,8 @@ pub struct FlowPage {
     pub line_grid_snaps_lines: bool,
     /// Section page numbering (`w:sectPr/w:pgNumType`): where the counter
     /// restarts, and which numerals a `PAGE` field renders. `None` when the
-    /// section declares nothing and simply continues.
+    /// section declares nothing: it goes on with the numbers of the section
+    /// before it, in decimal numerals.
     pub page_numbering: Option<PageNumbering>,
     /// Section page decorations from `w:sectPr/w:pgBorders`.
     pub page_borders: Option<PageBorders>,
