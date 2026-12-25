@@ -4533,7 +4533,14 @@ fn generate_runs_with_tabs_and_metrics_in_context(
     };
 
     out.push_str("#context {\n");
-    let mut write_runs = |out: &mut String, runs: &[Run]| {
+    let first_segment_wrap: EojeolWrap = match tab_pen.word_lines {
+        Some(lines) => eojeol_wrap.for_start_of_first_line(
+            &segments[0],
+            lines.continuation_origin_pt - lines.first_origin_pt,
+        ),
+        None => eojeol_wrap,
+    };
+    let mut write_runs = |out: &mut String, runs: &[Run], eojeol_wrap: EojeolWrap| {
         generate_runs_with_metrics_in_context(
             out,
             runs,
@@ -4545,7 +4552,12 @@ fn generate_runs_with_tabs_and_metrics_in_context(
     };
     for (index, segment) in segments.iter().enumerate() {
         let _ = write!(out, "  let tab_segment_{index} = [");
-        write_runs(out, segment)?;
+        let segment_wrap: EojeolWrap = if index == 0 {
+            first_segment_wrap
+        } else {
+            eojeol_wrap
+        };
+        write_runs(out, segment, segment_wrap)?;
         out.push_str("]\n");
 
         if index == 0 {
@@ -4564,13 +4576,13 @@ fn generate_runs_with_tabs_and_metrics_in_context(
             Some((continuation_origin_pt, end_pt)) => {
                 let _ = write!(out, "  let tab_strut_{index} = [");
                 if let Some(strut) = struts.get(index - 1) {
-                    write_runs(out, std::slice::from_ref(strut))?;
+                    write_runs(out, std::slice::from_ref(strut), eojeol_wrap)?;
                 }
                 out.push_str("]\n");
                 let lead: Vec<Run> = tab_segment_lead_runs(segment);
                 if !lead.is_empty() {
                     let _ = write!(out, "  let tab_lead_{index} = [");
-                    write_runs(out, &lead)?;
+                    write_runs(out, &lead, eojeol_wrap)?;
                     out.push_str("]\n");
                 }
                 Some(TabLineWrap {
@@ -4585,7 +4597,7 @@ fn generate_runs_with_tabs_and_metrics_in_context(
         let mut leaders: Vec<(TabLeader, String)> = Vec::new();
         for (leader, run) in tab_leader_runs(tab_stops, tab_styles.get(index - 1).copied()) {
             let mut markup = String::new();
-            write_runs(&mut markup, std::slice::from_ref(&run))?;
+            write_runs(&mut markup, std::slice::from_ref(&run), eojeol_wrap)?;
             leaders.push((leader, markup));
         }
         write_tab_segment_bindings(
@@ -5192,6 +5204,31 @@ impl EojeolWrap {
     fn without_eojeol_frames_if(self, condition: bool) -> Self {
         if condition { Self::Syllable } else { self }
     }
+
+    /// The rule for `runs` at the start of a first line that a hanging indent makes
+    /// `hanging_pt` longer than the others. They have that room if they all fit in it,
+    /// as a list label does; longer text goes on to the shorter lines.
+    fn for_start_of_first_line(self, runs: &[Run], hanging_pt: f64) -> Self {
+        let Self::Eojeol {
+            line_box_em,
+            measure_pt: Some(measure_pt),
+        } = self
+        else {
+            return self;
+        };
+        if hanging_pt <= 0.0 {
+            return self;
+        }
+        let first_line_pt: f64 = measure_pt + hanging_pt;
+        let advance_pt: Option<f64> = runs.iter().map(run_advance_with_typst_fallback_pt).sum();
+        if !advance_pt.is_some_and(|advance| advance <= first_line_pt) {
+            return self;
+        }
+        Self::Eojeol {
+            line_box_em,
+            measure_pt: Some(first_line_pt),
+        }
+    }
 }
 
 /// The longest token still framed when its width cannot be measured, in
@@ -5243,6 +5280,7 @@ pub(super) fn paragraph_eojeol_wrap(
     // A hanging first line (`indent_first_line < 0`) is wider than the rest,
     // so the continuation lines — the ones a frame can be pushed onto — are
     // the binding measure and the negative first-line indent is ignored.
+    // [`EojeolWrap::for_start_of_first_line`] adds it for a label before a tab.
     let measure_pt: Option<f64> = container_measure_pt
         .map(|measure| {
             measure - style.indent_left.unwrap_or(0.0) - style.indent_right.unwrap_or(0.0)
@@ -5452,36 +5490,10 @@ fn split_overlong_latin_token(
         return None;
     }
 
-    // Measure the face Typst will actually paint, not merely the family the
-    // DOCX declared. A present face may lack this script or weight, in which
-    // case Typst walks the emitted fallback list per glyph (issue #1239).
     let mut measured_pieces: Vec<(&EojeolPiece, Vec<(char, f64)>)> = Vec::new();
     let mut token_advance_pt: f64 = 0.0;
     for piece in token {
-        if piece.run.text.is_empty() {
-            measured_pieces.push((piece, Vec::new()));
-            continue;
-        }
-        let declared_family = piece.run.style.font_family.as_deref()?;
-        let family_chain = font_subst::family_chain_for_text(
-            declared_family,
-            piece.run.style.east_asian_font_family.as_deref(),
-            &piece.run.text,
-        );
-        let font_size_pt = piece.run.style.font_size?;
-        let is_bold = effective_font_weight(&piece.run.style)
-            .is_some_and(|weight| weight != "regular" && weight != "light");
-        let glyphs: Vec<(char, f64)> = piece
-            .run
-            .text
-            .chars()
-            .zip(crate::render::pdf::glyph_advances_em_with_typst_fallback(
-                &family_chain,
-                is_bold,
-                &piece.run.text,
-            )?)
-            .map(|(character, advance_em)| (character, advance_em * font_size_pt))
-            .collect();
+        let glyphs: Vec<(char, f64)> = glyph_advances_with_typst_fallback_pt(&piece.run)?;
         token_advance_pt += glyphs.iter().map(|(_, advance_pt)| advance_pt).sum::<f64>();
         measured_pieces.push((piece, glyphs));
     }
@@ -5520,6 +5532,42 @@ fn split_overlong_latin_token(
     }
 
     (chunks.len() > 1).then_some(chunks)
+}
+
+/// The characters of a run with their advances in points; `None` if a face is unknown.
+///
+/// Measures the face Typst will actually paint, not merely the family the DOCX
+/// declared. A present face may lack this script or weight, in which case Typst
+/// walks the emitted fallback list per glyph (issue #1239).
+fn glyph_advances_with_typst_fallback_pt(run: &Run) -> Option<Vec<(char, f64)>> {
+    if run.text.is_empty() {
+        return Some(Vec::new());
+    }
+    let family_chain = font_subst::family_chain_for_text(
+        run.style.font_family.as_deref()?,
+        run.style.east_asian_font_family.as_deref(),
+        &run.text,
+    );
+    let font_size_pt: f64 = run.style.font_size?;
+    let is_bold: bool = effective_font_weight(&run.style)
+        .is_some_and(|weight| weight != "regular" && weight != "light");
+    let advances_em: Vec<f64> = crate::render::pdf::glyph_advances_em_with_typst_fallback(
+        &family_chain,
+        is_bold,
+        &run.text,
+    )?;
+    Some(
+        run.text
+            .chars()
+            .zip(advances_em)
+            .map(|(character, advance_em)| (character, advance_em * font_size_pt))
+            .collect(),
+    )
+}
+
+fn run_advance_with_typst_fallback_pt(run: &Run) -> Option<f64> {
+    let glyphs = glyph_advances_with_typst_fallback_pt(run)?;
+    Some(glyphs.iter().map(|(_, advance_pt)| advance_pt).sum())
 }
 
 fn push_overlong_character(chunk: &mut Vec<EojeolPiece>, source: &EojeolPiece, character: char) {

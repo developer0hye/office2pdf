@@ -25,15 +25,23 @@ pub(super) struct StyleSuppliedIndents {
     pub(super) first_line: bool,
 }
 
+/// The start of a level with a `w:startOverride`.
+#[derive(Debug, Clone, Copy)]
+struct StartOverride {
+    start: u32,
+    /// Whether the `w:numId` also has a definition of its own for the level, whose
+    /// `w:start` Word takes then. It does not restart the level by itself.
+    has_own_level: bool,
+}
+
 #[derive(Debug, Clone)]
 struct ResolvedListLevel {
     style: ListLevelStyle,
     paragraph_style: ParagraphStyle,
     /// The start of the abstract definition.
     start: u32,
-    /// The start that the `w:numId` states instead, by a `w:startOverride` or a level of
-    /// its own.
-    start_override: Option<u32>,
+    /// The start that the `w:numId` states instead.
+    start_override: Option<StartOverride>,
     restart_trigger: Option<u32>,
     /// Raw Word `lvlText` (e.g. "제%1조") for inline-numbered paragraphs.
     level_text: String,
@@ -54,7 +62,7 @@ struct RawListLevel {
     level_text: String,
     paragraph_style: ParagraphStyle,
     marker_style: Option<TextStyle>,
-    start_override: Option<u32>,
+    start_override: Option<StartOverride>,
     uses_legal_numbering: bool,
     restart_trigger: Option<u32>,
 }
@@ -368,12 +376,13 @@ fn resolve_numbering(
 
     for override_level in &num.level_overrides {
         let level_index = override_level.level as u32;
+        let mut own_start: Option<u32> = None;
         if let Some(level) = &override_level.override_level {
             let abstract_level = raw_levels.get(&level_index);
             let abstract_restart_trigger = abstract_level.and_then(|level| level.restart_trigger);
             let abstract_start = abstract_level.map(|level| level.start);
             let mut raw_level = extract_raw_level(level, style_map, theme_fonts);
-            raw_level.start_override = Some(raw_level.start);
+            own_start = Some(raw_level.start);
             raw_level.start = abstract_start.unwrap_or(raw_level.start);
             // Word ignores lvlRestart in complete level overrides (MS-OI29500
             // 2.1.282); the abstract policy remains in force.
@@ -381,19 +390,23 @@ fn resolve_numbering(
             raw_levels.insert(level_index, raw_level);
         }
         if let Some(start) = override_level.override_start {
+            let start_override = StartOverride {
+                start: own_start.unwrap_or(start as u32),
+                has_own_level: own_start.is_some(),
+            };
             raw_levels
                 .entry(level_index)
-                .and_modify(|level| level.start_override = Some(start as u32))
                 .or_insert_with(|| RawListLevel {
                     start: start as u32,
                     number_format: "decimal".to_string(),
                     level_text: format!("%{}.", level_index + 1),
                     paragraph_style: ParagraphStyle::default(),
                     marker_style: None,
-                    start_override: Some(start as u32),
+                    start_override: None,
                     uses_legal_numbering: false,
                     restart_trigger: None,
-                });
+                })
+                .start_override = Some(start_override);
         }
     }
 
@@ -593,7 +606,7 @@ fn initialize_implicit_numbering_ancestors(
             let start: u32 = level
                 .start_override
                 .filter(|_| !opens_list)
-                .unwrap_or(level.start);
+                .map_or(level.start, |start_override| start_override.start);
             tracing::trace!(
                 used_level,
                 ancestor_level,
@@ -725,17 +738,20 @@ impl StoryCounters {
         let previous: Option<NumberingCounter> = counters.get(&info.level).copied();
         // Word starts a level again at its override once, at the first item of the
         // `w:numId` there. That item takes the override's second number if the series
-        // opened with a descendant of the same `w:numId` and has no other list (measured
-        // in Word for Mac 16.118).
-        let restart: Option<u32> = level.start_override.filter(|_| is_first_use).map(|start| {
+        // opened with a descendant of the same `w:numId` and has no other list, unless
+        // the `w:numId` defines the level itself (measured in Word for Mac 16.118).
+        let first_use: Option<StartOverride> = level.start_override.filter(|_| is_first_use);
+        let restart: Option<u32> = first_use.map(|start_override| {
             let takes_second: bool = is_only_list
+                && !start_override.has_own_level
                 && previous.is_some_and(|counter| counter.is_implicit && counter.opens_series);
-            start.saturating_add(u32::from(takes_second))
+            start_override.start.saturating_add(u32::from(takes_second))
         });
-        let value: u32 = restart.unwrap_or_else(|| {
-            previous.map_or(level.start_override.unwrap_or(level.start), |counter| {
-                counter.value.saturating_add(1)
-            })
+        let value: u32 = restart.unwrap_or_else(|| match previous {
+            Some(counter) => counter.value.saturating_add(1),
+            None => level
+                .start_override
+                .map_or(level.start, |start_override| start_override.start),
         });
         counters.insert(
             info.level,

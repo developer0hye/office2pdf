@@ -14,6 +14,10 @@ const LEGAL: usize = 3;
 const LEGAL_AGAIN: usize = 4;
 /// The same with its first level started at 5.
 const LEGAL_FROM_FIVE: usize = 5;
+/// [`LEGAL`] with a first level of its own, whose `w:start` is 4.
+const LEGAL_REDEFINED: usize = 6;
+/// The same with a `w:startOverride` of 5 besides.
+const LEGAL_REDEFINED_FROM_FIVE: usize = 7;
 
 fn level(index: usize, format: &str, text: &str, left: usize, run_properties: &str) -> String {
     format!(
@@ -22,7 +26,7 @@ fn level(index: usize, format: &str, text: &str, left: usize, run_properties: &s
 }
 
 /// A document of `body`, in Libertinus Serif at 10pt, with the lists [`DECIMAL`],
-/// [`BULLET`], [`LEGAL`], [`LEGAL_AGAIN`] and [`LEGAL_FROM_FIVE`]. `styles` go into `w:styles`.
+/// [`BULLET`] and [`LEGAL`] and the variants of the last. `styles` go into `w:styles`.
 fn document(body: &str, styles: &str) -> Vec<u8> {
     let symbol = r#"<w:rFonts w:ascii="Symbol" w:hAnsi="Symbol"/>"#;
     let mono = r#"<w:rFonts w:ascii="DejaVu Sans Mono" w:hAnsi="DejaVu Sans Mono"/>"#;
@@ -31,6 +35,9 @@ fn document(body: &str, styles: &str) -> Vec<u8> {
         level(0, "bullet", "\u{F0B7}", 720, symbol) + &level(1, "bullet", "o", 1080, mono),
         level(0, "decimal", "%1.", 720, "") + &level(1, "decimal", "%1.%2", 1080, ""),
     ];
+    let start_override = |start: usize| format!(r#"<w:startOverride w:val="{start}"/>"#);
+    let own_level: String = level(0, "decimal", "%1.", 720, "")
+        .replace(r#"<w:start w:val="1"/>"#, r#"<w:start w:val="4"/>"#);
     let numbering: String =
         (1..)
             .zip(&definitions)
@@ -40,9 +47,17 @@ fn document(body: &str, styles: &str) -> Vec<u8> {
             .chain((1..=definitions.len()).map(|id| {
                 format!(r#"<w:num w:numId="{id}"><w:abstractNumId w:val="{id}"/></w:num>"#)
             }))
-            .chain([(LEGAL_AGAIN, 1), (LEGAL_FROM_FIVE, 5)].map(|(id, start)| {
-                format!(r#"<w:num w:numId="{id}"><w:abstractNumId w:val="{LEGAL}"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="{start}"/></w:lvlOverride></w:num>"#)
-            }))
+            .chain(
+                [
+                    (LEGAL_AGAIN, start_override(1)),
+                    (LEGAL_FROM_FIVE, start_override(5)),
+                    (LEGAL_REDEFINED, own_level.clone()),
+                    (LEGAL_REDEFINED_FROM_FIVE, start_override(5) + &own_level),
+                ]
+                .map(|(id, content)| {
+                    format!(r#"<w:num w:numId="{id}"><w:abstractNumId w:val="{LEGAL}"/><w:lvlOverride w:ilvl="0">{content}</w:lvlOverride></w:num>"#)
+                }),
+            )
             .collect();
     let defaults = r#"<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Libertinus Serif" w:hAnsi="Libertinus Serif"/><w:sz w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults>"#;
     // With a list paragraph, for which the package gets a numbering part to rewrite.
@@ -221,18 +236,20 @@ fn a_start_override_applies_once() {
     );
 }
 
+/// The labels of items of these lists and levels, one below the other in a table.
+fn numbers(items: &[(usize, usize)]) -> Vec<String> {
+    let cells: Vec<String> = items
+        .iter()
+        .map(|&(list, level)| item("x", list, level))
+        .collect();
+    painted_text(&table(&cells))
+}
+
 /// A child without a parent counts one, at the start of the definition when it is its
-/// list's first item. The parent's own item then takes the override's second number if no
-/// other list is in the series, and its first one otherwise.
+/// list's first item. For a list with only a `w:startOverride`, the parent's own item then
+/// takes its second number if no other list is in the series, and its first one otherwise.
 #[test]
 fn a_start_override_follows_an_implicit_parent() {
-    let numbers = |items: &[(usize, usize)]| {
-        let cells: Vec<String> = items
-            .iter()
-            .map(|&(list, level)| item("x", list, level))
-            .collect();
-        painted_text(&table(&cells))
-    };
     let list = LEGAL_FROM_FIVE;
     assert_eq!(
         numbers(&[(list, 1), (list, 1), (list, 0), (list, 1), (list, 0)]),
@@ -245,6 +262,57 @@ fn a_start_override_follows_an_implicit_parent() {
     assert_eq!(
         numbers(&[(list, 1), (LEGAL, 1), (list, 1), (list, 0), (list, 0)]),
         ["1.1 x", "1.2 x", "1.3 x", "5. x", "6. x"]
+    );
+}
+
+/// A list's own definition of a level starts it again only with a `w:startOverride`,
+/// at its own `w:start`.
+#[test]
+fn a_level_of_its_own_does_not_start_again() {
+    let list = LEGAL_REDEFINED;
+    assert_eq!(numbers(&[(LEGAL, 0), (list, 0)]), ["1. x", "2. x"]);
+    let list = LEGAL_REDEFINED_FROM_FIVE;
+    assert_eq!(
+        numbers(&[(LEGAL, 0), (list, 0), (LEGAL, 0), (list, 0)]),
+        ["1. x", "4. x", "5. x", "6. x"]
+    );
+    assert_eq!(numbers(&[(list, 1), (list, 0)]), ["1.1 x", "4. x"]);
+}
+
+/// A body list starts again in the same places.
+#[test]
+fn a_start_override_applies_to_a_list_in_the_text() {
+    let list = |list: usize| item("x", list, 0);
+    let body: String = [LEGAL, LEGAL, LEGAL_AGAIN, LEGAL_AGAIN, LEGAL, LEGAL_AGAIN]
+        .map(list)
+        .concat();
+    assert_eq!(
+        painted_text(&body),
+        ["1. x", "2. x", "1. x", "2. x", "3. x", "4. x"]
+    );
+}
+
+/// A label hangs in the first line, where it has more room than the text of the cell.
+/// Text before a tab that does not end on that line has no more than the other lines.
+#[test]
+fn a_label_wider_than_the_text_of_its_cell_stays_whole() {
+    // Word breaks by words in a document with a default paragraph style (issue #732).
+    let default_style = r#"<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>"#;
+    let texts = |cell: String| -> Vec<Vec<String>> {
+        let narrow = table(&[cell]).replace("6000", "1240");
+        painted_lines(&document(&narrow, default_style))
+            .into_iter()
+            .map(|line| line.into_iter().map(|run| run.text).collect())
+            .collect()
+    };
+    assert_eq!(texts(item("x", LEGAL, 1)), [["1.1", "x"]]);
+
+    let indent = r#"<w:ind w:left="1080" w:hanging="360"/>"#;
+    let long = paragraph("on abcd|x", indent).replace('|', "</w:t><w:tab/><w:t>");
+    let lines = texts(long);
+    assert!(
+        lines.iter().flatten().all(|text| !text.contains("abcd")),
+        "{lines:?}"
     );
 }
 
