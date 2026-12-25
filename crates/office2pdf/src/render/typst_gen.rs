@@ -7138,7 +7138,8 @@ fn generate_blocks_with_layout_space_before(
             && let Some((group_start, group_end)) = paragraph_border_group_bounds(blocks, index)
             && group_start == index
             && let Some(style) = paragraph_border_style(&blocks[index])
-            && write_joined_paragraph_border_frame_open(out, style)
+            && let Some(last_style) = paragraph_border_style(&blocks[group_end - 1])
+            && write_joined_paragraph_border_frame_open(out, style, last_style.space_after)
         {
             shared_border_frame_end = Some(group_end);
         }
