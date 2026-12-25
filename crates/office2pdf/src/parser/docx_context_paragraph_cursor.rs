@@ -16,8 +16,8 @@
 //!
 //! One walk and one cursor serve every one of those properties so they cannot
 //! count the document differently again. `w:contextualSpacing` also needs the
-//! flows a table opens, so it keeps its own walk and shares the skip set and
-//! cursor.
+//! edges of table cells and rows, so it keeps its own walk and shares the skip
+//! set and cursor.
 
 use std::cell::Cell;
 

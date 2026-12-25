@@ -251,7 +251,7 @@ fn kept_before_is_offset_by_the_after_dropped_above_it() {
 
 #[test]
 fn table_cell_paragraphs_drop_the_gaps_between_each_other() {
-    // Probe c22: a cell is a flow of its own, like the body.
+    // Probe c22: the paragraphs of one cell are neighbours, like those of the body.
     let body: String = format!(
         r#"<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="5000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="5000" w:type="dxa"/></w:tcPr>{}{}</w:tc></w:tr></w:tbl>"#,
         paragraph(Some("ListParagraph"), "", "Cell item one"),
