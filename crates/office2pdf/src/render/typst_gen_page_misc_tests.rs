@@ -4305,6 +4305,7 @@ fn test_section_page_numbering_updates_the_counter_and_its_numerals() {
     flow.page_numbering = Some(crate::ir::PageNumbering {
         start: Some(1),
         format: crate::ir::PageNumberFormat::LowerRoman,
+        first_page_parity: None,
     });
 
     let output = generate_typst(&make_doc(vec![Page::Flow(flow)])).unwrap();
@@ -4473,6 +4474,7 @@ fn test_contents_entries_number_in_the_target_sections_format() {
         page_numbering: Some(PageNumbering {
             start: Some(1),
             format: PageNumberFormat::LowerRoman,
+            first_page_parity: None,
         }),
     });
     let body = Page::Flow(FlowPage {
@@ -4505,6 +4507,7 @@ fn test_contents_entries_number_in_the_target_sections_format() {
         page_numbering: Some(PageNumbering {
             start: Some(1),
             format: PageNumberFormat::Decimal,
+            first_page_parity: None,
         }),
     });
 
@@ -4576,6 +4579,7 @@ fn test_caption_list_numbers_in_the_target_sections_format() {
         page_numbering: Some(PageNumbering {
             start: Some(1),
             format: PageNumberFormat::LowerRoman,
+            first_page_parity: None,
         }),
     });
 

@@ -1,0 +1,71 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 72.48,
+        "y": 36.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.14pt of Word's vertically and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p3-aa01491c7b5e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 80.64,
+        "y": 38.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.14pt of Word's vertically and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p3-f51b9d0c4446",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 96.96,
+        "y": 38.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.14pt of Word's vertically and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p3-45cc554eab1a",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 3,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 3,
+    "duplicate": 0,
+    "total": 3,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

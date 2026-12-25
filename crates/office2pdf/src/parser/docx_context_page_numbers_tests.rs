@@ -17,21 +17,24 @@ fn scans_one_entry_per_section_in_document_order() {
         numbering[0],
         Some(PageNumbering {
             start: Some(1),
-            format: PageNumberFormat::LowerRoman
+            format: PageNumberFormat::LowerRoman,
+            first_page_parity: None,
         })
     );
     assert_eq!(
         numbering[1],
         Some(PageNumbering {
             start: Some(1),
-            format: PageNumberFormat::Decimal
+            format: PageNumberFormat::Decimal,
+            first_page_parity: None,
         })
     );
     assert_eq!(
         numbering[2],
         Some(PageNumbering {
             start: None,
-            format: PageNumberFormat::Decimal
+            format: PageNumberFormat::Decimal,
+            first_page_parity: None,
         }),
         "a bare w:pgNumType continues the counter in decimal"
     );

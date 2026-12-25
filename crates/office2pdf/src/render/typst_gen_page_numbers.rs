@@ -1,10 +1,11 @@
 //! The page number and page count fields of headers, footers and page layers,
-//! and the restarts of `w:pgNumType w:start` they follow.
+//! the restarts of `w:pgNumType w:start` they follow, and the breaks to an odd
+//! or even number with the empty pages they leave.
 
 use std::fmt::Write;
 
 use super::format_f64;
-use crate::ir::{Document, Page, PageNumberFormat};
+use crate::ir::{Document, FlowPage, Page, PageNumberFormat, PageParity, PageSize};
 
 /// The label of the `#metadata` that records where a section restarts its page
 /// numbers: a pair of its first number and, for a continuous section, the
@@ -94,21 +95,124 @@ pub(super) fn write_page_number_helper(out: &mut String) {
     );
 }
 
+/// How the parity of the page numbers relates to that of the pages' places in
+/// the document, which is all Typst can break a page to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum NumberPhase {
+    /// The 1st, 3rd, 5th… page of the document has a number of this parity.
+    OddPlaces(PageParity),
+    /// A restart took the next page as it was, so only the layout tells.
+    Measured,
+}
+
+impl NumberPhase {
+    pub(super) const fn new() -> Self {
+        Self::OddPlaces(PageParity::Odd)
+    }
+
+    /// The phase after `page` restarted the numbers at `start`.
+    pub(super) fn after_restart(self, page: &FlowPage, start: u32, opens_document: bool) -> Self {
+        if opens_document {
+            Self::OddPlaces(PageParity::of(start))
+        } else if page.even_pages.is_some() {
+            // Such a document keeps even and odd numbers alternating.
+            self
+        } else {
+            Self::Measured
+        }
+    }
+}
+
+/// Break to a page whose number has the parity `wanted`, over an empty page of
+/// the size of the next section where that takes one (issue #2916).
+///
+/// `pagebreak(to:)` settles the empty page while it lays out the pages, so a
+/// book of many `oddPage` chapters needs no more iterations than any other. After
+/// a [`NumberPhase::Measured`] restart the break reads the layout, so each one
+/// that follows a further restart can take another iteration.
+pub(super) fn write_break_to_parity(
+    out: &mut String,
+    size: &PageSize,
+    wanted: PageParity,
+    phase: NumberPhase,
+) {
+    let place = |parity: PageParity| match parity {
+        PageParity::Even => "\"even\"",
+        PageParity::Odd => "\"odd\"",
+    };
+    let _ = writeln!(
+        out,
+        "#set page(width: {}pt, height: {}pt, header: none, footer: none, \
+         background: none, foreground: none)",
+        format_f64(size.width),
+        format_f64(size.height),
+    );
+    match phase {
+        NumberPhase::OddPlaces(odd_places) => {
+            let to: PageParity = if odd_places == PageParity::Odd {
+                wanted
+            } else {
+                wanted.opposite()
+            };
+            let _ = writeln!(out, "#pagebreak(weak: true, to: {})", place(to));
+        }
+        NumberPhase::Measured => {
+            let _ = writeln!(
+                out,
+                "#context pagebreak(weak: true, to: \
+                 if calc.even(counter(page).get().first() - here().page()) {{ {} }} \
+                 else {{ {} }})",
+                place(wanted),
+                place(wanted.opposite()),
+            );
+        }
+    }
+}
+
 /// Restart the page numbers at `number`. `continuous_top_pt` is the top of the
 /// body where the section can start in the middle of a page.
+///
+/// The page after such a start has the next number. `alternating` is the phase
+/// of a document that tells even pages from odd ones: there the page after it
+/// takes `number` itself where the next one would break the alternation.
+///
+/// TODO(#2923): where a continuous section in such a document opens a page and
+/// its number does not fit there, Word leaves an empty page first. Only the
+/// layout knows that it opens one, and the empty page would move it.
 pub(super) fn write_page_number_restart(
     out: &mut String,
     number: u32,
     continuous_top_pt: Option<f64>,
+    alternating: Option<NumberPhase>,
 ) {
-    let top: String = continuous_top_pt.map_or_else(
-        || "none".to_string(),
-        |top_pt| format!("{}pt", format_f64(top_pt + 0.01)),
-    );
+    let top: Option<String> =
+        continuous_top_pt.map(|top_pt| format!("{}pt", format_f64(top_pt + 0.01)));
     // The record stands before the update, so that the counter at its place
     // still has the number the page had.
-    let _ = writeln!(out, "#metadata(({number}, {top})) <{RESTART_LABEL}>");
-    let _ = writeln!(out, "#counter(page).update({number})");
+    let _ = writeln!(
+        out,
+        "#metadata(({number}, {})) <{RESTART_LABEL}>",
+        top.as_deref().unwrap_or("none")
+    );
+    match (top, alternating) {
+        (Some(top), Some(NumberPhase::OddPlaces(odd_places))) => {
+            let fits: &str = if PageParity::of(number) == odd_places {
+                "calc.odd"
+            } else {
+                "calc.even"
+            };
+            let _ = writeln!(
+                out,
+                "#context counter(page).update(\
+                 if here().position().y <= {top} or {fits}(here().page()) \
+                 {{ {number} }} else {{ {} }})",
+                number.saturating_sub(1),
+            );
+        }
+        _ => {
+            let _ = writeln!(out, "#counter(page).update({number})");
+        }
+    }
 }
 
 /// Mark the end of the document for [`PageFields::count_markup`].
