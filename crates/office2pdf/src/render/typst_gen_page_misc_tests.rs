@@ -5641,30 +5641,42 @@ fn exact_header_lines_advance_by_their_stated_heights() {
     }
 }
 
-/// An at-least header line shorter than its face keeps the face's line.
+/// An at-least header line keeps its face's line unless the floor is higher.
 ///
 /// `w:lineRule="atLeast"` states a minimum, so a 12pt floor under Arial's
 /// 13.8pt line changes nothing: the baseline stays one line ascent down, where
 /// the exact rule would put it at 9.6pt, whether or not an exact line elsewhere
-/// draws the story as line boxes.
+/// draws the story as line boxes. A higher floor adds the difference above the
+/// baseline, so the next line moves down by it once (issue #2285).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn an_at_least_header_line_below_its_face_keeps_the_natural_seat() {
+fn an_at_least_header_line_grows_above_its_baseline() {
     let ascent_pt: f64 = 12.0 * arial_header_line_ascent_em();
-    let at_least = |text: &str| {
+    let natural_line_pt: f64 = 12.0 * crate::render::pdf::font_line_metrics_em("Arial").unwrap().2;
+    let at_least = |text: &str, floor_pt: f64| {
         let mut paragraph = header_text_paragraph(text, arial(12.0));
-        paragraph.style.line_spacing = Some(crate::ir::LineSpacing::AtLeast(12.0));
+        paragraph.style.line_spacing = Some(crate::ir::LineSpacing::AtLeast(floor_pt));
         paragraph
     };
     for (label, paragraphs, expected_pt) in [
-        ("alone", vec![at_least("Floor")], 6.0 + ascent_pt),
+        ("alone", vec![at_least("Floor", 12.0)], 6.0 + ascent_pt),
         (
             "under an exact line",
             vec![
                 exact_header_paragraph("Exact", arial(12.0), 30.0),
-                at_least("Floor"),
+                at_least("Floor", 12.0),
             ],
             36.0 + ascent_pt,
+        ),
+        (
+            "under a floor of 24pt",
+            vec![at_least("Floor", 24.0)],
+            6.0 + 24.0 - natural_line_pt + ascent_pt,
+        ),
+        (
+            "in the line after a floor of 24pt",
+            vec![at_least("Upper", 24.0), at_least("Floor", 12.0)],
+            30.0 + ascent_pt,
         ),
     ] {
         let doc = doc_with_header(Some(6.0), 36.0, paragraphs);
@@ -5673,8 +5685,7 @@ fn an_at_least_header_line_below_its_face_keeps_the_natural_seat() {
             .expect("the at-least line is placed");
         assert!(
             (baseline_pt - expected_pt).abs() < 0.05,
-            "{label}: the 12pt at-least line must keep Arial's seat at {expected_pt}pt, \
-             got {baseline_pt}pt"
+            "{label}: the at-least line must sit at {expected_pt}pt, got {baseline_pt}pt"
         );
     }
 }

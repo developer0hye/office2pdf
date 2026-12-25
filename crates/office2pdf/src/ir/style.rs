@@ -357,8 +357,8 @@ pub enum LineSpacing {
     /// Exact spacing in points.
     Exact(f64),
     /// A minimum line height in points (`w:lineRule="atLeast"`): a face whose
-    /// natural line is taller keeps it. Rendered as [`LineSpacing::Exact`]
-    /// except where Word's exact-line seat would misplace it.
+    /// natural line is taller keeps it, and a lower line gets the difference
+    /// above its baseline.
     AtLeast(f64),
 }
 

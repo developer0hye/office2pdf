@@ -416,7 +416,8 @@ fn paragraph_line_height(paragraph: &Paragraph) -> f64 {
 
     match paragraph.style.line_spacing {
         Some(LineSpacing::Proportional(factor)) => font_size * factor.max(0.0),
-        Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) => points.max(0.0),
+        Some(LineSpacing::Exact(points)) => points.max(0.0),
+        Some(LineSpacing::AtLeast(points)) => font_size.max(points),
         None => font_size,
     }
 }
@@ -477,9 +478,9 @@ fn list_boundary_spacing(
 /// `LineBox` is answered by the earlier branch of each caller.
 fn paragraph_uses_full_line_box(paragraph: &Paragraph) -> bool {
     let line_spacing_is_in_the_box: bool = match paragraph.style.line_spacing {
-        None => true,
+        None | Some(LineSpacing::AtLeast(_)) => true,
         Some(LineSpacing::Proportional(factor)) => factor > 0.0,
-        Some(LineSpacing::Exact(_) | LineSpacing::AtLeast(_)) => false,
+        Some(LineSpacing::Exact(_)) => false,
     };
     line_spacing_is_in_the_box && paragraph.style.line_box.is_none()
 }
@@ -859,10 +860,8 @@ fn alignment_matches(left: Option<Alignment>, right: Option<Alignment>) -> bool 
 fn line_spacing_eq(left: LineSpacing, right: LineSpacing) -> bool {
     match (left, right) {
         (LineSpacing::Proportional(l), LineSpacing::Proportional(r)) => f64_approx_eq(l, r),
-        (
-            LineSpacing::Exact(l) | LineSpacing::AtLeast(l),
-            LineSpacing::Exact(r) | LineSpacing::AtLeast(r),
-        ) => f64_approx_eq(l, r),
+        (LineSpacing::Exact(l), LineSpacing::Exact(r)) => f64_approx_eq(l, r),
+        (LineSpacing::AtLeast(l), LineSpacing::AtLeast(r)) => f64_approx_eq(l, r),
         _ => false,
     }
 }
@@ -1536,7 +1535,7 @@ fn fixed_text_list_leading_pt(style: &ParagraphStyle, list: &List) -> f64 {
 }
 
 /// Typst's own `par(leading:)` default, in em.
-const TYPST_DEFAULT_LEADING_EM: f64 = 0.65;
+pub(super) const TYPST_DEFAULT_LEADING_EM: f64 = 0.65;
 
 /// A slide list's PowerPoint line box: the `#set text(top-edge:/bottom-edge:)`
 /// settings that give each item the same line PowerPoint gives a text box's
