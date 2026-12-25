@@ -37,6 +37,10 @@ const fn title_section(stories: &'static [&'static str], page_count: usize) -> S
     }
 }
 
+/// The face of the story lines. A tall story takes room only where its line
+/// height is known, which needs Arial or Liberation Sans on the host.
+const FACE: &str = r#"<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr>"#;
+
 fn story_kind(name: &str) -> &'static str {
     if name.starts_with('H') {
         "header"
@@ -76,11 +80,12 @@ fn document(sections: &[Section], has_even_pages: bool, story_lines: fn(&str) ->
                 r#"<Override PartName="/word/{id}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{kind}+xml"/>"#
             ));
             let tag: &str = if kind == "header" { "hdr" } else { "ftr" };
-            let lines: String = text("+").repeat(story_lines(name) - 1);
+            let lines: String =
+                format!("<w:p><w:r>{FACE}<w:t>+</w:t></w:r></w:p>").repeat(story_lines(name) - 1);
             parts.push((
                 format!("word/{id}.xml"),
                 format!(
-                    "<w:{tag} {NAMESPACES}><w:p><w:r><w:t>{letter}{name}</w:t></w:r>{}</w:p>{lines}</w:{tag}>",
+                    "<w:{tag} {NAMESPACES}><w:p><w:r>{FACE}<w:t>{letter}{name}</w:t></w:r>{}</w:p>{lines}</w:{tag}>",
                     field("PAGE")
                 ),
             ));
