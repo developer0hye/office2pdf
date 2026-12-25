@@ -1,4 +1,5 @@
 use crate::parser::xml_util::OOXML_XML_VERSION;
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::io::Read;
 
@@ -26,13 +27,13 @@ use self::contexts::{
     DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
     NoteContent, NoteContext, PageFieldScan, ParagraphContextualSpacing, ParagraphMarkContext,
     ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan, RunScanContext,
-    SmallCapsContext, TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo,
-    WordWrapContext, WpgDrawingInfo, WrapContext, build_chart_context_from_xml,
-    build_note_context_from_xml, build_wrap_context_from_xml,
-    extract_column_layout_from_section_property, is_note_reference_run, read_zip_text,
-    scan_column_layouts, scan_line_numbering, scan_page_borders, scan_page_numbering,
-    scan_section_alignment, scan_style_paragraph_shading, scan_style_word_wrap, seq_identifier,
-    toc_caption_identifier, toc_heading_depth,
+    ScannedNoteReference, SmallCapsContext, TableHeaderContext, TableStyleContext,
+    VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext,
+    build_chart_context_from_xml, build_note_context_from_xml, build_wrap_context_from_xml,
+    content_length, extract_column_layout_from_section_property, is_note_reference_run,
+    read_zip_text, scan_column_layouts, scan_line_numbering, scan_page_borders,
+    scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
+    scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
 };
 use self::lists::{
     NumberingMap, StyleSuppliedIndents, TaggedElement, build_numbering_map, extract_num_info,
@@ -1296,6 +1297,48 @@ enum RunLayoutPart {
     Content(Box<docx_rs::Run>),
     PageBreak,
     ColumnBreak,
+    Note(ScannedNoteReference),
+}
+
+/// What stands between the note references of a run, and the references.
+enum NotePart<'a> {
+    Content(Box<Cow<'a, docx_rs::Run>>),
+    Note(ScannedNoteReference),
+}
+
+/// Split `run` where it references a note. docx-rs drops the references, so
+/// the run scan tells their places (issue #2136).
+fn split_run_at_note_references<'a>(
+    run: &'a docx_rs::Run,
+    note_references: Option<&[ScannedNoteReference]>,
+) -> Vec<NotePart<'a>> {
+    let mut rest: &[docx_rs::RunChild] = &run.children;
+    let mut position: usize = 0;
+    let mut parts: Vec<NotePart> = Vec::new();
+    let content = |children: &[docx_rs::RunChild]| -> Option<NotePart<'a>> {
+        (!children.is_empty()).then(|| {
+            NotePart::Content(Box::new(Cow::Owned(docx_rs::Run {
+                run_property: run.run_property.clone(),
+                children: children.to_vec(),
+            })))
+        })
+    };
+    for note in note_references.unwrap_or_default() {
+        let mut split_at: usize = 0;
+        while position < note.position && split_at < rest.len() {
+            position += content_length(&rest[split_at]);
+            split_at += 1;
+        }
+        let (before, after) = rest.split_at(split_at);
+        parts.extend(content(before));
+        parts.push(NotePart::Note(*note));
+        rest = after;
+    }
+    if parts.is_empty() {
+        return vec![NotePart::Content(Box::new(Cow::Borrowed(run)))];
+    }
+    parts.extend(content(rest));
+    parts
 }
 
 /// Give each `wp:inline` picture of a content part a part of its own, so a
@@ -1820,23 +1863,61 @@ fn process_hyperlink_runs(
         if let docx_rs::ParagraphChild::Run(run) = hchild {
             let hl_small_caps: bool = ctx.small_caps.next_is_small_caps();
             let scanned: RunScan<'_> = run_scan.next_run(run);
-            let text: String = extract_run_text_marking_clears(
-                run,
-                &mut scanned.line_break_clears.iter().copied(),
-            );
-            if let Some(mut ir_run) = build_text_run(
-                text,
-                &run.run_property,
-                hl_small_caps,
-                resolved_style,
-                style_map,
-                &ctx.theme_fonts,
-                href.clone(),
-            ) {
-                apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
-                runs.push(ir_run);
+            let mut line_break_clears = scanned.line_break_clears.iter().copied();
+            for part in split_run_at_note_references(run, scanned.note_references) {
+                let content: Box<Cow<'_, docx_rs::Run>> = match part {
+                    NotePart::Content(content) => content,
+                    NotePart::Note(note) => {
+                        runs.extend(note_run(run, note, style_map, ctx));
+                        continue;
+                    }
+                };
+                let text: String =
+                    extract_run_text_marking_clears(&content, &mut line_break_clears);
+                if let Some(mut ir_run) = build_text_run(
+                    text,
+                    &run.run_property,
+                    hl_small_caps,
+                    resolved_style,
+                    style_map,
+                    &ctx.theme_fonts,
+                    href.clone(),
+                ) {
+                    apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
+                    runs.push(ir_run);
+                }
             }
         }
+    }
+}
+
+/// The run that prints the note `note` references at its place in `run`, if
+/// there is one to print.
+///
+/// TODO(#2143): a reference whose own mark is text of the run prints that mark
+/// only, because a note always gets a number.
+fn note_run(
+    run: &docx_rs::Run,
+    note: ScannedNoteReference,
+    style_map: &StyleMap,
+    ctx: &DocxConversionContext,
+) -> Option<Run> {
+    let content: NoteContent = ctx.notes.consume(note.reference)?;
+    if note.has_custom_mark && !extract_run_text(run).is_empty() {
+        tracing::debug!("note with its own mark in the run; printing the mark only");
+        return None;
+    }
+    Some(footnote_run(&content, style_map))
+}
+
+/// The run that carries a note's content to the renderer.
+fn footnote_run(content: &NoteContent, style_map: &StyleMap) -> Run {
+    Run {
+        text: String::new(),
+        style: TextStyle::default(),
+        href: None,
+        footnote: Some(resolve_note_runs(content, style_map)),
+        inline_box: None,
     }
 }
 
@@ -1986,22 +2067,19 @@ fn convert_paragraph_blocks(
                 // order.
                 let mut line_break_clears = scanned.line_break_clears.iter().copied();
 
-                // Check for footnote/endnote reference runs
-                if is_note_reference_run(run, &ctx.notes) {
+                if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
                     if let Some(content) = ctx.notes.consume_next() {
-                        runs.push(Run {
-                            text: String::new(),
-                            style: TextStyle::default(),
-                            href: None,
-                            footnote: Some(resolve_note_runs(&content, style_map)),
-                            inline_box: None,
-                        });
+                        runs.push(footnote_run(&content, style_map));
                     }
                     continue;
                 }
 
-                for part in split_run_at_layout_breaks(run)
-                    .into_iter()
+                for part in split_run_at_note_references(run, scanned.note_references)
+                    .iter()
+                    .flat_map(|part| match part {
+                        NotePart::Content(run) => split_run_at_layout_breaks(run),
+                        NotePart::Note(note) => vec![RunLayoutPart::Note(*note)],
+                    })
                     .flat_map(split_content_at_inline_pictures)
                 {
                     match part {
@@ -2072,10 +2150,15 @@ fn convert_paragraph_blocks(
                             out.push(match break_part {
                                 RunLayoutPart::PageBreak => Block::PageBreak,
                                 RunLayoutPart::ColumnBreak => Block::ColumnBreak,
-                                RunLayoutPart::Content(_) => unreachable!(),
+                                RunLayoutPart::Content(_) | RunLayoutPart::Note(_) => {
+                                    unreachable!()
+                                }
                             });
                             emitted_layout_break = true;
                             layout_fragment += 1;
+                        }
+                        RunLayoutPart::Note(note) => {
+                            runs.extend(note_run(run, note, style_map, ctx));
                         }
                         RunLayoutPart::Content(run_segment) => {
                             let media = extract_run_children_media(

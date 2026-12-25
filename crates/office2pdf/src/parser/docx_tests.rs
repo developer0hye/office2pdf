@@ -1592,6 +1592,8 @@ mod layout_rtl_tests;
 mod line_break_tests;
 #[path = "docx_list_label_tests.rs"]
 mod list_label_tests;
+#[path = "docx_note_reference_tests.rs"]
+mod note_reference_tests;
 #[path = "docx_paragraph_cursor_tests.rs"]
 mod paragraph_cursor_tests;
 #[path = "docx_paragraph_tab_tests.rs"]
