@@ -4282,53 +4282,53 @@ fn write_flow_page_setup(
         }
     }
 
-    // `<wp:anchor behindDoc="1">` puts the shape under the page's own content,
-    // which is where a decorative banner belongs — over it, the banner would
-    // hide the body text it sits behind (issue #961).
+    // Word paints a header or footer story, `behindDoc="0"` drawings included,
+    // before the body, so all of it belongs to the background: over the body, a
+    // filled box would hide the text it crosses (issues #961 and #2691).
     for (layer_index, (layer, behind_text)) in [("background", true), ("foreground", false)]
         .into_iter()
         .enumerate()
     {
-        // `<w:titlePg/>` gives page one its own stories, and on this invoice
-        // they are the only ones carrying a banner, so the layers are gated
-        // per page exactly as the flow header and footer are (issue #961).
-        let mut default_markup: String = page_anchored_layer_markup(
-            page.header.as_ref(),
-            page.footer.as_ref(),
-            page,
-            size,
-            behind_text,
-            ctx,
-        )?;
-        // The continuous title-page sections sharing this setup draw their
-        // first stories' artwork on their own first pages (issue #2254).
-        let first_stated: bool = page.first_header.is_some() || page.first_footer.is_some();
+        let mut default_markup = String::new();
         let mut first_branches: Vec<(String, String)> = Vec::new();
-        if first_stated {
-            first_branches.push((
-                own_first_page.clone(),
-                page_anchored_layer_markup(
-                    page.first_header.as_ref().or(page.header.as_ref()),
-                    page.first_footer.as_ref().or(page.footer.as_ref()),
-                    page,
-                    size,
-                    behind_text,
-                    ctx,
-                )?,
-            ));
-        }
-        for member in &members {
-            first_branches.push((
-                continuous_section_first_page_condition(member.section_index, top_margin_pt),
-                page_anchored_layer_markup(
-                    member.first_header.as_ref().or(member.header.as_ref()),
-                    member.first_footer.as_ref().or(member.footer.as_ref()),
-                    page,
-                    size,
-                    behind_text,
-                    ctx,
-                )?,
-            ));
+        if behind_text {
+            // `<w:titlePg/>` gives page one its own stories, and on this
+            // invoice they are the only ones carrying a banner, so the layer is
+            // gated per page exactly as the flow header and footer are
+            // (issue #961).
+            default_markup = page_anchored_layer_markup(
+                page.header.as_ref(),
+                page.footer.as_ref(),
+                page,
+                size,
+                ctx,
+            )?;
+            // The continuous title-page sections sharing this setup draw their
+            // first stories' artwork on their own first pages (issue #2254).
+            if page.first_header.is_some() || page.first_footer.is_some() {
+                first_branches.push((
+                    own_first_page.clone(),
+                    page_anchored_layer_markup(
+                        page.first_header.as_ref().or(page.header.as_ref()),
+                        page.first_footer.as_ref().or(page.footer.as_ref()),
+                        page,
+                        size,
+                        ctx,
+                    )?,
+                ));
+            }
+            for member in &members {
+                first_branches.push((
+                    continuous_section_first_page_condition(member.section_index, top_margin_pt),
+                    page_anchored_layer_markup(
+                        member.first_header.as_ref().or(member.header.as_ref()),
+                        member.first_footer.as_ref().or(member.footer.as_ref()),
+                        page,
+                        size,
+                        ctx,
+                    )?,
+                ));
+            }
         }
         let border_markup =
             page_border_layer_markup(page, size, behind_text, ctx.flow_section_index);
@@ -4451,8 +4451,9 @@ fn hf_paragraph_has_flow_content(paragraph: &crate::ir::HeaderFooterParagraph) -
             .is_none_or(|frame| !is_page_anchored_frame(frame))
 }
 
-/// One page layer's markup: the page-anchored elements both stories put on it,
-/// plus their framed paragraphs below the body in the background.
+/// The page background's markup for both stories: their page-anchored elements,
+/// `behindDoc="1"` ones first, then their framed paragraphs, which include the
+/// text of those elements' boxes.
 ///
 /// Empty when neither story draws anything there, which is the caller's signal
 /// to leave the layer off the `#set page` entirely.
@@ -4461,32 +4462,31 @@ fn page_anchored_layer_markup(
     footer: Option<&HeaderFooter>,
     page: &FlowPage,
     size: &PageSize,
-    behind_text: bool,
     ctx: &mut GenCtx,
 ) -> Result<String, ConvertError> {
     // The stories' tables carry their page fields as markers in runs
     // (issue #2338).
     with_page_number_format(ctx.page_number_format, || {
         let mut markup = String::new();
-        for (hf, is_footer) in [(header, false), (footer, true)] {
-            let Some(hf) = hf else {
-                continue;
-            };
-            generate_page_anchored_hf_elements(
-                &mut markup,
-                hf,
-                page,
-                size,
-                behind_text,
-                is_footer,
-                ctx,
-            )?;
-            // Word paints the main story after header/footer framed paragraphs, so
-            // body drawings can cover those frames. Typst's page background is the
-            // layer that preserves that cross-story order (issue #1408).
-            if behind_text {
-                generate_page_anchored_hf_frames(&mut markup, hf, size, page.margins.right, ctx);
+        let stories: Vec<(&HeaderFooter, bool)> = [(header, false), (footer, true)]
+            .into_iter()
+            .filter_map(|(story, is_footer)| Some((story?, is_footer)))
+            .collect();
+        for behind_text in [true, false] {
+            for (hf, is_footer) in &stories {
+                generate_page_anchored_hf_elements(
+                    &mut markup,
+                    hf,
+                    page,
+                    size,
+                    behind_text,
+                    *is_footer,
+                    ctx,
+                )?;
             }
+        }
+        for (hf, _) in &stories {
+            generate_page_anchored_hf_frames(&mut markup, hf, size, page.margins.right, ctx);
         }
         Ok(markup)
     })
