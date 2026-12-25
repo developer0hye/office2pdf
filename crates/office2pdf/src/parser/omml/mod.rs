@@ -13,7 +13,7 @@ use typst::utils::default_math_class;
 
 use super::xml_util;
 
-use text::{map_equation_array_text, map_math_text, quote_spaces};
+use text::{LetterStyle, map_equation_array_text, map_math_text, quote_spaces};
 
 // Re-export for test access via `use super::*`
 #[cfg(test)]
@@ -55,7 +55,7 @@ fn parse_omml_children(
     reader: &mut Reader<&[u8]>,
     out: &mut String,
     end_tag: &[u8],
-    map_text: fn(&str) -> String,
+    map_text: fn(&str, LetterStyle) -> String,
 ) {
     loop {
         match reader.read_event() {
@@ -64,7 +64,7 @@ fn parse_omml_children(
                 let name = local.as_ref();
                 match name {
                     // Elements that produce multi-char identifiers at the start
-                    // need a separator to prevent concatenation (e.g., n+cos → "ncos")
+                    // need a separator to prevent concatenation (e.g., n + op(...) → "nop(")
                     b"f" => {
                         ensure_math_separator(out);
                         parse_fraction(reader, out);
@@ -719,7 +719,7 @@ fn map_delimiter(chr: &str) -> String {
         "||" | "\u{2225}" => "\u{2016}".to_string(),
         "<" | "\u{2329}" | "\u{3008}" => "\\\u{27E8}".to_string(),
         ">" | "\u{232A}" | "\u{3009}" => "\\\u{27E9}".to_string(),
-        _ => map_math_text(chr),
+        _ => map_math_text(chr, LetterStyle::default()),
     }
 }
 
@@ -731,7 +731,7 @@ fn map_separator(chr: &str) -> String {
         .chars()
         .all(|ch| default_math_class(ch) == default_math_class(','));
     if is_punctuation {
-        map_math_text(chr)
+        map_math_text(chr, LetterStyle::default())
     } else {
         format!("class(\"normal\", mid({}))", map_delimiter(chr))
     }
@@ -758,15 +758,80 @@ fn parse_delimiter_props(reader: &mut Reader<&[u8]>, signs: &mut DelimiterSigns)
     }
 }
 
-fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String, map_text: fn(&str) -> String) {
+/// The parts of `m:rPr` and `w:rPr` that say how the characters of a run are set.
+#[derive(Default)]
+struct RunProperties {
+    alphabet: Option<&'static str>,
+    style: String,
+    is_text: bool,
+    is_word_bold: bool,
+    is_word_italic: bool,
+}
+
+impl RunProperties {
+    /// Read one of the two elements. Neither has a child that the other one has too.
+    fn read(&mut self, reader: &mut Reader<&[u8]>) {
+        loop {
+            match reader.read_event() {
+                Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
+                    b"scr" => {
+                        self.alphabet = match xml_util::get_attr_str(e, b"val").as_deref() {
+                            Some("double-struck") => Some("bb"),
+                            Some("script") => Some("cal"),
+                            Some("fraktur") => Some("frak"),
+                            Some("sans-serif") => Some("sans"),
+                            Some("monospace") => Some("mono"),
+                            _ => None,
+                        };
+                    }
+                    b"sty" => self.style = xml_util::get_attr_str(e, b"val").unwrap_or_default(),
+                    b"nor" => self.is_text = is_switched_on(e),
+                    b"b" => self.is_word_bold = is_switched_on(e),
+                    b"i" => self.is_word_italic = is_switched_on(e),
+                    // It holds the `w:rPr` from before a tracked change.
+                    b"rPrChange" => xml_util::skip_element(reader, b"rPrChange"),
+                    _ => {}
+                },
+                Ok(Event::End(ref e)) if e.local_name().as_ref() == b"rPr" => return,
+                Ok(Event::Eof) | Err(_) => return,
+                _ => {}
+            }
+        }
+    }
+
+    /// Word sets math as `m:sty` says and ordinary text as `w:rPr` does.
+    fn letter_style(&self) -> LetterStyle {
+        if self.is_text {
+            return LetterStyle {
+                alphabet: None,
+                is_upright: !self.is_word_italic,
+                is_bold: self.is_word_bold,
+                is_text: true,
+            };
+        }
+        LetterStyle {
+            alphabet: self.alphabet,
+            is_upright: matches!(self.style.as_str(), "p" | "b"),
+            is_bold: matches!(self.style.as_str(), "b" | "bi"),
+            is_text: false,
+        }
+    }
+}
+
+fn parse_math_run(
+    reader: &mut Reader<&[u8]>,
+    out: &mut String,
+    map_text: fn(&str, LetterStyle) -> String,
+) {
     let mut in_text = false;
     let mut text_buf = String::new();
+    let mut properties = RunProperties::default();
 
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
                 b"t" => in_text = true,
-                b"rPr" => xml_util::skip_element(reader, b"rPr"),
+                b"rPr" => properties.read(reader),
                 _ => {}
             },
             Ok(Event::Text(ref t)) if in_text => {
@@ -790,7 +855,7 @@ fn parse_math_run(reader: &mut Reader<&[u8]>, out: &mut String, map_text: fn(&st
     }
 
     if !text_buf.is_empty() {
-        let mut mapped = map_text(&text_buf);
+        let mut mapped = map_text(&text_buf, properties.letter_style());
         // Every quoted text a run starts with is made of its typed spaces.
         if let Some((spaces, rest)) = mapped
             .strip_prefix('"')
@@ -909,7 +974,12 @@ fn map_nary_operator(chr: &str) -> String {
         {
             chr
         }
-        _ => return format!("class(\"large\", {})", operand(&map_math_text(chr))),
+        _ => {
+            return format!(
+                "class(\"large\", {})",
+                operand(&map_math_text(chr, LetterStyle::default()))
+            );
+        }
     };
     name.to_string()
 }
@@ -934,7 +1004,7 @@ fn parse_function(reader: &mut Reader<&[u8]>, out: &mut String) {
 
     let _ = std::fmt::Write::write_fmt(
         out,
-        format_args!("{} {}", operand(&name), operand(&content)),
+        format_args!("op({}) {}", operand(&name), operand(&content)),
     );
 }
 

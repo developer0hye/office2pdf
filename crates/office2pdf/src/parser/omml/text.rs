@@ -1,23 +1,99 @@
 //! Math text processing for OMML-to-Typst conversion.
 //!
 //! Handles mapping of Unicode characters, splitting multi-letter sequences,
-//! and recognizing known math function names.
+//! and the style of the letters.
 
 use typst::utils::default_math_class;
 
 use super::unicode::unicode_to_typst;
 
-/// Map Unicode characters in math text to Typst math identifiers.
+/// How the run properties say the characters of a run are set.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct LetterStyle {
+    /// `m:scr`: the Typst function of an alphabet other than roman.
+    pub(crate) alphabet: Option<&'static str>,
+    /// From `m:sty`, or from `w:i` and `w:b` for ordinary text. The letters of math are
+    /// in italics unless `m:sty` says otherwise.
+    pub(crate) is_upright: bool,
+    pub(crate) is_bold: bool,
+    /// `m:nor`: the run is ordinary text, not math.
+    pub(crate) is_text: bool,
+}
+
+impl LetterStyle {
+    /// Typst math that sets `letter` in this style: a letter, the Typst name of one, or
+    /// several letters spaced apart. `character` is the letter or one of them.
+    fn letter(&self, letter: &str, character: char) -> String {
+        let mut typst: String = letter.to_string();
+        if self.is_upright {
+            typst = format!("upright({typst})");
+        } else if matches!(character, 'Α'..='Ω' | '∇' | 'ϴ') {
+            // Typst sets small Greek letters in italics by itself, but not these.
+            typst = format!("italic({typst})");
+        }
+        self.weight_and_alphabet(typst)
+    }
+
+    /// Typst math that sets a digit in this style. Digits are always upright.
+    fn digit(&self, digit: char) -> String {
+        self.weight_and_alphabet(digit.to_string())
+    }
+
+    fn weight_and_alphabet(&self, mut typst: String) -> String {
+        if let Some(alphabet) = self.alphabet {
+            typst = format!("{alphabet}({typst})");
+        }
+        if self.is_bold {
+            typst = format!("bold({typst})");
+        }
+        typst
+    }
+
+    /// `text` as ordinary text. The spaces at its ends are quoted apart: Typst drops
+    /// those at the end of a longer text, and the caller looks for those in front.
+    fn text(&self, text: &str) -> String {
+        let inner: &str = text.trim();
+        if inner.is_empty() {
+            return format!("\"{text}\"");
+        }
+        let start: usize = text.len() - text.trim_start().len();
+        let mut typst: String = format!("\"{}\"", inner.replace('\\', r"\\").replace('"', r#"\""#));
+        if !self.is_upright {
+            typst = format!("italic({typst})");
+        }
+        if self.is_bold {
+            typst = format!("bold({typst})");
+        }
+        for (spaces, is_before) in [
+            (&text[..start], true),
+            (&text[start + inner.len()..], false),
+        ] {
+            if !spaces.is_empty() {
+                typst = if is_before {
+                    format!("\"{spaces}\"{typst}")
+                } else {
+                    format!("{typst}\"{spaces}\"")
+                };
+            }
+        }
+        typst
+    }
+}
+
+/// Map Unicode characters in math text to Typst math in the `style` of their run.
 ///
 /// Converts Greek letters and common math symbols to their Typst equivalents.
-/// Splits consecutive ASCII letters into individual variables (Typst treats
-/// multi-letter sequences as single identifiers), but preserves known math
-/// function names like `cos`, `sin`, `log`.
+/// Splits consecutive ASCII letters into individual variables: Typst treats
+/// multi-letter sequences as single identifiers, and Word sets the name of a
+/// function like any letters.
 ///
 /// Typst ignores a plain space in math. Word sets typed spaces on top of the
 /// space around an operator, so they become quoted text (see
 /// [`quote_spaces`] for the exception).
-pub(crate) fn map_math_text(input: &str) -> String {
+pub(crate) fn map_math_text(input: &str, style: LetterStyle) -> String {
+    if style.is_text {
+        return style.text(input);
+    }
     let mut result = String::new();
     let mut word_buf = String::new();
     let mut last_was_name = false;
@@ -32,7 +108,7 @@ pub(crate) fn map_math_text(input: &str) -> String {
         if ch.is_ascii_alphabetic() {
             // Flush non-ASCII buffer first
             if !non_ascii_buf.is_empty() {
-                flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
                 non_ascii_buf.clear();
             }
             word_buf.push(ch);
@@ -43,22 +119,22 @@ pub(crate) fn map_math_text(input: &str) -> String {
         if !word_buf.is_empty() {
             // Flush non-ASCII buffer first
             if !non_ascii_buf.is_empty() {
-                flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
                 non_ascii_buf.clear();
             }
-            flush_math_word(&mut result, &word_buf, &mut last_was_name);
+            flush_math_word(&mut result, &word_buf, style, &mut last_was_name);
             word_buf.clear();
         }
 
         if ch.is_whitespace() {
             if !non_ascii_buf.is_empty() {
-                flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
                 non_ascii_buf.clear();
             }
             spaces.push(if ch.is_ascii() { ' ' } else { ch });
         } else if let Some(name) = unicode_to_typst(ch) {
             if !non_ascii_buf.is_empty() {
-                flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
                 non_ascii_buf.clear();
             }
             if !result.is_empty()
@@ -66,25 +142,40 @@ pub(crate) fn map_math_text(input: &str) -> String {
             {
                 result.push(' ');
             }
-            result.push_str(name);
+            // The signs that Typst takes for letters have a style too.
+            if matches!(ch, 'Α'..='ω' | '∂' | '∇') {
+                result.push_str(&style.letter(name, ch));
+            } else {
+                result.push_str(name);
+            }
             last_was_name = true;
         } else if ch.is_ascii_digit() {
             if !non_ascii_buf.is_empty() {
-                flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
                 non_ascii_buf.clear();
             }
             // Typst reads a digit after a letter as part of one name, `x1`.
             if last_was_name || result.chars().last().is_some_and(char::is_alphabetic) {
                 result.push(' ');
             }
-            result.push(ch);
+            result.push_str(&style.digit(ch));
+            last_was_name = false;
+        } else if matches!(ch, 'ϑ' | 'ϕ' | 'ϖ' | 'ϰ' | 'ϱ' | 'ϵ' | 'ϴ' | 'ı' | 'ȷ') {
+            if !non_ascii_buf.is_empty() {
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
+                non_ascii_buf.clear();
+            }
+            if last_was_name || result.chars().last().is_some_and(char::is_alphanumeric) {
+                result.push(' ');
+            }
+            result.push_str(&style.letter(&ch.to_string(), ch));
             last_was_name = false;
         } else if !ch.is_ascii() && ch.is_alphabetic() {
             // Non-ASCII alphabetic (Cyrillic, CJK, etc.) — accumulate for upright() wrapping
             non_ascii_buf.push(ch);
         } else {
             if !non_ascii_buf.is_empty() {
-                flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+                flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
                 non_ascii_buf.clear();
             }
             if is_typst_syntax(ch) {
@@ -97,10 +188,10 @@ pub(crate) fn map_math_text(input: &str) -> String {
 
     // Flush remaining buffers
     if !word_buf.is_empty() {
-        flush_math_word(&mut result, &word_buf, &mut last_was_name);
+        flush_math_word(&mut result, &word_buf, style, &mut last_was_name);
     }
     if !non_ascii_buf.is_empty() {
-        flush_non_ascii_text(&mut result, &non_ascii_buf, &mut last_was_name);
+        flush_non_ascii_text(&mut result, &non_ascii_buf, style, &mut last_was_name);
     }
     flush_spaces(&mut result, &mut spaces, &mut last_was_name);
 
@@ -110,10 +201,10 @@ pub(crate) fn map_math_text(input: &str) -> String {
 /// [`map_math_text`] for a run directly in an equation of an array, where `&`
 /// marks an alignment point, as in Typst, and `#` the start of the equation's
 /// number. Word prints neither.
-pub(crate) fn map_equation_array_text(input: &str) -> String {
+pub(crate) fn map_equation_array_text(input: &str, style: LetterStyle) -> String {
     input
         .split('&')
-        .map(|part| map_math_text(&part.replace('#', "")))
+        .map(|part| map_math_text(&part.replace('#', ""), style))
         .collect::<Vec<_>>()
         .join("&")
 }
@@ -188,85 +279,42 @@ fn is_typst_syntax(ch: char) -> bool {
     )
 }
 
-/// Flush accumulated non-ASCII alphabetic text as `upright("text")` for Typst math mode.
-fn flush_non_ascii_text(result: &mut String, text: &str, last_was_name: &mut bool) {
+/// Flush accumulated non-ASCII alphabetic text as `upright("text")` for Typst math mode,
+/// in bold where the run is bold.
+fn flush_non_ascii_text(
+    result: &mut String,
+    text: &str,
+    style: LetterStyle,
+    last_was_name: &mut bool,
+) {
     if !result.is_empty()
         && (*last_was_name || result.chars().last().is_some_and(|c| c.is_alphanumeric()))
     {
         result.push(' ');
     }
-    result.push_str("upright(\"");
-    result.push_str(text);
-    result.push_str("\")");
+    let typst: String = format!("upright(\"{text}\")");
+    result.push_str(&if style.is_bold {
+        format!("bold({typst})")
+    } else {
+        typst
+    });
     *last_was_name = true;
 }
 
-/// Flush an accumulated word of ASCII letters to the result.
-///
-/// Known math function names (cos, sin, etc.) are kept intact.
-/// Unknown multi-letter sequences are split into individual characters
-/// with spaces to prevent Typst from treating them as single identifiers.
-fn flush_math_word(result: &mut String, word: &str, last_was_name: &mut bool) {
-    if is_known_math_name(word) {
-        // Known math name — emit as a single identifier
-        if !result.is_empty()
-            && (*last_was_name || result.chars().last().is_some_and(|c| c.is_alphanumeric()))
-        {
-            result.push(' ');
-        }
-        result.push_str(word);
-        *last_was_name = true;
-    } else if word.len() == 1 {
-        // Single letter — emit as-is
-        if *last_was_name {
-            result.push(' ');
-        }
-        result.push_str(word);
-        *last_was_name = false;
-    } else {
-        // Multiple unknown letters — split into individual characters
-        for (i, c) in word.chars().enumerate() {
-            if i > 0 || *last_was_name {
-                result.push(' ');
-            }
-            result.push(c);
-        }
-        *last_was_name = false;
+/// Flush an accumulated word of ASCII letters to the result, each letter for itself.
+fn flush_math_word(result: &mut String, word: &str, style: LetterStyle, last_was_name: &mut bool) {
+    let letters: String = word
+        .chars()
+        .map(|letter| letter.to_string())
+        .collect::<Vec<_>>()
+        .join(" ");
+    let typst: String = style.letter(&letters, 'a');
+    // A function is a name to Typst, which would read a letter before it as part of it.
+    if *last_was_name
+        || (typst != letters && result.chars().last().is_some_and(char::is_alphanumeric))
+    {
+        result.push(' ');
     }
-}
-
-/// Check if a word is a known math function name that should not be split.
-fn is_known_math_name(text: &str) -> bool {
-    matches!(
-        text,
-        "sin"
-            | "cos"
-            | "tan"
-            | "cot"
-            | "sec"
-            | "csc"
-            | "arcsin"
-            | "arccos"
-            | "arctan"
-            | "sinh"
-            | "cosh"
-            | "tanh"
-            | "coth"
-            | "ln"
-            | "log"
-            | "lg"
-            | "exp"
-            | "det"
-            | "dim"
-            | "gcd"
-            | "lcm"
-            | "max"
-            | "min"
-            | "sup"
-            | "inf"
-            | "lim"
-            | "arg"
-            | "deg"
-            | "mod"
-    )
+    result.push_str(&typst);
+    *last_was_name = false;
 }

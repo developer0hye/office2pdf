@@ -1,5 +1,10 @@
 use super::*;
 
+/// The text of a run without properties.
+fn map_math_text(input: &str) -> String {
+    super::map_math_text(input, LetterStyle::default())
+}
+
 #[test]
 fn test_simple_fraction() {
     let xml =
@@ -116,16 +121,16 @@ fn test_map_math_text_ascii_passthrough() {
 
 #[test]
 fn test_map_math_text_uppercase_greek() {
-    assert_eq!(map_math_text("Ω"), "Omega");
-    assert_eq!(map_math_text("Δ"), "Delta");
-    assert_eq!(map_math_text("Σ"), "Sigma");
+    assert_eq!(map_math_text("Ω"), "italic(Omega)");
+    assert_eq!(map_math_text("Δ"), "italic(Delta)");
+    assert_eq!(map_math_text("Σ"), "italic(Sigma)");
 }
 
 #[test]
 fn test_map_math_text_math_symbols() {
     assert_eq!(map_math_text("∞"), "infinity");
     assert_eq!(map_math_text("∂"), "partial");
-    assert_eq!(map_math_text("∇"), "nabla");
+    assert_eq!(map_math_text("∇"), "italic(nabla)");
     assert_eq!(map_math_text("∅"), "emptyset");
 }
 
@@ -168,19 +173,10 @@ fn test_map_math_text_complex_expression() {
 }
 
 #[test]
-fn test_map_math_text_splits_unknown_multi_letter() {
-    // Unknown multi-letter sequences split into individual variables
+fn test_map_math_text_splits_multi_letter() {
+    // Every multi-letter sequence splits into individual variables
     assert_eq!(map_math_text("ka"), "k a");
     assert_eq!(map_math_text("abc"), "a b c");
-}
-
-#[test]
-fn test_map_math_text_preserves_known_function_names() {
-    // Known math function names are preserved intact
-    assert_eq!(map_math_text("cos"), "cos");
-    assert_eq!(map_math_text("sin"), "sin");
-    assert_eq!(map_math_text("log"), "log");
-    assert_eq!(map_math_text("lim"), "lim");
 }
 
 #[test]
@@ -1015,8 +1011,8 @@ fn typed_spaces_of_an_equation_are_set() {
         ("가 나", r#"upright("가")" "upright("나")"#),
         ("a: b", r"a\: b"),
         ("a. b", r#"a\." "b"#),
-        ("sin x", r#"sin" "x"#),
-        ("sin (x)", r#"sin" "\(x\)"#),
+        ("sin x", r#"s i n" "x"#),
+        ("sin (x)", r#"s i n" "\(x\)"#),
     ] {
         assert_eq!(map_math_text(text), typst, "{text}");
     }
@@ -1028,7 +1024,7 @@ fn typed_spaces_of_an_equation_are_set() {
         ("a,", "  b", r#"a\," "b"#),
         ("a, ", "b", r"a\, b"),
         ("a, ", " b", r#"a\," "b"#),
-        ("sin ", " x", r#"sin" "" "x"#),
+        ("sin ", " x", r#"s i n" "" "x"#),
     ] {
         let runs = format!("<m:r><m:t>{first}</m:t></m:r><m:r><m:t>{second}</m:t></m:r>");
         assert_eq!(omml_to_typst(&runs), typst, "{first}|{second}");
@@ -1651,4 +1647,148 @@ fn a_document_keeps_the_types_of_its_fractions() {
         "../../../../tests/fixtures/docx/issue-2861-limits-and-fractions.docx"
     ));
     assert_eq!(text.matches(['/', '\u{2044}']).count(), 3, "{text}");
+}
+
+// --- Issue #2879: the style of the letters ---
+
+/// A run with the given children of `m:rPr`.
+fn styled_run(properties: &str, text: &str) -> String {
+    format!(r#"<m:r><m:rPr>{properties}</m:rPr><m:t xml:space="preserve">{text}</m:t></m:r>"#)
+}
+
+/// The characters an equation is set in. Script letters come with a selector of
+/// their variant, which is left out.
+#[cfg(not(target_arch = "wasm32"))]
+fn styled_characters(omml: &str) -> String {
+    set_runs(omml)
+        .into_iter()
+        .map(|run| run.text)
+        .collect::<String>()
+        .replace(['\u{FE00}', '\u{FE01}'], "")
+}
+
+/// As Word sets them. Bold reaches letters and digits, not signs, and digits are
+/// never in italics.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_letters_of_a_run_have_the_style_it_names() {
+    let sty = |style: &str| format!(r#"<m:sty m:val="{style}"/>"#);
+    let scr = |alphabet: &str| format!(r#"<m:scr m:val="{alphabet}"/>"#);
+    for (properties, text, expected) in [
+        (String::new(), "Ax1", "𝐴𝑥1"),
+        (sty("i"), "Ax1", "𝐴𝑥1"),
+        (sty("p"), "Ax1", "Ax1"),
+        (sty("b"), "Ax1", "𝐀𝐱𝟏"),
+        (sty("bi"), "Ax1", "𝑨𝒙𝟏"),
+        (scr("roman"), "Ax1", "𝐴𝑥1"),
+        (scr("double-struck"), "Rb1", "ℝ𝕓𝟙"),
+        (scr("double-struck") + &sty("p"), "Rb1", "ℝ𝕓𝟙"),
+        (scr("script"), "LA", "ℒ𝒜"),
+        (scr("script") + &sty("b"), "LA", "𝓛𝓐"),
+        (scr("fraktur"), "gA", "𝔤𝔄"),
+        (scr("sans-serif"), "Ax1", "𝘈𝘹𝟣"),
+        (scr("sans-serif") + &sty("p"), "Ax1", "𝖠𝗑𝟣"),
+        (scr("sans-serif") + &sty("b"), "Ax1", "𝗔𝘅𝟭"),
+        (scr("monospace"), "Ax1", "𝙰𝚡𝟷"),
+        // Greek capitals and ∇ lean as well, unlike in Typst.
+        (String::new(), "αΓΩ∂∇ϑϕ", "𝛼𝛤𝛺𝜕𝛻𝜗𝜙"),
+        (sty("p"), "αΓΩ∂∇ϑϕ", "αΓΩ∂∇ϑϕ"),
+        (sty("b"), "αΓΩ∂∇ϑϕ", "𝛂𝚪𝛀𝛛𝛁𝛝𝛟"),
+        (sty("bi"), "αΓΩ∂∇ϑϕ", "𝜶𝜞𝜴𝝏𝜵𝝑𝝓"),
+        // The name of a function is like any other letters.
+        (String::new(), "sin", "𝑠𝑖𝑛"),
+        (sty("p"), "sin", "sin"),
+        (sty("p"), "argmax", "argmax"),
+        // Signs stay as they are, and nothing of a run is lost between its letters.
+        (sty("b"), "a+b=c,(d)", "𝐚+𝐛=𝐜,(𝐝)"),
+        (sty("p"), "2x3α4y", "2x3α4y"),
+        (sty("p"), "αβxy", "αβxy"),
+    ] {
+        let omml: String = styled_run(&properties, text);
+        let typst: String = omml_to_typst(&omml);
+        assert_eq!(styled_characters(&omml), expected, "{properties} {typst}");
+        // A letter before the run does not join the name of a Typst function.
+        let after_letter: String = run("z") + &omml;
+        let expected: String = format!("𝑧{expected}");
+        assert_eq!(styled_characters(&after_letter), expected, "{properties}");
+    }
+}
+
+/// `m:nor`: the characters as typed, with the spaces between and around them.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn ordinary_text_in_an_equation_is_set_as_typed() {
+    for text in ["if", "a", "if x-1, y; \"2\" + 3", r"\alpha #x $y$ // _^"] {
+        let omml: String = styled_run("<m:nor/>", text);
+        assert_eq!(
+            styled_characters(&omml).replace(' ', ""),
+            text.replace(' ', ""),
+            "{}",
+            omml_to_typst(&omml)
+        );
+    }
+    // The space on both sides of the text is that of the characters typed.
+    let gap = |typed: &str| {
+        let omml: String =
+            run("x") + &styled_run("<m:nor/>", &format!("{typed}or{typed}")) + &run("y");
+        place_of(&omml, "𝑦").0 - place_of(&omml, "𝑥").0
+    };
+    let (none, one, two) = (gap(""), gap(" "), gap("  "));
+    assert!(one > none + 4.0, "{none} {one}");
+    assert!(
+        (two - one - (one - none)).abs() < 0.01,
+        "{none} {one} {two}"
+    );
+
+    // `w:b` and `w:i` are for ordinary text only.
+    let word = r#"<w:rPr xmlns:w="w"><w:b/><w:i/></w:rPr>"#;
+    let with_word =
+        |properties: &str| format!("<m:r><m:rPr>{properties}</m:rPr>{word}<m:t>Ax</m:t></m:r>");
+    assert_eq!(styled_characters(&with_word("<m:nor/>")), "𝑨𝒙");
+    assert_eq!(styled_characters(&with_word("")), "𝐴𝑥");
+    assert_eq!(styled_characters(&with_word(r#"<m:nor m:val="0"/>"#)), "𝐴𝑥");
+}
+
+/// Word leaves 0.167em after the name of a function, whatever the name, and none
+/// before a bracket.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_name_of_a_function_stands_apart_from_its_argument() {
+    let function = |name: &str| {
+        format!(
+            "<m:func><m:fName>{name}</m:fName><m:e>{}</m:e></m:func>",
+            run("x")
+        )
+    };
+    let upright = |name: &str| styled_run(r#"<m:sty m:val="p"/>"#, name);
+    for name in ["sin", "argmax"] {
+        let apart: f64 = place_of(&function(&upright(name)), "𝑥").0;
+        let joined: f64 = place_of(&(upright(name) + &run("x")), "𝑥").0;
+        assert!(
+            (apart - joined - 11.0 / 6.0).abs() < 0.01,
+            "{name}: {apart} {joined}"
+        );
+    }
+}
+
+/// All its letters but those of `sin` and `max` used to be plain math italics.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_keeps_the_styles_of_its_letters() {
+    let text: String = converted_text(include_bytes!(
+        "../../../../tests/fixtures/docx/issue-2879-letter-styles.docx"
+    ))
+    .replace(['\u{FE00}', '\u{FE01}'], "");
+    for part in [
+        "𝑥∈ℝ,𝑛∈ℕℤℚ",
+        "ℒℱℋ",
+        "𝔤𝔄𝔅",
+        "𝐀𝐯=𝝀𝒗",
+        "d𝑥=sin2x",
+        "𝑠𝑖𝑛𝑥+𝑚𝑎𝑥𝑦",
+        "𝑥=1ifyisodd",
+        "𝘈𝘉𝘹+𝙰𝙱𝚡",
+    ] {
+        assert!(text.contains(part), "no {part} in {text}");
+    }
 }
