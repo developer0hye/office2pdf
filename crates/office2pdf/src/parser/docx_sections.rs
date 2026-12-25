@@ -25,6 +25,7 @@ use super::{
     merge_paragraph_style, merge_text_style, read_zip_text, resolve_run_style,
     word_compatible_paragraph_space_after_pt,
 };
+use crate::parser::pptx::ThemeLineStyle;
 use crate::parser::units::twips_to_pt;
 
 /// Parsed header/footer assets addressed by relationship ID.
@@ -127,6 +128,10 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
         .as_deref()
         .map(crate::parser::drawingml::parse_theme_color_scheme)
         .unwrap_or_default();
+    let theme_line_styles: Vec<ThemeLineStyle> = theme_xml
+        .as_deref()
+        .map(crate::parser::pptx::parse_theme_line_styles)
+        .unwrap_or_default();
     let styles_xml: Option<String> = read_zip_text(archive, "word/styles.xml");
     let mut assets = HeaderFooterAssets::default();
 
@@ -140,7 +145,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
         let Ok(header) = <docx_rs::Header as docx_rs::FromXML>::from_xml(xml.as_bytes()) else {
             continue;
         };
-        let anchors = scan_hf_anchors(&xml, &theme_colors);
+        let anchors = scan_hf_anchors(&xml, &theme_colors, &theme_line_styles);
         let mut conversion_context = DocxConversionContext::for_header_footer_story(
             &xml,
             styles_xml.as_deref(),
@@ -178,7 +183,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
         let Ok(footer) = <docx_rs::Footer as docx_rs::FromXML>::from_xml(xml.as_bytes()) else {
             continue;
         };
-        let anchors = scan_hf_anchors(&xml, &theme_colors);
+        let anchors = scan_hf_anchors(&xml, &theme_colors, &theme_line_styles);
         let mut conversion_context = DocxConversionContext::for_header_footer_story(
             &xml,
             styles_xml.as_deref(),
@@ -1916,13 +1921,18 @@ struct HfAnchorBox {
     right_inset_pt: f64,
     top_inset_pt: f64,
     bottom_inset_pt: f64,
-    /// `<wp:anchor behindDoc="1">` — the shape sits under the page's content.
+    /// `<wp:anchor behindDoc="1">` — the shape sits under the story's other
+    /// drawings; all of them sit under the page's body.
     behind_doc: bool,
     /// Top-level header/footer paragraph containing this drawing.
     story_paragraph_index: Option<usize>,
     /// The geometry and fill the anchor's `<wps:wsp>` declares, when it has
     /// any worth drawing (issue #961).
     shape: Option<crate::ir::Shape>,
+    /// What the shape says about its solid fill and its outline, resolved into
+    /// `shape` when the anchor closes.
+    fill: HfAnchorFill,
+    line: HfAnchorLine,
     /// `<a:bodyPr anchor="b">` — the text sits at the box's bottom edge.
     seats_text_at_bottom: bool,
     /// `<a:bodyPr wrap="none">` — the paragraph stays on one line and hangs
@@ -1933,6 +1943,81 @@ struct HfAnchorBox {
     hidden: bool,
 }
 
+/// The outline properties of an anchored shape, kept apart until all are read:
+/// `<a:ln>` precedes the `<wps:style>` it falls back to.
+#[derive(Debug, Clone, Default)]
+struct HfAnchorLine {
+    /// `<a:ln w>` in points, when positive.
+    width_pt: Option<f64>,
+    paint: HfPaint,
+    /// `<a:lnRef idx>` and its colour; `idx="0"` references no line.
+    reference: Option<(usize, Option<Color>)>,
+}
+
+/// The fill properties of an anchored shape. Gradients go straight to the shape.
+#[derive(Debug, Clone, Default)]
+struct HfAnchorFill {
+    paint: HfPaint,
+    /// `<a:fillRef>`'s colour; `idx="0"` references no fill.
+    reference: Option<HfPaintColor>,
+}
+
+/// The `<a:solidFill>`, `<a:noFill>` or other paint a fill or a line states.
+#[derive(Debug, Clone, Copy, Default)]
+enum HfPaint {
+    /// No paint is named, so the reference in `<wps:style>` decides.
+    #[default]
+    Unstated,
+    /// `<a:noFill/>`.
+    Nothing,
+    /// A paint is named, of which the first colour is kept: `None` for a fill
+    /// that is not solid.
+    Painted(Option<HfPaintColor>),
+}
+
+#[derive(Debug, Clone, Copy)]
+struct HfPaintColor {
+    color: Color,
+    opacity: Option<f64>,
+}
+
+/// The property whose colour is being read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum HfColorTarget {
+    Fill,
+    FillReference,
+    Line,
+    LineReference,
+}
+
+impl HfAnchorLine {
+    /// The outline Word paints, or `None` when it paints none.
+    fn resolve(&self, theme_line_styles: &[ThemeLineStyle]) -> Option<crate::ir::BorderSide> {
+        let color: Color = match self.paint {
+            HfPaint::Painted(paint) => paint.map_or(Color::new(0, 0, 0), |paint| paint.color),
+            HfPaint::Nothing => return None,
+            HfPaint::Unstated => self.reference?.1?,
+        };
+        let theme_line: Option<&ThemeLineStyle> = self
+            .reference
+            .and_then(|(index, _)| theme_line_styles.get(index.checked_sub(1)?));
+        let theme_width_pt: Option<f64> = theme_line
+            .map(|line| line.width_emu as f64 / EMU_PER_POINT)
+            .filter(|width| *width > 0.0);
+        Some(crate::ir::BorderSide {
+            width: self.width_pt.or(theme_width_pt).unwrap_or(0.75),
+            color,
+            style: crate::ir::BorderLineStyle::Solid,
+            join: theme_line
+                .and_then(|line| line.join)
+                .unwrap_or(crate::ir::LineJoin::Round),
+            cap: theme_line
+                .and_then(|line| line.cap)
+                .unwrap_or(crate::ir::LineCap::Flat),
+        })
+    }
+}
+
 #[derive(Debug, Clone, Default)]
 struct HfAnchorAxis {
     relative_from: Option<String>,
@@ -1940,7 +2025,78 @@ struct HfAnchorAxis {
     offset_pt: Option<f64>,
 }
 
+fn paints_fill(shape: &crate::ir::Shape) -> bool {
+    shape.fill.is_some() || shape.gradient_fill.is_some() || shape.pattern_fill.is_some()
+}
+
+/// `<a:ln w>` in points; a zero width leaves the choice to the theme line.
+fn line_width_pt(element: &quick_xml::events::BytesStart<'_>) -> Option<f64> {
+    attribute_f64(element, b"w")
+        .map(|width_emu| width_emu / EMU_PER_POINT)
+        .filter(|width| *width > 0.0)
+}
+
+/// The theme line an `<a:lnRef>` picks, before its colour is read.
+fn line_reference(element: &quick_xml::events::BytesStart<'_>) -> Option<(usize, Option<Color>)> {
+    attribute_text(element, b"idx")
+        .and_then(|index| index.parse::<usize>().ok())
+        .filter(|index| *index > 0)
+        .map(|index| (index, None))
+}
+
 impl HfAnchorBox {
+    /// Store the colour the first time `target` names one.
+    fn set_color(&mut self, target: HfColorTarget, color: Color, opacity: Option<f64>) {
+        let painted = HfPaintColor { color, opacity };
+        match target {
+            HfColorTarget::Fill | HfColorTarget::Line => {
+                let paint: &mut HfPaint = if target == HfColorTarget::Fill {
+                    &mut self.fill.paint
+                } else {
+                    &mut self.line.paint
+                };
+                if let HfPaint::Painted(first) = paint {
+                    first.get_or_insert(painted);
+                }
+            }
+            HfColorTarget::FillReference => {
+                self.fill.reference.get_or_insert(painted);
+            }
+            HfColorTarget::LineReference => {
+                if let Some((_, first)) = &mut self.line.reference {
+                    first.get_or_insert(color);
+                }
+            }
+        }
+    }
+
+    /// Give the shape the solid fill and the outline it states or takes from
+    /// its style references.
+    ///
+    /// A shape left with neither fill nor outline paints nothing in Word, but
+    /// Typst strokes such a box in black by default, so it is dropped
+    /// (issue #2691).
+    fn resolve_paint(&mut self, theme_line_styles: &[ThemeLineStyle]) {
+        let solid_fill: Option<HfPaintColor> = match self.fill.paint {
+            HfPaint::Painted(paint) => paint,
+            HfPaint::Nothing => None,
+            HfPaint::Unstated => self.fill.reference,
+        };
+        if let Some(paint) = solid_fill
+            && !self.shape.as_ref().is_some_and(paints_fill)
+        {
+            let shape: &mut crate::ir::Shape = self.shape.get_or_insert_with(default_anchor_shape);
+            shape.fill = Some(paint.color);
+            shape.opacity = paint.opacity;
+        }
+        match self.line.resolve(theme_line_styles) {
+            Some(outline) => {
+                self.shape.get_or_insert_with(default_anchor_shape).stroke = Some(outline);
+            }
+            None => self.shape = self.shape.take().filter(paints_fill),
+        }
+    }
+
     /// The text-box frame this anchor describes, or `None` when its position
     /// is relative to something this text path does not model.
     fn to_frame(&self) -> Option<HeaderFooterFrame> {
@@ -2270,7 +2426,11 @@ fn read_body_insets(element: &quick_xml::events::BytesStart<'_>, anchor: Option<
 }
 
 /// Scan a header or footer part for its `<wp:anchor>` boxes, in document order.
-fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAnchorBox> {
+fn scan_hf_anchors(
+    xml: &str,
+    theme_colors: &HashMap<String, Color>,
+    theme_line_styles: &[ThemeLineStyle],
+) -> Vec<HfAnchorBox> {
     use quick_xml::events::Event;
 
     let mut reader = quick_xml::Reader::from_str(xml);
@@ -2283,6 +2443,11 @@ fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAn
     let mut story_paragraph_index: Option<usize> = None;
     let mut table_depth: usize = 0;
     let mut line_depth: usize = 0;
+    let mut color_target: Option<HfColorTarget> = None;
+    let mut in_shape_properties: bool = false;
+    let mut in_group: bool = false;
+    // A picture inside the shape's text states a line of its own.
+    let mut in_text_box: bool = false;
     // Only the anchor's own `wp:docPr`, which precedes its graphic, decides
     // whether it is hidden; a drawing nested in its text box has another.
     let mut reads_doc_pr: bool = false;
@@ -2328,23 +2493,27 @@ fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAn
                         target.relative_from = relative_from;
                     }
                 }
-                b"ln" => {
+                b"txbxContent" => in_text_box = true,
+                b"ln" if !in_text_box => {
                     line_depth += 1;
                     if let Some(anchor) = current.as_mut() {
-                        let width_pt: f64 = attribute_f64(element, b"w")
-                            .map(|width_emu| width_emu / EMU_PER_POINT)
-                            .filter(|width| *width > 0.0)
-                            .unwrap_or(0.75);
-                        let line_shape = anchor.shape.get_or_insert_with(default_anchor_shape);
-                        line_shape.stroke = Some(crate::ir::BorderSide {
-                            width: width_pt,
-                            color: Color::new(0, 0, 0),
-                            style: crate::ir::BorderLineStyle::Solid,
-                            join: crate::ir::LineJoin::Round,
-                            cap: crate::ir::LineCap::Flat,
-                        });
+                        anchor.line.width_pt = line_width_pt(element);
                     }
                 }
+                b"lnRef" if !in_text_box => {
+                    color_target = Some(HfColorTarget::LineReference);
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.line.reference = line_reference(element);
+                    }
+                }
+                b"fillRef"
+                    if !in_text_box && !in_group && attribute_f64(element, b"idx") > Some(0.0) =>
+                {
+                    color_target = Some(HfColorTarget::FillReference);
+                }
+                // A group's children state fills for parts of its extent.
+                b"wgp" => in_group = true,
+                b"spPr" if !in_text_box && !in_group => in_shape_properties = true,
                 b"prstGeom" => {
                     let preset: Option<String> = attribute_text(element, b"prst");
                     if matches!(preset.as_deref(), Some("line" | "straightConnector1"))
@@ -2365,25 +2534,47 @@ fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAn
                 }
                 b"noFill" if line_depth > 0 => {
                     if let Some(anchor) = current.as_mut() {
-                        anchor.shape.get_or_insert_with(default_anchor_shape).stroke = None;
+                        anchor.line.paint = HfPaint::Nothing;
                     }
                 }
-                b"srgbClr" | b"schemeClr" | b"sysClr" if line_depth > 0 => {
+                b"solidFill" | b"gradFill" | b"pattFill" if line_depth > 0 => {
+                    color_target = Some(HfColorTarget::Line);
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.line.paint = HfPaint::Painted(None);
+                    }
+                }
+                b"solidFill" if in_shape_properties => {
+                    color_target = Some(HfColorTarget::Fill);
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.fill.paint = HfPaint::Painted(None);
+                    }
+                }
+                b"noFill" if in_shape_properties => {
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.fill.paint = HfPaint::Nothing;
+                    }
+                }
+                // TODO(header pattern and picture fills): neither is drawn, but
+                // both still override the style's fill.
+                b"pattFill" | b"blipFill" | b"grpFill" if in_shape_properties => {
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.fill.paint = HfPaint::Painted(None);
+                    }
+                }
+                b"srgbClr" | b"schemeClr" | b"sysClr" if color_target.is_some() => {
                     let scheme = crate::parser::drawingml::SchemeColors {
                         colors: theme_colors,
                         aliases: &empty_color_aliases,
                     };
-                    let color = crate::parser::drawingml::parse_color_from_start(
+                    let parsed = crate::parser::drawingml::parse_color_from_start(
                         &mut reader,
                         element,
                         &scheme,
-                    )
-                    .color;
-                    if let (Some(anchor), Some(color)) = (current.as_mut(), color) {
-                        let shape = anchor.shape.get_or_insert_with(default_anchor_shape);
-                        if let Some(stroke) = shape.stroke.as_mut() {
-                            stroke.color = color;
-                        }
+                    );
+                    if let (Some(anchor), Some(target), Some(color)) =
+                        (current.as_mut(), color_target, parsed.color)
+                    {
+                        anchor.set_color(target, color, parsed.alpha);
                     }
                 }
                 b"bodyPr" => read_body_insets(element, current.as_mut()),
@@ -2433,13 +2624,16 @@ fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAn
                 }
                 b"gradFill" => {
                     let gradient = parse_docx_shape_gradient(&mut reader, theme_colors);
-                    if let Some(anchor) = current.as_mut()
-                        && gradient.is_some()
-                    {
-                        anchor
-                            .shape
-                            .get_or_insert_with(default_anchor_shape)
-                            .gradient_fill = gradient;
+                    if let Some(anchor) = current.as_mut() {
+                        if in_shape_properties {
+                            anchor.fill.paint = HfPaint::Painted(None);
+                        }
+                        if gradient.is_some() {
+                            anchor
+                                .shape
+                                .get_or_insert_with(default_anchor_shape)
+                                .gradient_fill = gradient;
+                        }
                     }
                 }
                 b"align" | b"posOffset" => {
@@ -2488,46 +2682,51 @@ fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAn
                     next_story_paragraph_index += 1;
                 }
             }
-            Ok(Event::Empty(ref element)) if element.local_name().as_ref() == b"ln" => {
+            Ok(Event::Empty(ref element))
+                if element.local_name().as_ref() == b"ln" && !in_text_box =>
+            {
                 if let Some(anchor) = current.as_mut() {
-                    let width_pt: f64 = attribute_f64(element, b"w")
-                        .map(|width_emu| width_emu / EMU_PER_POINT)
-                        .filter(|width| *width > 0.0)
-                        .unwrap_or(0.75);
-                    anchor.shape.get_or_insert_with(default_anchor_shape).stroke =
-                        Some(crate::ir::BorderSide {
-                            width: width_pt,
-                            color: Color::new(0, 0, 0),
-                            style: crate::ir::BorderLineStyle::Solid,
-                            join: crate::ir::LineJoin::Round,
-                            cap: crate::ir::LineCap::Flat,
-                        });
+                    anchor.line.width_pt = line_width_pt(element);
+                }
+            }
+            Ok(Event::Empty(ref element))
+                if element.local_name().as_ref() == b"lnRef" && !in_text_box =>
+            {
+                if let Some(anchor) = current.as_mut() {
+                    anchor.line.reference = line_reference(element);
                 }
             }
             Ok(Event::Empty(ref element)) if element.local_name().as_ref() == b"noFill" => {
-                if line_depth > 0
-                    && let Some(anchor) = current.as_mut()
-                {
-                    anchor.shape.get_or_insert_with(default_anchor_shape).stroke = None;
+                if let Some(anchor) = current.as_mut() {
+                    if line_depth > 0 {
+                        anchor.line.paint = HfPaint::Nothing;
+                    } else if in_shape_properties {
+                        anchor.fill.paint = HfPaint::Nothing;
+                    }
+                }
+            }
+            Ok(Event::Empty(ref element))
+                if element.local_name().as_ref() == b"grpFill" && in_shape_properties =>
+            {
+                if let Some(anchor) = current.as_mut() {
+                    anchor.fill.paint = HfPaint::Painted(None);
                 }
             }
             Ok(Event::Empty(ref element))
                 if matches!(
                     element.local_name().as_ref(),
                     b"srgbClr" | b"schemeClr" | b"sysClr"
-                ) && line_depth > 0 =>
+                ) && color_target.is_some() =>
             {
                 let scheme = crate::parser::drawingml::SchemeColors {
                     colors: theme_colors,
                     aliases: &empty_color_aliases,
                 };
-                let color =
-                    crate::parser::drawingml::parse_color_from_empty(element, &scheme).color;
-                if let (Some(anchor), Some(color)) = (current.as_mut(), color) {
-                    let shape = anchor.shape.get_or_insert_with(default_anchor_shape);
-                    if let Some(stroke) = shape.stroke.as_mut() {
-                        stroke.color = color;
-                    }
+                let parsed = crate::parser::drawingml::parse_color_from_empty(element, &scheme);
+                if let (Some(anchor), Some(target), Some(color)) =
+                    (current.as_mut(), color_target, parsed.color)
+                {
+                    anchor.set_color(target, color, parsed.alpha);
                 }
             }
             Ok(Event::Empty(ref element)) if element.local_name().as_ref() == b"extent" => {
@@ -2551,13 +2750,29 @@ fn scan_hf_anchors(xml: &str, theme_colors: &HashMap<String, Color>) -> Vec<HfAn
                 }
             }
             Ok(Event::End(ref element)) if element.local_name().as_ref() == b"anchor" => {
-                if let Some(anchor) = current.take() {
+                if let Some(mut anchor) = current.take() {
+                    anchor.resolve_paint(theme_line_styles);
+                    in_group = false;
                     anchors.push(anchor);
                 }
                 axis = None;
             }
             Ok(Event::End(ref element)) if element.local_name().as_ref() == b"ln" => {
                 line_depth = line_depth.saturating_sub(1);
+            }
+            Ok(Event::End(ref element))
+                if matches!(
+                    element.local_name().as_ref(),
+                    b"solidFill" | b"gradFill" | b"pattFill" | b"lnRef" | b"fillRef"
+                ) =>
+            {
+                color_target = None;
+            }
+            Ok(Event::End(ref element)) if element.local_name().as_ref() == b"spPr" => {
+                in_shape_properties = false;
+            }
+            Ok(Event::End(ref element)) if element.local_name().as_ref() == b"txbxContent" => {
+                in_text_box = false;
             }
             Ok(Event::End(ref element)) if element.local_name().as_ref() == b"p" => {
                 if current.is_none() && table_depth == 0 {
@@ -2814,7 +3029,7 @@ mod anchor_tests {
     /// `wp:anchor` is scanned from the part directly (issue #847).
     #[test]
     fn a_header_footer_anchor_is_scanned_from_the_part() {
-        let anchors = scan_hf_anchors(FOOTER_ANCHOR, &HashMap::new());
+        let anchors = scan_hf_anchors(FOOTER_ANCHOR, &HashMap::new(), &[]);
         assert_eq!(anchors.len(), 1, "one anchored shape: {anchors:?}");
         let frame = anchors[0].to_frame().expect("a page-relative frame");
 
@@ -2848,7 +3063,7 @@ mod anchor_tests {
     #[test]
     fn an_anchor_relative_to_something_else_yields_no_frame() {
         let relative = FOOTER_ANCHOR.replace(r#"relativeFrom="page""#, r#"relativeFrom="column""#);
-        let anchors = scan_hf_anchors(&relative, &HashMap::new());
+        let anchors = scan_hf_anchors(&relative, &HashMap::new(), &[]);
         assert_eq!(anchors.len(), 1);
         assert!(anchors[0].to_frame().is_none());
     }
@@ -2856,7 +3071,7 @@ mod anchor_tests {
     #[test]
     fn a_self_closing_story_paragraph_advances_later_anchor_indices() {
         let with_blank_paragraph: String = FOOTER_ANCHOR.replace("<w:p><w:r>", "<w:p/><w:p><w:r>");
-        let anchors = scan_hf_anchors(&with_blank_paragraph, &HashMap::new());
+        let anchors = scan_hf_anchors(&with_blank_paragraph, &HashMap::new(), &[]);
 
         assert_eq!(anchors.len(), 1);
         assert_eq!(anchors[0].story_paragraph_index, Some(1));
@@ -2923,7 +3138,7 @@ mod anchor_tests {
     /// header renders blank (issue #961).
     #[test]
     fn a_fill_only_header_banner_is_scanned_as_a_shape() {
-        let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme());
+        let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme(), &[]);
         assert_eq!(anchors.len(), 1, "one anchored shape: {anchors:?}");
         let shapes = hf_anchored_shapes(&anchors);
         assert_eq!(shapes.len(), 1, "the banner is drawable: {shapes:?}");
@@ -2951,11 +3166,155 @@ mod anchor_tests {
         );
     }
 
+    /// The shape drawn for a page-anchored footer text box with these shape
+    /// properties, or `None` when nothing is drawn for the box itself.
+    fn text_box_shape(properties: &str, style: &str, text: &str) -> Option<crate::ir::Shape> {
+        let footer = format!(
+            r#"<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+      xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+      xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+      xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"
+      xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+      <w:p><w:r><w:drawing><wp:anchor behindDoc="1">
+        <wp:positionH relativeFrom="page"><wp:posOffset>5400000</wp:posOffset></wp:positionH>
+        <wp:positionV relativeFrom="page"><wp:posOffset>10000000</wp:posOffset></wp:positionV>
+        <wp:extent cx="1440000" cy="216000"/>
+        <wps:wsp><wps:cNvSpPr txBox="1"/><wps:spPr>{properties}</wps:spPr>{style}
+        <wps:txbx><w:txbxContent>{text}</w:txbxContent></wps:txbx>
+        <wps:bodyPr/></wps:wsp>
+      </wp:anchor></w:drawing></w:r></w:p></w:ftr>"#
+        );
+        let theme_lines = [6350, 25400].map(|width_emu| ThemeLineStyle {
+            width_emu,
+            ..ThemeLineStyle::default()
+        });
+        let anchors = scan_hf_anchors(&footer, &accent_theme(), &theme_lines);
+        let shapes = hf_anchored_shapes(&anchors);
+        let HeaderFooterShapeContent::Shape(shape) = &shapes.first()?.content else {
+            panic!("a drawing shape");
+        };
+        Some(shape.clone())
+    }
+
+    /// The outline of that shape, as (width in points, colour).
+    fn text_box_outline(properties: &str, style: &str, text: &str) -> Option<(f64, Color)> {
+        let shape = text_box_shape(properties, style, text)?;
+        let stroke = shape
+            .stroke
+            .expect("a drawn box without a fill has an outline");
+        Some((stroke.width, stroke.color))
+    }
+
+    const NO_FILL: &str = r#"<a:xfrm><a:off x="0" y="0"/></a:xfrm>
+        <a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/>"#;
+    const ACCENT_LINE_REFERENCE: &str = r#"<wps:style><a:lnRef idx="2">
+        <a:schemeClr val="accent5"/></a:lnRef><a:fillRef idx="0"><a:schemeClr val="accent3"/>
+        </a:fillRef></wps:style>"#;
+
+    /// Word draws no outline round a box that states none or names no paint;
+    /// the box used to reach Typst without a stroke, whose default for an
+    /// unfilled rectangle is a black one (issue #2691).
+    #[test]
+    fn a_text_box_without_a_line_paint_has_no_outline() {
+        for line in [
+            "",
+            "<a:ln><a:noFill/></a:ln>",
+            r#"<a:ln w="0"><a:noFill/></a:ln>"#,
+            r#"<a:ln w="12700"><a:noFill></a:noFill></a:ln>"#,
+            r#"<a:ln w="12700"/>"#,
+            r#"<a:ln w="12700"><a:round/></a:ln>"#,
+        ] {
+            let properties = format!("{NO_FILL}{line}");
+            assert_eq!(text_box_outline(&properties, "", "<w:p/>"), None, "{line}");
+            let turned = properties.replace("<a:xfrm>", r#"<a:xfrm rot="10800000">"#);
+            assert_eq!(text_box_outline(&turned, "", "<w:p/>"), None, "{turned}");
+        }
+        let no_line = format!("{NO_FILL}<a:ln><a:noFill/></a:ln>");
+        assert_eq!(
+            text_box_outline(&no_line, ACCENT_LINE_REFERENCE, "<w:p/>"),
+            None,
+            "a stated `noFill` wins over the theme line"
+        );
+    }
+
+    /// `<a:lnRef>` gives the paint and the width `<a:ln>` leaves out, as Word
+    /// for Mac 16.118 exports it (issue #2691).
+    #[test]
+    fn a_text_box_line_falls_back_to_its_theme_reference() {
+        let accent5 = Color::new(0x00, 0x80, 0x40);
+        for (line, expected) in [
+            ("", (2.0, accent5)),
+            (r#"<a:ln w="12700"/>"#, (1.0, accent5)),
+            (
+                r#"<a:ln w="12700"><a:solidFill><a:srgbClr val="FF0000"/></a:solidFill></a:ln>"#,
+                (1.0, Color::new(0xFF, 0, 0)),
+            ),
+        ] {
+            assert_eq!(
+                text_box_outline(&format!("{NO_FILL}{line}"), ACCENT_LINE_REFERENCE, "<w:p/>"),
+                Some(expected),
+                "{line}"
+            );
+        }
+        let unreferenced = ACCENT_LINE_REFERENCE.replace(r#"idx="2""#, r#"idx="0""#);
+        assert_eq!(text_box_outline(NO_FILL, &unreferenced, "<w:p/>"), None);
+    }
+
+    /// A solid fill used to be dropped, which left the box with the renderer's
+    /// default outline or without any paint (issue #2426).
+    #[test]
+    fn a_text_box_keeps_its_solid_fill() {
+        let geometry = NO_FILL.trim_end_matches("<a:noFill/>");
+        let theme_fill = ACCENT_LINE_REFERENCE.replace(r#"fillRef idx="0""#, r#"fillRef idx="1""#);
+        let yellow = Color::new(0xFF, 0xFF, 0);
+        for (fill, style, expected) in [
+            (
+                r#"<a:solidFill><a:srgbClr val="FFFF00"/></a:solidFill>"#,
+                "",
+                Some((yellow, None)),
+            ),
+            (
+                r#"<a:solidFill><a:srgbClr val="FFFF00"><a:alpha val="50000"/></a:srgbClr></a:solidFill>"#,
+                theme_fill.as_str(),
+                Some((yellow, Some(0.5))),
+            ),
+            ("", &theme_fill, Some((Color::new(0xA5, 0xA5, 0xA5), None))),
+            ("", ACCENT_LINE_REFERENCE, None),
+            ("<a:noFill/>", &theme_fill, None),
+            // Not drawn yet, but not the style's fill either.
+            (
+                r#"<a:pattFill prst="pct50"><a:fgClr><a:srgbClr val="FF0000"/></a:fgClr></a:pattFill>"#,
+                &theme_fill,
+                None,
+            ),
+            ("<a:blipFill><a:stretch/></a:blipFill>", &theme_fill, None),
+            ("<a:grpFill/>", &theme_fill, None),
+        ] {
+            let properties = format!("{geometry}{fill}<a:ln><a:noFill/></a:ln>");
+            let shape = text_box_shape(&properties, style, "<w:p/>");
+            assert!(shape.as_ref().is_none_or(|shape| shape.stroke.is_none()));
+            assert_eq!(
+                shape.and_then(|shape| Some((shape.fill?, shape.opacity))),
+                expected,
+                "{fill}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_picture_inside_a_text_box_keeps_its_line_to_itself() {
+        let picture = r#"<w:p><w:r><w:drawing><wp:inline><pic:pic><pic:spPr>
+            <a:ln w="38100"><a:solidFill><a:srgbClr val="FF0000"/></a:solidFill></a:ln>
+            </pic:spPr></pic:pic></wp:inline></w:drawing></w:r></w:p>"#;
+        let properties = format!("{NO_FILL}<a:ln><a:noFill/></a:ln>");
+        assert_eq!(text_box_outline(&properties, "", picture), None);
+    }
+
     /// `<a:lin ang>` is in 60000ths of a degree, and each stop's scheme colour
     /// carries `lumMod`/`lumOff` that decide what green it actually is.
     #[test]
     fn the_banner_gradient_resolves_its_scheme_stops() {
-        let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme());
+        let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme(), &[]);
         let shapes = hf_anchored_shapes(&anchors);
         let HeaderFooterShapeContent::Shape(shape) = &shapes[0].content else {
             panic!("a decorative banner shape");
@@ -2987,7 +3346,7 @@ mod anchor_tests {
             r#"lIns="254000" tIns="0" rIns="0" bIns="190500" anchor="b""#,
             "",
         );
-        let anchors = scan_hf_anchors(&bare, &HashMap::new());
+        let anchors = scan_hf_anchors(&bare, &HashMap::new(), &[]);
         let frame = anchors[0].to_frame().expect("a frame");
         assert!((frame.inset_left - 7.2).abs() < 0.01, "91440 EMU is 7.2pt");
         assert!(
@@ -3021,7 +3380,7 @@ mod body_pr_wrap_tests {
     /// column into two lines (issue #967).
     #[test]
     fn a_body_pr_declaring_wrap_none_yields_a_non_wrapping_frame() {
-        let anchors = scan_hf_anchors(LABEL, &HashMap::new());
+        let anchors = scan_hf_anchors(LABEL, &HashMap::new(), &[]);
         let frame = anchors[0].to_frame().expect("a page-relative frame");
         assert!(!frame.wraps_text);
     }
@@ -3034,7 +3393,7 @@ mod body_pr_wrap_tests {
             LABEL.replace(r#"wrap="none""#, r#"wrap="square""#),
             LABEL.replace(r#"wrap="none""#, ""),
         ] {
-            let anchors = scan_hf_anchors(&markup, &HashMap::new());
+            let anchors = scan_hf_anchors(&markup, &HashMap::new(), &[]);
             let frame = anchors[0].to_frame().expect("a page-relative frame");
             assert!(frame.wraps_text, "{markup}");
         }
