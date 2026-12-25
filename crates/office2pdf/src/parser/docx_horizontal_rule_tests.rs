@@ -181,7 +181,7 @@ const VML_NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordp
 
 /// A package whose section references one header and one footer part, both
 /// written out verbatim.
-fn build_docx_with_header_and_footer(header_body: &str, footer_body: &str) -> Vec<u8> {
+pub(super) fn build_docx_with_header_and_footer(header_body: &str, footer_body: &str) -> Vec<u8> {
     use std::io::Write;
     use zip::ZipWriter;
     use zip::write::SimpleFileOptions;

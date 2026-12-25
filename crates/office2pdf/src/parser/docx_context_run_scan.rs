@@ -51,8 +51,9 @@ pub(in super::super) struct ScannedRun {
     text_key: String,
     /// The run's own `w:rPr/w14:ligatures`, or `None` when it states none.
     ligatures: Option<Ligatures>,
-    /// The `w:clear` of each of the run's line breaks, in order: every `w:br`
-    /// but a page or column break, which never clears.
+    /// The `w:clear` of each of the run's `w:br` line breaks, in order. A page
+    /// or column break never clears and a `w:cr` cannot state it, so neither has
+    /// an entry.
     line_break_clears: Vec<Option<BreakClear>>,
     /// The VML horizontal rules the run's own `w:pict` holds (issue #2251).
     horizontal_rules: Vec<HorizontalRule>,
@@ -75,7 +76,7 @@ pub(in super::super) struct ScannedNoteReference {
 #[derive(Debug, Default, Clone, Copy, PartialEq)]
 pub(in super::super) struct RunScan<'a> {
     pub(in super::super) ligatures: Option<Ligatures>,
-    /// One entry per line break of the run, in order, or none at all when
+    /// One entry per `w:br` line break of the run, in order, or none at all when
     /// the scan cannot vouch for them.
     pub(in super::super) line_break_clears: &'a [Option<BreakClear>],
     pub(in super::super) horizontal_rules: &'a [HorizontalRule],
@@ -656,8 +657,8 @@ mod tests {
         );
     }
 
-    /// Every line break of a run takes an entry, so the converter can pair
-    /// them in order; a page or column break is no line break and takes none.
+    /// Every `w:br` line break of a run takes an entry, so the converter can
+    /// pair them in order; a page or column break takes none, nor does a `w:cr`.
     #[test]
     fn reads_each_line_breaks_clear_in_order() {
         let xml = r#"<w:document xmlns:w="urn:w"><w:body>

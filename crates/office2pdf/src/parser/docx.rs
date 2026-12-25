@@ -1407,7 +1407,7 @@ fn line_text_by_layout_fragment(para: &docx_rs::Paragraph) -> Vec<bool> {
                     }
                     false
                 }
-                docx_rs::RunChild::Break(_) => true,
+                docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => true,
                 _ => false,
             };
             if is_line_text {

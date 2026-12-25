@@ -1,0 +1,407 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 326.9376,
+      "bbox_pt": {
+        "height": 0.72,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 61.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The rule below the header lines is 0.6pt higher than in Word (sub-material)."
+      },
+      "id": "p1-1c69d8986783",
+      "region": "top"
+    },
+    {
+      "area_pt2": 217.9584,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 62.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The rule below the header lines is 0.6pt higher than in Word (sub-material)."
+      },
+      "id": "p1-2eb6aca1c5cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 73.728,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 34.32,
+        "x": 173.04,
+        "y": 726.48
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-7c00a9b31b13",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 71.9424,
+      "bbox_pt": {
+        "height": 8.88,
+        "width": 13.44,
+        "x": 130.56,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-351de7f7820c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 718.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-24303b93f4d7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.76,
+        "x": 112.8,
+        "y": 736.56
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-0db0c2a1591b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 58.1184,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 12.24,
+        "x": 91.92,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-8bd27371ad92",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 56.5632,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 21.6,
+        "x": 127.2,
+        "y": 728.16
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-2393a01f49e5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 9.36,
+        "x": 147.84,
+        "y": 736.08
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-6392e3669699",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 40.2048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 15.6,
+        "x": 86.16,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-207725d6ccb2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 15.36,
+        "x": 157.68,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-2cee73b21b47",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.6752,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 6.96,
+        "x": 84.24,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-e1ec47fadd20",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.4496,
+      "bbox_pt": {
+        "height": 6.0,
+        "width": 8.4,
+        "x": 194.4,
+        "y": 126.24
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "The note reference: another face, smaller and lower than in Word."
+      },
+      "id": "p1-77ad21cb0515",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 6.0,
+        "x": 106.56,
+        "y": 736.08
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-10e77b8d3a24",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.52,
+        "x": 157.2,
+        "y": 736.56
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-7727cf147adb",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.2864,
+      "bbox_pt": {
+        "height": 10.8,
+        "width": 5.52,
+        "x": 124.8,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-e62a3720f181",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.8464,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 12.24,
+        "x": 110.16,
+        "y": 726.48
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-a03dde14f03d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.92,
+        "width": 14.16,
+        "x": 72.0,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-e59f24f6a17f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 84.24,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-ec569c55869c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 137.04,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-0158fe666e6a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 113.04,
+        "y": 750.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-6dfcd8c2adba",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 193.68,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-05ef0478c07c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 169.2,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-6901fdc73464",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.52,
+        "x": 157.2,
+        "y": 750.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The footnote separator and the letters of the note: the note stands 10pt lower than in Word, its first line 6pt further right."
+      },
+      "id": "p1-31724dd37013",
+      "region": "bottom-left"
+    }
+  ],
+  "dpi": 300,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 24,
+    "duplicate": 0,
+    "total": 24,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

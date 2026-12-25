@@ -249,6 +249,7 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                         }
                     }
                     b"t" => in_text = true,
+                    b"br" | b"cr" => run.text.push('\n'),
                     _ => {}
                 }
             }
@@ -335,6 +336,15 @@ pub(in super::super) fn is_note_reference_run(run: &docx_rs::Run, notes: &NoteCo
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_break_in_a_note_run_starts_a_line() {
+        let notes = parse_notes_xml(
+            r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:r><w:t>one</w:t><w:br/><w:t>two</w:t><w:cr/><w:t>three</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
+            &parse_theme_fonts("<a:theme/>"),
+        );
+        assert_eq!(notes[&2].runs[0].text, "one\ntwo\nthree");
+    }
 
     #[test]
     fn note_run_latin_theme_font_resolves_from_document_theme() {

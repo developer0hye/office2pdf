@@ -9159,7 +9159,7 @@ fn header_and_footer_boxes_and_their_text_sit_where_word_puts_them() {
                     .expect("every box has a place");
                 let origin_y = match frame.vertical_anchor {
                     FrameAnchor::Text => {
-                        hf_story_paragraph_span_pt(story, 1, &page.size, is_footer)
+                        hf_story_paragraph_span_pt(story, 1, &page.size, 468.0, is_footer)
                             .expect("a second paragraph")
                             .0
                     }
