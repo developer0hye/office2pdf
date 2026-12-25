@@ -16,10 +16,14 @@ mod fields;
 mod notes;
 #[path = "docx_context_page_borders.rs"]
 mod page_borders;
+#[path = "docx_context_page_break_before.rs"]
+mod page_break_before;
 #[path = "docx_context_page_numbers.rs"]
 mod page_numbers;
 #[path = "docx_context_paragraph_cursor.rs"]
 mod paragraph_cursor;
+#[path = "docx_context_paragraph_flag.rs"]
+mod paragraph_flag;
 #[path = "docx_context_paragraph_mark.rs"]
 mod paragraph_mark;
 #[path = "docx_context_paragraph_shading.rs"]
@@ -56,6 +60,7 @@ pub(super) use notes::{
     read_zip_text,
 };
 pub(super) use page_borders::scan_page_borders;
+pub(super) use page_break_before::PageBreakBeforeContext;
 pub(super) use page_numbers::scan_page_numbering;
 pub(super) use paragraph_cursor::is_skipped_subtree;
 pub(super) use paragraph_mark::ParagraphMarkContext;
@@ -104,6 +109,8 @@ pub(super) struct DocxConversionContext {
     /// Each paragraph's `w:contextualSpacing`, which drops `w:spacing` gaps
     /// between paragraphs of the same style (issue #1684).
     pub(super) contextual_spacing: ContextualSpacingContext,
+    /// Which paragraphs start a page through `w:pageBreakBefore` (issue #2903).
+    pub(super) page_breaks_before: PageBreakBeforeContext,
     /// Which paragraph marks a tracked deletion or move removed from the final
     /// document, so those paragraphs merge into the next one (issue #1710).
     pub(super) paragraph_marks: ParagraphMarkContext,
@@ -149,6 +156,7 @@ impl DocxConversionContext {
             paragraph_shading: ParagraphShadingContext::from_xml(story_xml),
             word_wraps: WordWrapContext::from_xml(story_xml),
             contextual_spacing: ContextualSpacingContext::from_xml(story_xml, styles_xml),
+            page_breaks_before: PageBreakBeforeContext::from_xml(story_xml, styles_xml),
             paragraph_marks: ParagraphMarkContext::from_xml(story_xml),
             fields: FieldContext::for_header_footer_story(),
             default_paragraph_style_is_defined,

@@ -25,9 +25,9 @@ use self::contexts::scan_table_headers;
 use self::contexts::{
     BidiContext, ChartContext, ContextualSpacingContext, DocxConversionContext,
     DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
-    NoteContent, NoteContext, PageFieldScan, ParagraphContextualSpacing, ParagraphMarkContext,
-    ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan, RunScanContext,
-    ScannedNoteReference, SmallCapsContext, TableHeaderContext, TableStyleContext,
+    NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan, ParagraphContextualSpacing,
+    ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan,
+    RunScanContext, ScannedNoteReference, SmallCapsContext, TableHeaderContext, TableStyleContext,
     VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext,
     build_chart_context_from_xml, build_note_context_from_xml, build_wrap_context_from_xml,
     content_length, extract_column_layout_from_section_property, is_note_reference_run,
@@ -369,6 +369,10 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                     styles_xml.as_deref(),
                 )
                 .with_gaps_that_add_up(paragraph_gaps_add_up(data)),
+                page_breaks_before: PageBreakBeforeContext::from_xml(
+                    doc_xml.as_deref(),
+                    styles_xml.as_deref(),
+                ),
                 paragraph_marks: ParagraphMarkContext::from_xml(doc_xml.as_deref()),
                 fields: FieldContext::default(),
                 default_paragraph_style_is_defined: styles_xml
@@ -420,6 +424,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 paragraph_shading: ParagraphShadingContext::from_xml(None),
                 word_wraps: WordWrapContext::from_xml(None),
                 contextual_spacing: ContextualSpacingContext::from_xml(None, None),
+                page_breaks_before: PageBreakBeforeContext::from_xml(None, None),
                 paragraph_marks: ParagraphMarkContext::from_xml(None),
                 fields: FieldContext::default(),
                 default_paragraph_style_is_defined: false,
@@ -596,10 +601,23 @@ impl Parser for DocxParser {
                 elements.push(TaggedElement::Plain(vec![block]));
             }
             let mut dropped_mark_after: Option<f64> = None;
+            let section_starts_continuously: bool = section_start > 0
+                && next_section_starts_continuously(
+                    &docx.document.children,
+                    section_start - 1,
+                    &docx.document.section_property,
+                );
+            let is_at_page_top: bool = stands_at_page_top(&elements, !section_starts_continuously);
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| match child {
                 docx_rs::DocumentChild::Paragraph(para) => {
-                    let mut tagged: Vec<TaggedElement> =
-                        convert_paragraph_element(para, &images, &hyperlinks, &style_map, &ctx);
+                    let mut tagged: Vec<TaggedElement> = convert_paragraph_element(
+                        para,
+                        &images,
+                        &hyperlinks,
+                        &style_map,
+                        &ctx,
+                        is_at_page_top,
+                    );
                     if let Some(frame) = body_frames[idx].as_ref().and_then(fixed_text_frame) {
                         tagged = join_fixed_text_frame(
                             &mut elements,
@@ -704,9 +722,14 @@ impl Parser for DocxParser {
                         None => tagged,
                     }
                 }
-                docx_rs::DocumentChild::StructuredDataTag(sdt) => {
-                    convert_sdt_children(sdt, &images, &hyperlinks, &style_map, &ctx)
-                }
+                docx_rs::DocumentChild::StructuredDataTag(sdt) => convert_sdt_children(
+                    sdt,
+                    &images,
+                    &hyperlinks,
+                    &style_map,
+                    &ctx,
+                    is_at_page_top,
+                ),
                 docx_rs::DocumentChild::BookmarkStart(_)
                 | docx_rs::DocumentChild::BookmarkEnd(_)
                 | docx_rs::DocumentChild::CommentStart(_)
@@ -1049,13 +1072,20 @@ fn convert_sdt_children(
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
+    is_at_page_top: bool,
 ) -> Vec<TaggedElement> {
     let mut result = Vec::new();
     for child in &sdt.children {
+        let is_at_page_top: bool = stands_at_page_top(&result, is_at_page_top);
         match child {
             docx_rs::StructuredDataTagChild::Paragraph(para) => {
                 result.extend(convert_paragraph_element(
-                    para, images, hyperlinks, style_map, ctx,
+                    para,
+                    images,
+                    hyperlinks,
+                    style_map,
+                    ctx,
+                    is_at_page_top,
                 ));
             }
             docx_rs::StructuredDataTagChild::Table(table) => {
@@ -1065,7 +1095,12 @@ fn convert_sdt_children(
             }
             docx_rs::StructuredDataTagChild::StructuredDataTag(nested) => {
                 result.extend(convert_sdt_children(
-                    nested, images, hyperlinks, style_map, ctx,
+                    nested,
+                    images,
+                    hyperlinks,
+                    style_map,
+                    ctx,
+                    is_at_page_top,
                 ));
             }
             _ => {}
@@ -1188,7 +1223,10 @@ fn convert_labelled_paragraph_blocks(
         hyperlinks,
         style_map,
         ctx,
-        table_style_space_after,
+        ParagraphPlace {
+            table_style_space_after,
+            ..ParagraphPlace::default()
+        },
     );
     if ctx.paragraph_marks.is_withholding() {
         return;
@@ -1219,18 +1257,24 @@ fn convert_labelled_paragraph_blocks(
 
 /// Convert one docx-rs paragraph into its ordered plain blocks and list paragraph.
 /// A numbered paragraph can produce multiple elements when breaks or images surround its text.
+/// `is_at_page_top` says that nothing is above the paragraph on its page.
 fn convert_paragraph_element(
     para: &docx_rs::Paragraph,
     images: &ImageMap,
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
+    is_at_page_top: bool,
 ) -> Vec<TaggedElement> {
     let num_info: Option<NumInfo> = list_level_of(para, style_map, ctx);
 
     // Build the paragraph IR
     let mut blocks = Vec::new();
-    convert_paragraph_blocks(para, &mut blocks, images, hyperlinks, style_map, ctx, None);
+    let place = ParagraphPlace {
+        can_start_page: !is_at_page_top,
+        ..ParagraphPlace::default()
+    };
+    convert_paragraph_blocks(para, &mut blocks, images, hyperlinks, style_map, ctx, place);
 
     // A paragraph whose mark a tracked deletion or move removed is held back
     // for the paragraph it merges into, so it contributes no element of its own
@@ -2044,8 +2088,22 @@ struct ParagraphFlow<'a> {
     table_style_space_after: Option<f64>,
 }
 
+/// Where a paragraph stands, as far as its conversion depends on it. The default is a place
+/// where no page can start, as a text box or a table cell.
+#[derive(Clone, Copy, Default)]
+struct ParagraphPlace {
+    /// The active table-style paragraph after spacing for the cell the paragraph is in.
+    table_style_space_after: Option<f64>,
+    /// Whether `w:pageBreakBefore` can start a page here: in the body's own flow, below the
+    /// page's top.
+    // TODO(#2904): in Word, the first paragraph of a row's first cell moves the row to a new
+    // page.
+    can_start_page: bool,
+}
+
 /// Convert a docx-rs Paragraph to IR blocks, handling page breaks and inline images.
-/// If the paragraph has `page_break_before`, a `Block::PageBreak` is emitted first.
+/// If the paragraph starts a page through `w:pageBreakBefore`, a `Block::PageBreak` is emitted
+/// first.
 /// Consecutive inline images with no text beside them are kept in one wrapping flow
 /// container; an inline picture that shares its line with text rides the paragraph's
 /// runs as `Run::inline_box` instead (issue #2227).
@@ -2057,7 +2115,7 @@ fn convert_paragraph_blocks(
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
-    table_style_space_after: Option<f64>,
+    place: ParagraphPlace,
 ) {
     let paragraph_block_start: usize = out.len();
     // Every paragraph cursor advances here, exactly once per XML <w:p>, and
@@ -2077,7 +2135,7 @@ fn convert_paragraph_blocks(
             _ => ctx.default_paragraph_style_is_defined,
         },
         paragraph_property_defaults_are_declared: ctx.paragraph_property_defaults_are_declared,
-        table_style_space_after,
+        table_style_space_after: place.table_style_space_after,
     };
     // A paragraph mark a tracked deletion or move removed is not in the final
     // document, so this paragraph has no break of its own: it merges into the
@@ -2085,8 +2143,12 @@ fn convert_paragraph_blocks(
     let mark_is_removed: bool = ctx.paragraph_marks.next_mark_is_removed(style_id);
     let run_scan: ParagraphRunScan<'_> = ctx.run_scan.next_paragraph(style_id);
 
-    // Emit page break before the paragraph if requested
-    if para.property.page_break_before == Some(true) {
+    // A removed mark leaves its paragraph the properties of the one it merges into.
+    let has_page_break_before: bool = ctx
+        .page_breaks_before
+        .next_starts_page(style_id)
+        .unwrap_or(para.property.page_break_before == Some(true));
+    if has_page_break_before && place.can_start_page && !mark_is_removed {
         out.push(Block::PageBreak);
     }
 
@@ -2702,6 +2764,22 @@ fn ends_with_layout_break(output: Option<&TaggedElement>) -> bool {
         Some(TaggedElement::Plain(blocks))
             if matches!(blocks.last(), Some(Block::PageBreak | Block::ColumnBreak))
     )
+}
+
+/// Whether the next paragraph after `converted` starts at the top of a page without a break of
+/// its own: right after a page break, or first in a flow that starts at one
+/// (`flow_starts_at_page_top`).
+fn stands_at_page_top(converted: &[TaggedElement], flow_starts_at_page_top: bool) -> bool {
+    converted
+        .iter()
+        .rev()
+        .find(|element| !matches!(element, TaggedElement::Plain(blocks) if blocks.is_empty()))
+        .map_or(flow_starts_at_page_top, |element| {
+            matches!(
+                element,
+                TaggedElement::Plain(blocks) if matches!(blocks.last(), Some(Block::PageBreak))
+            )
+        })
 }
 
 /// Hand the `w:after` of an empty section mark that took no line to the first
