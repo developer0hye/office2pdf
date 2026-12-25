@@ -1588,6 +1588,8 @@ mod layout_rtl_tests;
 mod list_label_tests;
 #[path = "docx_math_chart_metadata_tests.rs"]
 mod math_chart_metadata_tests;
+#[path = "docx_note_reference_tests.rs"]
+mod note_reference_tests;
 #[path = "docx_paragraph_cursor_tests.rs"]
 mod paragraph_cursor_tests;
 #[path = "docx_paragraph_tab_tests.rs"]

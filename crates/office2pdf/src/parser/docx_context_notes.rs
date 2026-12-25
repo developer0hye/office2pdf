@@ -13,10 +13,38 @@ use crate::parser::xml_util::parse_hex_color;
 
 // ── Footnote / Endnote support ──────────────────────────────────────────
 
-#[derive(Debug, Clone, Copy)]
-enum NoteKind {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum NoteKind {
     Footnote,
     Endnote,
+}
+
+/// The note a `w:footnoteReference` or `w:endnoteReference` names.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(in super::super) struct NoteReference {
+    kind: NoteKind,
+    id: usize,
+}
+
+impl NoteReference {
+    /// The reference `element` makes, or `None` for any other element and for
+    /// one without a usable `w:id`.
+    pub(super) fn from_element(element: &quick_xml::events::BytesStart) -> Option<Self> {
+        let kind: NoteKind = match element.local_name().as_ref() {
+            b"footnoteReference" => NoteKind::Footnote,
+            b"endnoteReference" => NoteKind::Endnote,
+            _ => return None,
+        };
+        let id: usize = element
+            .attributes()
+            .flatten()
+            .find(|attribute| attribute.key.local_name().as_ref() == b"id")?
+            .normalized_value(OOXML_XML_VERSION)
+            .ok()?
+            .parse()
+            .ok()?;
+        Some(Self { kind, id })
+    }
 }
 
 /// One run of a note's text, carrying only what its own `w:rPr` states.
@@ -37,11 +65,11 @@ pub(in super::super) struct NoteContent {
 }
 
 /// Context for resolving footnote/endnote references during parsing.
-/// The `cursor` is advanced each time a note reference run is encountered.
+/// The `cursor` stands behind the last reference that was converted.
 pub(in super::super) struct NoteContext {
     footnote_content: HashMap<usize, NoteContent>,
     endnote_content: HashMap<usize, NoteContent>,
-    note_refs: Vec<(NoteKind, usize)>,
+    note_refs: Vec<NoteReference>,
     cursor: Cell<usize>,
     note_style_ids: HashSet<String>,
 }
@@ -61,16 +89,26 @@ impl NoteContext {
         }
     }
 
+    /// The note the next reference in document order names, for a reference
+    /// run the run scan cannot vouch for.
     pub(in super::super) fn consume_next(&self) -> Option<NoteContent> {
-        let index = self.cursor.get();
-        if index >= self.note_refs.len() {
-            return None;
+        let reference: NoteReference = *self.note_refs.get(self.cursor.get())?;
+        self.consume(reference)
+    }
+
+    /// The note `reference` names. The references in front of it count as
+    /// converted too, so [`Self::consume_next`] goes on behind it.
+    pub(in super::super) fn consume(&self, reference: NoteReference) -> Option<NoteContent> {
+        let start: usize = self.cursor.get();
+        if let Some(offset) = self.note_refs[start..]
+            .iter()
+            .position(|candidate| *candidate == reference)
+        {
+            self.cursor.set(start + offset + 1);
         }
-        let (kind, id) = self.note_refs[index];
-        self.cursor.set(index + 1);
-        match kind {
-            NoteKind::Footnote => self.footnote_content.get(&id).cloned(),
-            NoteKind::Endnote => self.endnote_content.get(&id).cloned(),
+        match reference.kind {
+            NoteKind::Footnote => self.footnote_content.get(&reference.id).cloned(),
+            NoteKind::Endnote => self.endnote_content.get(&reference.id).cloned(),
         }
     }
 
@@ -167,7 +205,14 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                         }
                         current = NoteContent::default();
                         run = NoteRun::default();
+                        // The separators are notes too, of another `w:type`.
                         current_id = attribute_value(element, b"id")
+                            .filter(|_| {
+                                matches!(
+                                    attribute_value(element, b"type").as_deref(),
+                                    None | Some("normal")
+                                )
+                            })
                             .and_then(|value| value.parse::<usize>().ok());
                     }
                     b"pStyle" => {
@@ -239,11 +284,11 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
     map
 }
 
-/// Record a note, dropping one whose runs carry no text at all.
+/// Record a note without the blanks around its text.
 ///
-/// The leading run of a Word note holds only the reference mark
-/// (`w:footnoteRef`), so a note that separates cleanly and a note that is
-/// genuinely empty both arrive here with nothing but that run.
+/// A note without any text is recorded too: Word prints its number at the
+/// reference and in the note area, and the notes behind it count on (issue
+/// #2136).
 fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: NoteContent) {
     if let Some(last) = content.runs.last_mut() {
         last.text = last.text.trim_end().to_string();
@@ -252,34 +297,18 @@ fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: No
         first.text = first.text.trim_start().to_string();
     }
     content.runs.retain(|run| !run.text.is_empty());
-    if !content.runs.is_empty() {
-        map.insert(id, content);
-    }
+    map.insert(id, content);
 }
 
-fn scan_note_refs(xml: &str) -> Vec<(NoteKind, usize)> {
-    let mut refs: Vec<(NoteKind, usize)> = Vec::new();
+fn scan_note_refs(xml: &str) -> Vec<NoteReference> {
+    let mut refs: Vec<NoteReference> = Vec::new();
     let mut reader = quick_xml::Reader::from_str(xml);
 
     loop {
         match reader.read_event() {
             Ok(quick_xml::events::Event::Start(ref element))
             | Ok(quick_xml::events::Event::Empty(ref element)) => {
-                let kind = match element.local_name().as_ref() {
-                    b"footnoteReference" => Some(NoteKind::Footnote),
-                    b"endnoteReference" => Some(NoteKind::Endnote),
-                    _ => None,
-                };
-                if let Some(kind) = kind {
-                    for attribute in element.attributes().flatten() {
-                        if attribute.key.local_name().as_ref() == b"id"
-                            && let Ok(value) = attribute.normalized_value(OOXML_XML_VERSION)
-                            && let Ok(id) = value.parse::<usize>()
-                        {
-                            refs.push((kind, id));
-                        }
-                    }
-                }
+                refs.extend(NoteReference::from_element(element));
             }
             Ok(quick_xml::events::Event::Eof) => break,
             Err(_) => break,
@@ -290,6 +319,10 @@ fn scan_note_refs(xml: &str) -> Vec<(NoteKind, usize)> {
     refs
 }
 
+/// Whether the style of `run` and its lack of text make it a note reference.
+/// docx-rs drops the reference itself, and a writer other than Word need not
+/// style it, so this answers only where the run scan cannot vouch for the run
+/// (issue #2136).
 pub(in super::super) fn is_note_reference_run(run: &docx_rs::Run, notes: &NoteContext) -> bool {
     if let Some(ref style) = run.run_property.style
         && notes.note_style_ids.contains(&style.val)

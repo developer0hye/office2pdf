@@ -8,6 +8,8 @@
 //! - Each line break's `w:clear` (issue #2230). docx-rs keeps only a `w:br`'s
 //!   `w:type`, so a break that resumes text below a floating table reached the
 //!   converter as a plain one.
+//! - The notes the run references (issue #2136). docx-rs drops
+//!   `w:footnoteReference` and `w:endnoteReference`.
 //! - A Word horizontal line, the `v:rect o:hr="t"` in the run's `w:pict`
 //!   (issue #2251). docx-rs keeps a VML `v:shape` only.
 //!
@@ -35,6 +37,7 @@ use crate::parser::xml_util::{OOXML_XML_VERSION, decode_general_ref};
 
 use super::super::styles::parse_ligatures_value;
 use super::super::text::is_line_break;
+use super::NoteReference;
 use super::paragraph_cursor::{
     ParagraphCursor, ScannedParagraph, attribute_value, is_skipped_subtree,
 };
@@ -53,6 +56,19 @@ pub(in super::super) struct ScannedRun {
     line_break_clears: Vec<Option<BreakClear>>,
     /// The VML horizontal rules the run's own `w:pict` holds (issue #2251).
     horizontal_rules: Vec<HorizontalRule>,
+    note_references: Vec<ScannedNoteReference>,
+    /// The tabs, breaks and symbols of the run.
+    mark_count: usize,
+}
+
+/// A note reference of a run.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(in super::super) struct ScannedNoteReference {
+    pub(in super::super) reference: NoteReference,
+    /// How much of the run precedes it, in the units of [`content_length`].
+    pub(in super::super) position: usize,
+    /// `w:customMarkFollows`: the run's own text is the mark.
+    pub(in super::super) has_custom_mark: bool,
 }
 
 /// What the scan read for one converted run.
@@ -63,6 +79,9 @@ pub(in super::super) struct RunScan<'a> {
     /// the scan cannot vouch for them.
     pub(in super::super) line_break_clears: &'a [Option<BreakClear>],
     pub(in super::super) horizontal_rules: &'a [HorizontalRule],
+    /// The run's note references in order, or `None` where the scan cannot
+    /// vouch for the run.
+    pub(in super::super) note_references: Option<&'a [ScannedNoteReference]>,
 }
 
 /// A `w:br`'s `w:clear`; `none`, an absent value and an unknown one clear
@@ -86,6 +105,21 @@ fn drops_runs(local_name: &[u8]) -> bool {
 /// docx-rs and the raw part do not always preserve alike.
 fn text_key(text: &str) -> impl Iterator<Item = char> + '_ {
     text.chars().filter(|ch| !ch.is_whitespace())
+}
+
+/// How much of a run `child` takes up: the characters of its text key, or one
+/// for a tab, a break or a symbol. The scan counts the raw elements alike, so a
+/// place in the raw run is found among the children again.
+pub(in super::super) fn content_length(child: &docx_rs::RunChild) -> usize {
+    match child {
+        docx_rs::RunChild::Text(text) => text_key(&text.text).count(),
+        docx_rs::RunChild::Tab(_)
+        | docx_rs::RunChild::PTab(_)
+        | docx_rs::RunChild::Sym(_)
+        | docx_rs::RunChild::Break(_)
+        | docx_rs::RunChild::CarriageReturn(_) => 1,
+        _ => 0,
+    }
 }
 
 pub(in super::super) struct RunScanContext {
@@ -216,6 +250,11 @@ impl RunScanContext {
                 dropped_depth += 1;
                 continue;
             }
+            if matches!(name.as_ref(), b"tab" | b"ptab" | b"sym" | b"br" | b"cr")
+                && let Some((paragraph, run)) = current_run(&open_paragraphs, &open_runs)
+            {
+                paragraphs[paragraph].value[run].mark_count += 1;
+            }
             match name.as_ref() {
                 b"body" if !is_empty => in_body = true,
                 b"p" if in_body => {
@@ -284,6 +323,21 @@ impl RunScanContext {
                             .push(parse_break_clear(
                                 attribute_value(&reader, &element, b"clear").as_deref(),
                             ));
+                    }
+                }
+                b"footnoteReference" | b"endnoteReference" => {
+                    if let Some((paragraph, run)) = current_run(&open_paragraphs, &open_runs)
+                        && let Some(reference) = NoteReference::from_element(&element)
+                    {
+                        let run: &mut ScannedRun = &mut paragraphs[paragraph].value[run];
+                        run.note_references.push(ScannedNoteReference {
+                            reference,
+                            position: run.text_key.chars().count() + run.mark_count,
+                            has_custom_mark: matches!(
+                                attribute_value(&reader, &element, b"customMarkFollows").as_deref(),
+                                Some("1" | "true" | "on")
+                            ),
+                        });
                     }
                 }
                 b"t" if !is_empty && current_run(&open_paragraphs, &open_runs).is_some() => {
@@ -358,6 +412,7 @@ impl<'a> ParagraphRunScan<'a> {
             ligatures: scanned.ligatures,
             line_break_clears,
             horizontal_rules: &scanned.horizontal_rules,
+            note_references: Some(&scanned.note_references),
         }
     }
 }
@@ -391,6 +446,8 @@ mod tests {
             ligatures,
             line_break_clears: Vec::new(),
             horizontal_rules: Vec::new(),
+            note_references: Vec::new(),
+            mark_count: 0,
         }
     }
 
