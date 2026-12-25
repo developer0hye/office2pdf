@@ -1,0 +1,1351 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 59.904,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 74.88,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-d2cb7e753794",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 55.9872,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.0,
+        "x": 75.36,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-3c472843bec0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.52,
+        "x": 234.24,
+        "y": 224.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-2cbdff904de5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 72.0,
+        "y": 277.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-2640d5e64913",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 66.24,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-08459e6d31cd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 91.68,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-95ddfe27bf46",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 147.36,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-cf51e41a8b5b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 163.2,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-7f68f8dd7828",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 87.36,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-a06229493ecc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 107.52,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-8054d70631d3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 103.2,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-c7bc85de0131",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 51.36,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-ff23397c10ab",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 12.0,
+        "x": 50.4,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-bfa70b291593",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 81.12,
+        "y": 277.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-fbcdd7b6c040",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 73.92,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-c6eb29941b84",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 109.92,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-2312c5bb3672",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 92.64,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-1572566f5d48",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 100.8,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-32e745fcd47f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 156.48,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-567b6ed1d69c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 185.76,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-b119b2a7a35c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 96.48,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-ad852a90e962",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 105.12,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-a59c438c0a30",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 155.52,
+        "y": 279.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-a842198fbc3c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 176.16,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-785f17febeb1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 203.04,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-d36ecedee1f8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 62.88,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-546298cf1eb4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 141.12,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-39bd6cf8a884",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 69.12,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-0d1a04938c9a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 235.2,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-851ab13c4a9d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 84.96,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-9d9499456af2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 140.64,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-caed95bd7df8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 56.64,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-3b71d43e948b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 75.36,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-0d0472f9578c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 75.36,
+        "y": 99.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-5d9cd13287f7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 93.12,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-2e9f69acbae9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 86.4,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-b4effd335905",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 111.36,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-10734caaa43a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 108.0,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-b25d5de70a48",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 87.36,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-a903a5f61c06",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 50.4,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-9a1078f8ff82",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 50.4,
+        "y": 52.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-48edfc7f8d0a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 62.88,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-1e44b3b89d3b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 259.2,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-fdaff2937fce",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 140.64,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-364ea19232d0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 98.88,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-0d62e211bc99",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 112.8,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-67bb1a762afd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 57.12,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-0c202db6ffc7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 180.48,
+        "y": 52.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-ef614a6b8eab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 216.96,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-1d1486d2c0ad",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 171.84,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-72655b8b2b3b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 49.92,
+        "y": 277.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-d3397fb9ec69",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 222.72,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-51f8cc21ca8d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 113.76,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-cb41f5461dc2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 149.76,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-a80cc48c43c9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 279.84,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-851cfa7c9271",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 270.72,
+        "y": 224.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-95a74b8d5ff0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 113.28,
+        "y": 99.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-43f5b06c8c62",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 264.48,
+        "y": 224.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-6b321bfffef3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 150.72,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-143d0063f16c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.4,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-80cc1e025886",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 300.96,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-70ea2139274c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 62.88,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-76eedf667aa1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 101.76,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-3361137621f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 216.96,
+        "y": 224.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-401256a0d535",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 276.48,
+        "y": 224.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-5ffe9ceb9be5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 259.2,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-f1067c8c792a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 58.08,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-4bd4e5d2c58a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 120.0,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-32b26f8fb877",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.96,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-eca4b9ddc0d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 165.6,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-f5f1629183a3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 198.72,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-a701cd2c44fe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 231.84,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-cd5271cd0823",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 67.2,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-0bdf3ede4374",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 241.92,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-b6bca066318e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 57.12,
+        "y": 277.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-f8eedaa881c2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 223.2,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-80514259d07c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 69.6,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-8ae51e4e67cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 211.2,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-3ad74b11949e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 186.72,
+        "y": 54.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-801f26224415",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 135.36,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-8b5919871c3d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 194.88,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-9a004f345749",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 288.48,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-105058c7fdf3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 256.32,
+        "y": 222.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text and the lines of the table are at the same place within 0.5pt, the line below the table within 0.6pt; Word dithers every baseline to 0.24pt."
+      },
+      "id": "p1-7fb7cbde029c",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 83,
+    "duplicate": 0,
+    "total": 83,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

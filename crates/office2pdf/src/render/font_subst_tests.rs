@@ -711,6 +711,40 @@ fn configured_last_resort_is_appended_to_east_asian_split_chain() {
     );
 }
 
+/// An equation names no font in the document, but Word sets it in Cambria Math. A
+/// host without that face sets it in the math font of Typst and says so (issue #2860).
+#[test]
+fn an_equation_requests_the_math_font_of_word() {
+    let mut doc = korean_document_requesting("Arial", "x");
+    let crate::ir::Page::Flow(page) = &mut doc.pages[0] else {
+        panic!("a flow page");
+    };
+    assert_eq!(page.content.len(), 1);
+    page.content
+        .push(Block::MathEquation(crate::ir::MathEquation {
+            content: "x".to_string(),
+            display: true,
+            alignment: None,
+        }));
+    assert!(document_requests_font_families(&doc));
+
+    let fallbacks = |families: &[&str]| {
+        let context = FontSearchContext::for_test(Vec::new(), families, &[], &[]);
+        detect_missing_font_fallbacks_with_context(&doc, &context)
+    };
+    assert_eq!(
+        fallbacks(&["Arial", "New Computer Modern Math"]),
+        [(
+            "Cambria Math".to_string(),
+            "New Computer Modern Math".to_string()
+        )]
+    );
+    assert_eq!(
+        fallbacks(&["Arial", "Cambria Math", "New Computer Modern Math"]),
+        []
+    );
+}
+
 #[test]
 fn missing_cjk_coverage_reports_notdef_instead_of_staying_silent() {
     let context = FontSearchContext::for_test(Vec::new(), &[], &[], &[]);

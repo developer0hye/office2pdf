@@ -2814,7 +2814,7 @@ fn word_story_cell_content_height_pt(
             )
         };
         let line_pt: f64 = (line_box.top_em + line_box.bottom_em) * line_box.font_size_pt;
-        height_pt += paragraph.style.space_before.unwrap_or(0.0)
+        height_pt += collapsed_space_before(&cell.content, index, &paragraph.style).unwrap_or(0.0)
             + lines as f64 * line_pt
             + (lines - 1) as f64 * line_box.leading_pt;
         if !cell_grid_absorbs_space_after(&paragraph.style, line_grid_pitch, row_east_asian) {
@@ -3678,23 +3678,21 @@ fn generate_cell_content(
             // A `TOC` field inside a table cell is not a shape Word produces.
             Block::TableOfContents(_) => {}
             Block::Caption(caption) => {
-                let paragraph: CellParagraphCtx<'_> = cell_paragraph_context(
-                    ctx,
-                    blocks,
-                    i,
-                    &caption.paragraph,
-                    stacks_multiple_blocks,
-                );
+                let para: &Paragraph =
+                    &with_collapsed_space_before(blocks, i, &caption.paragraph, ctx);
+                let paragraph: CellParagraphCtx<'_> =
+                    cell_paragraph_context(ctx, blocks, i, para, stacks_multiple_blocks);
                 generate_cell_floating_images(
                     out,
                     &pending_floating_images,
                     ctx,
-                    cell_paragraph_anchor_offset_pt(&caption.paragraph, &paragraph),
+                    cell_paragraph_anchor_offset_pt(para, &paragraph),
                 );
                 pending_floating_images.clear();
-                generate_cell_paragraph(out, &caption.paragraph, &paragraph, ctx)?;
+                generate_cell_paragraph(out, para, &paragraph, ctx)?;
             }
             Block::Paragraph(para) => {
+                let para: &Paragraph = &with_collapsed_space_before(blocks, i, para, ctx);
                 let paragraph: CellParagraphCtx<'_> =
                     cell_paragraph_context(ctx, blocks, i, para, stacks_multiple_blocks);
                 generate_cell_floating_images(
@@ -3766,7 +3764,10 @@ fn generate_cell_content(
                     )?;
                 }
             }
-            Block::MathEquation(math) => generate_math_equation(out, math),
+            Block::MathEquation(math) => {
+                generate_math_equation(out, math);
+                ctx.sets_equations = true;
+            }
             Block::Chart(chart) => generate_chart(out, chart),
             Block::PageBreak | Block::ColumnBreak => {}
         }
@@ -3775,6 +3776,45 @@ fn generate_cell_content(
         generate_cell_floating_images(out, &pending_floating_images, ctx, 0.0);
     }
     Ok(())
+}
+
+/// The space above the paragraph at `index` of a cell that the paragraph above it does
+/// not leave already. Word separates two paragraphs of a cell by the larger of the space
+/// below the one and above the other, as in the body (measured in Word for Mac 16.118).
+/// With `w:doNotUseHTMLParagraphAutoSpacing` it leaves both; there the parser has added
+/// the space below to the space above, so that the larger one is their sum.
+fn collapsed_space_before(blocks: &[Block], index: usize, style: &ParagraphStyle) -> Option<f64> {
+    let above: Option<&Paragraph> = blocks[..index]
+        .iter()
+        .rev()
+        .find(|block| cell_block_has_flow_extent(block))
+        .and_then(|block| match block {
+            Block::Paragraph(paragraph) => Some(paragraph),
+            Block::Caption(caption) => Some(&caption.paragraph),
+            _ => None,
+        });
+    let left_above: f64 = above
+        .and_then(|paragraph| paragraph.style.space_after)
+        .unwrap_or(0.0);
+    style
+        .space_before
+        .map(|space_before| space_before - left_above.min(space_before).max(0.0))
+}
+
+/// `paragraph` with its [`collapsed_space_before`]. PowerPoint adds the two spaces up.
+fn with_collapsed_space_before<'a>(
+    blocks: &[Block],
+    index: usize,
+    paragraph: &'a Paragraph,
+    ctx: &GenCtx,
+) -> Cow<'a, Paragraph> {
+    let space_before: Option<f64> = collapsed_space_before(blocks, index, &paragraph.style);
+    if ctx.table_uses_powerpoint_line_box || space_before == paragraph.style.space_before {
+        return Cow::Borrowed(paragraph);
+    }
+    let mut paragraph: Paragraph = paragraph.clone();
+    paragraph.style.space_before = space_before;
+    Cow::Owned(paragraph)
 }
 
 fn cell_paragraph_context<'a>(
@@ -4404,9 +4444,6 @@ fn generate_cell_paragraph(
 
     // Suppressed when the grid-snapped line box already contains it, or the
     // gap would be counted twice (issues #500, #503).
-    // TODO(#625 follow-up: cells compose w:after + w:before additively via
-    // strong #v while body flow max-collapses them; Word's in-cell rule is
-    // unmeasured — probe before changing).
     if let Some(space_after) = style.space_after
         && !cell_grid_absorbs_space_after(style, cell.line_grid_pitch, cell.row_east_asian)
     {

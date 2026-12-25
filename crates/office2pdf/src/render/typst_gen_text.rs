@@ -2,7 +2,7 @@ use std::fmt::Write;
 
 use unicode_normalization::UnicodeNormalization;
 
-use crate::parser::omml::{EQUATION_LINE_ASCENT_EM, EQUATION_LINE_DESCENT_EM};
+use crate::parser::omml::{EQUATION_LEADING_EM, EQUATION_LINE_ASCENT_EM, EQUATION_LINE_DESCENT_EM};
 use crate::render::font_subst;
 
 use super::*;
@@ -4784,7 +4784,8 @@ pub(super) fn generate_run_with_context(
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     if let Some(equation) = run_equation(run) {
-        write_line_equation(out, equation, run.style.font_size, None);
+        write_line_equation(out, equation, &run.style, None);
+        ctx.sets_equations = true;
         return Ok(());
     }
     if let Some(inline_box) = run.inline_box.as_deref() {
@@ -4825,9 +4826,10 @@ fn generate_runs_with_metrics_in_context(
                 write_line_equation(
                     out,
                     equation,
-                    run.style.font_size,
+                    &run.style,
                     inline_box_line.equation_line_spacing,
                 );
+                ctx.sets_equations = true;
             } else if let Some(inline_box) = run.inline_box.as_deref() {
                 write_inline_text_box(
                     out,
@@ -6315,16 +6317,49 @@ fn write_inline_text_box(
     Ok(())
 }
 
+const EQUATION_LINE_FUNCTION: &str = "equation-line";
+
+/// Write what a document with equations needs before its text: the font of equations,
+/// which Typst chooses apart from that of the text around them, the width of a
+/// fraction, and the function that seats an equation in its line.
+///
+/// Measured in Word (issues #2859, #2860): the line is as tall as the tallest of the
+/// text, Cambria's line box and the equation with Cambria Math's leading above it. A
+/// proportional line spacing above 1 adds its share of Cambria's line box below that,
+/// however tall the equation is.
+pub(super) fn write_equation_preamble(out: &mut String) {
+    let _ = writeln!(
+        out,
+        "#show math.equation: set text(font: {})",
+        font_subst::font_with_fallbacks_for_text(EQUATION_FONT, "")
+    );
+    // Typst keeps 0.1em free on each side of a fraction and Word nothing. Within a
+    // class, the space to its neighbours stays that of a letter.
+    out.push_str(
+        "#show math.frac: it => if it.style == \"vertical\" { \
+         $class(\"normal\", #h(-0.1em) it #h(-0.1em))$ } else { it }\n",
+    );
+    // `measure` gives no baseline, but a line of a known ascent or descent does.
+    let _ = writeln!(
+        out,
+        "#let {EQUATION_LINE_FUNCTION}(eq, spacing) = context {{\n  \
+         let above = measure(text(top-edge: \"baseline\")[#box(height: 99em, baseline: 99em)#sym.wj#eq]).height - 99em.to-absolute()\n  \
+         let below = measure(text(bottom-edge: \"baseline\")[#box(height: 99em)#sym.wj#eq]).height - 99em.to-absolute()\n  \
+         let ascent = calc.max({EQUATION_LINE_ASCENT_EM}em.to-absolute(), above + {}em.to-absolute())\n  \
+         let descent = calc.max({EQUATION_LINE_DESCENT_EM}em.to-absolute(), below) + spacing.to-absolute()\n  \
+         box(height: ascent + descent, baseline: descent) + sym.wj + eq\n}}",
+        format_f64(EQUATION_LEADING_EM)
+    );
+}
+
 /// Write an equation that stands in a line of a paragraph.
 ///
-/// Measured in Word (issue #2859): the line is as tall as the tallest of the
-/// text, Cambria's line box and the equation. A proportional line spacing
-/// above 1 adds its share of Cambria's line box below that, however tall the
-/// equation is. An exact line keeps its height, and a taller equation reaches out of it.
+/// An exact line keeps its height, and a taller equation reaches out of it. In any other
+/// line [`write_equation_preamble`] has the rule.
 fn write_line_equation(
     out: &mut String,
     equation: &MathEquation,
-    font_size_pt: Option<f64>,
+    style: &TextStyle,
     line_spacing: Option<LineSpacing>,
 ) {
     let math: String = if equation.display {
@@ -6337,8 +6372,15 @@ fn write_line_equation(
     if is_seated(Alignment::Center) || is_seated(Alignment::Right) {
         out.push_str("#h(1fr)");
     }
-    if let Some(font_size_pt) = font_size_pt {
-        let _ = write!(out, "#text(size: {}pt)[", format_f64(font_size_pt));
+    let mut properties: Vec<String> = Vec::new();
+    if let Some(font_size_pt) = style.font_size {
+        properties.push(format!("size: {}pt", format_f64(font_size_pt)));
+    }
+    if let Some(color) = &style.color {
+        properties.push(format!("fill: {}", rgb(color)));
+    }
+    if !properties.is_empty() {
+        let _ = write!(out, "#text({})[", properties.join(", "));
     }
     match line_spacing {
         Some(LineSpacing::Exact(line_pt)) => {
@@ -6354,28 +6396,21 @@ fn write_line_equation(
                 format_f64(line_pt + 0.01)
             );
         }
-        Some(LineSpacing::Proportional(proportion)) if proportion > 1.0 => {
-            // `measure` gives no descent, but a line of a known ascent does.
+        spacing => {
+            let proportion: f64 = match spacing {
+                Some(LineSpacing::Proportional(proportion)) => proportion.max(1.0),
+                _ => 1.0,
+            };
             let _ = write!(
                 out,
-                "#context {{ let eq = {math}; let line = measure(text(bottom-edge: \"baseline\")[\
-                 #box(height: 99em)#sym.wj#eq]); let below = calc.max(line.height - \
-                 99em.to-absolute(), {EQUATION_LINE_DESCENT_EM}em.to-absolute()) + {}em; \
-                 box(height: {EQUATION_LINE_ASCENT_EM}em + below, baseline: below) + sym.wj + eq }}",
+                "#{EQUATION_LINE_FUNCTION}({math}, {}em)",
                 format_f64(
                     (proportion - 1.0) * (EQUATION_LINE_ASCENT_EM + EQUATION_LINE_DESCENT_EM)
                 )
             );
         }
-        _ => {
-            let _ = write!(
-                out,
-                "#box(height: {}em, baseline: {EQUATION_LINE_DESCENT_EM}em)#sym.wj{math}",
-                format_f64(EQUATION_LINE_ASCENT_EM + EQUATION_LINE_DESCENT_EM)
-            );
-        }
     }
-    if font_size_pt.is_some() {
+    if !properties.is_empty() {
         out.push(']');
     }
     if is_seated(Alignment::Center) || is_seated(Alignment::Left) {

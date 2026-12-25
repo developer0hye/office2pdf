@@ -141,6 +141,13 @@ impl Equations {
 
     /// The runs that stand for the content of an `m:oMathPara` or an `m:oMath`.
     fn mark_equation(&mut self, inner: &str, is_para: bool, prefix: &str) -> String {
+        let (properties, inner) = lift_run_properties(inner);
+        let inner: &str = &inner;
+        let properties: String = if properties.is_empty() {
+            properties
+        } else {
+            format!("<{prefix}rPr>{properties}</{prefix}rPr>")
+        };
         let alignment: Option<Alignment> =
             is_para.then(|| equation_alignment(inner, b"jc")).flatten();
         let lines: Vec<String> = if is_para {
@@ -158,7 +165,7 @@ impl Equations {
             }
             if !content.is_empty() {
                 runs.push_str(&format!(
-                    "<{prefix}r><{prefix}t>{MARK_OPEN}{}{MARK_CLOSE}</{prefix}t></{prefix}r>",
+                    "<{prefix}r>{properties}<{prefix}t>{MARK_OPEN}{}{MARK_CLOSE}</{prefix}t></{prefix}r>",
                     self.0.len()
                 ));
                 self.0.push(MathEquation {
@@ -348,6 +355,94 @@ impl Equations {
         split
     }
 }
+
+/// The colour and the size that everything in an equation states, as they stand in the
+/// `w:rPr`, and the equation without them. The run that takes the place of the equation
+/// gets them, so that they reach its bars and brackets and the height of its line. The
+/// first part is empty where they differ: then each run of the equation keeps its own.
+///
+/// `m:ctrlPr` states them for the bar of a fraction, a bracket, a root or a large
+/// operator. A structure without it has those of the paragraph.
+fn lift_run_properties(inner: &str) -> (String, Cow<'_, str>) {
+    let mut reader = Reader::from_str(inner);
+    let mut stated: Vec<(&str, &str)> = Vec::new();
+    let mut open: Option<(&str, &str)> = None;
+    let mut ranges: Vec<std::ops::Range<usize>> = Vec::new();
+    let mut structures: usize = 0;
+    let mut controls: usize = 0;
+    loop {
+        let start: usize = reader.buffer_position() as usize;
+        match reader.read_event() {
+            Ok(Event::Start(element)) => match element.local_name().as_ref() {
+                b"r" => open = Some(("", "")),
+                b"ctrlPr" => {
+                    controls += 1;
+                    open = Some(("", ""));
+                }
+                name if STRUCTURES.contains(&name) => structures += 1,
+                _ => {}
+            },
+            Ok(Event::End(element))
+                if matches!(element.local_name().as_ref(), b"r" | b"ctrlPr") =>
+            {
+                stated.extend(open.take());
+            }
+            Ok(Event::Empty(element)) => {
+                let Some((color, size)) = open.as_mut() else {
+                    continue;
+                };
+                let range = start..reader.buffer_position() as usize;
+                match element.local_name().as_ref() {
+                    b"color" => *color = &inner[range.clone()],
+                    b"sz" => *size = &inner[range.clone()],
+                    _ => continue,
+                }
+                ranges.push(range);
+            }
+            Ok(Event::Eof) | Err(_) => break,
+            Ok(_) => {}
+        }
+    }
+    let agreed: Option<(&str, &str)> = stated
+        .first()
+        .copied()
+        .filter(|first| controls >= structures && stated.iter().all(|other| other == first));
+    let Some((color, size)) = agreed.filter(|_| !ranges.is_empty()) else {
+        return (String::new(), Cow::Borrowed(inner));
+    };
+    let mut rest = String::with_capacity(inner.len());
+    let mut copied: usize = 0;
+    for range in ranges {
+        rest.push_str(&inner[copied..range.start]);
+        copied = range.end;
+    }
+    rest.push_str(&inner[copied..]);
+    (format!("{color}{size}"), Cow::Owned(rest))
+}
+
+/// The elements of an equation that draw a sign of their own or place their parts, and
+/// so have an `m:ctrlPr`.
+const STRUCTURES: [&[u8]; 19] = [
+    b"acc",
+    b"bar",
+    b"borderBox",
+    b"box",
+    b"d",
+    b"eqArr",
+    b"f",
+    b"func",
+    b"groupChr",
+    b"limLow",
+    b"limUpp",
+    b"m",
+    b"nary",
+    b"phant",
+    b"rad",
+    b"sPre",
+    b"sSub",
+    b"sSubSup",
+    b"sSup",
+];
 
 /// Whether paragraphs stand directly in an element, or runs in the paragraph.
 fn holds_paragraph_content(local_name: &[u8]) -> bool {

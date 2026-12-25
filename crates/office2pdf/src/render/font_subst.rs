@@ -753,6 +753,9 @@ fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'stat
         "calibri light" => (SansSerif, &["Calibri", "Carlito", "Liberation Sans"]),
         "carlito" => (SansSerif, &["Calibri", "Liberation Sans", "Arimo", "Arial"]),
         "cambria" => (Serif, &["Caladea", "Liberation Serif"]),
+        // Typst's own math font: equations need its layout table, and text in this
+        // face is mostly math signs, which the substitutes of Cambria lack.
+        "cambria math" => (Serif, &["New Computer Modern Math"]),
         "arial" => (SansSerif, &["Liberation Sans", "Arimo"]),
         "times new roman" => (Serif, &["Liberation Serif", "Tinos"]),
         // The same pair the other way round. LibreOffice writes `Liberation
@@ -1938,9 +1941,9 @@ fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(&str, &str) -> bool
         | Block::InlineImages(_)
         | Block::FloatingImage(_)
         | Block::FloatingShape(_)
-        | Block::MathEquation(_)
         | Block::PageBreak
         | Block::ColumnBreak => true,
+        Block::MathEquation(_) => visitor(super::typst_gen::EQUATION_FONT, ""),
     }
 }
 
