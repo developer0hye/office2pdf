@@ -42,13 +42,13 @@ fn test_nth_root() {
 #[test]
 fn test_parentheses() {
     let xml = r#"<m:d><m:dPr><m:begChr m:val="("/><m:endChr m:val=")"/></m:dPr><m:e><m:r><m:t>x+y</m:t></m:r></m:e></m:d>"#;
-    assert_eq!(omml_to_typst(xml), r"lr(\(x+y\))");
+    assert_eq!(omml_to_typst(xml), r"lr(size: #90%, \(x+y\))");
 }
 
 #[test]
 fn test_complex_equation() {
     let xml = "<m:f><m:num><m:sSup><m:e><m:r><m:t>a</m:t></m:r></m:e><m:sup><m:r><m:t>2</m:t></m:r></m:sup></m:sSup></m:num><m:den><m:d><m:e><m:r><m:t>b</m:t></m:r><m:r><m:t>+</m:t></m:r><m:r><m:t>c</m:t></m:r></m:e></m:d></m:den></m:f>";
-    assert_eq!(omml_to_typst(xml), r"frac(a^2, lr(\(b+c\)))");
+    assert_eq!(omml_to_typst(xml), r"frac(a^2, lr(size: #90%, \(b+c\)))");
 }
 
 #[test]
@@ -526,13 +526,13 @@ fn test_floor_ceiling_delimiters() {
 #[test]
 fn test_floor_delimiter_via_omml() {
     let xml = r#"<m:d><m:dPr><m:begChr m:val="⌊"/><m:endChr m:val="⌋"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d>"#;
-    assert_eq!(omml_to_typst(xml), r"lr(\⌊x\⌋)");
+    assert_eq!(omml_to_typst(xml), r"lr(size: #90%, \⌊x\⌋)");
 }
 
 #[test]
 fn test_ceiling_delimiter_via_omml() {
     let xml = r#"<m:d><m:dPr><m:begChr m:val="⌈"/><m:endChr m:val="⌉"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d>"#;
-    assert_eq!(omml_to_typst(xml), r"lr(\⌈x\⌉)");
+    assert_eq!(omml_to_typst(xml), r"lr(size: #90%, \⌈x\⌉)");
 }
 
 // --- Extended accent mappings ---
@@ -585,7 +585,7 @@ fn test_big_and_via_omml() {
 
 /// Each structure with an operand slot per `{}`, and the number of slots.
 #[cfg(not(target_arch = "wasm32"))]
-const STRUCTURES: [(&str, usize); 21] = [
+const STRUCTURES: [(&str, usize); 30] = [
     ("<m:sSup><m:e>{}</m:e><m:sup>{}</m:sup></m:sSup>", 2),
     ("<m:sSub><m:e>{}</m:e><m:sub>{}</m:sub></m:sSub>", 2),
     (
@@ -616,7 +616,34 @@ const STRUCTURES: [(&str, usize); 21] = [
         1,
     ),
     ("<m:groupChr><m:e>{}</m:e></m:groupChr>", 1),
+    (
+        "<m:sPre><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:sPre>",
+        3,
+    ),
+    ("<m:box><m:e>{}</m:e></m:box>", 1),
+    ("<m:borderBox><m:e>{}</m:e></m:borderBox>", 1),
+    (
+        r#"<m:borderBox><m:borderBoxPr><m:hideTop/><m:strikeH/><m:strikeV/></m:borderBoxPr><m:e>{}</m:e></m:borderBox>"#,
+        1,
+    ),
+    (
+        r#"<m:borderBox><m:borderBoxPr><m:hideTop/><m:hideBot/><m:hideLeft/><m:hideRight/><m:strikeBLTR/><m:strikeTLBR/></m:borderBoxPr><m:e>{}</m:e></m:borderBox>"#,
+        1,
+    ),
+    ("<m:phant><m:e>{}</m:e></m:phant>", 1),
+    (
+        r#"<m:phant><m:phantPr><m:show m:val="0"/><m:zeroWid/></m:phantPr><m:e>{}</m:e></m:phant>"#,
+        1,
+    ),
     ("<m:d><m:e>{}</m:e></m:d>", 1),
+    (
+        r#"<m:d><m:dPr><m:begChr m:val="{"/><m:endChr m:val=""/></m:dPr><m:e>{}</m:e></m:d>"#,
+        1,
+    ),
+    (
+        r#"<m:d><m:dPr><m:begChr m:val=""/><m:endChr m:val="|"/></m:dPr><m:e>{}</m:e><m:e>{}</m:e></m:d>"#,
+        2,
+    ),
     ("<m:d><m:e>{}</m:e><m:e>{}</m:e></m:d>", 2),
     (
         r#"<m:d><m:dPr><m:begChr m:val=""/><m:endChr m:val=""/></m:dPr><m:e>{}</m:e></m:d>"#,
@@ -702,7 +729,7 @@ fn an_empty_operand_keeps_the_size_word_gives_it() {
         ("<m:acc><m:e/></m:acc>".to_string(), format!("hat({blank})")),
         (
             format!("<m:m><m:mr><m:e/><m:e>{x}</m:e></m:mr></m:m>"),
-            format!("mat({blank}, x)"),
+            matrix(&[vec![blank, "x"]]),
         ),
         (
             format!("<m:eqArr><m:e>{x}</m:e><m:e/></m:eqArr>"),
@@ -821,6 +848,8 @@ fn every_character_stays_in_its_operand() {
             format!("<m:f><m:num>{run}</m:num><m:den>{run}</m:den></m:f>"),
             format!("<m:sSup><m:e>{run}</m:e><m:sup>{run}</m:sup></m:sSup>"),
             format!("<m:m><m:mr><m:e>{run}</m:e><m:e>{run}</m:e></m:mr></m:m>"),
+            format!("<m:sPre><m:sub>{run}</m:sub><m:sup/><m:e>{run}</m:e></m:sPre>"),
+            format!("<m:borderBox><m:e>{run}</m:e></m:borderBox><m:box><m:e>{run}</m:e></m:box>"),
             format!(
                 "<m:limLow><m:e><m:groupChr><m:e>{run}</m:e></m:groupChr></m:e><m:lim>{run}</m:lim></m:limLow>"
             ),
@@ -934,12 +963,12 @@ fn brackets_grow_with_their_content_whichever_way_they_face() {
     let fraction =
         "<m:f><m:num><m:r><m:t>x</m:t></m:r></m:num><m:den><m:r><m:t>y</m:t></m:r></m:den></m:f>";
     for (begin, end, expected) in [
-        ("[", "[", r"lr(\[frac(x, y)\[)"),
-        ("]", "[", r"lr(\]frac(x, y)\[)"),
-        ("|", "|", r"lr(\|frac(x, y)\|)"),
-        ("∥", "∥", "lr(‖frac(x, y)‖)"),
-        ("〈", "〉", r"lr(\⟨frac(x, y)\⟩)"),
-        ("a", "a", "lr(a frac(x, y)a)"),
+        ("[", "[", r"lr(size: #90%, \[frac(x, y)\[)"),
+        ("]", "[", r"lr(size: #90%, \]frac(x, y)\[)"),
+        ("|", "|", r"lr(size: #90%, \|frac(x, y)\|)"),
+        ("∥", "∥", "lr(size: #90%, ‖frac(x, y)‖)"),
+        ("〈", "〉", r"lr(size: #90%, \⟨frac(x, y)\⟩)"),
+        ("a", "a", "lr(size: #90%, a frac(x, y)a)"),
     ] {
         assert_eq!(
             omml_to_typst(&format!(
@@ -988,15 +1017,43 @@ fn typed_spaces_of_an_equation_are_set() {
 
 /// The Typst math for an equation array with these lines.
 fn equation_array(lines: &[&str]) -> String {
-    let lines: Vec<String> = lines
+    let rows: Vec<Vec<&str>> = lines.iter().map(|line| vec![*line]).collect();
+    format!("mat(delim: #none, row-gap: #0pt, {})", stacked_rows(&rows))
+}
+
+/// The Typst math for a matrix with these cells.
+fn matrix(rows: &[Vec<&str>]) -> String {
+    format!(
+        "mat(delim: #none, column-gap: #1em, row-gap: #0pt, {})",
+        stacked_rows(rows)
+    )
+}
+
+/// The rows of an array or a matrix, at the size of the line around it. The boxes
+/// keep two rows as far apart as two lines of Cambria.
+fn stacked_rows(rows: &[Vec<&str>]) -> String {
+    let rows: Vec<String> = rows
         .iter()
-        .map(|line| {
-            format!(
-                "{ARRAY_LINE_STYLE}({line} class(\"closing\", #box(height: 1.1724em, baseline: 0.2222em)))"
-            )
+        .enumerate()
+        .map(|(index, cells)| {
+            let strut: &str = match (index == 0, index + 1 == rows.len()) {
+                (true, true) => "",
+                (true, false) => " class(\"closing\", #box(height: 0.2222em, baseline: 0.2222em))",
+                (false, false) => " class(\"closing\", #box(height: 1.1724em, baseline: 0.2222em))",
+                (false, true) => " class(\"closing\", #box(height: 0.9502em, baseline: 0em))",
+            };
+            let cells: Vec<String> = cells
+                .iter()
+                .enumerate()
+                .map(|(column, cell)| {
+                    let strut: &str = if column == 0 { strut } else { "" };
+                    format!("{ARRAY_LINE_STYLE}({cell}{strut})")
+                })
+                .collect();
+            cells.join(", ")
         })
         .collect();
-    format!("mat(delim: #none, row-gap: #0pt, {})", lines.join("; "))
+    rows.join("; ")
 }
 
 /// In an array `&` aligns the lines and `#` starts the equation's number. In a
@@ -1045,5 +1102,313 @@ fn a_document_with_literal_equation_text_converts() {
     for equation in ["𝑥1+𝑥2=5", "𝑥<5&𝑦>1", "$5 #1 \"𝑎\"", "𝑎/𝑏+𝑐\\𝑑+𝑒_1"]
     {
         assert!(text.contains(equation), "no {equation} in {text}");
+    }
+}
+
+// --- Issue #2861: structures that lost their content or their brackets ---
+
+fn run(text: &str) -> String {
+    format!("<m:r><m:t>{text}</m:t></m:r>")
+}
+
+/// An `m:d` around `parts` with the given `m:dPr` children.
+fn delimited(properties: &str, parts: &[String]) -> String {
+    let parts: String = parts
+        .iter()
+        .map(|part| format!("<m:e>{part}</m:e>"))
+        .collect();
+    format!("<m:d><m:dPr>{properties}</m:dPr>{parts}</m:d>")
+}
+
+/// The runs of an equation on the page, set in the style of a line of text.
+#[cfg(not(target_arch = "wasm32"))]
+fn set_runs(omml: &str) -> Vec<crate::render::pdf::PlacedTextRun> {
+    let typst: String = omml_to_typst(omml).replace(ARRAY_LINE_STYLE, "inline");
+    crate::render::pdf::compiled_text_runs(&format!("${typst}$"), 0)
+        .unwrap_or_else(|error| panic!("`{typst}`: {error}"))
+}
+
+/// Where the text `text` of an equation starts, from the left and from the top.
+#[cfg(not(target_arch = "wasm32"))]
+fn place_of(omml: &str, text: &str) -> (f64, f64) {
+    let runs = set_runs(omml);
+    let found = runs
+        .iter()
+        .find(|run| run.text == text)
+        .unwrap_or_else(|| panic!("no {text} in {omml}"));
+    (found.left_pt, found.baseline_pt)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn characters_of(omml: &str) -> String {
+    set_characters(&omml_to_typst(omml).replace(ARRAY_LINE_STYLE, "inline"))
+}
+
+/// `⁷₃X`: both scripts stand to the left of the letter.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn scripts_before_the_base_stand_to_its_left() {
+    let omml: String = format!(
+        "<m:sPre><m:sub>{}</m:sub><m:sup>{}</m:sup><m:e>{}</m:e></m:sPre>{}",
+        run("3"),
+        run("7"),
+        run("X"),
+        run("+y")
+    );
+    let (base_left, base_line) = place_of(&omml, "𝑋");
+    let (sub_left, sub_line) = place_of(&omml, "3");
+    let (sup_left, sup_line) = place_of(&omml, "7");
+    assert!(sub_left < base_left && sup_left < base_left);
+    assert!(sup_line < base_line && base_line < sub_line);
+    assert!(characters_of(&omml).ends_with("+y"));
+}
+
+/// Boxes, frames, phantoms that are shown and marks of inserted text leave their
+/// content in the equation.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_structure_around_a_part_of_an_equation_keeps_it() {
+    let part: String = run("abc");
+    for structure in [
+        format!("<m:box><m:boxPr><m:opEmu/></m:boxPr><m:e>{part}</m:e></m:box>"),
+        format!("<m:borderBox><m:e>{part}</m:e></m:borderBox>"),
+        format!(
+            "<m:borderBox><m:borderBoxPr><m:strikeH/></m:borderBoxPr><m:e>{part}</m:e></m:borderBox>"
+        ),
+        format!("<m:phant><m:e>{part}</m:e></m:phant>"),
+        format!(
+            r#"<m:phant><m:phantPr><m:show m:val="1"/></m:phantPr><m:e>{part}</m:e></m:phant>"#
+        ),
+        format!(r#"<w:ins w:id="1">{part}</w:ins>"#),
+        format!("<w:sdt><w:sdtPr><w:id/></w:sdtPr><w:sdtContent>{part}</w:sdtContent></w:sdt>"),
+    ] {
+        let omml: String = format!("{}{structure}{}", run("x+"), run("+y"));
+        assert_eq!(characters_of(&omml), "x+abc+y", "{structure}");
+    }
+    let deleted: String = format!(r#"{}<w:del w:id="1">{part}</w:del>{}"#, run("x+"), run("y"));
+    assert_eq!(characters_of(&deleted), "x+y");
+}
+
+/// A hidden phantom leaves the place of its content blank, or none with
+/// `m:zeroWid`.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_hidden_phantom_only_keeps_its_place() {
+    let with = |properties: &str| -> String {
+        format!(
+            "{}<m:phant><m:phantPr>{properties}</m:phantPr><m:e>{}</m:e></m:phant>{}",
+            run("x"),
+            run("abc"),
+            run("y")
+        )
+    };
+    let shown: String = with("");
+    let hidden: String = with(r#"<m:show m:val="0"/>"#);
+    let without_width: String = with(r#"<m:show m:val="0"/><m:zeroWid m:val="1"/>"#);
+    assert_eq!(characters_of(&hidden), "xy");
+    let left_of_y = |omml: &str| {
+        let runs = set_runs(omml);
+        let last = runs.last().unwrap();
+        assert!(last.text.ends_with('𝑦'), "{omml}");
+        last.left_pt
+    };
+    let shown_left: f64 = place_of(&(shown + &run("=2")), "2").0;
+    let hidden_left: f64 = place_of(&(hidden.clone() + &run("=2")), "2").0;
+    assert!((shown_left - hidden_left).abs() < 0.01);
+    assert!(left_of_y(&hidden) - left_of_y(&without_width) > 10.0);
+}
+
+/// Word draws a line on every side of a frame that is not hidden, and leaves
+/// room for it there.
+#[test]
+fn a_frame_has_lines_and_room_on_the_sides_it_shows() {
+    let frame = |properties: &str| -> String {
+        omml_to_typst(&format!(
+            "<m:borderBox><m:borderBoxPr>{properties}</m:borderBoxPr><m:e>{}</m:e></m:borderBox>",
+            run("x")
+        ))
+    };
+    let all: String = frame("");
+    assert!(all.contains("stroke: (top: 0.065em, bottom: 0.065em, left: 0.065em, right: 0.065em)"));
+    assert!(all.contains("inset: (top: 0.2em, bottom: 0.2em, left: 0.2em, right: 0.2em)"));
+    assert!(!all.contains("line("));
+
+    let two: String = frame(r#"<m:hideTop m:val="1"/><m:hideLeft/><m:hideRight m:val="0"/>"#);
+    assert!(two.contains("stroke: (bottom: 0.065em, right: 0.065em)"));
+    assert!(two.contains("inset: (bottom: 0.2em, right: 0.2em)"));
+
+    let struck: String =
+        frame("<m:hideTop/><m:hideBot/><m:hideLeft/><m:hideRight/><m:strikeBLTR/>");
+    assert!(struck.contains("stroke: (:)") && struck.contains("inset: (:)"));
+    assert_eq!(struck.matches("place(line(").count(), 1);
+    assert!(struck.contains("start: (0pt, height), end: (width, 0pt)"));
+}
+
+/// Word draws the one bracket there is, as high as the content, and leaves the
+/// brackets of the content alone.
+#[test]
+fn a_bracket_without_a_partner_is_drawn() {
+    let fraction: String = format!(
+        "<m:f><m:num>{}</m:num><m:den>{}</m:den></m:f>",
+        run("x"),
+        run("y")
+    );
+    for (begin, end, expected) in [
+        (
+            "{",
+            "",
+            r#"lr(size: #90%, \{frac(x, y)class("closing", #box()))"#,
+        ),
+        (
+            "",
+            "|",
+            r#"lr(size: #90%, class("opening", #box())frac(x, y)\|)"#,
+        ),
+        ("", "", "frac(x, y)"),
+    ] {
+        let properties: String = format!(r#"<m:begChr m:val="{begin}"/><m:endChr m:val="{end}"/>"#);
+        assert_eq!(
+            omml_to_typst(&delimited(&properties, std::slice::from_ref(&fraction))),
+            expected
+        );
+    }
+}
+
+/// Word separates the parts with a bar unless the equation names another sign.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_parts_between_brackets_keep_their_separator() {
+    let parts: [String; 3] = ["A", "B", "C"].map(run);
+    for (properties, expected) in [
+        ("", "(A|B|C)"),
+        (r#"<m:sepChr m:val=";"/>"#, "(A;B;C)"),
+        (r#"<m:sepChr m:val=","/>"#, "(A,B,C)"),
+        (r#"<m:sepChr m:val=""/>"#, "(ABC)"),
+        (r#"<m:begChr m:val=""/><m:endChr m:val=""/>"#, "A|B|C"),
+    ] {
+        assert_eq!(characters_of(&delimited(properties, &parts)), expected);
+    }
+}
+
+/// A matrix has the brackets of the `m:d` around it and none of its own.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_matrix_has_no_brackets_of_its_own() {
+    let matrix: String = format!(
+        "<m:m><m:mr><m:e>{}</m:e><m:e>{}</m:e></m:mr></m:m>",
+        run("a"),
+        run("b")
+    );
+    assert_eq!(characters_of(&matrix), "ab");
+    let square: &str = r#"<m:begChr m:val="["/><m:endChr m:val="]"/>"#;
+    assert_eq!(
+        characters_of(&delimited(square, std::slice::from_ref(&matrix))),
+        "[ab]"
+    );
+    // Its cells are as large as the text of the line.
+    let size = |omml: &str| set_runs(omml).last().unwrap().font_size_pt;
+    assert_eq!(size(&matrix), size(&run("b")));
+}
+
+/// The number a Typst document prints.
+#[cfg(not(target_arch = "wasm32"))]
+fn printed_number(source: &str) -> f64 {
+    let runs = crate::render::pdf::compiled_text_runs(source, 0)
+        .unwrap_or_else(|error| panic!("`{source}`: {error}"));
+    let text: String = runs.iter().map(|run| run.text.as_str()).collect();
+    text.parse()
+        .unwrap_or_else(|error| panic!("{text}: {error}"))
+}
+
+/// Two rows of letters are as far apart as two lines of Cambria, whichever letters
+/// they are, and the array ends at its first and last characters: Word gives it no room above or
+/// below them.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn rows_are_a_line_apart_and_the_array_as_high_as_its_characters() {
+    let array = |rows: &[&str]| -> String {
+        let rows: String = rows
+            .iter()
+            .map(|text| format!("<m:mr><m:e>{}</m:e></m:mr>", run(text)))
+            .collect();
+        format!("<m:m>{rows}</m:m>")
+    };
+    let line_pt: f64 = 1.1724 * 11.0;
+    let baselines: Vec<f64> = set_runs(&array(&["a", "b", "y", "c"]))
+        .iter()
+        .map(|run| run.baseline_pt)
+        .collect();
+    for pair in baselines.windows(2) {
+        assert!((pair[1] - pair[0] - line_pt).abs() < 0.05, "{baselines:?}");
+    }
+
+    let height = |rows: &[&str]| -> f64 {
+        let typst: String = omml_to_typst(&array(rows)).replace(ARRAY_LINE_STYLE, "inline");
+        printed_number(&format!(
+            "#set text(top-edge: \"bounds\", bottom-edge: \"bounds\")\n\
+             #context {{ let size = measure($inline({typst})$); str(size.height.pt()) }}"
+        ))
+    };
+    let one: f64 = height(&["b"]);
+    let two: f64 = height(&["b", "b"]);
+    assert!(one < 10.0, "{one}pt");
+    assert!((two - one - line_pt).abs() < 0.05, "{one}pt and {two}pt");
+}
+
+/// Word makes a bracket as high as its content. The next larger one of the font
+/// is not taken where a smaller one covers most of it.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_bracket_is_not_much_higher_than_its_content() {
+    let fraction: String = format!(
+        "<m:f><m:num>{}</m:num><m:den>{}</m:den></m:f>",
+        run("p"),
+        run("q")
+    );
+    let height = |omml: &str| -> f64 {
+        let source: String = format!(
+            "#context {{ let height = measure($display({})$).height; str(height.pt()) }}",
+            omml_to_typst(omml)
+        );
+        printed_number(&source)
+    };
+    let bare: f64 = height(&fraction);
+    let bracketed: f64 = height(&delimited("", &[fraction]));
+    assert!(bracketed - bare < 3.0, "{bare}pt and {bracketed}pt");
+}
+
+/// Ten lines with a structure each. All but the hidden part used to lose
+/// something or to get a sign that Word does not draw.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_with_every_equation_structure_keeps_its_text() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2861-equation-structures.docx");
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let output = crate::render::typst_gen::generate_typst(&document).expect("it generates");
+    let text: String = crate::render::pdf::compiled_text_runs(&output.source, 0)
+        .expect("it compiles")
+        .into_iter()
+        .map(|run| run.text)
+        .collect();
+    for part in [
+        "𝐶146→𝑁147+𝑒−",
+        "{𝑥,𝑥≥0",
+        "𝐺(𝑥)|=2",
+        "𝐴=[1001]",
+        "brackets:𝑎𝑐𝑏𝑑in",
+        "𝑃(𝐴|𝐵)=0.5,𝑄(𝑎;𝑏)",
+        "𝑎=𝑏+𝐸=𝑚𝑐2",
+        "𝑥+𝑦=𝑥",
+        "1+3",
+        "𝑝+𝑞=1",
+    ] {
+        let text: String = text.split_whitespace().collect();
+        assert!(text.contains(part), "no {part} in {text}");
     }
 }
