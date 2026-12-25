@@ -71,12 +71,14 @@ Every [GitHub release](https://github.com/developer0hye/office2pdf/releases) shi
 
 | Platform | Asset |
 |----------|-------|
-| Linux x86_64 (glibc) | `office2pdf-<version>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux x86_64 (glibc 2.28 or newer) | `office2pdf-<version>-x86_64-unknown-linux-gnu.tar.gz` |
 | Linux x86_64 (static musl) | `office2pdf-<version>-x86_64-unknown-linux-musl.tar.gz` |
-| Linux ARM64 | `office2pdf-<version>-aarch64-unknown-linux-gnu.tar.gz` |
+| Linux ARM64 (glibc 2.28 or newer) | `office2pdf-<version>-aarch64-unknown-linux-gnu.tar.gz` |
 | macOS Apple Silicon | `office2pdf-<version>-aarch64-apple-darwin.tar.gz` |
 | macOS Intel | `office2pdf-<version>-x86_64-apple-darwin.tar.gz` |
 | Windows x86_64 | `office2pdf-<version>-x86_64-pc-windows-msvc.zip` |
+
+The glibc 2.28 floor (RHEL 8, Debian 10) applies to releases after v0.12.1. The v0.12.1 glibc binaries need 2.43 on x86_64 and 2.35 on ARM64; on an older x86_64 system, use the static musl build.
 
 On Linux and macOS, download, extract, and place the binary on your `PATH`:
 
