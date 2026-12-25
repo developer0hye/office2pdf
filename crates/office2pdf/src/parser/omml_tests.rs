@@ -806,3 +806,204 @@ fn a_document_with_empty_operands_converts() {
     assert!(text.ends_with("After the equations."), "{text}");
     assert_eq!(text.matches('𝑥').count(), 5, "{text}");
 }
+
+// --- Issue #2858: characters that mean something to Typst ---
+
+/// The characters of `$typst$` as set on the page, with the math letters and
+/// signs back in the form a document writes them.
+#[cfg(not(target_arch = "wasm32"))]
+fn set_characters(typst: &str) -> String {
+    let source: String = format!("${typst}$");
+    let runs = crate::render::pdf::compiled_text_runs(&source, 0)
+        .unwrap_or_else(|error| panic!("`{typst}`: {error}"));
+    let text: String = runs.iter().map(|run| run.text.as_str()).collect();
+    // Two primes in a row are one glyph.
+    text.replace('″', "′′")
+        .chars()
+        .map(|character| match character {
+            '𝐴'..='𝑍' => char::from(b'A' + (character as u32 - '𝐴' as u32) as u8),
+            '𝑎'..='𝑧' => char::from(b'a' + (character as u32 - '𝑎' as u32) as u8),
+            'ℎ' => 'h',
+            '−' => '-',
+            '∗' => '*',
+            '′' => '\'',
+            '∼' => '~',
+            other => other,
+        })
+        .collect()
+}
+
+fn printable_ascii() -> impl Iterator<Item = char> {
+    ('!'..='~').chain(['√', '∛', '∜'])
+}
+
+/// `<m:t>` is text. Whatever stands in it is set, and nothing else.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn every_character_of_an_equation_is_set_as_it_is() {
+    for character in printable_ascii() {
+        for text in [
+            format!("{character}"),
+            format!("x{character}"),
+            format!("{character}x"),
+            format!("x{character}x"),
+            format!("2{character}2"),
+            format!("{character}{character}"),
+        ] {
+            let typst: String = map_math_text(&text);
+            assert_eq!(set_characters(&typst), text, "{text} became `{typst}`");
+        }
+    }
+}
+
+/// Typst reads these as one sign, a comment, a spread, a name, a call or code.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn characters_of_an_equation_do_not_join() {
+    for text in [
+        "->", "<-", "<->", "=>", "<=", ">=", "!=", ":=", "<<", ">>", "||", "[|", "|]", "~>", "...",
+        "..x", "//x", "/*x", "x*/", "x1", "x1y2", "sin2", "a.b", "f(x)", "]0,1[", "$5$",
+        "#let x=1",
+    ] {
+        let typst: String = map_math_text(text);
+        assert_eq!(set_characters(&typst), text, "{text} became `{typst}`");
+    }
+}
+
+/// A character must not end the argument or the call that holds it.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn every_character_stays_in_its_operand() {
+    for character in printable_ascii() {
+        let text: String = character.to_string();
+        let run: String = format!(
+            "<m:r><m:t>x{}y</m:t></m:r>",
+            quick_xml::escape::escape(&text)
+        );
+        for omml in [
+            format!("<m:f><m:num>{run}</m:num><m:den>{run}</m:den></m:f>"),
+            format!("<m:sSup><m:e>{run}</m:e><m:sup>{run}</m:sup></m:sSup>"),
+            format!("<m:m><m:mr><m:e>{run}</m:e><m:e>{run}</m:e></m:mr></m:m>"),
+            format!(
+                "<m:limLow><m:e><m:groupChr><m:e>{run}</m:e></m:groupChr></m:e><m:lim>{run}</m:lim></m:limLow>"
+            ),
+        ] {
+            let typst: String = omml_to_typst(&omml);
+            let set: String = set_characters(&typst);
+            let operand: String = format!("x{character}y");
+            assert_eq!(set.matches(&operand).count(), 2, "{text} gave `{typst}`");
+        }
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn any_character_can_be_a_bracket() {
+    for character in printable_ascii() {
+        let chr: String = quick_xml::escape::escape(character.to_string()).into_owned();
+        for (begin, end) in [(chr.as_str(), ")"), ("(", chr.as_str()), (&chr, &chr)] {
+            let typst: String = omml_to_typst(&format!(
+                r#"<m:d><m:dPr><m:begChr m:val="{begin}"/><m:endChr m:val="{end}"/></m:dPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:d>"#
+            ));
+            assert!(
+                set_characters(&typst).contains('x'),
+                "{begin}{end} gave `{typst}`"
+            );
+        }
+    }
+}
+
+/// XML writes `<`, `>` and `&` as references, which split the text of a run.
+#[test]
+fn references_in_an_equation_are_characters() {
+    let xml = r#"<w:document><w:body><w:p><m:oMath><m:r><m:t>x&lt;5&#38;y&#x3E;1</m:t></m:r><m:d><m:dPr><m:begChr m:val="&lt;"/><m:endChr m:val="&gt;"/></m:dPr><m:e><m:r><m:t>a</m:t></m:r></m:e></m:d></m:oMath></w:p></w:body></w:document>"#;
+    assert_eq!(
+        scan_math_equations(xml),
+        [(0, r"x\<5\&y\>1⟨a⟩".to_string(), false)]
+    );
+}
+
+/// Word sets a typed space on top of the space around an operator. It absorbs
+/// one after a comma and nearly so after a colon, where Typst leaves a space of
+/// its own. After a full stop Word leaves a space and Typst does not, so the
+/// typed one is set.
+#[test]
+fn typed_spaces_of_an_equation_are_set() {
+    for (text, typst) in [
+        ("a = b", r#"a" "=" "b"#),
+        ("  [2]  ", r#""  "\[2\]"  ""#),
+        ("a\n b", r#"a"  "b"#),
+        ("a\u{2003}b", "a\"\u{2003}\"b"),
+        ("a, b", r"a\, b"),
+        ("a,  b", r#"a\," "b"#),
+        ("가 나", r#"upright("가")" "upright("나")"#),
+        ("a: b", r"a\: b"),
+        ("a. b", r#"a\." "b"#),
+        ("sin x", r#"sin" "x"#),
+        ("sin (x)", r#"sin" "\(x\)"#),
+    ] {
+        assert_eq!(map_math_text(text), typst, "{text}");
+    }
+    // Where one run ends makes no difference. The separator written after `pi`
+    // must not add a space to the typed one.
+    for (first, second, typst) in [
+        ("π", " x", r#"pi" "x"#),
+        ("a,", " b", r"a\, b"),
+        ("a,", "  b", r#"a\," "b"#),
+        ("a, ", "b", r"a\, b"),
+        ("a, ", " b", r#"a\," "b"#),
+        ("sin ", " x", r#"sin" "" "x"#),
+    ] {
+        let runs = format!("<m:r><m:t>{first}</m:t></m:r><m:r><m:t>{second}</m:t></m:r>");
+        assert_eq!(omml_to_typst(&runs), typst, "{first}|{second}");
+    }
+}
+
+/// In an array `&` aligns the lines and `#` starts the equation's number. In a
+/// structure inside a line, and anywhere else, both are characters.
+#[test]
+fn alignment_marks_of_an_equation_array_are_not_set() {
+    let run = |text: &str| format!("<m:r><m:t>{text}</m:t></m:r>");
+    let marked: String = run("x&amp;=5#1");
+    let plain = r"x\&=5\#1";
+    for (omml, typst) in [
+        (
+            format!("<m:eqArr><m:e>{marked}</m:e><m:e>{marked}</m:e></m:eqArr>"),
+            r"x&=51 \ x&=51".to_string(),
+        ),
+        (
+            format!(
+                "<m:eqArr><m:e><m:f><m:num>{marked}</m:num><m:den>{marked}</m:den></m:f></m:e></m:eqArr>"
+            ),
+            format!("frac({plain}, {plain})"),
+        ),
+        (marked.clone(), plain.to_string()),
+    ] {
+        assert_eq!(omml_to_typst(&omml), typst);
+    }
+}
+
+/// Seven display equations, four of which each used to fail the conversion of the
+/// whole document.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_document_with_literal_equation_text_converts() {
+    let fixture: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-2858-equation-literal-text.docx");
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        fixture,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the fixture parses");
+    let output = crate::render::typst_gen::generate_typst(&document).expect("it generates");
+    let text: String = crate::render::pdf::compiled_text_runs(&output.source, 0)
+        .expect("it compiles")
+        .into_iter()
+        .map(|run| run.text)
+        .collect();
+    for equation in ["𝑥1+𝑥2=5", "𝑥<5&𝑦>1", "$5 #1 \"𝑎\"", "𝑎/𝑏+𝑐\\𝑑+𝑒_1"]
+    {
+        assert!(text.contains(equation), "no {equation} in {text}");
+    }
+}
