@@ -45,8 +45,9 @@ const fn title_section(stories: &'static [&'static str], page_count: usize) -> S
     }
 }
 
-/// The face of the story lines. A tall story takes room only where its line
-/// height is known, which needs Arial or Liberation Sans on the host.
+/// The face of the story lines and of the line that fills a page. Such a line
+/// has its height only where the metrics of the face are known, which needs
+/// Arial or Liberation Sans on the host.
 const FACE: &str = r#"<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr>"#;
 
 fn story_kind(name: &str) -> &'static str {
@@ -118,7 +119,7 @@ fn document(sections: &[Section], has_even_pages: bool, story_lines: fn(&str) ->
         );
         if section.fills_page {
             body.push_str(&format!(
-                r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="5120" w:lineRule="exact"/>{properties}</w:pPr><w:r><w:t>{letter}1</w:t></w:r></w:p>"#
+                r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="5120" w:lineRule="exact"/>{properties}</w:pPr><w:r>{FACE}<w:t>{letter}1</w:t></w:r></w:p>"#
             ));
             continue;
         }
