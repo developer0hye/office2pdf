@@ -1377,7 +1377,7 @@ fn test_generate_tab_leader_uses_repeat_fill() {
     })])]);
     let result = generate_typst(&doc).unwrap().source;
     assert!(
-        result.contains("box(width: tab_advance_1, repeat[.])"),
+        result.contains(r"box(width: tab_advance_1, repeat[\.])"),
         "Expected dot tab leaders to render with Typst repeat fill in: {result}"
     );
 }
