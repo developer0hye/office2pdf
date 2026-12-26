@@ -10,6 +10,7 @@ mod docx_math;
 mod docx_page_setup;
 mod docx_paragraph_gaps;
 mod docx_run_characters;
+mod docx_sequence_fields;
 mod docx_story_parts;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;

@@ -1,0 +1,1559 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 288.0,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 300.48,
+        "x": 72.0,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-8e4735619f28",
+      "region": "top"
+    },
+    {
+      "area_pt2": 287.7696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 300.48,
+        "x": 72.0,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-fbe97cde2e72",
+      "region": "top"
+    },
+    {
+      "area_pt2": 157.5936,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 149.76,
+        "x": 72.48,
+        "y": 138.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-0a5dade16081",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 143.3088,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 149.28,
+        "x": 222.72,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-6332ef8d5c9c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 228.96,
+        "y": 148.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a7585b6c62bb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 100.8,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-1f0eeb11a8d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 124.8,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-c814eddb478b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 208.8,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-086f6edb572f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 111.84,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-7a76c59ee9db",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 196.8,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-605044335cb9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 136.8,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-47242549dbed",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 257.76,
+        "y": 242.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-40172a1774f8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 229.92,
+        "y": 242.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a481a0b61d68",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 9.6,
+        "x": 177.12,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-ab397101d19f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 292.32,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-e8e8ff5557c5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 90.72,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-0b176da071d6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 176.16,
+        "y": 499.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-8f97ba6de293",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 205.44,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-d933a6439b6d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 165.12,
+        "y": 466.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-ea70ec14b4ef",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 140.16,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-2c1420841f39",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 140.16,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-74f20037c1cc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 121.92,
+        "y": 340.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-292be75c6d5f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 119.52,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-556d972aa586",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 198.72,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-62b138df471d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 105.12,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-bb84797c261a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 233.28,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-6f6655143b8b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 322.08,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-0b2e86413538",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 248.64,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-de08822e8555",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 97.92,
+        "y": 342.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-912cd5bb475a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 235.68,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-d59da76796a6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 284.64,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-26cc8e06b7b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 141.12,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-64bbd4644b81",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 195.84,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-d15bcb2b012d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 222.72,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-53ae1ba1fa86",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 178.08,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-1435d21b9894",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 222.72,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-3c85aa6e048b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 171.36,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-4d8096c6c893",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 125.28,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-ebe73ece0258",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 148.8,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-9ae186622b58",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 177.12,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-fb763527fb67",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 124.32,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-956bb616053f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 233.76,
+        "y": 136.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-e638d7042951",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 88.8,
+        "y": 149.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a78898dfc784",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 215.04,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-56c2e1c5586a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 91.68,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-d4b712343488",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 91.68,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-cf8b45a6050f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 369.12,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-995a5220960c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-8573d2aab8b3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 144.48,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-9ea54e53a3fa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 149.28,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-c6e4968bef23",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 186.72,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-c34c10ae8f1a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 273.12,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-8d75066aaf16",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 187.2,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-9d8e60f48770",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 81.12,
+        "y": 137.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a71e2f333f28",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 249.6,
+        "y": 226.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a28ea4058318",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 122.88,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-9c56d5d5719f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 119.52,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-eba1e227f16e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 241.92,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-7abbccaf8122",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 166.56,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-067716da70bf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 85.92,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-79511f1141b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 135.84,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-6583b390e8ab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 78.24,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-cae80bffc028",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 184.8,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-f9b8eea9f760",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 226.08,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-3a1b8705cd07",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 108.48,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-6cb1c20bf81f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 335.52,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-b50aa1535c09",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 327.84,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-4772c0859b7d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 155.52,
+        "y": 242.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-e094995ae507",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 161.28,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-4870af531dd8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 305.76,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-b8f16c164375",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 233.28,
+        "y": 164.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-e3e14ddafb86",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-fbf9069e5ed0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 75.84,
+        "y": 136.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-c621aff647b6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 222.24,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a0667af321a1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 252.0,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-9cee76a2cd12",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 238.56,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-8b7616a7bfb6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 185.76,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-f65ff328404e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 168.48,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-dbf717934976",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 230.4,
+        "y": 499.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-bd52f0465502",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 125.28,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-1fe1f3d97df0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 178.08,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-edafd9960352",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 146.4,
+        "y": 514.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-684617f51025",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 125.28,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-8e155cde4cbd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 192.0,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-93737090216f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 118.08,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-f36f5bb2637b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 129.12,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-b4811a15370c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 174.72,
+        "y": 514.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-6cbf7ed2145f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 138.24,
+        "y": 344.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-1ec441612acb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 164.16,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-b8bbe6dee3d5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 164.16,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-f7fdf7fb8daa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 139.68,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-51b9ed8c0e60",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 168.96,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-71c623bf0cf7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 130.08,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-0082a6bed0cb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 200.64,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-fc589deeae0e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 154.56,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-a7c52fc5708d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 119.52,
+        "y": 421.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Words, numbers and faces are equal to Word's, and no line is wider or narrower by more than 0.3%. The body text, the first caption and the rows of the table stand 0.1 to 0.2pt lower than in Word, the first heading 0.2pt higher, and the lines below the table 0.3 to 0.62pt higher, the most at the heading \"More plans\". The caption in the text box is on Word's line."
+      },
+      "id": "p1-018dfe08a7cb",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 96,
+    "duplicate": 0,
+    "total": 96,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

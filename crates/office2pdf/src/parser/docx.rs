@@ -1870,7 +1870,25 @@ fn toc_field(para: &docx_rs::Paragraph) -> Option<TableOfContents> {
                 toc_heading_depth(instruction).map(|depth| TableOfContents::Headings { depth })
             })
     };
-    // Word can split an instruction into several runs.
+    field_instructions(para)
+        .iter()
+        .find_map(|instruction| contents(instruction))
+}
+
+/// The identifier that the last `SEQ` field of a paragraph counts, if it holds one. Its
+/// number is text by now (see `docx_sequence_fields`).
+fn caption_identifier(para: &docx_rs::Paragraph) -> Option<String> {
+    field_instructions(para)
+        .iter()
+        .rev()
+        .find_map(|instruction| seq_identifier(instruction))
+        .map(str::to_string)
+}
+
+/// The instructions of the fields in the runs of a paragraph. Word can split one into
+/// several runs.
+fn field_instructions(para: &docx_rs::Paragraph) -> Vec<String> {
+    let mut instructions: Vec<String> = Vec::new();
     let mut instruction = String::new();
     for child in para
         .children
@@ -1888,53 +1906,14 @@ fn toc_field(para: &docx_rs::Paragraph) -> Option<TableOfContents> {
                 }
             }
             docx_rs::RunChild::InstrTextString(text) => instruction.push_str(text),
-            docx_rs::RunChild::FieldChar(_) => {
-                if let Some(contents) = contents(&instruction) {
-                    return Some(contents);
-                }
-                instruction.clear();
+            docx_rs::RunChild::FieldChar(_) if !instruction.is_empty() => {
+                instructions.push(std::mem::take(&mut instruction));
             }
             _ => {}
         }
     }
-    contents(&instruction)
-}
-
-/// The number a run's `SEQ` field renders, if it carries one.
-///
-/// Word stores a caption number in the field, not in the text, so a run that
-/// holds `SEQ Table` contributes the counter's next value. Text between the
-/// field's `separate` and `end` is its cached result — what Word last
-/// computed — and is replaced by the value computed here rather than added to
-/// it (issue #577).
-fn seq_field_text(
-    run: &docx_rs::Run,
-    fields: &FieldContext,
-    seen: &mut Option<String>,
-) -> Option<String> {
-    let mut identifier: Option<String> = None;
-    for child in &run.children {
-        match child {
-            docx_rs::RunChild::InstrText(instruction) => {
-                if let docx_rs::InstrText::Unsupported(text) = instruction.as_ref()
-                    && let Some(found) = seq_identifier(text)
-                {
-                    identifier = Some(found.to_string());
-                }
-            }
-            docx_rs::RunChild::InstrTextString(text) => {
-                if let Some(found) = seq_identifier(text) {
-                    identifier = Some(found.to_string());
-                }
-            }
-            _ => {}
-        }
-    }
-    identifier.map(|identifier| {
-        let number = fields.next_in_sequence(&identifier).to_string();
-        *seen = Some(identifier);
-        number
-    })
+    instructions.push(instruction);
+    instructions
 }
 
 /// Resolve a note's runs against the style it names.
@@ -2233,9 +2212,8 @@ fn convert_paragraph_blocks(
     let mut emitted_layout_break: bool = false;
     let mut empty_break_fragment_indices: Vec<usize> = Vec::new();
     let mut emitted_content_paragraph: bool = false;
-    // Set by the run carrying a `SEQ` field, so the finished paragraph can be
-    // wrapped as the caption a `TOC \a` list collects (issue #576).
-    let mut caption_identifier: Option<String> = None;
+    // Marks the finished paragraph as a caption that a `TOC \a` list collects (issue #576).
+    let caption_identifier: Option<String> = caption_identifier(para);
     // Word's horizontal lines, which docx-rs drops from the runs (issue #2251).
     let mut horizontal_rules: Vec<HorizontalRule> = Vec::new();
     // A header or footer table's `PAGE` field spans runs (issue #2338).
@@ -2402,16 +2380,11 @@ fn convert_paragraph_blocks(
                         out.extend(media.text_box_blocks);
                     }
 
-                    // Extracted even when a field replaces it, so the
-                    // later parts' breaks keep their clears.
-                    let run_text: String = extract_run_text_reading_fields(
+                    let text: String = extract_run_text_reading_fields(
                         &run_segment,
                         &mut line_break_clears,
                         &mut page_fields,
                     );
-                    let text: String =
-                        seq_field_text(&run_segment, &ctx.fields, &mut caption_identifier)
-                            .unwrap_or(run_text);
                     if let Some(mut ir_run) = build_text_run(
                         text,
                         &run_segment.run_property,
