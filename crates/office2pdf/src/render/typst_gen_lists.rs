@@ -1087,6 +1087,7 @@ fn write_fixed_text_list_item(
             &paragraph.style,
             &runs,
             powerpoint_line_settings.is_some(),
+            true,
         );
     }
 
@@ -1135,7 +1136,13 @@ fn write_fixed_text_ordered_marker_grid(
     out.push(']');
     out.push_str("],\n");
     out.push('[');
-    write_fixed_text_list_item_paragraph(out, &body_style, &trimmed_runs, uses_powerpoint_line);
+    write_fixed_text_list_item_paragraph(
+        out,
+        &body_style,
+        &trimmed_runs,
+        uses_powerpoint_line,
+        false,
+    );
     out.push_str("],\n)");
 }
 
@@ -1197,6 +1204,7 @@ fn write_fixed_text_list_item_paragraph(
     style: &ParagraphStyle,
     runs: &[Run],
     uses_powerpoint_line: bool,
+    starts_with_marker: bool,
 ) {
     write_common_text_settings(out, runs, "");
     // The enclosing item already pins PowerPoint's full line box and zero
@@ -1224,14 +1232,22 @@ fn write_fixed_text_list_item_paragraph(
         out.push_str("#par[");
     }
 
+    let runs_right_to_left: bool = matches!(style.direction, Some(TextDirection::Rtl));
+    let write_runs = if starts_with_marker && runs_right_to_left {
+        generate_right_to_left_item_runs_with_tabs
+    } else {
+        generate_runs_with_tabs
+    };
     // A slide's inline list; PowerPoint splits Korean mid-word.
-    generate_runs_with_tabs(
-        out,
-        runs,
-        tab_stops.as_deref(),
-        paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
-        EojeolWrap::Syllable,
-    );
+    with_advance_grid_of_paragraph(style, runs, || {
+        write_runs(
+            out,
+            runs,
+            tab_stops.as_deref(),
+            paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+            EojeolWrap::Syllable,
+        );
+    });
     out.push(']');
 }
 
@@ -1853,20 +1869,22 @@ fn write_list_paragraph_runs(
         wrap.line_box_em,
         wrap.available_measure_pt,
     );
-    let Some(tab_origin) = tab_origin else {
-        return super::text::generate_runs_with_context(out, &para.runs, eojeol_wrap, ctx);
-    };
-    let default_tab_width_pt =
-        paragraph_default_tab_width_pt(&para.style, ctx.default_tab_width_pt);
-    super::text::generate_runs_with_tabs_from_origin_context(
-        out,
-        &para.runs,
-        para.style.tab_stops.as_deref(),
-        default_tab_width_pt,
-        tab_origin,
-        eojeol_wrap,
-        ctx,
-    )
+    with_advance_grid_of_paragraph(&para.style, &para.runs, || {
+        let Some(tab_origin) = tab_origin else {
+            return super::text::generate_runs_with_context(out, &para.runs, eojeol_wrap, ctx);
+        };
+        let default_tab_width_pt =
+            paragraph_default_tab_width_pt(&para.style, ctx.default_tab_width_pt);
+        super::text::generate_runs_with_tabs_from_origin_context(
+            out,
+            &para.runs,
+            para.style.tab_stops.as_deref(),
+            default_tab_width_pt,
+            tab_origin,
+            eojeol_wrap,
+            ctx,
+        )
+    })
 }
 
 /// Opens a scope justifying one list paragraph whose own alignment asks for
