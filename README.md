@@ -373,6 +373,16 @@ use `line_numbering: None` to disable numbering.
 DOCX and PPTX default language tags set the PDF language and text-layout language.
 Per-run languages and DOCX East Asian/complex-script language tags are not yet used.
 
+Characters that DOCX states in a symbol font (`w:sym`) are drawn in that font and,
+as in a PDF from Word, have the number of their glyph as text, except where the
+installed font has only the common character (the Symbol font of macOS), which is
+then drawn and written. Without the font, those of Symbol, Wingdings, Wingdings 2,
+Webdings, Zapf Dingbats and Monotype Sorts become the common character that looks
+like them, or a box if there is none; those of Wingdings 3, Marlett, MT Extra and
+Bookshelf Symbol 7 become a box. In DOCX, a non-breaking hyphen
+(`w:noBreakHyphen`, U+2011 or U+00AD) is the ordinary hyphen of its font. A line
+may end at a `w:softHyphen`, which prints a hyphen only there.
+
 Automatic hyphenation is off unless enabled in the DOCX document settings.
 Paragraph-level suppression and advanced hyphenation controls are not yet supported.
 

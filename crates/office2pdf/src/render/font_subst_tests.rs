@@ -2747,3 +2747,46 @@ fn a_panic_does_not_leave_the_fonts_of_its_document_behind() {
     assert!(result.is_err());
     assert!(!is_word_document());
 }
+
+#[test]
+fn a_symbol_is_drawn_by_its_font_or_as_the_character_that_looks_like_it() {
+    let context = |family: &str, characters: &str| {
+        FontSearchContext::for_test(Vec::new(), &[family], &[], &[])
+            .with_test_character_coverage(family, characters)
+    };
+    let drawn = |context: &FontSearchContext, text: &str| {
+        with_font_search_context(Some(context), || symbols_to_draw("Symbol", text))
+    };
+    let alpha_and_unknown: &str = "\u{F061}\u{F094}";
+
+    // Installed, whether or not the font book knows its private characters.
+    for characters in ["\u{F061}", ""] {
+        assert_eq!(
+            drawn(&context("Symbol", characters), alpha_and_unknown),
+            Some((alpha_and_unknown.to_string(), true)),
+        );
+    }
+    // The Symbol font of macOS.
+    assert_eq!(
+        drawn(&context("Symbol", "αβ"), "\u{F061}\u{F062}"),
+        Some(("αβ".to_string(), true)),
+    );
+    // Missing.
+    assert_eq!(
+        drawn(&context("Arial", "a"), "\u{F061}\u{F020}\u{F062}\u{F094}"),
+        Some(("α β□".to_string(), false)),
+    );
+    // Text, or another font.
+    assert_eq!(drawn(&context("Symbol", "α"), "α a"), None);
+    assert_eq!(symbols_to_draw("Arial", "\u{F061}"), None);
+}
+
+#[test]
+fn an_installed_symbol_font_is_not_reported_as_missing() {
+    let context = FontSearchContext::for_test(Vec::new(), &["Webdings", "Arial"], &[], &[])
+        .with_italic_and_scripts(&[], &[("Webdings", &[]), ("Arial", &[TextScript::Latin])]);
+    assert_eq!(
+        resolve_available_fallback("Webdings", TextScript::Latin, &context),
+        None
+    );
+}

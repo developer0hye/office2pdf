@@ -4674,3 +4674,50 @@ fn test_consecutive_page_breaks_inside_columns_match_the_plain_page() {
         "only the two non-empty slices carry a column wrapper: {source}"
     );
 }
+
+// ── Symbol fonts ─────────────────────────────────────────────────
+
+/// The markup of a check box in 15pt Wingdings, where only the font
+/// `installed` is there.
+fn check_box_markup(installed: &str) -> String {
+    let context = FontSearchContext::for_test(Vec::new(), &[installed], &[], &[]);
+    let run = Run {
+        text: "\u{F0FE}".to_string(),
+        style: TextStyle {
+            font_family: Some("Wingdings".to_string()),
+            east_asian_font_family: Some("Wingdings".to_string()),
+            font_size: Some(15.0),
+            ..TextStyle::default()
+        },
+        href: None,
+        footnote: None,
+        inline_box: None,
+    };
+    let document = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
+        runs: vec![run],
+        style: ParagraphStyle::default(),
+    })])]);
+    generate_typst_with_options_and_font_context(
+        &document,
+        &ConvertOptions::default(),
+        Some(&context),
+    )
+    .expect("the document is generated")
+    .source
+}
+
+#[test]
+fn a_symbol_takes_its_picture_from_its_own_font_only() {
+    let source: String = check_box_markup("Wingdings");
+    assert!(
+        source.contains("#text(fallback: false, font: \"Wingdings\", size: 15pt)[\u{F0FE}]"),
+        "{source}"
+    );
+}
+
+#[test]
+fn a_symbol_without_its_font_is_a_common_character() {
+    let source: String = check_box_markup("Arial");
+    assert!(source.contains("#text(size: 15pt)[☑]"), "{source}");
+    assert!(!source.contains("Wingdings"), "{source}");
+}

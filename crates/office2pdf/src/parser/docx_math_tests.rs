@@ -1,4 +1,4 @@
-use std::io::Write;
+use std::io::{Cursor, Write};
 
 use super::*;
 use crate::config::ConvertOptions;
@@ -10,7 +10,7 @@ const NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordproce
 
 /// A package with the parts `(name, content type, root element, content)`
 /// beside the main one, whose body is `body`.
-fn package(body: &str, parts: &[(&str, &str, &str, &str)]) -> Vec<u8> {
+pub(in crate::parser) fn package(body: &str, parts: &[(&str, &str, &str, &str)]) -> Vec<u8> {
     const WML: &str = "application/vnd.openxmlformats-officedocument.wordprocessingml";
     const REL: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
     let mut types = format!(
@@ -60,7 +60,7 @@ fn package(body: &str, parts: &[(&str, &str, &str, &str)]) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
-fn parse(data: &[u8]) -> crate::ir::Document {
+pub(in crate::parser) fn parse(data: &[u8]) -> crate::ir::Document {
     DocxParser
         .parse(data, &ConvertOptions::default())
         .unwrap()

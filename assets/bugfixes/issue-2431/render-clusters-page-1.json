@@ -1,0 +1,871 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 274.4064,
+      "bbox_pt": {
+        "height": 26.88,
+        "width": 260.16,
+        "x": 247.68,
+        "y": 247.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a9e287447f21",
+      "region": "top"
+    },
+    {
+      "area_pt2": 184.7808,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 174.72,
+        "x": 72.48,
+        "y": 255.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-faee1774cbac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 73.44,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2f9784571838",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 278.88,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-33e07019fe20",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 142.08,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ddfbff820f6b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 456.0,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-f72b2a318497",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 94.56,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ec5721ead409",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 123.36,
+        "y": 251.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-73792b466f52",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 227.52,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-bb10fb27d973",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 104.16,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-693b521865e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 162.24,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-4ae8398c8b59",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 185.28,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2ecf22378eab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 91.68,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d7a2c63bc2b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 388.32,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-dcc77cedf5de",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 330.72,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-132c61ccb709",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.4,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-55f55260b6c7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 100.8,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-620cd3549639",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 408.96,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-10bf524aebf4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 440.16,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-aa742e61ef91",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 111.36,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-029e2edca69b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 88.32,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-1e3ad28b039f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 260.64,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-971ce1444c30",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 495.36,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-da54c8f2e223",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 421.44,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-cfa53b187410",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 273.12,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-19609f347dfc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 173.76,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-aef7568eeef9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 154.56,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-44bad476da24",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 249.12,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-e04dd809b3a4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 112.8,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-3444c1613a2e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 403.2,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-25c592cf3866",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 266.88,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-88a20dde90ea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 73.44,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a36ba4177dcf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-308c16157277",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 127.68,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-0d0e918ffbc2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 245.28,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2890642dd05a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 121.92,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-01eaee17022d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 95.52,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-97941bc216e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 119.04,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-44ca6c39f1a9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 206.4,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-b90fb751f0b6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 117.6,
+        "y": 251.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-b99543200a07",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.0,
+        "y": 251.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-850974ad5c42",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 477.6,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a410d3090374",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 294.72,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-3fc267aed9a9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 140.64,
+        "y": 215.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-366ef84bc012",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.0,
+        "x": 72.96,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ea3cdac54867",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.6,
+        "x": 74.4,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d74a5943b9b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 224.16,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-81cd8d7cecae",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 132.48,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-cea4bee97fa7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 198.72,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-dad80459d22c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 109.92,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-7a806527b94a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 82.56,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-9cfc92f3c0b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 189.6,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-9160ccd9ec64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 86.88,
+        "y": 251.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, symbols and table lines: every line has Word's words, symbols, hyphens and breaks. The first letters stand within 0.14pt of Word's horizontally, the line widths differ by at most 0.07%, the baselines by 0.10pt on average and 0.27pt at most (the line 'Burner-cleaning'). The table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-677ec87b1435",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 53,
+    "duplicate": 0,
+    "total": 53,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

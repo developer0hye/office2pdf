@@ -1,0 +1,130 @@
+//! Give the text of the finished pages the characters that Word writes.
+//!
+//! Some characters serve the layout only and leave the text here, after which it
+//! can be searched and copied like that of a PDF from Word:
+//!
+//! - Word draws a hyphen at which no line ends as the ordinary hyphen of the
+//!   font. U+2011 cannot stand for it: Arial, Aptos and most other fonts have no
+//!   glyph for it, so Typst would draw one of another font. The DOCX parser
+//!   writes [`NO_BREAK_HYPHEN`] instead, whose word joiner keeps the line
+//!   together (issue #2431).
+//! - A soft hyphen shows only where a line ends at it. Word writes a hyphen there
+//!   and nothing for the others.
+//! - A glyph of a symbol font has a private character, and PDF/A-2a, 3a and 4
+//!   allow none. Word writes the number of the glyph (issue #2947).
+
+use typst::layout::{Frame, FrameItem, Point};
+use typst::text::{Glyph, TextItem};
+use typst_layout::Page;
+
+use crate::symbol_fonts::{is_symbol_character, is_symbol_font, number_character};
+
+/// Draws nothing and has no width, but no line ends at either side of it.
+pub(crate) const WORD_JOINER: char = '\u{2060}';
+
+/// A hyphen of the font at which no line ends.
+pub(crate) const NO_BREAK_HYPHEN: &str = "-\u{2060}";
+
+/// A place in a word at which a line may end, with a hyphen.
+pub(crate) const SOFT_HYPHEN: &str = "\u{AD}";
+
+pub(super) fn write_text_as_word_does(pages: &mut [Page]) {
+    for page in pages {
+        rewrite_frame(&mut page.frame);
+    }
+}
+
+fn rewrite_frame(frame: &mut Frame) {
+    if !holds_layout_characters(frame) {
+        return;
+    }
+    let mut items: Vec<(Point, FrameItem)> = frame.items().cloned().collect();
+    for (_, item) in &mut items {
+        match item {
+            FrameItem::Group(group) => rewrite_frame(&mut group.frame),
+            FrameItem::Text(text) => rewrite_item(text),
+            _ => {}
+        }
+    }
+    frame.clear();
+    frame.push_multiple(items);
+}
+
+fn holds_layout_characters(frame: &Frame) -> bool {
+    frame.items().any(|(_, item)| match item {
+        FrameItem::Group(group) => holds_layout_characters(&group.frame),
+        FrameItem::Text(text) => has_layout_characters(&text.text, is_of_symbol_font(text)),
+        _ => false,
+    })
+}
+
+fn is_of_symbol_font(text: &TextItem) -> bool {
+    is_symbol_font(&text.font.info().family)
+}
+
+fn has_layout_characters(text: &str, is_symbol_font: bool) -> bool {
+    text.contains(NO_BREAK_HYPHEN)
+        || text.contains(SOFT_HYPHEN)
+        || (is_symbol_font && text.contains(is_symbol_character))
+}
+
+fn rewrite_item(text: &mut TextItem) {
+    let is_symbol_font: bool = is_of_symbol_font(text);
+    if !has_layout_characters(&text.text, is_symbol_font) {
+        return;
+    }
+    // Typst draws a soft hyphen at the end of a line with this glyph. A letter can
+    // stand for the soft hyphen before it, too.
+    let hyphen: Option<u16> = text.font.ttf().glyph_index('-').map(|glyph| glyph.0);
+    let shows = |start: usize| -> bool {
+        text.glyphs
+            .iter()
+            .any(|glyph| glyph.range().start == start && Some(glyph.id) == hyphen)
+    };
+    let (written, starts) = text_of_word(&text.text, is_symbol_font, shows);
+    let moved = |position: u16| -> u16 {
+        starts[starts.partition_point(|&(start, _)| start < usize::from(position))].1 as u16
+    };
+    let mut glyphs: Vec<Glyph> = Vec::with_capacity(text.glyphs.len());
+    for mut glyph in std::mem::take(&mut text.glyphs) {
+        glyph.range = moved(glyph.range.start)..moved(glyph.range.end);
+        if !glyph.range.is_empty() {
+            glyphs.push(glyph);
+        } else if let Some(hyphen) = glyphs.last_mut() {
+            hyphen.x_advance += glyph.x_advance;
+        }
+    }
+    text.glyphs = glyphs;
+    text.text = written.into();
+}
+
+/// `text` as Word writes it, and where each character of `text`, and its end,
+/// starts in both. `shows` tells whether the soft hyphen at a place is drawn.
+fn text_of_word(
+    text: &str,
+    is_symbol_font: bool,
+    shows: impl Fn(usize) -> bool,
+) -> (String, Vec<(usize, usize)>) {
+    let mut written = String::with_capacity(text.len());
+    let mut starts: Vec<(usize, usize)> = Vec::with_capacity(text.len() + 1);
+    let mut previous: Option<char> = None;
+    for (start, character) in text.char_indices() {
+        starts.push((start, written.len()));
+        if is_symbol_font && is_symbol_character(character) {
+            written.push(number_character(character));
+        } else if text[start..].starts_with(SOFT_HYPHEN) {
+            if shows(start) {
+                written.push('-');
+            }
+        } else if character != WORD_JOINER || previous != Some('-') {
+            written.push(character);
+        }
+        previous = Some(character);
+    }
+    starts.push((text.len(), written.len()));
+    (written, starts)
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+#[path = "word_text_layer_tests.rs"]
+mod tests;

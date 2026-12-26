@@ -43,6 +43,7 @@ use crate::ir::{
 use super::font_context::FontSearchContext;
 use super::typst_gen::escape_typst_string;
 use crate::ir::{DeclaredFontClass, StyleSheet};
+use crate::symbol_fonts::{is_symbol_character, is_symbol_font, unicode_character};
 
 const MONOSPACE_SUBSTITUTES: &[&str] = &[
     "DejaVu Sans Mono",
@@ -1691,6 +1692,46 @@ pub fn font_with_fallbacks_for_text(font_family: &str, text: &str) -> String {
     })
 }
 
+/// `text`, a run in the symbol font `font_family`, in characters that some font
+/// draws, and whether `font_family` is that font. `None` for any other run.
+///
+/// The private characters of a symbol font are other pictures in another symbol
+/// font, and nothing elsewhere. Without the font, each gives way to the common
+/// character that looks like it, or to a box. An installed font draws them, with
+/// its own box for a missing glyph, as in Word. The Symbol font of macOS has the
+/// common characters instead.
+pub(crate) fn symbols_to_draw(font_family: &str, text: &str) -> Option<(String, bool)> {
+    if !text.contains(is_symbol_character) || !is_symbol_font(font_family) {
+        return None;
+    }
+    ACTIVE_FONT_CONTEXT.with(|active_context| {
+        let context = active_context.borrow();
+        let installed: Option<&FontSearchContext> = context
+            .as_ref()
+            .filter(|context| context.has_family(font_family));
+        let drawn: String = text
+            .chars()
+            .map(|character| {
+                let covers = |character: char| {
+                    installed.is_some_and(|context| {
+                        context.family_covers_character(font_family, character)
+                    })
+                };
+                match unicode_character(font_family, character) {
+                    Some(common)
+                        if installed.is_none() || (!covers(character) && covers(common)) =>
+                    {
+                        common
+                    }
+                    None if installed.is_none() && is_symbol_character(character) => '\u{25A1}',
+                    _ => character,
+                }
+            })
+            .collect();
+        Some((drawn, installed.is_some()))
+    })
+}
+
 /// The ordered candidate list behind [`font_with_fallbacks_for_text`], before
 /// it is joined into a Typst value. Shared with
 /// [`needs_synthetic_oblique`], which has to reason about the same chain the
@@ -2529,9 +2570,10 @@ fn resolve_available_fallback(
     script: TextScript,
     context: &FontSearchContext,
 ) -> Option<String> {
-    if installed_name(font_family, context)
-        .is_some_and(|family| family_covers_or_is_unindexed(context, &family, script))
-    {
+    // A symbol font draws its text although it covers no script.
+    if installed_name(font_family, context).is_some_and(|family| {
+        is_symbol_font(&family) || family_covers_or_is_unindexed(context, &family, script)
+    }) {
         return None;
     }
 

@@ -22,6 +22,7 @@ use crate::config::PdfStandard;
 use crate::error::ConvertError;
 
 use super::typst_gen::ImageAsset;
+use super::word_text_layer::WORD_JOINER;
 
 /// Cached font data (book + font slots). Font discovery is expensive because
 /// it scans the filesystem; the result doesn't change during the process
@@ -657,11 +658,12 @@ pub(crate) fn compile_page_count_with_fonts(
     Ok(document.pages().len() as u32)
 }
 
-/// The passes that move Typst's completed line paint into place.
+/// The passes over Typst's completed frames.
 ///
-/// Typst supplies the shaping, wrapping and line boxes; each pass reads its
-/// own codegen marker and leaves every other frame alone, so their order only
-/// has to be the same wherever a compiled document is inspected or exported.
+/// Typst supplies the shaping, wrapping and line boxes; each pass changes only
+/// what its codegen marker, or for the text layer its characters, picks out, so
+/// their order only has to be the same wherever a compiled document is inspected
+/// or exported.
 fn apply_completed_frame_passes(document: &mut PagedDocument) {
     // typst 0.15 hands pages out read-only, so the edited pages make a new
     // document, whose introspector is rebuilt from them.
@@ -671,6 +673,7 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     super::word_table_border_paint::paint_auto_cell_edges(&mut pages);
     super::excel_glyph_pacing::pace_sheet_glyphs_on_whole_points(&mut pages);
     super::word_justified_gap_phases::spread_justified_gaps_as_word_does(&mut pages);
+    super::word_text_layer::write_text_as_word_does(&mut pages);
     // It only removes pages, and only those codegen marked.
     super::sheet_blank_pages::drop_blank_sheet_pages(&mut pages);
     // Last: the other passes work in the page's own coordinates.
@@ -2874,6 +2877,12 @@ fn font_glyph_advances_em(font: &typst::text::Font, text: &str) -> Option<Vec<f6
     let upem: f64 = f64::from(ttf.units_per_em()).max(1.0);
     let mut advances_em: Vec<f64> = Vec::with_capacity(text.chars().count());
     for character in text.chars() {
+        // Typst draws nothing for them inside a line, whether or not the font has
+        // a glyph.
+        if character == WORD_JOINER || character == '\u{AD}' {
+            advances_em.push(0.0);
+            continue;
+        }
         let glyph_advance: u16 = ttf
             .glyph_index(character)
             .and_then(|glyph| ttf.glyph_hor_advance(glyph))?;
