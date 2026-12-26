@@ -1613,6 +1613,9 @@ mod floating_table_anchor_tests;
 #[path = "docx_floating_table_wrap_tests.rs"]
 mod floating_table_wrap_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_framed_bullet_tests.rs"]
+mod framed_bullet_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_framed_hanging_tests.rs"]
 mod framed_hanging_tests;
 #[cfg(not(target_arch = "wasm32"))]

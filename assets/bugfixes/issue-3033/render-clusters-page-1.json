@@ -1,0 +1,2119 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 4079.6928,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 457.92,
+        "x": 68.64,
+        "y": 315.36
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-7b29f8b03aab",
+      "region": "center"
+    },
+    {
+      "area_pt2": 2688.5376,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 457.92,
+        "x": 68.64,
+        "y": 219.36
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-61fb807b7fe3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 1363.968,
+      "bbox_pt": {
+        "height": 27.84,
+        "width": 457.92,
+        "x": 68.64,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-3aee32662c44",
+      "region": "top"
+    },
+    {
+      "area_pt2": 200.6784,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 418.08,
+        "x": 106.56,
+        "y": 149.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-13fb79001615",
+      "region": "top"
+    },
+    {
+      "area_pt2": 71.8848,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.96,
+        "x": 159.84,
+        "y": 225.12
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-cd667de3e403",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 71.424,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 108.48,
+        "y": 240.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-6bdbe5deb3ca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 71.424,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 108.48,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-e7baae19e419",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 13.44,
+        "x": 357.12,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-3c8f78b7361f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 482.88,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-c21a9c6c3a9f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 50.2272,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 136.32,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-f17e626b7e94",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.52,
+        "x": 147.36,
+        "y": 259.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-8c9f1f61b2e1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 131.52,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-545a6a6884ab",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 209.28,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-8c7d4366b803",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 240.0,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-8bd536db75fa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 92.64,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-c0a88acaf5e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 171.84,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-969e0317ef3f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-23b63b957232",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 126.24,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-1ccc91c323d1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 108.48,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-3d14038f17a6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 137.28,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-0073081992cd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 401.76,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-10bc4e7c0d98",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 498.72,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-04bd7df0fef8",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 510.24,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-58cb63920381",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 216.96,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-f9e775b2b523",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 303.36
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-37e9635ffaf6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 112.32,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-6a278f236cc1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 104.64,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-7fdb0529921c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 84.48,
+        "y": 338.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-45f3ec6f9c4e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 88.8,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-159d7a9516d8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 176.16,
+        "y": 204.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-b39ddcad800e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 120.96,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-bd3aa17e41f2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 327.36,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-2a760b07164d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 292.32,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-10feb9c42a79",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 120.96,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-36cbd413bca4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 127.68,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-d2facc2fc3b6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 96.96,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-9c4bc44c5542",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 167.04,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-581edad9188c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 167.04,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-cb51189e822e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 167.52,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-559570248b34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 174.72,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-66d531e49ff1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 156.48,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-3fd76510bee9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 147.84,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-4353e2934d3e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 95.04,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-7ee3760b6a8a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 155.04,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-89ce82ed8012",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 145.92,
+        "y": 225.12
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-645a7a0350e3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 277.44,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-b6e6e9136a4d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 145.92,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-aacc867980dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 96.96,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-1e17adf12998",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 430.08,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-10a5587ee58e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 120.0,
+        "y": 288.0
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-76916b802ea2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 135.36,
+        "y": 204.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-aa42e65c1932",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 156.48,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-260051925050",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 165.6,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-2a4f75d02352",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 170.4,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-a98df99682e4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 264.48,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-18f924e20f7d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 88.8,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-f83f104945e3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 382.56,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-6b8ef893b8db",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 124.8,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-fddfe70371cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 175.68,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-aacf9cbce9b9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 144.0,
+        "y": 140.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-a06060d5d0ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 142.56,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-cd8743d877cc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 81.6,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-ea6fe3c852e9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 313.92,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-b6d0c1e656fb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 286.56,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-9cfd9facc5e6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 144.0,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-b61f1fbc31a6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 472.32,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-49841045f7af",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 371.04,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-946b66ac7438",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 336.0,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-a941e78862ef",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 444.0,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-248f628fdacd",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 276.0,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-81da62a179f1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 95.52,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-87e703e5c938",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 149.76,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-b56142a20a60",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-8eb808647fc8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 192.96,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-8223f9af8a04",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 138.72,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-abc8474a943d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 162.24,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-5211f747f943",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 410.4,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-33fe1e939462",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 351.36,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-a05d82d5bd6b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 289.44,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-1a7cfdf3278b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 158.88,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-388fd6b0f4f7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 128.16,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-3d7564cd5d3f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 275.52,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-606f16ea8ab9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.48,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-a7d7c9e845b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 161.28,
+        "y": 107.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-f161a55579b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 170.4,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-f12cd2b65732",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 456.0,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-21c8ef846093",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 131.04,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-50d84e5bc011",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 504.48,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-a4ed1c274d77",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 133.44,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-325017160a91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 173.28,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-eb3f9f940065",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 222.72,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-a5dd0c57451f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-86d8e65cffe9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 153.6,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-7825acf7d3ff",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 147.84,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-c73390b7ac22",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 139.68,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-3b7ce06dc797",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 198.72,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-57d5ed3f3207",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 477.6,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-84403803c698",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 225.6,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-b593799a94fd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 186.24,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-13281fb8b356",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 144.96,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-4ba2904a634f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 166.08,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-aca370164195",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 218.4,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-9879acfed242",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 120.0,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-49b8a505c2cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 248.16,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-c6bb5895dbc8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 108.0,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-84f6eff92bb1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 132.96,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-22802905882a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 181.92,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-8501f25c07b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 153.12,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-a88fe8bd11a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 336.0,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-178054cf0df2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 159.84,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-9e96e40c172f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 175.68,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-f25f1814b031",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-9bac1820968c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 144.0,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-4a46d7b27ee0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 149.76,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-6872062c51b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 157.44,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-68f6ab9dbe94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 394.08,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-5b49c7f7b3a0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 182.4,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-0fc8e3e668b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 166.08,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-eda77e311cb7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 272.16,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-2e50fb0ccaf4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 467.04,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-d53a8da806c0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 123.36,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-c6548223686a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 270.72,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-5f485e8220eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 233.76,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-1b3ae2376015",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 138.72,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-6fba9085b4e3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 138.72,
+        "y": 290.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-1d3079d1f96f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 114.72,
+        "y": 288.0
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-ec71eb63ed62",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 204.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-1447dfadef33",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 438.72,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-4fcc12509e88",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 294.72,
+        "y": 119.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-36c1cccdfd04",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 123.84,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The boxes, their bullets and the lines below them stand higher than in Word, by 0.3pt at the first border and 3.6pt at the end of the page, because each border rule takes half its width too little room (#3027)."
+      },
+      "id": "p1-b3a8f7e5c206",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 256.32,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.1pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-57c31efe8fc4",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 131,
+    "duplicate": 0,
+    "total": 131,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
