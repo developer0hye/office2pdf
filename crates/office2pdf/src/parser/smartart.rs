@@ -1,4 +1,4 @@
-use crate::parser::xml_util::OOXML_XML_VERSION;
+use crate::parser::xml_util::{OOXML_XML_VERSION, event_text};
 use quick_xml::Reader;
 /// SmartArt diagram parser for PPTX files.
 ///
@@ -168,10 +168,8 @@ fn parse_points_and_connections(xml: &str) -> (Vec<RawPoint>, Vec<(String, Strin
                     }
                 }
             }
-            Ok(Event::Text(ref t)) if in_a_t => {
-                if let Ok(text) = t.xml_content(OOXML_XML_VERSION) {
-                    current_text.push_str(&text);
-                }
+            Ok(ref event @ (Event::Text(_) | Event::GeneralRef(_) | Event::CData(_))) if in_a_t => {
+                current_text.extend(event_text(event));
             }
             Ok(Event::End(ref e)) => {
                 let local = e.local_name();

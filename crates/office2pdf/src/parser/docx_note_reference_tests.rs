@@ -4,7 +4,8 @@
 use super::*;
 
 /// A document of `body` with the footnotes and endnotes 1 to 4, "foot1" to
-/// "foot4" and "end1" to "end4". Note 5 is empty, and 0 is a separator.
+/// "foot4" and "end1" to "end4". Note 5 is empty, 0 is a separator, and 6 is "foot & <6>" or
+/// "end & <6>".
 fn document(body: &str) -> Vec<u8> {
     use std::io::Write;
     use zip::{ZipWriter, write::SimpleFileOptions};
@@ -24,7 +25,7 @@ fn document(body: &str) -> Vec<u8> {
             })
             .collect();
         format!(
-            r#"<w:{kind}notes {namespaces}><w:{kind}note w:type="separator" w:id="0"><w:p><w:r><w:t>separator</w:t></w:r></w:p></w:{kind}note>{notes}<w:{kind}note w:id="5"><w:p><w:r><w:{kind}noteRef/></w:r></w:p></w:{kind}note></w:{kind}notes>"#
+            r#"<w:{kind}notes {namespaces}><w:{kind}note w:type="separator" w:id="0"><w:p><w:r><w:t>separator</w:t></w:r></w:p></w:{kind}note>{notes}<w:{kind}note w:id="5"><w:p><w:r><w:{kind}noteRef/></w:r></w:p></w:{kind}note><w:{kind}note w:id="6"><w:p><w:r><w:t>{kind} &amp; &lt;6&#62;</w:t></w:r></w:p></w:{kind}note></w:{kind}notes>"#
         )
     };
     let parts: [(&str, String); 6] = [
@@ -194,6 +195,15 @@ fn a_reference_without_a_style_prints_its_note() {
         paragraph(&(text("a") + &unstyled("foot", 1)))
     );
     assert_eq!(body_text(&cell), "a[foot1]|");
+}
+
+/// Characters that XML writes as a reference (issue #3013).
+#[test]
+fn a_note_keeps_its_escaped_characters() {
+    for (kind, expected) in [("foot", "a[foot & <6>]"), ("end", "a[end & <6>]")] {
+        let content: String = paragraph(&(text("a") + &styled(kind, 6)));
+        assert_eq!(body_text(&content), expected);
+    }
 }
 
 /// Native Word: an empty note has its number at the reference and in the note

@@ -17,7 +17,6 @@
 //! `cdr:grpSp`, `cdr:graphicFrame` or `cdr:cxnSp`. Only `cdr:sp` is read, so
 //! one of the others yields no shape rather than a wrong one.
 
-use crate::parser::xml_util::OOXML_XML_VERSION;
 use std::io::{Read, Seek};
 
 use quick_xml::Reader;
@@ -26,11 +25,13 @@ use zip::ZipArchive;
 
 use super::drawingml::{self, SchemeColors, ThemeFontScheme};
 use super::pptx::ThemeLineStyle;
-use super::xlsx::xlsx_drawing::{apply_run_properties, parse_rels_targets, resolved_or_legacy};
+use super::xlsx::xlsx_drawing::{
+    apply_run_properties, parse_rels_targets, push_shape_text, resolved_or_legacy,
+};
 use super::xml_util;
 use crate::ir::{
     Alignment, BorderLineStyle, BorderSide, ChartUserShape, ChartUserShapeExtent, Color, Insets,
-    LineCap, LineJoin, Paragraph, ParagraphStyle, Run, TextStyle,
+    LineCap, LineJoin, Paragraph, ParagraphStyle, TextStyle,
 };
 
 /// EMU per point.
@@ -164,11 +165,11 @@ fn parse_chart_user_shapes_with_theme_lines(
                     state.empty(e.local_name().as_ref(), e, scheme, theme_fonts);
                 }
             }
-            Ok(Event::Text(ref t)) => {
+            Ok(ref event @ (Event::Text(_) | Event::GeneralRef(_) | Event::CData(_))) => {
                 if let Some(state) = anchor.as_mut()
-                    && let Ok(text) = t.xml_content(OOXML_XML_VERSION)
+                    && let Some(text) = xml_util::event_text(event)
                 {
-                    state.text(&text, theme_fonts);
+                    state.text(text, theme_fonts);
                 }
             }
             Ok(Event::End(ref e)) => {
@@ -217,6 +218,8 @@ struct AnchorState {
     in_line: bool,
     in_run: bool,
     in_text: bool,
+    /// Whether the open `<a:t>` already has a run in the paragraph.
+    run_has_text: bool,
     insets: Option<Insets>,
     no_wrap: bool,
     fill: Option<Color>,
@@ -290,7 +293,10 @@ impl AnchorState {
                 self.current_style = TextStyle::default();
             }
             b"rPr" if self.in_run => apply_run_properties(&mut self.current_style, element),
-            b"t" if self.in_run => self.in_text = true,
+            b"t" if self.in_run => {
+                self.in_text = true;
+                self.run_has_text = false;
+            }
             b"srgbClr" | b"schemeClr" => {
                 let parsed = drawingml::parse_color_from_start(reader, element, scheme).color;
                 self.apply_color(resolved_or_legacy(parsed, tag, element));
@@ -349,23 +355,17 @@ impl AnchorState {
         }
     }
 
-    fn text(&mut self, text: &str, theme_fonts: &ThemeFontScheme) {
+    fn text(&mut self, text: String, theme_fonts: &ThemeFontScheme) {
         if self.in_text {
             if let Some(paragraph) = self.current_paragraph.as_mut() {
-                let mut style: TextStyle = self.current_style.clone();
-                // An `<a:rPr>` naming no `<a:latin>` resolves to the theme's
-                // minor Latin font in DrawingML, not to a renderer default
-                // (issue #461).
-                if style.font_family.is_none() {
-                    style.font_family = theme_fonts.minor_latin.clone();
-                }
-                paragraph.runs.push(Run {
-                    text: text.to_string(),
-                    style,
-                    href: None,
-                    footnote: None,
-                    inline_box: None,
-                });
+                push_shape_text(
+                    paragraph,
+                    text,
+                    self.run_has_text,
+                    &self.current_style,
+                    theme_fonts,
+                );
+                self.run_has_text = true;
             }
             return;
         }

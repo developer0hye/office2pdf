@@ -1,0 +1,503 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 2459.2896,
+      "bbox_pt": {
+        "height": 42.72,
+        "width": 57.6,
+        "x": 356.64,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#3019",
+        "kind": "issue",
+        "note": "The box ends 57pt short of Excel's: the columns past the last used one are measured with the default width. The same before and after (#3019)."
+      },
+      "id": "p1-f489c4db4ca4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 2459.2896,
+      "bbox_pt": {
+        "height": 42.72,
+        "width": 57.6,
+        "x": 356.64,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#3019",
+        "kind": "issue",
+        "note": "The box ends 57pt short of Excel's: the columns past the last used one are measured with the default width. The same before and after (#3019)."
+      },
+      "id": "p1-0dad637f3589",
+      "region": "top"
+    },
+    {
+      "area_pt2": 2459.2896,
+      "bbox_pt": {
+        "height": 42.72,
+        "width": 57.6,
+        "x": 356.64,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#3019",
+        "kind": "issue",
+        "note": "The box ends 57pt short of Excel's: the columns past the last used one are measured with the default width. The same before and after (#3019)."
+      },
+      "id": "p1-bb8c13398f82",
+      "region": "top"
+    },
+    {
+      "area_pt2": 507.8016,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 80.64,
+        "x": 141.6,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-1f5d07824ac6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 306.8928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 44.16,
+        "x": 59.04,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-2dcb0c4178e7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 256.2048,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 38.4,
+        "x": 58.56,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-faacc6cef48f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 246.528,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 32.16,
+        "x": 63.36,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-b33b3cb05a5e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 232.2432,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 34.56,
+        "x": 170.4,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-4e4ffd0e2ef6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 164.2752,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 19.2,
+        "x": 109.44,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-b9e286e57102",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 159.2064,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 22.56,
+        "x": 117.6,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-9ab05f4b47e2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 121.6512,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 24.48,
+        "x": 248.16,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-ee712a6959d1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 112.4352,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 17.28,
+        "x": 129.6,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-5affce3bc411",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 111.2832,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 18.24,
+        "x": 102.72,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-64872936809a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 94.2336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 14.4,
+        "x": 101.76,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-4c248cdd714a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 88.2432,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 19.68,
+        "x": 224.64,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-791efb803284",
+      "region": "top"
+    },
+    {
+      "area_pt2": 84.7872,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.04,
+        "x": 123.36,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-1b2ca21e7ece",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 83.6352,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 12.0,
+        "x": 157.92,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-3b3e5e476bbc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 82.4832,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 12.96,
+        "x": 142.08,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-13d7a9dd95ac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 82.2528,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 12.48,
+        "x": 156.96,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-8a9b11091544",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 80.64,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 12.0,
+        "x": 199.2,
+        "y": 174.24
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-a0d6c34fc2e1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 147.36,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-4133df94d5ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 172.32,
+        "y": 174.24
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-8a8055f69e2d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.56,
+        "x": 98.4,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-4c45d9d4fa0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 3.36,
+        "x": 137.28,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-f15f2a0968a2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 180.0,
+        "y": 174.24
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-09ef67ae7765",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 244.8,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-d9775dc1df2a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 42.72,
+        "width": 0.48,
+        "x": 53.76,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left edge of the box, 0.48pt wide, differs by antialiasing; its position matches. Sub-material (#1874)."
+      },
+      "id": "p1-94f21fa491d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 42.72,
+        "width": 0.48,
+        "x": 53.76,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left edge of the box, 0.48pt wide, differs by antialiasing; its position matches. Sub-material (#1874)."
+      },
+      "id": "p1-15979a8b4b14",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 42.72,
+        "width": 0.48,
+        "x": 53.76,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left edge of the box, 0.48pt wide, differs by antialiasing; its position matches. Sub-material (#1874)."
+      },
+      "id": "p1-9af6cb70c4d0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 195.84,
+        "y": 174.24
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "Same words, face, size and colour as in Excel. The text stands 3.2pt left because the insets of the shape are not read. The same before and after (#2781)."
+      },
+      "id": "p1-f9a37f6ea690",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 30,
+    "duplicate": 0,
+    "total": 30,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

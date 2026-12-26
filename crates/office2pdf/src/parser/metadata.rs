@@ -1,4 +1,4 @@
-use crate::parser::xml_util::OOXML_XML_VERSION;
+use crate::parser::xml_util::event_text;
 use std::io::Read;
 
 use quick_xml::Reader;
@@ -59,22 +59,18 @@ pub fn parse_core_xml(xml: &str) -> Metadata {
                     _ => Field::None,
                 };
             }
-            Ok(Event::Text(e)) => {
-                if current != Field::None
-                    && let Ok(text) = e.xml_content(OOXML_XML_VERSION)
-                {
-                    let text = text.to_string();
-                    if !text.is_empty() {
-                        match current {
-                            Field::Title => metadata.title = Some(text),
-                            Field::Creator => metadata.author = Some(text),
-                            Field::Subject => metadata.subject = Some(text),
-                            Field::Description => metadata.description = Some(text),
-                            Field::Created => metadata.created = Some(text),
-                            Field::Modified => metadata.modified = Some(text),
-                            Field::None => {}
-                        }
-                    }
+            Ok(ref event @ (Event::Text(_) | Event::GeneralRef(_) | Event::CData(_))) => {
+                let value: &mut Option<String> = match current {
+                    Field::Title => &mut metadata.title,
+                    Field::Creator => &mut metadata.author,
+                    Field::Subject => &mut metadata.subject,
+                    Field::Description => &mut metadata.description,
+                    Field::Created => &mut metadata.created,
+                    Field::Modified => &mut metadata.modified,
+                    Field::None => continue,
+                };
+                if let Some(text) = event_text(event).filter(|text| !text.is_empty()) {
+                    value.get_or_insert_default().push_str(&text);
                 }
             }
             Ok(Event::End(_)) => {

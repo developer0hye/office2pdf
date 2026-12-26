@@ -710,6 +710,58 @@ fn test_docx_inline_drawing_text_box_keeps_picture_in_its_flow() {
     );
 }
 
+/// Characters that XML writes as a reference (issue #3013).
+#[test]
+fn a_vml_text_box_keeps_its_escaped_characters() {
+    let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:v="urn:schemas-microsoft-com:vml">
+    <w:body>
+        <w:p>
+            <w:r><w:t>Before</w:t></w:r>
+            <w:r>
+                <w:pict>
+                    <v:shape id="TextBox1" style="width:100pt;height:40pt">
+                        <v:textbox>
+                            <w:txbxContent>
+                                <w:p><w:r><w:t>R&amp;D &lt; &#8364;5</w:t></w:r></w:p>
+                            </w:txbxContent>
+                        </v:textbox>
+                    </v:shape>
+                </w:pict>
+            </w:r>
+            <w:r><w:t>After</w:t></w:r>
+        </w:p>
+        <w:sectPr/>
+    </w:body>
+</w:document>"#;
+
+    let data = build_docx_with_columns(document_xml);
+    let parser = DocxParser;
+    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    let texts: Vec<String> = match &doc.pages[0] {
+        Page::Flow(flow) => flow
+            .content
+            .iter()
+            .filter_map(|block| match block {
+                Block::Paragraph(p) => Some(p.runs.iter().map(|r| r.text.as_str()).collect()),
+                _ => None,
+            })
+            .collect(),
+        _ => panic!("Expected FlowPage"),
+    };
+
+    assert_eq!(
+        texts,
+        vec![
+            "Before".to_string(),
+            "R&D < \u{20ac}5".to_string(),
+            "After".to_string(),
+        ]
+    );
+}
+
 #[test]
 fn test_docx_vml_text_box_paragraph_is_emitted() {
     let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
