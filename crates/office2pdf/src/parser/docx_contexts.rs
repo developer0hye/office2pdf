@@ -111,6 +111,9 @@ pub(super) struct DocxConversionContext {
     pub(super) contextual_spacing: ContextualSpacingContext,
     /// Which paragraphs start a page through `w:pageBreakBefore` (issue #2903).
     pub(super) page_breaks_before: PageBreakBeforeContext,
+    /// Whether the paragraph mark after a page break is a line of the page the break starts
+    /// (`w:splitPgBreakAndParaMark`, issue #2907).
+    pub(super) page_breaks_move_the_mark: bool,
     /// Which paragraph marks a tracked deletion or move removed from the final
     /// document, so those paragraphs merge into the next one (issue #1710).
     pub(super) paragraph_marks: ParagraphMarkContext,
@@ -157,6 +160,8 @@ impl DocxConversionContext {
             word_wraps: WordWrapContext::from_xml(story_xml),
             contextual_spacing: ContextualSpacingContext::from_xml(story_xml, styles_xml),
             page_breaks_before: PageBreakBeforeContext::from_xml(story_xml, styles_xml),
+            // A header or footer starts no page.
+            page_breaks_move_the_mark: false,
             paragraph_marks: ParagraphMarkContext::from_xml(story_xml),
             fields: FieldContext::for_header_footer_story(),
             default_paragraph_style_is_defined,

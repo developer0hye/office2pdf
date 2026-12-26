@@ -372,6 +372,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                     styles_xml.as_deref(),
                 )
                 .with_gaps_that_add_up(paragraph_gaps_add_up(data)),
+                page_breaks_move_the_mark: page_breaks_move_the_mark(data),
                 page_breaks_before: PageBreakBeforeContext::from_xml(
                     doc_xml.as_deref(),
                     styles_xml.as_deref(),
@@ -427,6 +428,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 paragraph_shading: ParagraphShadingContext::from_xml(None),
                 word_wraps: WordWrapContext::from_xml(None),
                 contextual_spacing: ContextualSpacingContext::from_xml(None, None),
+                page_breaks_move_the_mark: false,
                 page_breaks_before: PageBreakBeforeContext::from_xml(None, None),
                 paragraph_marks: ParagraphMarkContext::from_xml(None),
                 fields: FieldContext::default(),
@@ -988,6 +990,13 @@ fn paragraph_gaps_add_up(data: &[u8]) -> bool {
     )
 }
 
+/// Whether the paragraph mark after a page break is a line of the page the break starts. Word
+/// reads this setting only below compatibility mode 15.
+fn page_breaks_move_the_mark(data: &[u8]) -> bool {
+    extract_compatibility_mode(data) == WordCompatibilityMode::Legacy
+        && setting_is_on(data, &[b"settings", b"compat", b"splitPgBreakAndParaMark"])
+}
+
 /// Whether `word/settings.xml` turns on the setting that stands at `path` from
 /// its root. Read from the raw part because docx-rs does not parse these.
 fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
@@ -1292,7 +1301,8 @@ fn convert_paragraph_element(
     // Build the paragraph IR
     let mut blocks = Vec::new();
     let place = ParagraphPlace {
-        can_start_page: !is_at_page_top,
+        is_in_page_flow: true,
+        is_at_page_top,
         ..ParagraphPlace::default()
     };
     convert_paragraph_blocks(para, &mut blocks, images, hyperlinks, style_map, ctx, place);
@@ -2115,11 +2125,13 @@ struct ParagraphFlow<'a> {
 struct ParagraphPlace {
     /// The active table-style paragraph after spacing for the cell the paragraph is in.
     table_style_space_after: Option<f64>,
-    /// Whether `w:pageBreakBefore` can start a page here: in the body's own flow, below the
-    /// page's top.
+    /// Whether the paragraph is in the body's own flow, where a page can start.
     // TODO(#2904): in Word, the first paragraph of a row's first cell moves the row to a new
     // page.
-    can_start_page: bool,
+    is_in_page_flow: bool,
+    /// Whether nothing is above the paragraph on its page, so that `w:pageBreakBefore` starts
+    /// no further one.
+    is_at_page_top: bool,
 }
 
 /// Convert a docx-rs Paragraph to IR blocks, handling page breaks and inline images.
@@ -2169,7 +2181,7 @@ fn convert_paragraph_blocks(
         .page_breaks_before
         .next_starts_page(style_id)
         .unwrap_or(para.property.page_break_before == Some(true));
-    if has_page_break_before && place.can_start_page && !mark_is_removed {
+    if has_page_break_before && place.is_in_page_flow && !place.is_at_page_top && !mark_is_removed {
         out.push(Block::PageBreak);
     }
 
@@ -2523,8 +2535,15 @@ fn convert_paragraph_blocks(
     // A paragraph whose remaining content is just the mark left behind by a
     // page or column break is a break carrier: Word uses it only to force the
     // break, so it must not add a line box on the new page. An empty paragraph
-    // with no break is a deliberate blank line and is still kept.
-    let is_layout_break_carrier: bool = emitted_layout_break && runs.is_empty();
+    // with no break is a deliberate blank line and is still kept. So is the mark
+    // that a compatibility setting moves to the page the break starts.
+    let mark_moves_to_new_page: bool = ctx.page_breaks_move_the_mark
+        && place.is_in_page_flow
+        && !mark_is_removed
+        && runs.is_empty()
+        && matches!(out[paragraph_block_start..].last(), Some(Block::PageBreak));
+    let is_layout_break_carrier: bool =
+        emitted_layout_break && runs.is_empty() && !mark_moves_to_new_page;
 
     if !is_layout_break_carrier
         && (!runs.is_empty()
@@ -2558,6 +2577,27 @@ fn convert_paragraph_blocks(
     }
 
     normalize_split_paragraph_styles(out, paragraph_block_start);
+    if mark_moves_to_new_page {
+        move_gap_below_to_mark(&mut out[paragraph_block_start..]);
+    }
+}
+
+/// Give the last of a paragraph's `fragments`, its mark alone on the page after a break, the
+/// `w:after` that the paragraph's text would have. The mark takes no `w:before`: Word for Mac
+/// 16.118 starts the next paragraph the mark's line and its `w:after` below the page's top.
+fn move_gap_below_to_mark(fragments: &mut [Block]) {
+    let mut styles = fragments.iter_mut().rev().filter_map(|block| match block {
+        Block::Paragraph(paragraph) => Some(&mut paragraph.style),
+        Block::Caption(caption) => Some(&mut caption.paragraph.style),
+        _ => None,
+    });
+    let Some(mark) = styles.next() else {
+        return;
+    };
+    mark.space_before = None;
+    if let Some(gap) = styles.next().and_then(|text| text.space_after.take()) {
+        mark.space_after = Some(gap);
+    }
 }
 
 /// Give a paragraph whose only content is a horizontal rule that rule, which

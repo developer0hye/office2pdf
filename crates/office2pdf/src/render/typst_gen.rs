@@ -937,6 +937,13 @@ fn generate_flow_page(
                 DEFAULT_TAB_WIDTH_PT
             });
     let mut section_content: Vec<Block> = page.content.clone();
+    // A page break that ends the section starts no page of its own where the
+    // next section starts one anyway or the document ends (issue #2907). Where
+    // the next section continues on the same page, the break moves it to a new
+    // one (issue #2370).
+    if !ends_continuously {
+        section_content.pop_if(|block| matches!(block, Block::PageBreak));
+    }
     let mut section_mark_space: Option<(usize, f64)> = None;
     if begins_continuously {
         suppress_typst_spacing_at_continuous_section_start(&mut section_content);
@@ -1059,7 +1066,6 @@ fn generate_flow_page(
             cols,
             FlowColumnRenderOptions {
                 begins_continuously,
-                ends_continuously,
                 balance_final_segment: ends_continuously,
                 section_mark_space,
             },
@@ -1075,7 +1081,6 @@ fn generate_flow_page(
             page,
             &size,
             &section_content,
-            ends_continuously,
             section_mark_space,
             ctx,
         )?;
@@ -1288,25 +1293,17 @@ fn write_continuous_flow_frame_close(out: &mut String) {
 
 /// Keep page breaks at the top level while applying continuous-section page
 /// setup to each continuation page.
-///
-/// A break that ends the section leaves an empty last slice. The next section
-/// starts a page of its own unless it continues on this one
-/// (`ends_continuously`), so only then is that break written (issue #2370).
 fn generate_continuous_flow_blocks(
     out: &mut String,
     page: &FlowPage,
     size: &PageSize,
     content: &[Block],
-    ends_continuously: bool,
     section_mark_space: Option<(usize, f64)>,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     let segments: Vec<(usize, &[Block])> = split_at_page_breaks(content);
-    let last_segment_index: usize = segments.len() - 1;
     for (index, (segment_start, segment)) in segments.iter().enumerate() {
-        let is_trailing_empty_segment: bool =
-            index == last_segment_index && segment.is_empty() && !ends_continuously;
-        if index > 0 && !is_trailing_empty_segment {
+        if index > 0 {
             out.push_str("#pagebreak()\n");
             write_continuation_flow_setup(out, page, size, ctx)?;
             advance_flow_body_alignment(out, ctx);
@@ -1347,12 +1344,9 @@ fn generate_continuous_flow_blocks(
 /// page, which is one wrapper per page's slice of the content with a top-level
 /// break between the slices. A break at either end of the section leaves an
 /// empty slice, and an empty wrapper would paint nothing while still claiming
-/// vertical space, so only the break itself is emitted for those. A break
-/// that ends the section is emitted only when the next section continues on
-/// the same page; one that does not starts a page of its own (issue #2370).
+/// vertical space, so only the break itself is emitted for those.
 struct FlowColumnRenderOptions {
     begins_continuously: bool,
-    ends_continuously: bool,
     balance_final_segment: bool,
     /// [`take_section_mark_space`]'s gap, written in the first column.
     section_mark_space: Option<(usize, f64)>,
@@ -1372,9 +1366,7 @@ fn generate_flow_page_columns(
     let segments: Vec<(usize, &[Block])> = split_at_page_breaks(content);
     let last_segment_index: usize = segments.len() - 1;
     for (index, (segment_start, segment)) in segments.iter().enumerate() {
-        let is_trailing_empty_segment: bool =
-            index == last_segment_index && segment.is_empty() && !options.ends_continuously;
-        if index > 0 && !is_trailing_empty_segment {
+        if index > 0 {
             out.push_str("#pagebreak()\n");
             if options.begins_continuously {
                 write_continuation_flow_setup(out, page, size, ctx)?;
