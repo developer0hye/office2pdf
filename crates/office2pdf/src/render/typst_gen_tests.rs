@@ -342,6 +342,10 @@ mod least_line_tests;
 #[path = "typst_gen_page_misc_tests.rs"]
 mod page_misc_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_word_tab_tests.rs"]
+mod word_tab_tests;
+
 #[path = "typst_gen_visual_tests.rs"]
 mod visual_tests;
 

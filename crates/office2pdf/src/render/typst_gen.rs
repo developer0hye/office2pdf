@@ -60,7 +60,6 @@ mod text;
 // run's `w:eastAsia` face the same way rendering does (issue #624).
 pub(crate) use self::diagrams::chart_uses_data_table;
 pub(crate) use self::tables::header_row_count_covering_rowspans;
-pub(crate) use self::text::is_cjk_like;
 pub(crate) use self::text::{
     COMPACTED_SHEET_CELL_MIN_DESCENT_SEAT_PT, SHEET_CELL_MIN_DESCENT_SEAT_PT,
 };
@@ -68,6 +67,7 @@ pub(crate) use self::text::{
     EAST_ASIAN_AUTO_SPACE_EM, EAST_ASIAN_AUTO_SPACE_GLYPH, EAST_ASIAN_JUSTIFIED_GAP_CEILING_EM,
     EAST_ASIAN_JUSTIFIED_GAP_RATIO_TERM_PERCENT,
 };
+pub(crate) use self::text::{ends_with_tab, is_cjk_like};
 
 /// An image asset to be embedded in the Typst compilation.
 #[derive(Debug, Clone)]
@@ -140,6 +140,9 @@ const CAPTION_ENTRY_SPACING_PT: f64 = 16.4;
 struct GenCtx {
     /// Whether an equation was written, which needs [`text::write_equation_preamble`].
     sets_equations: bool,
+    /// Whether tabs of a Word paragraph were written, which needs
+    /// [`text::write_word_tabs_preamble`].
+    sets_word_tabs: bool,
     /// Which flow section is being written, so a `<w:titlePg/>` header can
     /// label its own section's first page (issue #846).
     flow_section_index: usize,
@@ -365,6 +368,7 @@ impl GenCtx {
     fn new() -> Self {
         Self {
             sets_equations: false,
+            sets_word_tabs: false,
             flow_section_index: 0,
             flow_run_title_page_members: Vec::new(),
             page_parts_in_force: PageParts::default(),
@@ -820,9 +824,14 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
     if numbers_restart {
         page_numbers::write_document_end(&mut out);
     }
-    if ctx.sets_equations {
+    if ctx.sets_equations || ctx.sets_word_tabs {
         let pages: String = out.split_off(preamble_end);
-        text::write_equation_preamble(&mut out);
+        if ctx.sets_equations {
+            text::write_equation_preamble(&mut out);
+        }
+        if ctx.sets_word_tabs {
+            text::write_word_tabs_preamble(&mut out);
+        }
         out.push_str(&pages);
     }
     Ok(TypstOutput {
@@ -1553,6 +1562,7 @@ fn generate_column_section_page(
     page_boundaries: PageSegmentBoundaries,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
+    let text_width_pt: Option<f64> = ctx.available_measure_pt;
     if let Some(ref widths) = cols.column_widths {
         // Unequal columns: use grid with explicit column widths.
         // Split content at ColumnBreak boundaries.
@@ -1648,6 +1658,7 @@ fn generate_column_section_page(
                     })
                     || joins_next_across_page;
                 suppress_joined_paragraph_border_edges(&mut block, joins_previous, joins_next);
+                ctx.available_measure_pt = widths.get(segment_index).copied().or(text_width_pt);
                 generate_block(out, &block, ctx)?;
             }
             out.push(']');
@@ -1671,6 +1682,7 @@ fn generate_column_section_page(
             )?;
         } else {
             // Equal columns: use Typst columns()
+            ctx.available_measure_pt = text_width_pt.map(|width| equal_column_width(cols, width));
             let _ = writeln!(
                 out,
                 "#columns({}, gutter: {}pt)[",
@@ -1689,7 +1701,14 @@ fn generate_column_section_page(
             out.push_str("\n]\n");
         }
     }
+    ctx.available_measure_pt = text_width_pt;
     Ok(())
+}
+
+/// The width of each of `cols`' equal columns on a text area of `text_width_pt`.
+fn equal_column_width(cols: &ColumnLayout, text_width_pt: f64) -> f64 {
+    (text_width_pt - cols.spacing * f64::from(cols.num_columns.saturating_sub(1)))
+        / f64::from(cols.num_columns.max(1))
 }
 
 fn generate_balanced_flow_columns(
@@ -1701,8 +1720,8 @@ fn generate_balanced_flow_columns(
     page_boundaries: PageSegmentBoundaries,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
-    let column_width: f64 = (content_width - cols.spacing * f64::from(cols.num_columns - 1))
-        / f64::from(cols.num_columns);
+    let column_width: f64 = equal_column_width(cols, content_width);
+    ctx.available_measure_pt = Some(column_width);
     out.push_str("#context {\n  let o2p_section_content = [\n");
     generate_blocks_with_layout_space_before(
         out,
@@ -9741,13 +9760,21 @@ fn starts_with_cjk_line_start_shrinkable_punctuation(runs: &[Run]) -> bool {
 /// paragraph with no hard break uses only the mark's line height (#1917).
 fn powerpoint_blank_paragraph_height_pt(paragraph: &Paragraph) -> Option<f64> {
     let mark_style: &TextStyle = paragraph.style.paragraph_mark_text_style.as_deref()?;
+    // The text box of a Word document can hold a tab that draws a leader.
+    let has_leader: bool = paragraph
+        .style
+        .tab_stops
+        .iter()
+        .flatten()
+        .any(|stop| stop.leader != TabLeader::None);
     let has_visible_content: bool = paragraph.runs.iter().any(|run| {
         run.footnote.is_some()
             || run.inline_box.is_some()
-            || run
-                .text
-                .chars()
-                .any(|character| character != '\u{000B}' && !character.is_whitespace())
+            || run.text.chars().any(|character| match character {
+                '\t' => has_leader,
+                '\u{000B}' => false,
+                _ => !character.is_whitespace(),
+            })
     });
     if has_visible_content {
         return None;

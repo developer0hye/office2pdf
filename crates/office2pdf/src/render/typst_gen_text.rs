@@ -7,6 +7,10 @@ use crate::render::font_subst;
 
 use super::*;
 
+#[path = "typst_gen_word_tabs.rs"]
+mod word_tabs;
+pub(super) use word_tabs::write_word_tabs_preamble;
+
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
@@ -591,6 +595,8 @@ pub(super) fn generate_paragraph(
         // The runs keep the plain emitter: the per-run line boxes of issue
         // #638 were measured on mixed-face body paragraphs only.
         Some(level) => {
+            let mark_strut: Option<String> =
+                word_mark_strut_after_tabs(runs, style, line_grid_pitch);
             let _ = write!(out, "#heading(level: {level})[");
             write_paragraph_before_spacing_overlay(out, style, true, false);
             generate_runs_with_tabs_and_metrics_in_context(
@@ -598,7 +604,7 @@ pub(super) fn generate_paragraph(
                 runs,
                 tab_stops.as_deref(),
                 paragraph_tab_width_pt,
-                TabPen::from_word_lines(tab_lines),
+                TabPen::from_word_lines(tab_lines, mark_strut.as_deref()),
                 eojeol_wrap,
                 None,
                 InlineBoxLine {
@@ -673,34 +679,69 @@ fn write_terminal_word_paragraph_mark(
     }) else {
         return;
     };
+    // Typst drops an empty final line; Word's paragraph mark retains it.
+    let mark_style: &TextStyle = style
+        .paragraph_mark_text_style
+        .as_deref()
+        .unwrap_or(&last.style);
+    out.push_str(&word_paragraph_mark_strut(
+        mark_style,
+        style,
+        line_grid_pitch,
+    ));
+}
+
+/// A strut as tall as the line that a paragraph mark in `mark_style` holds
+/// alone. It is zero wide and adds no painted or searchable text.
+fn word_paragraph_mark_strut(
+    mark_style: &TextStyle,
+    style: &ParagraphStyle,
+    line_grid_pitch: Option<f64>,
+) -> String {
     let mark = Run {
         text: "x".into(),
-        style: style
-            .paragraph_mark_text_style
-            .as_deref()
-            .unwrap_or(&last.style)
-            .clone(),
+        style: mark_style.clone(),
         href: None,
         footnote: None,
         inline_box: None,
     };
-    // Typst drops an empty final line; Word's paragraph mark retains it.
-    // The zero-width strut uses mark metrics and adds no painted/searchable text.
     if let Some((top, bottom)) =
         word_line_box_em(std::slice::from_ref(&mark), style, line_grid_pitch)
     {
         let size = paragraph_font_size_pt(std::slice::from_ref(&mark));
-        let _ = write!(
-            out,
+        format!(
             "#box(width: 0pt, height: {}pt, baseline: {}pt)",
             format_f64((top + bottom) * size),
             format_f64(bottom * size)
-        );
+        )
     } else {
-        out.push_str("#box(width: 0pt)[#hide[");
-        generate_run(out, &mark);
-        out.push_str("]]");
+        let mut strut = String::from("#box(width: 0pt)[#hide[");
+        generate_run(&mut strut, &mark);
+        strut.push_str("]]");
+        strut
     }
+}
+
+/// The strut of the paragraph mark, for a paragraph that ends with tabs: a
+/// last line that holds nothing else is as tall as the mark, whatever the size
+/// of the tabs (Word 16.118.1).
+fn word_mark_strut_after_tabs(
+    runs: &[Run],
+    style: &ParagraphStyle,
+    line_grid_pitch: Option<f64>,
+) -> Option<String> {
+    let mark_style: &TextStyle = style.paragraph_mark_text_style.as_deref()?;
+    ends_with_tab(runs).then(|| word_paragraph_mark_strut(mark_style, style, line_grid_pitch))
+}
+
+/// Whether the last thing `runs` hold, spaces aside, is a tab.
+pub(crate) fn ends_with_tab(runs: &[Run]) -> bool {
+    runs.iter()
+        .rev()
+        .take_while(|run| run.footnote.is_none() && run.inline_box.is_none())
+        .map(|run| run.text.trim_end_matches(' '))
+        .find(|text| !text.is_empty())
+        .is_some_and(|text| text.ends_with('\t'))
 }
 
 /// Drop a heading's plain text under the contents label.
@@ -788,6 +829,7 @@ pub(super) fn word_paragraph_tab_lines(
         end_pt: container_measure_pt
             .map(|measure| measure - right)
             .filter(|end| *end > left),
+        margin_pt: container_measure_pt,
     })
 }
 
@@ -4453,12 +4495,13 @@ fn generate_word_runs_with_tabs_in_context(
 ) -> Result<(), ConvertError> {
     let metrics: Option<WordRunLineMetrics<'_>> =
         WordRunLineMetrics::for_mixed_runs(runs, style, line_grid_pitch);
+    let mark_strut: Option<String> = word_mark_strut_after_tabs(runs, style, line_grid_pitch);
     generate_runs_with_tabs_and_metrics_in_context(
         out,
         runs,
         tab_stops,
         default_tab_width_pt,
-        TabPen::from_word_lines(tab_lines),
+        TabPen::from_word_lines(tab_lines, mark_strut.as_deref()),
         eojeol_wrap,
         metrics.map(RunLineMetrics::Word),
         InlineBoxLine {
@@ -4481,6 +4524,8 @@ pub(super) struct WordTabLines {
     pub(super) continuation_origin_pt: f64,
     /// Where every line ends, when the container's measure is known.
     pub(super) end_pt: Option<f64>,
+    /// Where the container ends, past the paragraph's right indent.
+    pub(super) margin_pt: Option<f64>,
 }
 
 /// How a run list's tabs find their stops.
@@ -4490,10 +4535,11 @@ struct TabPen<'a> {
     /// measured from the origin the stops count from; `None` measures from
     /// the runs' own start.
     origin: Option<&'a str>,
-    /// Where a Word paragraph's lines start and end. With it, each tab
-    /// carries its run's line height, and a tab that runs past the line's
-    /// end starts the next line.
+    /// Where a Word paragraph's lines start and end. With their end known,
+    /// [`word_tabs::write_word_tabs`] lays out the tabs.
     word_lines: Option<WordTabLines>,
+    /// The strut of [`word_mark_strut_after_tabs`].
+    mark_strut: Option<&'a str>,
 }
 
 impl<'a> TabPen<'a> {
@@ -4501,28 +4547,17 @@ impl<'a> TabPen<'a> {
         Self {
             origin,
             word_lines: None,
+            mark_strut: None,
         }
     }
 
-    fn from_word_lines(word_lines: Option<WordTabLines>) -> Self {
+    fn from_word_lines(word_lines: Option<WordTabLines>, mark_strut: Option<&'a str>) -> Self {
         Self {
             origin: None,
             word_lines,
+            mark_strut,
         }
     }
-}
-
-/// Bindings a tab segment needs to restart its line when its tab runs past
-/// the line's end.
-#[derive(Clone, Copy, Debug)]
-struct TabLineWrap {
-    continuation_origin_pt: f64,
-    end_pt: f64,
-    /// Whether the line before the tab already holds something. A tab that
-    /// opens the paragraph's first line has nothing to leave behind.
-    can_break: bool,
-    /// Whether `tab_lead_{index}` holds the segment's first word.
-    has_lead: bool,
 }
 
 /// What a paragraph's line box asks of the inline boxes riding its runs.
@@ -4609,33 +4644,6 @@ fn generate_runs_with_tabs_and_metrics_in_context(
         );
     }
 
-    let segments: Vec<Vec<Run>> = split_runs_on_tabs(runs);
-    let word_origin: Option<String> = tab_pen
-        .word_lines
-        .map(|lines| lines.first_origin_pt)
-        .filter(|origin| origin.abs() > 0.0001)
-        .map(|origin| format!("{}pt", format_f64(origin)));
-    let tab_origin: Option<&str> = tab_pen.origin.or(word_origin.as_deref());
-    let wrap: Option<(f64, f64)> = tab_pen.word_lines.and_then(|lines| {
-        lines
-            .end_pt
-            .map(|end_pt| (lines.continuation_origin_pt, end_pt))
-    });
-    let tab_styles: Vec<&TextStyle> = tab_run_styles(runs);
-    let struts: Vec<Run> = if wrap.is_some() {
-        tab_strut_runs(&tab_styles)
-    } else {
-        Vec::new()
-    };
-
-    out.push_str("#context {\n");
-    let first_segment_wrap: EojeolWrap = match tab_pen.word_lines {
-        Some(lines) => eojeol_wrap.for_start_of_first_line(
-            &segments[0],
-            lines.continuation_origin_pt - lines.first_origin_pt,
-        ),
-        None => eojeol_wrap,
-    };
     let mut write_runs = |out: &mut String, runs: &[Run], eojeol_wrap: EojeolWrap| {
         generate_runs_with_metrics_in_context(
             out,
@@ -4646,50 +4654,52 @@ fn generate_runs_with_tabs_and_metrics_in_context(
             ctx,
         )
     };
+    if let Some(lines) = tab_pen.word_lines
+        && let Some(end_pt) = lines.end_pt
+    {
+        word_tabs::write_word_tabs(
+            out,
+            runs,
+            tab_stops,
+            default_tab_width_pt,
+            lines,
+            end_pt,
+            tab_pen.mark_strut,
+            eojeol_wrap,
+            &mut write_runs,
+        )?;
+        ctx.sets_word_tabs = true;
+        return Ok(());
+    }
+
+    let segments: Vec<Vec<Run>> = split_runs_on_tabs(runs);
+    let word_origin: Option<String> = tab_pen
+        .word_lines
+        .map(|lines| lines.first_origin_pt)
+        .filter(|origin| origin.abs() > 0.0001)
+        .map(|origin| format!("{}pt", format_f64(origin)));
+    let tab_origin: Option<&str> = tab_pen.origin.or(word_origin.as_deref());
+    let tab_styles: Vec<&TextStyle> = tab_run_styles(runs);
+
+    let first_wrap: EojeolWrap = tab_pen.word_lines.map_or(eojeol_wrap, |lines| {
+        eojeol_wrap.for_start_of_first_line(
+            &segments[0],
+            lines.continuation_origin_pt - lines.first_origin_pt,
+        )
+    });
+
+    out.push_str("#context {\n");
     for (index, segment) in segments.iter().enumerate() {
         let _ = write!(out, "  let tab_segment_{index} = [");
-        let segment_wrap: EojeolWrap = if index == 0 {
-            first_segment_wrap
-        } else {
-            eojeol_wrap
-        };
-        write_runs(out, segment, segment_wrap)?;
+        let wrap: EojeolWrap = if index == 0 { first_wrap } else { eojeol_wrap };
+        write_runs(out, segment, wrap)?;
         out.push_str("]\n");
 
         if index == 0 {
             out.push_str("  let tab_prefix_0 = tab_segment_0\n");
-            if wrap.is_some() {
-                let _ = writeln!(
-                    out,
-                    "  let tab_line_0 = tab_segment_0\n  let tab_line_origin_0 = {}\n  let tab_line_struts_0 = []",
-                    tab_origin.unwrap_or("0pt")
-                );
-            }
             continue;
         }
 
-        let line_wrap: Option<TabLineWrap> = match wrap {
-            Some((continuation_origin_pt, end_pt)) => {
-                let _ = write!(out, "  let tab_strut_{index} = [");
-                if let Some(strut) = struts.get(index - 1) {
-                    write_runs(out, std::slice::from_ref(strut), eojeol_wrap)?;
-                }
-                out.push_str("]\n");
-                let lead: Vec<Run> = tab_segment_lead_runs(segment);
-                if !lead.is_empty() {
-                    let _ = write!(out, "  let tab_lead_{index} = [");
-                    write_runs(out, &lead, eojeol_wrap)?;
-                    out.push_str("]\n");
-                }
-                Some(TabLineWrap {
-                    continuation_origin_pt,
-                    end_pt,
-                    can_break: index > 1 || !segments[0].is_empty(),
-                    has_lead: !lead.is_empty(),
-                })
-            }
-            None => None,
-        };
         let mut leaders: Vec<(TabLeader, String)> = Vec::new();
         for (leader, run) in tab_leader_runs(tab_stops, tab_styles.get(index - 1).copied()) {
             let mut markup = String::new();
@@ -4703,7 +4713,6 @@ fn generate_runs_with_tabs_and_metrics_in_context(
             tab_stops,
             default_tab_width_pt,
             tab_origin,
-            line_wrap,
             &leaders,
         );
     }
@@ -4859,12 +4868,13 @@ pub(super) fn generate_cell_runs_with_tabs_context(
         line_grid_pitch,
         Some(row_east_asian),
     );
+    let mark_strut: Option<String> = word_mark_strut_after_tabs(runs, style, line_grid_pitch);
     generate_runs_with_tabs_and_metrics_in_context(
         out,
         runs,
         tab_stops,
         default_tab_width_pt,
-        TabPen::from_word_lines(tab_lines),
+        TabPen::from_word_lines(tab_lines, mark_strut.as_deref()),
         eojeol_wrap,
         metrics.map(RunLineMetrics::Word),
         inline_box_line,
@@ -5014,8 +5024,10 @@ fn generate_runs_with_tabs_and_metrics(
 /// style of the tab before that segment, whose leader `write_run` emits as a
 /// run of that style.
 ///
-/// Header and footer paragraphs come through here as well as body copy, so a
-/// tab lands in the same place in both. Their segments used to be matched
+/// Header and footer paragraphs come through here, as do the runs that
+/// [`word_tabs::write_word_tabs`] does not take. A tab whose text fits on its
+/// line lands as in the body; the body's rules at the end of a line are not
+/// applied here (#2330, #2408, #2467). Header segments used to be matched
 /// against two running-head shapes instead, which sent a lone tab to the right
 /// margin whenever the last stop was a right stop, so a header centred on the
 /// Header style's centre stop printed right-aligned (issue #1821).
@@ -5055,7 +5067,6 @@ pub(super) fn write_measured_tab_segments(
             segment,
             tab_stops,
             default_tab_width_pt,
-            None,
             None,
             &leaders,
         );
@@ -5097,18 +5108,8 @@ pub(super) fn generate_runs_with_tabs_no_wrap(
 /// decimal anchor (if applicable), default remainder, advance, fill, and
 /// the accumulated prefix content variable.
 ///
-/// With `wrap`, the pen is measured on the current line only,
-/// `tab_line_{index}`. A tab whose left or default stop leaves no room for the
-/// segment's first word before the line's end breaks the line first and
-/// advances from the continuation origin, as Word moves the tab and that word
-/// to the next line (issue #2226). The line it closes may hold nothing but tabs, so it ends
-/// with their `tab_strut_*` runs and keeps their height. A pen already past
-/// the end belongs to a segment that wrapped by itself, whose line position
-/// the unwrapped measure does not know, so it never breaks.
-///
 /// `leaders` holds the markup of each leader the tab draws, from
 /// [`tab_leader_runs`].
-#[allow(clippy::too_many_arguments)]
 fn write_tab_segment_bindings(
     out: &mut String,
     index: usize,
@@ -5116,33 +5117,17 @@ fn write_tab_segment_bindings(
     tab_stops: Option<&[TabStop]>,
     default_tab_width_pt: f64,
     tab_origin: Option<&str>,
-    wrap: Option<TabLineWrap>,
     leaders: &[(TabLeader, String)],
 ) {
     let previous = index - 1;
-    let pen_var: String = match wrap {
-        Some(_) => format!("tab_pen_{index}"),
-        None => format!("tab_prefix_width_{index}"),
-    };
-    match wrap {
-        Some(_) => {
-            let _ = write!(
-                out,
-                "  let {pen_var} = measure(tab_line_{previous}).width + tab_line_origin_{previous}"
-            );
-        }
-        None => {
-            let _ = write!(
-                out,
-                "  let {pen_var} = measure(tab_prefix_{previous}).width"
-            );
-            // The stops and the default grid count from the origin, not from
-            // where these runs begin, so the pen is the measured prefix past
-            // that origin.
-            if let Some(origin) = tab_origin {
-                let _ = write!(out, " + {origin}");
-            }
-        }
+    let _ = write!(
+        out,
+        "  let tab_prefix_width_{index} = measure(tab_prefix_{previous}).width"
+    );
+    // The stops and the default grid count from the origin, not from where
+    // these runs begin, so the pen is the measured prefix past that origin.
+    if let Some(origin) = tab_origin {
+        let _ = write!(out, " + {origin}");
     }
     out.push('\n');
     let _ = writeln!(
@@ -5162,46 +5147,10 @@ fn write_tab_segment_bindings(
         );
     }
 
-    let default_tab = format_f64(default_tab_width_pt);
-    if let Some(wrap) = wrap {
-        // A right stop on the margin ends its text exactly at the line's end,
-        // which measurement rounding must not push past it.
-        let end = format_f64(wrap.end_pt + 0.01);
-        let continuation = format_f64(wrap.continuation_origin_pt);
-        if wrap.can_break {
-            let _ = writeln!(
-                out,
-                "  let tab_pen_remainder_{index} = calc.rem-euclid({pen_var}.abs.pt(), {default_tab})"
-            );
-            let lead = if wrap.has_lead {
-                format!("measure(tab_lead_{index}).width")
-            } else {
-                "0pt".to_string()
-            };
-            let _ = writeln!(
-                out,
-                "  let tab_break_{index} = {pen_var} <= {end}pt and ({})",
-                build_tab_break_expr(
-                    &pen_var,
-                    &format!("tab_pen_remainder_{index}"),
-                    &lead,
-                    &format!("{end}pt"),
-                    tab_stops,
-                    default_tab_width_pt,
-                )
-            );
-        } else {
-            let _ = writeln!(out, "  let tab_break_{index} = false");
-        }
-        let _ = writeln!(
-            out,
-            "  let tab_prefix_width_{index} = if tab_break_{index} {{ {continuation}pt }} else {{ {pen_var} }}"
-        );
-    }
-
     let _ = writeln!(
         out,
-        "  let tab_default_remainder_{index} = calc.rem-euclid(tab_prefix_width_{index}.abs.pt(), {default_tab})"
+        "  let tab_default_remainder_{index} = calc.rem-euclid(tab_prefix_width_{index}.abs.pt(), {})",
+        format_f64(default_tab_width_pt)
     );
     let _ = writeln!(
         out,
@@ -5220,34 +5169,10 @@ fn write_tab_segment_bindings(
         "  let tab_fill_{index} = {}",
         build_tab_fill_expr(index, tab_stops, leaders)
     );
-    let tail = format!("#tab_fill_{index}#tab_segment_{index}");
-    match wrap {
-        Some(wrap) => {
-            let continuation = format_f64(wrap.continuation_origin_pt);
-            let _ = writeln!(
-                out,
-                "  let tab_line_{index} = if tab_break_{index} {{ [{tail}] }} else {{ [#tab_line_{previous}{tail}] }}"
-            );
-            let _ = writeln!(
-                out,
-                "  let tab_line_origin_{index} = if tab_break_{index} {{ {continuation}pt }} else {{ tab_line_origin_{previous} }}"
-            );
-            let _ = writeln!(
-                out,
-                "  let tab_line_struts_{index} = if tab_break_{index} {{ tab_strut_{index} }} else {{ [#tab_line_struts_{previous}#tab_strut_{index}] }}"
-            );
-            let _ = writeln!(
-                out,
-                "  let tab_prefix_{index} = if tab_break_{index} {{ [#tab_prefix_{previous}#tab_line_struts_{previous}#linebreak(){tail}] }} else {{ [#tab_prefix_{previous}{tail}] }}"
-            );
-        }
-        None => {
-            let _ = writeln!(
-                out,
-                "  let tab_prefix_{index} = [#tab_prefix_{previous}{tail}]"
-            );
-        }
-    }
+    let _ = writeln!(
+        out,
+        "  let tab_prefix_{index} = [#tab_prefix_{previous}#tab_fill_{index}#tab_segment_{index}]"
+    );
 }
 
 pub(super) fn paragraph_contains_tabs(runs: &[Run]) -> bool {
@@ -6281,46 +6206,6 @@ fn build_tab_advance_expr(
     }
 
     let _ = write!(expr, " else {{ {default_expr} }}");
-    expr
-}
-
-/// Whether a tab at the pen in `prefix_width_var` lands where the segment's
-/// first word, `lead_width` wide, passes `end`: true for a left stop or a
-/// default stop past the explicit ones (issue #2226). An aligned stop (centre,
-/// right, decimal) never breaks here and keeps its field on the line:
-/// docxide-pdf lets such a field reach into the right indent, and Word's rule
-/// for one past the margin is not settled by the cases this was fitted on.
-fn build_tab_break_expr(
-    prefix_width_var: &str,
-    remainder_var: &str,
-    lead_width: &str,
-    end: &str,
-    tab_stops: Option<&[TabStop]>,
-    default_tab_width_pt: f64,
-) -> String {
-    let default_break = format!(
-        "{prefix_width_var} + ({}) + {lead_width} > {end}",
-        build_default_tab_advance_expr(remainder_var, default_tab_width_pt)
-    );
-    let mut expr = String::new();
-    for stop in tab_stops.unwrap_or_default() {
-        let position = format_f64(stop.position);
-        let branch = match stop.alignment {
-            TabAlignment::Left => format!("{position}pt + {lead_width} > {end}"),
-            TabAlignment::Center | TabAlignment::Right | TabAlignment::Decimal => {
-                "false".to_string()
-            }
-        };
-        let _ = write!(
-            expr,
-            "if {prefix_width_var} < {position}pt {{ {branch} }} else "
-        );
-    }
-    if expr.is_empty() {
-        // No explicit stops: the bare default branch.
-        return default_break;
-    }
-    let _ = write!(expr, "{{ {default_break} }}");
     expr
 }
 
