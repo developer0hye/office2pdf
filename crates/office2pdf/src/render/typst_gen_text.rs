@@ -20,6 +20,11 @@ pub(super) use word_justify::SqueezedLines;
 mod line_end_hyphens;
 pub(super) use line_end_hyphens::with_hyphens_guarded_in;
 
+#[path = "typst_gen_word_script.rs"]
+mod word_script;
+use word_script::RunScript;
+pub(crate) use word_script::drawn_font_size_pt;
+
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
@@ -197,8 +202,10 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
 /// space are both space glyphs, and the tag is the one inline marker Typst
 /// maps to no text at all, so it opens no break where the no-break space
 /// forbids one.
+///
+/// After a superscript or subscript it is a quarter of the script's size.
 fn east_asian_auto_space(run: &Run) -> String {
-    let width: String = match run.style.font_size {
+    let width: String = match drawn_font_size_pt(run) {
         Some(size) => format!("{}pt", format_f64(size * EAST_ASIAN_AUTO_SPACE_EM)),
         None => format!("{EAST_ASIAN_AUTO_SPACE_EM}em"),
     };
@@ -4961,7 +4968,7 @@ pub(super) fn generate_runs_with_tabs_from_origin_context(
 pub(super) fn generate_run_with_context(
     out: &mut String,
     run: &Run,
-    keeps_opening_space: bool,
+    place: RunPlace,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     if let Some(equation) = run_equation(run) {
@@ -4980,7 +4987,7 @@ pub(super) fn generate_run_with_context(
         return Ok(());
     }
 
-    generate_run_at(out, run, keeps_opening_space);
+    generate_run_at(out, run, place);
     Ok(())
 }
 
@@ -5013,7 +5020,7 @@ fn generate_runs_with_metrics_in_context(
     // A footnote can carry a box indirectly; its nested blocks still need the
     // image registry and table context used by boxes in the anchor paragraph.
     if runs.iter().any(run_needs_generation_context) {
-        for (run, keeps_opening_space) in runs.iter().zip(opening_spaces_to_keep(runs)) {
+        for (run, place) in runs.iter().zip(run_places(runs)) {
             if let Some(equation) = run_equation(run) {
                 write_line_equation(
                     out,
@@ -5031,9 +5038,9 @@ fn generate_runs_with_metrics_in_context(
                     ctx,
                 )?;
             } else if run.footnote.is_some() {
-                generate_run_with_context(out, run, keeps_opening_space, ctx)?;
+                generate_run_with_context(out, run, place, ctx)?;
             } else {
-                generate_run_at_with_metrics(out, run, keeps_opening_space, run_line_metrics);
+                generate_run_at_with_metrics(out, run, place, run_line_metrics);
             }
         }
         return Ok(());
@@ -5398,7 +5405,7 @@ fn generate_runs_with_metrics(
     eojeol_wrap: EojeolWrap,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
-    let mut keeps_opening_space: Vec<bool> = opening_spaces_to_keep(runs);
+    let mut places: Vec<RunPlace> = run_places(runs);
     // The eojeol path rebuilds the line from Hangul tokens, and a run carrying
     // an inline text box holds no text to tokenise — it would be dropped, and
     // the box with it. Such a paragraph keeps the plain path (issue #1690).
@@ -5407,8 +5414,8 @@ fn generate_runs_with_metrics(
         measure_pt,
     } = eojeol_wrap.without_eojeol_frames_if(runs.iter().any(|run| run.inline_box.is_some()))
     else {
-        for (run, keeps_opening_space) in runs.iter().zip(keeps_opening_space) {
-            generate_run_at_with_metrics(out, run, keeps_opening_space, run_line_metrics);
+        for (run, place) in runs.iter().zip(places) {
+            generate_run_at_with_metrics(out, run, place, run_line_metrics);
         }
         return;
     };
@@ -5458,13 +5465,7 @@ fn generate_runs_with_metrics(
     for unit in &units {
         match unit {
             WordUnit::Plain(pieces) => {
-                write_eojeol_pieces(
-                    out,
-                    pieces,
-                    &mut keeps_opening_space,
-                    None,
-                    run_line_metrics,
-                );
+                write_eojeol_pieces(out, pieces, &mut places, None, run_line_metrics);
             }
             WordUnit::FramedEojeol(pieces) => {
                 // A framed eojeol restores the paragraph's edges inside
@@ -5472,24 +5473,12 @@ fn generate_runs_with_metrics(
                 // the same descent or the frame's baseline shift
                 // over-corrects by exactly that much.
                 let seat_bottom_pt = write_eojeol_frame_open(out, pieces, line_box_em);
-                write_eojeol_pieces(
-                    out,
-                    pieces,
-                    &mut keeps_opening_space,
-                    seat_bottom_pt,
-                    run_line_metrics,
-                );
+                write_eojeol_pieces(out, pieces, &mut places, seat_bottom_pt, run_line_metrics);
                 write_eojeol_frame_close(out, line_box_em);
             }
             WordUnit::OverlongLatin(chunks) => {
                 for (index, chunk) in chunks.iter().enumerate() {
-                    write_eojeol_pieces(
-                        out,
-                        chunk,
-                        &mut keeps_opening_space,
-                        None,
-                        run_line_metrics,
-                    );
+                    write_eojeol_pieces(out, chunk, &mut places, None, run_line_metrics);
                     if index + 1 < chunks.len() {
                         // The boundary was already measured against the real
                         // line, so force it without adding a character to the
@@ -5718,7 +5707,7 @@ fn glyph_advances_with_typst_fallback_pt(run: &Run) -> Option<Vec<(char, f64)>> 
         run.style.east_asian_font_family.as_deref(),
         &run.text,
     );
-    let font_size_pt: f64 = run.style.font_size?;
+    let font_size_pt: f64 = drawn_font_size_pt(run)?;
     let is_bold: bool = effective_font_weight(&run.style)
         .is_some_and(|weight| weight != "regular" && weight != "light");
     let advances_em: Vec<f64> = crate::render::pdf::glyph_advances_em_with_typst_fallback(
@@ -5764,7 +5753,7 @@ fn push_overlong_character(chunk: &mut Vec<EojeolPiece>, source: &EojeolPiece, c
 fn write_eojeol_pieces(
     out: &mut String,
     pieces: &[EojeolPiece],
-    keeps_opening_space: &mut [bool],
+    places: &mut [RunPlace],
     seat_bottom_pt: Option<f64>,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
@@ -5773,7 +5762,10 @@ fn write_eojeol_pieces(
             out,
             run,
             // Only the first piece of a run holds the space that opens it.
-            std::mem::take(&mut keeps_opening_space[run_index]),
+            RunPlace {
+                keeps_opening_space: std::mem::take(&mut places[run_index].keeps_opening_space),
+                ..places[run_index]
+            },
             seat_bottom_pt,
             run_line_metrics,
         );
@@ -6002,7 +5994,7 @@ fn eojeol_advance_pt(token: &[EojeolPiece]) -> Option<f64> {
             .east_asian_font_family
             .as_deref()
             .unwrap_or(latin_family);
-        let font_size_pt: f64 = piece.run.style.font_size?;
+        let font_size_pt: f64 = drawn_font_size_pt(&piece.run)?;
         let is_bold: bool = effective_font_weight(&piece.run.style)
             .is_some_and(|weight| weight != "regular" && weight != "light");
         // One `text_advance_em` call per maximal same-face segment: the call
@@ -6380,21 +6372,78 @@ fn tab_alignment_offset_expr(
     }
 }
 
-/// For each of `runs`, which are written together (a paragraph's, or those of a
-/// part beside a tab), whether a single space that opens the run has to be a
-/// code-mode string for Typst to print it.
-fn opening_spaces_to_keep(runs: &[Run]) -> Vec<bool> {
-    opening_spaces_to_keep_among(runs.iter().map(run_text_on_line))
+/// What a run takes from the runs it is written with.
+#[derive(Clone, Copy, Default)]
+pub(super) struct RunPlace {
+    /// Whether a single space that opens the run has to be a code-mode string for
+    /// Typst to print it.
+    keeps_opening_space: bool,
+    /// Whether the underline of the run, a superscript, is that of the text beside it.
+    shares_underline: bool,
 }
+
+/// The place of each of `runs`, which are written together (a paragraph's, or those of
+/// a part beside a tab).
+fn run_places(runs: &[Run]) -> Vec<RunPlace> {
+    run_places_among(runs.iter().map(Some))
+}
+
+/// [`run_places`] for runs that follow each other, `None` where something other than a
+/// run stands on the line.
+pub(super) fn run_places_among<'a>(runs: impl Iterator<Item = Option<&'a Run>>) -> Vec<RunPlace> {
+    let runs: Vec<Option<&Run>> = runs.collect();
+    opening_spaces_to_keep(runs.iter().map(|run| run.and_then(run_text_on_line)))
+        .into_iter()
+        .zip(shared_underlines(&runs))
+        .map(|(keeps_opening_space, shares_underline)| RunPlace {
+            keeps_opening_space,
+            shares_underline,
+        })
+        .collect()
+}
+
+/// For each of `runs`, whether it is a superscript whose underline is that of the text
+/// beside it.
+///
+/// Word 16.118 for Mac draws one straight rule under text and the superscripts before and
+/// after it, as in an underlined "1st" or a link. A superscript without such text has a
+/// rule of its own below its raised glyphs, and so has every subscript.
+fn shared_underlines(runs: &[Option<&Run>]) -> Vec<bool> {
+    let mut shares: Vec<bool> = vec![false; runs.len()];
+    let mut mark = |indexes: &mut dyn Iterator<Item = usize>| {
+        let mut follows_text: bool = false;
+        for index in indexes {
+            let Some(run) = runs[index].filter(|run| run_text_on_line(run).is_some()) else {
+                follows_text = false;
+                continue;
+            };
+            if run.text.is_empty() {
+                continue;
+            }
+            match run.style.vertical_align {
+                _ if run.style.underline != Some(true) => follows_text = false,
+                None => follows_text = !run.text.contains(LINE_BREAKS),
+                Some(VerticalTextAlign::Superscript) => shares[index] |= follows_text,
+                Some(VerticalTextAlign::Subscript) => follows_text = false,
+            }
+        }
+    };
+    mark(&mut (0..runs.len()));
+    mark(&mut (0..runs.len()).rev());
+    shares
+}
+
+const LINE_BREAKS: [char; 2] = ['\n', PPTX_SOFT_LINE_BREAK_CHAR];
 
 /// `run`'s text, or `None` for a run that stands for something else on the
 /// line: a note's reference, a box or an equation.
-pub(super) fn run_text_on_line(run: &Run) -> Option<&str> {
+fn run_text_on_line(run: &Run) -> Option<&str> {
     (run.footnote.is_none() && run.inline_box.is_none()).then_some(run.text.as_str())
 }
 
-/// [`opening_spaces_to_keep`] for `texts` that follow each other, `None` where
-/// something other than text stands on the line.
+/// For each of `texts` that follow each other, whether a single space that opens it has
+/// to be a code-mode string for Typst to print it. `None` stands for something other
+/// than text on the line.
 ///
 /// Markup drops a space that starts a line, and prints one space for two that
 /// meet at the boundary of two runs. Word and PowerPoint print them all
@@ -6402,10 +6451,7 @@ pub(super) fn run_text_on_line(run: &Run) -> Option<&str> {
 /// that only ends a line, which markup drops: Word leaves the spaces that end a
 /// line out of its alignment. A line of nothing but a space keeps it, since the
 /// line would be gone without it.
-pub(super) fn opening_spaces_to_keep_among<'a>(
-    texts: impl Iterator<Item = Option<&'a str>>,
-) -> Vec<bool> {
-    const LINE_BREAKS: [char; 2] = ['\n', PPTX_SOFT_LINE_BREAK_CHAR];
+fn opening_spaces_to_keep<'a>(texts: impl Iterator<Item = Option<&'a str>>) -> Vec<bool> {
     /// What a text follows.
     #[derive(Clone, Copy, PartialEq)]
     enum Before {
@@ -6449,22 +6495,21 @@ pub(super) fn opening_spaces_to_keep_among<'a>(
 }
 
 pub(super) fn generate_run(out: &mut String, run: &Run) {
-    generate_run_at(out, run, false);
+    generate_run_at(out, run, RunPlace::default());
 }
 
-/// As [`generate_run`], but stating whether a single space that opens the run
-/// is one of the [`opening_spaces_to_keep`].
-pub(super) fn generate_run_at(out: &mut String, run: &Run, keeps_opening_space: bool) {
-    generate_run_seated(out, run, keeps_opening_space, None);
+/// As [`generate_run`], but stating what the run takes from its neighbours.
+pub(super) fn generate_run_at(out: &mut String, run: &Run, place: RunPlace) {
+    generate_run_seated(out, run, place, None);
 }
 
 fn generate_run_at_with_metrics(
     out: &mut String,
     run: &Run,
-    keeps_opening_space: bool,
+    place: RunPlace,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
-    generate_run_seated_with_metrics(out, run, keeps_opening_space, None, run_line_metrics);
+    generate_run_seated_with_metrics(out, run, place, None, run_line_metrics);
 }
 
 /// Write an inline DrawingML text box, diagram or picture as one item on its
@@ -6700,19 +6745,14 @@ fn write_inline_text_box_without_context(out: &mut String, inline_box: &InlineTe
 /// `None` means "not stated", and the box then ends at the baseline — exact
 /// wherever nothing outside it depends on that descent, which is every path
 /// but the eojeol frame's (issue #686).
-fn generate_run_seated(
-    out: &mut String,
-    run: &Run,
-    keeps_opening_space: bool,
-    seat_bottom_pt: Option<f64>,
-) {
-    generate_run_seated_with_metrics(out, run, keeps_opening_space, seat_bottom_pt, None);
+fn generate_run_seated(out: &mut String, run: &Run, place: RunPlace, seat_bottom_pt: Option<f64>) {
+    generate_run_seated_with_metrics(out, run, place, seat_bottom_pt, None);
 }
 
 fn generate_run_seated_with_metrics(
     out: &mut String,
     run: &Run,
-    keeps_opening_space: bool,
+    place: RunPlace,
     seat_bottom_pt: Option<f64>,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
@@ -6775,9 +6815,9 @@ fn generate_run_seated_with_metrics(
             .contains([PAGE_NUMBER_FIELD_CHAR, TOTAL_PAGES_FIELD_CHAR])
         || run.text.contains(is_check_box)
     {
-        write_run_with_break_markers(out, run, keeps_opening_space, seat_bottom_pt);
+        write_run_with_break_markers(out, run, place, seat_bottom_pt);
     } else {
-        write_run_segment(out, run, &run.text, keeps_opening_space, seat_bottom_pt);
+        write_run_segment(out, run, &run.text, place, seat_bottom_pt);
     }
 
     if run_line_box.is_some() {
@@ -6817,12 +6857,12 @@ fn run_with_drawable_symbols(run: &Run) -> Option<Run> {
 fn write_run_with_break_markers(
     out: &mut String,
     run: &Run,
-    keeps_opening_space: bool,
+    place: RunPlace,
     seat_bottom_pt: Option<f64>,
 ) {
     let mut segment_start: usize = 0;
     // Of the segments after a marker, only one after a line break opens a line.
-    let mut keeps_opening_space: bool = keeps_opening_space;
+    let mut place: RunPlace = place;
 
     for (offset, ch) in run.text.char_indices() {
         let auto_space: String;
@@ -6850,23 +6890,17 @@ fn write_run_with_break_markers(
                 out,
                 run,
                 &run.text[segment_start..offset],
-                keeps_opening_space,
+                place,
                 seat_bottom_pt,
             );
         }
         out.push_str(replacement);
         segment_start = offset + ch.len_utf8();
-        keeps_opening_space = ch == PPTX_SOFT_LINE_BREAK_CHAR;
+        place.keeps_opening_space = ch == PPTX_SOFT_LINE_BREAK_CHAR;
     }
 
     if segment_start < run.text.len() {
-        write_run_segment(
-            out,
-            run,
-            &run.text[segment_start..],
-            keeps_opening_space,
-            seat_bottom_pt,
-        );
+        write_run_segment(out, run, &run.text[segment_start..], place, seat_bottom_pt);
     }
 }
 
@@ -6978,15 +7012,19 @@ fn write_run_segment(
     out: &mut String,
     run: &Run,
     text: &str,
-    keeps_opening_space: bool,
+    place: RunPlace,
     seat_bottom_pt: Option<f64>,
 ) {
+    let keeps_opening_space: bool = place.keeps_opening_space;
     let baseline_move: Option<String> = baseline_shift_move(&run.style);
-    let paint_style: Option<TextStyle> = baseline_move.as_ref().map(|_| {
+    let script: Option<RunScript> = RunScript::of(run);
+    let paint_style: Option<TextStyle> = if baseline_move.is_some() {
         let mut style: TextStyle = run.style.clone();
         style.baseline_shift = None;
-        style
-    });
+        Some(style)
+    } else {
+        script.map(|script| script.inner_style(&run.style))
+    };
     let style: &TextStyle = paint_style.as_ref().unwrap_or(&run.style);
     let has_baseline_displacement: bool = baseline_move.is_some();
 
@@ -7007,7 +7045,8 @@ fn write_run_segment(
         _ => escape_typst(&source),
     };
 
-    let wrappers: Vec<String> = collect_formatting_wrappers(run);
+    let wrappers: Vec<String> =
+        collect_formatting_wrappers(run, script.as_ref(), place.shares_underline);
 
     if has_baseline_displacement {
         // PowerPoint's baseline displacement changes the glyph position but
@@ -7343,7 +7382,11 @@ fn write_synthetic_oblique_content(
 /// Builds the ordered list of `#command[` openers that wrap a run's content.
 /// The order matches the original nesting: link > highlight > strike >
 /// underline > super/sub > smallcaps.
-fn collect_formatting_wrappers(run: &Run) -> Vec<String> {
+fn collect_formatting_wrappers(
+    run: &Run,
+    script: Option<&RunScript>,
+    shares_underline: bool,
+) -> Vec<String> {
     let style: &TextStyle = &run.style;
     let mut wrappers: Vec<String> = Vec::new();
 
@@ -7362,27 +7405,21 @@ fn collect_formatting_wrappers(run: &Run) -> Vec<String> {
                     style.east_asian_font_family.as_deref(),
                     &run.text,
                 );
-                let weight = effective_font_weight(style).map(|weight| {
-                    typst::text::FontWeight::from_number(match weight {
-                        "thin" => 100,
-                        "extralight" => 200,
-                        "light" => 300,
-                        "medium" => 500,
-                        "semibold" => 600,
-                        "bold" => 700,
-                        "extrabold" => 800,
-                        "black" => 900,
-                        _ => 400,
-                    })
-                });
                 crate::render::pdf::font_highlight_edges_em(
                     &family,
-                    weight,
+                    run_font_weight(style),
                     style.italic == Some(true),
                 )
             })
             .flatten();
-        if let Some((top, bottom)) = edges {
+        if let Some((top, bottom)) = script.and_then(|script| script.highlight_edges_pt(edges)) {
+            wrappers.push(format!(
+                "#highlight(fill: {}, top-edge: {}pt, bottom-edge: -{}pt)[",
+                rgb(highlight),
+                format_f64(top),
+                format_f64(bottom)
+            ));
+        } else if let Some((top, bottom)) = edges {
             wrappers.push(format!(
                 "#highlight(fill: {}, top-edge: {}em, bottom-edge: -{}em)[",
                 rgb(highlight),
@@ -7402,19 +7439,43 @@ fn collect_formatting_wrappers(run: &Run) -> Vec<String> {
         // which broke a single run's rule into segments: on the audited offer
         // letter it emitted three pieces totalling 84.49pt where Word draws
         // one 89.28pt rectangle (issue #641).
-        wrappers.push("#underline(evade: false)[".to_string());
+        let line_underline: Option<(f64, f64)> = script
+            .filter(|_| shares_underline)
+            .and_then(RunScript::line_underline_pt);
+        wrappers.push(match line_underline {
+            Some((depth_pt, thickness_pt)) => format!(
+                "#underline(evade: false, offset: {}pt, stroke: {}pt)[",
+                format_f64(depth_pt),
+                format_f64(thickness_pt)
+            ),
+            None => "#underline(evade: false)[".to_string(),
+        });
     }
-    if matches!(style.vertical_align, Some(VerticalTextAlign::Superscript)) {
-        wrappers.push("#super[".to_string());
-    }
-    if matches!(style.vertical_align, Some(VerticalTextAlign::Subscript)) {
-        wrappers.push("#sub[".to_string());
+    if let Some(script) = script {
+        wrappers.push(script.opening());
     }
     if matches!(style.small_caps, Some(true)) {
         wrappers.push("#smallcaps[".to_string());
     }
 
     wrappers
+}
+
+/// The weight that [`effective_font_weight`] names.
+fn run_font_weight(style: &TextStyle) -> Option<typst::text::FontWeight> {
+    effective_font_weight(style).map(|weight| {
+        typst::text::FontWeight::from_number(match weight {
+            "thin" => 100,
+            "extralight" => 200,
+            "light" => 300,
+            "medium" => 500,
+            "semibold" => 600,
+            "bold" => 700,
+            "extrabold" => 800,
+            "black" => 900,
+            _ => 400,
+        })
+    })
 }
 
 /// Writes the innermost content of a run: either `#text(params)[escaped]`

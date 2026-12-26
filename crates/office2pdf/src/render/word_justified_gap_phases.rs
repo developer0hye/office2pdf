@@ -187,12 +187,15 @@ fn item_width(item: &FrameItem) -> Abs {
 /// before it, so a line reads left to right without overlap and the next
 /// line starts again at the left on another baseline. Either sign — an item
 /// starting well before the previous one ends, or a baseline well away from
-/// the previous one — opens a new line; a negative spacer or a shifted
-/// superscript moves by less than half an em and stays on its line.
+/// the previous one — opens a new line. A negative spacer stays on its line,
+/// and so does a superscript, whose baseline moves by less than 0.6 of the
+/// largest size on the line.
 fn line_ranges(items: &[(Point, FrameItem)]) -> Vec<Range<usize>> {
     let mut ranges: Vec<Range<usize>> = Vec::new();
     let mut start: usize = 0;
     let mut previous: Option<(Abs, Abs, Abs)> = None;
+    // A superscript is smaller than the text that it rises from.
+    let mut largest_size = Abs::zero();
     for (index, (position, item)) in items.iter().enumerate() {
         let Some(baseline) = inline_baseline(*position, item) else {
             continue;
@@ -204,12 +207,15 @@ fn line_ranges(items: &[(Point, FrameItem)]) -> Vec<Range<usize>> {
         if let Some((right, previous_baseline, previous_size)) = previous {
             let tolerance: Abs = previous_size * 0.6;
             let starts_over: bool = position.x < right - tolerance;
-            let leaves_the_baseline: bool = (baseline - previous_baseline).abs() > tolerance;
+            let leaves_the_baseline: bool =
+                (baseline - previous_baseline).abs() > largest_size * 0.6;
             if starts_over || leaves_the_baseline {
                 ranges.push(start..index);
                 start = index;
+                largest_size = Abs::zero();
             }
         }
+        largest_size.set_max(size);
         previous = Some((position.x + item_width(item), baseline, size));
     }
     ranges.push(start..items.len());

@@ -964,7 +964,7 @@ fn max_unbreakable_token_advance_pt(
                 continue;
             }
             let font_family: &str = run.style.font_family.as_deref()?;
-            let font_size: f64 = run.style.font_size?;
+            let font_size: f64 = crate::render::typst_gen::drawn_font_size_pt(run)?;
             let is_bold: bool = run.style.bold == Some(true);
 
             let text: &str = &run.text;

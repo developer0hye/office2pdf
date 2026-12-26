@@ -70,8 +70,8 @@ use self::text::{
     extract_doc_default_text_style_with_theme, extract_indent, extract_paragraph_style,
     extract_run_style, extract_run_style_id, extract_run_text, extract_run_text_reading_fields,
     extract_tab_stop_overrides, insert_east_asian_auto_space, is_column_break, is_page_break,
-    pair_kerning_from_half_points, parse_hex_color, parse_theme_fonts, resolve_hyperlink_url,
-    take_clearing_break_markers, word_built_in_doc_defaults,
+    is_set_on_baseline, pair_kerning_from_half_points, parse_hex_color, parse_theme_fonts,
+    resolve_hyperlink_url, take_clearing_break_markers, word_built_in_doc_defaults,
 };
 
 #[path = "docx_cell_decimal_tabs.rs"]
@@ -1468,7 +1468,11 @@ fn resolve_run_style(
         combined.merge_from(&explicit_style);
         explicit_style = combined;
     }
-    merge_text_style(&explicit_style, resolved_style)
+    let mut merged: TextStyle = merge_text_style(&explicit_style, resolved_style);
+    if is_set_on_baseline(run_property) {
+        merged.vertical_align = None;
+    }
+    merged
 }
 
 /// Lay a run's own `w14:ligatures` over its resolved style. A run's direct

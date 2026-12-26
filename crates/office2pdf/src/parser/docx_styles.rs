@@ -8,7 +8,7 @@ use crate::ir::{
 use super::{
     ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
     extract_doc_default_text_style_with_theme, extract_paragraph_style, extract_run_style,
-    extract_tab_stop_overrides, pair_kerning_from_half_points,
+    extract_tab_stop_overrides, is_set_on_baseline, pair_kerning_from_half_points,
 };
 
 /// The `w:kern` thresholds a document states outside its runs, read from the
@@ -753,6 +753,9 @@ fn merge_style_definition(
     own_text.pair_kerning = pair_kerning.for_style(&style.style_id);
     own_text.ligatures = ligatures.for_style(&style.style_id);
     resolved.text.merge_from(&own_text);
+    if is_set_on_baseline(&style.run_property) {
+        resolved.text.vertical_align = None;
+    }
 
     if style.style_type != docx_rs::StyleType::Paragraph {
         return;

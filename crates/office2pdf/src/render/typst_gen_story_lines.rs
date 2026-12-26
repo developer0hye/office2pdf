@@ -105,10 +105,8 @@ fn measured_advance_pt(run: &Run, text: &str) -> Option<f64> {
     };
     let family: &str = run.style.font_family.as_deref()?;
     let is_bold: bool = matches!(run.style.bold, Some(true));
-    let font_size_pt: f64 = run
-        .style
-        .font_size
-        .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
+    let font_size_pt: f64 =
+        drawn_font_size_pt(run).unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
     let boxes_pt: f64 = text.matches(is_check_box).count() as f64 * check_box_side_pt(run);
     let text: String = text.replace(is_check_box, "");
     let text_em: f64 = crate::render::pdf::text_advance_em(family, is_bold, &text)?;

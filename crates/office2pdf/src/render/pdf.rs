@@ -2337,12 +2337,30 @@ pub(crate) fn font_highlight_edges_em(
     weight: Option<typst::text::FontWeight>,
     italic: bool,
 ) -> Option<(f64, f64)> {
+    let font: Font = run_metric_face(family, weight, italic)?;
+    let instance = measured_instance(&font);
+    let ttf = instance.ttf();
+    let hhea = ttf.tables().hhea;
+    let upem: f64 = f64::from(ttf.units_per_em()).max(1.0);
+    Some((
+        (f64::from(hhea.ascender) + f64::from(hhea.line_gap)) / upem,
+        -f64::from(hhea.descender) / upem,
+    ))
+}
+
+/// The face of a run in `family` at its own weight and slope, as Word measures it
+/// (see [`line_metric_face`]).
+fn run_metric_face(
+    family: &str,
+    weight: Option<typst::text::FontWeight>,
+    italic: bool,
+) -> Option<Font> {
     let mut variant: typst::text::FontVariant = chain_variant(family, weight);
     if italic {
         variant.style = typst::text::FontStyle::Italic;
     }
     #[cfg(not(target_arch = "wasm32"))]
-    let font: Font = {
+    {
         let data = active_font_data();
         first_face_in_chain(family, variant, |candidate| {
             let index: usize = select_face_index(&data, candidate, variant)?;
@@ -2352,18 +2370,56 @@ pub(crate) fn font_highlight_edges_em(
                 macos_system_font_dirs(),
                 index,
             )
-        })?
-    };
+        })
+    }
     #[cfg(target_arch = "wasm32")]
-    let font: Font = super::font_subst::active_in_memory_font(family, variant)?;
+    super::font_subst::active_in_memory_font(family, variant)
+}
+
+/// What a face states about its superscripts, its subscripts and its lines, in em.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct FaceScriptMetrics {
+    /// The size of a superscript and its height above the baseline, from `OS/2`.
+    pub(crate) superscript: (f64, f64),
+    /// The size of a subscript and its depth below the baseline, from `OS/2`.
+    pub(crate) subscript: (f64, f64),
+    /// The `hhea` ascender, line gap and depth of the descender.
+    pub(crate) ascender: f64,
+    pub(crate) line_gap: f64,
+    pub(crate) descender: f64,
+    /// How far Typst's highlight reaches above and below the baseline.
+    pub(crate) highlight: (f64, f64),
+    /// The depth of Typst's underline and its thickness.
+    pub(crate) underline: (f64, f64),
+}
+
+/// The [`FaceScriptMetrics`] of a run's own face; `None` if there is no such face, or
+/// if it has no `OS/2` table.
+pub(crate) fn face_script_metrics(
+    family: &str,
+    weight: Option<typst::text::FontWeight>,
+    italic: bool,
+) -> Option<FaceScriptMetrics> {
+    let font: Font = run_metric_face(family, weight, italic)?;
     let instance = measured_instance(&font);
+    let metrics = instance.metrics();
+    let superscript = metrics.superscript.as_ref()?;
+    let subscript = metrics.subscript.as_ref()?;
     let ttf = instance.ttf();
     let hhea = ttf.tables().hhea;
     let upem: f64 = f64::from(ttf.units_per_em()).max(1.0);
-    Some((
-        (f64::from(hhea.ascender) + f64::from(hhea.line_gap)) / upem,
-        -f64::from(hhea.descender) / upem,
-    ))
+    Some(FaceScriptMetrics {
+        superscript: (superscript.height.get(), superscript.vertical_offset.get()),
+        subscript: (subscript.height.get(), -subscript.vertical_offset.get()),
+        ascender: f64::from(hhea.ascender) / upem,
+        line_gap: f64::from(hhea.line_gap) / upem,
+        descender: -f64::from(hhea.descender) / upem,
+        highlight: (metrics.ascender.get(), -metrics.descender.get()),
+        underline: (
+            -metrics.underline.position.get(),
+            metrics.underline.thickness.get(),
+        ),
+    })
 }
 
 /// The cap height of the best face for `family`, in em units.

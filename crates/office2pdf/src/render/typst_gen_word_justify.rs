@@ -75,18 +75,15 @@ impl SqueezedLines {
 
     /// Write the paragraph's runs, those of a squeezed line with narrower spaces.
     pub(super) fn write(&self, out: &mut String, run_line_metrics: Option<RunLineMetrics<'_>>) {
-        let mut keeps_opening_space = opening_spaces_to_keep_among(
-            self.0
-                .iter()
-                .flat_map(|group| group.runs.iter().map(run_text_on_line)),
-        )
-        .into_iter();
+        let mut places =
+            run_places_among(self.0.iter().flat_map(|group| group.runs.iter().map(Some)))
+                .into_iter();
         for group in &self.0 {
             if let Some(percent) = group.spacing_percent {
                 let _ = write!(out, "#text(spacing: {percent:.3}%)[");
             }
-            for (run, keeps_opening_space) in group.runs.iter().zip(&mut keeps_opening_space) {
-                generate_run_at_with_metrics(out, run, keeps_opening_space, run_line_metrics);
+            for (run, place) in group.runs.iter().zip(&mut places) {
+                generate_run_at_with_metrics(out, run, place, run_line_metrics);
             }
             if group.spacing_percent.is_some() {
                 out.push(']');
@@ -154,7 +151,6 @@ fn draws_plain_glyphs(run: &Run) -> bool {
     run_text_on_line(run).is_some()
         && is_zero(style.letter_spacing)
         && is_zero(style.baseline_shift.map(|BaselineShiftEm(shift)| shift))
-        && style.vertical_align.is_none()
         && style.all_caps != Some(true)
         && style.small_caps != Some(true)
         && style.ligatures.is_some_and(|ligatures| {

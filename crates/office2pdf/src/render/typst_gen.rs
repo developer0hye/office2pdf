@@ -75,7 +75,9 @@ pub(crate) use self::text::{
     EAST_ASIAN_AUTO_SPACE_EM, EAST_ASIAN_AUTO_SPACE_GLYPH, EAST_ASIAN_JUSTIFIED_GAP_CEILING_EM,
     EAST_ASIAN_JUSTIFIED_GAP_RATIO_TERM_PERCENT,
 };
-pub(crate) use self::text::{check_box_side_pt, ends_with_tab, is_check_box, is_cjk_like};
+pub(crate) use self::text::{
+    check_box_side_pt, drawn_font_size_pt, ends_with_tab, is_check_box, is_cjk_like,
+};
 
 /// A virtual file of the Typst compilation: an embedded image, or the data file
 /// that tells an output part its page numbers.
@@ -7259,23 +7261,18 @@ fn generate_hf_elements(
     picture_line: Option<PictureLine<'_>>,
     ctx: &mut GenCtx,
 ) {
-    let keeps_opening_space: Vec<bool> =
-        text::opening_spaces_to_keep_among(elements.iter().map(|element| match element {
-            HFInline::Run(run) => text::run_text_on_line(run),
+    let places: Vec<text::RunPlace> =
+        text::run_places_among(elements.iter().map(|element| match element {
+            HFInline::Run(run) => Some(run),
             _ => None,
         }));
-    for (element, keeps_opening_space) in elements.iter().zip(keeps_opening_space) {
+    for (element, place) in elements.iter().zip(places) {
         match element {
             HFInline::Run(run) => {
                 let mut run_markup: String = String::new();
                 let written: Result<(), ConvertError> = match (picture_line, run_picture(run)) {
                     (Some(line), Some(picture)) => line.write(&mut run_markup, picture, ctx),
-                    _ => text::generate_run_with_context(
-                        &mut run_markup,
-                        run,
-                        keeps_opening_space,
-                        ctx,
-                    ),
+                    _ => text::generate_run_with_context(&mut run_markup, run, place, ctx),
                 };
                 match written {
                     Ok(()) => out.push_str(&run_markup),

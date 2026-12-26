@@ -2097,6 +2097,25 @@ fn compile_first_line_gaps(source: &str) -> (Vec<CompiledGap>, Vec<CompiledGap>)
     (before, after)
 }
 
+/// The superscript of a font such as MS Mincho rises by more than half its size.
+#[test]
+fn a_superscript_leaves_a_justified_line_whole() {
+    let source = justified_auto_space_line_source(
+        "1.5pt",
+        "io#super(typographic: false, baseline: -5em / 12, size: 7em / 12)[2]ta kappa mu",
+    );
+    let (_, after) = compile_first_line_gaps(&source);
+    let word_widths: Vec<f64> = after
+        .iter()
+        .filter(|gap| !gap.is_auto_space)
+        .map(|gap| gap.width_pt)
+        .collect();
+    assert_eq!(word_widths.len(), 8);
+    for width in &word_widths {
+        assert!((width - word_widths[0]).abs() < 1e-6, "{word_widths:?}");
+    }
+}
+
 /// Word's phase 1 (issue #1280): while the word spaces of a justified line
 /// are short of half an em, they take the whole stretch demand and the East
 /// Asian/Latin auto spaces stay at their quarter em. Typst's one ratio moves

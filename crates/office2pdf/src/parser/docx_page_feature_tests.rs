@@ -1690,6 +1690,48 @@ fn an_aligned_paragraph_stays_flush_without_a_defined_default_style() {
     }
 }
 
+/// The space has a quarter of the size of the character before it, and the renderer
+/// takes the size from the run that holds the marker.
+#[test]
+fn the_space_beside_a_script_stays_with_the_character_before_it() {
+    let run = |text: &str| {
+        docx_rs::Run::new()
+            .add_text(text)
+            .fonts(docx_rs::RunFonts::new().east_asia("Malgun Gothic"))
+            .size(22)
+    };
+    let mut superscript: docx_rs::Run = run("2");
+    superscript.run_property = superscript
+        .run_property
+        .vert_align(docx_rs::VertAlignType::SuperScript);
+    let paragraph = docx_rs::Paragraph::new()
+        .add_run(run("면적"))
+        .add_run(superscript)
+        .add_run(run("바닥"))
+        .add_run(run("3"));
+    let mut cursor = Cursor::new(Vec::new());
+    docx_rs::Docx::new()
+        .add_paragraph(paragraph)
+        .build()
+        .pack(&mut cursor)
+        .unwrap();
+    let (doc, _warnings) = DocxParser
+        .parse(&cursor.into_inner(), &ConvertOptions::default())
+        .unwrap();
+    let Page::Flow(flow) = &doc.pages[0] else {
+        panic!("expected a flow page");
+    };
+    let Block::Paragraph(paragraph) = &flow.content[0] else {
+        panic!("expected a paragraph");
+    };
+    let texts: Vec<&str> = paragraph.runs.iter().map(|run| run.text.as_str()).collect();
+    assert_eq!(
+        texts,
+        ["면적\u{E001}", "2\u{E001}", "바닥", "\u{E001}3"],
+        "{texts:?}"
+    );
+}
+
 #[test]
 fn latin_only_and_east_asian_only_text_are_untouched() {
     // Triangulation on both sides of the predicate: the rule needs one of each

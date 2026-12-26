@@ -354,6 +354,10 @@ mod word_tab_tests;
 #[path = "typst_gen_word_justify_tests.rs"]
 mod word_justify_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_word_script_tests.rs"]
+mod word_script_tests;
+
 #[path = "typst_gen_visual_tests.rs"]
 mod visual_tests;
 
@@ -386,8 +390,8 @@ fn test_generate_run_superscript() {
     })])]);
     let result = generate_typst(&doc).unwrap().source;
     assert!(
-        result.contains("#super[2]"),
-        "Superscript should use #super[...]. Got: {result}"
+        result.contains("#super(typographic: false, baseline: -"),
+        "Superscript should use #super(...)[...]. Got: {result}"
     );
 }
 
@@ -408,8 +412,8 @@ fn test_generate_run_subscript() {
     })])]);
     let result = generate_typst(&doc).unwrap().source;
     assert!(
-        result.contains("#sub[2]"),
-        "Subscript should use #sub[...]. Got: {result}"
+        result.contains("#sub(typographic: false, baseline: "),
+        "Subscript should use #sub(...)[...]. Got: {result}"
     );
 }
 
@@ -1121,7 +1125,7 @@ fn test_generate_run_superscript_with_bold() {
     })])]);
     let result = generate_typst(&doc).unwrap().source;
     assert!(
-        result.contains("#super[") && result.contains("weight: \"bold\""),
+        result.contains("#super(") && result.contains("weight: \"bold\""),
         "Superscript with bold should combine both. Got: {result}"
     );
 }
