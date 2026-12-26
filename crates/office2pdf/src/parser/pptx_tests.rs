@@ -493,6 +493,8 @@ use self::theme_tests::{
 #[path = "pptx_table_tests.rs"]
 mod table_tests;
 
+#[path = "pptx_table_line_tests.rs"]
+mod table_line_tests;
 #[path = "pptx_table_style_tests.rs"]
 mod table_style_tests;
 

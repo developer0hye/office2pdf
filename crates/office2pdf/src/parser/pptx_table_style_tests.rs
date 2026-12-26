@@ -1,4 +1,5 @@
 use super::*;
+use crate::ir::CellBorder;
 use crate::test_support::{make_table_graphic_frame, make_table_row};
 use std::io::Write;
 use table_styles::{PptxTableProps, PptxTableStyleDef, TableCellRegionStyle, TableStyleMap};
@@ -943,19 +944,20 @@ fn test_builtin_medium_style_2_no_accent() {
     let whole = def.whole_table.as_ref().expect("wholeTbl region");
     assert_eq!(
         whole.fill,
-        Some(Color::new(230, 230, 230)),
-        "dk1 tint 10% body fill"
+        Some(Color::new(231, 231, 231)),
+        "dk1 tint 20% body fill"
     );
     let band = def.band1_h.as_ref().expect("band1H region");
     assert_eq!(
         band.fill,
-        Some(Color::new(204, 204, 204)),
-        "dk1 tint 20% band fill"
+        Some(Color::new(203, 203, 203)),
+        "dk1 tint 40% band fill"
     );
     let inside_h = whole
         .borders
         .inside_h
-        .as_ref()
+        .clone()
+        .flatten()
         .expect("wholeTbl insideH border");
     assert_eq!(inside_h.color, Color::new(255, 255, 255), "lt1 grid lines");
     assert_eq!(inside_h.width, 1.0);
@@ -974,8 +976,8 @@ fn test_builtin_medium_style_2_accent1() {
     let whole = def.whole_table.as_ref().unwrap();
     assert_eq!(
         whole.fill,
-        Some(Color::new(236, 241, 249)),
-        "accent1 tint 10%"
+        Some(Color::new(233, 235, 245)),
+        "accent1 tint 20%"
     );
 }
 
@@ -1036,16 +1038,16 @@ fn test_builtin_style_borders_applied_to_cells() {
     }
     // Header cells keep the firstRow solid fill.
     assert_eq!(table.rows[0].cells[0].background, Some(Color::new(0, 0, 0)));
-    // Band row (first data row) uses the 20% tint.
+    // Band row (first data row) uses the 40% tint.
     assert_eq!(
         table.rows[1].cells[0].background,
-        Some(Color::new(204, 204, 204))
+        Some(Color::new(203, 203, 203))
     );
-    // Second data row falls back to the wholeTbl 10% tint — and still gets
+    // Second data row falls back to the wholeTbl 20% tint — and still gets
     // the style grid borders.
     assert_eq!(
         table.rows[2].cells[0].background,
-        Some(Color::new(230, 230, 230))
+        Some(Color::new(231, 231, 231))
     );
     assert!(
         table.rows[2].cells[1].border.is_some(),
@@ -1074,19 +1076,19 @@ fn band_region_border_draws_the_rule_between_rows() {
         PptxTableStyleDef {
             whole_table: Some(TableCellRegionStyle {
                 borders: table_styles::RegionBorders {
-                    left: Some(rule.clone()),
-                    right: Some(rule.clone()),
-                    top: Some(rule.clone()),
-                    bottom: Some(rule.clone()),
-                    inside_h: None,
-                    inside_v: None,
+                    left: Some(Some(rule.clone())),
+                    right: Some(Some(rule.clone())),
+                    top: Some(Some(rule.clone())),
+                    bottom: Some(Some(rule.clone())),
+                    inside_h: Some(None),
+                    inside_v: Some(None),
                 },
                 ..Default::default()
             }),
             band1_h: Some(TableCellRegionStyle {
                 borders: table_styles::RegionBorders {
-                    top: Some(rule.clone()),
-                    bottom: Some(rule.clone()),
+                    top: Some(Some(rule.clone())),
+                    bottom: Some(Some(rule.clone())),
                     ..Default::default()
                 },
                 ..Default::default()
@@ -1156,11 +1158,21 @@ fn test_parse_region_borders_from_tc_bdr() {
     let def = &styles["{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"];
     let whole = def.whole_table.as_ref().unwrap();
 
-    let bottom = whole.borders.bottom.as_ref().expect("bottom border parsed");
+    let bottom = whole
+        .borders
+        .bottom
+        .clone()
+        .flatten()
+        .expect("bottom border parsed");
     assert_eq!(bottom.color, Color::new(0xFF, 0, 0));
     assert_eq!(bottom.width, 2.0, "25400 EMU = 2pt");
 
-    let inside_h = whole.borders.inside_h.as_ref().expect("insideH parsed");
+    let inside_h = whole
+        .borders
+        .inside_h
+        .clone()
+        .flatten()
+        .expect("insideH parsed");
     assert_eq!(inside_h.color, Color::new(0, 0xFF, 0));
     assert_eq!(inside_h.width, 1.0);
 
@@ -1173,7 +1185,7 @@ fn test_parse_region_borders_from_tc_bdr() {
 
 // ── Style references: fillRef / lnRef / tcTxStyle color (issue #674) ───
 //
-// The built-in styles PowerPoint ships express a region's fill and border
+// Some of the styles PowerPoint ships express a region's fill and border
 // through `<a:fillRef>`/`<a:lnRef>` into the theme's `fmtScheme`, not through
 // the literal `<a:fill>`/`<a:ln>` the tests above use. The XML in this section
 // is copied from `tests/fixtures/pptx/poi/table-with-theme.pptx`.
@@ -1295,7 +1307,11 @@ fn test_border_ln_ref_takes_width_from_theme_line_style() {
         r#"</a:tcBdr></a:tcStyle></a:firstRow>"#,
     ));
 
-    let left = first_row.borders.left.expect("left border missing");
+    let left = first_row
+        .borders
+        .left
+        .flatten()
+        .expect("left border missing");
     assert_eq!(left.width, 0.5, "6350 EMU is 0.5pt");
     assert_eq!(left.color, Color::new(0x44, 0x72, 0xC4));
 }
@@ -1310,7 +1326,7 @@ fn test_border_ln_ref_indexes_into_the_line_style_list() {
         r#"</a:tcBdr></a:tcStyle></a:firstRow>"#,
     ));
 
-    let top = first_row.borders.top.expect("top border missing");
+    let top = first_row.borders.top.flatten().expect("top border missing");
     assert_eq!(top.width, 1.5, "19050 EMU is 1.5pt");
     assert_eq!(top.color, Color::new(0xED, 0x7D, 0x31), "accent2");
 }
@@ -1324,7 +1340,11 @@ fn test_explicit_ln_width_still_wins_over_ln_ref_absence() {
         r#"</a:tcBdr></a:tcStyle></a:firstRow>"#,
     ));
 
-    let bottom = first_row.borders.bottom.expect("bottom border missing");
+    let bottom = first_row
+        .borders
+        .bottom
+        .flatten()
+        .expect("bottom border missing");
     assert_eq!(bottom.width, 2.0, "25400 EMU is 2pt");
     assert_eq!(bottom.color, Color::new(0xFF, 0, 0));
 }
