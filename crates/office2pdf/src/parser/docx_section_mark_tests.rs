@@ -52,12 +52,30 @@ fn section_mark_docx(
     last_section_type: &str,
     compatibility_mode: Option<u32>,
 ) -> Vec<u8> {
+    let compatibility: Option<String> = compatibility_mode.map(compatibility_mode_setting);
+    docx_with_compatibility(body, last_section_type, compatibility.as_deref())
+}
+
+const SPLIT_BREAK_AND_MARK: &str = "<w:splitPgBreakAndParaMark/>";
+
+fn compatibility_mode_setting(mode: u32) -> String {
+    format!(
+        r#"<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="{mode}"/>"#
+    )
+}
+
+/// [`section_mark_docx`] with the `compatibility` markup of its settings, or no settings part.
+fn docx_with_compatibility(
+    body: &str,
+    last_section_type: &str,
+    compatibility: Option<&str>,
+) -> Vec<u8> {
     let document: String = format!(
         r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>{body}<w:sectPr><w:type w:val="{last_section_type}"/>{PAGE_SETUP}</w:sectPr></w:body></w:document>"#
     );
-    let settings: Option<String> = compatibility_mode.map(|mode| {
+    let settings: Option<String> = compatibility.map(|compatibility| {
         format!(
-            r#"<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="{mode}"/></w:compat></w:settings>"#
+            r#"<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:compat>{compatibility}</w:compat></w:settings>"#
         )
     });
     let mut parts: Vec<(&str, &str)> = vec![
@@ -310,6 +328,168 @@ fn a_page_break_ending_a_continuous_section_moves_the_next_section_to_a_new_page
                 page_texts(&section_mark_docx(&body, "continuous", None)),
                 [vec!["First", "Before"], vec!["After"]],
                 "{ending} in columns {columns:?} must start the next section on a new page"
+            );
+        }
+    }
+}
+
+/// The last page break of a section's or document's last paragraph starts no
+/// page when nothing follows it there (issue #2907). `w:splitPgBreakAndParaMark`
+/// puts the paragraph's mark after the break, on a page of its own, but not in
+/// compatibility mode 15. The pages are those of Word for Mac 16.118 for the
+/// same bodies.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_page_break_ending_a_section_or_the_document_adds_no_empty_page() {
+    const BREAK: &str = r#"<w:r><w:br w:type="page"/></w:r>"#;
+    let text = |text: &str| format!(r#"<w:r><w:t xml:space="preserve">{text}</w:t></w:r>"#);
+    let paragraph = |runs: &str| format!("<w:p>{runs}</w:p>");
+    let ending = |runs: &str| {
+        format!(r#"<w:p><w:pPr><w:sectPr>{PAGE_SETUP}</w:sectPr></w:pPr>{runs}</w:p>"#)
+    };
+    let (a, b, c, d) = (text("a"), text("b"), text("c"), text("d"));
+    let next: String = paragraph(&c);
+    let cases: [(&str, String, &[&str], &[&str]); 11] = [
+        (
+            "after the text of the section's end",
+            ending(&format!("{b}{BREAK}")) + &next,
+            &["a b", "c"],
+            &["a b", "", "c"],
+        ),
+        (
+            "alone in it",
+            ending(BREAK) + &next,
+            &["a", "c"],
+            &["a", "", "c"],
+        ),
+        (
+            "before an empty section mark",
+            paragraph(&format!("{b}{BREAK}")) + &ending("") + &next,
+            &["a b", "c"],
+            &["a b", "", "c"],
+        ),
+        (
+            "alone before an empty section mark",
+            paragraph(BREAK) + &ending("") + &next,
+            &["a", "c"],
+            &["a", "", "c"],
+        ),
+        (
+            "twice",
+            ending(&format!("{b}{BREAK}{BREAK}")) + &next,
+            &["a b", "", "c"],
+            &["a b", "", "", "c"],
+        ),
+        (
+            "after another break and text",
+            ending(&format!("{b}{BREAK}{d}{BREAK}")) + &next,
+            &["a b", "d", "c"],
+            &["a b", "d", "", "c"],
+        ),
+        (
+            "before a space",
+            ending(&format!("{b}{BREAK}{}", text(" "))) + &next,
+            &["a b", "", "c"],
+            &["a b", "", "c"],
+        ),
+        (
+            "after the text of the document's end",
+            paragraph(&format!("{b}{BREAK}")),
+            &["a b"],
+            &["a b", ""],
+        ),
+        (
+            "alone at the document's end",
+            paragraph(BREAK),
+            &["a"],
+            &["a", ""],
+        ),
+        (
+            "before an empty last paragraph",
+            paragraph(&format!("{b}{BREAK}")) + &paragraph(""),
+            &["a b", ""],
+            &["a b", ""],
+        ),
+        (
+            "twice in the middle",
+            paragraph(&format!("{BREAK}{BREAK}")) + &next,
+            &["a", "", "c"],
+            &["a", "", "c"],
+        ),
+    ];
+    let split_marks =
+        |mode: u32| SPLIT_BREAK_AND_MARK.to_string() + &compatibility_mode_setting(mode);
+    for columns in ["", r#"<w:cols w:num="2" w:space="720"/>"#] {
+        for (place, rest, joined, split) in &cases {
+            let body: String =
+                (paragraph(&a) + rest).replace("</w:sectPr>", &format!("{columns}</w:sectPr>"));
+            for (compatibility, expected) in [
+                (compatibility_mode_setting(12), joined),
+                (compatibility_mode_setting(15), joined),
+                (split_marks(15), joined),
+                (split_marks(14), split),
+                (SPLIT_BREAK_AND_MARK.to_string(), split),
+            ] {
+                let data: Vec<u8> =
+                    docx_with_compatibility(&body, "nextPage", Some(&compatibility));
+                let pages: Vec<String> = page_texts(&data)
+                    .iter()
+                    .map(|lines| lines.join(" "))
+                    .collect();
+                assert_eq!(
+                    &pages, expected,
+                    "a break {place}, columns {columns:?}, {compatibility}"
+                );
+            }
+        }
+    }
+}
+
+/// Native Word: a paragraph mark that `w:splitPgBreakAndParaMark` moves to the new page is a
+/// line of the mark's size with the paragraph's `w:after` below it and no `w:before` above it.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_mark_moved_past_a_page_break_is_a_line_of_the_new_page() {
+    // Line heights come from the face, so name one that every host has or replaces alike.
+    const FACE: &str = r#"<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>"#;
+    let run = |text: &str| format!("<w:r><w:rPr>{FACE}</w:rPr><w:t>{text}</w:t></w:r>");
+    let body = |spacing: &str, size: &str| {
+        format!(
+            r#"<w:p>{}</w:p><w:p><w:pPr><w:spacing {spacing}/><w:rPr>{FACE}{size}</w:rPr></w:pPr>{}<w:r><w:br w:type="page"/></w:r></w:p><w:p><w:pPr><w:spacing w:after="0"/></w:pPr>{}</w:p><w:p>{}</w:p>"#,
+            run("a"),
+            run("b"),
+            run("c"),
+            run("d")
+        )
+    };
+    let second_page = |body: &str, compatibility: &str| -> Vec<f64> {
+        let data: Vec<u8> = docx_with_compatibility(body, "nextPage", Some(compatibility));
+        let (document, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let source: String = crate::render::typst_gen::generate_typst(&document)
+            .unwrap()
+            .source;
+        crate::render::pdf::compiled_text_runs(&source, 1)
+            .unwrap()
+            .iter()
+            .map(|run| run.baseline_pt)
+            .collect()
+    };
+    // Unstated sizes are 12pt.
+    for (spacing, size, lines, gap_pt) in [
+        (r#"w:after="0""#, "", 1.0, 0.0),
+        (r#"w:before="200" w:after="300""#, "", 1.0, 15.0),
+        (r#"w:after="0""#, r#"<w:sz w:val="48"/>"#, 2.0, 0.0),
+    ] {
+        let body: String = body(spacing, size);
+        let joined: Vec<f64> = second_page(&body, &compatibility_mode_setting(12));
+        let split: Vec<f64> = second_page(&body, SPLIT_BREAK_AND_MARK);
+        let line_pt: f64 = joined[1] - joined[0];
+        let expected: f64 = lines * line_pt + gap_pt;
+        for (joined, split) in joined.iter().zip(&split) {
+            assert!(
+                (split - joined - expected).abs() < 0.1,
+                "{spacing} {size}: {} lower, not {expected}",
+                split - joined
             );
         }
     }
