@@ -7037,7 +7037,6 @@ fn doc_with_footer(paragraphs: Vec<crate::ir::HeaderFooterParagraph>) -> Documen
     doc
 }
 
-#[cfg(not(target_arch = "wasm32"))]
 /// A footer paragraph of 11pt Arial runs; each `"\t"` is a `<w:tab/>`.
 fn footer_paragraph(
     style: ParagraphStyle,
