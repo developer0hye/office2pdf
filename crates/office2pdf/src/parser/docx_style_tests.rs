@@ -1897,7 +1897,8 @@ fn test_section_page_numbering_restarts_and_picks_its_numerals() {
         numbering[1],
         Some(crate::ir::PageNumbering {
             start: Some(1),
-            format: crate::ir::PageNumberFormat::LowerRoman
+            format: crate::ir::PageNumberFormat::LowerRoman,
+            first_page_parity: None,
         }),
         "the front matter restarts at i"
     );
@@ -1905,7 +1906,8 @@ fn test_section_page_numbering_restarts_and_picks_its_numerals() {
         numbering[2],
         Some(crate::ir::PageNumbering {
             start: Some(1),
-            format: crate::ir::PageNumberFormat::Decimal
+            format: crate::ir::PageNumberFormat::Decimal,
+            first_page_parity: None,
         }),
         "the body restarts at 1 in decimal"
     );

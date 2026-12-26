@@ -239,6 +239,8 @@ struct GenCtx {
     /// reaches the field through the context rather than through the inline,
     /// which carries only the run properties (issue #582).
     page_fields: PageFields,
+    /// Which places in the document have odd page numbers.
+    number_phase: NumberPhase,
     /// `w:docDefaults/w:rPrDefault` — the family and size a computed contents
     /// entry is laid out in, rather than the heading's own (issue #610).
     document_default_text: Option<crate::ir::TextStyle>,
@@ -404,6 +406,7 @@ impl GenCtx {
             cell_sheet_seat: None,
             in_spill_cell: false,
             page_fields: PageFields::new(),
+            number_phase: NumberPhase::new(),
             document_default_text: None,
             document_default_tab_stop_pt: None,
             default_tab_width_pt: DEFAULT_TAB_WIDTH_PT,
@@ -846,6 +849,15 @@ fn generate_page_sequence(
             .is_some_and(|next_page| matches!(next_page, Page::FlowContinuous(_)));
         if index > 0 && !begins_continuously {
             out.push_str("\n#pagebreak()\n");
+            if let Page::Flow(flow) = page
+                && let Some(wanted) = flow
+                    .page_numbering
+                    .and_then(|numbering| numbering.first_page_parity)
+            {
+                let size: PageSize = resolve_page_size(&flow.size, options);
+                page_numbers::write_break_to_parity(out, &size, wanted, ctx.number_phase);
+                ctx.flow_border_layers = [false; 2];
+            }
         }
         match page {
             Page::Flow(flow) | Page::FlowContinuous(flow) => {
@@ -963,7 +975,11 @@ fn generate_flow_page(
             out,
             start,
             ctx.active_body_top_pt.filter(|_| begins_continuously),
+            page.even_pages.is_some().then_some(ctx.number_phase),
         );
+        ctx.number_phase = ctx
+            .number_phase
+            .after_restart(page, start, ctx.at_document_start);
     }
     // A `PAGE` field takes the format from `ctx` at codegen time, but a
     // contents entry cannot: which section an entry lands in is only known
@@ -4506,7 +4522,7 @@ fn hf_paragraph_border_extent_pt(paragraph: &crate::ir::HeaderFooterParagraph) -
 
 #[path = "typst_gen_page_numbers.rs"]
 mod page_numbers;
-use page_numbers::PageFields;
+use page_numbers::{NumberPhase, PageFields};
 
 #[path = "typst_gen_page_borders.rs"]
 mod page_borders;

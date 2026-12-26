@@ -7,7 +7,7 @@ use crate::ir::{
     Block, Color, ColumnLayout, EvenPageStories, FloatingTableFrame, FlowPage, FrameAlign,
     FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
     HeaderFooterPicture, HeaderFooterShape, HeaderFooterShapeContent, HorizontalRule, ImageData,
-    Margins, PageNumbering, PageSize, PositionedTab, PositionedTabAlignment,
+    Margins, PageNumbering, PageParity, PageSize, PositionedTab, PositionedTabAlignment,
     PositionedTabRelativeTo, Run, TabLeader, Table, TextDirection, TextFrame, TextStyle, WrapMode,
 };
 
@@ -454,6 +454,60 @@ pub(super) struct SectionOverrides {
     pub(super) page_borders: Option<crate::ir::PageBorders>,
     pub(super) line_numbering: Option<crate::ir::LineNumbering>,
     pub(super) vertical_alignment: Option<crate::ir::PageVerticalAlignment>,
+}
+
+/// A section's page numbering with what its `w:type` asks of the first number.
+///
+/// Measured in Word for Mac 16.118.1 (issue #2916): an `oddPage` or `evenPage`
+/// section raises its first number to the next odd or even one, a stated
+/// `w:start` included. An empty page comes before it where the last page has a
+/// number of that parity already, so that the two alternate. A document that
+/// tells even pages from odd ones keeps them alternating at every restart too;
+/// in any other, a restart takes the next page as it is.
+pub(super) fn section_page_numbering(
+    stated: Option<PageNumbering>,
+    section_type: Option<docx_rs::SectionType>,
+    is_first_section: bool,
+    even_pages_differ: bool,
+) -> Option<PageNumbering> {
+    let wanted: Option<PageParity> = match section_type {
+        Some(docx_rs::SectionType::EvenPage) => Some(PageParity::Even),
+        Some(docx_rs::SectionType::OddPage) => Some(PageParity::Odd),
+        _ => None,
+    };
+    let raised = |number: u32| -> u32 {
+        match wanted {
+            Some(parity) if parity != PageParity::of(number) => number.saturating_add(1),
+            _ => number,
+        }
+    };
+    let start: Option<u32> = stated.and_then(|numbering| numbering.start);
+    if is_first_section {
+        let first: u32 = raised(start.unwrap_or(1));
+        if start.is_none() && first == 1 {
+            return stated;
+        }
+        return Some(PageNumbering {
+            start: Some(first),
+            ..stated.unwrap_or_default()
+        });
+    }
+    // A continuous section may join a page, whose number it leaves alone.
+    let is_continuous: bool = section_type == Some(docx_rs::SectionType::Continuous);
+    let start: Option<u32> = start.map(raised);
+    let first_page_parity: Option<PageParity> = match start {
+        Some(number) if even_pages_differ && !is_continuous => Some(PageParity::of(number)),
+        Some(_) => None,
+        None => wanted,
+    };
+    if start.is_none() && first_page_parity.is_none() {
+        return stated;
+    }
+    Some(PageNumbering {
+        start,
+        first_page_parity,
+        ..stated.unwrap_or_default()
+    })
 }
 
 pub(super) fn build_flow_page_from_section(

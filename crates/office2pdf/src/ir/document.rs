@@ -128,10 +128,11 @@ pub struct FlowPage {
     /// `default` type an omitted attribute implies declares a pitch that Word
     /// then ignores for layout (issue #518).
     pub line_grid_snaps_lines: bool,
-    /// Section page numbering (`w:sectPr/w:pgNumType`): where the counter
-    /// restarts, and which numerals a `PAGE` field renders. `None` when the
-    /// section declares nothing: it goes on with the numbers of the section
-    /// before it, in decimal numerals.
+    /// Section page numbering (`w:sectPr/w:pgNumType` and `w:type`): where the
+    /// counter restarts, whether the first number is odd or even, and which
+    /// numerals a `PAGE` field renders. `None` when the section declares
+    /// nothing: it goes on with the numbers of the section before it, in
+    /// decimal numerals.
     pub page_numbering: Option<PageNumbering>,
     /// Section page decorations from `w:sectPr/w:pgBorders`.
     pub page_borders: Option<PageBorders>,
@@ -225,14 +226,47 @@ pub enum PageBorderDisplay {
     NotFirstPage,
 }
 
-/// A section's `w:pgNumType`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// How a section numbers its pages: its `w:pgNumType` with what an `oddPage` or
+/// `evenPage` `w:type` changes in it.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct PageNumbering {
-    /// `w:start`: the number this section's first page takes. `None` continues
-    /// from the previous section.
+    /// The number this section starts at: `w:start`, raised to an odd or even
+    /// one where the section's type asks for that. A page that a continuous
+    /// section joins further down keeps its own. `None` continues from the
+    /// previous section.
     pub start: Option<u32>,
     /// `w:fmt`: the numerals a `PAGE` field renders in.
     pub format: PageNumberFormat,
+    /// Whether an empty page may have to come before this section, which counts
+    /// but shows no number: where the page before it has a number of this
+    /// parity already. Stated for an `evenPage` or `oddPage` section without a
+    /// `w:start`, and for a restart in a document that tells even pages from
+    /// odd ones; never for the first section or a continuous one.
+    pub first_page_parity: Option<PageParity>,
+}
+
+/// Whether a page has an even or an odd number.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PageParity {
+    Even,
+    Odd,
+}
+
+impl PageParity {
+    pub(crate) fn of(number: u32) -> Self {
+        if number.is_multiple_of(2) {
+            Self::Even
+        } else {
+            Self::Odd
+        }
+    }
+
+    pub(crate) fn opposite(self) -> Self {
+        match self {
+            Self::Even => Self::Odd,
+            Self::Odd => Self::Even,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

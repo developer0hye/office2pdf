@@ -62,7 +62,11 @@ fn read_page_num_type(element: &quick_xml::events::BytesStart) -> PageNumbering 
             _ => {}
         }
     }
-    PageNumbering { start, format }
+    PageNumbering {
+        start,
+        format,
+        first_page_parity: None,
+    }
 }
 
 /// `w:fmt`'s numeral formats. Word defines many more — ordinals, kanji,

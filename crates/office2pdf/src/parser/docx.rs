@@ -48,7 +48,7 @@ use self::sections::extract_page_size;
 use self::sections::{
     HeaderFooterAssets, HeaderFooterStyleContext, LinkedStories, SectionHeaderFooterInputs,
     SectionOverrides, body_text_frame, build_flow_page_from_section, build_header_footer_assets,
-    fixed_text_frame, top_margin_frame_box,
+    fixed_text_frame, section_page_numbering, top_margin_frame_box,
 };
 #[cfg(test)]
 use self::styles::parse_ligatures_value;
@@ -789,7 +789,12 @@ impl Parser for DocxParser {
                     },
                     SectionOverrides {
                         column_layout,
-                        page_numbering: page_numbering.get(section_layout_index).copied().flatten(),
+                        page_numbering: section_page_numbering(
+                            page_numbering.get(section_layout_index).copied().flatten(),
+                            section_prop.section_type,
+                            pages.is_empty(),
+                            even_pages_differ,
+                        ),
                         page_borders: page_borders.get(section_layout_index).cloned().flatten(),
                         line_numbering: line_numbering.get(section_layout_index).cloned().flatten(),
                         vertical_alignment: section_alignment
@@ -833,7 +838,12 @@ impl Parser for DocxParser {
             },
             SectionOverrides {
                 column_layout: final_column_layout,
-                page_numbering: page_numbering.get(section_layout_index).copied().flatten(),
+                page_numbering: section_page_numbering(
+                    page_numbering.get(section_layout_index).copied().flatten(),
+                    docx.document.section_property.section_type,
+                    pages.is_empty(),
+                    even_pages_differ,
+                ),
                 page_borders: page_borders.get(section_layout_index).cloned().flatten(),
                 line_numbering: line_numbering.get(section_layout_index).cloned().flatten(),
                 vertical_alignment: section_alignment
