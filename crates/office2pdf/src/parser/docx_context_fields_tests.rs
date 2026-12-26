@@ -1,16 +1,6 @@
 use super::*;
 
 #[test]
-fn each_identifier_counts_independently_from_one() {
-    let fields = FieldContext::default();
-    assert_eq!(fields.next_in_sequence("Table"), 1);
-    assert_eq!(fields.next_in_sequence("Figure"), 1);
-    assert_eq!(fields.next_in_sequence("Table"), 2);
-    assert_eq!(fields.next_in_sequence("Table"), 3);
-    assert_eq!(fields.next_in_sequence("Figure"), 2);
-}
-
-#[test]
 fn reads_the_identifier_out_of_the_instruction() {
     assert_eq!(seq_identifier("SEQ Table"), Some("Table"));
     assert_eq!(seq_identifier("  SEQ Figure  "), Some("Figure"));

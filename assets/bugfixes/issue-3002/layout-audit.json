@@ -1,0 +1,466 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 27,
+    "out": 28,
+    "matched": 27,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 25,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 0.4127669999999976,
+    "worst_dy": 0.6235700000000293,
+    "worst_dy_signed": -0.6235700000000293,
+    "worst_line": "Moreplans"
+   },
+   "dx0": {
+    "mean_abs": 0.017836533333331774,
+    "worst": 0.1349999999999909
+   },
+   "width": {
+    "mean_abs_pct": 0.05897911987610085,
+    "worst_pct": 0.27946978326024435
+   },
+   "instances": {
+    "compared": 30,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 12,
+    "fine_shifts": [
+     {
+      "label": "Table2Storedas5,thesecondtable",
+      "gt_x": 72.0,
+      "gt_y": 172.07997,
+      "out_x": 72.0,
+      "out_y": 171.47461,
+      "dx": 0.0,
+      "dy": -0.6053599999999904,
+      "width_pct": -0.012958271357690692
+     },
+     {
+      "label": "Table4Asimplefield",
+      "gt_x": 72.0,
+      "gt_y": 203.03996999999998,
+      "out_x": 72.0,
+      "out_y": 202.47266,
+      "dx": 0.0,
+      "dy": -0.567309999999992,
+      "width_pct": -0.025964816119665588
+     },
+     {
+      "label": "Textoneithersideofacaptioninatextbox.",
+      "gt_x": 72.0,
+      "gt_y": 233.99997,
+      "out_x": 72.0,
+      "out_y": 233.4707,
+      "dx": 0.0,
+      "dy": -0.5292699999999968,
+      "width_pct": -0.060213451979412004
+     },
+     {
+      "label": "Thisparagraphholdstheanchorofthattextbox.",
+      "gt_x": 72.0,
+      "gt_y": 250.55997,
+      "out_x": 72.0,
+      "out_y": 249.96973,
+      "dx": 0.0,
+      "dy": -0.5902399999999943,
+      "width_pct": -0.05960466770428885
+     },
+     {
+      "label": "Chaptersandformats",
+      "gt_x": 72.0,
+      "gt_y": 292.31997,
+      "out_x": 72.0,
+      "out_y": 291.71974,
+      "dx": 0.0,
+      "dy": -0.6002300000000105,
+      "width_pct": 0.025982287161156987
+     },
+     {
+      "label": "Plan2-1Thefirstplanofachapter",
+      "gt_x": 72.0,
+      "gt_y": 308.63997,
+      "out_x": 72.0,
+      "out_y": 308.0664,
+      "dx": 0.0,
+      "dy": -0.5735700000000179,
+      "width_pct": -0.029978109851984385
+     },
+     {
+      "label": "Moreplans",
+      "gt_x": 72.0,
+      "gt_y": 349.43997,
+      "out_x": 72.0,
+      "out_y": 348.8164,
+      "dx": 0.0,
+      "dy": -0.6235700000000293,
+      "width_pct": 0.04031879857717604
+     },
+     {
+      "label": "Plan3-1Thefirstplanofthenextchapter",
+      "gt_x": 72.0,
+      "gt_y": 365.75996999999995,
+      "out_x": 72.0,
+      "out_y": 365.1631,
+      "dx": 0.0,
+      "dy": -0.5968699999999671,
+      "width_pct": -0.025042719351193354
+     },
+     {
+      "label": "AnnexiiInsmallletters",
+      "gt_x": 72.0,
+      "gt_y": 396.71997,
+      "out_x": 72.0,
+      "out_y": 396.16114,
+      "dx": 0.0,
+      "dy": -0.5588300000000004,
+      "width_pct": -0.02176767914043931
+     },
+     {
+      "label": "Note20Startsat20",
+      "gt_x": 72.0,
+      "gt_y": 427.67997,
+      "out_x": 72.0,
+      "out_y": 427.15919,
+      "dx": 0.0,
+      "dy": -0.520780000000002,
+      "width_pct": -0.057723631110924024
+     },
+     {
+      "label": "Notewithoutanumber",
+      "gt_x": 72.0,
+      "gt_y": 474.23996999999997,
+      "out_x": 72.0,
+      "out_y": 473.65626,
+      "dx": 0.0,
+      "dy": -0.5837099999999964,
+      "width_pct": -0.0059808151565522785
+     },
+     {
+      "label": "Note77Lockedwithitsoldnumber",
+      "gt_x": 72.0,
+      "gt_y": 505.19997,
+      "out_x": 72.0,
+      "out_y": 504.6543,
+      "dx": 0.0,
+      "dy": -0.5456700000000296,
+      "width_pct": -0.027463599475059757
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 27,
+    "worst_delta": 0.8109599999999944
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 1,
+    "gt_lines": 1,
+    "out_lines": 2,
+    "samples": [
+     "Figure3Afterthetextbox + Figure2Inatextbox"
+    ]
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 27,
+    "out_count": 11,
+    "canonical_gt_count": 11,
+    "canonical_out_count": 8,
+    "matched": 5,
+    "unmatched_gt": 6,
+    "unmatched_out": 3,
+    "mean_center_delta": 0.1440006080000103,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 3,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "out_indices": [
+       3,
+       4
+      ],
+      "gt_bbox": [
+       72.0,
+       134.15999999999997,
+       372.48,
+       134.64
+      ],
+      "out_bbox": [
+       72.0,
+       134.09668,
+       372.0,
+       134.57667999999998
+      ],
+      "dx": 0.0,
+      "dy": -0.06331999999997606,
+      "dwidth": -0.4800000000000182,
+      "dheight": -2.842170943040401e-14,
+      "edges": {
+       "left": 0.0,
+       "top": -0.06331999999997606,
+       "right": -0.4800000000000182,
+       "bottom": -0.06332000000000448
+      },
+      "center_dx": -0.2400000000000091,
+      "center_dy": -0.06331999999997606,
+      "max_abs_delta": 0.4800000000000182,
+      "visible_coverage": {
+       "status": "unmodeled",
+       "reason": "primitive thinner than trace epsilon"
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "out_indices": [
+       5,
+       7
+      ],
+      "gt_bbox": [
+       72.0,
+       146.15999999999997,
+       372.48,
+       146.64
+      ],
+      "out_bbox": [
+       72.0,
+       146.0957,
+       372.0,
+       146.57569999999998
+      ],
+      "dx": 0.0,
+      "dy": -0.06429999999997449,
+      "dwidth": -0.4800000000000182,
+      "dheight": -2.842170943040401e-14,
+      "edges": {
+       "left": 0.0,
+       "top": -0.06429999999997449,
+       "right": -0.4800000000000182,
+       "bottom": -0.06430000000000291
+      },
+      "center_dx": -0.2400000000000091,
+      "center_dy": -0.06430000000000291,
+      "max_abs_delta": 0.4800000000000182,
+      "visible_coverage": {
+       "status": "unmodeled",
+       "reason": "primitive thinner than trace epsilon"
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       16,
+       17,
+       18,
+       20,
+       21,
+       23
+      ],
+      "out_indices": [
+       6,
+       8
+      ],
+      "gt_bbox": [
+       72.0,
+       158.15999999999997,
+       372.48,
+       158.64
+      ],
+      "out_bbox": [
+       72.0,
+       158.09473,
+       372.0,
+       158.57473
+      ],
+      "dx": 0.0,
+      "dy": -0.06526999999996974,
+      "dwidth": -0.4800000000000182,
+      "dheight": -2.842170943040401e-14,
+      "edges": {
+       "left": 0.0,
+       "top": -0.06526999999996974,
+       "right": -0.4800000000000182,
+       "bottom": -0.06526999999999816
+      },
+      "center_dx": -0.2400000000000091,
+      "center_dy": -0.06526999999999816,
+      "max_abs_delta": 0.4800000000000182,
+      "visible_coverage": {
+       "status": "unmodeled",
+       "reason": "primitive thinner than trace epsilon"
+      }
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       26
+      ],
+      "out_indices": [
+       10
+      ],
+      "gt_bbox": [
+       300.0,
+       250.0,
+       490.00000608000005,
+       284.000001088
+      ],
+      "out_bbox": [
+       300.0,
+       250.0,
+       490.0,
+       284.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": -6.080000048314105e-06,
+      "dheight": -1.087999976334686e-06,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": -6.080000048314105e-06,
+       "bottom": -1.087999976334686e-06
+      },
+      "center_dx": -3.0400000241570524e-06,
+      "center_dy": -5.43999988167343e-07,
+      "max_abs_delta": 6.080000048314105e-06
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       25
+      ],
+      "out_indices": [
+       9
+      ],
+      "gt_bbox": [
+       300.0,
+       250.0,
+       490.0,
+       284.0
+      ],
+      "out_bbox": [
+       300.0,
+       250.0,
+       490.0,
+       284.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": 0.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.0,
+      "center_dy": 0.0,
+      "max_abs_delta": 0.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.038577999999984056,
+     "worst": -0.06526999999996974
+    },
+    "width": {
+     "mean_abs": 0.2880012160000206,
+     "worst": -0.4800000000000182
+    },
+    "height": {
+     "mean_abs": 2.1760001231996284e-07,
+     "worst": -1.087999976334686e-06
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.038577999999984056,
+      "worst": -0.06526999999996974
+     },
+     "right": {
+      "mean_abs": 0.2880012160000206,
+      "worst": -0.4800000000000182
+     },
+     "bottom": {
+      "mean_abs": 0.03857821759999638,
+      "worst": -0.06526999999999816
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}
