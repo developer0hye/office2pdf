@@ -9705,12 +9705,14 @@ fn generate_fixed_text_paragraph(
             // without adding anything to the searchable text layer (#1916).
             out.push_str("#box[]");
         }
-        generate_runs_with_tabs_no_wrap(
-            out,
-            &para.runs,
-            tab_stops,
-            paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
-        );
+        with_advance_grid_of_paragraph(style, &para.runs, || {
+            generate_runs_with_tabs_no_wrap(
+                out,
+                &para.runs,
+                tab_stops,
+                paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+            );
+        });
     } else {
         if needs_cjk_line_start_guard {
             out.push_str("#box[]");

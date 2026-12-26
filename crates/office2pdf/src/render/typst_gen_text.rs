@@ -4148,6 +4148,31 @@ pub(super) fn generate_powerpoint_runs_with_tabs(
     available_measure_pt: Option<f64>,
     reserves_trailing_letter_space: bool,
 ) {
+    with_advance_grid_of_paragraph(style, runs, || {
+        generate_powerpoint_runs_on_paragraph_grid(
+            out,
+            runs,
+            style,
+            tab_stops,
+            default_tab_width_pt,
+            eojeol_wrap,
+            available_measure_pt,
+            reserves_trailing_letter_space,
+        );
+    });
+}
+
+#[allow(clippy::too_many_arguments)]
+fn generate_powerpoint_runs_on_paragraph_grid(
+    out: &mut String,
+    runs: &[Run],
+    style: &ParagraphStyle,
+    tab_stops: Option<&[TabStop]>,
+    default_tab_width_pt: f64,
+    eojeol_wrap: EojeolWrap,
+    available_measure_pt: Option<f64>,
+    reserves_trailing_letter_space: bool,
+) {
     let inline = |out: &mut String, lines: Option<&[PowerPointHardBreakLine]>| {
         generate_powerpoint_inline_runs(
             out,
@@ -8101,6 +8126,72 @@ pub(super) fn with_powerpoint_advance_grid<T>(active: bool, operation: impl FnOn
     })
 }
 
+/// Run `operation`, which writes the runs of one paragraph of a slide, without the advance
+/// grid if the paragraph runs right to left or holds text that does.
+///
+/// The grid puts every word into a box, and the bidirectional algorithm takes a box for a
+/// neutral character. Beside right-to-left text the words of a Latin phrase would so be
+/// placed from right to left: "The fifth postulate" read "postulate fifth The".
+pub(super) fn with_advance_grid_of_paragraph<T>(
+    style: &ParagraphStyle,
+    runs: &[Run],
+    operation: impl FnOnce() -> T,
+) -> T {
+    let orders_words: bool = matches!(style.direction, Some(TextDirection::Rtl))
+        || runs
+            .iter()
+            .any(|run| run.text.chars().any(is_right_to_left_char));
+    with_powerpoint_advance_grid(
+        powerpoint_advance_grid_is_active() && !orders_words,
+        operation,
+    )
+}
+
+/// Write the runs of a list item that runs from right to left, the first of which is its
+/// marker.
+///
+/// The marker stands in a box, a neutral character for the bidirectional algorithm. As
+/// text, the letter of a symbol font and a number would join a Latin phrase after them, and
+/// the marker of "Tugs wait" would stand at its left.
+pub(super) fn generate_right_to_left_item_runs_with_tabs(
+    out: &mut String,
+    runs: &[Run],
+    tab_stops: Option<&[TabStop]>,
+    default_tab_width_pt: f64,
+    eojeol_wrap: EojeolWrap,
+) {
+    let write_item_start = |out: &mut String, runs: &[Run]| {
+        let (marker, text) = runs.split_at(runs.len().min(1));
+        let mut marker: Vec<Run> = marker.to_vec();
+        let mut gap: Vec<Run> = marker.clone();
+        for (marker, gap) in marker.iter_mut().zip(&mut gap) {
+            let end = marker.text.trim_end().len();
+            gap.text = marker.text.split_off(end);
+        }
+        out.push_str("#box[");
+        generate_runs(out, &marker, eojeol_wrap);
+        out.push(']');
+        gap.extend_from_slice(text);
+        generate_runs(out, &gap, eojeol_wrap);
+    };
+    if !paragraph_contains_tabs(runs) {
+        return write_item_start(out, runs);
+    }
+    let segments: Vec<Vec<Run>> = split_runs_on_tabs(runs);
+    write_measured_tab_segments(
+        out,
+        &segments,
+        &tab_run_styles(runs),
+        tab_stops,
+        default_tab_width_pt,
+        |out, index| match index {
+            0 => write_item_start(out, &segments[0]),
+            _ => generate_runs(out, &segments[index], eojeol_wrap),
+        },
+        |out, run| generate_runs(out, std::slice::from_ref(run), eojeol_wrap),
+    );
+}
+
 fn powerpoint_advance_grid_is_active() -> bool {
     POWERPOINT_ADVANCE_GRID.with(std::cell::Cell::get)
 }
@@ -8163,13 +8254,14 @@ fn rtl_shaping_exemption_is_active() -> bool {
 /// Text that merely *reads* `dir: rtl` costs the document its kerning rule and
 /// nothing else, which is the side to be wrong on.
 pub(super) fn source_shapes_right_to_left(source: &str) -> bool {
-    // The strong right-to-left blocks, as `xlsx_cells::strong_direction` reads
-    // them: Hebrew, Arabic and its supplements, Syriac, Thaana, and the Arabic
-    // presentation forms.
-    source
-        .chars()
-        .any(|ch| matches!(ch as u32, 0x0590..=0x08FF | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFF))
-        || source.contains("dir: rtl")
+    source.chars().any(is_right_to_left_char) || source.contains("dir: rtl")
+}
+
+/// Whether a character lies in one of the strong right-to-left blocks, as
+/// `xlsx_cells::strong_direction` reads them: Hebrew, Arabic and its supplements,
+/// Syriac, Thaana, and the Arabic presentation forms.
+fn is_right_to_left_char(ch: char) -> bool {
+    matches!(ch as u32, 0x0590..=0x08FF | 0xFB1D..=0xFDFF | 0xFE70..=0xFEFF)
 }
 
 /// Whether a run needs a `#text(...)` of its own purely to state kerning.
