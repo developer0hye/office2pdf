@@ -472,15 +472,13 @@ fn list_boundary_spacing(
 /// the list. Word's default template writes `w:line="259"` into `w:pPrDefault`,
 /// so the double count reached nearly every authored list (issue #1685).
 ///
-/// A fixed `LineBox` and an exact line rule stay out. An exact rule leaves the
-/// Word path with no wrapper settings at all, so the caller's
-/// `wrapper_spans_full_line` gate already denies it this branch, and a declared
-/// `LineBox` is answered by the earlier branch of each caller.
+/// An exact height is that box itself (issue #2967). A fixed `LineBox` stays out,
+/// because the earlier branch of each caller answers it.
 fn paragraph_uses_full_line_box(paragraph: &Paragraph) -> bool {
     let line_spacing_is_in_the_box: bool = match paragraph.style.line_spacing {
         None | Some(LineSpacing::AtLeast(_)) => true,
         Some(LineSpacing::Proportional(factor)) => factor > 0.0,
-        Some(LineSpacing::Exact(_)) => false,
+        Some(LineSpacing::Exact(points)) => points > 0.0,
     };
     line_spacing_is_in_the_box && paragraph.style.line_box.is_none()
 }

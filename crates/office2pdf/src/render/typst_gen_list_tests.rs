@@ -380,7 +380,7 @@ fn test_generate_list_uses_word_line_box_and_boundary_spacing() {
 }
 
 #[test]
-fn test_generate_list_combines_exact_line_height_with_paragraph_spacing() {
+fn exact_list_lines_carry_their_height_and_leave_the_gap_between_items() {
     use crate::ir::List;
 
     let make_item = |text: &str| ListItem {
@@ -412,11 +412,12 @@ fn test_generate_list_combines_exact_line_height_with_paragraph_spacing() {
 
     let output = generate_typst(&make_doc(vec![make_flow_page(vec![Block::List(list)])])).unwrap();
 
-    assert!(output.source.contains("spacing: 24pt"), "{}", output.source);
+    let source: &str = &output.source;
+    assert!(source.contains("top-edge: 14.4pt"), "{source}");
+    assert!(source.contains("spacing: 6pt"), "{source}");
     assert!(
-        output.source.contains("#block(width: 100%, below: 24pt)"),
-        "{}",
-        output.source
+        source.contains("#block(width: 100%, below: 6pt)"),
+        "{source}"
     );
 }
 

@@ -25,7 +25,7 @@ paragraph's line-spacing rule:
   Arial Narrow Bold 14.63pt into an 18pt one (issue #2214).
 - Its at-least rule is a different branch, which is why office2pdf keeps
   `LineSpacing::AtLeast` apart from `LineSpacing::Exact`.
-- office2pdf applies the split to header lines in
-  `crates/office2pdf/src/render/typst_gen_text.rs`
-  (`word_exact_line_box_pt`). Body lines still centre an exact line's extra
-  height in `word_line_box_em`.
+- office2pdf applies the split to exact lines in DOCX headers, footers, text,
+  table cells and lists (`word_exact_line_box_pt` in
+  `crates/office2pdf/src/render/typst_gen_text.rs`; issues #2214, #2967).
+  Spreadsheet cells keep their own rules.

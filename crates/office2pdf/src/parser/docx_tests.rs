@@ -1587,6 +1587,9 @@ mod edge_space_tests;
 #[path = "docx_even_page_tests.rs"]
 mod even_page_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_exact_line_tests.rs"]
+mod exact_line_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_floating_table_anchor_tests.rs"]
 mod floating_table_anchor_tests;
 #[path = "docx_floating_table_wrap_tests.rs"]
