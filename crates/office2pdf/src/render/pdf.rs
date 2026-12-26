@@ -26,15 +26,51 @@ use super::typst_gen::ImageAsset;
 /// Cached font data (book + font slots). Font discovery is expensive because
 /// it scans the filesystem; the result doesn't change during the process
 /// lifetime, so we cache it in a global `OnceLock`.
-struct CachedFontData {
+#[derive(Debug)]
+pub(crate) struct CachedFontData {
     book: LazyHash<typst::text::FontBook>,
     fonts: Vec<FontSlot>,
+    /// [`families_by_stated_name`] for names in ASCII.
+    #[cfg(not(target_arch = "wasm32"))]
+    families_by_ascii_name: OnceLock<HashMap<String, String>>,
+    /// [`families_by_stated_name`] for names in any other script.
+    #[cfg(not(target_arch = "wasm32"))]
+    families_by_localized_name: OnceLock<HashMap<String, String>>,
+}
+
+impl CachedFontData {
+    fn new((book, fonts): (typst::text::FontBook, Vec<FontSlot>)) -> Self {
+        Self {
+            book: LazyHash::new(book),
+            fonts,
+            #[cfg(not(target_arch = "wasm32"))]
+            families_by_ascii_name: OnceLock::new(),
+            #[cfg(not(target_arch = "wasm32"))]
+            families_by_localized_name: OnceLock::new(),
+        }
+    }
+
+    /// The family the book files a face under whose `name` table states `name`
+    /// too. `name` is normalized as the book's keys are.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) fn family_stating_name(&self, name: &str) -> Option<String> {
+        let families: &OnceLock<HashMap<String, String>> = if name.is_ascii() {
+            &self.families_by_ascii_name
+        } else {
+            &self.families_by_localized_name
+        };
+        families
+            .get_or_init(|| families_by_stated_name(self, name.is_ascii()))
+            .get(name)
+            .cloned()
+    }
 }
 
 /// A discovered face, read from disk on first use.
 ///
 /// typst-kit 0.15 keeps its own slots private, and [`line_metric_face_at`]
 /// needs a face's file to tell an Office bundle's copy from the system's.
+#[derive(Debug)]
 struct FontSlot {
     path: Option<std::path::PathBuf>,
     index: u32,
@@ -109,21 +145,24 @@ fn discover_fonts(
     (typst::text::FontBook::from_infos(infos), fonts)
 }
 
-/// The family a discovered face declares in its own `name` table.
+/// The first family a discovered face declares in its own `name` table.
+fn declared_family_of(slot: &FontSlot) -> Option<String> {
+    declared_families_of(slot)?.into_iter().next()
+}
+
+/// Every family a discovered face declares in its own `name` table.
 ///
 /// Neither the slot's cache nor a full [`Font`] is built, and the file is not
 /// read whole. The refiling pass asks this only for faces in repeated-variant
 /// collision candidates; a `Font` would also compute a coverage bitmap and
 /// memoize a rustybuzz face for each one.
-fn declared_family_of(slot: &FontSlot) -> Option<String> {
+fn declared_families_of(slot: &FontSlot) -> Option<Vec<String>> {
     if let Some(Some(font)) = slot.font.get() {
-        return super::font_subst::declared_family_name(font);
+        return Some(super::font_subst::declared_family_names_of_font(font));
     }
     let table: Vec<u8> = read_name_table(slot.path()?, slot.index)?;
     let names = ttf_parser::name::Table::parse(&table)?.names;
-    super::font_subst::declared_family_names(names)
-        .into_iter()
-        .next()
+    Some(super::font_subst::declared_family_names(names))
 }
 
 /// The `name` table of the `index`th face in the font file at `path`.
@@ -351,18 +390,12 @@ impl Drop for TypstCompilationGuard {
 /// Get or initialize cached system fonts (with system font discovery).
 #[cfg(not(target_arch = "wasm32"))]
 fn get_system_fonts() -> &'static CachedFontData {
-    SYSTEM_FONTS.get_or_init(|| {
-        let (book, fonts) = discover_fonts(&[], true, true);
-        CachedFontData {
-            book: LazyHash::new(book),
-            fonts,
-        }
-    })
+    SYSTEM_FONTS.get_or_init(|| CachedFontData::new(discover_fonts(&[], true, true)))
 }
 
 /// Get or initialize cached fonts for a resolved extra font path set.
 #[cfg(not(target_arch = "wasm32"))]
-fn get_fonts_for_extra_paths(font_paths: &[PathBuf]) -> Arc<CachedFontData> {
+pub(crate) fn get_fonts_for_extra_paths(font_paths: &[PathBuf]) -> Arc<CachedFontData> {
     let cache = EXTRA_FONT_PATHS_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
     {
         let cache_guard = cache
@@ -373,11 +406,7 @@ fn get_fonts_for_extra_paths(font_paths: &[PathBuf]) -> Arc<CachedFontData> {
         }
     }
 
-    let (book, fonts) = discover_fonts(font_paths, true, true);
-    let cached = Arc::new(CachedFontData {
-        book: LazyHash::new(book),
-        fonts,
-    });
+    let cached = Arc::new(CachedFontData::new(discover_fonts(font_paths, true, true)));
 
     let mut cache_guard = cache
         .lock()
@@ -390,13 +419,46 @@ fn get_fonts_for_extra_paths(font_paths: &[PathBuf]) -> Arc<CachedFontData> {
 
 /// Get or initialize cached embedded-only fonts.
 fn get_embedded_fonts() -> &'static CachedFontData {
-    EMBEDDED_FONTS.get_or_init(|| {
-        let (book, fonts) = embedded_fonts();
-        CachedFontData {
-            book: LazyHash::new(book),
-            fonts,
+    EMBEDDED_FONTS.get_or_init(|| CachedFontData::new(embedded_fonts()))
+}
+
+/// The names faces state besides the one the book files them under, each with
+/// that family: those in ASCII, or else those in other scripts. The first face
+/// in book order wins.
+///
+/// The book takes the first family name of a face's `name` table, which is the
+/// English one for nearly every font. So the names in other scripts can be in
+/// any file, and reading them opens every one. The ASCII names are read only
+/// from the faces that the book files under a name in another script, such as
+/// Office's `Microsoft JhengHei`. The name of a weight or width member, such as
+/// `Yu Mincho Light`, is not among them when the book files the face under its
+/// base family; `font_subst` finds that one by its weight or width.
+#[cfg(not(target_arch = "wasm32"))]
+fn families_by_stated_name(data: &CachedFontData, in_ascii: bool) -> HashMap<String, String> {
+    let started: std::time::Instant = std::time::Instant::now();
+    let mut families: HashMap<String, String> = HashMap::new();
+    for (index, slot) in data.fonts.iter().enumerate() {
+        let Some(info) = data.book.info(index) else {
+            continue;
+        };
+        if in_ascii && info.family.is_ascii() {
+            continue;
         }
-    })
+        let names: Vec<String> = declared_families_of(slot).unwrap_or_default();
+        for name in names.iter().filter(|name| name.is_ascii() == in_ascii) {
+            families
+                .entry(super::font_context::normalize_family_name(name))
+                .or_insert_with(|| info.family.clone());
+        }
+    }
+    tracing::debug!(
+        in_ascii,
+        face_count = data.fonts.len(),
+        name_count = families.len(),
+        elapsed_ms = started.elapsed().as_millis() as u64,
+        "read the other names of the installed font families"
+    );
+    families
 }
 
 /// The instance of `font` whose tables the metric helpers read.

@@ -2298,10 +2298,7 @@ fn tracked_noto_serif_bytes() -> Vec<u8> {
 /// indexes the Office bundle ahead of the system, without the host's fonts.
 fn font_data_for_dirs(font_dirs: &[PathBuf]) -> CachedFontData {
     let (book, fonts) = discover_fonts(font_dirs, false, false);
-    CachedFontData {
-        book: LazyHash::new(book),
-        fonts,
-    }
+    CachedFontData::new((book, fonts))
 }
 
 fn hhea_line_gap(font: &Font) -> i16 {

@@ -26,6 +26,7 @@
 // fonts. Filesystem-facing fallback paths remain compiled on WASM but unused.
 #![cfg_attr(target_arch = "wasm32", allow(dead_code))]
 
+use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
@@ -214,43 +215,37 @@ pub(crate) fn family_cache_key(font_family: &str) -> String {
 }
 
 fn normalized_lookup_key(font_family: &str) -> String {
-    let trimmed = font_family.trim();
-    let lower = trimmed.to_ascii_lowercase();
-    if lower.starts_with("pretendard") {
-        return "pretendard".to_string();
-    }
-    // Map Korean font names to their English equivalents for lookup.
-    // OOXML files often use localized names (e.g., "맑은 고딕" instead of
-    // "Malgun Gothic") which Typst doesn't recognise by default.
-    match trimmed {
-        "맑은 고딕" => "malgun gothic".to_string(),
-        "굴림" => "gulim".to_string(),
-        "돋움" => "dotum".to_string(),
-        "바탕" => "batang".to_string(),
-        "궁서" => "gungsuh".to_string(),
-        "나눔고딕" | "나눔 고딕" => "nanum gothic".to_string(),
-        "나눔명조" | "나눔 명조" => "nanum myeongjo".to_string(),
-        "MS 고딕" => "ms gothic".to_string(),
-        "MS 명조" => "ms mincho".to_string(),
-        "メイリオ" => "meiryo".to_string(),
-        "MS ゴシック" => "ms gothic".to_string(),
-        "MS 明朝" => "ms mincho".to_string(),
-        "游ゴシック" => "yu gothic".to_string(),
-        "微软雅黑" => "microsoft yahei".to_string(),
-        "宋体" | "宋體" => "simsun".to_string(),
-        _ => lower,
+    match alias_family(font_family) {
+        Some(english_name) => english_name.to_ascii_lowercase(),
+        None => font_family.trim().to_ascii_lowercase(),
     }
 }
 
+/// The name this module's tables use for a family that a document names in
+/// another way.
+///
+/// OOXML files often state the localized name of an East Asian font. Where the
+/// font is installed, its own name table answers for that name
+/// ([`FontSearchContext::family_stating_name`]). This table is for a host
+/// without the font, where the substitutes and the class of the family still
+/// have to be found. Full-width letters are read as ASCII ones, because
+/// `ＭＳ 明朝` is the name the font itself states.
 fn alias_family(font_family: &str) -> Option<&'static str> {
-    let trimmed = font_family.trim();
-    let lower = trimmed.to_ascii_lowercase();
-    if lower.starts_with("pretendard") && lower != "pretendard" {
-        return Some("Pretendard");
+    const PRETENDARD: &str = "Pretendard";
+    let font_family: &str = font_family.trim();
+    // Called for every font lookup, nearly always with a name in ASCII.
+    let ascii_folded: Cow<'_, str> = if font_family.is_ascii() {
+        Cow::Borrowed(font_family)
+    } else {
+        Cow::Owned(font_family.chars().map(fold_full_width).collect())
+    };
+    if ascii_folded
+        .get(..PRETENDARD.len())
+        .is_some_and(|start| start.eq_ignore_ascii_case(PRETENDARD))
+    {
+        return (ascii_folded.len() > PRETENDARD.len()).then_some(PRETENDARD);
     }
-    // Map localized CJK font names to their English names so Typst can
-    // find them when the system registers fonts under English names.
-    match trimmed {
+    match ascii_folded.as_ref() {
         "맑은 고딕" => Some("Malgun Gothic"),
         "굴림" => Some("Gulim"),
         "돋움" => Some("Dotum"),
@@ -258,15 +253,30 @@ fn alias_family(font_family: &str) -> Option<&'static str> {
         "궁서" => Some("Gungsuh"),
         "나눔고딕" | "나눔 고딕" => Some("Nanum Gothic"),
         "나눔명조" | "나눔 명조" => Some("Nanum Myeongjo"),
-        "MS 고딕" => Some("MS Gothic"),
-        "MS 명조" => Some("MS Mincho"),
+        "MS 고딕" | "MS ゴシック" => Some("MS Gothic"),
+        "MS Pゴシック" => Some("MS PGothic"),
+        "MS 명조" | "MS 明朝" => Some("MS Mincho"),
+        "MS P明朝" => Some("MS PMincho"),
         "メイリオ" => Some("Meiryo"),
-        "MS ゴシック" => Some("MS Gothic"),
-        "MS 明朝" => Some("MS Mincho"),
         "游ゴシック" => Some("Yu Gothic"),
+        "游明朝" => Some("Yu Mincho"),
         "微软雅黑" => Some("Microsoft YaHei"),
         "宋体" | "宋體" => Some("SimSun"),
         _ => None,
+    }
+}
+
+/// A full-width form of an ASCII character as that character.
+fn fold_full_width(character: char) -> char {
+    /// `！` to `～`, which stand in the order of `!` to `~`.
+    const FULL_WIDTH_FORMS: std::ops::RangeInclusive<char> = '\u{FF01}'..='\u{FF5E}';
+    const IDEOGRAPHIC_SPACE: char = '\u{3000}';
+    match character {
+        IDEOGRAPHIC_SPACE => ' ',
+        _ if FULL_WIDTH_FORMS.contains(&character) => {
+            char::from_u32(character as u32 - 0xFF01 + 0x21).unwrap_or(character)
+        }
+        _ => character,
     }
 }
 
@@ -1016,11 +1026,11 @@ fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'stat
             ],
         ),
         // Japanese font names → English equivalents + fallbacks
-        "ms gothic" => (
+        "ms gothic" | "ms pgothic" => (
             SansSerif,
             &["MS Gothic", "Noto Sans CJK JP", "Hiragino Sans"],
         ),
-        "ms mincho" => (
+        "ms mincho" | "ms pmincho" | "yu mincho" => (
             Serif,
             &["MS Mincho", "Noto Serif CJK JP", "Hiragino Mincho ProN"],
         ),
@@ -1240,6 +1250,67 @@ fn family_name_is_known_sans_serif_brand(normalized_family: &str) -> bool {
     matches!(first_token, Some("aptos"))
 }
 
+/// The names under which the font book files the faces `font_family` asks for,
+/// in the order to try them, ahead of every substitute: the name itself, the
+/// name the book gives a face that states `font_family` in another language,
+/// the family of a weight or width member, and the installed face the
+/// document's font table names for it. The last one counts only for a family
+/// without substitutes in [`table_entry`]. A family installed under its very
+/// name gets that name alone.
+///
+/// Typst looks a run's families up one by one for each glyph. Were one of these
+/// behind the faces of the run's script, those would draw the run: kanji in
+/// `游明朝` came out in Microsoft YaHei, and kanji in `Yu Mincho Light` in
+/// SimSun, where Word draws both in Yu Mincho (issues #2301 and #2926).
+fn own_families(font_family: &str, context: Option<&FontSearchContext>) -> Vec<String> {
+    let mut families: Vec<String> = Vec::new();
+    if requested_family_leads(font_family, context) {
+        families.push(font_family.to_string());
+    }
+    let Some(context) = context else {
+        return families;
+    };
+    // The usual case: the font is installed under the very name.
+    if !families.is_empty() && context.has_family(font_family) {
+        return families;
+    }
+    families.extend(installed_name(font_family, context));
+    if table_entry(&normalized_lookup_key(font_family)).is_none()
+        && let Some(alternate_name) = alternate_name(font_family)
+    {
+        families.extend(installed_name(&alternate_name, context));
+    }
+    families
+}
+
+/// The family of the font book that holds the faces `font_family` names, if one
+/// does.
+fn installed_name(font_family: &str, context: &FontSearchContext) -> Option<String> {
+    if !requested_family_leads(font_family, Some(context)) {
+        return None;
+    }
+    if context.has_family(font_family) {
+        return Some(font_family.to_string());
+    }
+    if let Some(family) = context.family_stating_name(font_family) {
+        return Some(family);
+    }
+    let requested: &str = font_family.trim();
+    let base_family: &str = typographic_family(requested);
+    let has_member: bool = if let Some(weight) = weight_stated_by_family_name(requested) {
+        context.has_face_weight(base_family, weight)
+    } else if variable_font_base_family(requested).is_some() {
+        context.has_family(base_family)
+    } else if let Some(stretch) = stretch_stated_by_family_name(requested) {
+        // `Arial Narrow` is `Arial` at 75%, so a face on that side of normal
+        // width is enough.
+        context.has_face_toward_stretch(base_family, stretch)
+    } else {
+        false
+    };
+    has_member.then(|| base_family.to_string())
+}
+
 /// Whether the declared family itself stays at the front of a conversion's
 /// paint and metric chains.
 ///
@@ -1258,8 +1329,9 @@ fn requested_family_leads(font_family: &str, context: Option<&FontSearchContext>
         })
 }
 
-/// Check whether the given font family (or its alias) is available in the
-/// current font context. Returns `true` when no context is active to preserve
+/// Check whether the given font family is available in the current font context:
+/// under its own name, another name its font states, its alias, or as a member
+/// of an installed family. Returns `true` when no context is active to preserve
 /// existing behaviour.
 ///
 /// A name stating a weight member — `Calibri Light`, `Segoe UI Semibold` — is
@@ -1274,31 +1346,9 @@ pub fn is_primary_font_available(font_family: &str) -> bool {
         let Some(ctx) = guard.as_ref() else {
             return true;
         };
-        if !requested_family_leads(font_family, Some(ctx)) {
-            return false;
-        }
-        if ctx.has_family(font_family) {
-            return true;
-        }
-        if let Some(alias) = alias_family(font_family)
-            && ctx.has_family(alias)
-        {
-            return true;
-        }
-        if let Some(weight) = weight_stated_by_family_name(font_family) {
-            let base_family: &str = typographic_family(font_family.trim());
-            return ctx.has_face_weight(base_family, weight);
-        }
-        if let Some(base_family) = variable_font_base_family(font_family) {
-            return ctx.has_family(base_family);
-        }
-        // A width member is there where its base family ships a face on that
-        // side of normal width: `Arial Narrow` is `Arial` at 75%.
-        if let Some(stretch) = stretch_stated_by_family_name(font_family) {
-            let base_family: &str = typographic_family(font_family.trim());
-            return ctx.has_face_toward_stretch(base_family, stretch);
-        }
-        false
+        requested_family_leads(font_family, Some(ctx))
+            && (installed_name(font_family, ctx).is_some()
+                || alias_family(font_family).is_some_and(|alias| ctx.has_family(alias)))
     })
 }
 
@@ -1618,7 +1668,8 @@ const EAST_ASIAN_FONT_RANGES: [(u32, u32); 7] = [
 /// The font list for `family` covering the script `text` is written in.
 ///
 /// The declared family leads, so a run naming a face that does cover its own
-/// text keeps it. The script's faces come next, ahead of the declared family's
+/// text keeps it, followed by the other names under which the font book may
+/// file it ([`own_families`]). The script's faces come next, ahead of the family's
 /// substitute chain: those substitutes preserve the requested family's metrics
 /// or class, which is the wrong priority for a glyph the family does not have.
 /// Placing them first is what sent Korean text through a Chinese face that
@@ -1648,10 +1699,7 @@ fn latin_family_chain(
     text: &str,
     context: Option<&FontSearchContext>,
 ) -> Vec<RunFamily> {
-    let mut families: Vec<RunFamily> = Vec::new();
-    if requested_family_leads(font_family, context) {
-        families.push(font_family.into());
-    }
+    let mut families: Vec<RunFamily> = own_entries(font_family, context).collect();
     families.extend(names(script_fallbacks(font_family, text)));
     families.extend(names(symbol_fallbacks(text)));
     families.extend(fallbacks_to_paint(font_family, context));
@@ -1662,6 +1710,16 @@ fn latin_family_chain(
 
 fn names(families: &'static [&'static str]) -> impl Iterator<Item = RunFamily> {
     families.iter().map(|family| (*family).into())
+}
+
+/// [`own_families`] as entries of a font list.
+fn own_entries(
+    font_family: &str,
+    context: Option<&FontSearchContext>,
+) -> impl Iterator<Item = RunFamily> {
+    own_families(font_family, context)
+        .into_iter()
+        .map(RunFamily::from)
 }
 
 /// [`fallback_candidates`] for painting, as entries of a font list.
@@ -1741,10 +1799,7 @@ fn append_character_coverage_fallbacks(
 pub(crate) fn font_for_mixed_script_text(font_family: &str, text: &str) -> String {
     ACTIVE_FONT_CONTEXT.with(|active_context| {
         let context = active_context.borrow();
-        let mut families: Vec<RunFamily> = Vec::new();
-        if requested_family_leads(font_family, context.as_ref()) {
-            families.push(font_family.into());
-        }
+        let mut families: Vec<RunFamily> = own_entries(font_family, context.as_ref()).collect();
         families.extend(fallbacks_to_paint(font_family, context.as_ref()));
         families.extend(names(script_fallbacks(font_family, text)));
         families.extend(names(symbol_fallbacks(text)));
@@ -1856,20 +1911,18 @@ fn join_font_list(families: &[RunFamily]) -> String {
 }
 
 /// The families to try, in order, when resolving a declared family to a real
-/// face: the family itself, then its alias and substitutes.
+/// face: the family itself under every name the font book may file it under
+/// ([`own_families`]), then its alias and substitutes.
 ///
 /// A metrics lookup needs this as much as rendering does. Word documents name
 /// East Asian families in their own script — `맑은 고딕` rather than `Malgun
-/// Gothic` — and a font book registers the English name, so selecting on the
-/// declared name alone finds nothing and the caller silently loses the font's
-/// line metrics (issue #575).
+/// Gothic` — and a font book files a face under one name, for nearly every font
+/// the English one, so selecting on the declared name alone finds nothing and
+/// the caller silently loses the font's line metrics (issue #575).
 pub(crate) fn family_candidates(font_family: &str) -> Vec<String> {
     ACTIVE_FONT_CONTEXT.with(|active_context| {
         let context = active_context.borrow();
-        let mut candidates: Vec<String> = Vec::new();
-        if requested_family_leads(font_family, context.as_ref()) {
-            candidates.push(font_family.to_string());
-        }
+        let mut candidates: Vec<String> = own_families(font_family, context.as_ref());
         candidates.extend(fallback_candidates(
             font_family,
             context.as_ref(),
@@ -2075,23 +2128,24 @@ fn east_asian_family_chain(
     // Latin slot has been resolved in full (issue #1707).
     let latin_run: bool = !text.chars().any(takes_east_asian_font);
 
-    let mut families: Vec<RunFamily> = Vec::new();
-    if requested_family_leads(latin_family, context) {
-        // The entry says that it skips the East Asian characters only where its
-        // font has some of them. Any other font leaves them out by itself.
-        let has_east_asian_glyphs: bool = context.is_some_and(|context| {
+    // An entry says that it skips the East Asian characters only where its font
+    // has some of them. Any other font leaves them out by itself.
+    let has_east_asian_glyphs = |family: &str| {
+        context.is_some_and(|context| {
             text.chars().any(|character| {
                 takes_east_asian_font(character)
-                    && context.family_covers_character(latin_family, character)
+                    && context.family_covers_character(family, character)
             })
-        });
-        families.push(RunFamily {
-            name: latin_family.to_string(),
-            skips_east_asian: has_east_asian_glyphs,
-        });
-    }
-    if !latin_run && requested_family_leads(east_asian_family, context) {
-        families.push(east_asian_family.into());
+        })
+    };
+    let mut families: Vec<RunFamily> = own_entries(latin_family, context)
+        .map(|family| RunFamily {
+            skips_east_asian: has_east_asian_glyphs(&family.name),
+            ..family
+        })
+        .collect();
+    if !latin_run {
+        families.extend(own_entries(east_asian_family, context));
     }
     // The East Asian slot names the face whose voice must be kept — the
     // deck in #687 puts a serif Latin family there — and the Latin slot
@@ -2109,9 +2163,7 @@ fn east_asian_family_chain(
         // character neither the Latin family nor its substitutes carry, and
         // the declared East Asian face is a better answer for it than
         // nothing.
-        if requested_family_leads(east_asian_family, context) {
-            families.push(east_asian_family.into());
-        }
+        families.extend(own_entries(east_asian_family, context));
         families.extend(fallbacks_to_paint(east_asian_family, context));
     } else {
         families.extend(fallbacks_to_paint(east_asian_family, context));
@@ -2466,27 +2518,20 @@ fn resolve_available_fallback(
     script: TextScript,
     context: &FontSearchContext,
 ) -> Option<String> {
-    if requested_family_leads(font_family, Some(context))
-        && family_covers_or_is_unindexed(context, font_family, script)
+    if installed_name(font_family, context)
+        .is_some_and(|family| family_covers_or_is_unindexed(context, &family, script))
     {
         return None;
     }
-    // A width member is painted from its base family at that stretch, so it
-    // falls back only where the base family ships no face at that width.
-    if let Some(stretch) = stretch_stated_by_family_name(font_family) {
-        let base_family: &str = typographic_family(font_family.trim());
-        if requested_family_leads(font_family, Some(context))
-            && context.has_face_toward_stretch(base_family, stretch)
-            && family_covers_or_is_unindexed(context, base_family, script)
-        {
-            return None;
-        }
-    }
 
-    script
-        .fallbacks(family_is_serif(font_family))
-        .iter()
-        .map(|face| (*face).to_string())
+    own_families(font_family, Some(context))
+        .into_iter()
+        .chain(
+            script
+                .fallbacks(family_is_serif(font_family))
+                .iter()
+                .map(|face| (*face).to_string()),
+        )
         .chain(fallback_candidates(
             font_family,
             Some(context),
@@ -2545,3 +2590,7 @@ mod tests;
 #[cfg(test)]
 #[path = "font_subst_east_asian_slot_tests.rs"]
 mod east_asian_slot_tests;
+
+#[cfg(test)]
+#[path = "font_subst_own_families_tests.rs"]
+mod own_families_tests;
