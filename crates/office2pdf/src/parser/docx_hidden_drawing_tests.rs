@@ -127,7 +127,7 @@ fn body_paragraph() -> &'static str {
 
 /// A package whose body, and optionally whose default header, is
 /// `body`/`header`, with relationship `rIdImage1` naming one BMP from either.
-fn build_package(body: &str, header: Option<&str>) -> Vec<u8> {
+pub(super) fn build_package(body: &str, header: Option<&str>) -> Vec<u8> {
     let image: Vec<u8> = super::image_tests::make_test_bmp();
     let header_reference: &str = if header.is_some() {
         r#"<w:headerReference w:type="default" r:id="rIdHeader1"/>"#

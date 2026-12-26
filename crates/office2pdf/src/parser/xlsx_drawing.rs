@@ -504,25 +504,13 @@ pub(super) fn parse_drawing_chart_anchors(xml: &str) -> Vec<(ImageAnchorGeometry
             },
             Ok(quick_xml::events::Event::Empty(ref e)) => {
                 let local = e.local_name();
-                if in_anchor && local.as_ref() == b"ext" && !in_graphic_frame && to.is_none() {
-                    // The anchor's own extent (a oneCellAnchor's or an
-                    // absoluteAnchor's). The frame's `a:ext` lives inside
-                    // `xdr:xfrm`, which `!in_graphic_frame` excludes.
-                    let mut cx: i64 = 0;
-                    let mut cy: i64 = 0;
-                    for attr in e.attributes().flatten() {
-                        let value: i64 = attr
-                            .normalized_value(OOXML_XML_VERSION)
-                            .ok()
-                            .and_then(|v| v.parse().ok())
-                            .unwrap_or(0);
-                        match attr.key.local_name().as_ref() {
-                            b"cx" => cx = value,
-                            b"cy" => cy = value,
-                            _ => {}
-                        }
-                    }
-                    ext_emu = Some((cx, cy));
+                if in_anchor
+                    && local.as_ref() == b"ext"
+                    && !in_graphic_frame
+                    && to.is_none()
+                    && ext_emu.is_none()
+                {
+                    ext_emu = anchor_extent(e);
                 }
                 if in_anchor && local.as_ref() == b"pos" && !in_graphic_frame {
                     // An absoluteAnchor measures from the sheet origin, which
@@ -755,6 +743,19 @@ pub(super) struct ImageAnchorGeometry {
     pub(super) ext_emu: Option<(i64, i64)>,
 }
 
+/// The size that a oneCellAnchor or an absoluteAnchor states in `element`, its
+/// `xdr:ext`, in EMU.
+///
+/// That comes before the anchored object. A group in the anchor holds other
+/// elements of the name, which are not the anchor's size: the `a:ext` of its
+/// `a:xfrm`, and the entries of an `a:extLst`, which have no `cx` and `cy`
+/// (issue #2435).
+fn anchor_extent(element: &quick_xml::events::BytesStart<'_>) -> Option<(i64, i64)> {
+    let emu =
+        |name: &[u8]| -> Option<i64> { xml_util::get_attr_str(element, name)?.trim().parse().ok() };
+    Some((emu(b"cx")?, emu(b"cy")?))
+}
+
 /// A `<xdr:pic>`'s `<a:blip>`: the media it embeds and how solidly Excel
 /// draws it.
 pub(super) struct PictureBlip {
@@ -856,24 +857,13 @@ pub(super) fn parse_drawing_image_anchors(xml: &str) -> Vec<(ImageAnchorGeometry
             },
             Ok(quick_xml::events::Event::Empty(ref e)) => {
                 let local = e.local_name();
-                if in_anchor && local.as_ref() == b"ext" && !in_pic && to.is_none() {
-                    // oneCellAnchor extent (the pic's own a:ext lives inside
-                    // xfrm, which we ignore by requiring !in_pic).
-                    let mut cx: i64 = 0;
-                    let mut cy: i64 = 0;
-                    for attr in e.attributes().flatten() {
-                        let value: i64 = attr
-                            .normalized_value(OOXML_XML_VERSION)
-                            .ok()
-                            .and_then(|v| v.parse().ok())
-                            .unwrap_or(0);
-                        match attr.key.local_name().as_ref() {
-                            b"cx" => cx = value,
-                            b"cy" => cy = value,
-                            _ => {}
-                        }
-                    }
-                    ext_emu = Some((cx, cy));
+                if in_anchor
+                    && local.as_ref() == b"ext"
+                    && !in_pic
+                    && to.is_none()
+                    && ext_emu.is_none()
+                {
+                    ext_emu = anchor_extent(e);
                 }
                 if in_pic
                     && local.as_ref() == b"blip"
@@ -1336,22 +1326,8 @@ fn parse_drawing_text_boxes_with_theme_lines(
                             fill = color;
                         }
                     }
-                    b"ext" if in_anchor && !in_sp && to.is_none() => {
-                        let mut cx: i64 = 0;
-                        let mut cy: i64 = 0;
-                        for attr in e.attributes().flatten() {
-                            let value: i64 = attr
-                                .normalized_value(OOXML_XML_VERSION)
-                                .ok()
-                                .and_then(|v| v.parse().ok())
-                                .unwrap_or(0);
-                            match attr.key.local_name().as_ref() {
-                                b"cx" => cx = value,
-                                b"cy" => cy = value,
-                                _ => {}
-                            }
-                        }
-                        ext_emu = Some((cx, cy));
+                    b"ext" if in_anchor && !in_sp && to.is_none() && ext_emu.is_none() => {
+                        ext_emu = anchor_extent(e);
                     }
                     _ => {}
                 }
@@ -1731,22 +1707,8 @@ fn parse_drawing_line_shapes_with_theme_lines(
                             pending.style_color = color;
                         }
                     }
-                    b"ext" if in_anchor && !in_shape && to.is_none() => {
-                        let mut cx: i64 = 0;
-                        let mut cy: i64 = 0;
-                        for attr in e.attributes().flatten() {
-                            let value: i64 = attr
-                                .normalized_value(OOXML_XML_VERSION)
-                                .ok()
-                                .and_then(|v| v.parse().ok())
-                                .unwrap_or(0);
-                            match attr.key.local_name().as_ref() {
-                                b"cx" => cx = value,
-                                b"cy" => cy = value,
-                                _ => {}
-                            }
-                        }
-                        ext_emu = Some((cx, cy));
+                    b"ext" if in_anchor && !in_shape && to.is_none() && ext_emu.is_none() => {
+                        ext_emu = anchor_extent(e);
                     }
                     _ => {}
                 }

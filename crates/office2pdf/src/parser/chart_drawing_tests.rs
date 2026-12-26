@@ -198,6 +198,29 @@ fn abs_size_anchor_states_its_extent_in_points() {
     assert!((height - 25.032).abs() < 0.001, "317908 EMU in points");
 }
 
+/// The anchor states the size of a group before it, so neither an entry of the
+/// group's `a:extLst` nor its `a:xfrm`, which hold an `ext` too, is the size of the
+/// shape in it (issue #2435).
+#[test]
+fn abs_size_anchor_keeps_its_extent_around_a_group() {
+    const GROUP: &str = r#"<cdr:grpSp xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><cdr:nvGrpSpPr><cdr:cNvPr id="3" name="Group 2"><a:extLst><a:ext uri="{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}"/></a:extLst></cdr:cNvPr></cdr:nvGrpSpPr>"#;
+    const TRANSFORM: &str = r#"<cdr:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="12700" cy="12700"/></a:xfrm></cdr:grpSpPr>"#;
+    for transform in ["", TRANSFORM] {
+        let xml: String = CASH_FLOW_CAPTION
+            .replace("relSizeAnchor", "absSizeAnchor")
+            .replace(
+                "<cdr:to><cdr:x>0.11685</cdr:x><cdr:y>0.50958</cdr:y></cdr:to>",
+                &format!(r#"<cdr:ext cx="1270000" cy="635000"/>{GROUP}{transform}"#),
+            )
+            .replace("</cdr:sp>", "</cdr:sp></cdr:grpSp>");
+        let shapes = parse_chart_user_shapes(&xml, &workbook_scheme(), &cambria_theme());
+        let ChartUserShapeExtent::Size { width, height } = shapes[0].extent else {
+            panic!("an absSizeAnchor states a size, not a corner");
+        };
+        assert_eq!((width, height), (100.0, 50.0), "{transform:?}");
+    }
+}
+
 /// A shape with no text at all still counts: it is drawn, and dropping it here
 /// would lose whatever fill or outline it carries.
 #[test]

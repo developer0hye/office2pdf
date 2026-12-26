@@ -13,15 +13,16 @@ use zip::ZipArchive;
 use super::docx_hidden_text::{self, HiddenText};
 use super::docx_math::Equations;
 use super::{
-    docx_contents_links, docx_page_setup, docx_run_characters, docx_sequence_fields,
-    docx_vml_pictures,
+    docx_contents_links, docx_page_setup, docx_picture_extensions, docx_run_characters,
+    docx_sequence_fields, docx_vml_pictures,
 };
 use crate::error::ConvertError;
 
 /// The package `data` with the numbers of [`docx_sequence_fields`] and without the text of
 /// [`docx_hidden_text`], with the characters of [`docx_run_characters`] as text, the shapes
 /// of [`docx_vml_pictures`], the contents entries of [`docx_contents_links`] without their
-/// link style, the page setup of [`docx_page_setup`] and a mark for each of its equations.
+/// link style, the pictures without the extensions of [`docx_picture_extensions`], the page
+/// setup of [`docx_page_setup`] and a mark for each of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -65,6 +66,9 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
             &link_styles,
         )
         .or(rewritten);
+        rewritten =
+            docx_picture_extensions::without_later_extensions(rewritten.as_deref().unwrap_or(&xml))
+                .or(rewritten);
         if is_document {
             rewritten = docx_page_setup::with_word_defaults(rewritten.as_deref().unwrap_or(&xml))
                 .or(rewritten);

@@ -1642,6 +1642,8 @@ mod page_number_tests;
 mod paragraph_cursor_tests;
 #[path = "docx_paragraph_tab_tests.rs"]
 mod paragraph_tab_tests;
+#[path = "docx_picture_extent_tests.rs"]
+mod picture_extent_tests;
 #[path = "docx_section_mark_tests.rs"]
 mod section_mark_tests;
 #[cfg(not(target_arch = "wasm32"))]
