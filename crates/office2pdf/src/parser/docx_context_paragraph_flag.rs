@@ -9,7 +9,9 @@ use std::collections::{HashMap, HashSet};
 use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
-use super::paragraph_cursor::{attribute_value, is_skipped_subtree};
+use super::paragraph_cursor::{
+    ScannedParagraph, attribute_value, is_skipped_subtree, scan_body_paragraphs,
+};
 
 /// The element's ST_OnOff value; an absent `w:val` means on.
 pub(super) fn on_off_value(reader: &Reader<&[u8]>, element: &BytesStart<'_>) -> bool {
@@ -164,4 +166,33 @@ impl ParagraphFlagStyles {
         .or(self.document_default)
         .unwrap_or(false)
     }
+}
+
+/// The value of the on/off property with the local name `property` for each paragraph of the
+/// document's body.
+pub(super) fn scan_paragraph_flag(
+    xml: &str,
+    styles_xml: Option<&str>,
+    property: &[u8],
+) -> Vec<ScannedParagraph<bool>> {
+    let paragraphs: Vec<ScannedParagraph<Option<bool>>> =
+        scan_body_paragraphs(xml, |reader, element, own: &mut Option<bool>| {
+            if element.local_name().as_ref() == property {
+                *own = Some(on_off_value(reader, element));
+            }
+        });
+    // A header or footer has no body, so its context need not read the styles.
+    if paragraphs.is_empty() {
+        return Vec::new();
+    }
+    let styles: ParagraphFlagStyles = styles_xml
+        .map(|styles_xml| ParagraphFlagStyles::scan(styles_xml, property))
+        .unwrap_or_default();
+    paragraphs
+        .into_iter()
+        .map(|paragraph| ScannedParagraph {
+            value: styles.resolve(paragraph.style_id.as_deref(), paragraph.value),
+            style_id: paragraph.style_id,
+        })
+        .collect()
 }

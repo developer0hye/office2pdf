@@ -45,7 +45,7 @@ mod word_wrap;
 #[path = "docx_context_wrap.rs"]
 mod wrap;
 
-pub(super) use bidi::BidiContext;
+pub(super) use bidi::{BidiContext, BidiStyles, scan_story_bidi_paragraphs};
 pub(super) use chart::{ChartContext, build_chart_context_from_xml};
 pub(super) use columns::{extract_column_layout_from_section_property, scan_column_layouts};
 pub(super) use contextual_spacing::{ContextualSpacingContext, ParagraphContextualSpacing};
@@ -153,7 +153,7 @@ impl DocxConversionContext {
             table_headers: TableHeaderContext::from_xml(story_xml),
             table_styles: TableStyleContext::from_xml(story_xml, styles_xml),
             vml_text_boxes: VmlTextBoxContext::from_xml(story_xml),
-            bidi: BidiContext::from_xml(story_xml),
+            bidi: BidiContext::from_xml(story_xml, styles_xml),
             small_caps: SmallCapsContext::from_xml(story_xml),
             run_scan: RunScanContext::from_xml(story_xml),
             paragraph_shading: ParagraphShadingContext::from_xml(story_xml),

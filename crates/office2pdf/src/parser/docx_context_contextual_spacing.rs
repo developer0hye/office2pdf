@@ -276,10 +276,13 @@ impl ContextualSpacingContext {
     pub(in super::super) fn from_xml(document_xml: Option<&str>, styles_xml: Option<&str>) -> Self {
         let rules = match document_xml {
             Some(document_xml) => {
+                let paragraphs = scan_paragraphs(document_xml);
+                // A header or footer has no body, so its context need not read the styles.
                 let sheet = styles_xml
+                    .filter(|_| !paragraphs.is_empty())
                     .map(|xml| ParagraphFlagStyles::scan(xml, b"contextualSpacing"))
                     .unwrap_or_default();
-                resolve_rules(scan_paragraphs(document_xml), &sheet)
+                resolve_rules(paragraphs, &sheet)
             }
             None => Vec::new(),
         };

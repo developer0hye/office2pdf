@@ -12,8 +12,8 @@ use crate::ir::{
 };
 
 use super::contexts::{
-    AnchorAxisPlacement, AnchorPlacement, DocxConversionContext, PictureCropContext, WrapContext,
-    doc_pr_states_hidden, horizontal_rule,
+    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, PictureCropContext,
+    WrapContext, doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
 use super::media::extract_drawing_image;
@@ -141,6 +141,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
         .map(crate::parser::pptx::parse_theme_line_styles)
         .unwrap_or_default();
     let styles_xml: Option<String> = read_zip_text(archive, "word/styles.xml");
+    let bidi_styles = BidiStyles::scan(styles_xml.as_deref());
     let mut assets = HeaderFooterAssets::default();
 
     for (relationship_id, path) in header_relationships {
@@ -148,6 +149,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             continue;
         };
         let images = build_part_image_map(archive, &path, warnings);
+        let bidi_paragraphs = scan_story_bidi_paragraphs(&xml, &bidi_styles);
         let simple_fields = scan_simple_fields(&xml);
         let horizontal_rules = scan_story_horizontal_rules(&xml);
         let Ok(header) = <docx_rs::Header as docx_rs::FromXML>::from_xml(xml.as_bytes()) else {
@@ -168,7 +170,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             &header,
             &images,
             StoryParagraphMetadata {
-                bidi_paragraphs: &[],
+                bidi_paragraphs: &bidi_paragraphs,
                 simple_fields: &simple_fields,
                 horizontal_rules: &horizontal_rules,
             },
@@ -186,7 +188,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             continue;
         };
         let images = build_part_image_map(archive, &path, warnings);
-        let bidi_paragraphs = scan_bidi_paragraphs(&xml);
+        let bidi_paragraphs = scan_story_bidi_paragraphs(&xml, &bidi_styles);
         let simple_fields = scan_simple_fields(&xml);
         let horizontal_rules = scan_story_horizontal_rules(&xml);
         let Ok(footer) = <docx_rs::Footer as docx_rs::FromXML>::from_xml(xml.as_bytes()) else {
@@ -310,44 +312,6 @@ fn simple_field_kind(element: &quick_xml::events::BytesStart<'_>) -> Option<Simp
     } else {
         None
     }
-}
-
-fn scan_bidi_paragraphs(xml: &str) -> Vec<bool> {
-    let mut reader = quick_xml::Reader::from_str(xml);
-    let mut paragraphs: Vec<bool> = Vec::new();
-    let mut paragraph_depth: usize = 0;
-    let mut is_bidi: bool = false;
-    loop {
-        match reader.read_event() {
-            Ok(quick_xml::events::Event::Start(ref element)) => match element.local_name().as_ref()
-            {
-                b"p" => {
-                    paragraph_depth += 1;
-                    if paragraph_depth == 1 {
-                        is_bidi = false;
-                    }
-                }
-                b"bidi" if paragraph_depth == 1 => is_bidi = true,
-                _ => {}
-            },
-            Ok(quick_xml::events::Event::Empty(ref element))
-                if paragraph_depth == 1 && element.local_name().as_ref() == b"bidi" =>
-            {
-                is_bidi = true;
-            }
-            Ok(quick_xml::events::Event::End(ref element))
-                if element.local_name().as_ref() == b"p" && paragraph_depth > 0 =>
-            {
-                if paragraph_depth == 1 {
-                    paragraphs.push(is_bidi);
-                }
-                paragraph_depth -= 1;
-            }
-            Ok(quick_xml::events::Event::Eof) | Err(_) => break,
-            _ => {}
-        }
-    }
-    paragraphs
 }
 
 fn build_part_image_map<R: Read + Seek>(
@@ -843,7 +807,11 @@ fn convert_docx_header_with_context(
         let mut converted: HeaderFooterParagraph = convert_hf_paragraph(
             paragraph,
             images,
-            false,
+            paragraph_metadata
+                .bidi_paragraphs
+                .get(index)
+                .copied()
+                .unwrap_or(false),
             paragraph_metadata
                 .simple_fields
                 .get(index)
