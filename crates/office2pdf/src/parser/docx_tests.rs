@@ -1638,6 +1638,8 @@ mod text_frame_tests;
 mod theme_font_tests;
 #[path = "docx_tracked_paragraph_mark_tests.rs"]
 mod tracked_paragraph_mark_tests;
+#[path = "docx_vml_picture_tests.rs"]
+mod vml_picture_tests;
 
 #[test]
 fn issue_189_footer_preserves_inline_image_and_rtl_text() {
