@@ -566,6 +566,12 @@ pub(super) fn generate_paragraph(
         let _ = write!(out, "#align({align_str})[");
     }
 
+    // Typst leaves a block out of an explicit paragraph, and a heading is one, so
+    // the paragraph with the first-line indent goes inside it (issue #2174).
+    if let Some(level) = style.heading_level {
+        let _ = write!(out, "#heading(level: {level})[");
+    }
+
     if let Some(indent) = first_line_indent {
         let _ = write!(
             out,
@@ -603,10 +609,9 @@ pub(super) fn generate_paragraph(
     match style.heading_level {
         // The runs keep the plain emitter: the per-run line boxes of issue
         // #638 were measured on mixed-face body paragraphs only.
-        Some(level) => {
+        Some(_) => {
             let mark_strut: Option<String> =
                 word_mark_strut_after_tabs(runs, style, line_grid_pitch);
-            let _ = write!(out, "#heading(level: {level})[");
             write_paragraph_before_spacing_overlay(out, style, true, false);
             match &squeezed_lines {
                 Some(lines) => lines.write(out, None),
@@ -627,7 +632,6 @@ pub(super) fn generate_paragraph(
                 )?,
             }
             write_terminal_word_paragraph_mark(out, runs, style, line_grid_pitch);
-            out.push(']');
         }
         None => {
             write_paragraph_before_spacing_overlay(out, style, true, false);
@@ -649,6 +653,10 @@ pub(super) fn generate_paragraph(
     }
 
     if first_line_indent.is_some() {
+        out.push(']');
+    }
+
+    if style.heading_level.is_some() {
         out.push(']');
     }
 

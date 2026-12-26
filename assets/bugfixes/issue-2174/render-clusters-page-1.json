@@ -1,0 +1,391 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 126.24,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-645347aafbcf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 453.6,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-ef228ef53206",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 334.56,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-52ccc29e8b54",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 402.24,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-48e1465edaa1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 179.04,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-06cf2f70e6de",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 199.2,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-f06bc924dda0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 217.44,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-745b2edfc28f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 503.52,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-d28b0e99d0fa",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 272.16,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-c166e67cee87",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 78.72,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-ac5893b83f70",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 151.68,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-94043cfedda2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 145.92,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-deb67543dd44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 137.28,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-4e513b7d1d0e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 115.2,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-6cac4c1fe537",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 190.56,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-8a845b2fdd6d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 158.88,
+        "y": 103.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-12a8302489d4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 436.8,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-4a827fb5c1f2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 150.72,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-473c9e6db11b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 203.04,
+        "y": 194.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-4b693c616845",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 84.48,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-963cb2fe8f83",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 196.8,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-4e1702474e39",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 11.04,
+        "x": 157.92,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-c6f62c266a00",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 368.16,
+        "y": 106.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every heading is back where Word prints it. Lines differ by at most 0.14pt in height and line starts by less than 0.1pt; this is sub-material (#1874)."
+      },
+      "id": "p1-46d1c04db3d2",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 23,
+    "duplicate": 0,
+    "total": 23,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
