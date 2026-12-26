@@ -8,7 +8,10 @@ fn marker(color: &str) -> String {
 }
 
 fn colors(content: &str) -> Vec<Color> {
-    let slide = make_slide_xml(&[content.to_owned()]);
+    colors_of_slide(make_slide_xml(&[content.to_owned()]))
+}
+
+fn colors_of_slide(slide: String) -> Vec<Color> {
     let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[slide]);
     let (doc, warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
     assert!(warnings.is_empty(), "{warnings:?}");
@@ -82,6 +85,54 @@ fn alternate_content_in_groups_keeps_ancestor_namespace_bindings() {
         marker("FF0000")
     );
     assert_eq!(colors(&xml), vec![Color::new(0, 255, 0)]);
+}
+
+/// The reader does not count the mark, so that every cut came three bytes early.
+#[test]
+fn alternate_content_is_selected_in_a_slide_with_a_byte_order_mark() {
+    let content = format!(
+        r#"{}<mc:AlternateContent xmlns:mc="{MC}"><mc:Choice Requires="unknown">{}</mc:Choice>
+        <mc:Fallback>{}</mc:Fallback></mc:AlternateContent>{}"#,
+        marker("111111"),
+        marker("FF0000"),
+        marker("00FF00"),
+        marker("0000FF")
+    );
+    let slide = make_slide_xml(&[content]);
+    let expected = [
+        Color::new(17, 17, 17),
+        Color::new(0, 255, 0),
+        Color::new(0, 0, 255),
+    ];
+    assert_eq!(colors_of_slide(slide.clone()), expected);
+    assert_eq!(colors_of_slide(format!("\u{FEFF}{slide}")), expected);
+}
+
+#[test]
+fn slide_with_a_byte_order_mark_keeps_all_its_text() {
+    let data = include_bytes!("../../../../tests/fixtures/pptx/issue-2985-byte-order-mark.pptx");
+    let (doc, warnings) = PptxParser.parse(data, &ConvertOptions::default()).unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let texts: Vec<&str> = first_fixed_page(&doc)
+        .elements
+        .iter()
+        .flat_map(text_box_blocks)
+        .flat_map(|block| match block {
+            Block::Paragraph(paragraph) => paragraph.runs.as_slice(),
+            _ => &[],
+        })
+        .map(|run| run.text.as_str())
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            "Harbour works this summer",
+            "The east quay is closed.",
+            "Ferries use the outer pier.",
+            "Timetables follow in May.",
+            "Call the night desk on channel twelve.",
+        ]
+    );
 }
 
 #[test]
