@@ -1,23 +1,20 @@
+use super::table_lines::{
+    CellLines, RegionArea, StatedLine, apply_table_lines, grid_column_count, unstyled_line,
+};
 use super::*;
 
 // ── Table style data structures ─────────────────────────────────────────
 
-/// Borders a table style region draws.
-///
-/// The two kinds of region read this differently. For `wholeTbl` the named
-/// sides are the table's outline and apply to boundary cells only, while
-/// `insideH`/`insideV` fill the shared interior edges. For every other region
-/// — first/last row, first/last column, and the row bands — the named sides
-/// are the covered cell's own edges and apply wherever that cell sits,
-/// interior included; those regions do not use `insideH`/`insideV`.
+/// The lines a table style region states: `left`, `right`, `top` and `bottom` are the
+/// outline of all the cells it covers, `inside_h` and `inside_v` stand between them.
 #[derive(Debug, Clone, Default)]
 pub(super) struct RegionBorders {
-    pub(super) left: Option<BorderSide>,
-    pub(super) right: Option<BorderSide>,
-    pub(super) top: Option<BorderSide>,
-    pub(super) bottom: Option<BorderSide>,
-    pub(super) inside_h: Option<BorderSide>,
-    pub(super) inside_v: Option<BorderSide>,
+    pub(super) left: StatedLine,
+    pub(super) right: StatedLine,
+    pub(super) top: StatedLine,
+    pub(super) bottom: StatedLine,
+    pub(super) inside_h: StatedLine,
+    pub(super) inside_v: StatedLine,
 }
 
 /// Styling for a table cell region (e.g., firstRow, band1H, wholeTbl).
@@ -37,6 +34,8 @@ pub(super) struct PptxTableStyleDef {
     pub(super) whole_table: Option<TableCellRegionStyle>,
     pub(super) band1_h: Option<TableCellRegionStyle>,
     pub(super) band2_h: Option<TableCellRegionStyle>,
+    pub(super) band1_v: Option<TableCellRegionStyle>,
+    pub(super) band2_v: Option<TableCellRegionStyle>,
     pub(super) first_row: Option<TableCellRegionStyle>,
     pub(super) last_row: Option<TableCellRegionStyle>,
     pub(super) first_col: Option<TableCellRegionStyle>,
@@ -45,23 +44,6 @@ pub(super) struct PptxTableStyleDef {
 
 /// Map from style ID (GUID string) to parsed table style definition.
 pub(super) type TableStyleMap = HashMap<String, PptxTableStyleDef>;
-
-/// Cell-border sides explicitly disabled by direct `<a:tcPr>` formatting.
-#[derive(Debug, Clone, Copy, Default)]
-pub(super) struct SuppressedCellBorders {
-    pub(super) left: bool,
-    pub(super) right: bool,
-    pub(super) top: bool,
-    pub(super) bottom: bool,
-}
-
-#[derive(Debug, Clone, Copy)]
-struct TableCellBoundary {
-    top: bool,
-    bottom: bool,
-    left: bool,
-    right: bool,
-}
 
 /// Attributes from `<a:tblPr>` that control which style regions are active.
 #[derive(Debug, Clone, Default)]
@@ -79,11 +61,8 @@ pub(super) struct PptxTableProps {
     /// PowerPoint still applies the table style's text and border properties,
     /// but does not let any region paint a background (#880).
     pub(super) no_fill_cells: Vec<Vec<bool>>,
-    /// Per-cell border sides explicitly set to `<a:noFill/>`.
-    ///
-    /// These direct declarations override the corresponding style-provided
-    /// side without suppressing unrelated sides on the same cell (#1372).
-    pub(super) suppressed_cell_borders: Vec<Vec<SuppressedCellBorders>>,
+    /// The lines each cell states for its own sides, indexed by row and column.
+    pub(super) cell_lines: Vec<Vec<CellLines>>,
 }
 
 // ── Parsing ─────────────────────────────────────────────────────────────
@@ -107,53 +86,23 @@ pub(super) fn parse_table_styles_xml(
                     current_style_id = get_attr_str(e, b"styleId");
                     current_def = PptxTableStyleDef::default();
                 }
-                b"wholeTbl" if current_style_id.is_some() => {
-                    current_def.whole_table = Some(parse_region_style(
-                        &mut reader,
-                        b"wholeTbl",
-                        theme,
-                        color_map,
-                    ));
-                }
-                b"band1H" if current_style_id.is_some() => {
-                    current_def.band1_h =
-                        Some(parse_region_style(&mut reader, b"band1H", theme, color_map));
-                }
-                b"band2H" if current_style_id.is_some() => {
-                    current_def.band2_h =
-                        Some(parse_region_style(&mut reader, b"band2H", theme, color_map));
-                }
-                b"firstRow" if current_style_id.is_some() => {
-                    current_def.first_row = Some(parse_region_style(
-                        &mut reader,
-                        b"firstRow",
-                        theme,
-                        color_map,
-                    ));
-                }
-                b"lastRow" if current_style_id.is_some() => {
-                    current_def.last_row = Some(parse_region_style(
-                        &mut reader,
-                        b"lastRow",
-                        theme,
-                        color_map,
-                    ));
-                }
-                b"firstCol" if current_style_id.is_some() => {
-                    current_def.first_col = Some(parse_region_style(
-                        &mut reader,
-                        b"firstCol",
-                        theme,
-                        color_map,
-                    ));
-                }
-                b"lastCol" if current_style_id.is_some() => {
-                    current_def.last_col = Some(parse_region_style(
-                        &mut reader,
-                        b"lastCol",
-                        theme,
-                        color_map,
-                    ));
+                region if current_style_id.is_some() => {
+                    let slot: &mut Option<TableCellRegionStyle> = match region {
+                        b"wholeTbl" => &mut current_def.whole_table,
+                        b"band1H" => &mut current_def.band1_h,
+                        b"band2H" => &mut current_def.band2_h,
+                        b"band1V" => &mut current_def.band1_v,
+                        b"band2V" => &mut current_def.band2_v,
+                        b"firstRow" => &mut current_def.first_row,
+                        b"lastRow" => &mut current_def.last_row,
+                        b"firstCol" => &mut current_def.first_col,
+                        b"lastCol" => &mut current_def.last_col,
+                        // TODO(corner cells `nwCell`, `neCell`, `swCell`, `seCell`):
+                        // three of 458 presentations checked put a table in a style
+                        // that declares them.
+                        _ => continue,
+                    };
+                    *slot = Some(parse_region_style(&mut reader, region, theme, color_map));
                 }
                 _ => {}
             },
@@ -219,7 +168,14 @@ fn parse_region_style(
                         *width = w / 12700.0;
                     }
                 }
-                // A built-in style states the region fill as a reference into
+                b"noFill" if current_border_side.is_some() => {
+                    erase_region_border(&mut style.borders, &mut current_border_side);
+                }
+                // Reference 0 is DrawingML's "no line".
+                b"lnRef" if get_attr_str(e, b"idx").as_deref() == Some("0") => {
+                    erase_region_border(&mut style.borders, &mut current_border_side);
+                }
+                // Some built-in styles state the region fill as a reference into
                 // the theme's `fillStyleLst`, with the child color supplying
                 // the entry's `phClr`. The child color is taken as the fill
                 // directly: the referenced entry is solid in the themes this
@@ -248,7 +204,7 @@ fn parse_region_style(
                     if let (Some((side, width)), Some(color)) =
                         (current_border_side.as_ref(), parsed.color)
                     {
-                        set_region_border(&mut style.borders, side, *width, color);
+                        set_region_border(&mut style.borders, side, solid_line(*width, color));
                     }
                 }
                 b"srgbClr" | b"schemeClr" | b"sysClr" if in_solid_fill || in_fill_ref => {
@@ -272,7 +228,7 @@ fn parse_region_style(
                     if let (Some((side, width)), Some(color)) =
                         (current_border_side.as_ref(), parsed.color)
                     {
-                        set_region_border(&mut style.borders, side, *width, color);
+                        set_region_border(&mut style.borders, side, solid_line(*width, color));
                     }
                 }
                 b"srgbClr" | b"schemeClr" | b"sysClr" if in_solid_fill || in_fill_ref => {
@@ -287,6 +243,13 @@ fn parse_region_style(
                 b"srgbClr" | b"schemeClr" | b"sysClr" if in_tc_tx_style => {
                     let parsed: ParsedColor = parse_color_from_empty(e, theme, color_map);
                     direct_text_color = parsed.color;
+                }
+                b"noFill" if current_border_side.is_some() => {
+                    erase_region_border(&mut style.borders, &mut current_border_side);
+                }
+                // Reference 0 is DrawingML's "no line".
+                b"lnRef" if get_attr_str(e, b"idx").as_deref() == Some("0") => {
+                    erase_region_border(&mut style.borders, &mut current_border_side);
                 }
                 // A self-closing `a:lnRef` still sets the side's width.
                 b"lnRef" => {
@@ -360,243 +323,141 @@ fn theme_line_width_pt(element: &BytesStart<'_>, theme: &ThemeData) -> Option<f6
     Some(emu as f64 / 12700.0)
 }
 
-/// Record a parsed tcBdr side into the region's borders.
-fn set_region_border(borders: &mut RegionBorders, side: &[u8], width: f64, color: Color) {
-    let border = Some(BorderSide {
+fn solid_line(width: f64, color: Color) -> Option<BorderSide> {
+    Some(BorderSide {
         width,
         color,
-        style: BorderLineStyle::Solid,
-        join: LineJoin::Round,
-        cap: LineCap::Flat,
-    });
+        ..unstyled_line()
+    })
+}
+
+/// Record what a `tcBdr` side states; `None` is a side without a line.
+fn set_region_border(borders: &mut RegionBorders, side: &[u8], line: Option<BorderSide>) {
+    let stated: StatedLine = Some(line);
     match side {
-        b"left" => borders.left = border,
-        b"right" => borders.right = border,
-        b"top" => borders.top = border,
-        b"bottom" => borders.bottom = border,
-        b"insideH" => borders.inside_h = border,
-        b"insideV" => borders.inside_v = border,
+        b"left" => borders.left = stated,
+        b"right" => borders.right = stated,
+        b"top" => borders.top = stated,
+        b"bottom" => borders.bottom = stated,
+        b"insideH" => borders.inside_h = stated,
+        b"insideV" => borders.inside_v = stated,
         _ => {}
+    }
+}
+
+/// Record that the side being read has no line; a colour that follows is not its line's.
+fn erase_region_border(borders: &mut RegionBorders, side: &mut Option<(Vec<u8>, f64)>) {
+    if let Some((side, _)) = side.take() {
+        set_region_border(borders, &side, None);
     }
 }
 
 // ── Style application ───────────────────────────────────────────────────
 
-/// Apply table style colors/formatting to cells that don't have explicit overrides.
-///
-/// Priority (highest wins): cell-level explicit → firstRow/lastRow/firstCol/lastCol → band → wholeTbl
-///
-/// The regions compose property by property rather than one replacing another:
-/// `wholeTbl` is always the base layer, and the region covering the cell
-/// overrides only the properties it actually states. A `firstRow` naming just a
-/// fill therefore still takes `wholeTbl`'s text colour, and a `band2H` naming
-/// nothing at all still takes `wholeTbl`'s fill (issue #941).
-pub(super) fn apply_table_style(table: &mut Table, props: &PptxTableProps, styles: &TableStyleMap) {
-    let style_id: &str = match props.style_id.as_deref() {
-        Some(id) => id,
-        None => return,
-    };
-    let style_def: &PptxTableStyleDef = match styles.get(style_id) {
-        Some(def) => def,
-        None => return,
-    };
+/// The regions of a style that a table uses, in the order they paint: the later one wins
+/// wherever two state the same property. Measured in PowerPoint for lines, fills and
+/// text alike (issue #2974).
+fn region_areas<'a>(
+    def: &'a PptxTableStyleDef,
+    props: &PptxTableProps,
+    rows: usize,
+    columns: usize,
+) -> Vec<RegionArea<'a>> {
+    let has_last_row: bool = props.last_row && rows > usize::from(props.first_row);
+    let has_last_column: bool = props.last_col && columns > 0;
+    // Special rows and columns are not counted in the bands.
+    let band_rows = usize::from(props.first_row)..rows - usize::from(has_last_row);
+    let band_columns = usize::from(props.first_col)..columns - usize::from(has_last_column);
 
-    let total_rows: usize = table.rows.len();
-    let total_cols: usize = table.column_widths.len();
-    let header_rows: usize = if props.first_row { 1 } else { 0 };
-    let footer_rows: usize = if props.last_row { 1 } else { 0 };
+    let mut areas: Vec<RegionArea<'a>> = Vec::new();
+    let mut add = |style: &'a Option<TableCellRegionStyle>,
+                   rows: std::ops::Range<usize>,
+                   columns: std::ops::Range<usize>| {
+        if let Some(style) = style {
+            areas.push(RegionArea {
+                style,
+                rows,
+                columns,
+            });
+        }
+    };
+    add(&def.whole_table, 0..rows, 0..columns);
+    if props.band_row {
+        for (offset, band) in [&def.band1_h, &def.band2_h].into_iter().enumerate() {
+            for row in band_rows.clone().skip(offset).step_by(2) {
+                add(band, row..row + 1, 0..columns);
+            }
+        }
+    }
+    if props.band_col {
+        for (offset, band) in [&def.band1_v, &def.band2_v].into_iter().enumerate() {
+            for column in band_columns.clone().skip(offset).step_by(2) {
+                add(band, 0..rows, column..column + 1);
+            }
+        }
+    }
+    if has_last_column {
+        add(&def.last_col, 0..rows, columns - 1..columns);
+    }
+    if props.first_col && columns > 0 {
+        add(&def.first_col, 0..rows, 0..1);
+    }
+    if has_last_row {
+        add(&def.last_row, rows - 1..rows, 0..columns);
+    }
+    if props.first_row && rows > 0 {
+        add(&def.first_row, 0..1, 0..columns);
+    }
+    areas
+}
+
+/// Give the cells of `table` what its style states and they do not state themselves, and
+/// the lines on their sides.
+pub(super) fn apply_table_style(table: &mut Table, props: &PptxTableProps, styles: &TableStyleMap) {
+    let style: Option<&PptxTableStyleDef> =
+        styles.get(props.style_id.as_deref().unwrap_or(UNSTYLED_TABLE_STYLE_ID));
+    // Its text colour is that of every table whose style states none.
+    let unstyled: Option<&TableCellRegionStyle> = styles
+        .get(UNSTYLED_TABLE_STYLE_ID)
+        .and_then(|style| style.whole_table.as_ref());
+    let areas: Vec<RegionArea<'_>> = style.map_or_else(Vec::new, |style| {
+        region_areas(style, props, table.rows.len(), grid_column_count(table))
+    });
 
     for (row_idx, row) in table.rows.iter_mut().enumerate() {
-        let is_first_row: bool = props.first_row && row_idx < header_rows;
-        let is_last_row: bool =
-            props.last_row && total_rows > header_rows && row_idx == total_rows - 1;
-
-        // Data row index for banding (excludes first/last special rows)
-        let data_row_idx: Option<usize> = if !is_first_row && !is_last_row {
-            Some(row_idx.saturating_sub(header_rows))
-        } else {
-            None
-        };
-
         for (col_idx, cell) in row.cells.iter_mut().enumerate() {
-            let is_first_col: bool = props.first_col && col_idx == 0;
-            let is_last_col: bool = props.last_col && total_cols > 0 && col_idx == total_cols - 1;
-
-            // The region that covers this cell more specifically than
-            // wholeTbl does, if any (highest priority first). Kept as its own
-            // binding because borders resolve differently from the fill and
-            // text below: a specific region states the cell's own edges, while
-            // wholeTbl states a grid whose interior comes from insideH/insideV,
-            // so `apply_style_borders` needs the two apart.
-            let specific_region: Option<&TableCellRegionStyle> = if is_first_row {
-                style_def.first_row.as_ref()
-            } else if is_last_row {
-                style_def.last_row.as_ref()
-            } else if is_first_col {
-                style_def.first_col.as_ref()
-            } else if is_last_col {
-                style_def.last_col.as_ref()
-            } else if props.band_row
-                && let Some(data_idx) = data_row_idx
-            {
-                if data_idx % 2 == 0 {
-                    style_def.band1_h.as_ref()
-                } else {
-                    style_def.band2_h.as_ref()
-                }
-            } else {
-                None
-            };
-            // The regions compose rather than replace one another: `wholeTbl`
-            // covers every cell and a more specific region overrides only the
-            // properties it actually states. Picking one of the two instead let
-            // a region that is *defined but states nothing* swallow the
-            // fallback — every stock "Medium Style 2" writes its off-band as
-            // `<a:band2H><a:tcStyle><a:tcBdr/></a:tcStyle></a:band2H>`, so
-            // those rows came out transparent between two banded ones
-            // (issue #941). `apply_region_to_cell` only fills what is still
-            // unset, so applying the specific region first and `wholeTbl`
-            // second gives the specific one priority.
             let suppress_fill = props
                 .no_fill_cells
                 .get(row_idx)
                 .and_then(|row| row.get(col_idx))
                 .copied()
                 .unwrap_or(false);
-            let suppressed_borders = props
-                .suppressed_cell_borders
-                .get(row_idx)
-                .and_then(|row| row.get(col_idx))
-                .copied()
-                .unwrap_or_default();
-            if let Some(region) = specific_region {
-                apply_region_to_cell(cell, region, suppress_fill);
+            // The regions compose property by property: only what is still unset is
+            // filled, so the last region to paint goes first (issue #941).
+            for area in areas.iter().rev() {
+                if area.rows.contains(&row_idx) && area.columns.contains(&col_idx) {
+                    apply_region_to_cell(cell, area.style, suppress_fill);
+                }
             }
-            if let Some(whole) = style_def.whole_table.as_ref() {
-                apply_region_to_cell(cell, whole, suppress_fill);
+            if let Some(unstyled) = unstyled {
+                apply_region_to_cell(cell, unstyled, suppress_fill);
             }
-
-            apply_style_borders(
-                cell,
-                style_def,
-                specific_region,
-                TableCellBoundary {
-                    top: row_idx == 0,
-                    bottom: row_idx + 1 == total_rows,
-                    left: col_idx == 0,
-                    right: total_cols > 0 && col_idx + 1 == total_cols,
-                },
-                suppressed_borders,
-            );
         }
     }
 
-    // Suppress footer_rows warning
-    let _ = footer_rows;
-}
-
-/// Resolve the borders a cell gets from the style.
-///
-/// `wholeTbl` lays down the grid — outer sides on boundary cells, insideH/V on
-/// interior edges — and then the region covering this cell, if there is one,
-/// overrides every side it names, on whichever edge that cell sits. A band
-/// naming top and bottom therefore rules between rows even where the grid's
-/// insideH is off, which is how the stock "Light Style 2" family draws its row
-/// separators (issue #764).
-fn apply_style_borders(
-    cell: &mut TableCell,
-    style_def: &PptxTableStyleDef,
-    specific_region: Option<&TableCellRegionStyle>,
-    boundary: TableCellBoundary,
-    suppressed: SuppressedCellBorders,
-) {
-    // Explicit tcBorders on the cell win over the style grid.
-    if cell.border.is_some() {
-        return;
-    }
-
-    let mut top: Option<BorderSide> = None;
-    let mut bottom: Option<BorderSide> = None;
-    let mut left: Option<BorderSide> = None;
-    let mut right: Option<BorderSide> = None;
-
-    if let Some(whole) = style_def.whole_table.as_ref() {
-        let grid = &whole.borders;
-        top = if boundary.top {
-            grid.top.clone()
-        } else {
-            grid.inside_h.clone()
-        };
-        bottom = if boundary.bottom {
-            grid.bottom.clone()
-        } else {
-            grid.inside_h.clone()
-        };
-        left = if boundary.left {
-            grid.left.clone()
-        } else {
-            grid.inside_v.clone()
-        };
-        right = if boundary.right {
-            grid.right.clone()
-        } else {
-            grid.inside_v.clone()
-        };
-    }
-
-    // A region that covers this cell states the cell's own edges, and it is
-    // more specific than the wholeTbl grid, so it wins on every side it names.
-    // This is the only thing that draws a rule between banded rows when the
-    // style switches insideH off, which the stock "Light Style 2" family does
-    // (issue #764). Sides the region leaves out keep the grid's value, so a
-    // band naming only top and bottom does not touch the vertical edges.
-    if let Some(region) = specific_region {
-        let region_borders = &region.borders;
-        if region_borders.top.is_some() {
-            top = region_borders.top.clone();
-        }
-        if region_borders.bottom.is_some() {
-            bottom = region_borders.bottom.clone();
-        }
-        if region_borders.left.is_some() {
-            left = region_borders.left.clone();
-        }
-        if region_borders.right.is_some() {
-            right = region_borders.right.clone();
-        }
-    }
-
-    if suppressed.top {
-        top = None;
-    }
-    if suppressed.bottom {
-        bottom = None;
-    }
-    if suppressed.left {
-        left = None;
-    }
-    if suppressed.right {
-        right = None;
-    }
-
-    if top.is_some() || bottom.is_some() || left.is_some() || right.is_some() {
-        cell.border = Some(CellBorder {
-            top,
-            bottom,
-            left,
-            right,
-        });
-    }
+    // TODO(built-in styles that the file does not define): PowerPoint knows many more
+    // than `add_builtin_table_styles`. A black grid would be wrong for them, and nothing
+    // tells them apart from an ID that PowerPoint does not know either, which gets one.
+    let base: Option<BorderSide> = style.is_some().then(unstyled_line);
+    apply_table_lines(table, &areas, &props.cell_lines, base);
 }
 
 /// Apply a region style to a cell, respecting explicit cell-level overrides.
 ///
 /// Every property is written only where the cell still has none, which carries
 /// two precedences at once: the cell's own formatting beats the style, and
-/// whichever region is applied *first* beats the ones applied after it. Its
-/// caller relies on the second to give a specific region priority over
-/// `wholeTbl` while still letting `wholeTbl` fill the gaps, so the call order
-/// there is load-bearing (issue #941).
+/// whichever region is applied *first* beats the ones applied after it, so the
+/// call order of its caller is load-bearing (issue #941).
 fn apply_region_to_cell(cell: &mut TableCell, region: &TableCellRegionStyle, suppress_fill: bool) {
     if !suppress_fill && cell.background.is_none() {
         cell.background = region.fill;
@@ -630,17 +491,18 @@ fn apply_region_to_cell(cell: &mut TableCell, region: &TableCellRegionStyle, sup
 
 // ── Built-in table styles ───────────────────────────────────────────────
 
-/// PowerPoint's built-in table styles are referenced by GUID but carry no
-/// definition in `ppt/tableStyles.xml`. Generate the ones we support from
-/// theme colors, mirroring LibreOffice's oox predefined-table-styles
-/// construction. Styles already defined in the file win.
+/// The style of a table that names none. No `styleId` is empty.
+const UNSTYLED_TABLE_STYLE_ID: &str = "";
+
+/// PowerPoint's built-in table styles are referenced by GUID and need no definition in
+/// `ppt/tableStyles.xml`. Add those we know, unless the file defines them.
 pub(super) fn add_builtin_table_styles(
     styles: &mut TableStyleMap,
     theme: &ThemeData,
     color_map: &ColorMapData,
 ) {
-    // Medium Style 2 family: (styleId GUID, accent scheme color).
-    const MEDIUM_STYLE_2_IDS: [(&str, &str); 7] = [
+    // "Medium Style 2" and its accents.
+    const MEDIUM_STYLE_2: [(&str, &str); 7] = [
         ("{073A0DAA-6AF3-43AB-8588-CEC1D06C72B9}", "dk1"),
         ("{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}", "accent1"),
         ("{21E4AEA4-8DFA-4A89-87EB-49C32662AFE0}", "accent2"),
@@ -649,95 +511,100 @@ pub(super) fn add_builtin_table_styles(
         ("{7DF18680-E054-41AD-8BC1-D1AEF772440D}", "accent5"),
         ("{93296810-A885-4BE3-A3E7-6D5BEEA58F35}", "accent6"),
     ];
+    let mut definitions: Vec<(&str, String)> = MEDIUM_STYLE_2
+        .into_iter()
+        .map(|(id, accent)| (id, medium_style_2_xml(accent)))
+        .collect();
+    // "No Style, Table Grid" draws in the text colour, a table without a style in black.
+    definitions.push((
+        "{5940675A-B579-460E-94D1-54222C63F5DA}",
+        region_xml(
+            "wholeTbl",
+            "tx1",
+            "",
+            &grid_xml(&line_xml("tx1", 12_700)),
+            "",
+        ),
+    ));
+    definitions.push((
+        "{2D5ABB26-0587-4C30-8999-92F81FD0307C}",
+        region_xml(
+            "wholeTbl",
+            "tx1",
+            "",
+            &grid_xml("<a:ln><a:noFill/></a:ln>"),
+            "",
+        ),
+    ));
+    definitions.push((
+        UNSTYLED_TABLE_STYLE_ID,
+        region_xml("wholeTbl", "tx1", "", "", ""),
+    ));
 
-    let Some(lt1) = resolve_scheme_color(theme, color_map, "lt1") else {
-        return;
-    };
-    let Some(dk1) = resolve_scheme_color(theme, color_map, "dk1") else {
-        return;
-    };
-
-    for (style_id, accent_name) in MEDIUM_STYLE_2_IDS {
-        if styles.contains_key(style_id) {
-            continue;
-        }
-        let Some(accent) = resolve_scheme_color(theme, color_map, accent_name) else {
-            continue;
-        };
-        styles.insert(style_id.to_string(), medium_style_2_def(accent, lt1, dk1));
-    }
+    let missing: String = definitions
+        .iter()
+        .filter(|(id, _)| !styles.contains_key(*id))
+        .map(|(id, regions)| format!(r#"<a:tblStyle styleId="{id}">{regions}</a:tblStyle>"#))
+        .collect();
+    styles.extend(parse_table_styles_xml(
+        &format!("<a:tblStyleLst>{missing}</a:tblStyleLst>"),
+        theme,
+        color_map,
+    ));
 }
 
-/// Encoded-sRGB blend for the built-in Medium Style 2 approximation.
-fn tint_color(color: Color, factor: f64) -> Color {
-    let tint = |channel: u8| -> u8 {
-        (255.0 - (255.0 - channel as f64) * factor)
-            .round()
-            .clamp(0.0, 255.0) as u8
+/// The family as PowerPoint writes it into `ppt/tableStyles.xml`, without the font
+/// references and the empty `band2H` and `band2V`.
+fn medium_style_2_xml(accent: &str) -> String {
+    let line = |side: &str, width: u32| format!("<a:{side}>{}</a:{side}>", line_xml("lt1", width));
+    let fill = |color: &str| format!("<a:fill><a:solidFill>{color}</a:solidFill></a:fill>");
+    let accent_fill: String = fill(&format!(r#"<a:schemeClr val="{accent}"/>"#));
+    let tint = |value: u32| {
+        fill(&format!(
+            r#"<a:schemeClr val="{accent}"><a:tint val="{value}"/></a:schemeClr>"#
+        ))
     };
-    Color::new(tint(color.r), tint(color.g), tint(color.b))
+    let special =
+        |name: &str, borders: &str| region_xml(name, "lt1", r#" b="on""#, borders, &accent_fill);
+    [
+        region_xml(
+            "wholeTbl",
+            "dk1",
+            "",
+            &grid_xml(&line_xml("lt1", 12_700)),
+            &tint(20_000),
+        ),
+        format!(
+            "<a:band1H><a:tcStyle>{}</a:tcStyle></a:band1H>",
+            tint(40_000)
+        ),
+        format!(
+            "<a:band1V><a:tcStyle>{}</a:tcStyle></a:band1V>",
+            tint(40_000)
+        ),
+        special("lastCol", ""),
+        special("firstCol", ""),
+        special("lastRow", &line("top", 38_100)),
+        special("firstRow", &line("bottom", 38_100)),
+    ]
+    .concat()
 }
 
-fn solid_border(color: Color) -> Option<BorderSide> {
-    Some(BorderSide {
-        width: 1.0,
-        color,
-        style: BorderLineStyle::Solid,
-        join: LineJoin::Round,
-        cap: LineCap::Flat,
-    })
+fn region_xml(name: &str, text_color: &str, bold: &str, borders: &str, fill: &str) -> String {
+    format!(
+        r#"<a:{name}><a:tcTxStyle{bold}><a:schemeClr val="{text_color}"/></a:tcTxStyle><a:tcStyle><a:tcBdr>{borders}</a:tcBdr>{fill}</a:tcStyle></a:{name}>"#
+    )
 }
 
-/// Medium Style 2: solid accent header/footer/edge columns with lt1 text,
-/// accent-tinted body (10%) and bands (20%), lt1 grid borders. Tint factors
-/// were measured from PowerPoint's own PDF output (203/231 grays for the
-/// dk1-based style) — LibreOffice's 20%/40% approximation renders too dark.
-fn medium_style_2_def(accent: Color, lt1: Color, dk1: Color) -> PptxTableStyleDef {
-    let solid_region = |fill: Color| TableCellRegionStyle {
-        fill: Some(fill),
-        fill_alpha: None,
-        text_font_family: None,
-        text_color: Some(lt1),
-        text_bold: None,
-        borders: RegionBorders::default(),
-    };
+fn line_xml(color: &str, width_emu: u32) -> String {
+    format!(
+        r#"<a:ln w="{width_emu}"><a:solidFill><a:schemeClr val="{color}"/></a:solidFill></a:ln>"#
+    )
+}
 
-    PptxTableStyleDef {
-        whole_table: Some(TableCellRegionStyle {
-            fill: Some(tint_color(accent, 0.1)),
-            fill_alpha: None,
-            text_font_family: None,
-            text_color: Some(dk1),
-            text_bold: None,
-            borders: RegionBorders {
-                left: solid_border(lt1),
-                right: solid_border(lt1),
-                top: solid_border(lt1),
-                bottom: solid_border(lt1),
-                inside_h: solid_border(lt1),
-                inside_v: solid_border(lt1),
-            },
-        }),
-        band1_h: Some(TableCellRegionStyle {
-            fill: Some(tint_color(accent, 0.2)),
-            ..TableCellRegionStyle::default()
-        }),
-        band2_h: None,
-        first_row: Some(TableCellRegionStyle {
-            borders: RegionBorders {
-                bottom: solid_border(lt1),
-                ..RegionBorders::default()
-            },
-            ..solid_region(accent)
-        }),
-        last_row: Some(TableCellRegionStyle {
-            borders: RegionBorders {
-                top: solid_border(lt1),
-                ..RegionBorders::default()
-            },
-            ..solid_region(accent)
-        }),
-        first_col: Some(solid_region(accent)),
-        last_col: Some(solid_region(accent)),
-    }
+/// The same line on all sides of a table and between its cells.
+fn grid_xml(line: &str) -> String {
+    ["left", "right", "top", "bottom", "insideH", "insideV"]
+        .map(|side| format!("<a:{side}>{line}</a:{side}>"))
+        .concat()
 }

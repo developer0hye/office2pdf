@@ -11,14 +11,13 @@ use zip::ZipArchive;
 use crate::config::ConvertOptions;
 use crate::error::{ConvertError, ConvertWarning};
 use crate::ir::{
-    Alignment, ArrowHead, BaselineShiftEm, Block, BorderLineStyle, BorderSide, CellBorder,
-    CellVerticalAlign, Chart, Color, Document, FixedElement, FixedElementKind, FixedPage,
-    GradientFill, ImageClipShape, ImageCrop, ImageData, ImageFormat, Insets, LineCap, LineJoin,
-    LineSpacing, List, ListItem, ListKind, ListLevelStyle, NumberingPattern, Page, PageSize,
-    PairKerning, Paragraph, ParagraphStyle, PatternFill, PatternPreset, Run, Shadow, Shape,
-    ShapeKind, SmartArt, SmartArtNode, StyleSheet, TabAlignment, TabLeader, TabStop, Table,
-    TableBorderPaintModel, TableCell, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
-    TextStyle, TopBevel,
+    Alignment, ArrowHead, BaselineShiftEm, Block, BorderLineStyle, BorderSide, CellVerticalAlign,
+    Chart, Color, Document, FixedElement, FixedElementKind, FixedPage, GradientFill,
+    ImageClipShape, ImageCrop, ImageData, ImageFormat, Insets, LineCap, LineJoin, LineSpacing,
+    List, ListItem, ListKind, ListLevelStyle, NumberingPattern, Page, PageSize, PairKerning,
+    Paragraph, ParagraphStyle, PatternFill, PatternPreset, Run, Shadow, Shape, ShapeKind, SmartArt,
+    SmartArtNode, StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
+    TableCell, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextStyle, TopBevel,
 };
 use crate::parser::Parser;
 use crate::parser::smartart;
@@ -78,6 +77,8 @@ mod placeholders;
 mod shapes;
 #[path = "pptx_slides.rs"]
 mod slides;
+#[path = "pptx_table_lines.rs"]
+mod table_lines;
 #[path = "pptx_table_styles.rs"]
 mod table_styles;
 #[path = "pptx_tables.rs"]

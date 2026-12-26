@@ -1,3 +1,4 @@
+use super::table_lines::{CellLines, StatedLine};
 use super::*;
 
 // ── Border direction tracking ───────────────────────────────────────
@@ -49,8 +50,8 @@ struct PptxTableParser<'a> {
     cell_background_alpha: Option<f64>,
     cell_fill_suppressed: bool,
     row_no_fill_cells: Vec<bool>,
-    cell_suppressed_borders: table_styles::SuppressedCellBorders,
-    row_suppressed_cell_borders: Vec<table_styles::SuppressedCellBorders>,
+    cell_lines: CellLines,
+    row_cell_lines: Vec<CellLines>,
     cell_vertical_align: Option<CellVerticalAlign>,
     cell_padding: Option<Insets>,
 
@@ -96,10 +97,6 @@ struct PptxTableParser<'a> {
 
     // ── Cell property / border state ────────────────────────────────
     is_in_table_cell_properties: bool,
-    border_left: Option<BorderSide>,
-    border_right: Option<BorderSide>,
-    border_top: Option<BorderSide>,
-    border_bottom: Option<BorderSide>,
     is_in_border_line: bool,
     border_line_width_emu: i64,
     border_line_color: Option<Color>,
@@ -143,8 +140,8 @@ impl<'a> PptxTableParser<'a> {
             cell_background_alpha: None,
             cell_fill_suppressed: false,
             row_no_fill_cells: Vec::new(),
-            cell_suppressed_borders: table_styles::SuppressedCellBorders::default(),
-            row_suppressed_cell_borders: Vec::new(),
+            cell_lines: CellLines::default(),
+            row_cell_lines: Vec::new(),
             cell_vertical_align: None,
             cell_padding: None,
 
@@ -176,10 +173,6 @@ impl<'a> PptxTableParser<'a> {
             solid_fill_context: SolidFillCtx::None,
 
             is_in_table_cell_properties: false,
-            border_left: None,
-            border_right: None,
-            border_top: None,
-            border_bottom: None,
             is_in_border_line: false,
             border_line_width_emu: 0,
             border_line_color: None,
@@ -527,22 +520,13 @@ impl<'a> PptxTableParser<'a> {
         self.cell_background = None;
         self.cell_background_alpha = None;
         self.cell_fill_suppressed = false;
-        self.cell_suppressed_borders = table_styles::SuppressedCellBorders::default();
+        self.cell_lines = CellLines::default();
         self.cell_vertical_align = None;
         self.cell_padding = None;
         self.is_in_table_cell_properties = false;
-        self.border_left = None;
-        self.border_right = None;
-        self.border_top = None;
-        self.border_bottom = None;
     }
 
     fn finish_cell(&mut self) {
-        let has_border: bool = self.border_left.is_some()
-            || self.border_right.is_some()
-            || self.border_top.is_some()
-            || self.border_bottom.is_some();
-
         let (col_span, row_span): (u32, u32) = if self.is_horizontal_merge {
             (0, 1)
         } else if self.is_vertical_merge {
@@ -555,16 +539,7 @@ impl<'a> PptxTableParser<'a> {
             content: group_pptx_text_blocks(std::mem::take(&mut self.cell_text_entries)),
             col_span,
             row_span,
-            border: if has_border {
-                Some(CellBorder {
-                    left: self.border_left.take(),
-                    right: self.border_right.take(),
-                    top: self.border_top.take(),
-                    bottom: self.border_bottom.take(),
-                })
-            } else {
-                None
-            },
+            border: None,
             background: self.cell_background.take(),
             background_alpha: self.cell_background_alpha.take(),
             data_bar: None,
@@ -581,8 +556,8 @@ impl<'a> PptxTableParser<'a> {
             wraps_text: false,
         });
         self.row_no_fill_cells.push(self.cell_fill_suppressed);
-        self.row_suppressed_cell_borders
-            .push(self.cell_suppressed_borders);
+        self.row_cell_lines
+            .push(std::mem::take(&mut self.cell_lines));
         self.is_in_cell = false;
         self.is_in_table_cell_properties = false;
     }
@@ -609,8 +584,8 @@ impl<'a> PptxTableParser<'a> {
             .no_fill_cells
             .push(std::mem::take(&mut self.row_no_fill_cells));
         self.table_props
-            .suppressed_cell_borders
-            .push(std::mem::take(&mut self.row_suppressed_cell_borders));
+            .cell_lines
+            .push(std::mem::take(&mut self.row_cell_lines));
         self.is_in_row = false;
     }
 
@@ -898,13 +873,7 @@ impl<'a> PptxTableParser<'a> {
                 join: LineJoin::Round,
                 cap: LineCap::Flat,
             };
-            match self.current_border_dir {
-                BorderDir::Left => self.border_left = Some(side),
-                BorderDir::Right => self.border_right = Some(side),
-                BorderDir::Top => self.border_top = Some(side),
-                BorderDir::Bottom => self.border_bottom = Some(side),
-                BorderDir::None => {}
-            }
+            self.state_current_border(Some(side));
         }
         self.is_in_border_line = false;
         self.current_border_dir = BorderDir::None;
@@ -912,11 +881,16 @@ impl<'a> PptxTableParser<'a> {
 
     fn suppress_current_border(&mut self) {
         self.border_line_color = None;
+        self.state_current_border(None);
+    }
+
+    fn state_current_border(&mut self, line: Option<BorderSide>) {
+        let stated: StatedLine = Some(line);
         match self.current_border_dir {
-            BorderDir::Left => self.cell_suppressed_borders.left = true,
-            BorderDir::Right => self.cell_suppressed_borders.right = true,
-            BorderDir::Top => self.cell_suppressed_borders.top = true,
-            BorderDir::Bottom => self.cell_suppressed_borders.bottom = true,
+            BorderDir::Left => self.cell_lines.left = stated,
+            BorderDir::Right => self.cell_lines.right = stated,
+            BorderDir::Top => self.cell_lines.top = stated,
+            BorderDir::Bottom => self.cell_lines.bottom = stated,
             BorderDir::None => {}
         }
     }
