@@ -146,8 +146,8 @@ struct GenCtx {
     /// The continuous `<w:titlePg/>` sections that share the page setup the
     /// current section writes ([`title_page_run_members`]).
     flow_run_title_page_members: Vec<TitlePageRunMember>,
-    /// Layers containing the previous section's borders must be reset explicitly.
-    flow_border_layers: [bool; 2],
+    /// What the last page setup draws beside the body ([`write_cleared_page_parts`]).
+    page_parts_in_force: PageParts,
     has_flow_line_numbering: bool,
     in_flow_body: bool,
     /// The section body is written straight into the page flow, with no
@@ -367,7 +367,7 @@ impl GenCtx {
             sets_equations: false,
             flow_section_index: 0,
             flow_run_title_page_members: Vec::new(),
-            flow_border_layers: [false; 2],
+            page_parts_in_force: PageParts::default(),
             has_flow_line_numbering: false,
             in_flow_body: false,
             flow_body_is_breakable: false,
@@ -854,7 +854,7 @@ fn generate_page_sequence(
             {
                 let size: PageSize = resolve_page_size(&flow.size, options);
                 page_numbers::write_break_to_parity(out, &size, wanted, ctx.number_phase);
-                ctx.flow_border_layers = [false; 2];
+                ctx.page_parts_in_force = PageParts::default();
             }
         }
         match page {
@@ -3167,10 +3167,10 @@ fn write_overflowing_inset_seat(
     }
 }
 
-fn write_page_setup(out: &mut String, size: &PageSize, margins: &Margins) {
-    let _ = writeln!(
+fn write_page_setup(out: &mut String, size: &PageSize, margins: &Margins, ctx: &mut GenCtx) {
+    let _ = write!(
         out,
-        "#set page(width: {}pt, height: {}pt, margin: (top: {}pt, bottom: {}pt, left: {}pt, right: {}pt))",
+        "#set page(width: {}pt, height: {}pt, margin: (top: {}pt, bottom: {}pt, left: {}pt, right: {}pt)",
         format_f64(size.width),
         format_f64(size.height),
         format_f64(margins.top),
@@ -3178,6 +3178,35 @@ fn write_page_setup(out: &mut String, size: &PageSize, margins: &Margins) {
         format_f64(margins.left),
         format_f64(margins.right),
     );
+    write_cleared_page_parts(out, PageParts::default(), ctx);
+    out.push_str(")\n");
+}
+
+/// The arguments of `#set page(…)` that draw something beside the body.
+#[derive(Clone, Copy, Default)]
+struct PageParts {
+    header: bool,
+    footer: bool,
+    background: bool,
+    foreground: bool,
+}
+
+/// Write `none` for each argument that the page setup before this one drew and
+/// this one, with its own `parts`, does not. A set rule stays in force until the
+/// next one names the same argument, so the pages would go on showing the
+/// header of the section or sheet before (issue #2919).
+fn write_cleared_page_parts(out: &mut String, parts: PageParts, ctx: &mut GenCtx) {
+    let before: PageParts = std::mem::replace(&mut ctx.page_parts_in_force, parts);
+    for (name, was_drawn, is_drawn) in [
+        ("header", before.header, parts.header),
+        ("footer", before.footer, parts.footer),
+        ("background", before.background, parts.background),
+        ("foreground", before.foreground, parts.foreground),
+    ] {
+        if was_drawn && !is_drawn {
+            let _ = write!(out, ", {name}: none");
+        }
+    }
 }
 
 /// Write the full page setup for a FlowPage, including optional header/footer.
@@ -4549,15 +4578,9 @@ fn write_flow_page_setup(
         && page.page_borders.is_none()
         && members.is_empty()
     {
-        write_page_setup(out, size, &page.margins);
+        write_page_setup(out, size, &page.margins, ctx);
         ctx.active_body_top_pt = Some(page.margins.top);
         ctx.active_body_bottom_pt = Some(size.height - page.margins.bottom);
-        for (index, layer) in ["background", "foreground"].iter().enumerate() {
-            if ctx.flow_border_layers[index] {
-                let _ = writeln!(out, "#set page({layer}: none)");
-            }
-        }
-        ctx.flow_border_layers = [false; 2];
         return Ok(0.0);
     }
 
@@ -4588,6 +4611,7 @@ fn write_flow_page_setup(
         format_f64(page.margins.left),
         format_f64(page.margins.right),
     );
+    let mut parts = PageParts::default();
 
     // A section with `<w:titlePg/>` draws a different story on its first page,
     // so the header value becomes a choice made per page rather than one block
@@ -4623,6 +4647,7 @@ fn write_flow_page_setup(
         )
     }));
     if default_header.is_some() || chosen_headers.iter().any(|(_, story)| story.is_some()) {
+        parts.header = true;
         let default_value = default_header
             .map(|header| flow_header_value(header, page, size, top_margin_pt, ctx))
             .unwrap_or_default();
@@ -4678,6 +4703,7 @@ fn write_flow_page_setup(
         )
     }));
     if default_footer.is_some() || chosen_footers.iter().any(|(_, story)| story.is_some()) {
+        parts.footer = true;
         let default_value = default_footer
             .map(|footer| flow_footer_value(footer, page, bottom_margin_pt, ctx))
             .unwrap_or_default();
@@ -4715,10 +4741,7 @@ fn write_flow_page_setup(
     // Word paints a header or footer story, `behindDoc="0"` drawings included,
     // before the body, so all of it belongs to the background: over the body, a
     // filled box would hide the text it crosses (issues #961 and #2691).
-    for (layer_index, (layer, behind_text)) in [("background", true), ("foreground", false)]
-        .into_iter()
-        .enumerate()
-    {
+    for (layer, behind_text) in [("background", true), ("foreground", false)] {
         let mut default_markup = String::new();
         let mut chosen_layers: Vec<(String, String)> = Vec::new();
         if behind_text {
@@ -4784,13 +4807,13 @@ fn write_flow_page_setup(
                 markup.push_str(&border_markup);
             }
         }
-        let had_border: bool = ctx.flow_border_layers[layer_index];
-        ctx.flow_border_layers[layer_index] = !border_markup.is_empty();
         if default_markup.is_empty() && chosen_layers.iter().all(|(_, markup)| markup.is_empty()) {
-            if had_border {
-                let _ = write!(out, ", {layer}: none");
-            }
             continue;
+        }
+        if behind_text {
+            parts.background = true;
+        } else {
+            parts.foreground = true;
         }
         if chosen_layers.is_empty() {
             let _ = write!(out, ", {layer}: [{default_markup}]");
@@ -4803,6 +4826,7 @@ fn write_flow_page_setup(
         }
     }
 
+    write_cleared_page_parts(out, parts, ctx);
     out.push_str(")\n");
     Ok(first_page_reserve_pt)
 }
@@ -6046,7 +6070,7 @@ fn write_table_page_setup(
         && drawing_foreground.is_none()
         && !marks_marginals
     {
-        write_page_setup(out, size, &page.margins);
+        write_page_setup(out, size, &page.margins, ctx);
         return;
     }
     let shift = page.paper_map.map(|PaperMap { paper, scale }| {
@@ -6224,6 +6248,14 @@ fn write_table_page_setup(
         (None, false) => {}
     }
 
+    // The background is for the paper mapping, which clears its own.
+    let parts = PageParts {
+        header: page.header.is_some(),
+        footer: page.footer.is_some(),
+        background: false,
+        foreground: drawing_foreground.is_some() || marks_marginals,
+    };
+    write_cleared_page_parts(out, parts, ctx);
     out.push_str(")\n");
 }
 

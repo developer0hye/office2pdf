@@ -1,5 +1,5 @@
 //! Which header and footer a page shows, the `default`, `even` or `first` one
-//! of its section or of the sections before it (issues #2914 and #2915), and
+//! of its section or of the sections before it (issues #2914, #2915 and #2919), and
 //! which page a section starts on, with its number and the empty pages before
 //! it (issue #2916). All compared page by page with Word for Mac 16.118.1.
 
@@ -11,7 +11,7 @@ use super::*;
 struct Section {
     /// Its own stories: `H` or `F` for a header or a footer, then `d`, `e` or
     /// `f` for its type. Each prints the letter of its section, this name and
-    /// the page number.
+    /// the page number. One that starts with `h` or `f` is an empty paragraph.
     stories: &'static [&'static str],
     /// The attributes of its `w:pgNumType`.
     numbering: &'static str,
@@ -51,7 +51,7 @@ const fn title_section(stories: &'static [&'static str], page_count: usize) -> S
 const FACE: &str = r#"<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr>"#;
 
 fn story_kind(name: &str) -> &'static str {
-    if name.starts_with('H') {
+    if name.starts_with(['H', 'h']) {
         "header"
     } else {
         "footer"
@@ -78,6 +78,7 @@ fn document(sections: &[Section], has_even_pages: bool, story_lines: fn(&str) ->
                 "e" => "even",
                 _ => "first",
             };
+            let is_empty: bool = name.starts_with(['h', 'f']);
             let id: String = format!("{letter}{name}").to_uppercase();
             references.push_str(&format!(
                 r#"<w:{kind}Reference w:type="{story_type}" r:id="{id}"/>"#
@@ -89,14 +90,19 @@ fn document(sections: &[Section], has_even_pages: bool, story_lines: fn(&str) ->
                 r#"<Override PartName="/word/{id}.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.{kind}+xml"/>"#
             ));
             let tag: &str = if kind == "header" { "hdr" } else { "ftr" };
-            let lines: String =
-                format!("<w:p><w:r>{FACE}<w:t>+</w:t></w:r></w:p>").repeat(story_lines(name) - 1);
+            let paragraphs: String = if is_empty {
+                "<w:p/>".to_string()
+            } else {
+                format!(
+                    "<w:p><w:r>{FACE}<w:t>{letter}{name}</w:t></w:r>{}</w:p>{}",
+                    field("PAGE"),
+                    format!("<w:p><w:r>{FACE}<w:t>+</w:t></w:r></w:p>")
+                        .repeat(story_lines(name) - 1)
+                )
+            };
             parts.push((
                 format!("word/{id}.xml"),
-                format!(
-                    "<w:{tag} {NAMESPACES}><w:p><w:r>{FACE}<w:t>{letter}{name}</w:t></w:r>{}</w:p>{lines}</w:{tag}>",
-                    field("PAGE")
-                ),
+                format!("<w:{tag} {NAMESPACES}>{paragraphs}</w:{tag}>"),
             ));
         }
         let numbering: String = if section.numbering.is_empty() {
@@ -261,6 +267,24 @@ fn each_page_shows_the_header_and_footer_word_gives_it() {
             true,
             vec![section(&["Hd"], 2), title_section(&["Hf"], 3)],
             &["aHd1a1", "a2", "bHf3b1", "b2", "aHd5b3"],
+        ),
+        (
+            "an empty story of its own does not link to the one before",
+            false,
+            vec![section(&["Hd", "Fd"], 2), section(&["hd", "fd"], 2)],
+            &["aHd1a1aFd1", "aHd2a2aFd2", "b1", "b2"],
+        ),
+        (
+            "empty stories for the odd and the even pages",
+            true,
+            vec![section(ALL, 2), section(&["hd", "he", "fd", "fe"], 2)],
+            &["aHd1a1aFd1", "aHe2a2aFe2", "b1", "b2"],
+        ),
+        (
+            "an empty story for the even pages only",
+            true,
+            vec![section(ALL, 2), section(&["he", "fe"], 2)],
+            &["aHd1a1aFd1", "aHe2a2aFe2", "aHd3b1aFd3", "b2"],
         ),
     ];
     for (case, has_even_pages, sections, expected) in cases {

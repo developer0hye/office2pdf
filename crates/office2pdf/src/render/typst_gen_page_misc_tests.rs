@@ -7037,7 +7037,6 @@ fn doc_with_footer(paragraphs: Vec<crate::ir::HeaderFooterParagraph>) -> Documen
     doc
 }
 
-#[cfg(not(target_arch = "wasm32"))]
 /// A footer paragraph of 11pt Arial runs; each `"\t"` is a `<w:tab/>`.
 fn footer_paragraph(
     style: ParagraphStyle,
@@ -7432,6 +7431,117 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
         "{}",
         output.source
     );
+}
+
+/// A `#set page` stays in force until the next one, so a section or a sheet
+/// clears what it does not draw itself (issue #2919).
+#[test]
+fn a_page_setup_clears_what_the_one_before_it_drew() {
+    use crate::ir::{
+        FrameAnchor, HeaderFooterFrame, HeaderFooterShape, HeaderFooterShapeContent, Shape,
+        ShapeKind,
+    };
+
+    let story = |text: &str| HeaderFooter {
+        paragraphs: vec![footer_paragraph(
+            ParagraphStyle::default(),
+            vec![HFInline::Run(Run {
+                text: text.to_string(),
+                style: TextStyle::default(),
+                href: None,
+                footnote: None,
+                inline_box: None,
+            })],
+        )],
+        ..HeaderFooter::default()
+    };
+    let banner = HeaderFooterShape {
+        content: HeaderFooterShapeContent::Shape(Shape {
+            kind: ShapeKind::Rectangle,
+            fill: Some(Color::new(0x9F, 0xDF, 0xBF)),
+            gradient_fill: None,
+            pattern_fill: None,
+            stroke: None,
+            rotation_deg: None,
+            opacity: None,
+            stroke_opacity: None,
+            shadow: None,
+            top_bevel: None,
+        }),
+        width: 100.0,
+        height: 20.0,
+        frame: HeaderFooterFrame {
+            wraps_text: true,
+            anchor_paragraph_index: None,
+            x: Some(0.0),
+            y: Some(0.0),
+            width: Some(100.0),
+            height: Some(20.0),
+            horizontal_anchor: FrameAnchor::Page,
+            vertical_anchor: FrameAnchor::Page,
+            horizontal_align: None,
+            vertical_align: None,
+            inset_left: 0.0,
+            inset_right: 0.0,
+            inset_top: 0.0,
+            bottom_offset: None,
+        },
+        behind_text: true,
+        story_position: None,
+    };
+    let bare = || {
+        (
+            make_flow_page(vec![make_paragraph("Body")]),
+            make_sheet_page(
+                "Sheet",
+                300.0,
+                200.0,
+                Margins::default(),
+                make_simple_table(vec![vec!["A"]]),
+            ),
+        )
+    };
+    let setups = |pages: Vec<Page>| -> Vec<String> {
+        generate_typst(&make_doc(pages))
+            .unwrap()
+            .source
+            .lines()
+            .filter(|line| line.starts_with("#set page(width"))
+            .map(str::to_string)
+            .collect()
+    };
+
+    let (mut section, mut sheet) = bare();
+    let Page::Flow(flow) = &mut section else {
+        unreachable!()
+    };
+    flow.header = Some(HeaderFooter {
+        shapes: vec![banner],
+        ..story("Header")
+    });
+    flow.footer = Some(story("Footer"));
+    let Page::Sheet(sheet_page) = &mut sheet else {
+        unreachable!()
+    };
+    sheet_page.header = Some(story("Header"));
+    sheet_page.footer = Some(story("Footer"));
+
+    let sections: Vec<String> = setups(vec![section, bare().0, bare().0]);
+    let sheets: Vec<String> = setups(vec![sheet, bare().1, bare().1]);
+    let clears = |setup: &str, part: &str| setup.contains(&format!(", {part}: none"));
+    for (setups, parts) in [
+        (&sections, &["header", "footer", "background"][..]),
+        (&sheets, &["header", "footer"]),
+    ] {
+        assert_eq!(setups.len(), 3, "{setups:#?}");
+        for part in parts {
+            assert!(setups[0].contains(&format!(", {part}: ")), "{}", setups[0]);
+            assert!(!clears(&setups[0], part), "{}", setups[0]);
+            assert!(clears(&setups[1], part), "{}", setups[1]);
+            // Nothing is left to clear.
+            assert!(!clears(&setups[2], part), "{}", setups[2]);
+        }
+    }
 }
 
 /// The public regression document keeps its footer line in the page overlay
