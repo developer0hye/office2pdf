@@ -60,17 +60,19 @@ use self::styles::{
     resolve_doc_default_text_style,
 };
 use self::tables::{convert_table, convert_table_in_text_box};
+#[cfg(test)]
+use self::text::{
+    RunFontFamilies, extract_pair_kerning, extract_tab_stops, resolve_highlight_color,
+};
 use self::text::{
     ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
     extract_doc_default_text_style_with_theme, extract_indent, extract_paragraph_style,
     extract_run_style, extract_run_style_id, extract_run_text, extract_run_text_marking_clears,
     extract_run_text_reading_fields, extract_tab_stop_overrides, insert_east_asian_auto_space,
     is_column_break, is_page_break, pair_kerning_from_half_points, parse_hex_color,
-    parse_theme_fonts, resolve_hyperlink_url, resolve_latin_theme_font_family,
-    resolve_theme_font_family, take_clearing_break_markers, word_built_in_doc_defaults,
+    parse_theme_fonts, resolve_hyperlink_url, take_clearing_break_markers,
+    word_built_in_doc_defaults,
 };
-#[cfg(test)]
-use self::text::{extract_pair_kerning, extract_tab_stops, resolve_highlight_color};
 
 #[path = "docx_contexts.rs"]
 mod contexts;
@@ -305,9 +307,14 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                     )
                 });
             let theme_xml = read_zip_text(&mut archive, "word/theme/theme1.xml");
+            let theme_language: Option<String> = read_zip_text(&mut archive, "word/settings.xml")
+                .and_then(|settings_xml| {
+                    setting_attribute(&settings_xml, &[b"settings", b"themeFontLang"], b"eastAsia")
+                        .flatten()
+                });
             let theme_fonts = theme_xml
                 .as_deref()
-                .map(parse_theme_fonts)
+                .map(|theme_xml| parse_theme_fonts(theme_xml, theme_language.as_deref()))
                 .unwrap_or_default();
             let notes = build_note_context_from_xml(doc_xml.as_deref(), &mut archive, &theme_fonts);
             let wraps = build_wrap_context_from_xml(doc_xml.as_deref());
@@ -1006,6 +1013,30 @@ fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
     let Some(settings_xml) = read_zip_text(&mut archive, "word/settings.xml") else {
         return false;
     };
+    let Some(value) = setting_attribute(&settings_xml, path, b"val") else {
+        return false;
+    };
+    let enabled: bool = value
+        .as_deref()
+        .is_none_or(|value| matches!(value, "1" | "true" | "on"));
+    tracing::debug!(
+        setting = path
+            .last()
+            .map(|name| tracing::field::display(String::from_utf8_lossy(name))),
+        enabled,
+        "Read DOCX setting"
+    );
+    enabled
+}
+
+/// The attribute `attribute` of the setting that stands at `path` from the root
+/// of `word/settings.xml`: `None` without the setting, and `Some(None)` where
+/// the setting does not state the attribute.
+fn setting_attribute(
+    settings_xml: &str,
+    path: &[&[u8]],
+    attribute: &[u8],
+) -> Option<Option<String>> {
     use quick_xml::events::Event;
     use quick_xml::name::ResolveResult;
 
@@ -1016,7 +1047,7 @@ fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
                 | b"http://purl.oclc.org/ooxml/wordprocessingml/main"
         ))
     };
-    let mut reader = quick_xml::reader::NsReader::from_str(&settings_xml);
+    let mut reader = quick_xml::reader::NsReader::from_str(settings_xml);
     let mut depth: usize = 0;
     // How many of the open elements are the ones that `path` names. A setting
     // is never text in a comment or an identically named element elsewhere.
@@ -1033,29 +1064,20 @@ fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
                     && is_word_namespace(namespace)
                     && path.get(depth).copied() == Some(name.as_ref());
                 if depth == 0 && !is_on_path {
-                    return false;
+                    return None;
                 }
                 if is_on_path && depth + 1 == path.len() {
-                    let value = element.attributes().flatten().find_map(|attribute| {
-                        let (namespace, name) = reader.resolver().resolve_attribute(attribute.key);
-                        (is_word_namespace(namespace) && name.as_ref() == b"val")
+                    return Some(element.attributes().flatten().find_map(|stated| {
+                        let (namespace, name) = reader.resolver().resolve_attribute(stated.key);
+                        (is_word_namespace(namespace) && name.as_ref() == attribute)
                             .then(|| {
-                                attribute
+                                stated
                                     .normalized_value(OOXML_XML_VERSION)
                                     .ok()
                                     .map(|value| value.into_owned())
                             })
                             .flatten()
-                    });
-                    let enabled: bool = value
-                        .as_deref()
-                        .is_none_or(|value| matches!(value, "1" | "true" | "on"));
-                    tracing::debug!(
-                        setting = %String::from_utf8_lossy(name.as_ref()),
-                        enabled,
-                        "Read DOCX setting"
-                    );
-                    return enabled;
+                    }));
                 }
                 if has_children {
                     on_path += usize::from(is_on_path);
@@ -1066,10 +1088,10 @@ fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
                 depth = depth.saturating_sub(1);
                 on_path = on_path.min(depth);
                 if depth == 0 {
-                    return false;
+                    return None;
                 }
             }
-            Ok(Event::Eof) | Err(_) => return false,
+            Ok(Event::Eof) | Err(_) => return None,
             _ => {}
         }
     }
@@ -1410,13 +1432,7 @@ fn resolve_run_style(
     style_map: &StyleMap,
     theme_fonts: &ThemeFonts,
 ) -> TextStyle {
-    let mut explicit_style: TextStyle = extract_run_style(run_property);
-    if explicit_style.font_family.is_none()
-        && let Ok(run_property_json) = serde_json::to_value(run_property)
-    {
-        explicit_style.font_family =
-            resolve_latin_theme_font_family(&run_property_json, theme_fonts);
-    }
+    let mut explicit_style: TextStyle = extract_run_style(run_property, theme_fonts);
     if is_small_caps {
         explicit_style.small_caps = Some(true);
     }

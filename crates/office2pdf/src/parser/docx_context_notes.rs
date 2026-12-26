@@ -6,7 +6,7 @@ use std::io::{Read, Seek};
 use super::super::extract_run_text;
 #[cfg(test)]
 use super::super::text::parse_theme_fonts;
-use super::super::text::{ThemeFonts, resolve_latin_theme_font_family};
+use super::super::text::{RunFontFamilies, ThemeFonts};
 use crate::ir::TextStyle;
 use crate::parser::units::half_points_to_pt;
 use crate::parser::xml_util::parse_hex_color;
@@ -234,19 +234,23 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                             .and_then(parse_hex_color);
                     }
                     b"rFonts" if in_run_property => {
-                        run.explicit.font_family = attribute_value(element, b"ascii")
-                            .or_else(|| attribute_value(element, b"hAnsi"))
-                            .or_else(|| attribute_value(element, b"eastAsia"));
-                        if run.explicit.font_family.is_none() {
-                            let run_property = serde_json::json!({
-                                "fonts": {
-                                    "asciiTheme": attribute_value(element, b"asciiTheme"),
-                                    "hiAnsiTheme": attribute_value(element, b"hAnsiTheme"),
-                                }
-                            });
-                            run.explicit.font_family =
-                                resolve_latin_theme_font_family(&run_property, theme_fonts);
-                        }
+                        let fonts: serde_json::Map<String, serde_json::Value> = [
+                            "ascii",
+                            "hAnsi",
+                            "eastAsia",
+                            "asciiTheme",
+                            "hAnsiTheme",
+                            "eastAsiaTheme",
+                        ]
+                        .into_iter()
+                        .filter_map(|name| {
+                            let value: String = attribute_value(element, name.as_bytes())?;
+                            Some((name.to_string(), value.into()))
+                        })
+                        .collect();
+                        let families = RunFontFamilies::resolve(&fonts.into(), theme_fonts);
+                        run.explicit.font_family = families.latin;
+                        run.explicit.east_asian_font_family = families.east_asian;
                     }
                     b"t" => in_text = true,
                     b"br" | b"cr" => run.text.push('\n'),
@@ -341,7 +345,7 @@ mod tests {
     fn a_break_in_a_note_run_starts_a_line() {
         let notes = parse_notes_xml(
             r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:r><w:t>one</w:t><w:br/><w:t>two</w:t><w:cr/><w:t>three</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
-            &parse_theme_fonts("<a:theme/>"),
+            &parse_theme_fonts("<a:theme/>", None),
         );
         assert_eq!(notes[&2].runs[0].text, "one\ntwo\nthree");
     }
@@ -350,6 +354,7 @@ mod tests {
     fn note_run_latin_theme_font_resolves_from_document_theme() {
         let theme_fonts: ThemeFonts = parse_theme_fonts(
             r#"<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:themeElements><a:fontScheme name="Office"><a:minorFont><a:latin typeface="Calibri"/></a:minorFont></a:fontScheme></a:themeElements></a:theme>"#,
+            None,
         );
         let notes = parse_notes_xml(
             r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:footnote w:id="2"><w:p><w:r><w:rPr><w:rFonts w:asciiTheme="minorHAnsi"/></w:rPr><w:t>note text</w:t></w:r></w:p></w:footnote></w:footnotes>"#,

@@ -8,7 +8,7 @@ use crate::ir::{
 use super::{
     ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
     extract_doc_default_text_style_with_theme, extract_paragraph_style, extract_run_style,
-    extract_tab_stop_overrides, pair_kerning_from_half_points, resolve_theme_font_family,
+    extract_tab_stop_overrides, pair_kerning_from_half_points,
 };
 
 /// The `w:kern` thresholds a document states outside its runs, read from the
@@ -766,12 +766,7 @@ fn merge_style_definition(
     pair_kerning: &PairKerningRules,
     ligatures: &LigatureRules,
 ) {
-    let mut own_text = extract_run_style(&style.run_property);
-    if own_text.font_family.is_none()
-        && let Ok(run_property_json) = serde_json::to_value(&style.run_property)
-    {
-        own_text.font_family = resolve_theme_font_family(&run_property_json, theme_fonts);
-    }
+    let mut own_text = extract_run_style(&style.run_property, theme_fonts);
     // Capture provenance before adding the raw pair-kerning and ligature
     // overlays below. Each is metadata read from the same rPr, but neither may
     // by itself make an otherwise unformatted heading definition look like a

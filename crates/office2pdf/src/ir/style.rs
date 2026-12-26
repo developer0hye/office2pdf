@@ -481,10 +481,11 @@ impl Ligatures {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct TextStyle {
     pub font_family: Option<String>,
-    /// `w:rFonts w:eastAsia`: the family Word shapes East Asian codepoints
-    /// with, which is a different face from the one it shapes Latin with in
-    /// the same run. Kept beside `font_family` rather than folded into it,
-    /// because a run states both and needs both (issue #575).
+    /// The family Word shapes East Asian codepoints with, which is a different
+    /// face from the one it shapes Latin with in the same run. It is the theme
+    /// font of `w:rFonts w:eastAsiaTheme`, or the font of `w:eastAsia` where
+    /// that names none (issue #2935). Kept beside `font_family` rather than
+    /// folded into it, because a run states both and needs both (issue #575).
     pub east_asian_font_family: Option<String>,
     pub font_size: Option<f64>,
     /// Baseline-relative line edges for this run, independently of paragraph leading.

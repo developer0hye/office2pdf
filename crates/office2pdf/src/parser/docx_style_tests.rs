@@ -690,22 +690,23 @@ fn test_doc_default_theme_font_resolves_via_theme() {
     <a:minorFont><a:latin typeface="Calibri"/></a:minorFont>
   </a:fontScheme></a:themeElements>
 </a:theme>"#;
-    let theme = parse_theme_fonts(theme_xml);
+    let theme = parse_theme_fonts(theme_xml, None);
     assert_eq!(theme.minor_latin.as_deref(), Some("Calibri"));
     assert_eq!(theme.major_latin.as_deref(), Some("Calibri Light"));
 
-    let run_property = serde_json::json!({ "fonts": { "asciiTheme": "minorHAnsi" } });
+    let latin = |fonts: serde_json::Value| RunFontFamilies::resolve(&fonts, &theme).latin;
     assert_eq!(
-        resolve_theme_font_family(&run_property, &theme).as_deref(),
+        latin(serde_json::json!({ "asciiTheme": "minorHAnsi" })).as_deref(),
         Some("Calibri")
     );
-    let heading_property = serde_json::json!({ "fonts": { "asciiTheme": "majorHAnsi" } });
     assert_eq!(
-        resolve_theme_font_family(&heading_property, &theme).as_deref(),
+        latin(serde_json::json!({ "asciiTheme": "majorHAnsi" })).as_deref(),
         Some("Calibri Light")
     );
-    let no_theme = serde_json::json!({ "fonts": { "ascii": "Arial" } });
-    assert_eq!(resolve_theme_font_family(&no_theme, &theme), None);
+    assert_eq!(
+        latin(serde_json::json!({ "ascii": "Arial" })).as_deref(),
+        Some("Arial")
+    );
 }
 
 #[test]
@@ -717,48 +718,30 @@ fn direct_run_latin_theme_font_resolves_without_using_east_asian_slot() {
     <a:minorFont><a:latin typeface="Calibri"/></a:minorFont>
   </a:fontScheme></a:themeElements>
 </a:theme>"#;
-    let theme = parse_theme_fonts(theme_xml);
+    let theme = parse_theme_fonts(theme_xml, None);
 
     for slot in ["asciiTheme", "hiAnsiTheme", "hAnsiTheme"] {
         let fonts = serde_json::Map::from_iter([(
             slot.to_string(),
             serde_json::Value::String("minorHAnsi".to_string()),
         )]);
-        let run_property = serde_json::json!({ "fonts": fonts });
         assert_eq!(
-            resolve_latin_theme_font_family(&run_property, &theme).as_deref(),
+            RunFontFamilies::resolve(&fonts.into(), &theme)
+                .latin
+                .as_deref(),
             Some("Calibri"),
             "{slot} selects the Latin minor theme face"
         );
     }
 
-    let east_asia_property = serde_json::json!({
-        "fonts": { "eastAsiaTheme": "minorEastAsia" }
-    });
-    assert_eq!(
-        resolve_latin_theme_font_family(&east_asia_property, &theme),
-        None,
-        "an East Asian slot must not replace the inherited Latin face"
-    );
-    assert_eq!(
-        resolve_theme_font_family(&east_asia_property, &theme),
-        None,
-        "the general style resolver must also leave an East Asian slot out of the Latin face"
-    );
-
-    let complex_script_property = serde_json::json!({
-        "fonts": { "csTheme": "minorBidi" }
-    });
-    assert_eq!(
-        resolve_latin_theme_font_family(&complex_script_property, &theme),
-        None,
-        "a complex-script slot must not replace the inherited Latin face"
-    );
-    assert_eq!(
-        resolve_theme_font_family(&complex_script_property, &theme),
-        None,
-        "the general style resolver must also leave a complex-script slot out of the Latin face"
-    );
+    for (slot, value) in [("eastAsiaTheme", "minorEastAsia"), ("csTheme", "minorBidi")] {
+        let fonts = serde_json::Map::from_iter([(slot.to_string(), value.into())]);
+        assert_eq!(
+            RunFontFamilies::resolve(&fonts.into(), &theme).latin,
+            None,
+            "{slot} must not replace the inherited Latin face"
+        );
+    }
 }
 
 #[test]
@@ -784,6 +767,7 @@ fn east_asia_theme_does_not_replace_the_inherited_latin_style_font() {
     let theme_fonts: ThemeFonts = ThemeFonts {
         minor_latin: Some("Calibri".to_string()),
         major_latin: Some("Cambria".to_string()),
+        ..ThemeFonts::default()
     };
     let empty_context: std::collections::HashMap<String, bool> = std::collections::HashMap::new();
     let style_map: StyleMap = build_style_map(
@@ -808,7 +792,10 @@ fn latin_font_extraction_keeps_script_specific_fonts_separate() {
     let east_asian_only = serde_json::json!({
         "fonts": { "eastAsia": "Noto Sans CJK SC" }
     });
-    let east_asian_style = crate::parser::docx::text::extract_run_style_from_json(&east_asian_only);
+    let east_asian_style = crate::parser::docx::text::extract_run_style_from_json(
+        &east_asian_only,
+        &ThemeFonts::default(),
+    );
     assert_eq!(east_asian_style.font_family, None);
     assert_eq!(
         east_asian_style.east_asian_font_family.as_deref(),
@@ -818,15 +805,19 @@ fn latin_font_extraction_keeps_script_specific_fonts_separate() {
     let complex_script_only = serde_json::json!({
         "fonts": { "cs": "Amiri" }
     });
-    let complex_script_style =
-        crate::parser::docx::text::extract_run_style_from_json(&complex_script_only);
+    let complex_script_style = crate::parser::docx::text::extract_run_style_from_json(
+        &complex_script_only,
+        &ThemeFonts::default(),
+    );
     assert_eq!(complex_script_style.font_family, None);
 
     let latin_and_east_asian = serde_json::json!({
         "fonts": { "ascii": "Aptos", "eastAsia": "Noto Sans CJK JP" }
     });
-    let mixed_script_style =
-        crate::parser::docx::text::extract_run_style_from_json(&latin_and_east_asian);
+    let mixed_script_style = crate::parser::docx::text::extract_run_style_from_json(
+        &latin_and_east_asian,
+        &ThemeFonts::default(),
+    );
     assert_eq!(mixed_script_style.font_family.as_deref(), Some("Aptos"));
     assert_eq!(
         mixed_script_style.east_asian_font_family.as_deref(),
