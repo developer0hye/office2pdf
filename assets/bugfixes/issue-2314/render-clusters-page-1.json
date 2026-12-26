@@ -1,0 +1,599 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 124.32,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-0a24f0526273",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 247.2,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-8fe4cbdfbd53",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 92.16,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-ea55a1df7dce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 79.68,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-95d44aa04a02",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 234.72,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-fd29581776d3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 432.0,
+        "y": 164.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-beab1d78d401",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 234.72,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-6178ae29b578",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 294.24,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-6eb3b310847d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 261.6,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-682304cb71a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 280.8,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-28feee6cdd3c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 136.32,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-4e14baa25016",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 305.28,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-28f2d02949b1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 245.76,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-af80dd971e7d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 252.0,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-0bab0f3cd025",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 86.4,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-b39bc583d5c6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 241.44,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-9559ef8869db",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 443.52,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-1d5e2fb2858f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 412.32,
+        "y": 164.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-cda79f018e61",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 272.64,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-6ed59c73c07b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 268.32,
+        "y": 88.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-3193c498ddfd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 451.68,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-6af90fb14199",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 288.48,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-1102c145f927",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 283.2,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-6c0b39d1c224",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 116.64,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-2cc23189b837",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 197.28,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-b1936e4ae911",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 256.32,
+        "y": 313.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-d3ebfab21d87",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 261.6,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-8313dde4ccd3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 213.12,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-dae4f4b49544",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-acffd3507b12",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 151.2,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-46936b44ed30",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 88.8,
+        "y": 443.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-7d5ca3cad663",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 143.04,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-8a62df8755d0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 137.76,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-e72db1058527",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 97.92,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-8b13f5dde7c8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 278.4,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-82ab621e9776",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 286.56,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line stands in its box where Word puts it. Line starts and baselines differ by at most 0.2pt, which is sub-material (#1874)."
+      },
+      "id": "p1-39b7131f322d",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 36,
+    "duplicate": 0,
+    "total": 36,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -175,6 +175,7 @@ pub(super) struct ShapeBuilder {
     body_inset_top_pt: Option<f64>,
     body_inset_right_pt: Option<f64>,
     body_inset_bottom_pt: Option<f64>,
+    body_anchor: TextBoxVerticalAlign,
 }
 
 impl ShapeBuilder {
@@ -317,22 +318,42 @@ impl ShapeBuilder {
         (self.resolve_stroke(theme_line_styles), fill)
     }
 
-    /// Where the box's text starts inside it, from `wps:bodyPr`.
-    pub(super) fn text_box_insets(&self) -> Insets {
+    /// Where the box's text stands when it does not fill the box.
+    pub(super) fn text_box_vertical_align(&self) -> TextBoxVerticalAlign {
+        self.body_anchor
+    }
+
+    /// The distance from the box's edges to its text: the insets of `wps:bodyPr` and
+    /// the half of the outline that is drawn inside the box (issue #2314).
+    pub(super) fn text_box_insets(&self, theme_line_styles: &[ThemeLineStyle]) -> Insets {
+        let outline_pt: f64 = self
+            .resolve_stroke(theme_line_styles)
+            .map_or(0.0, |stroke| stroke.width / 2.0);
+        let horizontal = |inset_pt: Option<f64>| {
+            inset_pt.unwrap_or(DEFAULT_TEXT_BOX_INSET_HORIZONTAL_PT) + outline_pt
+        };
+        let vertical = |inset_pt: Option<f64>| {
+            inset_pt.unwrap_or(DEFAULT_TEXT_BOX_INSET_VERTICAL_PT) + outline_pt
+        };
         Insets {
-            top: self
-                .body_inset_top_pt
-                .unwrap_or(DEFAULT_TEXT_BOX_INSET_VERTICAL_PT),
-            right: self
-                .body_inset_right_pt
-                .unwrap_or(DEFAULT_TEXT_BOX_INSET_HORIZONTAL_PT),
-            bottom: self
-                .body_inset_bottom_pt
-                .unwrap_or(DEFAULT_TEXT_BOX_INSET_VERTICAL_PT),
-            left: self
-                .body_inset_left_pt
-                .unwrap_or(DEFAULT_TEXT_BOX_INSET_HORIZONTAL_PT),
+            top: vertical(self.body_inset_top_pt),
+            right: horizontal(self.body_inset_right_pt),
+            bottom: vertical(self.body_inset_bottom_pt),
+            left: horizontal(self.body_inset_left_pt),
         }
+    }
+
+    /// Read `wps:bodyPr`.
+    fn read_body_properties(&mut self, element: &BytesStart<'_>) {
+        self.body_inset_left_pt = emu_attr_to_pt(element, b"lIns");
+        self.body_inset_top_pt = emu_attr_to_pt(element, b"tIns");
+        self.body_inset_right_pt = emu_attr_to_pt(element, b"rIns");
+        self.body_inset_bottom_pt = emu_attr_to_pt(element, b"bIns");
+        self.body_anchor = match attribute_value(element, b"anchor").as_deref() {
+            Some("ctr") => TextBoxVerticalAlign::Center,
+            Some("b") => TextBoxVerticalAlign::Bottom,
+            _ => TextBoxVerticalAlign::Top,
+        };
     }
 
     fn resolve_stroke(&self, theme_line_styles: &[ThemeLineStyle]) -> Option<BorderSide> {
@@ -655,13 +676,8 @@ pub(super) fn handle_geometry_element(
             }
         }
         // A geometry-only shape has no text to inset, but the same `wps:wsp`
-        // element states where an inline text box's paragraphs start (#1690).
-        b"bodyPr" => {
-            builder.body_inset_left_pt = emu_attr_to_pt(element, b"lIns");
-            builder.body_inset_top_pt = emu_attr_to_pt(element, b"tIns");
-            builder.body_inset_right_pt = emu_attr_to_pt(element, b"rIns");
-            builder.body_inset_bottom_pt = emu_attr_to_pt(element, b"bIns");
-        }
+        // element states where a text box's paragraphs start (#1690).
+        b"bodyPr" => builder.read_body_properties(element),
         b"tailEnd" if line_depth > 0 => builder.tail_arrow = arrow_type_present(element),
         b"headEnd" if line_depth > 0 => builder.head_arrow = arrow_type_present(element),
         name if line_depth > 0 => {
@@ -847,8 +863,6 @@ struct WpgChildBuilder {
     extent_x: f64,
     extent_y: f64,
     content: Vec<docx_rs::DocumentChild>,
-    padding: Insets,
-    vertical_align: TextBoxVerticalAlign,
     text_color: Option<Color>,
     shape_properties_depth: usize,
     shape_transform_depth: usize,
@@ -910,11 +924,12 @@ impl WpgDrawingBuilder {
         child.shape.box_height_pt = Some(height);
         child.shape.offset_x_pt = offset_x;
         child.shape.offset_y_pt = offset_y;
+        let insets: Insets = child.shape.text_box_insets(theme_line_styles);
+        let vertical_align: TextBoxVerticalAlign = child.shape.text_box_vertical_align();
         let shape: Option<FloatingShape> = child.shape.finish_wpg(theme_line_styles);
-        let padding: Insets = shape
-            .as_ref()
-            .map(|shape| shape_text_padding(&shape.shape.kind, width, height, child.padding))
-            .unwrap_or(child.padding);
+        let padding: Insets = shape.as_ref().map_or(insets, |shape| {
+            shape_text_padding(&shape.shape.kind, width, height, insets)
+        });
 
         if shape.is_some() || !child.content.is_empty() {
             self.children.push(WpgShapeInfo {
@@ -924,7 +939,7 @@ impl WpgDrawingBuilder {
                 height,
                 rotation_deg,
                 padding,
-                vertical_align: child.vertical_align,
+                vertical_align,
                 text_color: child.text_color,
                 offset_x,
                 offset_y,
@@ -1246,17 +1261,7 @@ fn handle_wpg_start(
         }
         b"bodyPr" if drawing.child.is_some() => {
             if let Some(child) = drawing.child.as_mut() {
-                child.vertical_align = match attribute_value(element, b"anchor").as_deref() {
-                    Some("ctr") => TextBoxVerticalAlign::Center,
-                    Some("b") => TextBoxVerticalAlign::Bottom,
-                    _ => TextBoxVerticalAlign::Top,
-                };
-                child.padding = Insets {
-                    left: emu_attr_to_pt(element, b"lIns").unwrap_or_default(),
-                    top: emu_attr_to_pt(element, b"tIns").unwrap_or_default(),
-                    right: emu_attr_to_pt(element, b"rIns").unwrap_or_default(),
-                    bottom: emu_attr_to_pt(element, b"bIns").unwrap_or_default(),
-                };
+                child.shape.read_body_properties(element);
             }
         }
         _ => handle_wpg_geometry_element(drawing, element),
@@ -1265,6 +1270,12 @@ fn handle_wpg_start(
 
 fn handle_wpg_empty(drawing: &mut WpgDrawingBuilder, element: &BytesStart<'_>) {
     match element.local_name().as_ref() {
+        b"bodyPr" => {
+            if let Some(child) = drawing.child.as_mut() {
+                child.shape.read_body_properties(element);
+            }
+            return;
+        }
         b"ln" => {
             if let Some(child) = drawing.child.as_mut() {
                 child.shape.has_line = true;

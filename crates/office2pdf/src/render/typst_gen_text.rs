@@ -6475,6 +6475,7 @@ fn write_inline_text_box(
         );
     }
     let inner_width: f64 = (inline_box.width - padding.left - padding.right).max(0.0);
+    let inner_height: f64 = (inline_box.height - padding.top - padding.bottom).max(0.0);
     let _ = write!(
         out,
         "#box(width: {}pt, height: {}pt, inset: {}",
@@ -6491,26 +6492,15 @@ fn write_inline_text_box(
         let _ = write!(out, ", fill: {}", rgb(&fill));
     }
     super::write_shape_stroke(out, &inline_box.stroke);
-    let _ = write!(
+    out.push_str(")[");
+    super::write_text_box_text(
         out,
-        ")[#place(top + left)[#block(width: {}pt)[",
-        format_f64(inner_width)
-    );
-    let previous_measure_pt: Option<f64> = ctx.available_measure_pt;
-    let previous_line_grid_pitch: Option<f64> = ctx.line_grid_pitch;
-    let previous_default_tab_width_pt: f64 = ctx.default_tab_width_pt;
-    let previous_breaks_hangul_at_eojeol: bool = ctx.breaks_hangul_at_eojeol;
-    ctx.available_measure_pt = Some(inner_width);
-    ctx.line_grid_pitch = None;
-    ctx.default_tab_width_pt = DEFAULT_TAB_WIDTH_PT;
-    ctx.breaks_hangul_at_eojeol = false;
-    let result: Result<(), ConvertError> = super::generate_blocks(out, &inline_box.content, ctx);
-    ctx.available_measure_pt = previous_measure_pt;
-    ctx.line_grid_pitch = previous_line_grid_pitch;
-    ctx.default_tab_width_pt = previous_default_tab_width_pt;
-    ctx.breaks_hangul_at_eojeol = previous_breaks_hangul_at_eojeol;
-    result?;
-    out.push_str("]]]");
+        &inline_box.content,
+        (inner_width, inner_height),
+        inline_box.vertical_align,
+        ctx,
+    )?;
+    out.push(']');
     if clip_height_pt.is_some() {
         out.push_str("]]");
     }

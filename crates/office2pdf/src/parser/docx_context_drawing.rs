@@ -1,6 +1,6 @@
 use std::cell::Cell;
 
-use crate::ir::{BorderSide, Color, FrameAlign, FrameAnchor, Insets};
+use crate::ir::{BorderSide, Color, FrameAlign, FrameAnchor, Insets, TextBoxVerticalAlign};
 use crate::parser::pptx::{self, ThemeLineStyle};
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::events::BytesStart;
@@ -15,8 +15,9 @@ pub(in super::super) struct DrawingTextBoxInfo {
     pub(in super::super) stroke: Option<BorderSide>,
     /// Background from the shape's `a:solidFill`.
     pub(in super::super) fill: Option<Color>,
-    /// Where the box's text starts inside it, from `wps:bodyPr`.
+    /// Distance from the box's edges to its text, from `wps:bodyPr` and `a:ln`.
     pub(in super::super) padding: Insets,
+    pub(in super::super) vertical_align: TextBoxVerticalAlign,
     pub(in super::super) horizontal_anchor: FrameAnchor,
     pub(in super::super) horizontal_align: Option<FrameAlign>,
     pub(in super::super) vertical_anchor: FrameAnchor,
@@ -238,7 +239,8 @@ fn text_box_info(
         height_pt,
         stroke,
         fill,
-        padding: builder.text_box_insets(),
+        padding: builder.text_box_insets(theme_line_styles),
+        vertical_align: builder.text_box_vertical_align(),
         horizontal_anchor,
         horizontal_align,
         vertical_anchor,

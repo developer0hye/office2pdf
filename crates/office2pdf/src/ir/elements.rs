@@ -1304,7 +1304,11 @@ pub struct FloatingTextBox {
     /// Clockwise rotation of the whole box about its centre, from the WPS
     /// shape's `<a:xfrm rot>`.
     pub shape_rotation_deg: Option<f64>,
+    /// Distance from the box's edges to its text: the insets of `wps:bodyPr`
+    /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline.
     pub padding: Insets,
+    /// Where the text stands in the box when it does not fill it, from the
+    /// `anchor` of `wps:bodyPr`.
     pub vertical_align: TextBoxVerticalAlign,
     /// Reference frame for the source's vertical position.
     pub vertical_anchor: FrameAnchor,
@@ -1343,8 +1347,12 @@ pub struct InlineTextBox {
     pub width: f64,
     /// On-page height in points, from `wp:extent`.
     pub height: f64,
-    /// Content insets from `wps:bodyPr` (`lIns`/`tIns`/`rIns`/`bIns`).
+    /// Distance from the box's edges to its text: the insets of `wps:bodyPr`
+    /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline.
     pub padding: Insets,
+    /// Where the text stands in the box when it does not fill it, from the
+    /// `anchor` of `wps:bodyPr`.
+    pub vertical_align: TextBoxVerticalAlign,
     /// Outline from the shape's `a:ln`.
     pub stroke: Option<BorderSide>,
     /// Background fill from the shape's `a:solidFill`.

@@ -321,6 +321,7 @@ pub(super) fn extract_drawing_text_box_blocks(
             width,
             height,
             padding: layout.padding,
+            vertical_align: layout.vertical_align,
             stroke: layout.stroke,
             fill: layout.fill,
         }));
@@ -345,8 +346,8 @@ pub(super) fn extract_drawing_text_box_blocks(
         fill: layout.fill,
         stroke: layout.stroke,
         shape_rotation_deg: None,
-        padding: crate::ir::Insets::default(),
-        vertical_align: crate::ir::TextBoxVerticalAlign::Top,
+        padding: layout.padding,
+        vertical_align: layout.vertical_align,
         vertical_anchor: layout.vertical_anchor,
         vertical_position_align: layout.vertical_position_align,
         horizontal_align: layout.horizontal_align,

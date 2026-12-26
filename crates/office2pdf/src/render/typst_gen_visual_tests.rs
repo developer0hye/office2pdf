@@ -718,7 +718,7 @@ fn test_floating_text_box_content_is_top_left_aligned_inside_bounds() {
     assert!(
         output
             .source
-            .contains("#place(top + left, dy: -6pt)[\n#block(width: 120pt)["),
+            .contains("#place(top + left)[#block(width: 120pt, height: 14400pt)["),
         "Expected floating text box content to be placed at the top-left of its bounds, got:\n{}",
         output.source
     );
@@ -758,11 +758,70 @@ fn test_floating_text_box_applies_padding_and_center_alignment() {
     ));
     assert!(output.source.contains("block(width: 108pt)["));
     assert!(
-        output
-            .source
-            .contains("calc.max(54pt - measure(floating_text_box_content_0).height, 0pt)")
+        output.source.contains(
+            "#context place(top + left, dy: calc.max(54pt - measure(text_box_text_0).height, 0pt) / 2, "
+        ),
+        "{}",
+        output.source
     );
-    assert!(output.source.contains("#v(floating_text_box_slack_0 / 2)"));
+}
+
+/// Word sets the text of a box on the document grid, breaks its Korean text between words
+/// and spaces its tabs as it does in the text of the page (measured for issue #2314).
+#[test]
+fn text_in_a_box_has_the_grid_line_breaks_and_tabs_of_the_page() {
+    let paragraph = Block::Paragraph(Paragraph {
+        style: ParagraphStyle::default(),
+        runs: vec![Run {
+            text: "항만 사무소는 매일 아침 문을 엽니다.\tPier 4".to_string(),
+            style: TextStyle {
+                font_family: Some("Libertinus Serif".to_string()),
+                font_size: Some(10.0),
+                ..TextStyle::default()
+            },
+            href: None,
+            footnote: None,
+            inline_box: None,
+        }],
+    });
+    let mut page = make_flow_page(vec![paragraph.clone()]);
+    let Page::Flow(flow) = &mut page else {
+        unreachable!("make_flow_page makes a flow page");
+    };
+    flow.line_grid_pitch = Some(18.0);
+    flow.line_grid_snaps_lines = true;
+    let text_width: f64 = flow.size.width - flow.margins.left - flow.margins.right;
+    flow.content.push(Block::FloatingTextBox(FloatingTextBox {
+        content: vec![paragraph],
+        wrap_mode: WrapMode::None,
+        width: text_width,
+        height: 60.0,
+        fill: None,
+        stroke: None,
+        shape_rotation_deg: None,
+        padding: Insets::default(),
+        vertical_align: TextBoxVerticalAlign::Top,
+        vertical_anchor: crate::ir::FrameAnchor::Text,
+        vertical_position_align: None,
+        horizontal_align: None,
+        horizontal_anchor: crate::ir::FrameAnchor::Text,
+        offset_x: 0.0,
+        offset_y: 40.0,
+    }));
+    let source: String = generate_typst(&make_doc(vec![page])).unwrap().source;
+
+    let markup: Vec<&str> = source
+        .match_indices("항만")
+        .map(|(at, _)| {
+            let start: usize = source[..at].rfind("#set text(top-edge").unwrap();
+            let end: usize = at + source[at..].find("\n]").unwrap();
+            &source[start..end]
+        })
+        .collect();
+    let [page_markup, box_markup] = markup.as_slice() else {
+        panic!("the paragraph stands on the page and in the box:\n{source}");
+    };
+    assert_eq!(page_markup, box_markup);
 }
 
 #[test]
@@ -2466,6 +2525,7 @@ fn test_inline_text_box_is_emitted_inside_its_anchor_paragraph() {
                         bottom: 3.6,
                         left: 7.2,
                     },
+                    vertical_align: TextBoxVerticalAlign::Top,
                     stroke: Some(BorderSide {
                         width: 0.75,
                         color: Color { r: 0, g: 0, b: 0 },
@@ -2601,6 +2661,7 @@ fn test_inline_text_box_survives_a_tab_and_a_table_cell() {
                     width: 144.0,
                     height: 36.0,
                     padding: Insets::default(),
+                    vertical_align: TextBoxVerticalAlign::Top,
                     stroke: None,
                     fill: None,
                 })),
@@ -2729,6 +2790,7 @@ fn footnote_inline_text_box_preserves_nested_table_text() {
                 width: 144.0,
                 height: 36.0,
                 padding: Insets::default(),
+                vertical_align: TextBoxVerticalAlign::Top,
                 stroke: None,
                 fill: None,
             })),

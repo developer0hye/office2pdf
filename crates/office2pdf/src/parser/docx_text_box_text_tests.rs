@@ -1,0 +1,203 @@
+//! The text of anchored, grouped and inline text boxes. Measured in Word 16.118.1 for
+//! Mac (issue #2314).
+
+use super::*;
+
+const FIXTURE: &[u8] =
+    include_bytes!("../../../../tests/fixtures/docx/issue-2314-text-box-text.docx");
+/// What a line of Arial at 10pt takes: 1.15 of its size.
+const LINE_PT: f64 = 11.5;
+const EMU_PER_PT: f64 = 12700.0;
+
+fn runs(data: &[u8]) -> Vec<crate::render::pdf::PlacedTextRun> {
+    let (document, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let source = crate::render::typst_gen::generate_typst(&document).unwrap();
+    crate::render::pdf::compiled_text_runs(&source.source, 0).unwrap()
+}
+
+/// The left edge and the baseline of the first run whose text starts with `text`.
+fn place(runs: &[crate::render::pdf::PlacedTextRun], text: &str) -> (f64, f64) {
+    let run = runs
+        .iter()
+        .find(|run| run.text.trim_start().starts_with(text))
+        .unwrap_or_else(|| {
+            let texts: Vec<&str> = runs.iter().map(|run| run.text.as_str()).collect();
+            panic!("no {text:?} in {texts:?}")
+        });
+    (run.left_pt, run.baseline_pt)
+}
+
+fn assert_close(actual: f64, expected: f64, context: &str) {
+    assert!(
+        (actual - expected).abs() < 0.3,
+        "{context}: {actual} != {expected}"
+    );
+}
+
+fn paragraph(before_twips: u32, text: &str) -> String {
+    let run: String = if text.is_empty() {
+        String::new()
+    } else {
+        format!(
+            r#"<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="20"/></w:rPr><w:t>{text}</w:t></w:r>"#
+        )
+    };
+    format!(
+        r#"<w:p><w:pPr><w:spacing w:before="{before_twips}" w:after="0" w:line="240" w:lineRule="auto"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="20"/></w:rPr></w:pPr>{run}</w:p>"#
+    )
+}
+
+/// The run of a text box 140pt wide without an outline, `x_pt` right of the column and
+/// 40pt below its paragraph.
+fn anchored_box(x_pt: f64, height_pt: f64, body_properties: &str, content: &str) -> String {
+    format!(
+        r#"<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column"><wp:posOffset>{x}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>{y}</wp:posOffset></wp:positionV><wp:extent cx="{width}" cy="{height}"/><wp:wrapNone/><wp:docPr id="1" name="Box"/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:cNvSpPr txBox="1"/><wps:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{width}" cy="{height}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></wps:spPr><wps:txbx><w:txbxContent>{content}</w:txbxContent></wps:txbx>{body_properties}</wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#,
+        x = x_pt * EMU_PER_PT,
+        y = 40.0 * EMU_PER_PT,
+        width = 140.0 * EMU_PER_PT,
+        height = height_pt * EMU_PER_PT,
+    )
+}
+
+/// A document whose only paragraph anchors `boxes`. Its margins are 72pt.
+fn docx(boxes: &str) -> Vec<u8> {
+    docx_with_body(&format!("<w:p>{boxes}</w:p>"))
+}
+
+fn docx_with_body(body: &str) -> Vec<u8> {
+    let document = format!(
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:bottom="1440" w:left="1440" w:right="1440" w:header="720" w:footer="720"/></w:sectPr></w:body></w:document>"#
+    );
+    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for (name, content) in [
+        (
+            "[Content_Types].xml",
+            r#"<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>"#,
+        ),
+        (
+            "_rels/.rels",
+            r#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>"#,
+        ),
+        ("word/document.xml", document.as_str()),
+    ] {
+        zip.start_file(name, zip::write::SimpleFileOptions::default())
+            .unwrap();
+        std::io::Write::write_all(&mut zip, content.as_bytes()).unwrap();
+    }
+    zip.finish().unwrap().into_inner()
+}
+
+#[test]
+fn text_stands_in_its_box_where_word_puts_it() {
+    let runs = runs(FIXTURE);
+
+    // Left edges and baselines in Word's own PDF of the fixture.
+    for (text, left_pt, baseline_pt, rule) in [
+        ("Berth 1 is free", 79.4, 123.9, "insets that are left out"),
+        ("Berth 2 is free", 234.5, 139.5, "centred, with a last gap"),
+        ("from noon to four", 234.5, 157.0, "centred, second line"),
+        ("Berth 3 is free", 389.5, 155.1, "at the bottom, with gaps"),
+        (
+            "from four to eight",
+            389.5,
+            172.4,
+            "at the bottom, last line",
+        ),
+        ("Berth 4 is closed", 82.1, 214.4, "a 6pt outline"),
+        ("Berth 5 takes two", 234.5, 223.7, "a first gap"),
+        ("Berth 6 is short:", 411.1, 222.5, "insets of four sizes"),
+        ("North gate opens", 79.2, 299.6, "a group, insets left out"),
+        ("South gate opens", 199.2, 319.5, "a group, centred"),
+        (
+            "West gate opens",
+            312.0,
+            343.0,
+            "a group, no insets, at the bottom",
+        ),
+        (
+            "Office hours",
+            79.4,
+            451.0,
+            "a box in the line, at the bottom",
+        ),
+    ] {
+        let (left, baseline) = place(&runs, text);
+        assert_close(left, left_pt, &format!("left, {rule}"));
+        assert_close(baseline, baseline_pt, &format!("baseline, {rule}"));
+    }
+}
+
+#[test]
+fn text_taller_than_its_box_starts_at_the_top_and_keeps_its_lines_apart() {
+    let content: String = ["one", "two", "three", "four"]
+        .map(|text| paragraph(0, text))
+        .concat();
+    let boxes: String = ["t", "ctr", "b"]
+        .iter()
+        .enumerate()
+        .map(|(index, anchor)| {
+            anchored_box(
+                150.0 * index as f64,
+                20.0,
+                &format!(r#"<wps:bodyPr anchor="{anchor}"/>"#),
+                &content,
+            )
+        })
+        .collect();
+    let runs = runs(&docx(&boxes));
+
+    for (index, text) in ["one", "two", "three", "four"].iter().enumerate() {
+        let baselines: Vec<f64> = runs
+            .iter()
+            .filter(|run| run.text == *text)
+            .map(|run| run.baseline_pt)
+            .collect();
+        assert_eq!(baselines.len(), 3, "{text}");
+        // The box, its top inset, and the ascent of the first line with its line gap.
+        let expected: f64 = 72.0 + 40.0 + 3.6 + 9.38 + LINE_PT * index as f64;
+        for baseline in baselines {
+            assert_close(baseline, expected, text);
+        }
+    }
+}
+
+#[test]
+fn an_empty_first_paragraph_keeps_the_gap_before_it() {
+    let content = |before_twips: u32| {
+        format!(
+            "{}{}",
+            paragraph(before_twips, ""),
+            paragraph(0, &format!("after {before_twips}"))
+        )
+    };
+    let boxes: String = [
+        anchored_box(0.0, 80.0, "<wps:bodyPr/>", &content(0)),
+        anchored_box(150.0, 80.0, "<wps:bodyPr/>", &content(200)),
+    ]
+    .concat();
+    let runs = runs(&docx(&boxes));
+
+    let gap_pt: f64 = place(&runs, "after 200").1 - place(&runs, "after 0").1;
+    assert_close(gap_pt, 10.0, "the gap before the empty paragraph");
+}
+
+#[test]
+fn text_in_a_box_does_not_wrap_around_the_floats_of_the_page() {
+    let floating_table: &str = r#"<w:tbl><w:tblPr><w:tblpPr w:leftFromText="180" w:rightFromText="180" w:vertAnchor="text" w:horzAnchor="margin" w:tblpY="1"/><w:tblW w:w="9000" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="9000"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="3000" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="9000" w:type="dxa"/></w:tcPr><w:p/></w:tc></w:tr></w:tbl>"#;
+    let content: String = format!("{}{}", paragraph(0, "one"), paragraph(0, "two"));
+    let anchor: String = format!(
+        "<w:p>{}</w:p>",
+        anchored_box(0.0, 60.0, "<wps:bodyPr/>", &content)
+    );
+    let gap_pt = |body: &str| {
+        let runs = runs(&docx_with_body(body));
+        place(&runs, "two").1 - place(&runs, "one").1
+    };
+
+    assert_close(gap_pt(&anchor), LINE_PT, "no float");
+    assert_close(
+        gap_pt(&format!("{floating_table}{anchor}")),
+        LINE_PT,
+        "beside a floating table",
+    );
+}
