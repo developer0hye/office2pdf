@@ -736,3 +736,27 @@ fn a_text_box_rectangle_is_not_a_line_shape() {
     let xml = drawing_with_fill(r#"<a:srgbClr val="FF0000"/>"#);
     assert!(parse_drawing_line_shapes(&xml, &accent_theme()).is_empty());
 }
+
+/// Shapes that reach past the columns of the printed cells are measured with each column's
+/// own width, as Excel prints them: B and C declared, D hidden, E declared, F the default
+/// (issue #3019).
+#[test]
+fn a_shape_past_the_printed_cells_is_measured_with_the_declared_widths() {
+    use crate::parser::Parser;
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue-3019-drawing-columns.xlsx");
+    let (document, _) = crate::parser::xlsx::XlsxParser
+        .parse(data, &crate::config::ConvertOptions::default())
+        .expect("the workbook parses");
+    let crate::ir::Page::Sheet(sheet) = &document.pages[0] else {
+        panic!("expected a sheet page");
+    };
+    let spans: Vec<(f64, f64)> = sheet
+        .text_boxes
+        .iter()
+        .map(|text_box| (text_box.x_offset_pt, text_box.width))
+        .collect();
+    assert_eq!(
+        spans,
+        [(0.0, 228.0), (72.0, 156.0), (192.0, 179.0), (238.0, 90.0)]
+    );
+}
