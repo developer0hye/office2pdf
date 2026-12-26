@@ -84,6 +84,19 @@ fn rel_size_anchor_states_both_corners_as_chart_area_fractions() {
     );
 }
 
+/// Characters that XML writes as a reference stay in their run (issue #3013).
+#[test]
+fn shape_text_keeps_its_escaped_characters() {
+    let xml: String = CASH_FLOW_CAPTION.replace("CASH FLOW", "CASH &amp; FLOW &lt; &#8364;5");
+    let shapes = parse_chart_user_shapes(&xml, &workbook_scheme(), &cambria_theme());
+    let texts: Vec<&str> = shapes[0].paragraphs[0]
+        .runs
+        .iter()
+        .map(|run| run.text.as_str())
+        .collect();
+    assert_eq!(texts, ["CASH & FLOW < \u{20ac}5"]);
+}
+
 #[test]
 fn shape_text_carries_its_run_size_weight_face_and_resolved_scheme_color() {
     let shapes = parse_chart_user_shapes(CASH_FLOW_CAPTION, &workbook_scheme(), &cambria_theme());

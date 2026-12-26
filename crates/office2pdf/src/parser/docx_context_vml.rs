@@ -1,4 +1,4 @@
-use crate::parser::xml_util::{OOXML_XML_VERSION, parse_hex_color};
+use crate::parser::xml_util::{event_text, parse_hex_color};
 use std::cell::Cell;
 
 use quick_xml::Reader;
@@ -239,10 +239,12 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
                 }
                 _ => {}
             },
-            Ok(quick_xml::events::Event::Text(ref element)) => {
-                if in_paragraph && let Ok(text) = element.xml_content(OOXML_XML_VERSION) {
-                    current_paragraph_text.push_str(&text);
-                }
+            Ok(
+                ref event @ (quick_xml::events::Event::Text(_)
+                | quick_xml::events::Event::GeneralRef(_)
+                | quick_xml::events::Event::CData(_)),
+            ) if in_paragraph => {
+                current_paragraph_text.extend(event_text(event));
             }
             Ok(quick_xml::events::Event::End(ref element)) => match element.local_name().as_ref() {
                 b"body" => in_body = false,

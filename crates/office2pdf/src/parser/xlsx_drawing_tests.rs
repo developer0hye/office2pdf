@@ -171,6 +171,54 @@ fn drawing_with_run_properties(run_properties: &str) -> String {
     )
 }
 
+/// Characters that XML writes as a reference stay in their run, and the next run starts anew
+/// (issue #3013).
+#[test]
+fn drawing_text_keeps_its_escaped_characters() {
+    let xml: String = drawing_with_run_properties("").replace(
+        "<a:t>accent1</a:t></a:r>",
+        "<a:t>R&amp;D &lt; &#8364;5</a:t></a:r><a:r><a:t>&gt;1</a:t></a:r>",
+    );
+    let boxes = parse_drawing_text_boxes(&xml, &HashMap::new(), &office_theme_fonts());
+    let texts: Vec<&str> = boxes[0].paragraphs[0]
+        .runs
+        .iter()
+        .map(|run| run.text.as_str())
+        .collect();
+    assert_eq!(texts, ["R&D < \u{20ac}5", ">1"]);
+}
+
+/// The three text boxes and the title of a workbook, as Excel shows them (issue #3013).
+#[test]
+fn a_workbook_shows_the_escaped_characters_of_its_text_boxes() {
+    use crate::parser::Parser;
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue-3013-escaped-characters.xlsx");
+    let (document, _) = crate::parser::xlsx::XlsxParser
+        .parse(data, &crate::config::ConvertOptions::default())
+        .expect("the workbook parses");
+    let crate::ir::Page::Sheet(sheet) = &document.pages[0] else {
+        panic!("expected a sheet page");
+    };
+    let texts: Vec<String> = sheet
+        .text_boxes
+        .iter()
+        .flat_map(|text_box| &text_box.paragraphs)
+        .map(|paragraph| paragraph.runs.iter().map(|run| run.text.as_str()).collect())
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            "Research & Development <2026>",
+            "Costs > \u{20ac}5,000 & rising",
+            "\"Q&A\" at Smith & Sons",
+        ]
+    );
+    assert_eq!(
+        document.metadata.title.as_deref(),
+        Some("Research & Development <2026>")
+    );
+}
+
 fn font_of(run_properties: &str, fonts: &ThemeFontScheme) -> Option<String> {
     let boxes = parse_drawing_text_boxes(
         &drawing_with_run_properties(run_properties),

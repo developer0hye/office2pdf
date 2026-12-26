@@ -1049,6 +1049,34 @@ pub(in crate::parser) fn resolved_or_legacy(
     })
 }
 
+/// Add characters to a paragraph: to its last run where they go on in the same `<a:t>`, else
+/// as a run of their own. An `<a:rPr>` without `<a:latin>`, as Excel writes plain shape labels,
+/// resolves to the theme's minor Latin font in DrawingML, not to a renderer default
+/// (issue #461).
+pub(in crate::parser) fn push_shape_text(
+    paragraph: &mut crate::ir::Paragraph,
+    text: String,
+    continues_run: bool,
+    style: &crate::ir::TextStyle,
+    theme_fonts: &ThemeFontScheme,
+) {
+    if continues_run && let Some(run) = paragraph.runs.last_mut() {
+        run.text.push_str(&text);
+        return;
+    }
+    let mut style: crate::ir::TextStyle = style.clone();
+    if style.font_family.is_none() {
+        style.font_family = theme_fonts.minor_latin.clone();
+    }
+    paragraph.runs.push(crate::ir::Run {
+        text,
+        style,
+        href: None,
+        footnote: None,
+        inline_box: None,
+    });
+}
+
 /// Apply an `<a:rPr>` element's size and emphasis attributes to a run
 /// style. Called from both the `Start` and `Empty` arms of the drawing
 /// reader: Excel writes shape-label run properties as a self-closing
@@ -1097,7 +1125,7 @@ fn parse_drawing_text_boxes_with_theme_lines(
     theme_line_styles: &[crate::parser::pptx::ThemeLineStyle],
 ) -> Vec<RawTextBoxAnchor> {
     use crate::ir::{
-        Alignment, BorderLineStyle, BorderSide, LineJoin, Paragraph, ParagraphStyle, Run, TextStyle,
+        Alignment, BorderLineStyle, BorderSide, LineJoin, Paragraph, ParagraphStyle, TextStyle,
     };
     use crate::parser::drawingml::{self, SchemeColors};
 
@@ -1134,6 +1162,8 @@ fn parse_drawing_text_boxes_with_theme_lines(
     let mut current_style = TextStyle::default();
     let mut in_run = false;
     let mut in_text = false;
+    // Whether the open `<a:t>` already has a run in the paragraph.
+    let mut run_has_text = false;
     let mut fill: Option<crate::ir::Color> = None;
     let mut border_color: Option<crate::ir::Color> = None;
     let mut border_width: f64 = 0.75;
@@ -1215,7 +1245,10 @@ fn parse_drawing_text_boxes_with_theme_lines(
                         current_style = TextStyle::default();
                     }
                     b"rPr" if in_run => apply_run_properties(&mut current_style, e),
-                    b"t" if in_run => in_text = true,
+                    b"t" if in_run => {
+                        in_text = true;
+                        run_has_text = false;
+                    }
                     b"srgbClr" | b"schemeClr" => {
                         let parsed =
                             drawingml::parse_color_from_start(&mut reader, e, &scheme).color;
@@ -1323,26 +1356,20 @@ fn parse_drawing_text_boxes_with_theme_lines(
                     _ => {}
                 }
             }
+            Ok(
+                ref event @ (quick_xml::events::Event::Text(_)
+                | quick_xml::events::Event::GeneralRef(_)
+                | quick_xml::events::Event::CData(_)),
+            ) if in_text => {
+                if let (Some(para), Some(text)) =
+                    (current_para.as_mut(), xml_util::event_text(event))
+                {
+                    push_shape_text(para, text, run_has_text, &current_style, theme_fonts);
+                    run_has_text = true;
+                }
+            }
             Ok(quick_xml::events::Event::Text(ref t)) => {
-                if in_text && let Ok(text) = t.xml_content(OOXML_XML_VERSION) {
-                    if let Some(para) = current_para.as_mut() {
-                        let mut style = current_style.clone();
-                        // An `<a:rPr>` without `<a:latin>` - how Excel writes
-                        // plain shape labels - resolves to the theme's minor
-                        // Latin font in DrawingML, not to a renderer default
-                        // (issue #461).
-                        if style.font_family.is_none() {
-                            style.font_family = theme_fonts.minor_latin.clone();
-                        }
-                        para.runs.push(Run {
-                            text: text.to_string(),
-                            style,
-                            href: None,
-                            footnote: None,
-                            inline_box: None,
-                        });
-                    }
-                } else if let (Some(is_from), Some(field)) = (corner_target, current_field)
+                if let (Some(is_from), Some(field)) = (corner_target, current_field)
                     && let Ok(text) = t.xml_content(OOXML_XML_VERSION)
                     && let Ok(number) = text.trim().parse::<i64>()
                 {

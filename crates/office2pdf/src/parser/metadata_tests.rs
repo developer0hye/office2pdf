@@ -27,6 +27,17 @@ fn test_parse_core_xml_full_metadata() {
     assert_eq!(meta.modified.as_deref(), Some("2024-07-20T14:00:00Z"));
 }
 
+/// A value holds every character that XML writes as a reference (issue #3013).
+#[test]
+fn a_value_keeps_its_escaped_characters() {
+    let meta = parse_core_xml(
+        r#"<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Research &amp; Development &lt;2026&gt;</dc:title><dc:creator>Zo&#235; <![CDATA[& Co]]></dc:creator><dc:subject>&quot;Plan&quot;</dc:subject></cp:coreProperties>"#,
+    );
+    assert_eq!(meta.title.as_deref(), Some("Research & Development <2026>"));
+    assert_eq!(meta.author.as_deref(), Some("Zo\u{eb} & Co"));
+    assert_eq!(meta.subject.as_deref(), Some("\"Plan\""));
+}
+
 #[test]
 fn test_parse_core_xml_partial_metadata() {
     let xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

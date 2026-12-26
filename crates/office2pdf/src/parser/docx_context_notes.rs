@@ -9,7 +9,7 @@ use super::super::text::parse_theme_fonts;
 use super::super::text::{RunFontFamilies, ThemeFonts};
 use crate::ir::TextStyle;
 use crate::parser::units::half_points_to_pt;
-use crate::parser::xml_util::parse_hex_color;
+use crate::parser::xml_util::{event_text, parse_hex_color};
 
 // ── Footnote / Endnote support ──────────────────────────────────────────
 
@@ -275,10 +275,12 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                 }
                 _ => {}
             },
-            Ok(quick_xml::events::Event::Text(ref element)) => {
-                if in_text && let Ok(text) = element.xml_content(OOXML_XML_VERSION) {
-                    run.text.push_str(&text);
-                }
+            Ok(
+                ref event @ (quick_xml::events::Event::Text(_)
+                | quick_xml::events::Event::GeneralRef(_)
+                | quick_xml::events::Event::CData(_)),
+            ) if in_text => {
+                run.text.extend(event_text(event));
             }
             Ok(quick_xml::events::Event::Eof) => break,
             Err(_) => break,

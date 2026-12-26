@@ -120,6 +120,16 @@ fn test_parse_smartart_data_multi_run_text() {
     assert_eq!(texts(&items), vec!["Hello World"]);
 }
 
+/// Characters that XML writes as a reference (issue #3013).
+#[test]
+fn a_node_keeps_its_escaped_characters() {
+    let xml = r#"<dgm:dataModel xmlns:dgm="http://schemas.openxmlformats.org/drawingml/2006/diagram" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><dgm:ptLst><dgm:pt modelId="1"><dgm:t><a:p><a:r><a:t>R&amp;D &lt; &#8364;5</a:t></a:r></a:p></dgm:t></dgm:pt></dgm:ptLst></dgm:dataModel>"#;
+    assert_eq!(
+        texts(&parse_smartart_data_xml(xml)),
+        vec!["R&D < \u{20ac}5"]
+    );
+}
+
 #[test]
 fn test_parse_smartart_data_node_without_type_defaults_to_node() {
     // Points without an explicit type attribute default to "node"

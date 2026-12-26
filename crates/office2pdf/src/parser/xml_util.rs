@@ -44,6 +44,17 @@ pub(crate) fn decode_general_ref(reference: &quick_xml::events::BytesRef<'_>) ->
     Some(quick_xml::escape::unescape(&wrapped).ok()?.into_owned())
 }
 
+/// The characters that an event inside a text element stands for: a piece of its text, or a
+/// reference between two pieces. `None` for every other event.
+pub(crate) fn event_text(event: &Event<'_>) -> Option<String> {
+    match event {
+        Event::Text(text) => Some(text.xml_content(OOXML_XML_VERSION).ok()?.into_owned()),
+        Event::CData(text) => Some(text.xml_content(OOXML_XML_VERSION).ok()?.into_owned()),
+        Event::GeneralRef(reference) => decode_general_ref(reference),
+        _ => None,
+    }
+}
+
 /// Skip an XML element and all its children, consuming events until the
 /// matching end tag is found. `end_tag` is the local name of the element.
 pub(crate) fn skip_element(reader: &mut Reader<&[u8]>, end_tag: &[u8]) {
