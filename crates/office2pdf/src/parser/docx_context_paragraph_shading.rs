@@ -14,7 +14,7 @@ use crate::ir::Color;
 use crate::parser::xml_util;
 
 use super::paragraph_cursor::{
-    ParagraphCursor, ScannedParagraph, attribute_value, scan_body_paragraphs,
+    ParagraphCursor, PropertyOwner, ScannedParagraph, attribute_value, scan_body_paragraphs,
 };
 
 fn shading_fill(reader: &Reader<&[u8]>, element: &BytesStart<'_>) -> Option<Color> {
@@ -41,8 +41,8 @@ impl ParagraphShadingContext {
     }
 
     fn scan(xml: &str) -> Vec<ScannedParagraph<Option<Color>>> {
-        scan_body_paragraphs(xml, |reader, element, background| {
-            if element.local_name().as_ref() == b"shd" {
+        scan_body_paragraphs(xml, |reader, element, owner, background| {
+            if owner == PropertyOwner::Paragraph && element.local_name().as_ref() == b"shd" {
                 *background = shading_fill(reader, element);
             }
         })
@@ -119,6 +119,32 @@ mod tests {
             Some(Color::new(0xF4, 0xF4, 0xF4))
         );
         assert_eq!(context.next_background(None), None);
+    }
+
+    /// Word shades the paragraph with its own fill, whatever its mark states.
+    #[test]
+    fn leaves_the_shading_of_the_paragraph_mark_out() {
+        let blue = r#"<w:shd w:fill="DDEBF7"/>"#;
+        let paragraphs: String = [
+            ("", r#"<w:rPr><w:shd w:fill="C6E0B4"/></w:rPr>"#),
+            (blue, r#"<w:rPr><w:shd w:fill="C6E0B4"/></w:rPr>"#),
+            (blue, r#"<w:rPr><w:shd w:fill="auto"/></w:rPr>"#),
+            (blue, "<w:rPr/>"),
+        ]
+        .iter()
+        .map(|(own, mark)| format!("<w:p><w:pPr>{own}{mark}</w:pPr></w:p>"))
+        .collect();
+        let context = ParagraphShadingContext::from_xml(Some(&format!(
+            r#"<w:document xmlns:w="urn:w"><w:body>{paragraphs}</w:body></w:document>"#
+        )));
+
+        assert_eq!(context.next_background(None), None);
+        for _ in 0..3 {
+            assert_eq!(
+                context.next_background(None),
+                Some(Color::new(0xDD, 0xEB, 0xF7))
+            );
+        }
     }
 
     /// The fallback copy of a text box holds paragraphs docx-rs discards, so

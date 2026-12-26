@@ -176,7 +176,7 @@ pub(super) fn scan_paragraph_flag(
     property: &[u8],
 ) -> Vec<ScannedParagraph<bool>> {
     let paragraphs: Vec<ScannedParagraph<Option<bool>>> =
-        scan_body_paragraphs(xml, |reader, element, own: &mut Option<bool>| {
+        scan_body_paragraphs(xml, |reader, element, _owner, own: &mut Option<bool>| {
             if element.local_name().as_ref() == property {
                 *own = Some(on_off_value(reader, element));
             }

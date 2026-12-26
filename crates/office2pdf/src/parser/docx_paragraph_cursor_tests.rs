@@ -289,3 +289,36 @@ fn an_empty_paragraph_does_not_shift_bidi() {
         .collect();
     assert_eq!(right_to_left, vec!["Right to left".to_string()]);
 }
+
+/// Word shades a paragraph with its own fill, never with that of its mark. The
+/// expected fills are those of its export (issue #3049).
+#[test]
+fn the_shading_of_a_mark_does_not_reach_its_paragraph() {
+    const FIXTURE: &[u8] =
+        include_bytes!("../../../../tests/fixtures/docx/issue-3049-mark-shading.docx");
+    let blue: Option<Color> = Some(Color::new(0xDD, 0xEB, 0xF7));
+    let expected = [
+        ("The ferry leaves at nine.", None),
+        ("The ferry leaves at ten.", blue),
+        ("The ferry leaves at eleven.", blue),
+        ("The ferry leaves at noon.", blue),
+        ("The ferry leaves at one.", blue),
+        ("", None),
+        ("The ferry leaves at two.", None),
+        ("Check the ropes", None),
+        ("Close the gate", None),
+    ];
+
+    let (doc, _warnings) = DocxParser
+        .parse(FIXTURE, &ConvertOptions::default())
+        .unwrap();
+    let found = backgrounds(&doc);
+
+    for (text, background) in expected {
+        assert_eq!(
+            found.iter().find(|(found_text, _)| found_text == text),
+            Some(&(text.to_string(), background)),
+            "{text}"
+        );
+    }
+}

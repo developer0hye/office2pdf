@@ -20,7 +20,9 @@ use std::cell::RefCell;
 
 use crate::ir::{Paragraph, Run};
 
-use super::paragraph_cursor::{ParagraphCursor, ScannedParagraph, scan_body_paragraphs};
+use super::paragraph_cursor::{
+    ParagraphCursor, PropertyOwner, ScannedParagraph, scan_body_paragraphs,
+};
 
 pub(in super::super) struct ParagraphMarkContext {
     /// Whether each paragraph's mark is absent from the final document.
@@ -81,12 +83,12 @@ impl ParagraphMarkContext {
     }
 
     fn scan(xml: &str) -> Vec<ScannedParagraph<bool>> {
-        scan_body_paragraphs(xml, |_reader, element, is_removed| {
-            // Every element inside the paragraph's own `w:pPr` reaches here,
-            // and `w:pPrChange`/`w:rPrChange` — the only other places a `w:pPr`
-            // subtree can name a revision — are walked past, so a `w:del` or
-            // `w:moveFrom` seen here belongs to the mark's own `w:rPr`.
-            if matches!(element.local_name().as_ref(), b"del" | b"moveFrom") {
+        scan_body_paragraphs(xml, |_reader, element, owner, is_removed| {
+            // `w:rPrChange` is walked past, so a `w:del` or `w:moveFrom` of the
+            // mark is its current state.
+            if owner == PropertyOwner::Mark
+                && matches!(element.local_name().as_ref(), b"del" | b"moveFrom")
+            {
                 *is_removed = true;
             }
         })

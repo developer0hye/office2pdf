@@ -53,7 +53,7 @@ impl WordWrapContext {
     }
 
     fn scan(xml: &str) -> Vec<ScannedParagraph<Option<bool>>> {
-        scan_body_paragraphs(xml, |reader, element, word_wrap| {
+        scan_body_paragraphs(xml, |reader, element, _owner, word_wrap| {
             if element.local_name().as_ref() == b"wordWrap" {
                 *word_wrap = word_wrap_value(reader, element);
             }

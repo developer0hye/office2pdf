@@ -64,16 +64,26 @@ pub(in super::super) struct ScannedParagraph<T> {
     pub(in super::super) value: T,
 }
 
+/// What an element inside a paragraph's `w:pPr` describes. `w:shd` can stand in
+/// both places, and Word paints the paragraph with its own only (issue #3049).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(in super::super) enum PropertyOwner {
+    Paragraph,
+    /// The paragraph mark: the element stands in the paragraph's `w:rPr`, or is
+    /// that `w:rPr` when it has content.
+    Mark,
+}
+
 /// One entry per `w:p` of `document.xml` the converter reaches, in the order
 /// it reaches them: the body's paragraphs, its table cells' and its DrawingML
 /// text boxes', but none under a skipped subtree.
 ///
-/// `read_property` sees every element inside a paragraph's own `w:pPr`,
-/// including the run properties of its paragraph mark, and writes what it
+/// `read_property` sees every element inside a paragraph's own `w:pPr`, with
+/// whether it describes the paragraph or its mark, and writes what it
 /// recognises into that paragraph's value.
 pub(in super::super) fn scan_body_paragraphs<T: Default>(
     xml: &str,
-    mut read_property: impl FnMut(&Reader<&[u8]>, &BytesStart<'_>, &mut T),
+    mut read_property: impl FnMut(&Reader<&[u8]>, &BytesStart<'_>, PropertyOwner, &mut T),
 ) -> Vec<ScannedParagraph<T>> {
     let mut reader = Reader::from_str(xml);
     reader.config_mut().trim_text(true);
@@ -83,6 +93,7 @@ pub(in super::super) fn scan_body_paragraphs<T: Default>(
     let mut open_paragraphs: Vec<usize> = Vec::new();
     let mut in_body = false;
     let mut in_paragraph_properties = false;
+    let mut owner = PropertyOwner::Paragraph;
     let mut skipped_depth: usize = 0;
 
     loop {
@@ -102,6 +113,7 @@ pub(in super::super) fn scan_body_paragraphs<T: Default>(
                         in_paragraph_properties = false;
                     }
                     b"pPr" => in_paragraph_properties = false,
+                    b"rPr" => owner = PropertyOwner::Paragraph,
                     _ => {}
                 }
                 continue;
@@ -132,8 +144,11 @@ pub(in super::super) fn scan_body_paragraphs<T: Default>(
                 }
             }
             _ if in_paragraph_properties => {
+                if name.as_ref() == b"rPr" && !is_empty {
+                    owner = PropertyOwner::Mark;
+                }
                 if let Some(&index) = open_paragraphs.last() {
-                    read_property(&reader, &element, &mut paragraphs[index].value);
+                    read_property(&reader, &element, owner, &mut paragraphs[index].value);
                 }
             }
             _ => {}
@@ -217,11 +232,14 @@ mod tests {
     /// Every `w:shd`-style property is read the same way, so the walk is
     /// exercised here with a marker attribute.
     fn scan_markers(xml: &str) -> Vec<(Option<String>, Option<String>)> {
-        scan_body_paragraphs(xml, |reader, element, marker: &mut Option<String>| {
-            if element.local_name().as_ref() == b"mark" {
-                *marker = attribute_value(reader, element, b"val");
-            }
-        })
+        scan_body_paragraphs(
+            xml,
+            |reader, element, _owner, marker: &mut Option<String>| {
+                if element.local_name().as_ref() == b"mark" {
+                    *marker = attribute_value(reader, element, b"val");
+                }
+            },
+        )
         .into_iter()
         .map(|paragraph| (paragraph.style_id, paragraph.value))
         .collect()
