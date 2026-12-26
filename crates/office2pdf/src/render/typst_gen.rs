@@ -281,15 +281,13 @@ struct GenCtx {
     /// change its body frame without changing the page that already began.
     active_page_size: Option<PageSize>,
     active_page_margins: Option<Margins>,
-    /// The top margin the active page setup writes, where a line that opens
-    /// a page lands. A header taller than the section's margin grows it, unless
-    /// the body may overlap the header ([`HeaderFooter::body_keeps_margin`]).
-    active_body_top_pt: Option<f64>,
+    /// Where a line that opens a page of the active page setup lands.
+    active_body_top: Option<BodyTop>,
     /// Where the body text ends as the bottom margin of the active page setup
     /// sets it, from the top of the page. A footer taller than the section's
     /// margin raises it, unless the body may overlap the footer
     /// ([`HeaderFooter::body_keeps_margin`]); what
-    /// [`write_first_page_bottom_reserve`] makes of a first page is not in it.
+    /// [`write_first_page_body`] makes of a first page is not in it.
     active_body_bottom_pt: Option<f64>,
     /// Whether the flow section before the one being written ends at a page
     /// or column break, so the new section opens at a page or column top.
@@ -424,7 +422,7 @@ impl GenCtx {
             available_measure_pt: None,
             active_page_size: None,
             active_page_margins: None,
-            active_body_top_pt: None,
+            active_body_top: None,
             active_body_bottom_pt: None,
             previous_flow_ends_at_layout_break: false,
             next_page_top_gap_id: 0,
@@ -982,9 +980,9 @@ fn generate_flow_page(
         }
     }
     if !begins_continuously {
-        let first_page_reserve_pt: f64 = write_flow_page_setup(out, page, &size, false, ctx)?;
+        let first_page: FirstPageBody = write_flow_page_setup(out, page, &size, false, ctx)?;
         out.push('\n');
-        write_first_page_bottom_reserve(out, first_page_reserve_pt);
+        write_first_page_body(out, &first_page);
     }
     // The marker sits at the section's first page, so a first-page header can
     // resolve which page that is without assuming the section starts the
@@ -1008,7 +1006,7 @@ fn generate_flow_page(
         page_numbers::write_page_number_restart(
             out,
             start,
-            ctx.active_body_top_pt.filter(|_| begins_continuously),
+            ctx.active_body_top.filter(|_| begins_continuously),
             page.even_pages.is_some().then_some(ctx.number_phase),
         );
         ctx.number_phase = ctx
@@ -3659,10 +3657,13 @@ fn flow_header_value(
         .distance_from_edge
         // Keep float noise out of the emitted source.
         .map(|distance| ((top_margin_pt - distance) * 100.0).round() / 100.0);
-    // A story that holds a table is as tall as Word's, so its margin has no
-    // room for the shift that a clamped band would need.
+    // The margin has no room for the shift that a clamped band would need where a header,
+    // this one or another of the section's, made it larger than `w:top`, nor below a story
+    // that holds a table and is as tall as Word's.
     let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
-    let is_unclamped: bool = header.body_keeps_margin || hf_story_holds_a_table(header);
+    let is_unclamped: bool = header.body_keeps_margin
+        || hf_story_holds_a_table(header)
+        || top_margin_pt > page.margins.top;
     if let Some(room) = header_room.filter(|_| is_unclamped) {
         write_unclamped_header(&mut out, header, room, text_width, line_grid_pitch, ctx);
         return FlowHeaderValue {
@@ -3706,12 +3707,77 @@ fn flow_header_value(
     }
 }
 
+/// Build the header value for the section's first page, whose body starts at
+/// `first_page_top_pt` where the other pages start at `margin_pt`.
+///
+/// Typst sets a header in a frame as tall as the top margin and aligns it to the bottom, so
+/// a story whose room comes from another top would ride up or down with the difference.
+/// Where the two differ, this one is placed from the top of the page.
+fn first_page_header_value(
+    header: &HeaderFooter,
+    page: &FlowPage,
+    size: &PageSize,
+    (margin_pt, first_page_top_pt): (f64, f64),
+    ctx: &mut GenCtx,
+) -> FlowHeaderValue {
+    let distance_pt: Option<f64> = header
+        .distance_from_edge
+        .filter(|distance_pt| margin_pt != first_page_top_pt && first_page_top_pt > *distance_pt);
+    let mut value: FlowHeaderValue = flow_header_value(header, page, size, first_page_top_pt, ctx);
+    if let Some(distance_pt) = distance_pt {
+        value.markup = format!(
+            "place(top, dy: {}pt, {})",
+            format_f64(distance_pt),
+            value.markup
+        );
+    }
+    value
+}
+
 /// The pitch of the grid a flow page's lines snap to, if they do.
 fn flow_page_line_grid_pitch(page: &FlowPage) -> Option<f64> {
     page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines)
 }
 
-/// The top margin the page needs, in points.
+/// The top margin a section's pages need, and by how much the first page's
+/// differs from it, in points.
+///
+/// Word starts the body of each page below the header it shows (issue #2216).
+/// One margin serves the section, so it is the one the default header needs, or
+/// the header of the even pages where that is taller, and
+/// [`write_first_page_body`] makes the difference where `w:titlePg` gives
+/// the first page a header of another height. A continuation page is never the
+/// section's first page, so it needs no difference (issue #2224).
+///
+/// `TODO(#2373)` the first header of a continuous section that shares this
+/// setup counts for neither.
+fn flow_page_top_margins_pt(
+    page: &FlowPage,
+    size: &PageSize,
+    default_text: Option<&TextStyle>,
+    continuation_page: bool,
+) -> (f64, f64) {
+    let needed_pt = |header: Option<&HeaderFooter>| -> f64 {
+        header
+            .and_then(|header| header_reach_pt(header, page, size, default_text, continuation_page))
+            .unwrap_or(0.0)
+            .max(page.margins.top)
+    };
+    let even_header: Option<&HeaderFooter> = page
+        .even_pages
+        .as_ref()
+        .and_then(|even| even.header.as_ref());
+    let default_pt: f64 = needed_pt(page.header.as_ref()).max(needed_pt(even_header));
+    let first_pt: f64 = page
+        .first_header
+        .as_ref()
+        .filter(|_| !continuation_page)
+        .map_or(default_pt, |header| needed_pt(Some(header)));
+    (default_pt, first_pt - default_pt)
+}
+
+/// How far the body starts below the top of a page that shows `header`, in
+/// points, or `None` where the section's own margin has room for it.
 ///
 /// Word's header band is `w:top - w:header`, and a header taller than it grows
 /// the top margin rather than overprinting the body. Before this, a header of
@@ -3719,13 +3785,9 @@ fn flow_page_line_grid_pitch(page: &FlowPage) -> Option<f64> {
 /// body text; the reference export pushes the body below all four (issue #736).
 /// On continuation pages, a page-anchored header shape that crosses the body
 /// top margin also reserves its bottom and any following empty header line
-/// boxes, as Word does (issue #1995). A table in the story's flow counts with
-/// the story's lines (issue #2250), except in a section whose first page has
-/// its own story (`TODO(#2216)` below).
-///
-/// A continuation page is one a continuous section sets up again after a page
-/// break it holds. It is never the section's first page, so it reserves only
-/// the default story (issue #2224).
+/// boxes, as Word does (issue #1995). A continuation page is one a continuous
+/// section sets up again after a page break it holds. A table in the story's
+/// flow counts with the story's lines (issue #2250).
 ///
 /// Otherwise `w:top` is left alone, so the common case emits exactly what it
 /// always did. A header the body may overlap
@@ -3733,118 +3795,87 @@ fn flow_page_line_grid_pitch(page: &FlowPage) -> Option<f64> {
 /// face cannot be measured, its nonempty text cannot contribute a guessed
 /// height. Empty flow lines after a known overlay still reserve their
 /// declared/default font size and paragraph spacing.
-fn flow_page_top_margin_pt(
+fn header_reach_pt(
+    header: &HeaderFooter,
     page: &FlowPage,
     size: &PageSize,
     default_text: Option<&TextStyle>,
     continuation_page: bool,
-) -> f64 {
-    // One margin serves the whole section, so where `w:titlePg` gives the first
-    // page its own story both have to fit it — taking the default story alone
-    // would leave a taller first-page header overprinting page one, which is
-    // the same defect one page in (#846 added that second story). So does the
-    // header of the even pages.
-    // TODO(#2216): Word starts the body of each page below the header it shows.
-    let first_header: Option<&HeaderFooter> =
-        page.first_header.as_ref().filter(|_| !continuation_page);
-    let even_header: Option<&HeaderFooter> = page
-        .even_pages
-        .as_ref()
-        .and_then(|even| even.header.as_ref());
-    [page.header.as_ref(), first_header, even_header]
-        .into_iter()
-        .flatten()
-        .filter(|header| !header.body_keeps_margin)
-        .filter_map(|header| {
-            let overlay_bottom: Option<f64> = continuation_page
-                .then(|| page_anchored_header_shape_bottom_pt(header, size, page.margins.top))
-                .flatten();
-            // TODO(#2216): one margin serves both stories of a `w:titlePg`
-            // section, so a default story's table would also lower a first
-            // page that does not show it. Microsoft's Initials resume template
-            // has a 147.6pt exact-row table in its default header and no
-            // first-page story, and that one-page resume ran to two. Reserve
-            // tables there once the margin is per page (#2300).
-            let story_tables_pt: f64 = if first_header.is_none() {
-                hf_story_tables_height_pt(header, flow_page_line_grid_pitch(page))
-            } else {
-                0.0
-            };
-            // A story of nothing but empty paragraphs still has their lines
-            // (issue #2056), and one of nothing but a table its rows.
-            if !hf_has_flow_content(header)
-                && !header
-                    .paragraphs
-                    .iter()
-                    .any(hf_paragraph_is_empty_flow_line)
-                && overlay_bottom.is_none()
-                && story_tables_pt <= 0.0
-            {
-                return None;
-            }
+) -> Option<f64> {
+    if header.body_keeps_margin {
+        return None;
+    }
+    let overlay_bottom: Option<f64> = continuation_page
+        .then(|| page_anchored_header_shape_bottom_pt(header, size, page.margins.top))
+        .flatten();
+    let story_tables_pt: f64 = hf_story_tables_height_pt(header, flow_page_line_grid_pitch(page));
+    // A story of nothing but empty paragraphs still has their lines
+    // (issue #2056), and one of nothing but a table its rows.
+    if !hf_has_flow_content(header)
+        && !header
+            .paragraphs
+            .iter()
+            .any(hf_paragraph_is_empty_flow_line)
+        && overlay_bottom.is_none()
+        && story_tables_pt <= 0.0
+    {
+        return None;
+    }
 
-            // The band runs from the `w:header` line down, so a story that
-            // overflows needs the margin to reach the bottom of its content.
-            // On continuation pages, also retain the empty flow paragraphs
-            // that follow a page-anchored header overlay; Word reserves their
-            // line boxes even though they paint no text.
-            let text_width_pt: f64 = size.width - page.margins.left - page.margins.right;
-            let distance_pt: f64 = header.distance_from_edge.unwrap_or(0.0);
-            let content_reach = |line_heights: HfLineHeights| -> Option<f64> {
-                hf_content_height_pt(
-                    header,
-                    default_text,
-                    overlay_bottom.is_some(),
-                    text_width_pt,
-                    line_heights,
-                )
-                .map(|height| distance_pt + height)
-            };
-            // Where the drawn story's lines end, and where Word's own story
-            // ends once each line takes its stated height and each paragraph
-            // its spacing.
-            let drawn_lines: HfLineHeights = if hf_story_draws_line_boxes(header, HfStoryEdge::Top)
-            {
-                HfLineHeights::Boxed
-            } else {
-                HfLineHeights::Natural
-            };
-            let drawn_reach: Option<f64> = content_reach(drawn_lines);
-            // Word stacks the story's flow tables with its paragraphs. The
-            // drawn reach leaves them out because it only makes room for the
-            // band shift, which nothing clamps in a story that holds a table.
-            let word_reach: Option<f64> =
-                content_reach(HfLineHeights::Declared).map(|reach| reach + story_tables_pt);
-            if drawn_reach.is_none() && word_reach.is_none() && overlay_bottom.is_none() {
-                return None;
-            }
-            let overlay_reach: f64 = overlay_bottom
-                .map(|bottom| {
-                    bottom + hf_last_flow_paragraph_height_pt(header, default_text).unwrap_or(0.0)
-                })
-                .unwrap_or(0.0);
-            let reach: f64 = drawn_reach.unwrap_or(0.0).max(overlay_reach);
-            let word_reach: f64 = word_reach.unwrap_or(0.0);
-            // A story that fits its band is left exactly as it renders today,
-            // clamp and all. Growing those too would move the body a fraction
-            // of a point on ordinary documents — measured at 0.63pt for a
-            // single 12pt Malgun line well inside its band — which is a
-            // different change from stopping an overflow, and one no reference
-            // export here justifies.
-            if reach.max(word_reach) <= page.margins.top {
-                return None;
-            }
-            // An overflowing story needs room for the ascent correction as
-            // well, or `write_shifted_header_band` clamps the shift straight
-            // back off: the two-line Malgun letterhead measured 41.4984pt of
-            // content against a 41.5pt band, 0.0016pt of room for a 6.84pt
-            // shift (#629 seats that baseline). That clamp measures the drawn
-            // story, so the room is kept against its reach. Word starts the
-            // body below its own exact lines without that correction: a 160pt
-            // line 6pt down starts the body at 166pt (issue #2056).
-            Some((reach + header_band_shift_pt(header).unwrap_or(0.0).max(0.0)).max(word_reach))
+    // The band runs from the `w:header` line down, so a story that
+    // overflows needs the margin to reach the bottom of its content.
+    // On continuation pages, also retain the empty flow paragraphs
+    // that follow a page-anchored header overlay; Word reserves their
+    // line boxes even though they paint no text.
+    let text_width_pt: f64 = size.width - page.margins.left - page.margins.right;
+    let distance_pt: f64 = header.distance_from_edge.unwrap_or(0.0);
+    let content_reach = |line_heights: HfLineHeights| -> Option<f64> {
+        hf_content_height_pt(
+            header,
+            default_text,
+            overlay_bottom.is_some(),
+            text_width_pt,
+            line_heights,
+        )
+        .map(|height| distance_pt + height)
+    };
+    // Where the drawn story's lines end, and where Word's own story
+    // ends once each line takes its stated height and each paragraph
+    // its spacing.
+    let drawn_lines: HfLineHeights = if hf_story_draws_line_boxes(header, HfStoryEdge::Top) {
+        HfLineHeights::Boxed
+    } else {
+        HfLineHeights::Natural
+    };
+    let drawn_reach: Option<f64> = content_reach(drawn_lines);
+    // Word stacks the story's flow tables with its paragraphs, so only
+    // `word_reach` counts them.
+    let word_reach: Option<f64> =
+        content_reach(HfLineHeights::Declared).map(|reach| reach + story_tables_pt);
+    if drawn_reach.is_none() && word_reach.is_none() && overlay_bottom.is_none() {
+        return None;
+    }
+    let overlay_reach: f64 = overlay_bottom
+        .map(|bottom| {
+            bottom + hf_last_flow_paragraph_height_pt(header, default_text).unwrap_or(0.0)
         })
-        .fold(page.margins.top, f64::max)
+        .unwrap_or(0.0);
+    let reach: f64 = drawn_reach.unwrap_or(0.0).max(overlay_reach);
+    let word_reach: f64 = word_reach.unwrap_or(0.0);
+    // A story that fits its band is left exactly as it renders today,
+    // clamp and all. Growing those too would move the body a fraction
+    // of a point on ordinary documents — measured at 0.63pt for a
+    // single 12pt Malgun line well inside its band — which is a
+    // different change from stopping an overflow, and one no reference
+    // export here justifies.
+    if reach.max(word_reach) <= page.margins.top {
+        return None;
+    }
+    // Word starts the body where the last line of the story ends: 116.5pt down below
+    // seven Arial 10pt lines from 36pt on (issue #2216), 166pt below an exact line of
+    // 160pt from 6pt on (issue #2056). The shift that seats the first baseline adds
+    // nothing, because the story is not clamped to its band then.
+    Some(reach.max(word_reach))
 }
 
 /// The least height a page keeps for its body when its footer grows the bottom
@@ -3862,7 +3893,7 @@ const MIN_BODY_HEIGHT_PT: f64 = 72.0;
 /// the body may overlap the story ([`HeaderFooter::body_keeps_margin`]). One
 /// margin serves the section, so it is the one the default footer needs, or
 /// the footer of the even pages where that is taller, and
-/// [`write_first_page_bottom_reserve`] makes the difference where `w:titlePg`
+/// [`write_first_page_body`] makes the difference where `w:titlePg`
 /// gives the first page a footer of another height. Typst sets the footnotes of
 /// a page on its margin all the same, so a section that has one takes the
 /// larger margin for all of its pages.
@@ -3948,19 +3979,23 @@ fn blocks_hold_a_footnote(blocks: &[Block]) -> bool {
     })
 }
 
-/// Make the body of the section's first page end `reserve_pt` higher than its
-/// margin, or lower where it is negative. A float at the bottom of a page takes
-/// its height and clearance off that page only, so an empty one with nothing
-/// but a clearance moves the end of the text.
-fn write_first_page_bottom_reserve(out: &mut String, reserve_pt: f64) {
-    if reserve_pt.abs() < 0.005 {
-        return;
+/// Make the body of the section's first page start lower and end higher than its margins do,
+/// or the other way round where an amount is negative. A float at the edge of a page takes its
+/// height and clearance off that page only, so an empty one with nothing but a clearance moves
+/// the text. It does so for all columns of the page.
+fn write_first_page_body(out: &mut String, first_page: &FirstPageBody) {
+    for (edge, amount_pt) in [
+        ("top", first_page.top_offset_pt),
+        ("bottom", first_page.bottom_reserve_pt),
+    ] {
+        if amount_pt.abs() >= 0.005 {
+            let _ = writeln!(
+                out,
+                "#place({edge}, float: true, clearance: {}pt, block(width: 0pt, height: 0pt))",
+                format_f64(amount_pt)
+            );
+        }
     }
-    let _ = writeln!(
-        out,
-        "#place(bottom, float: true, clearance: {}pt, block(width: 0pt, height: 0pt))",
-        format_f64(reserve_pt)
-    );
 }
 
 /// Which layout [`hf_content_height_pt`] measures a header or footer story in.
@@ -4517,13 +4552,50 @@ use page_borders::page_border_layer_markup;
 mod line_numbering;
 use line_numbering::write_line_numbering;
 
+/// How the body of a section's first page differs from that of its other pages, in points:
+/// how much lower it starts and how much higher it ends.
+#[derive(Default)]
+struct FirstPageBody {
+    top_offset_pt: f64,
+    bottom_reserve_pt: f64,
+}
+
+/// The top of the body text of a page setup's pages, in points.
+#[derive(Clone, Copy)]
+struct BodyTop {
+    /// The top margin that the setup writes. A header taller than the section's margin
+    /// grows it, unless the body may overlap the header
+    /// ([`HeaderFooter::body_keeps_margin`]).
+    margin_pt: f64,
+    /// The section whose first page starts its body somewhere else, and where.
+    first_page: Option<(usize, f64)>,
+}
+
+impl BodyTop {
+    /// Typst code for how low a line can be that opens the current page. Needs a context
+    /// where the first page differs.
+    fn limit_expression(self) -> String {
+        // The layout is off by float noise.
+        let limit = |top_pt: f64| format!("{}pt", format_f64(top_pt + 0.01));
+        match self.first_page {
+            None => limit(self.margin_pt),
+            Some((section_index, top_pt)) => format!(
+                "(if here().page() == {} {{ {} }} else {{ {} }})",
+                section_first_page_expression(section_index),
+                limit(top_pt),
+                limit(self.margin_pt)
+            ),
+        }
+    }
+}
+
 fn write_flow_page_setup(
     out: &mut String,
     page: &FlowPage,
     size: &PageSize,
     continuation_page: bool,
     ctx: &mut GenCtx,
-) -> Result<f64, ConvertError> {
+) -> Result<FirstPageBody, ConvertError> {
     ctx.active_page_size = Some(*size);
     ctx.active_page_margins = Some(page.margins);
     // A section may declare only a first-page story — `w:titlePg` with just a
@@ -4545,24 +4617,32 @@ fn write_flow_page_setup(
         && members.is_empty()
     {
         write_page_setup(out, size, &page.margins, ctx);
-        ctx.active_body_top_pt = Some(page.margins.top);
+        ctx.active_body_top = Some(BodyTop {
+            margin_pt: page.margins.top,
+            first_page: None,
+        });
         ctx.active_body_bottom_pt = Some(size.height - page.margins.bottom);
-        return Ok(0.0);
+        return Ok(FirstPageBody::default());
     }
 
     // An overflowing header or a page-anchored overlay on a continuation page
     // grows the margin instead of overprinting the body (issues #736, #1995).
-    let top_margin_pt: f64 = flow_page_top_margin_pt(
+    let (top_margin_pt, first_page_top_offset_pt): (f64, f64) = flow_page_top_margins_pt(
         page,
         size,
         ctx.document_default_text.as_ref(),
         continuation_page,
     );
-    ctx.active_body_top_pt = Some(top_margin_pt);
+    let first_page_top_pt: f64 = top_margin_pt + first_page_top_offset_pt;
+    ctx.active_body_top = Some(BodyTop {
+        margin_pt: top_margin_pt,
+        first_page: (first_page_top_offset_pt != 0.0)
+            .then_some((ctx.flow_section_index, first_page_top_pt)),
+    });
     let (bottom_margin_pt, first_page_reserve_pt): (f64, f64) = flow_page_bottom_margins_pt(
         page,
         size,
-        top_margin_pt,
+        top_margin_pt.max(first_page_top_pt),
         ctx.document_default_text.as_ref(),
         continuation_page,
     );
@@ -4620,9 +4700,16 @@ fn write_flow_page_setup(
         let chosen_values: Vec<(String, FlowHeaderValue)> = chosen_headers
             .iter()
             .map(|(condition, header)| {
-                let value = header
-                    .map(|header| flow_header_value(header, page, size, top_margin_pt, ctx))
-                    .unwrap_or_default();
+                let is_first_page: bool =
+                    page.first_header.is_some() && *condition == own_first_page;
+                let value = match header {
+                    Some(header) if is_first_page => {
+                        let tops_pt = (top_margin_pt, first_page_top_pt);
+                        first_page_header_value(header, page, size, tops_pt, ctx)
+                    }
+                    Some(header) => flow_header_value(header, page, size, top_margin_pt, ctx),
+                    None => FlowHeaderValue::default(),
+                };
                 (condition.clone(), value)
             })
             .collect();
@@ -4794,7 +4881,10 @@ fn write_flow_page_setup(
 
     write_cleared_page_parts(out, parts, ctx);
     out.push_str(")\n");
-    Ok(first_page_reserve_pt)
+    Ok(FirstPageBody {
+        top_offset_pt: first_page_top_offset_pt,
+        bottom_reserve_pt: first_page_reserve_pt,
+    })
 }
 
 /// Where a `<wp:align>` puts a box of `extent` inside a reference frame of
@@ -5808,9 +5898,10 @@ fn hf_paragraph_metric_runs(paragraph: &crate::ir::HeaderFooterParagraph) -> Vec
 }
 
 /// Emit a header that starts `w:header` below the page edge whatever its height:
-/// one whose page keeps its top margin ([`HeaderFooter::body_keeps_margin`]), or
-/// one that holds a table. That is `room` points above the margin, or below it
-/// where that is negative, and the story may run on into the body.
+/// one whose page keeps its top margin ([`HeaderFooter::body_keeps_margin`]), one
+/// on a page whose top margin a header made larger, or one that holds a table.
+/// That is `room` points above the margin, or below it where that is negative.
+/// Only a story of the first kind may run on into the body.
 fn write_unclamped_header(
     out: &mut String,
     header: &HeaderFooter,
@@ -5835,17 +5926,10 @@ fn write_unclamped_header(
 
 /// Emit a pinned header band whose content is moved down by `shift` points.
 ///
-/// The band this shifts within is sized by [`flow_page_top_margin_pt`], which
-/// grows the top margin to hold the story's content *and* this shift, so the
-/// cap below has slack to spare on the stories it grows for. It binds as before
-/// on a story that fits its band, which that growth deliberately leaves alone. It still binds where the height could
-/// not be measured — the margin then stays at `w:top` — and it remains the
-/// backstop that keeps ink off the body if the two measurements ever disagree.
-///
-/// Word's growth was unconfirmed when this was written — every native `save as
-/// … format PDF` died with AppleEvent -1712 — and is now measured: against a
-/// reference export, four 12pt header lines in a 26.95pt band place the body
-/// below all four rather than interleaving with them (issue #736).
+/// It serves the stories that leave the top margin at `w:top`: those that fit
+/// their band, and those whose height could not be measured. The cap keeps ink
+/// off the body there. A story that [`flow_page_top_margins_pt`] grows the
+/// margin for goes through [`write_unclamped_header`].
 fn write_shifted_header_band(
     out: &mut String,
     header: &HeaderFooter,

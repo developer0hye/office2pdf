@@ -374,10 +374,10 @@ pub(super) fn generate_paragraph(
     } else {
         indent
     };
-    let page_top_gap: Option<(f64, f64)> = style
+    let page_top_gap: Option<(f64, super::BodyTop)> = style
         .space_before
         .filter(|gap| style.keeps_space_before_at_page_top && *gap > 0.0)
-        .zip(ctx.active_body_top_pt);
+        .zip(ctx.active_body_top);
     // The page-top gap goes inside the outermost block, so that block is
     // written even without an indent.
     let has_outer_spacing_block: bool = outer_indent.is_some() || page_top_gap.is_some();
@@ -462,8 +462,8 @@ pub(super) fn generate_paragraph(
         }
         write_empty_paragraph_unbreakable(out, is_empty_paragraph);
         out.push_str(")[\n");
-        if let Some((label, (gap, body_top_pt))) = page_top_gap_label.zip(page_top_gap) {
-            write_page_top_gap(out, &label, gap, body_top_pt);
+        if let Some((label, (gap, body_top))) = page_top_gap_label.zip(page_top_gap) {
+            write_page_top_gap(out, &label, gap, body_top);
         }
         if let Some(open) = float_wrap.as_deref().filter(|_| wraps_in_outer_block) {
             out.push_str(open);
@@ -3409,11 +3409,11 @@ fn write_block_spacing_params(
 /// at the body top. Typst lays a tag out with the next frame, so the label
 /// lands at the block's top whether or not the space is there, and the
 /// layout settles. Elsewhere on a page the block's own `above` stands.
-fn write_page_top_gap(out: &mut String, label: &str, gap: f64, body_top_pt: f64) {
+fn write_page_top_gap(out: &mut String, label: &str, gap: f64, body_top: super::BodyTop) {
     let _ = writeln!(
         out,
-        "#context if locate(<{label}>).position().y <= {}pt {{ v({}pt) }}",
-        format_f64(body_top_pt + 0.01),
+        "#context if locate(<{label}>).position().y <= {} {{ v({}pt) }}",
+        body_top.limit_expression(),
         format_f64(gap)
     );
 }

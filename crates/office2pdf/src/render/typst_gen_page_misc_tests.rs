@@ -4987,7 +4987,7 @@ fn header_top_margin_pt(
     let Page::Flow(page) = &doc.pages[0] else {
         panic!("the helper creates a flow page");
     };
-    flow_page_top_margin_pt(page, &page.size, None, false)
+    flow_page_top_margins_pt(page, &page.size, None, false).0
 }
 
 /// An exact header line taller than its band starts the body below that line.
@@ -5195,7 +5195,7 @@ fn header_table_top_margin_pt(
         .expect("the helper creates a header")
         .shapes
         .push(table);
-    flow_page_top_margin_pt(page, &page.size, None, continuation_page)
+    flow_page_top_margins_pt(page, &page.size, None, continuation_page).0
 }
 
 /// Word's natural line for Arial at this size, or `None` where the face is
@@ -5462,17 +5462,13 @@ fn a_header_table_inside_its_band_or_out_of_the_flow_leaves_the_margin() {
     );
 }
 
-/// A `w:titlePg` section keeps its header tables out of the margin for now.
-///
-/// One margin serves the section's first page and the pages after it, and
-/// Word shows no default header on a first page whose section declares
-/// `w:titlePg`. Microsoft's Initials resume template puts a 147.6pt exact-row
-/// table in its default header and has no first-page story; reserving the
-/// table lowered the one-page resume's body and ran it to two pages.
-/// This waits on a per-page margin (issue #2216).
+/// The default header's table lowers the pages that show it, not the first page of a
+/// `w:titlePg` section. Microsoft's Initials resume template puts a 147.6pt exact-row table
+/// in its default header and has no first-page story, so its one page starts at the 43.2pt
+/// margin (issue #2216).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn a_title_page_section_does_not_reserve_its_default_header_table_yet() {
+fn a_first_page_without_the_default_header_table_starts_at_its_own_margin() {
     let mut row = auto_header_table_row(vec![header_table_cell(vec![arial_cell_paragraph(
         "Banner", 12.0,
     )])]);
@@ -5493,10 +5489,11 @@ fn a_title_page_section_does_not_reserve_its_default_header_table_yet() {
         shapes: Vec::new(),
         ..HeaderFooter::default()
     });
-    let margin_pt: f64 = flow_page_top_margin_pt(page, &page.size, None, false);
+    let (margin_pt, first_page_pt) = flow_page_top_margins_pt(page, &page.size, None, false);
     assert!(
-        (margin_pt - 43.2).abs() < 0.001,
-        "a title-page section must keep its 43.2pt margin, got {margin_pt}pt"
+        (margin_pt - 176.4).abs() < 0.001 && (first_page_pt + 133.2).abs() < 0.001,
+        "the default pages start at 28.8 + 147.6pt and the first at 43.2pt, got {margin_pt}pt \
+         and {first_page_pt}pt"
     );
 }
 
@@ -5887,8 +5884,8 @@ fn spaced_arial_header_lines(gaps: &[(f64, f64)]) -> Vec<crate::ir::HeaderFooter
 /// Word for Mac keeps the first header paragraph's `w:before`, collapses each
 /// adjacent `w:after`/`w:before` pair to the larger gap, and keeps the last
 /// paragraph's `w:after` below its line; the native probes are pinned by
-/// [`header_spacing_probe_variants_start_the_body_where_word_does`]. Every gap
-/// here exceeds the drawn story's band shift, so the margin is Word's reach
+/// [`header_spacing_probe_variants_start_the_body_where_word_does`]. The shift
+/// that seats the first baseline adds nothing, so the margin is Word's reach
 /// exactly.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
@@ -6048,16 +6045,17 @@ fn probe_body_baseline_pt(
 /// 18pt (never their sum), and the last paragraph's `w:after` is reserved below
 /// it. A 1.5 or 0.5 multiple on every paragraph scales each 13.8pt line; at
 /// 0.5 Word's story fits its band and the body returns to the 72pt `w:top`,
-/// which the story drawn as Word's line boxes now matches (issue #2062). The
-/// zero-spacing control, which stays flowed, sits 2.75pt low through issue
-/// #2065 and is not listed.
+/// which the story drawn as Word's line boxes now matches (issue #2062). In the
+/// zero-spacing control the body follows the flowed story directly (issue
+/// #2065).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn header_spacing_probe_variants_start_the_body_where_word_does() {
     let fixture: &[u8] =
         include_bytes!("../../../../tests/fixtures/docx/issue-2056-header-spacing.docx");
     type Vary = fn(&mut [crate::ir::HeaderFooterParagraph]);
-    let variants: [(&str, Vary, f64); 10] = [
+    let variants: [(&str, Vary, f64); 11] = [
+        ("control", |_| {}, 88.56),
         (
             "first-before-120",
             |p| p[0].style.space_before = Some(6.0),
@@ -6217,10 +6215,11 @@ fn a_last_header_paragraphs_space_after_lowers_the_body_as_word_does() {
 /// Once a trailing empty paragraph grows the band, the header's first baseline
 /// takes Word's full ascent seat instead of a clamped one.
 ///
-/// The band shift that seats it is capped at the room the band leaves below
-/// the drawn story. In a 28.8pt band, three 12pt lines left none, so the
-/// first line sat on the compiler's cap-height seat: in the scraped
-/// specification with `w:top` 64.8pt, 3.47pt above Word's.
+/// The band shift that seats it used to be capped at the room the band left
+/// below the drawn story. In a 28.8pt band, three 12pt lines left none, so
+/// the first line sat on the compiler's cap-height seat: in the scraped
+/// specification with `w:top` 64.8pt, 3.47pt above Word's. A story that grows
+/// the margin is not clamped now (issue #2216).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn a_trailing_empty_header_paragraph_leaves_room_for_the_first_line_seat() {
@@ -6869,21 +6868,21 @@ fn a_page_anchored_header_shape_reserves_space_without_measurable_text_metrics()
             story_position: None,
         });
 
-    let top_margin_pt: f64 = flow_page_top_margin_pt(page, &page.size, None, true);
+    let (top_margin_pt, _) = flow_page_top_margins_pt(page, &page.size, None, true);
     assert!(
         (top_margin_pt - 103.16).abs() < 0.001,
         "a measured page-anchored overlay and the fallback empty line box must be reserved when header text metrics are unavailable, got {top_margin_pt}pt"
     );
 }
 
-/// A taller first-page story grows the shared margin too (issues #736, #846).
+/// A taller first-page header lowers its page's body too (issues #736, #846).
 ///
-/// One margin serves the whole section, so measuring only the default story
-/// would leave a taller `w:titlePg` header overprinting page one — the same
-/// defect, one page in.
+/// The margin that serves the section is the default header's, so measuring
+/// only that story would leave a taller `w:titlePg` header overprinting page
+/// one.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn a_taller_first_page_header_also_grows_the_margin() {
+fn a_taller_first_page_header_also_lowers_the_body() {
     use crate::ir::HeaderFooter;
 
     if crate::render::pdf::font_hhea_ascender_em("Malgun Gothic").is_none() {
@@ -6927,7 +6926,7 @@ fn a_taller_first_page_header_also_grows_the_margin() {
     assert!(
         last_first_page_baseline < first_body_baseline,
         "the first-page header reaches {last_first_page_baseline}pt against the \
-         body's {first_body_baseline}pt — the shared margin ignored it"
+         body's {first_body_baseline}pt — the first page's body start ignored it"
     );
 }
 
@@ -8934,7 +8933,7 @@ fn drawn_header_lines_keep_words_paragraph_gaps_and_multiples() {
         }
     }
     let variants: [(&str, ProbeVary, [f64; 4], Option<usize>); 7] = [
-        ("control", |_| {}, [47.28, 60.96, 74.88, 91.31], None),
+        ("control", |_| {}, [47.28, 60.96, 74.88, 88.56], None),
         (
             "first-before-120",
             |p| p[0].style.space_before = Some(6.0),
@@ -8985,9 +8984,6 @@ fn drawn_header_lines_keep_words_paragraph_gaps_and_multiples() {
         ) else {
             return;
         };
-        // The zero-spacing control's body still sits 2.75pt below Word's
-        // 88.56pt through the flowed story's band shift (#2065); its row
-        // states this build's 91.31pt.
         assert_probe_baselines(name, &got, &word, carries_before);
     }
 }
