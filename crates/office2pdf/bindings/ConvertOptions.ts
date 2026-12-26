@@ -101,8 +101,15 @@ tagged: boolean,
 /**
  * Enable PDF/UA (Universal Accessibility) compliance. Implies `tagged: true`.
  * Combines tagged PDF with the PDF/UA-1 standard for full accessibility compliance.
+ * PDF/UA-1 requires a title: see `fallback_title`.
  */
 pdf_ua: boolean, 
+/**
+ * Title of the PDF when the document states none, or only spaces. With `pdf_ua`,
+ * [`crate::convert_with_options`] uses the file name without its extension if this
+ * is `None`; [`crate::convert_bytes`] knows no file name and returns an error.
+ */
+fallback_title: string | null, 
 /**
  * Enable bounded-layout mode for large XLSX files.
  * XLSX rows are parsed into IR, then compiled in page-aligned chunks to

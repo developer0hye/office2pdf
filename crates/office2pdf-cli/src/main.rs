@@ -164,7 +164,8 @@ struct Cli {
     #[arg(long)]
     tagged: bool,
 
-    /// Produce PDF/UA-1 compliant output for universal accessibility (implies --tagged)
+    /// Produce PDF/UA-1 compliant output for universal accessibility (implies --tagged);
+    /// a document without a title gets its file name without the extension as the title
     #[arg(long = "pdf-ua")]
     pdf_ua: bool,
 
@@ -388,6 +389,7 @@ fn build_convert_options(
         landscape: if cli.landscape { Some(true) } else { None },
         tagged: cli.tagged,
         pdf_ua: cli.pdf_ua,
+        fallback_title: None,
         streaming: cli.streaming,
         streaming_chunk_size: cli.streaming_chunk_size,
         max_page_columns: cli.max_page_columns,
