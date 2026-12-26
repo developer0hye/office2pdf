@@ -2300,15 +2300,12 @@ fn measured_run_width_pt(run: &Run, normal_font: Option<&NormalFont>) -> Option<
         .or_else(|| normal_font.map(|font| font.size_pt))
         .unwrap_or(11.0);
     let bold: bool = style.bold.unwrap_or(false);
-    // A run that carries a separate East Asian family is measured on the face
-    // its glyphs actually come from; the Latin one reports nothing for them.
-    let advances: Vec<f64> = crate::render::pdf::glyph_advances_em(family, bold, &run.text)
-        .or_else(|| {
-            let east_asian: &str = style.east_asian_font_family.as_deref()?;
-            (!east_asian.eq_ignore_ascii_case(family))
-                .then(|| crate::render::pdf::glyph_advances_em(east_asian, bold, &run.text))
-                .flatten()
-        })?;
+    let advances: Vec<f64> = crate::render::font_subst::run_glyph_advances_em(
+        family,
+        style.east_asian_font_family.as_deref(),
+        bold,
+        &run.text,
+    )?;
     Some(
         advances
             .into_iter()

@@ -1008,7 +1008,7 @@ fn a_legacy_justified_table_paragraph_fills_the_cell_measure() {
             .max_by(|left, right| left.left_pt.total_cmp(&right.left_pt))
             .expect("a painted glyph on each justified line");
         let last_run_width_pt: f64 = crate::render::pdf::glyph_advances_em_with_typst_fallback(
-            std::slice::from_ref(&last_run.family),
+            &[last_run.family.as_str().into()],
             false,
             &last_run.text,
         )
@@ -1763,7 +1763,7 @@ fn a_pathologically_long_token_is_not_framed() {
 fn a_docx_table_cell_breaks_only_an_overlong_latin_token() {
     const FAMILY: &str = "Office2pdf Missing Hand Fixture";
     const SIZE_PT: f64 = 66.0;
-    let family_chain = vec![FAMILY.to_string()];
+    let family_chain = [FAMILY.into()];
     let welc_width =
         crate::render::pdf::glyph_advances_em_with_typst_fallback(&family_chain, false, "WELC")
             .expect("Typst's fallback face should measure")

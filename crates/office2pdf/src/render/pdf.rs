@@ -2692,7 +2692,7 @@ pub(crate) fn glyph_advances_em(family: &str, bold: bool, text: &str) -> Option<
 /// returns `None`. Overlong-token wrapping needs the former answer because the
 /// fallback's glyph widths decide Word's character boundary (issue #1454).
 pub(crate) fn glyph_advances_em_with_typst_fallback(
-    families: &[String],
+    families: &[super::font_subst::RunFamily],
     bold: bool,
     text: &str,
 ) -> Option<Vec<f64>> {
@@ -2761,7 +2761,7 @@ pub(crate) fn glyph_advances_em_with_typst_fallback(
 fn select_typst_font_advances(
     book: &typst::text::FontBook,
     mut load: impl FnMut(usize) -> Option<typst::text::Font>,
-    families: &[String],
+    families: &[super::font_subst::RunFamily],
     variant: typst::text::FontVariant,
     text: &str,
 ) -> Option<Vec<f64>> {
@@ -2776,25 +2776,26 @@ fn select_typst_font_advances(
     let mut first_selected: Option<usize> = None;
     for family in families
         .iter()
-        .map(String::as_str)
-        .chain(TYPST_IMPLICIT_FAMILIES)
+        .cloned()
+        .chain(TYPST_IMPLICIT_FAMILIES.map(Into::into))
     {
-        let Some(index) = book.select(&family.to_lowercase(), variant) else {
+        let Some(index) = book.select(&family.name.to_lowercase(), variant) else {
             continue;
         };
         first_selected.get_or_insert(index);
         let font = load(index)?;
-        if let Some(advances) = font_glyph_advances_em(&font, text) {
+        if text.chars().all(|character| family.may_draw(character))
+            && let Some(advances) = font_glyph_advances_em(&font, text)
+        {
             return Some(advances);
         }
         // A run needing several faces has per-segment shaping and kerning that
         // this hmtx-only helper cannot reproduce safely. Basic Latin absent
         // from a selected face can still continue to Typst's fallback below.
         let instance = measured_instance(&font);
-        if text
-            .chars()
-            .any(|character| instance.ttf().glyph_index(character).is_some())
-        {
+        if text.chars().any(|character| {
+            family.may_draw(character) && instance.ttf().glyph_index(character).is_some()
+        }) {
             return None;
         }
     }
