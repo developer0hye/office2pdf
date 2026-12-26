@@ -67,6 +67,8 @@ mod compatibility;
 pub(crate) mod custom_geometry;
 #[path = "pptx_geometry_guides.rs"]
 pub(crate) mod geometry_guides;
+#[path = "pptx_hidden_objects.rs"]
+mod hidden_objects;
 #[path = "pptx_links.rs"]
 mod links;
 #[path = "pptx_package.rs"]
