@@ -1488,6 +1488,133 @@ fn symbol_fallbacks(text: &str) -> &'static [&'static str] {
     }
 }
 
+/// One entry of the font list of a run.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct RunFamily {
+    pub(crate) name: String,
+    /// Whether the family leaves the run's East Asian characters to the entries
+    /// behind it, because the run names another font for them.
+    skips_east_asian: bool,
+}
+
+impl From<String> for RunFamily {
+    fn from(name: String) -> Self {
+        Self {
+            name,
+            skips_east_asian: false,
+        }
+    }
+}
+
+impl From<&str> for RunFamily {
+    fn from(name: &str) -> Self {
+        name.to_string().into()
+    }
+}
+
+impl RunFamily {
+    /// Whether the family may draw `character`, if its font has the glyph.
+    pub(crate) fn may_draw(&self, character: char) -> bool {
+        !self.skips_east_asian || !takes_east_asian_font(character)
+    }
+
+    /// Whether the family may draw the characters of `text` that belong to
+    /// `script`. For [`TextScript::Latin`] these are the ones with the Latin
+    /// font: `（4）` has one, `。` none.
+    fn may_draw_script(&self, text: &str, script: TextScript) -> bool {
+        !self.skips_east_asian
+            || (script == TextScript::Latin
+                && text.chars().any(|character| {
+                    !character.is_whitespace() && !takes_east_asian_font(character)
+                }))
+    }
+
+    /// The entry in Typst source.
+    fn source(&self) -> String {
+        let name: String = escape_typst_string(&self.name);
+        if !self.skips_east_asian {
+            return format!("\"{name}\"");
+        }
+        let ranges: String = EAST_ASIAN_FONT_RANGES
+            .iter()
+            .map(|(first, last)| format!("\\u{{{first:x}}}-\\u{{{last:x}}}"))
+            .collect();
+        format!("(name: \"{name}\", covers: regex(\"[^{ranges}]\"))")
+    }
+}
+
+/// The advance of every character of `text`, in ems, each from the font that
+/// draws it: the East Asian family has the characters that take the East Asian
+/// font, `latin_family` the others. A stretch of characters of one kind is
+/// measured on the other family when its own lacks a glyph of it, which is an
+/// approximation: the font list may have a substitute between the two.
+pub(crate) fn run_glyph_advances_em(
+    latin_family: &str,
+    east_asian_family: Option<&str>,
+    bold: bool,
+    text: &str,
+) -> Option<Vec<f64>> {
+    use crate::render::pdf::glyph_advances_em;
+
+    let Some(east_asian_family) =
+        east_asian_family.filter(|family| !family.eq_ignore_ascii_case(latin_family))
+    else {
+        return glyph_advances_em(latin_family, bold, text);
+    };
+    let characters: Vec<char> = text.chars().collect();
+    let mut advances_em: Vec<f64> = Vec::with_capacity(characters.len());
+    for segment in characters
+        .chunk_by(|left, right| takes_east_asian_font(*left) == takes_east_asian_font(*right))
+    {
+        let (own, other) = if takes_east_asian_font(segment[0]) {
+            (east_asian_family, latin_family)
+        } else {
+            (latin_family, east_asian_family)
+        };
+        let segment: String = segment.iter().collect();
+        advances_em.extend(
+            glyph_advances_em(own, bold, &segment)
+                .or_else(|| glyph_advances_em(other, bold, &segment))?,
+        );
+    }
+    Some(advances_em)
+}
+
+/// Whether Word and PowerPoint draw `character` in the East Asian font of its
+/// run whatever the Latin font is.
+///
+/// Quotation marks, dashes, `…`, `·` or `①` are not among these: Word gives
+/// them the Latin font.
+// TODO(#2929): Word gives them the East Asian font in a run with
+// `w:hint="eastAsia"`, and PowerPoint gives it some symbols, such as `■`, `°`
+// and `☆`, in every run.
+fn takes_east_asian_font(character: char) -> bool {
+    EAST_ASIAN_FONT_RANGES
+        .iter()
+        .any(|(first, last)| (*first..=*last).contains(&(character as u32)))
+}
+
+/// The code points of [`takes_east_asian_font`], from ECMA-376 Part 1, 17.3.2.26,
+/// checked against Word and PowerPoint for Mac 16.118 with characters that
+/// Chinese, Japanese and Korean text uses (issue #2928).
+const EAST_ASIAN_FONT_RANGES: [(u32, u32); 7] = [
+    // Hangul Jamo.
+    (0x1100, 0x11FF),
+    // From the CJK radicals over punctuation, kana, squared forms and the
+    // ideographs to the Yi radicals.
+    (0x2E80, 0xA4CF),
+    // Hangul syllables.
+    (0xAC00, 0xD7AF),
+    // Compatibility ideographs.
+    (0xF900, 0xFAFF),
+    // Vertical and small forms.
+    (0xFE30, 0xFE6F),
+    // Half-width and full-width forms.
+    (0xFF00, 0xFFEF),
+    // The ideographs beyond the basic plane.
+    (0x20000, 0x3FFFF),
+];
+
 /// The font list for `family` covering the script `text` is written in.
 ///
 /// The declared family leads, so a run naming a face that does cover its own
@@ -1508,7 +1635,7 @@ fn symbol_fallbacks(text: &str) -> &'static [&'static str] {
 pub fn font_with_fallbacks_for_text(font_family: &str, text: &str) -> String {
     ACTIVE_FONT_CONTEXT.with(|active_context| {
         let context = active_context.borrow();
-        join_font_list(latin_family_chain(font_family, text, context.as_ref()))
+        join_font_list(&latin_family_chain(font_family, text, context.as_ref()))
     })
 }
 
@@ -1520,29 +1647,31 @@ fn latin_family_chain(
     font_family: &str,
     text: &str,
     context: Option<&FontSearchContext>,
-) -> Vec<String> {
-    let mut families: Vec<String> = Vec::new();
+) -> Vec<RunFamily> {
+    let mut families: Vec<RunFamily> = Vec::new();
     if requested_family_leads(font_family, context) {
-        families.push(font_family.to_string());
+        families.push(font_family.into());
     }
-    families.extend(
-        script_fallbacks(font_family, text)
-            .iter()
-            .map(|face| (*face).to_string()),
-    );
-    families.extend(
-        symbol_fallbacks(text)
-            .iter()
-            .map(|face| (*face).to_string()),
-    );
-    families.extend(fallback_candidates(
-        font_family,
-        context,
-        ChainPurpose::Paint,
-    ));
+    families.extend(names(script_fallbacks(font_family, text)));
+    families.extend(names(symbol_fallbacks(text)));
+    families.extend(fallbacks_to_paint(font_family, context));
     append_character_coverage_fallbacks(text, &mut families, context);
     append_last_resort(&mut families, context);
     families
+}
+
+fn names(families: &'static [&'static str]) -> impl Iterator<Item = RunFamily> {
+    families.iter().map(|family| (*family).into())
+}
+
+/// [`fallback_candidates`] for painting, as entries of a font list.
+fn fallbacks_to_paint(
+    font_family: &str,
+    context: Option<&FontSearchContext>,
+) -> impl Iterator<Item = RunFamily> {
+    fallback_candidates(font_family, context, ChainPurpose::Paint)
+        .into_iter()
+        .map(RunFamily::from)
 }
 
 /// Add native fallback-book families for characters the declared and named
@@ -1550,7 +1679,7 @@ fn latin_family_chain(
 /// searches that book, so known covering families must precede it.
 fn append_character_coverage_fallbacks(
     text: &str,
-    families: &mut Vec<String>,
+    families: &mut Vec<RunFamily>,
     context: Option<&FontSearchContext>,
 ) {
     let Some(context) = context else {
@@ -1564,9 +1693,10 @@ fn append_character_coverage_fallbacks(
         .filter(|character| !character.is_whitespace() && !character.is_control())
     {
         if !examined_characters.insert(character)
-            || families
-                .iter()
-                .any(|family| context.family_covers_character(family, character))
+            || families.iter().any(|family| {
+                family.may_draw(character)
+                    && context.family_covers_character(&family.name, character)
+            })
         {
             continue;
         }
@@ -1576,11 +1706,10 @@ fn append_character_coverage_fallbacks(
             coverage_fallbacks.push((character as u32, covering_families.clone()));
         }
         for family in covering_families {
-            if !families
-                .iter()
-                .any(|existing| existing.eq_ignore_ascii_case(&family))
-            {
-                families.push(family);
+            if !families.iter().any(|existing| {
+                existing.may_draw(character) && existing.name.eq_ignore_ascii_case(&family)
+            }) {
+                families.push(family.into());
             }
         }
     }
@@ -1612,40 +1741,28 @@ fn append_character_coverage_fallbacks(
 pub(crate) fn font_for_mixed_script_text(font_family: &str, text: &str) -> String {
     ACTIVE_FONT_CONTEXT.with(|active_context| {
         let context = active_context.borrow();
-        let mut families: Vec<String> = Vec::new();
+        let mut families: Vec<RunFamily> = Vec::new();
         if requested_family_leads(font_family, context.as_ref()) {
-            families.push(font_family.to_string());
+            families.push(font_family.into());
         }
-        families.extend(fallback_candidates(
-            font_family,
-            context.as_ref(),
-            ChainPurpose::Paint,
-        ));
-        families.extend(
-            script_fallbacks(font_family, text)
-                .iter()
-                .map(|face| (*face).to_string()),
-        );
-        families.extend(
-            symbol_fallbacks(text)
-                .iter()
-                .map(|face| (*face).to_string()),
-        );
+        families.extend(fallbacks_to_paint(font_family, context.as_ref()));
+        families.extend(names(script_fallbacks(font_family, text)));
+        families.extend(names(symbol_fallbacks(text)));
         append_character_coverage_fallbacks(text, &mut families, context.as_ref());
         append_last_resort(&mut families, context.as_ref());
-        join_font_list(families)
+        join_font_list(&families)
     })
 }
 
-fn append_last_resort(families: &mut Vec<String>, context: Option<&FontSearchContext>) {
+fn append_last_resort(families: &mut Vec<RunFamily>, context: Option<&FontSearchContext>) {
     let Some(family) = context.and_then(FontSearchContext::last_resort_font_family) else {
         return;
     };
     if !families
         .iter()
-        .any(|candidate| candidate.eq_ignore_ascii_case(family))
+        .any(|candidate| candidate.name.eq_ignore_ascii_case(family))
     {
-        families.push(family.to_string());
+        families.push(family.into());
     }
 }
 
@@ -1688,14 +1805,10 @@ pub(crate) fn needs_synthetic_oblique(
         let Some(context) = context.as_ref() else {
             return false;
         };
-        let families: Vec<String> = match east_asian_family {
-            Some(east_asian) if !east_asian.eq_ignore_ascii_case(latin_family) => {
-                east_asian_family_chain(latin_family, east_asian, text, Some(context))
-            }
-            _ => latin_family_chain(latin_family, text, Some(context)),
-        };
-        families
+        family_chain_for_text_with_context(latin_family, east_asian_family, text, Some(context))
             .iter()
+            .filter(|family| family.may_draw_script(text, script))
+            .map(|family| family.name.as_str())
             .find_map(|family| {
                 covers_script_with_alias(context, family, script).then(|| {
                     !context.has_italic_face(family)
@@ -1713,33 +1826,33 @@ fn covers_script_with_alias(context: &FontSearchContext, family: &str, script: T
         || alias_family(family).is_some_and(|alias| context.covers_script(alias, script))
 }
 
-/// Render a candidate list as a Typst font value, dropping repeats.
+/// Render a candidate list as a Typst font value, dropping repeats. A family
+/// that skips the East Asian characters does not make a later, whole entry of
+/// the same name a repeat.
 ///
-/// A lone family stays a bare string rather than a one-element list: that is
-/// what a document naming a face with nothing to fall back to should emit, and
-/// it keeps the generated source readable.
-fn join_font_list(families: Vec<String>) -> String {
-    let mut kept: Vec<String> = Vec::with_capacity(families.len());
+/// A lone whole family stays a bare string rather than a one-element list: that
+/// is what a document naming a face with nothing to fall back to should emit,
+/// and it keeps the generated source readable.
+fn join_font_list(families: &[RunFamily]) -> String {
+    let mut kept: Vec<&RunFamily> = Vec::with_capacity(families.len());
     for family in families {
-        if !kept.iter().any(|seen| seen.eq_ignore_ascii_case(&family)) {
+        let is_repeated: bool = kept.iter().any(|seen| {
+            seen.name.eq_ignore_ascii_case(&family.name)
+                && (!seen.skips_east_asian || family.skips_east_asian)
+        });
+        if !is_repeated {
             kept.push(family);
         }
     }
-    if let [only] = kept.as_slice() {
-        return format!("\"{}\"", escape_typst_string(only));
+    if let [only] = kept.as_slice()
+        && !only.skips_east_asian
+    {
+        return only.source();
     }
-    let mut result = String::with_capacity(64);
-    result.push('(');
-    for (index, family) in kept.iter().enumerate() {
-        if index > 0 {
-            result.push_str(", ");
-        }
-        result.push('"');
-        result.push_str(&escape_typst_string(family));
-        result.push('"');
-    }
-    result.push(')');
-    result
+    let entries: Vec<String> = kept.into_iter().map(RunFamily::source).collect();
+    // The comma makes a list of one entry a list.
+    let end: &str = if entries.len() == 1 { ",)" } else { ")" };
+    format!("({}{end}", entries.join(", "))
 }
 
 /// The families to try, in order, when resolving a declared family to a real
@@ -1762,7 +1875,15 @@ pub(crate) fn family_candidates(font_family: &str) -> Vec<String> {
             context.as_ref(),
             ChainPurpose::Metrics,
         ));
-        append_last_resort(&mut candidates, context.as_ref());
+        if let Some(family) = context
+            .as_ref()
+            .and_then(FontSearchContext::last_resort_font_family)
+            && !candidates
+                .iter()
+                .any(|candidate| candidate.eq_ignore_ascii_case(family))
+        {
+            candidates.push(family.to_string());
+        }
         candidates
     })
 }
@@ -1834,16 +1955,16 @@ pub(crate) fn active_font_search_paths() -> Option<Vec<std::path::PathBuf>> {
 
 /// The font list for a run that states a Latin family and an East Asian one.
 ///
-/// Word shapes a run's Latin codepoints with `w:ascii` and its East Asian ones
-/// with `w:eastAsia`, so the slot that owns the run's script decides the whole
-/// answer and the other slot only catches what it cannot cover.
+/// Word draws the Latin characters of a run with `w:ascii` and its East Asian
+/// ones with `w:eastAsia`.
 ///
-/// Over East Asian text, Typst resolves a font list per glyph, falling through
-/// to the next family for a character the current one has no glyph for, so
-/// listing the Latin family first and the East Asian family straight after it
-/// reproduces that split: a Latin face has no Hangul, so the Hangul lands on
-/// the declared East Asian face rather than on whatever the Latin family's own
-/// substitutes happen to cover (issue #575). The script's own faces come next,
+/// Typst takes the font of each character from the list: the first family that
+/// has a glyph for it. So the Latin family leads and the East Asian family
+/// comes straight after it. A Latin font without East Asian characters leaves
+/// them to the East Asian font, and not to whatever the Latin family's own
+/// substitutes happen to cover (issue #575). A Latin font that has some of the
+/// run's East Asian characters is listed with `covers`, which leaves them out
+/// (issue #2928). The script's own faces come next,
 /// then a Latin chain for symbol-block glyphs, then the East Asian family's
 /// substitutes and the Latin family's, so a document naming a face the system
 /// does not have still degrades the way each family's chain says it should.
@@ -1865,7 +1986,7 @@ pub fn font_with_east_asian_fallbacks(
 ) -> String {
     ACTIVE_FONT_CONTEXT.with(|active_context| {
         let context = active_context.borrow();
-        join_font_list(east_asian_family_chain(
+        join_font_list(&east_asian_family_chain(
             latin_family,
             east_asian_family,
             text,
@@ -1901,14 +2022,10 @@ pub(crate) fn painted_family_for_text(
         let Some(context) = context.as_ref() else {
             return declared_family.to_string();
         };
-        let families: Vec<String> = family_chain_for_text_with_context(
-            latin_family,
-            east_asian_family,
-            text,
-            Some(context),
-        );
-        families
+        family_chain_for_text_with_context(latin_family, east_asian_family, text, Some(context))
             .into_iter()
+            .filter(|family| family.may_draw_script(text, script))
+            .map(|family| family.name)
             .find(|family| covers_script_with_alias(context, family, script))
             .unwrap_or_else(|| declared_family.to_string())
     })
@@ -1923,7 +2040,7 @@ pub(crate) fn family_chain_for_text(
     latin_family: &str,
     east_asian_family: Option<&str>,
     text: &str,
-) -> Vec<String> {
+) -> Vec<RunFamily> {
     ACTIVE_FONT_CONTEXT.with(|active_context| {
         let context = active_context.borrow();
         family_chain_for_text_with_context(latin_family, east_asian_family, text, context.as_ref())
@@ -1935,7 +2052,7 @@ fn family_chain_for_text_with_context(
     east_asian_family: Option<&str>,
     text: &str,
     context: Option<&FontSearchContext>,
-) -> Vec<String> {
+) -> Vec<RunFamily> {
     match east_asian_family {
         Some(east_asian) if !east_asian.eq_ignore_ascii_case(latin_family) => {
             east_asian_family_chain(latin_family, east_asian, text, context)
@@ -1951,19 +2068,30 @@ fn east_asian_family_chain(
     east_asian_family: &str,
     text: &str,
     context: Option<&FontSearchContext>,
-) -> Vec<String> {
+) -> Vec<RunFamily> {
     // Which declared slot owns the run. Word shapes Latin codepoints with
     // `w:ascii`, so a run holding no East Asian character never reaches the
     // `w:eastAsia` face in Word and must not reach it here either until the
     // Latin slot has been resolved in full (issue #1707).
-    let latin_run: bool = text_script(text) == TextScript::Latin;
+    let latin_run: bool = !text.chars().any(takes_east_asian_font);
 
-    let mut families: Vec<String> = Vec::new();
+    let mut families: Vec<RunFamily> = Vec::new();
     if requested_family_leads(latin_family, context) {
-        families.push(latin_family.to_string());
+        // The entry says that it skips the East Asian characters only where its
+        // font has some of them. Any other font leaves them out by itself.
+        let has_east_asian_glyphs: bool = context.is_some_and(|context| {
+            text.chars().any(|character| {
+                takes_east_asian_font(character)
+                    && context.family_covers_character(latin_family, character)
+            })
+        });
+        families.push(RunFamily {
+            name: latin_family.to_string(),
+            skips_east_asian: has_east_asian_glyphs,
+        });
     }
     if !latin_run && requested_family_leads(east_asian_family, context) {
-        families.push(east_asian_family.to_string());
+        families.push(east_asian_family.into());
     }
     // The East Asian slot names the face whose voice must be kept — the
     // deck in #687 puts a serif Latin family there — and the Latin slot
@@ -1973,45 +2101,21 @@ fn east_asian_family_chain(
     } else {
         latin_family
     };
-    families.extend(
-        script_fallbacks(serif_source, text)
-            .iter()
-            .map(|face| (*face).to_string()),
-    );
-    families.extend(
-        symbol_fallbacks(text)
-            .iter()
-            .map(|face| (*face).to_string()),
-    );
+    families.extend(names(script_fallbacks(serif_source, text)));
+    families.extend(names(symbol_fallbacks(text)));
     if latin_run {
-        families.extend(fallback_candidates(
-            latin_family,
-            context,
-            ChainPurpose::Paint,
-        ));
+        families.extend(fallbacks_to_paint(latin_family, context));
         // The East Asian slot still trails the list: a Latin run can hold a
         // character neither the Latin family nor its substitutes carry, and
         // the declared East Asian face is a better answer for it than
         // nothing.
         if requested_family_leads(east_asian_family, context) {
-            families.push(east_asian_family.to_string());
+            families.push(east_asian_family.into());
         }
-        families.extend(fallback_candidates(
-            east_asian_family,
-            context,
-            ChainPurpose::Paint,
-        ));
+        families.extend(fallbacks_to_paint(east_asian_family, context));
     } else {
-        families.extend(fallback_candidates(
-            east_asian_family,
-            context,
-            ChainPurpose::Paint,
-        ));
-        families.extend(fallback_candidates(
-            latin_family,
-            context,
-            ChainPurpose::Paint,
-        ));
+        families.extend(fallbacks_to_paint(east_asian_family, context));
+        families.extend(fallbacks_to_paint(latin_family, context));
     }
     append_character_coverage_fallbacks(text, &mut families, context);
     append_last_resort(&mut families, context);
@@ -2437,3 +2541,7 @@ pub fn detect_missing_font_fallbacks(
 #[cfg(test)]
 #[path = "font_subst_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "font_subst_east_asian_slot_tests.rs"]
+mod east_asian_slot_tests;

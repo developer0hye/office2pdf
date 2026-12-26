@@ -7927,16 +7927,9 @@ pub(super) fn centered_sheet_line_start_shift_pt(
 fn sheet_advance_grid_glyph_advances_em(style: &TextStyle, text: &str) -> Option<Vec<f64>> {
     let bold: bool = matches!(style.bold, Some(true));
     let family: &str = style.font_family.as_deref()?;
-    // A Korean cell names its face in `font_family` like any other, but a run
-    // that carries a separate East Asian family is measured on the face its
-    // glyphs will actually come from — the Latin one has no glyph for them and
-    // reports nothing.
-    crate::render::pdf::glyph_advances_em(family, bold, text).or_else(|| {
-        let east_asian: &str = style.east_asian_font_family.as_deref()?;
-        (!east_asian.eq_ignore_ascii_case(family))
-            .then(|| crate::render::pdf::glyph_advances_em(east_asian, bold, text))
-            .flatten()
-    })
+    // A Korean cell names its face in `font_family` like any other. Only the
+    // text of a drawing can carry a separate East Asian family.
+    font_subst::run_glyph_advances_em(family, style.east_asian_font_family.as_deref(), bold, text)
 }
 
 /// `value` rounded to the nearest multiple of `grid`, halves away from zero —

@@ -1,0 +1,1655 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 112.2048,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 13.44,
+        "x": 114.24,
+        "y": 155.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-71b90542f3dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 108.9792,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 12.48,
+        "x": 180.48,
+        "y": 360.96
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-45a77236fc56",
+      "region": "left"
+    },
+    {
+      "area_pt2": 107.3664,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.96,
+        "x": 114.24,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-513c8d2a13e2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 102.528,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 10.56,
+        "x": 232.8,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-4f5d2feb7179",
+      "region": "center"
+    },
+    {
+      "area_pt2": 99.9936,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.48,
+        "x": 180.0,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-46f78e47c5ed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 85.4784,
+      "bbox_pt": {
+        "height": 16.8,
+        "width": 12.48,
+        "x": 72.96,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-05bc3cd0c1b8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 83.6352,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 13.44,
+        "x": 100.32,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-a2e60701e64b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 81.3312,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 13.44,
+        "x": 72.48,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-e91e2a539271",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 81.1008,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 12.48,
+        "x": 72.96,
+        "y": 239.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-3c08db92acca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 77.8752,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 10.56,
+        "x": 200.64,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-302719a584fa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 75.1104,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 13.44,
+        "x": 72.48,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-90d8b74a1318",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 74.1888,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 12.96,
+        "x": 119.52,
+        "y": 360.48
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-e6992822d898",
+      "region": "left"
+    },
+    {
+      "area_pt2": 73.9584,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 9.6,
+        "x": 201.12,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-a15a2841321b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 10.08,
+        "x": 214.08,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-99634e4adb74",
+      "region": "center"
+    },
+    {
+      "area_pt2": 65.664,
+      "bbox_pt": {
+        "height": 14.4,
+        "width": 12.96,
+        "x": 133.44,
+        "y": 360.96
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-da9a51a6efdd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 11.04,
+        "x": 129.6,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-a1ac37ba2fde",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 64.0512,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.0,
+        "x": 87.36,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-061454c150b1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.6688,
+      "bbox_pt": {
+        "height": 16.8,
+        "width": 12.96,
+        "x": 260.64,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-f2f6ea5ada23",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 327.84,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-fbd3c5b1edb9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 376.32,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-854e7c980c88",
+      "region": "center"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.56,
+        "x": 227.52,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9be62e2ef378",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.2912,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.24,
+        "x": 293.76,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-8e9231f1298b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.96,
+        "x": 86.88,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-25e5e7d544fd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 55.9872,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 12.48,
+        "x": 73.44,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-7bfae66a9a5e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 53.2224,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 214.56,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-67a849068fa4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.0704,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 6.72,
+        "x": 368.16,
+        "y": 360.48
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-13d598a63574",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.24,
+        "x": 335.04,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-4383d7935b81",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.96,
+        "x": 156.48,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-98f709174db1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 12.96,
+        "x": 147.36,
+        "y": 364.8
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-170fd0287732",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.96,
+        "x": 170.88,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-185169b2fff9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 9.6,
+        "x": 159.36,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-d32b1233fbf6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.64,
+        "x": 174.72,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-741e6dc6f1f1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 9.12,
+        "x": 188.16,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-80aa668b3307",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.48,
+        "x": 240.96,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-52a3566b844a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 6.72,
+        "x": 282.72,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-cac6a06a5daa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.68,
+        "x": 106.08,
+        "y": 155.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4ed73083b024",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 7.2,
+        "x": 310.56,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-d8833503e3c1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 12.0,
+        "x": 156.96,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-ce3198851e5f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 16.8,
+        "width": 10.56,
+        "x": 246.72,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-aff4e81a65df",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.76,
+        "x": 198.72,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-de6da9e8bbf5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 11.04,
+        "x": 101.76,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-ea6a6ba71eb8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 358.56,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-7da0e8aca802",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 342.72,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-2c6fc894910b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 157.44,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-039f855fcc37",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 172.32,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-e3a83fcbc527",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 100.32,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-d637487d0b41",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 199.2,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-82c35af83b6a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.2,
+        "x": 134.4,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-d850bc18eb10",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 167.04,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-6fca73bc5257",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 285.6,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-fd9528f0343e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 319.68,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4e597fb1df35",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 345.12,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-94f0cb9cef9b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 315.84,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-a66f0aa6627f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 361.44,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-d872f356a7bf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 12.96,
+        "x": 119.04,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c6d45689241c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 332.64,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4a6edacfc7f9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 284.16,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-1e68fc9472f3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 147.36,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-517ef56286a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 322.56,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-106619e4c289",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 329.76,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6ea60eac7e92",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.08,
+        "x": 213.6,
+        "y": 119.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-d5a05669aa4c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 9.12,
+        "x": 244.32,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9fada307daa7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 196.8,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4ea81dd3e9fa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 199.68,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-6b97262a0104",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.68,
+        "x": 105.12,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-8d437fac86c4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 237.6,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-63e826b8dd48",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 3.36,
+        "x": 324.0,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-bfedc68f6f8e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 12.48,
+        "x": 133.44,
+        "y": 245.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4b36a999ec8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 335.04,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-502c350599dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 351.36,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-1f42ac480a4b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 156.96,
+        "y": 321.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-927805a1e493",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 132.48,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c03e37a50690",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 5.28,
+        "x": 205.44,
+        "y": 321.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-0295ad99e1e3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 87.36,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-76fb839add34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 8.64,
+        "x": 213.12,
+        "y": 239.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-544c5e3ae099",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 216.96,
+        "y": 103.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-8ecd7ce31424",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 233.76,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6c6a0bd95541",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 365.28,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-eac4f228438d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 121.44,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-3f1c6ac49436",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 348.0,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-8b31db118797",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 87.36,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-b992046e428c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 126.72,
+        "y": 103.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5fd94238dfdc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.76,
+        "x": 362.4,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-8a5bebba6e65",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.52,
+        "x": 133.92,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5332f9ba0799",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 72.48,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-3818b9a70ae0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.8,
+        "x": 199.2,
+        "y": 321.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9c5235882931",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.72,
+        "x": 114.24,
+        "y": 322.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-51bd9d389d40",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 72.48,
+        "y": 185.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-0f1fbedd0af4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 5.76,
+        "x": 173.76,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-c7e41959ba03",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 5.76,
+        "x": 370.56,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-0847284173d5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 5.76,
+        "x": 112.8,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-7786c5477ce8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.48,
+        "x": 170.88,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-29bf892e3c7b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 331.68,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-0027f9c90f82",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 6.72,
+        "x": 295.2,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-60cc2af92fa7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 289.92,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-0ea1db2267b2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 2.88,
+        "x": 207.36,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#2931",
+        "kind": "issue",
+        "note": "The last line stands 3.6pt above Word's. Its Latin font, Malgun Gothic, is taller than its East Asian font, Batang; Word gives the line the height of the taller one, and office2pdf the height of Batang. The faces, the words and the horizontal positions are Word's."
+      },
+      "id": "p1-38ed838b0992",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 311.04,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-cb007815a6f6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 6.72,
+        "x": 384.48,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c128cf37b82e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.12,
+        "x": 232.32,
+        "y": 241.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6016171ff894",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 210.72,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-3d3a50c3d2a8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 273.12,
+        "y": 156.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-b10baeda65f5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 107.52,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.4pt of Word's vertically and has the same words, face and size, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9e2a1c185f57",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 102,
+    "duplicate": 0,
+    "total": 102,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -74,7 +74,7 @@ fn test_fallback_glyph_advances_do_not_resolve_a_font_context() {
     // the host, and the fallback metric runs once per measured run: a
     // 35-page report spent 111 s of a 112 s conversion re-indexing fonts.
     // Outside an active context the lookup needs only the default paths.
-    let families: Vec<String> = vec!["Calibri".to_string()];
+    let families = ["Calibri".into()];
     crate::render::font_context::FONT_CONTEXT_RESOLUTIONS.with(|count| count.set(0));
     let _ = glyph_advances_em_with_typst_fallback(&families, false, "overlong-token");
     let resolutions: usize =

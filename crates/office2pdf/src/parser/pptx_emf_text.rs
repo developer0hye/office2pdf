@@ -250,7 +250,10 @@ fn utf16_units(bytes: &[u8]) -> impl Iterator<Item = u16> + '_ {
 fn family_list(face: &str, text: &str) -> String {
     crate::render::font_subst::family_chain_for_text(face, None, text)
         .iter()
-        .map(|family| format!("'{}'", family.replace('\\', "\\\\").replace('\'', "\\'")))
+        .map(|family| {
+            let name: String = family.name.replace('\\', "\\\\").replace('\'', "\\'");
+            format!("'{name}'")
+        })
         .collect::<Vec<_>>()
         .join(", ")
 }
