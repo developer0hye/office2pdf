@@ -352,6 +352,11 @@ whose only stop is a decimal one needs no tab character, though lines reached by
 wrapping do not move to the stop yet.
 Headers, footers and justified lines do not follow all of these rules yet
 (#2330, #2408, #2467, #2457).
+Single spaces that open a line or stand beside a tab or between two runs are
+printed, in the body, headers and footers, and a line of nothing but a space
+takes a line. Two or more spaces that end a centred or right-aligned line still
+count in its alignment (#2953), and a paragraph of nothing but spaces is as tall
+as their font instead of the paragraph mark (#2955).
 A negative left or right indent widens a body paragraph's lines into the
 margin, as Word does; table cells still clamp it to zero until they clip their
 content at the cell edge (#2261). A body list item's marker likewise starts at

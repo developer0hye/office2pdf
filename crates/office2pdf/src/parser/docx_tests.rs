@@ -1581,6 +1581,9 @@ mod clearing_break_tests;
 #[path = "docx_contextual_spacing_tests.rs"]
 mod contextual_spacing_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_edge_space_tests.rs"]
+mod edge_space_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_even_page_tests.rs"]
 mod even_page_tests;
 #[cfg(not(target_arch = "wasm32"))]

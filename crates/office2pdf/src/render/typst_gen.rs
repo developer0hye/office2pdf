@@ -7210,11 +7210,21 @@ fn is_hf_tab(element: &HFInline) -> bool {
 }
 
 fn generate_hf_elements(out: &mut String, elements: &[HFInline], ctx: &mut GenCtx) {
-    for element in elements {
+    let keeps_opening_space: Vec<bool> =
+        text::opening_spaces_to_keep_among(elements.iter().map(|element| match element {
+            HFInline::Run(run) => text::run_text_on_line(run),
+            _ => None,
+        }));
+    for (element, keeps_opening_space) in elements.iter().zip(keeps_opening_space) {
         match element {
             HFInline::Run(run) => {
                 let mut run_markup: String = String::new();
-                match text::generate_run_with_context(&mut run_markup, run, ctx) {
+                match text::generate_run_with_context(
+                    &mut run_markup,
+                    run,
+                    keeps_opening_space,
+                    ctx,
+                ) {
                     Ok(()) => out.push_str(&run_markup),
                     Err(error) => tracing::error!(
                         %error,
