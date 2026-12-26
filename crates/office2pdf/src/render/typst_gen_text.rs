@@ -997,9 +997,8 @@ pub(super) fn needs_block_wrapper(style: &ParagraphStyle) -> bool {
 /// font's ascender/descender proportion of it. Extra East Asian or grid
 /// height accrues below the baseline (issues #508, #518). An at-least height
 /// above that advance adds the difference above the baseline (issue #2285).
-/// For exact spacing, extra height is split above and below the natural font
-/// box; when the declared advance is shorter, the descent is preserved and the
-/// top edge is reduced, which can clip glyphs.
+/// An exact height replaces the box whatever the font
+/// ([`word_exact_line_box_pt`]).
 ///
 /// Carrying the advance inside the box, rather than recovering the
 /// remainder as `par(leading:)`, is what makes a paragraph's height match
@@ -1014,6 +1013,9 @@ pub(super) fn word_line_height_settings(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
 ) -> Option<String> {
+    if let Some(line_box_pt) = stated_exact_line_box_pt(style) {
+        return Some(exact_line_settings(line_box_pt));
+    }
     let (top_em, bottom_em) = word_line_box_em(runs, style, line_grid_pitch)?;
     // Pin the line box to the nominal font's own metric edges as fixed em
     // values rather than the "ascender"/"descender" keywords. The keywords
@@ -1035,31 +1037,10 @@ pub(super) fn word_line_box_em(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
 ) -> Option<(f64, f64)> {
-    if let Some(LineSpacing::Exact(points)) = style.line_spacing
-        && points > 0.0
-    {
-        let family: &str = word_paragraph_metric_family(runs, style)?;
-        let (ascender_em, descender_em, _pitch_em) =
-            word_line_metrics_em(family, line_takes_east_asian_metrics(runs))?;
+    if let Some((top_pt, bottom_pt)) = stated_exact_line_box_pt(style) {
         let font_size_pt: f64 = paragraph_font_size_pt(runs);
-        if !font_size_pt.is_finite() || font_size_pt <= 0.0 {
-            return None;
-        }
-
-        let exact_line_em: f64 = points / font_size_pt;
-        let natural_line_em: f64 = ascender_em + descender_em;
-        if exact_line_em >= natural_line_em {
-            // Word centres the text when an exact line is taller than the
-            // font's metric box; `par(leading:)` alone cannot seat its first
-            // line or keep that extra height from accumulating between lines.
-            let half_extra_em: f64 = (exact_line_em - natural_line_em) / 2.0;
-            return Some((ascender_em + half_extra_em, descender_em + half_extra_em));
-        }
-
-        // An exact line shorter than the font is bottom-aligned and can clip
-        // the top of the glyph, so keep the descent and use the remaining
-        // declared height above the baseline.
-        return Some(((exact_line_em - descender_em).max(0.0), descender_em));
+        return (font_size_pt.is_finite() && font_size_pt > 0.0)
+            .then_some((top_pt / font_size_pt, bottom_pt / font_size_pt));
     }
 
     let (ascender_em, descender_em, leading_em) =
@@ -1182,7 +1163,6 @@ impl<'a> WordRunLineMetrics<'a> {
                 None,
                 None,
                 None,
-                false,
             )
             .map(|line| (line.top_em, line.bottom_em));
         }
@@ -2245,24 +2225,40 @@ pub(super) fn word_line_advance_pt(runs: &[Run]) -> Option<f64> {
     Some(word_natural_line_em(runs, pitch_em) * paragraph_font_size_pt(runs))
 }
 
-/// Share of an exact header line Word puts above the baseline.
+/// Share of a `w:lineRule="exact"` line Word puts above the baseline.
 ///
-/// Word lays a `w:lineRule="exact"` header line out at its stated height and
-/// seats the baseline four fifths of the way down, whatever the face, so a
-/// line shorter than the face clips the tops of its glyphs. docxide-pdf's
-/// first-page header cases seat Aptos 12pt 128.08pt and 9.50pt below the tops
-/// of a 160pt and a 12pt line, the second shorter than Aptos's 14.65pt natural
-/// line (issue #2214). LibreOffice Writer splits its fixed line height the
-/// same way. Body lines still centre the extra height in [`word_line_box_em`],
-/// although docxide-pdf's `continued-gap-cell-after0-before0` reference seats
-/// a 16pt exact body-cell line 0.8 down too, 0.66pt below ours (recorded in
-/// #1874).
+/// Word seats the baseline four fifths of the way down the stated height, whatever the
+/// face and its size, so a line shorter than the face clips the tops of its glyphs. Word
+/// for Mac 16.118 does so for five faces with lines of 8 to 30pt in the text and in cells
+/// of any vertical alignment, also where a line mixes sizes, is empty or holds a
+/// superscript (issue #2967). docxide-pdf's first-page header cases, made by Word for
+/// Windows, seat Aptos 12pt 128.08pt and 9.50pt below the tops of a 160pt and a 12pt line
+/// (issue #2214), and LibreOffice Writer splits its fixed line height the same way.
 const WORD_EXACT_LINE_ASCENT_SHARE: f64 = 0.8;
 
-/// The ascent and descent, in points, of one exact header line `line_pt` tall.
+/// The ascent and descent, in points, of one Word line of the exact height `line_pt`.
 pub(super) fn word_exact_line_box_pt(line_pt: f64) -> (f64, f64) {
     let ascent_pt: f64 = WORD_EXACT_LINE_ASCENT_SHARE * line_pt;
     (ascent_pt, line_pt - ascent_pt)
+}
+
+/// [`word_exact_line_box_pt`] of the exact height a paragraph states, if it states one.
+fn stated_exact_line_box_pt(style: &ParagraphStyle) -> Option<(f64, f64)> {
+    match style.line_spacing {
+        Some(LineSpacing::Exact(points)) if points > 0.0 => Some(word_exact_line_box_pt(points)),
+        _ => None,
+    }
+}
+
+/// The settings of a paragraph of exact lines. The edges are lengths, not shares of the
+/// font size, so a line whose letters are all smaller than the paragraph's largest is as
+/// high as the others.
+fn exact_line_settings((top_pt, bottom_pt): (f64, f64)) -> String {
+    format!(
+        "#set text(top-edge: {}pt, bottom-edge: -{}pt)\n#set par(leading: 0pt)\n",
+        format_f64(top_pt),
+        format_f64(bottom_pt)
+    )
 }
 
 /// The ascent and descent, in points, of one natural header line.
@@ -2361,6 +2357,10 @@ pub(super) struct RowEastAsianMetrics {
 /// rather than being abandoned, so it absorbs the gap like any other, and
 /// re-adding the clause would emit `w:after` twice on a grid-snapped
 /// line-spaced row.
+///
+/// TODO(#2972): an exact line's box is its stated height and holds no `w:after`,
+/// yet this still reports the gap as absorbed, so it is lost on a grid-snapped
+/// East Asian row.
 pub(super) fn cell_grid_absorbs_space_after(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
@@ -2891,12 +2891,9 @@ pub(super) struct CellLineBox {
 /// uncompressed emission the box carries the whole line advance below the
 /// ascent with zero leading, so a single-line cell occupies the full line
 /// height Word gives it rather than only the tighter metric box (which left
-/// auto-height rows too short, issue #396). For an expanded exact line in a
-/// top-aligned floating text box, it assigns the added height to the ascent
-/// and descent in their font-metric ratio, preserving the line advance while
-/// seating its first baseline as Word does (issue #2019). Ordinary Word cells
-/// retain the measured ascender seat, and spreadsheet cells keep their own
-/// seating rules. A Word line compressed
+/// auto-height rows too short, issue #396). An exact height replaces the box of
+/// a Word cell whatever the font ([`word_exact_line_box_pt`]); spreadsheet cells
+/// keep their own seating rules. A Word line compressed by a multiple
 /// below the face's metric box instead seats its first baseline halfway
 /// through the compressed advance, scales the exterior descent, and carries
 /// the remaining inter-line distance as leading (issue #1460). When
@@ -2953,8 +2950,13 @@ pub(super) fn word_cell_line_box_settings(
     sheet_row_line: Option<&SheetRowLine>,
     sheet_seat: Option<SheetCellSeat>,
     sheet_print_scale: Option<f64>,
-    in_top_aligned_floating_text_box: bool,
 ) -> Option<String> {
+    if sheet_print_scale.is_none()
+        && style.line_box.is_none()
+        && let Some(line_box_pt) = stated_exact_line_box_pt(style)
+    {
+        return Some(exact_line_settings(line_box_pt));
+    }
     let line_box: CellLineBox = word_cell_line_box(
         runs,
         style,
@@ -2965,7 +2967,6 @@ pub(super) fn word_cell_line_box_settings(
         sheet_row_line,
         sheet_seat,
         sheet_print_scale,
-        in_top_aligned_floating_text_box,
     )?;
     Some(format!(
         // The descent is negated here rather than written behind a literal
@@ -2996,10 +2997,21 @@ pub(super) fn word_cell_line_box(
     sheet_row_line: Option<&SheetRowLine>,
     sheet_seat: Option<SheetCellSeat>,
     sheet_print_scale: Option<f64>,
-    in_top_aligned_floating_text_box: bool,
 ) -> Option<CellLineBox> {
     if style.line_box.is_some() {
         return None;
+    }
+    if sheet_print_scale.is_none()
+        && let Some((top_pt, bottom_pt)) = stated_exact_line_box_pt(style)
+    {
+        let font_size_pt: f64 = paragraph_font_size_pt(runs);
+        return (font_size_pt.is_finite() && font_size_pt > 0.0).then_some(CellLineBox {
+            top_em: top_pt / font_size_pt,
+            bottom_em: bottom_pt / font_size_pt,
+            leading_pt: 0.0,
+            font_size_pt,
+            seat_shortfall_pt: 0.0,
+        });
     }
     // Tight-row centered cells and horizontal bottom merges share row metrics
     // (#839); unmerged top/bottom cells keep their own seats (#1721). Other
@@ -3198,7 +3210,7 @@ pub(super) fn word_cell_line_box(
     // redistributing the box around the baseline — its height, and with it the
     // row's advance, is unchanged.
     let mut seat_shortfall_pt: f64 = 0.0;
-    let (mut top_em, mut bottom_em, leading_pt): (f64, f64, f64) = match sheet_seat {
+    let (top_em, bottom_em, leading_pt): (f64, f64, f64) = match sheet_seat {
         None => (top_em, bottom_em, leading_pt),
         Some(seat) if seats_text_on_descender => {
             // Typst rests the box's bottom edge on the inset content bottom;
@@ -3279,21 +3291,6 @@ pub(super) fn word_cell_line_box(
             (top_em, advance_em - top_em, leading_pt)
         }
     };
-    // In a top-aligned floating text box, Word seats an expanded exact line
-    // proportionally to the font's ascent and descent. The ordinary cell path
-    // keeps its measured ascender seat; changing it globally moved unrelated
-    // table text (issue #2019).
-    if in_top_aligned_floating_text_box
-        && vertical_align.unwrap_or(CellVerticalAlign::Top) == CellVerticalAlign::Top
-        && sheet_print_scale.is_none()
-        && matches!(style.line_spacing, Some(LineSpacing::Exact(points)) if points > 0.0)
-        && advance_em > metric_em
-    {
-        let extra_em: f64 = advance_em - metric_em;
-        let top_extra_em: f64 = extra_em * ascender_em / metric_em;
-        top_em += top_extra_em;
-        bottom_em -= top_extra_em;
-    }
     // Excel paces a sheet cell's *lines* on a measured per-face advance that
     // is not the face's hhea line, so the surplus rides as leading rather than
     // inside the box: the box, and with it every seat measured against it,

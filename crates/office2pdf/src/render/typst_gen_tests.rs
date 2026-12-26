@@ -696,7 +696,7 @@ fn continuous_section_start_keeps_its_space_before_at_the_next_page_top() {
             let Block::Paragraph(mut paragraph) = make_paragraph(text) else {
                 unreachable!();
             };
-            // A declared face keeps the exact line box on hosts without
+            // A declared face gives the line the same metrics on hosts without
             // Word's fonts.
             paragraph.runs[0].style.font_family = Some("Times New Roman".to_string());
             paragraph.runs[0].style.font_size = Some(14.0);

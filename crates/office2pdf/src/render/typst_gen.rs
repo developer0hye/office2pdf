@@ -167,8 +167,6 @@ struct GenCtx {
     images: Vec<ImageAsset>,
     next_image_id: usize,
     next_text_box_id: usize,
-    /// Whether generated table cells belong to their enclosing top-aligned floating text box.
-    in_top_aligned_floating_text_box: bool,
     /// Header/footer story tables preserve their sibling-derived blank
     /// paragraph metrics so paragraph-anchored artwork keeps its native seat.
     prefer_sibling_metrics_for_empty_cell_paragraphs: bool,
@@ -384,7 +382,6 @@ impl GenCtx {
             images: Vec::new(),
             next_image_id: 0,
             next_text_box_id: 0,
-            in_top_aligned_floating_text_box: false,
             prefer_sibling_metrics_for_empty_cell_paragraphs: false,
             hf_lines_are_word_boxes: false,
             next_sheet_drawing_layer_id: 0,
@@ -9190,19 +9187,13 @@ fn generate_floating_text_box_content(
     write_shape_stroke(out, &ftb.stroke);
     out.push_str(")[\n");
 
-    let was_in_top_aligned_floating_text_box: bool = std::mem::replace(
-        &mut ctx.in_top_aligned_floating_text_box,
-        ftb.vertical_align == TextBoxVerticalAlign::Top,
-    );
-    let result: Result<(), ConvertError> = write_text_box_text(
+    write_text_box_text(
         out,
         &ftb.content,
         (inner_width, inner_height),
         ftb.vertical_align,
         ctx,
-    );
-    ctx.in_top_aligned_floating_text_box = was_in_top_aligned_floating_text_box;
-    result?;
+    )?;
     out.push_str("]\n");
     Ok(())
 }

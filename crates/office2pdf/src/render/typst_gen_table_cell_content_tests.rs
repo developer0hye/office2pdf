@@ -2645,16 +2645,8 @@ fn an_exactly_spaced_cell_paragraph_takes_the_stated_advance() {
 
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn exact_line_spacing_moves_only_top_anchored_text_box_cell_text() {
-    let Some((ascender_em, descender_em, _word_pitch_em)) =
-        crate::render::pdf::font_line_metrics_em("Libertinus Serif")
-    else {
-        return;
-    };
+fn an_exact_line_seats_its_baseline_at_four_fifths_in_every_cell() {
     let font_size_pt: f64 = 10.0;
-    let font_metric_height_pt: f64 = (ascender_em + descender_em) * font_size_pt;
-    let first_line_height_pt: f64 = font_metric_height_pt + 6.0;
-    let second_line_height_pt: f64 = first_line_height_pt + 8.0;
 
     let baseline_for_exact_height = |line_height_pt: f64, in_text_box: bool| -> f64 {
         let table = Table {
@@ -2668,7 +2660,7 @@ fn exact_line_spacing_moves_only_top_anchored_text_box_cell_text() {
                             ..ParagraphStyle::default()
                         },
                         runs: vec![Run {
-                            text: "Centered line".to_string(),
+                            text: "Exact line".to_string(),
                             style: TextStyle {
                                 font_family: Some("Libertinus Serif".to_string()),
                                 font_size: Some(font_size_pt),
@@ -2714,28 +2706,23 @@ fn exact_line_spacing_moves_only_top_anchored_text_box_cell_text() {
         let runs = crate::render::pdf::compiled_text_runs(&source, 0)
             .expect("the exact-spaced cell should compile");
         runs.iter()
-            .find(|run| run.text == "Centered line")
+            .find(|run| run.text == "Exact line")
             .expect("the cell text should be placed")
             .baseline_pt
     };
 
-    let first_table_baseline_pt: f64 = baseline_for_exact_height(first_line_height_pt, false);
-    let second_table_baseline_pt: f64 = baseline_for_exact_height(second_line_height_pt, false);
-    let table_shift_pt: f64 = second_table_baseline_pt - first_table_baseline_pt;
-    assert!(
-        table_shift_pt.abs() < 0.1,
-        "an ordinary table cell keeps its top seat as an exact line grows, got {table_shift_pt:.3}pt"
-    );
-
-    let first_text_box_baseline_pt: f64 = baseline_for_exact_height(first_line_height_pt, true);
-    let second_text_box_baseline_pt: f64 = baseline_for_exact_height(second_line_height_pt, true);
-    let text_box_shift_pt: f64 = second_text_box_baseline_pt - first_text_box_baseline_pt;
-    let expected_text_box_shift_pt: f64 =
-        (second_line_height_pt - first_line_height_pt) * ascender_em / (ascender_em + descender_em);
-    assert!(
-        (text_box_shift_pt - expected_text_box_shift_pt).abs() < 0.1,
-        "an exact line in a top-aligned floating text box should grow its baseline by the font's ascent share ({expected_text_box_shift_pt:.3}pt), got {text_box_shift_pt:.3}pt"
-    );
+    for in_text_box in [false, true] {
+        // The first is lower than the letters of its font.
+        for line_height_pt in [8.0, 20.0, 40.0] {
+            let shift_pt: f64 = baseline_for_exact_height(line_height_pt + 10.0, in_text_box)
+                - baseline_for_exact_height(line_height_pt, in_text_box);
+            assert!(
+                (shift_pt - 8.0).abs() < 0.1,
+                "10pt more than {line_height_pt}pt, in a text box: {in_text_box}, lower the \
+                 baseline by {shift_pt:.3}pt"
+            );
+        }
+    }
 }
 
 /// A grid-snapped row folds the paragraph's `w:spacing w:after` into its line
@@ -4791,7 +4778,6 @@ fn substituted_sheet_face_keeps_the_declared_excel_wrapped_advance() {
         Some(&painted_row_line),
         None,
         Some(1.0),
-        false,
     )
     .expect("the embedded painted face has line metrics");
     let emitted_advance_pt: f64 =
