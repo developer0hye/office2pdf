@@ -20,8 +20,8 @@
 //! inside each paragraph, the runs docx-rs hands the converter in document
 //! order: every `w:r`, except those in `w:del` and `w:moveFrom`, which
 //! `flatten_tracked_changes` drops. The `w:r` elements `docx_story_parts` has
-//! written by then, for an equation or a symbol, count like any other. A
-//! positional run cursor still drifts wherever the two sides count runs
+//! written by then, for an equation, a symbol or what it keeps of a hidden run,
+//! count like any other. A positional run cursor still drifts wherever the two sides count runs
 //! differently, which is why `PairKerningRules` leaves the run-level `w:kern`
 //! unread. Each scanned run therefore keeps its `w:t` text, and the converter
 //! takes a value only from the entry whose text matches its own run. The first

@@ -11,7 +11,7 @@ No LibreOffice, no Chromium, no Docker — just a single binary powered by [Typs
 
 ## Features
 
-- **DOCX** — paragraphs, inline formatting (bold/italic/underline/color), tables (including floating tables), Word body-flow inline text boxes with paragraphs/tables/pictures, images, drawing shapes, ordered/nested lists, syntax-highlighted code, headers/footers, page setup
+- **DOCX** — paragraphs, inline formatting (bold/italic/underline/color), tables (including floating tables), Word body-flow inline text boxes with paragraphs/tables/pictures, images, drawing shapes, ordered/nested lists, syntax-highlighted code, headers/footers, page setup; hidden text (`w:vanish`) is left out, as Word prints it
 - **PPTX** — slides, text boxes, shapes, tables (with theme-based table styles), images, slide masters, speaker notes, gradient backgrounds, shadow/reflection effects, clickable hyperlinks (URLs and slide jumps on text runs and shapes, including those inherited from layouts and masters); objects hidden in the selection pane are not drawn; hidden slides are omitted by default and can be included explicitly
 - **XLSX** — sheets (hidden ones skipped, as Excel does), chartsheets (one page-sized chart each), cell formatting including accounting currency alignment, merged cells, column widths, row heights, print scaling, Excel tables (built-in style banding, header/foot rules, bold header), conditional formatting (DataBar, IconSet, and formula rules)
 - **PDF/A** — archival-compliant output via `--pdf-a` (PDF/A-2b) or `--pdf-a=<LEVEL>` for PDF/A-1, -2, -3 and -4 levels (`ConvertOptions::pdf_standard` in the library)
@@ -294,8 +294,8 @@ Native Rust callers can use the same per-conversion path through
 
 An inline DOCX picture that shares its paragraph with text stays on that text's
 line, in run order, with its bottom edge on the baseline; in the IR it rides
-`Run::inline_box`. Pictures with no text beside them remain `Image` or
-`InlineImages` blocks.
+`Run::inline_box`. In the body, pictures with no text beside them remain `Image`
+or `InlineImages` blocks; in a header or footer every inline picture rides a run.
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit DOCX picture rotation.

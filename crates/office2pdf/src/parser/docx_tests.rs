@@ -152,6 +152,21 @@ fn build_docx_with_numbering(
     cursor.into_inner()
 }
 
+/// The picture that an element of a header or footer paragraph lays out on its line.
+fn story_picture(element: &HFInline) -> Option<&ImageData> {
+    match element {
+        HFInline::Image(image) => Some(image),
+        HFInline::Run(run) => run.inline_box.as_deref()?.content.iter().find_map(|block| {
+            if let Block::Image(image) = block {
+                Some(image)
+            } else {
+                None
+            }
+        }),
+        _ => None,
+    }
+}
+
 #[test]
 fn body_bookmark_and_comment_range_markers_preserve_list_continuity() {
     #[derive(Debug, Clone, Copy)]
@@ -1627,6 +1642,9 @@ mod paragraph_tab_tests;
 #[path = "docx_section_mark_tests.rs"]
 mod section_mark_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_story_inline_picture_tests.rs"]
+mod story_inline_picture_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_story_numbering_tests.rs"]
 mod story_numbering_tests;
 #[path = "docx_story_picture_tests.rs"]
@@ -1689,12 +1707,29 @@ fn issue_189_footer_preserves_inline_image_and_rtl_text() {
     assert_eq!(typst.images.len(), 1, "footer image asset");
     assert!(typst.source.contains("#image(\"img-0.png\""));
     assert!(typst.source.contains("#text(dir: rtl)["));
-    // w:bottom="1800" (90pt) with w:footer="708" (35.4pt) pins the footer's
-    // bottom 54.6pt above the bottom margin line; the image paragraph grows the
-    // footer upward from there.
-    assert!(typst.source.contains("footer-descent: 0pt"));
-    assert!(typst.source.contains("block(width: 100%, height: 54.6pt)"));
-    assert!(typst.source.contains("place(bottom"));
+    // Word gives the picture a line of its own and ends it 8.6pt above the baseline of the
+    // first of the two lines of text (issue #2164). The lines have a theme font that a test
+    // host may lack, and another one can be higher, so the place on the page is not compared.
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let pictures =
+            crate::render::pdf::compiled_image_boxes(&typst.source, &typst.images, 0).unwrap();
+        let (left_pt, _) = pictures[0].corners[0];
+        let (_, bottom_pt) = pictures[0].corners[2];
+        assert!((left_pt - 279.5).abs() <= 0.5, "left edge {left_pt:.1}pt");
+        let baseline_pt: f64 =
+            crate::render::pdf::compiled_text_runs_with_images(&typst.source, &typst.images, 0)
+                .unwrap()
+                .iter()
+                .find(|run| run.text.starts_with("Généré"))
+                .expect("the first line of the text")
+                .baseline_pt;
+        let distance_pt: f64 = baseline_pt - bottom_pt;
+        assert!(
+            (5.0..=14.0).contains(&distance_pt),
+            "the picture ends {distance_pt:.1}pt above the baseline"
+        );
+    }
     assert!(typst.source.contains("Généré par m3llm.cafe"));
     assert!(typst.source.contains("صنع بواسطة m3llm.cafe"));
 

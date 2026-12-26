@@ -4943,14 +4943,25 @@ pub(super) fn generate_run_with_context(
         return write_inline_text_box(out, inline_box, 0.0, None, ctx);
     }
     if let Some(content) = run.footnote.as_deref() {
-        out.push_str("#footnote[");
+        let (open, close) = note_markup(run);
+        out.push_str(open);
         generate_runs_with_context(out, content, EojeolWrap::Syllable, ctx)?;
-        out.push(']');
+        out.push_str(close);
         return Ok(());
     }
 
     generate_run_at(out, run, keeps_opening_space);
     Ok(())
+}
+
+/// What stands before and after the content of the note that `run` holds. An invisible
+/// mark takes no place in its line, while the note is still set and counted.
+fn note_markup(run: &Run) -> (&'static str, &'static str) {
+    if run.style.color_alpha == Some(0.0) {
+        ("#{show footnote: none; [#footnote[", "]]}")
+    } else {
+        ("#footnote[", "]")
+    }
 }
 
 fn run_needs_generation_context(run: &Run) -> bool {
@@ -6445,7 +6456,7 @@ fn generate_run_at_with_metrics(
 /// baseline. A taller box keeps its bottom on the baseline inside a clipping
 /// box of that height, so the line keeps its stated height and only the part
 /// inside the line is painted, as in Word (issue #2228).
-fn write_inline_text_box(
+pub(super) fn write_inline_text_box(
     out: &mut String,
     inline_box: &InlineTextBox,
     inline_drawing_spacing_pt: f64,
@@ -6686,11 +6697,12 @@ fn generate_run_seated_with_metrics(
         // The note's runs carry the style its `w:pStyle` and `w:rPr` resolved
         // to, so they emit through the ordinary run path rather than as a bare
         // string that would take the engine's own footnote styling (#580).
-        out.push_str("#footnote[");
+        let (open, close) = note_markup(run);
+        out.push_str(open);
         // The note's own line box is the engine's, not the referring
         // paragraph's, so a frame here has no edges to restore.
         generate_runs(out, content, EojeolWrap::Syllable);
-        out.push(']');
+        out.push_str(close);
         return;
     }
 

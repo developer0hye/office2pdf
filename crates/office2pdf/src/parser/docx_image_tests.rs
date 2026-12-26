@@ -812,10 +812,7 @@ fn docx_source_crops_preserve_signed_offsets_in_body_header_and_footer() {
                 .paragraphs
                 .iter()
                 .flat_map(|p| &p.elements)
-                .find_map(|element| match element {
-                    HFInline::Image(image) => Some(image),
-                    _ => None,
-                })
+                .find_map(story_picture)
                 .expect("story picture");
             assert_eq!(
                 image.crop, expected,
@@ -890,10 +887,8 @@ fn docx_source_crops_stay_with_shared_pictures_across_story_tables() {
             .paragraphs
             .iter()
             .flat_map(|paragraph| &paragraph.elements)
-            .filter_map(|element| match element {
-                HFInline::Image(image) => Some(image.crop.expect("paragraph crop").left),
-                _ => None,
-            })
+            .filter_map(story_picture)
+            .map(|image| image.crop.expect("paragraph crop").left)
             .collect();
         assert_eq!(paragraph_crops, vec![0.125, 0.375]);
         let table = story

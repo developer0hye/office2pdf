@@ -8744,8 +8744,8 @@ fn header_word_measurement_does_not_break_at_formatting_run_boundaries() {
             .elements
             .extend(header_text_paragraph(&word[5..], arial(12.0)).elements);
         assert_eq!(
-            hf_paragraph_line_count(&split, 50.0),
-            hf_paragraph_line_count(&unsplit, 50.0),
+            hf_paragraph_lines(&split, 50.0).len(),
+            hf_paragraph_lines(&unsplit, 50.0).len(),
             "splitting {word} into identical-format runs must preserve its line count"
         );
     }
@@ -8754,7 +8754,7 @@ fn header_word_measurement_does_not_break_at_formatting_run_boundaries() {
 #[test]
 fn header_trailing_space_does_not_create_an_empty_wrapped_line() {
     let paragraph = header_text_paragraph("International ", arial(12.0));
-    assert_eq!(hf_paragraph_line_count(&paragraph, 50.0), 1);
+    assert_eq!(hf_paragraph_lines(&paragraph, 50.0).len(), 1);
 }
 
 #[cfg(not(target_arch = "wasm32"))]

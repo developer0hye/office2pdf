@@ -1,0 +1,1287 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 432.0,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 450.72,
+        "x": 72.0,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The border of the text box stands 0.65pt lower than in Word, with the same size, and the right border of the table ends 0.50pt higher. Sub-material (#1874)."
+      },
+      "id": "p1-a1b31e8a16f2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 275.0976,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 45.12,
+        "x": 180.0,
+        "y": 709.92
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-714f520ab40f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 221.6448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 39.36,
+        "x": 181.44,
+        "y": 698.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-2a68306474c8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 216.576,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 150.72,
+        "x": 321.6,
+        "y": 389.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The border of the text box stands 0.65pt lower than in Word, with the same size, and the right border of the table ends 0.50pt higher. Sub-material (#1874)."
+      },
+      "id": "p1-36120abeaea3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 151.6032,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 24.48,
+        "x": 151.2,
+        "y": 698.88
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-2771ea2b2f75",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 144.6912,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 150.72,
+        "x": 321.6,
+        "y": 420.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The border of the text box stands 0.65pt lower than in Word, with the same size, and the right border of the table ends 0.50pt higher. Sub-material (#1874)."
+      },
+      "id": "p1-ab3d8651d6e2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 105.2928,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 19.68,
+        "x": 122.88,
+        "y": 709.92
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-36fe3e9e3108",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 101.376,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 19.68,
+        "x": 122.88,
+        "y": 698.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-3611c17cc1ea",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 90.5472,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 14.4,
+        "x": 100.8,
+        "y": 710.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-9e865910d7d5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 81.5616,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 14.4,
+        "x": 100.8,
+        "y": 698.88
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-180a01faf870",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 74.88,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 13.44,
+        "x": 161.28,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-deb22adb8c0d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 692.16
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-0905bb695d4e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.04,
+        "x": 150.24,
+        "y": 710.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-834ab2794a9f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 140.64,
+        "x": 72.0,
+        "y": 694.56
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-5fa60c4d9d1a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.04,
+        "x": 81.6,
+        "y": 710.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-30f66b79df3e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 56.6784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.08,
+        "x": 322.56,
+        "y": 405.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-09c09e1193e7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 81.6,
+        "y": 698.88
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-6ffd1c4e9922",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 322.56,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-6234bb9d5bb6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 340.8,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-cd7ae4da0f32",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.08,
+        "x": 333.12,
+        "y": 405.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-de7127fa72c1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 115.2,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-e8ad391564e0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 93.12,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-efb815e2ea3f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 143.04,
+        "y": 698.88
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-bf37423296f0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 115.2,
+        "y": 700.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-a49c31dc9a0a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 143.04,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-587275052792",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 93.12,
+        "y": 700.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-71de3f3c5c57",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 309.6,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-c2d3f3dbe3f0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 146.4,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-29c5cd180254",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 300.0,
+        "y": 349.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-c5f60021bf76",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 367.2,
+        "y": 405.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-967e1ad63945",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 326.88,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-927ea5ad1528",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 191.52,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-fb9b1a4ab020",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 348.96,
+        "y": 403.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-5dd7035207fb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 360.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-8b63bdd71d44",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-625ecbc0a7da",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 145.44,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-000567322400",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 95.52,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-5efa9b1b1c59",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 215.52,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-6cdce865865f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 169.92,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-365c3315d236",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 124.32,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-022fc3409137",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 124.8,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-ab05ace60e99",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 134.88,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-d7e8dc62f058",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 117.6,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-a9fcfd40d821",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 296.16,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-bca5497c8ac1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 269.28,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-dc1598e8b5d5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 100.32,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-9175f722fe9e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 349.44,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-21ef7f11bd0e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 106.08,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-e4b2396f9771",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 216.0,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-c14872c3fb1c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 363.36,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-e8839f45690a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 92.64,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-2fe44722d090",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 176.16,
+        "y": 700.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-5ce220b0f4bc",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 164.16,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-17fb8c7e1f71",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 226.56,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-354165ef1a85",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 161.28,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-67d4ea6804f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 175.2,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-023951858907",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 78.24,
+        "y": 380.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-766850182a3c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 220.8,
+        "y": 701.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The area of the notes: the same two notes with the same numbers as in Word, whose raised numbers are lines of their own in Word's text layer. The separator stands 2.4pt lower and is 3.4pt shorter, the text of the notes stands 1.0pt and 2.2pt lower and starts 6.3pt further right. Placement and spacing of the note area are #2138, the face of the numbers is #2137."
+      },
+      "id": "p1-73cee78718c7",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 250.56,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-3490c3ed6e27",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 117.6,
+        "y": 294.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-769bd6789bc6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 123.36,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-e9b05c8f88fe",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 180.96,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-e02f8f21fdc5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 182.88,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-bc989458a021",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 280.8,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-c418552c9319",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 249.6,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-6b9096b97a05",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 136.8,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-005c88fc9ea0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 304.32,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-3bbb3179945b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 111.36,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-505a84176c50",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 294.72,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-a05e7df02ecb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 143.04,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-6ca80f10d9f5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 279.84,
+        "y": 362.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-b93274ca696d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 101.76,
+        "y": 380.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-4d8cc9b87f94",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 331.2,
+        "y": 360.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-f212e3d5dbf4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 138.24,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-873dad07c387",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 290.88,
+        "y": 360.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-2651ce2e1cd4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 343.68,
+        "y": 405.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-bf6d9077e1bc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 333.12,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-f04b312e6d8b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 112.32,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-9dcf94affe68",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 81.12,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page shows the words of Word and nothing of the hidden text, with no line missing, extra or wrapped elsewhere. Baselines differ by 0.20pt on average. Four texts stand 0.69 to 0.76pt lower than in Word: the heading of the text box, the line beside the box and its two lines. The distance between two lines differs by at most 1.11pt, across the line with the note reference. Sub-material (#1874)."
+      },
+      "id": "p1-b468debe2956",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 79,
+    "duplicate": 0,
+    "total": 79,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
