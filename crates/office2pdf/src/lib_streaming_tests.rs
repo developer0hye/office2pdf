@@ -232,3 +232,256 @@ fn test_streaming_keeps_one_page_when_every_page_is_blank() {
     assert!(result.pdf.starts_with(b"%PDF"));
     assert_eq!(result.metrics.expect("metrics").page_count, 1);
 }
+
+/// One sheet of a workbook built by [`build_workbook`].
+#[derive(Clone, Copy, Default)]
+struct TestSheet {
+    name: &'static str,
+    /// Rows of three cells each; an A4 page holds about fifty.
+    rows: u32,
+    /// Whether `AZ1` holds text, which puts blank pages between it and `A1`.
+    has_far_cell: bool,
+    header: &'static str,
+    footer: &'static str,
+}
+
+fn build_workbook(sheets: &[TestSheet]) -> Vec<u8> {
+    let mut book = umya_spreadsheet::new_file_empty_worksheet();
+    for test_sheet in sheets {
+        let sheet = book.new_sheet(test_sheet.name).unwrap();
+        for row in 1..=test_sheet.rows {
+            for col in 1..=3 {
+                sheet
+                    .get_cell_mut((col, row))
+                    .set_value(format!("{}{row}-{col}", test_sheet.name));
+            }
+        }
+        if test_sheet.has_far_cell {
+            sheet.get_cell_mut("AZ1").set_value("Far");
+        }
+        let header_footer = sheet.get_header_footer_mut();
+        header_footer
+            .get_odd_header_mut()
+            .set_value(test_sheet.header);
+        header_footer
+            .get_odd_footer_mut()
+            .set_value(test_sheet.footer);
+    }
+    let mut cursor = Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+/// The text of each page without its white space, which the extraction of a
+/// PDF guesses from the positions of the glyphs.
+fn page_texts(pdf: &[u8]) -> Vec<String> {
+    pdf_extract::extract_text_from_mem_by_pages(pdf)
+        .unwrap()
+        .iter()
+        .map(|page| page.split_whitespace().collect())
+        .collect()
+}
+
+/// The page texts of `data` under `options`, which must be the same for every
+/// chunk size as without streaming.
+fn page_texts_streamed_like_batch(data: &[u8], options: &config::ConvertOptions) -> Vec<String> {
+    let batch = convert_bytes(data, config::Format::Xlsx, options).unwrap();
+    let batch_texts: Vec<String> = page_texts(&batch.pdf);
+    for chunk_size in [Some(20), Some(70), None] {
+        let streaming = config::ConvertOptions {
+            streaming: true,
+            streaming_chunk_size: chunk_size,
+            ..options.clone()
+        };
+        let streamed = convert_bytes(data, config::Format::Xlsx, &streaming).unwrap();
+        assert_eq!(
+            page_texts(&streamed.pdf),
+            batch_texts,
+            "chunk size {chunk_size:?}"
+        );
+    }
+    batch_texts
+}
+
+/// A chunk is laid out alone, so its own page counter restarts at one and ends
+/// with the chunk (issue #2841).
+#[test]
+fn test_streaming_numbers_the_pages_of_the_whole_workbook() {
+    let data = build_workbook(&[
+        TestSheet {
+            name: "Both",
+            rows: 130,
+            footer: "&RPage [&P] of [&N]",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Number",
+            rows: 130,
+            header: "&CNumber [&P]",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Neither",
+            rows: 60,
+            header: "&CNeither",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Total",
+            rows: 60,
+            header: "&LTotal [&N]",
+            footer: "&LFirst line\n[&P/&N]&R&8Last [&\"-,Bold\"&P]",
+            ..Default::default()
+        },
+    ]);
+    let texts = page_texts_streamed_like_batch(&data, &config::ConvertOptions::default());
+
+    let total: usize = texts.len();
+    let pages_of = |name: &str| -> Vec<(usize, &String)> {
+        let cell: String = format!("{name}1-1");
+        let first: usize = texts.iter().position(|text| text.contains(&cell)).unwrap();
+        texts
+            .iter()
+            .enumerate()
+            .skip(first)
+            .take_while(|(_, text)| text.contains(name))
+            .map(|(index, text)| (index + 1, text))
+            .collect()
+    };
+    let both = pages_of("Both");
+    assert!(both.len() >= 3, "the sheet takes several chunks of 20 rows");
+    for (number, text) in both {
+        assert!(
+            text.contains(&format!("Page[{number}]of[{total}]")),
+            "{text}"
+        );
+    }
+    let numbered = pages_of("Number");
+    assert!(numbered.len() >= 3);
+    for (number, text) in numbered {
+        assert!(text.contains(&format!("Number[{number}]")), "{text}");
+    }
+    let totals = pages_of("Total");
+    assert!(totals.len() >= 2);
+    for (number, text) in totals {
+        assert!(text.contains(&format!("Total[{total}]")), "{text}");
+        assert!(text.contains(&format!("[{number}/{total}]")), "{text}");
+        assert!(text.contains(&format!("Last[{number}]")), "{text}");
+    }
+}
+
+/// The pages that `skip_empty_pages` leaves out keep their numbers, also where
+/// a whole chunk of them goes.
+#[test]
+fn test_streaming_page_numbers_count_the_skipped_blank_pages() {
+    let data = build_workbook(&[
+        TestSheet {
+            name: "Wide",
+            rows: 1,
+            has_far_cell: true,
+            footer: "&CPage [&P] of [&N]",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Next",
+            rows: 1,
+            footer: "&CPage [&P] of [&N]",
+            ..Default::default()
+        },
+    ]);
+    let laid_out: usize =
+        page_texts_streamed_like_batch(&data, &config::ConvertOptions::default()).len();
+    assert!(laid_out > 3, "blank pages stand between A1 and AZ1");
+
+    let skipping = config::ConvertOptions {
+        skip_empty_pages: true,
+        ..Default::default()
+    };
+    let texts = page_texts_streamed_like_batch(&data, &skipping);
+    assert_eq!(texts.len(), 3);
+    for (text, number) in texts.iter().zip([1, laid_out - 1, laid_out]) {
+        assert!(
+            text.contains(&format!("Page[{number}]of[{laid_out}]")),
+            "{text}"
+        );
+    }
+}
+
+/// The total is that of the sheets that print.
+#[test]
+fn test_streaming_page_numbers_follow_the_sheet_filter() {
+    let sheet = |name: &'static str, rows: u32| TestSheet {
+        name,
+        rows,
+        footer: "&CPage [&P] of [&N]",
+        ..Default::default()
+    };
+    let data = build_workbook(&[sheet("One", 60), sheet("Two", 130), sheet("Three", 60)]);
+    let options = config::ConvertOptions {
+        sheet_names: Some(vec!["Two".to_string(), "Three".to_string()]),
+        ..Default::default()
+    };
+    let texts = page_texts_streamed_like_batch(&data, &options);
+    let total: usize = texts.len();
+    assert!(
+        texts[0].contains(&format!("Page[1]of[{total}]")),
+        "{}",
+        texts[0]
+    );
+    assert!(
+        texts[total - 1].contains(&format!("Page[{total}]of[{total}]")),
+        "{}",
+        texts[total - 1]
+    );
+    assert!(texts[total - 1].contains("Three60-1"));
+}
+
+/// The layouts that Typst caches to count the pages of a chunk serve its PDF
+/// too, as long as the markup is the same. Without that, a chunk of a sheet with
+/// page numbers is laid out and kept in memory twice.
+#[test]
+fn test_streaming_chunk_markup_does_not_hold_its_page_numbers() {
+    use crate::parser::Parser;
+    use crate::render::typst_gen::{OutputPart, generate_typst_for_output_part};
+
+    let data = build_workbook(&[TestSheet {
+        name: "Chunk",
+        rows: 3,
+        header: "&LNumber &P",
+        footer: "&CPage [&P] of [&N]",
+        ..Default::default()
+    }]);
+    let options = config::ConvertOptions::default();
+    let (document, _) = parser::xlsx::XlsxParser.parse(&data, &options).unwrap();
+    let markup_of = |part: OutputPart| {
+        generate_typst_for_output_part(&document, &options, None, Some(part))
+            .unwrap()
+            .source
+    };
+    assert_eq!(
+        markup_of(OutputPart::default()),
+        markup_of(OutputPart {
+            pages_before: 4,
+            page_total: 9,
+        })
+    );
+}
+
+/// The entry point the command line uses, on a workbook that Excel prints on two
+/// pages.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn test_streaming_a_file_numbers_its_pages() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../tests/fixtures/xlsx/issue-2841-streamed-page-numbers.xlsx");
+    let options = config::ConvertOptions {
+        streaming: true,
+        streaming_chunk_size: Some(20),
+        ..Default::default()
+    };
+    let texts = page_texts(&convert_with_options(&path, &options).unwrap().pdf);
+    assert_eq!(texts.len(), 2);
+    for (index, text) in texts.iter().enumerate() {
+        assert!(text.contains(&format!("Page{}of2", index + 1)), "{text}");
+    }
+}

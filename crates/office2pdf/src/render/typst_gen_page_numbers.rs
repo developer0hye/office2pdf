@@ -4,7 +4,7 @@
 
 use std::fmt::Write;
 
-use super::format_f64;
+use super::{ImageAsset, format_f64};
 use crate::ir::{Document, FlowPage, Page, PageNumberFormat, PageParity, PageSize};
 
 /// The label of the `#metadata` that records where a section restarts its page
@@ -19,6 +19,40 @@ const RESTART_LABEL: &str = "o2p-page-restart";
 /// The label at the end of a document whose page numbers restart.
 const DOCUMENT_END_LABEL: &str = "o2p-document-end";
 
+/// The virtual file through which the markup of a part reads its [`OutputPart`].
+const OUTPUT_PART_FILE: &str = "o2p-output-part.json";
+
+/// Where a document that Typst lays out on its own stands in the output it is a
+/// part of. Its page counter sees only its own pages (issue #2841).
+///
+/// The page fields read it from a file, not from the markup. A header belongs to
+/// the page style, on which every cached layout of the page depends: with the
+/// numbers in it, Typst would lay out and keep each chunk of a sheet twice, once
+/// to count its pages and once for the PDF.
+// Only streaming, which needs the PDF merge, lays an output out in parts.
+#[cfg_attr(not(feature = "pdf-ops"), allow(dead_code))]
+#[derive(Clone, Copy, Debug, Default)]
+pub(crate) struct OutputPart {
+    /// How many pages of the output stand before the first one of the part.
+    pub(crate) pages_before: u32,
+    /// How many pages the whole output has.
+    pub(crate) page_total: u32,
+}
+
+impl OutputPart {
+    /// The file the page fields read.
+    pub(super) fn asset(self) -> ImageAsset {
+        ImageAsset {
+            path: OUTPUT_PART_FILE.to_string(),
+            data: format!(
+                "{{\"before\": {}, \"total\": {}}}",
+                self.pages_before, self.page_total
+            )
+            .into_bytes(),
+        }
+    }
+}
+
 /// How the page fields of a story are written.
 #[derive(Clone, Copy)]
 pub(super) struct PageFields {
@@ -26,15 +60,22 @@ pub(super) struct PageFields {
     pub(super) format: PageNumberFormat,
     /// Whether a section of the document restarts the page numbers.
     pub(super) numbers_restart: bool,
+    /// Whether the document is only an [`OutputPart`]. Only worksheets are, and
+    /// they restart no numbers.
+    pub(super) in_part: bool,
 }
 
 impl PageFields {
     /// Code for the number of the current page.
-    pub(super) fn number_expression(self) -> &'static str {
+    pub(super) fn number_expression(self) -> String {
         if self.numbers_restart {
-            "o2p-page-number()"
+            "o2p-page-number()".to_string()
+        } else if self.in_part {
+            // A `counter(page).update` would come too late for the header of
+            // the first page (see [`RESTART_LABEL`]).
+            format!("counter(page).get().first() + json(\"{OUTPUT_PART_FILE}\").at(\"before\")")
         } else {
-            "counter(page).get().first()"
+            "counter(page).get().first()".to_string()
         }
     }
 
@@ -42,13 +83,14 @@ impl PageFields {
         Self {
             format: PageNumberFormat::Decimal,
             numbers_restart: false,
+            in_part: false,
         }
     }
 
     /// A `PAGE` field.
     pub(super) fn number_markup(self) -> String {
         let pattern: &str = self.format.typst_pattern();
-        if self.numbers_restart {
+        if self.numbers_restart || self.in_part {
             format!(
                 "#context numbering(\"{pattern}\", {})",
                 self.number_expression()
@@ -63,6 +105,10 @@ impl PageFields {
     pub(super) fn count_markup(self) -> String {
         if self.numbers_restart {
             format!("#context locate(<{DOCUMENT_END_LABEL}>).page()")
+        } else if self.in_part {
+            // `context` leaves the reading of the file to the layout. Outside
+            // it, the number would become part of the page style.
+            format!("#context json(\"{OUTPUT_PART_FILE}\").at(\"total\")")
         } else {
             "#context counter(page).final().first()".to_string()
         }

@@ -69,21 +69,22 @@ pub(crate) use self::text::{
 };
 pub(crate) use self::text::{ends_with_tab, is_cjk_like};
 
-/// An image asset to be embedded in the Typst compilation.
+/// A virtual file of the Typst compilation: an embedded image, or the data file
+/// that tells an output part its page numbers.
 #[derive(Debug, Clone)]
 pub struct ImageAsset {
     /// Virtual file path (e.g., "img-0.png").
     pub path: String,
-    /// Raw image bytes.
+    /// Raw file bytes.
     pub data: Vec<u8>,
 }
 
-/// Output from Typst codegen: markup source and embedded image assets.
+/// Output from Typst codegen: markup source and the files it reads.
 #[derive(Debug)]
 pub struct TypstOutput {
     /// The generated Typst markup string.
     pub source: String,
-    /// Image assets referenced by the markup.
+    /// Files referenced by the markup: images, and an output part's data file.
     pub images: Vec<ImageAsset>,
 }
 
@@ -734,6 +735,18 @@ pub(crate) fn generate_typst_with_options_and_font_context(
     options: &ConvertOptions,
     font_context: Option<&FontSearchContext>,
 ) -> Result<TypstOutput, ConvertError> {
+    generate_typst_for_output_part(doc, options, font_context, None)
+}
+
+/// [`generate_typst_with_options_and_font_context`] for a document that is laid
+/// out on its own but prints as `part` of a longer output, whose page numbers
+/// and page total its headers and footers show.
+pub(crate) fn generate_typst_for_output_part(
+    doc: &Document,
+    options: &ConvertOptions,
+    font_context: Option<&FontSearchContext>,
+    part: Option<OutputPart>,
+) -> Result<TypstOutput, ConvertError> {
     // `compatibilityMode` is declared once for the package and decides whether
     // a justified line may compress to seat one more word, so it
     // travels with the whole generation rather than with any one paragraph
@@ -745,7 +758,7 @@ pub(crate) fn generate_typst_with_options_and_font_context(
         super::font_subst::with_font_search_context(font_context, || {
             text::with_word_justification(justification, || {
                 let first_pass: TypstOutput =
-                    text::with_rtl_shaping_exemption(false, || generate_pages(doc, options))?;
+                    text::with_rtl_shaping_exemption(false, || generate_pages(doc, options, part))?;
                 // Whether the document shapes right-to-left is answered by the
                 // markup itself, so nothing about the IR has to be modelled to find
                 // it — see `with_rtl_shaping_exemption`. The pass costs one more
@@ -754,7 +767,7 @@ pub(crate) fn generate_typst_with_options_and_font_context(
                 if !text::source_shapes_right_to_left(&first_pass.source) {
                     return Ok(first_pass);
                 }
-                text::with_rtl_shaping_exemption(true, || generate_pages(doc, options))
+                text::with_rtl_shaping_exemption(true, || generate_pages(doc, options, part))
             })
         })
     })
@@ -766,7 +779,11 @@ pub(crate) fn generate_typst_with_options_and_font_context(
 /// another math font gets this one too.
 pub(crate) const EQUATION_FONT: &str = "Cambria Math";
 
-fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutput, ConvertError> {
+fn generate_pages(
+    doc: &Document,
+    options: &ConvertOptions,
+    part: Option<OutputPart>,
+) -> Result<TypstOutput, ConvertError> {
     // Pre-allocate output string: ~2KB per page is a reasonable estimate
     let mut out = String::with_capacity(doc.pages.len() * 2048);
 
@@ -804,6 +821,7 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
     let preamble_end: usize = out.len();
     let mut ctx = GenCtx::new();
     ctx.page_fields.numbers_restart = numbers_restart;
+    ctx.page_fields.in_part = part.is_some();
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
     ctx.document_default_text = doc.styles.default_text.clone();
     let alignment_plan = section_alignment::alignment_plan(&doc.pages);
@@ -828,6 +846,7 @@ fn generate_pages(doc: &Document, options: &ConvertOptions) -> Result<TypstOutpu
         }
         out.push_str(&pages);
     }
+    ctx.images.extend(part.map(OutputPart::asset));
     Ok(TypstOutput {
         source: out,
         images: ctx.images,
@@ -4554,6 +4573,7 @@ fn hf_paragraph_border_extent_pt(paragraph: &crate::ir::HeaderFooterParagraph) -
 
 #[path = "typst_gen_page_numbers.rs"]
 mod page_numbers;
+pub(crate) use page_numbers::OutputPart;
 use page_numbers::{NumberPhase, PageFields};
 
 #[path = "typst_gen_page_borders.rs"]

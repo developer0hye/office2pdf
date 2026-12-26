@@ -1654,7 +1654,8 @@ impl FontSource {
     }
 }
 
-/// Minimal World implementation providing Typst compiler with source, fonts, and images.
+/// Minimal World implementation providing Typst compiler with source, fonts, and the files the
+/// source reads.
 struct MinimalWorld {
     library: LazyHash<Library>,
     font_source: FontSource,
@@ -1816,7 +1817,7 @@ impl World for MinimalWorld {
         if id == self.source.id() {
             Ok(Bytes::new(self.source.text().as_bytes().to_vec()))
         } else {
-            // Check if it's an embedded image file
+            // Check if it's one of the files handed in with the source
             let path: &str = id.vpath().get_without_slash();
             if let Some(data) = self.images.get(path) {
                 Ok(data.clone()) // Bytes::clone is cheap (reference-counted)
