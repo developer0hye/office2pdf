@@ -556,13 +556,9 @@ fn paragraph_in_cell_floating_picture_height(paragraph: &docx_rs::Paragraph) -> 
         .into_iter()
         .filter_map(|item| match item {
             super::ParagraphItem::Run(run) => run_in_cell_floating_picture_height(run),
-            super::ParagraphItem::Hyperlink(hyperlink) => hyperlink
-                .children
-                .iter()
-                .filter_map(|child| match child {
-                    docx_rs::ParagraphChild::Run(run) => run_in_cell_floating_picture_height(run),
-                    _ => None,
-                })
+            super::ParagraphItem::Hyperlink(hyperlink) => super::hyperlink_runs(hyperlink)
+                .into_iter()
+                .filter_map(run_in_cell_floating_picture_height)
                 .reduce(f64::max),
             _ => None,
         })

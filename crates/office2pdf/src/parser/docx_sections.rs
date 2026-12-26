@@ -23,7 +23,7 @@ use super::{
     DOC_DEFAULT_STYLE_ID, ImageMap, NumberingMap, ParagraphItem, ResolvedStyle, StyleMap,
     TaggedElement, extract_column_layout_from_section_property, extract_paragraph_style,
     extract_tab_stop_overrides, flatten_tracked_changes, get_paragraph_style_id, group_into_lists,
-    merge_paragraph_style, merge_text_style, read_zip_text, resolve_run_style,
+    hyperlink_runs, merge_paragraph_style, merge_text_style, read_zip_text, resolve_run_style,
     word_compatible_paragraph_space_after_pt,
 };
 use crate::parser::pptx::ThemeLineStyle;
@@ -1622,7 +1622,18 @@ fn convert_hf_paragraph(
     );
     // One field state for the whole paragraph: a w:fldChar field spans runs.
     let mut field_state = HeaderFieldState::default();
-    for child in flatten_tracked_changes(&paragraph.children) {
+    // TODO(links of a story): only the pictures are read from the relationships of a
+    // header or footer part, not the link targets, so the text is no link in the PDF.
+    let items = flatten_tracked_changes(&paragraph.children)
+        .into_iter()
+        .flat_map(|item| match item {
+            ParagraphItem::Hyperlink(hyperlink) => hyperlink_runs(hyperlink)
+                .into_iter()
+                .map(ParagraphItem::Run)
+                .collect(),
+            item => vec![item],
+        });
+    for child in items {
         match child {
             ParagraphItem::Run(run) => {
                 if cached_runs_to_skip > 0 {
@@ -1682,8 +1693,7 @@ fn convert_hf_paragraph(
             }
             ParagraphItem::PageNum => elements.push(HFInline::PageNumber(TextStyle::default())),
             ParagraphItem::NumPages => elements.push(HFInline::TotalPages(TextStyle::default())),
-            // A header rarely carries a hyperlink, and when it does the URL
-            // map lives on the body relationships rather than this part's.
+            // Its runs stand in its place, above.
             ParagraphItem::Hyperlink(_) => {}
         }
     }

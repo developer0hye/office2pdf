@@ -75,3 +75,35 @@ fn a_heading_outline_is_not_a_caption_list() {
     // `\a` with no identifier lists nothing.
     assert_eq!(toc_caption_identifier(r"TOC \a"), None);
 }
+
+/// The result of a `TOC` field can begin in the paragraph of its instruction or in the
+/// next one, and its entries are links with fields of their own.
+#[test]
+fn the_entries_of_a_contents_field_are_found_wherever_they_are_stored() {
+    const BEGIN: &str = r#"<w:r><w:fldChar w:fldCharType="begin"/></w:r>"#;
+    const SEPARATE: &str = r#"<w:r><w:fldChar w:fldCharType="separate"/></w:r>"#;
+    const END: &str = r#"<w:r><w:fldChar w:fldCharType="end"/></w:r>"#;
+    let instruction =
+        |code: &str| format!("<w:r><w:instrText> {code} </w:instrText></w:r>{SEPARATE}");
+    let page = format!(
+        "{BEGIN}{}<w:r><w:t>4</w:t></w:r>{END}",
+        instruction("PAGEREF _Toc1 \\h")
+    );
+    let entry = format!("<w:hyperlink><w:r><w:t>Tides</w:t></w:r>{page}</w:hyperlink>");
+    let headings = instruction("TOC \\o &quot;1-3&quot; \\h");
+    // Word can split an instruction into several runs.
+    let figures = instruction("TOC \\a &quot;Figure&quot;")
+        .replace("TOC", "T</w:instrText></w:r><w:r><w:instrText>OC");
+    let xml = format!(
+        "<w:document><w:body>\
+         <w:p>{page}</w:p>\
+         <w:p>{BEGIN}{headings}{entry}</w:p><w:p>{END}</w:p>\
+         <w:p>{BEGIN}{headings}</w:p><w:p>{END}</w:p>\
+         <w:p>{BEGIN}{figures}</w:p><w:p>{entry}</w:p><w:p>{END}</w:p>\
+         <w:p>{BEGIN}{figures}{END}</w:p><w:p>{entry}</w:p>\
+         </w:body></w:document>"
+    );
+    let fields = FieldContext::for_body(Some(&xml));
+    let stored: Vec<bool> = (0..5).map(|_| fields.next_contents_are_stored()).collect();
+    assert_eq!(stored, [true, false, true, false, false]);
+}

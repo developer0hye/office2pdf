@@ -68,11 +68,10 @@ use self::text::{
 use self::text::{
     ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
     extract_doc_default_text_style_with_theme, extract_indent, extract_paragraph_style,
-    extract_run_style, extract_run_style_id, extract_run_text, extract_run_text_marking_clears,
-    extract_run_text_reading_fields, extract_tab_stop_overrides, insert_east_asian_auto_space,
-    is_column_break, is_page_break, pair_kerning_from_half_points, parse_hex_color,
-    parse_theme_fonts, resolve_hyperlink_url, take_clearing_break_markers,
-    word_built_in_doc_defaults,
+    extract_run_style, extract_run_style_id, extract_run_text, extract_run_text_reading_fields,
+    extract_tab_stop_overrides, insert_east_asian_auto_space, is_column_break, is_page_break,
+    pair_kerning_from_half_points, parse_hex_color, parse_theme_fonts, resolve_hyperlink_url,
+    take_clearing_break_markers, word_built_in_doc_defaults,
 };
 
 #[path = "docx_cell_decimal_tabs.rs"]
@@ -388,7 +387,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                     styles_xml.as_deref(),
                 ),
                 paragraph_marks: ParagraphMarkContext::from_xml(doc_xml.as_deref()),
-                fields: FieldContext::default(),
+                fields: FieldContext::for_body(doc_xml.as_deref()),
                 default_paragraph_style_is_defined: styles_xml
                     .as_deref()
                     .is_some_and(styles::scan_defines_default_paragraph_style),
@@ -1569,15 +1568,13 @@ fn split_content_at_inline_pictures(part: RunLayoutPart) -> Vec<RunLayoutPart> {
 /// including a space, or a tab or line break.
 fn line_text_by_layout_fragment(para: &docx_rs::Paragraph) -> Vec<bool> {
     let mut fragments: Vec<bool> = vec![false];
-    let mark_text = |run: &docx_rs::Run, fragments: &mut Vec<bool>, splits: bool| {
+    for (run, _) in linked_runs(&para.children, &HyperlinkMap::new()) {
         for child in &run.children {
             let is_line_text: bool = match child {
                 docx_rs::RunChild::Text(text) => !text.text.is_empty(),
                 docx_rs::RunChild::Tab(_) => true,
                 docx_rs::RunChild::Break(br) if is_page_break(br) || is_column_break(br) => {
-                    if splits {
-                        fragments.push(false);
-                    }
+                    fragments.push(false);
                     false
                 }
                 docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => true,
@@ -1586,21 +1583,6 @@ fn line_text_by_layout_fragment(para: &docx_rs::Paragraph) -> Vec<bool> {
             if is_line_text {
                 *fragments.last_mut().expect("one fragment at least") = true;
             }
-        }
-    };
-    for item in flatten_tracked_changes(&para.children) {
-        match item {
-            // Only a paragraph's own runs split at layout breaks; a
-            // hyperlink's runs stay in the fragment they start in.
-            ParagraphItem::Run(run) => mark_text(run, &mut fragments, true),
-            ParagraphItem::Hyperlink(hyperlink) => {
-                for child in &hyperlink.children {
-                    if let docx_rs::ParagraphChild::Run(run) = child {
-                        mark_text(run, &mut fragments, false);
-                    }
-                }
-            }
-            ParagraphItem::PageNum | ParagraphItem::NumPages => {}
         }
     }
     fragments
@@ -1881,28 +1863,41 @@ fn apply_default_text_color(blocks: &mut [Block], color: Color) {
 /// document itself instead — `\o` against its headings, `\a` against the
 /// captions of one `SEQ` sequence (issue #576).
 fn toc_field(para: &docx_rs::Paragraph) -> Option<TableOfContents> {
-    para.children
+    let contents = |instruction: &str| {
+        toc_caption_identifier(instruction)
+            .map(|identifier| TableOfContents::Captions { identifier })
+            .or_else(|| {
+                toc_heading_depth(instruction).map(|depth| TableOfContents::Headings { depth })
+            })
+    };
+    // Word can split an instruction into several runs.
+    let mut instruction = String::new();
+    for child in para
+        .children
         .iter()
         .filter_map(|child| match child {
             docx_rs::ParagraphChild::Run(run) => Some(run),
             _ => None,
         })
         .flat_map(|run| run.children.iter())
-        .find_map(|child| {
-            let instruction: &str = match child {
-                docx_rs::RunChild::InstrText(instruction) => match instruction.as_ref() {
-                    docx_rs::InstrText::Unsupported(text) => text,
-                    _ => return None,
-                },
-                docx_rs::RunChild::InstrTextString(text) => text,
-                _ => return None,
-            };
-            toc_caption_identifier(instruction)
-                .map(|identifier| TableOfContents::Captions { identifier })
-                .or_else(|| {
-                    toc_heading_depth(instruction).map(|depth| TableOfContents::Headings { depth })
-                })
-        })
+    {
+        match child {
+            docx_rs::RunChild::InstrText(part) => {
+                if let docx_rs::InstrText::Unsupported(text) = part.as_ref() {
+                    instruction.push_str(text);
+                }
+            }
+            docx_rs::RunChild::InstrTextString(text) => instruction.push_str(text),
+            docx_rs::RunChild::FieldChar(_) => {
+                if let Some(contents) = contents(&instruction) {
+                    return Some(contents);
+                }
+                instruction.clear();
+            }
+            _ => {}
+        }
+    }
+    contents(&instruction)
 }
 
 /// The number a run's `SEQ` field renders, if it carries one.
@@ -1971,8 +1966,8 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
 
 /// A paragraph child once tracked changes have been resolved away.
 ///
-/// Callers match only the variants they render; a header paragraph ignores
-/// `Hyperlink`, and the body ignores the two field variants a header uses.
+/// Callers match only the variants they render; the body ignores the two field variants
+/// a header uses.
 pub(super) enum ParagraphItem<'a> {
     Run(&'a docx_rs::Run),
     Hyperlink(&'a docx_rs::Hyperlink),
@@ -2032,47 +2027,39 @@ pub(super) fn flatten_tracked_changes(
     items
 }
 
-/// Process hyperlink children, extracting text runs with the resolved URL.
-fn process_hyperlink_runs(
-    hyperlink: &docx_rs::Hyperlink,
+/// The runs of a link in the final document, those inserted or moved into it included
+/// (issue #2976).
+pub(super) fn hyperlink_runs(hyperlink: &docx_rs::Hyperlink) -> Vec<&docx_rs::Run> {
+    flatten_tracked_changes(&hyperlink.children)
+        .into_iter()
+        .flat_map(|item| match item {
+            ParagraphItem::Run(run) => vec![run],
+            ParagraphItem::Hyperlink(nested) => hyperlink_runs(nested),
+            ParagraphItem::PageNum | ParagraphItem::NumPages => Vec::new(),
+        })
+        .collect()
+}
+
+/// The runs of a paragraph in the final document, each with the target of the link it
+/// stands in. Everything that a run can hold, a run of a link can hold too (issue #2976).
+fn linked_runs<'a>(
+    children: &'a [docx_rs::ParagraphChild],
     hyperlinks: &HyperlinkMap,
-    resolved_style: Option<&ResolvedStyle>,
-    style_map: &StyleMap,
-    ctx: &DocxConversionContext,
-    run_scan: &ParagraphRunScan<'_>,
-    runs: &mut Vec<Run>,
-) {
-    let href: Option<String> = resolve_hyperlink_url(hyperlink, hyperlinks);
-    for hchild in &hyperlink.children {
-        if let docx_rs::ParagraphChild::Run(run) = hchild {
-            let hl_small_caps: bool = ctx.small_caps.next_is_small_caps();
-            let scanned: RunScan<'_> = run_scan.next_run(run);
-            let mut line_break_clears = scanned.line_break_clears.iter().copied();
-            for part in split_run_at_note_references(run, scanned.note_references) {
-                let content: Box<Cow<'_, docx_rs::Run>> = match part {
-                    NotePart::Content(content) => content,
-                    NotePart::Note(note) => {
-                        runs.extend(note_run(run, note, style_map, ctx));
-                        continue;
-                    }
-                };
-                let text: String =
-                    extract_run_text_marking_clears(&content, &mut line_break_clears);
-                if let Some(mut ir_run) = build_text_run(
-                    text,
-                    &run.run_property,
-                    hl_small_caps,
-                    resolved_style,
-                    style_map,
-                    &ctx.theme_fonts,
-                    href.clone(),
-                ) {
-                    apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
-                    runs.push(ir_run);
-                }
+) -> Vec<(&'a docx_rs::Run, Option<String>)> {
+    flatten_tracked_changes(children)
+        .into_iter()
+        .flat_map(|item| match item {
+            ParagraphItem::Run(run) => vec![(run, None)],
+            ParagraphItem::Hyperlink(hyperlink) => {
+                let href: Option<String> = resolve_hyperlink_url(hyperlink, hyperlinks);
+                hyperlink_runs(hyperlink)
+                    .into_iter()
+                    .map(|run| (run, href.clone()))
+                    .collect()
             }
-        }
-    }
+            ParagraphItem::PageNum | ParagraphItem::NumPages => Vec::new(),
+        })
+        .collect()
 }
 
 /// The run that prints the note `note` references at its place in `run`, if
@@ -2212,14 +2199,10 @@ fn convert_paragraph_blocks(
     // those are the result, and recomputing over them would drop the numbers
     // the document shipped.
     if let Some(contents) = toc_field(para)
-        && para
-            .children
+        && !ctx.fields.next_contents_are_stored()
+        && linked_runs(&para.children, hyperlinks)
             .iter()
-            .filter_map(|child| match child {
-                docx_rs::ParagraphChild::Run(run) => Some(run),
-                _ => None,
-            })
-            .all(|run| extract_run_text(run).trim().is_empty())
+            .all(|(run, _)| extract_run_text(run).trim().is_empty())
     {
         out.push(Block::TableOfContents(contents));
         return;
@@ -2258,38 +2241,137 @@ fn convert_paragraph_blocks(
     // A header or footer table's `PAGE` field spans runs (issue #2338).
     let mut page_fields: PageFieldScan = ctx.fields.page_field_scan();
 
-    for child in flatten_tracked_changes(&para.children) {
-        match child {
-            ParagraphItem::Run(run) => {
-                // Advance smallCaps cursor for every <w:r> in body
-                let is_small_caps: bool = ctx.small_caps.next_is_small_caps();
-                // Taken once per docx-rs run, before the run is split, so a
-                // note reference still keeps the paragraph's runs in step.
-                let scanned: RunScan<'_> = run_scan.next_run(run);
-                horizontal_rules.extend_from_slice(scanned.horizontal_rules);
-                // The run's line breaks in order; its split parts keep that
-                // order.
-                let mut line_break_clears = scanned.line_break_clears.iter().copied();
+    // `w:pgNum` and `w:numPages` are header and footer fields; the body resolves its
+    // page numbers through `w:fldSimple` instead.
+    for (run, href) in linked_runs(&para.children, hyperlinks) {
+        // Advance smallCaps cursor for every <w:r> in body
+        let is_small_caps: bool = ctx.small_caps.next_is_small_caps();
+        // Taken once per docx-rs run, before the run is split, so a
+        // note reference still keeps the paragraph's runs in step.
+        let scanned: RunScan<'_> = run_scan.next_run(run);
+        horizontal_rules.extend_from_slice(scanned.horizontal_rules);
+        // The run's line breaks in order; its split parts keep that
+        // order.
+        let mut line_break_clears = scanned.line_break_clears.iter().copied();
 
-                if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
-                    if let Some(content) = ctx.notes.consume_next() {
-                        runs.push(footnote_run(&content, style_map));
+        if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
+            if let Some(content) = ctx.notes.consume_next() {
+                runs.push(footnote_run(&content, style_map));
+            }
+            continue;
+        }
+
+        for part in split_run_at_note_references(run, scanned.note_references)
+            .iter()
+            .flat_map(|part| match part {
+                NotePart::Content(run) => split_run_at_layout_breaks(run),
+                NotePart::Note(note) => vec![RunLayoutPart::Note(*note)],
+            })
+            .flat_map(split_content_at_inline_pictures)
+        {
+            match part {
+                break_part @ (RunLayoutPart::PageBreak | RunLayoutPart::ColumnBreak) => {
+                    // Flush queued inline media even when no text run
+                    // precedes the break; images are run children too.
+                    push_inline_images(
+                        out,
+                        &mut inline_images,
+                        para,
+                        resolved_style,
+                        flow.contextual_spacing,
+                    );
+                    if !runs.is_empty() {
+                        clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
+                        push_paragraph_from_runs(
+                            out,
+                            para,
+                            resolved_style,
+                            style_map,
+                            flow,
+                            &mut runs,
+                            caption_identifier.as_deref(),
+                        );
+                        emitted_paragraph = true;
+                        emitted_content_paragraph = true;
+                    } else if !emitted_content_paragraph
+                        && !emitted_media_blocks
+                        && paragraph_has_visible_background(para, resolved_style, flow)
+                    {
+                        // A break-only paragraph paints a line-sized shaded fragment
+                        // before each break. Word leaves earlier fragments borderless
+                        // and applies the paragraph border to the final fragment.
+                        let is_continuation_fragment: bool =
+                            !empty_break_fragment_indices.is_empty();
+                        if let Some(previous_fragment_index) =
+                            empty_break_fragment_indices.last().copied()
+                        {
+                            clear_paragraph_fragment_border(out, previous_fragment_index);
+                        }
+                        let mut fragment: Block = build_paragraph_block(
+                            para,
+                            resolved_style,
+                            style_map,
+                            flow,
+                            &mut runs,
+                            caption_identifier.as_deref(),
+                        );
+                        let fragment_style: &mut ParagraphStyle = match &mut fragment {
+                            Block::Paragraph(paragraph) => &mut paragraph.style,
+                            Block::Caption(caption) => &mut caption.paragraph.style,
+                            _ => unreachable!("a paragraph must build a paragraph block"),
+                        };
+                        fragment_style.space_before = None;
+                        fragment_style.decoration_before_spacing = None;
+                        fragment_style.starts_after_layout_break = is_continuation_fragment;
+                        out.push(fragment);
+                        if !is_continuation_fragment {
+                            let fragment_index: usize = out.len() - 1;
+                            clear_paragraph_fragment_border(out, fragment_index);
+                        }
+                        empty_break_fragment_indices.push(out.len() - 1);
+                        emitted_paragraph = true;
                     }
-                    continue;
+                    out.push(match break_part {
+                        RunLayoutPart::PageBreak => Block::PageBreak,
+                        RunLayoutPart::ColumnBreak => Block::ColumnBreak,
+                        RunLayoutPart::Content(_) | RunLayoutPart::Note(_) => {
+                            unreachable!()
+                        }
+                    });
+                    emitted_layout_break = true;
+                    layout_fragment += 1;
                 }
+                RunLayoutPart::Note(note) => {
+                    runs.extend(note_run(run, note, style_map, ctx));
+                }
+                RunLayoutPart::Content(run_segment) => {
+                    let media = extract_run_children_media(
+                        &run_segment,
+                        images,
+                        hyperlinks,
+                        style_map,
+                        ctx,
+                        &mut inline_images,
+                        line_text_fragments
+                            .get(layout_fragment)
+                            .copied()
+                            .unwrap_or(false),
+                    );
 
-                for part in split_run_at_note_references(run, scanned.note_references)
-                    .iter()
-                    .flat_map(|part| match part {
-                        NotePart::Content(run) => split_run_at_layout_breaks(run),
-                        NotePart::Note(note) => vec![RunLayoutPart::Note(*note)],
-                    })
-                    .flat_map(split_content_at_inline_pictures)
-                {
-                    match part {
-                        break_part @ (RunLayoutPart::PageBreak | RunLayoutPart::ColumnBreak) => {
-                            // Flush queued inline media even when no text run
-                            // precedes the break; images are run children too.
+                    // A picture is the paragraph's content, so its paragraph mark
+                    // belongs to the picture rather than to a blank line. Counting
+                    // only text boxes here left a picture-only paragraph emitting an
+                    // empty paragraph as well, adding a full line box below every
+                    // figure (issue #496).
+                    emitted_media_blocks |= !inline_images.is_empty();
+
+                    if !media.text_box_blocks.is_empty() {
+                        emitted_media_blocks = true;
+                        emitted_floating_anchor |= media.text_box_blocks.iter().any(|block| {
+                            matches!(block, Block::FloatingShape(_) | Block::FloatingTextBox(_))
+                        });
+                        if !runs.is_empty() {
+                            clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
                             push_inline_images(
                                 out,
                                 &mut inline_images,
@@ -2297,223 +2379,98 @@ fn convert_paragraph_blocks(
                                 resolved_style,
                                 flow.contextual_spacing,
                             );
-                            if !runs.is_empty() {
-                                clear_paragraph_fragment_borders(
-                                    out,
-                                    &empty_break_fragment_indices,
-                                );
-                                push_paragraph_from_runs(
-                                    out,
-                                    para,
-                                    resolved_style,
-                                    style_map,
-                                    flow,
-                                    &mut runs,
-                                    caption_identifier.as_deref(),
-                                );
-                                emitted_paragraph = true;
-                                emitted_content_paragraph = true;
-                            } else if !emitted_content_paragraph
-                                && !emitted_media_blocks
-                                && paragraph_has_visible_background(para, resolved_style, flow)
-                            {
-                                // A break-only paragraph paints a line-sized shaded fragment
-                                // before each break. Word leaves earlier fragments borderless
-                                // and applies the paragraph border to the final fragment.
-                                let is_continuation_fragment: bool =
-                                    !empty_break_fragment_indices.is_empty();
-                                if let Some(previous_fragment_index) =
-                                    empty_break_fragment_indices.last().copied()
-                                {
-                                    clear_paragraph_fragment_border(out, previous_fragment_index);
-                                }
-                                let mut fragment: Block = build_paragraph_block(
-                                    para,
-                                    resolved_style,
-                                    style_map,
-                                    flow,
-                                    &mut runs,
-                                    caption_identifier.as_deref(),
-                                );
-                                let fragment_style: &mut ParagraphStyle = match &mut fragment {
-                                    Block::Paragraph(paragraph) => &mut paragraph.style,
-                                    Block::Caption(caption) => &mut caption.paragraph.style,
-                                    _ => unreachable!("a paragraph must build a paragraph block"),
-                                };
-                                fragment_style.space_before = None;
-                                fragment_style.decoration_before_spacing = None;
-                                fragment_style.starts_after_layout_break = is_continuation_fragment;
-                                out.push(fragment);
-                                if !is_continuation_fragment {
-                                    let fragment_index: usize = out.len() - 1;
-                                    clear_paragraph_fragment_border(out, fragment_index);
-                                }
-                                empty_break_fragment_indices.push(out.len() - 1);
-                                emitted_paragraph = true;
-                            }
-                            out.push(match break_part {
-                                RunLayoutPart::PageBreak => Block::PageBreak,
-                                RunLayoutPart::ColumnBreak => Block::ColumnBreak,
-                                RunLayoutPart::Content(_) | RunLayoutPart::Note(_) => {
-                                    unreachable!()
-                                }
-                            });
-                            emitted_layout_break = true;
-                            layout_fragment += 1;
-                        }
-                        RunLayoutPart::Note(note) => {
-                            runs.extend(note_run(run, note, style_map, ctx));
-                        }
-                        RunLayoutPart::Content(run_segment) => {
-                            let media = extract_run_children_media(
-                                &run_segment,
-                                images,
-                                hyperlinks,
+                            push_paragraph_from_runs(
+                                out,
+                                para,
+                                resolved_style,
                                 style_map,
-                                ctx,
+                                flow,
+                                &mut runs,
+                                caption_identifier.as_deref(),
+                            );
+                            emitted_paragraph = true;
+                            emitted_content_paragraph = true;
+                        } else if !inline_images.is_empty() {
+                            push_inline_images(
+                                out,
                                 &mut inline_images,
-                                line_text_fragments
-                                    .get(layout_fragment)
-                                    .copied()
-                                    .unwrap_or(false),
+                                para,
+                                resolved_style,
+                                flow.contextual_spacing,
                             );
+                        }
+                        out.extend(media.text_box_blocks);
+                    }
 
-                            // A picture is the paragraph's content, so its paragraph mark
-                            // belongs to the picture rather than to a blank line. Counting
-                            // only text boxes here left a picture-only paragraph emitting an
-                            // empty paragraph as well, adding a full line box below every
-                            // figure (issue #496).
-                            emitted_media_blocks |= !inline_images.is_empty();
+                    // Extracted even when a field replaces it, so the
+                    // later parts' breaks keep their clears.
+                    let run_text: String = extract_run_text_reading_fields(
+                        &run_segment,
+                        &mut line_break_clears,
+                        &mut page_fields,
+                    );
+                    let text: String =
+                        seq_field_text(&run_segment, &ctx.fields, &mut caption_identifier)
+                            .unwrap_or(run_text);
+                    if let Some(mut ir_run) = build_text_run(
+                        text,
+                        &run_segment.run_property,
+                        is_small_caps,
+                        resolved_style,
+                        style_map,
+                        &ctx.theme_fonts,
+                        href.clone(),
+                    ) {
+                        apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
+                        runs.push(ir_run);
+                    }
 
-                            if !media.text_box_blocks.is_empty() {
-                                emitted_media_blocks = true;
-                                emitted_floating_anchor |=
-                                    media.text_box_blocks.iter().any(|block| {
-                                        matches!(
-                                            block,
-                                            Block::FloatingShape(_) | Block::FloatingTextBox(_)
-                                        )
-                                    });
-                                if !runs.is_empty() {
-                                    clear_paragraph_fragment_borders(
-                                        out,
-                                        &empty_break_fragment_indices,
-                                    );
-                                    push_inline_images(
-                                        out,
-                                        &mut inline_images,
-                                        para,
-                                        resolved_style,
-                                        flow.contextual_spacing,
-                                    );
-                                    push_paragraph_from_runs(
-                                        out,
-                                        para,
-                                        resolved_style,
-                                        style_map,
-                                        flow,
-                                        &mut runs,
-                                        caption_identifier.as_deref(),
-                                    );
-                                    emitted_paragraph = true;
-                                    emitted_content_paragraph = true;
-                                } else if !inline_images.is_empty() {
-                                    push_inline_images(
-                                        out,
-                                        &mut inline_images,
-                                        para,
-                                        resolved_style,
-                                        flow.contextual_spacing,
-                                    );
-                                }
-                                out.extend(media.text_box_blocks);
-                            }
-
-                            // Extracted even when a field replaces it, so the
-                            // later parts' breaks keep their clears.
-                            let run_text: String = extract_run_text_reading_fields(
-                                &run_segment,
-                                &mut line_break_clears,
-                                &mut page_fields,
-                            );
-                            let text: String =
-                                seq_field_text(&run_segment, &ctx.fields, &mut caption_identifier)
-                                    .unwrap_or(run_text);
-                            if let Some(mut ir_run) = build_text_run(
-                                text,
+                    // An inline text box sits on this paragraph's line, after
+                    // whatever text its own `w:r` carried, so it joins the runs
+                    // rather than becoming a flow block (issue #1690).
+                    for inline_box in media.inline_text_boxes {
+                        let is_cached_drawing: bool = inline_box
+                            .content
+                            .iter()
+                            .any(|block| matches!(block, Block::DrawingGroup(_)));
+                        // The cached drawing paints no host-run glyphs, but
+                        // its resolved font still sizes automatic spacing.
+                        let style: TextStyle = if is_cached_drawing {
+                            resolve_run_style(
                                 &run_segment.run_property,
                                 is_small_caps,
                                 resolved_style,
                                 style_map,
                                 &ctx.theme_fonts,
-                                None,
-                            ) {
-                                apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
-                                runs.push(ir_run);
-                            }
+                            )
+                        } else {
+                            TextStyle::default()
+                        };
+                        runs.push(Run {
+                            text: String::new(),
+                            style,
+                            href: None,
+                            footnote: None,
+                            inline_box: Some(Box::new(inline_box)),
+                        });
+                    }
 
-                            // An inline text box sits on this paragraph's line, after
-                            // whatever text its own `w:r` carried, so it joins the runs
-                            // rather than becoming a flow block (issue #1690).
-                            for inline_box in media.inline_text_boxes {
-                                let is_cached_drawing: bool = inline_box
-                                    .content
-                                    .iter()
-                                    .any(|block| matches!(block, Block::DrawingGroup(_)));
-                                // The cached drawing paints no host-run glyphs, but
-                                // its resolved font still sizes automatic spacing.
-                                let style: TextStyle = if is_cached_drawing {
-                                    resolve_run_style(
-                                        &run_segment.run_property,
-                                        is_small_caps,
-                                        resolved_style,
-                                        style_map,
-                                        &ctx.theme_fonts,
-                                    )
-                                } else {
-                                    TextStyle::default()
-                                };
-                                runs.push(Run {
-                                    text: String::new(),
-                                    style,
-                                    href: None,
-                                    footnote: None,
-                                    inline_box: Some(Box::new(inline_box)),
-                                });
-                            }
-
-                            // A picture on the line is a box of its extent whose
-                            // bottom edge sits on the baseline. Its own run adds
-                            // no text metrics: in Word's `leading-picture-*`
-                            // cases, a line holding the picture and only a
-                            // trailing space has no descent below it.
-                            for picture in media.inline_pictures {
-                                runs.push(Run {
-                                    text: String::new(),
-                                    style: TextStyle::default(),
-                                    href: None,
-                                    footnote: None,
-                                    inline_box: Some(Box::new(picture)),
-                                });
-                            }
-                        }
+                    // A picture on the line is a box of its extent whose
+                    // bottom edge sits on the baseline. Its own run adds
+                    // no text metrics: in Word's `leading-picture-*`
+                    // cases, a line holding the picture and only a
+                    // trailing space has no descent below it.
+                    for picture in media.inline_pictures {
+                        runs.push(Run {
+                            text: String::new(),
+                            style: TextStyle::default(),
+                            href: None,
+                            footnote: None,
+                            inline_box: Some(Box::new(picture)),
+                        });
                     }
                 }
             }
-            ParagraphItem::Hyperlink(hyperlink) => {
-                process_hyperlink_runs(
-                    hyperlink,
-                    hyperlinks,
-                    resolved_style,
-                    style_map,
-                    ctx,
-                    &run_scan,
-                    &mut runs,
-                );
-            }
-            // `w:pgNum`/`w:numPages` are header and footer fields; the body
-            // resolves its page numbers through `w:fldSimple` instead.
-            ParagraphItem::PageNum | ParagraphItem::NumPages => {}
         }
     }
 
