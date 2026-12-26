@@ -6,6 +6,8 @@
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;
+#[cfg(not(target_arch = "wasm32"))]
+use std::sync::OnceLock;
 
 use super::font_subst::TextScript;
 
@@ -35,6 +37,12 @@ pub(crate) struct FontSearchContext {
     /// Native fallback-book metadata and Unicode coverage. The active
     /// conversion context is cloned, so this index is shared.
     font_book: Arc<typst::text::FontBook>,
+    /// Whether [`Self::font_book`] lists the fonts found on this host, so that
+    /// their files can be asked for the other names they state.
+    indexes_installed_fonts: bool,
+    /// Those fonts, from the first time one is asked for its other names.
+    #[cfg(not(target_arch = "wasm32"))]
+    installed_fonts: OnceLock<Arc<super::pdf::CachedFontData>>,
     /// Filesystem-free faces available to WASM metric lookups while codegen is
     /// running under this context.
     in_memory_book: typst::text::FontBook,
@@ -51,6 +59,33 @@ impl FontSearchContext {
     pub(crate) fn has_family(&self, family: &str) -> bool {
         self.available_families
             .contains(&normalize_family_name(family))
+    }
+
+    /// The family the font book files a face under whose `name` table states
+    /// `name` as well: `Yu Mincho` for `游明朝`.
+    ///
+    /// The book keeps one name per face, and a document can state the name the
+    /// face has in another language.
+    pub(crate) fn family_stating_name(&self, name: &str) -> Option<String> {
+        let key: String = normalize_family_name(name);
+        let in_memory: Option<String> = self
+            .in_memory_fonts
+            .iter()
+            .position(|font| {
+                super::font_subst::declared_family_names_of_font(font)
+                    .iter()
+                    .any(|stated| normalize_family_name(stated) == key)
+            })
+            .and_then(|index| self.in_memory_book.info(index))
+            .map(|info| info.family.clone());
+        #[cfg(not(target_arch = "wasm32"))]
+        if in_memory.is_none() && self.indexes_installed_fonts {
+            return self
+                .installed_fonts
+                .get_or_init(|| super::pdf::get_fonts_for_extra_paths(&self.search_paths))
+                .family_stating_name(&key);
+        }
+        in_memory
     }
 
     /// Whether `family` ships a real italic or oblique face.
@@ -279,6 +314,9 @@ impl FontSearchContext {
             family_scripts: HashMap::new(),
             family_weights: HashMap::new(),
             font_book: Arc::new(typst::text::FontBook::new()),
+            indexes_installed_fonts: false,
+            #[cfg(not(target_arch = "wasm32"))]
+            installed_fonts: OnceLock::new(),
             in_memory_book: typst::text::FontBook::new(),
             in_memory_fonts: Vec::new(),
             last_resort_font_family: None,
@@ -332,7 +370,7 @@ impl FontSearchContext {
     }
 }
 
-fn normalize_family_name(family: &str) -> String {
+pub(super) fn normalize_family_name(family: &str) -> String {
     family.trim().to_ascii_lowercase()
 }
 
@@ -454,6 +492,8 @@ pub(crate) fn resolve_font_search_context(user_font_paths: &[PathBuf]) -> FontSe
         family_scripts,
         family_weights,
         font_book: Arc::new(font_book),
+        indexes_installed_fonts: true,
+        installed_fonts: OnceLock::new(),
         in_memory_book: typst::text::FontBook::new(),
         in_memory_fonts: Vec::new(),
         last_resort_font_family: None,
@@ -713,6 +753,59 @@ pub(crate) mod test_faces {
         Font::new(Bytes::new(bytes), 0).expect("the natural-line-box face parses")
     }
 
+    /// The bytes of a [`noto_serif_named`] face that states the names of
+    /// `families`, in that order: the font book files it under the first one,
+    /// as Office's `yumin.ttf` is `Yu Mincho` there and never `游明朝`.
+    pub(crate) fn noto_serif_stating_names(
+        families: &[&str],
+        weight_class: u16,
+        ascender: i16,
+    ) -> Vec<u8> {
+        const HEADER_LEN: usize = 6;
+        const RECORD_LEN: usize = 12;
+        /// Windows platform, Unicode BMP encoding, and the ID of a family name.
+        const RECORD_HEAD: [u16; 2] = [3, 1];
+        const FAMILY_NAME_ID: u16 = 1;
+        const POST_SCRIPT_NAME_ID: u16 = 6;
+        const FIRST_LANGUAGE: u16 = 0x0409;
+
+        // The scan of a font directory skips a face without a PostScript name.
+        let names: Vec<(u16, &str)> = families
+            .iter()
+            .map(|family| (FAMILY_NAME_ID, *family))
+            .chain([(POST_SCRIPT_NAME_ID, "RenamedNotoSerif")])
+            .collect();
+        let storage_offset: usize = HEADER_LEN + names.len() * RECORD_LEN;
+        let mut table: Vec<u8> = [0, names.len() as u16, storage_offset as u16]
+            .into_iter()
+            .flat_map(u16::to_be_bytes)
+            .collect();
+        let mut storage: Vec<u8> = Vec::new();
+        for (index, (name_id, name)) in names.into_iter().enumerate() {
+            let name: Vec<u8> = name.encode_utf16().flat_map(u16::to_be_bytes).collect();
+            let fields = [
+                RECORD_HEAD[0],
+                RECORD_HEAD[1],
+                FIRST_LANGUAGE + index as u16,
+                name_id,
+                name.len() as u16,
+                storage.len() as u16,
+            ];
+            table.extend(fields.into_iter().flat_map(u16::to_be_bytes));
+            storage.extend(name);
+        }
+        table.extend(storage);
+
+        // The new table goes behind the others, and its directory record there.
+        let mut bytes: Vec<u8> = rewritten_noto_serif_bytes(weight_class, Some(ascender));
+        let record: usize = table_record(&bytes, b"name");
+        let offset: u32 = bytes.len() as u32;
+        bytes[record + 8..record + 12].copy_from_slice(&offset.to_be_bytes());
+        bytes[record + 12..record + 16].copy_from_slice(&(table.len() as u32).to_be_bytes());
+        bytes.extend(table);
+        bytes
+    }
+
     /// Overwrite every `name` table family record (ID 1) with `family`.
     ///
     /// Every record is rewritten rather than the first, because Typst reads
@@ -754,20 +847,21 @@ pub(crate) mod test_faces {
         }
     }
 
-    /// Offset of `tag`'s table in a TrueType face's table directory.
+    /// Offset of `tag`'s table in a TrueType face.
     fn table_offset(bytes: &[u8], tag: &[u8; 4]) -> usize {
+        let record: usize = table_record(bytes, tag);
+        let offset: [u8; 4] = bytes[record + 8..record + 12]
+            .try_into()
+            .expect("a table record holds a four-byte offset");
+        u32::from_be_bytes(offset) as usize
+    }
+
+    /// Offset of `tag`'s record in a TrueType face's table directory.
+    fn table_record(bytes: &[u8], tag: &[u8; 4]) -> usize {
         let table_count = usize::from(u16::from_be_bytes([bytes[4], bytes[5]]));
         (0..table_count)
             .map(|record| 12 + record * 16)
             .find(|&record| &bytes[record..record + 4] == tag)
-            .map(|record| {
-                u32::from_be_bytes([
-                    bytes[record + 8],
-                    bytes[record + 9],
-                    bytes[record + 10],
-                    bytes[record + 11],
-                ]) as usize
-            })
             .expect("a TrueType face carries this table")
     }
 

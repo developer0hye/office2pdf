@@ -1,0 +1,1367 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 135.2448,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.48,
+        "x": 198.72,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-1d39254da8f4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 112.2048,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 13.44,
+        "x": 114.24,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-fc48a5dc941d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 112.2048,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 13.44,
+        "x": 114.24,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4ba5bc427bbc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 107.3664,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.96,
+        "x": 114.24,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-700a472a9c7b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 102.2976,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.96,
+        "x": 156.48,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-240929eb5083",
+      "region": "left"
+    },
+    {
+      "area_pt2": 94.0032,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.48,
+        "x": 86.88,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-03f114555182",
+      "region": "left"
+    },
+    {
+      "area_pt2": 83.6352,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 13.44,
+        "x": 100.32,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-31a0566287f5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 81.5616,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.48,
+        "x": 128.64,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-e7aa13476faf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 81.5616,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.96,
+        "x": 100.32,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-49e75f256cfb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 81.3312,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 13.44,
+        "x": 72.48,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-b9adee933464",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 77.8752,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 10.56,
+        "x": 200.64,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-085ed7e4acb9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 76.9536,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.48,
+        "x": 128.64,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-197af1481d54",
+      "region": "left"
+    },
+    {
+      "area_pt2": 76.7232,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 12.48,
+        "x": 86.88,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-1b09737c2108",
+      "region": "left"
+    },
+    {
+      "area_pt2": 75.1104,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 13.44,
+        "x": 72.48,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-f19fed77c949",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 74.6496,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.48,
+        "x": 100.8,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-423ddb558ccb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 73.9584,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 9.6,
+        "x": 201.12,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9c2bc58f95d8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.48,
+        "x": 72.96,
+        "y": 362.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-ba51e232ffdb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 69.3504,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.08,
+        "x": 75.36,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-823717409bb9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 65.2032,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 213.12,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-a82ef7ff1a63",
+      "region": "top"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 11.04,
+        "x": 129.6,
+        "y": 236.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-acbf5b75bedb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 64.0512,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 8.16,
+        "x": 175.2,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-ab81bbf2b5a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 64.0512,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.0,
+        "x": 87.36,
+        "y": 235.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c2839b634bc9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.56,
+        "x": 227.52,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4cb9f6372121",
+      "region": "top"
+    },
+    {
+      "area_pt2": 55.9872,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 12.48,
+        "x": 73.44,
+        "y": 236.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4726953c048d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 55.9872,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.48,
+        "x": 72.96,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-0ea4654d38db",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.2224,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 214.56,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5d2bb4b34701",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 12.48,
+        "x": 168.96,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c00963f7deac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 9.6,
+        "x": 187.68,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-598ff02422b0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.96,
+        "x": 156.48,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-258dd3b6ae02",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.96,
+        "x": 170.88,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-3894ad66a19b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 9.6,
+        "x": 159.36,
+        "y": 236.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-2873553c44f4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.64,
+        "x": 174.72,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-58d30f146692",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 9.12,
+        "x": 188.16,
+        "y": 236.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6b864b6c1064",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.48,
+        "x": 240.96,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5b830cef026c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 12.0,
+        "x": 86.88,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-48029def84c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.68,
+        "x": 106.08,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9bc74e966eec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 12.0,
+        "x": 156.96,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-42d097d19069",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.96,
+        "x": 240.48,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6e02849de2c0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 9.6,
+        "x": 158.4,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-f62f0633980b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.48,
+        "x": 170.88,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-77ad9418a107",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 227.52,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-1d0dea8d7104",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.76,
+        "x": 198.72,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-59d17e6cea68",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 11.04,
+        "x": 101.76,
+        "y": 236.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c5b670cc54b4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 285.6,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-28a38d2f9ac8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.6,
+        "x": 145.92,
+        "y": 198.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6cac57d2e692",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 228.0,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-8f14ada7aef4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.96,
+        "x": 170.4,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-53caaa44dc8d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 100.32,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-a30d06bb58a7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 6.72,
+        "x": 191.04,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-85a6094df6ff",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 199.2,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-1606c6a81c88",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 210.72,
+        "y": 185.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4f05bf6e6893",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.2,
+        "x": 134.4,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-d2537b5ad47e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 119.04,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-7776e0d7712a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 171.36,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-08b1c17629b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 9.12,
+        "x": 143.04,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-af46d9c37e92",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 12.0,
+        "x": 143.52,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-b7225a8c3c5d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 9.6,
+        "x": 101.76,
+        "y": 361.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-037ee4d0bc1c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 147.36,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-6ecfd2c084c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.08,
+        "x": 213.6,
+        "y": 160.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-c91fe2dfd219",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 9.12,
+        "x": 244.32,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4ee842dabc67",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 156.0,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-08113765a365",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 243.84,
+        "y": 279.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-231f2dcab87d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.2,
+        "x": 303.84,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-481c1fb98ede",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 100.8,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-41c145285cd9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 119.52,
+        "y": 321.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5d3572821e10",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 100.8,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5a28db6e4110",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.08,
+        "x": 156.48,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-61dd17df876c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 132.48,
+        "y": 119.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-e711dbe2d3cf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 87.36,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-71c18563fd41",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 289.92,
+        "y": 161.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-87ec7e47410e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 116.16,
+        "y": 366.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-30b54733163f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.6,
+        "x": 116.16,
+        "y": 282.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-beb47b037bb3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 102.24,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5692d794e651",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 243.36,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-5677b2c78720",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 78.24,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-3d9ec9ee91f3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.48,
+        "x": 170.88,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-239302b22687",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 227.04,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-073e65416c0d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 159.84,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-440ef00f869c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.32,
+        "x": 165.12,
+        "y": 199.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-344a2d3f05ee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 136.32,
+        "y": 200.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-100c4759cd31",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 125.76,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-4788d160daa8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-713ee5801e10",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 11.04,
+        "x": 213.6,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-9c2150761087",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 84.48,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: every line has the words, the face and the size of Word's, its width differs by at most 0.1%, and it stands within 0.3pt of Word's vertically, so only a sub-pixel offset and the anti-aliasing of its glyph edges differ."
+      },
+      "id": "p1-dac7c0784b75",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 84,
+    "duplicate": 0,
+    "total": 84,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
