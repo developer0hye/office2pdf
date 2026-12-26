@@ -1,57 +1,35 @@
 use super::*;
 
+/// Word sets a heading like the text around it when its style states nothing else.
 #[test]
-fn test_heading1_style_applies_defaults() {
-    let h1_style = docx_rs::Style::new("Heading1", docx_rs::StyleType::Paragraph)
-        .name("Heading 1")
-        .outline_lvl(0);
+fn an_outline_level_states_no_size_and_no_weight() {
+    for level in 0..6 {
+        let style_id = format!("Heading{}", level + 1);
+        let style = docx_rs::Style::new(&style_id, docx_rs::StyleType::Paragraph)
+            .name(format!("heading {}", level + 1))
+            .outline_lvl(level);
+        let data = build_docx_bytes_with_styles(
+            vec![
+                docx_rs::Paragraph::new()
+                    .add_run(docx_rs::Run::new().add_text("Heading"))
+                    .style(&style_id),
+            ],
+            vec![style],
+        );
+        let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let paragraph = first_paragraph(&doc);
 
-    let data = build_docx_bytes_with_styles(
-        vec![
-            docx_rs::Paragraph::new()
-                .add_run(docx_rs::Run::new().add_text("Title"))
-                .style("Heading1"),
-        ],
-        vec![h1_style],
-    );
-
-    let parser = DocxParser;
-    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-    let run = first_run(&doc);
-
-    assert_eq!(run.style.font_size, Some(24.0));
-    assert_eq!(run.style.bold, Some(true));
-}
-
-#[test]
-fn test_heading2_style_applies_defaults() {
-    let h2_style = docx_rs::Style::new("Heading2", docx_rs::StyleType::Paragraph)
-        .name("Heading 2")
-        .outline_lvl(1);
-
-    let data = build_docx_bytes_with_styles(
-        vec![
-            docx_rs::Paragraph::new()
-                .add_run(docx_rs::Run::new().add_text("Subtitle"))
-                .style("Heading2"),
-        ],
-        vec![h2_style],
-    );
-
-    let parser = DocxParser;
-    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-    let run = first_run(&doc);
-
-    assert_eq!(run.style.font_size, Some(20.0));
-    assert_eq!(run.style.bold, Some(true));
+        assert_eq!(paragraph.style.heading_level, Some(level as u8 + 1));
+        assert_eq!(paragraph.runs[0].style.font_size, Some(10.0), "{style_id}");
+        assert_eq!(paragraph.runs[0].style.bold, None, "{style_id}");
+    }
 }
 
 #[test]
 fn test_custom_heading1_and_linked_character_typography_do_not_synthesize_bold() {
     // Reduced from `Place your event title here.docx`: the paragraph style
     // states its display size, and the linked character style states the face
-    // and size. Word treats the omitted w:b as regular rather than layering
-    // a synthesized Heading 1 bold default on top (issue #1457).
+    // and size. Word treats the omitted w:b as regular (issue #1457).
     let styles_xml = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
       <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
         <w:name w:val="Normal"/>
@@ -91,8 +69,7 @@ fn test_custom_heading1_and_linked_character_typography_do_not_synthesize_bold()
 #[test]
 fn test_custom_heading2_typography_without_w_b_remains_regular() {
     // The same fixture defines Heading2's face and size directly but omits
-    // w:b. That is a complete document-defined display treatment, not a bare
-    // unformatted heading definition that needs synthesized defaults (issue #1457).
+    // w:b (issue #1457).
     let styles_xml = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
       <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
         <w:name w:val="Normal"/>
@@ -129,8 +106,7 @@ fn test_custom_heading2_typography_without_w_b_remains_regular() {
 #[test]
 fn test_derived_heading_typography_without_own_outline_level_remains_regular() {
     // A custom style may inherit Heading1's outline level while supplying its
-    // own text treatment. The child does not repeat w:outlineLvl, but it is
-    // still a document-defined heading rather than a bare, unformatted one
+    // own text treatment, without a w:outlineLvl or a w:b of its own
     // (issue #1457).
     let styles_xml = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
       <w:style w:type="paragraph" w:default="1" w:styleId="Normal">
@@ -167,48 +143,6 @@ fn test_derived_heading_typography_without_own_outline_level_remains_regular() {
 }
 
 #[test]
-fn test_heading3_through_6_defaults() {
-    let expected: Vec<(usize, &str, f64)> = vec![
-        (2, "Heading3", 16.0),
-        (3, "Heading4", 14.0),
-        (4, "Heading5", 12.0),
-        (5, "Heading6", 11.0),
-    ];
-
-    for (outline_lvl, style_id, expected_size) in expected {
-        let style = docx_rs::Style::new(style_id, docx_rs::StyleType::Paragraph)
-            .name(format!("Heading {}", outline_lvl + 1))
-            .outline_lvl(outline_lvl);
-
-        let data = build_docx_bytes_with_styles(
-            vec![
-                docx_rs::Paragraph::new()
-                    .add_run(docx_rs::Run::new().add_text("Heading text"))
-                    .style(style_id),
-            ],
-            vec![style],
-        );
-
-        let parser = DocxParser;
-        let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-        let run = first_run(&doc);
-
-        assert_eq!(
-            run.style.font_size,
-            Some(expected_size),
-            "Heading {} should have size {expected_size}pt",
-            outline_lvl + 1
-        );
-        assert_eq!(
-            run.style.bold,
-            Some(true),
-            "Heading {} should be bold",
-            outline_lvl + 1
-        );
-    }
-}
-
-#[test]
 fn test_style_with_explicit_formatting() {
     let custom = docx_rs::Style::new("CustomStyle", docx_rs::StyleType::Paragraph)
         .name("Custom Style")
@@ -236,7 +170,9 @@ fn test_style_with_explicit_formatting() {
 fn test_explicit_run_formatting_overrides_style() {
     let h1_style = docx_rs::Style::new("Heading1", docx_rs::StyleType::Paragraph)
         .name("Heading 1")
-        .outline_lvl(0);
+        .outline_lvl(0)
+        .size(48)
+        .bold();
 
     let data = build_docx_bytes_with_styles(
         vec![
@@ -473,10 +409,14 @@ fn test_normal_style_no_heading_defaults() {
 fn test_heading_with_mixed_paragraphs() {
     let h1 = docx_rs::Style::new("Heading1", docx_rs::StyleType::Paragraph)
         .name("Heading 1")
-        .outline_lvl(0);
+        .outline_lvl(0)
+        .size(48)
+        .bold();
     let h2 = docx_rs::Style::new("Heading2", docx_rs::StyleType::Paragraph)
         .name("Heading 2")
-        .outline_lvl(1);
+        .outline_lvl(1)
+        .size(40)
+        .bold();
 
     let data = build_docx_bytes_with_styles(
         vec![
@@ -1284,12 +1224,9 @@ fn a_run_whose_cascade_states_no_size_takes_words_ten_point_default() {
     }
 }
 
-/// The 10pt filled in for an unstated size is not a stated one: a bare
-/// `Heading1` still takes its synthesized heading size over it, as it did
-/// while the size was left unset, and a `w:sz` stated in `w:docDefaults`
-/// still suppresses that fallback (issue #2234).
+/// A heading whose style states no size has that of the document (issue #2176).
 #[test]
-fn only_a_stated_document_size_suppresses_the_heading_size_fallback() {
+fn a_bare_heading_has_the_size_of_the_document() {
     let heading_style = r#"<w:style w:type="paragraph" w:styleId="Heading1">
     <w:name w:val="heading 1"/>
     <w:basedOn w:val="Normal"/>
@@ -1297,10 +1234,7 @@ fn only_a_stated_document_size_suppresses_the_heading_size_fallback() {
   </w:style>
 </w:styles>"#;
     let body_xml = r#"<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Bare heading</w:t></w:r></w:p>"#;
-    for (doc_default_run_xml, size) in [
-        ("", crate::defaults::HEADING_FONT_SIZES[0]),
-        (r#"<w:sz w:val="22"/>"#, 11.0),
-    ] {
+    for (doc_default_run_xml, size) in [("", 10.0), (r#"<w:sz w:val="22"/>"#, 11.0)] {
         let styles_xml =
             styles_with_run_defaults(doc_default_run_xml, "").replace("</w:styles>", heading_style);
         let data = super::page_feature_tests::build_docx_with_raw_styles(&styles_xml, body_xml);

@@ -296,16 +296,6 @@ pub(super) struct ResolvedStyle {
     pub(super) paragraph_tab_overrides: Option<Vec<TabStopOverride>>,
     /// Heading level from outline_lvl (0 = Heading 1, 1 = Heading 2, ..., 5 = Heading 6).
     pub(super) heading_level: Option<usize>,
-    /// Whether a heading definition in this style's hierarchy supplies its
-    /// own run formatting. Word does not layer a synthesized heading weight on
-    /// top of such a document-defined treatment merely because `w:b` is
-    /// absent (issue #1457).
-    pub(super) heading_has_document_run_formatting: bool,
-    /// Whether `text.font_size` is `WORD_UNSTATED_FONT_SIZE_PT`, filled in
-    /// because neither this chain nor `w:docDefaults` states a `w:sz`. The
-    /// synthesized heading size still replaces it, as it did when the size
-    /// was left unset (issue #2234).
-    pub(super) font_size_is_unstated_default: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -545,8 +535,6 @@ pub(super) fn scan_declares_paragraph_property_defaults(styles_xml: &str) -> boo
     }
 }
 
-use crate::defaults::HEADING_FONT_SIZES;
-
 /// Build a map from style ID → resolved formatting by extracting formatting
 /// from each style's run_property and paragraph_property.
 pub(super) fn build_style_map(
@@ -559,8 +547,8 @@ pub(super) fn build_style_map(
     ligatures: &LigatureRules,
 ) -> StyleMap {
     let mut map = StyleMap::new();
-    let (default_text, font_size_is_unstated_default): (TextStyle, bool) =
-        doc_default_text_style(styles, theme_fonts, pair_kerning, ligatures);
+    let default_text: TextStyle =
+        resolve_doc_default_text_style(styles, theme_fonts, pair_kerning, ligatures);
     let default_paragraph: ParagraphStyle = extract_doc_default_paragraph_style(styles);
 
     map.insert(
@@ -571,8 +559,6 @@ pub(super) fn build_style_map(
             paragraph_space_after_is_explicit: false,
             paragraph_tab_overrides: None,
             heading_level: None,
-            heading_has_document_run_formatting: false,
-            font_size_is_unstated_default,
         },
     );
 
@@ -608,8 +594,6 @@ pub(super) fn build_style_map(
             paragraph_space_after_is_explicit: false,
             paragraph_tab_overrides: None,
             heading_level: None,
-            heading_has_document_run_formatting: false,
-            font_size_is_unstated_default: is_paragraph && font_size_is_unstated_default,
         };
 
         for definition in chain.into_iter().rev() {
@@ -639,8 +623,6 @@ pub(super) fn build_style_map(
             paragraph_space_after_is_explicit: default_style.paragraph_space_after_is_explicit,
             paragraph_tab_overrides: default_style.paragraph_tab_overrides.clone(),
             heading_level: None,
-            heading_has_document_run_formatting: false,
-            font_size_is_unstated_default: default_style.font_size_is_unstated_default,
         };
         map.insert(DOC_DEFAULT_STYLE_ID.to_string(), merged);
     }
@@ -767,19 +749,9 @@ fn merge_style_definition(
     ligatures: &LigatureRules,
 ) {
     let mut own_text = extract_run_style(&style.run_property, theme_fonts);
-    // Capture provenance before adding the raw pair-kerning and ligature
-    // overlays below. Each is metadata read from the same rPr, but neither may
-    // by itself make an otherwise unformatted heading definition look like a
-    // complete document-defined text treatment.
-    let has_document_run_formatting = TextStyle {
-        pair_kerning: None,
-        ligatures: None,
-        ..own_text.clone()
-    } != TextStyle::default();
     // `None` means "states nothing", so the parent decision survives.
     own_text.pair_kerning = pair_kerning.for_style(&style.style_id);
     own_text.ligatures = ligatures.for_style(&style.style_id);
-    resolved.font_size_is_unstated_default &= own_text.font_size.is_none();
     resolved.text.merge_from(&own_text);
 
     if style.style_type != docx_rs::StyleType::Paragraph {
@@ -808,13 +780,6 @@ fn merge_style_definition(
     {
         resolved.heading_level = Some(level);
     }
-    // Once a definition establishes the heading level, formatting on that
-    // definition or any derived style is part of the document's heading
-    // treatment. Formatting inherited from Normal before the heading begins
-    // does not silence the bare-heading fallback (issue #1457).
-    if resolved.heading_level.is_some() {
-        resolved.heading_has_document_run_formatting |= has_document_run_formatting;
-    }
 }
 
 /// The document-wide run defaults, with the kerning threshold and ligatures
@@ -830,59 +795,23 @@ pub(super) fn resolve_doc_default_text_style(
     pair_kerning: &PairKerningRules,
     ligatures: &LigatureRules,
 ) -> TextStyle {
-    doc_default_text_style(styles, theme_fonts, pair_kerning, ligatures).0
-}
-
-/// `resolve_doc_default_text_style`, and whether its size is the unstated
-/// default rather than a stated `w:sz`.
-fn doc_default_text_style(
-    styles: &docx_rs::Styles,
-    theme_fonts: &ThemeFonts,
-    pair_kerning: &PairKerningRules,
-    ligatures: &LigatureRules,
-) -> (TextStyle, bool) {
     let mut text: TextStyle = extract_doc_default_text_style_with_theme(styles, theme_fonts);
     text.pair_kerning = Some(pair_kerning.document_default());
     text.ligatures = Some(ligatures.document_default());
-    let font_size_is_unstated_default: bool = text.font_size.is_none();
     text.font_size.get_or_insert(WORD_UNSTATED_FONT_SIZE_PT);
-    (text, font_size_is_unstated_default)
+    text
 }
 
 /// Merge style text formatting with explicit run formatting.
 /// Explicit formatting (from the run itself) takes priority over style formatting.
-/// For heading styles, default sizes are applied when neither the style nor the
-/// run specifies them. Bold is synthesized only for a bare, unformatted
-/// heading definition; a document-defined heading run treatment that omits
-/// `w:b` remains regular.
+/// An outline level states no size and no weight: Word prints a heading as its style
+/// says, even one named `heading 1` (issue #2176).
 pub(super) fn merge_text_style(explicit: &TextStyle, style: Option<&ResolvedStyle>) -> TextStyle {
-    let (style_text, heading_level, heading_has_document_run_formatting, font_size_is_unstated) =
-        match style {
-            Some(style) => (
-                &style.text,
-                style.heading_level,
-                style.heading_has_document_run_formatting,
-                style.font_size_is_unstated_default,
-            ),
-            None => return explicit.clone(),
-        };
-
-    let mut merged: TextStyle = style_text.clone();
-
-    // Heading defaults: apply fallback size/bold when the style itself
-    // doesn't specify them. This must happen before the explicit overwrite
-    // so that explicit values still win.
-    if let Some(level) = heading_level {
-        if merged.font_size.is_none() || font_size_is_unstated {
-            merged.font_size = Some(HEADING_FONT_SIZES[level]);
-        }
-        if merged.bold.is_none() && !heading_has_document_run_formatting {
-            merged.bold = Some(true);
-        }
-    }
-
+    let Some(style) = style else {
+        return explicit.clone();
+    };
+    let mut merged: TextStyle = style.text.clone();
     merged.merge_from(explicit);
-
     merged
 }
 

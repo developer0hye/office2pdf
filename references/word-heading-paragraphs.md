@@ -9,8 +9,8 @@
 - Emit `heading[par(first-line-indent: ...)[runs]]`, keeping the existing outer
   wrappers, alignment, contents metadata, and paragraph spacing. Putting
   the heading inside `par` silently drops its painted and searchable content.
-- Audit heading weight separately: Typst's implicit bold can override a Word
-  heading whose resolved run style has no bold setting.
+- Typst sets the content of a heading in bold, so the heading body starts with
+  `#set text(weight: "regular")`; only the resolved run style makes it bold (#2176).
 - The independently authored `indented_heading.docx` fixture is the three-line
   reproduction from #2174. Word 16.113.4 paints all three lines; main before
   this fix loses the middle heading. No third-party document is redistributed.

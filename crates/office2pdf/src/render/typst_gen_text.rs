@@ -569,7 +569,11 @@ pub(super) fn generate_paragraph(
     // Typst leaves a block out of an explicit paragraph, and a heading is one, so
     // the paragraph with the first-line indent goes inside it (issue #2174).
     if let Some(level) = style.heading_level {
-        let _ = write!(out, "#heading(level: {level})[");
+        // Typst sets a heading in bold; in Word only its style or a run does (issue #2176).
+        let _ = write!(
+            out,
+            "#heading(level: {level})[#set text(weight: \"regular\");"
+        );
     }
 
     if let Some(indent) = first_line_indent {

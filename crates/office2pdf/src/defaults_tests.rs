@@ -44,37 +44,6 @@ fn default_margin_is_one_inch() {
     assert!((DEFAULT_MARGIN_PT - 72.0).abs() < 0.01);
 }
 
-// --- Heading font sizes ---
-
-#[test]
-fn heading_font_sizes_has_six_levels() {
-    assert_eq!(HEADING_FONT_SIZES.len(), 6);
-}
-
-#[test]
-fn heading_font_sizes_decrease_monotonically() {
-    for i in 0..HEADING_FONT_SIZES.len() - 1 {
-        assert!(
-            HEADING_FONT_SIZES[i] > HEADING_FONT_SIZES[i + 1],
-            "Heading level {} size ({}) should be larger than level {} size ({})",
-            i + 1,
-            HEADING_FONT_SIZES[i],
-            i + 2,
-            HEADING_FONT_SIZES[i + 1]
-        );
-    }
-}
-
-#[test]
-fn heading_1_is_24pt() {
-    assert!((HEADING_FONT_SIZES[0] - 24.0).abs() < 0.01);
-}
-
-#[test]
-fn heading_6_is_11pt() {
-    assert!((HEADING_FONT_SIZES[5] - 11.0).abs() < 0.01);
-}
-
 // --- Streaming chunk size ---
 
 #[test]

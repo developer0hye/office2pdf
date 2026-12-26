@@ -518,8 +518,6 @@ fn test_merge_paragraph_style_preserves_inherited_tabs_not_overridden() {
         paragraph_space_after_is_explicit: false,
         paragraph_tab_overrides: None,
         heading_level: None,
-        heading_has_document_run_formatting: false,
-        font_size_is_unstated_default: false,
     };
 
     let merged = merge_paragraph_style(&explicit, explicit_tab_overrides.as_deref(), Some(&style));
@@ -582,8 +580,6 @@ fn test_merge_paragraph_style_clears_only_targeted_inherited_tab_stop() {
         paragraph_space_after_is_explicit: false,
         paragraph_tab_overrides: None,
         heading_level: None,
-        heading_has_document_run_formatting: false,
-        font_size_is_unstated_default: false,
     };
 
     let merged = merge_paragraph_style(&explicit, explicit_tab_overrides.as_deref(), Some(&style));
@@ -626,8 +622,6 @@ fn test_merge_paragraph_style_allows_clearing_inherited_tab_stops() {
         paragraph_space_after_is_explicit: false,
         paragraph_tab_overrides: None,
         heading_level: None,
-        heading_has_document_run_formatting: false,
-        font_size_is_unstated_default: false,
     };
 
     let merged = merge_paragraph_style(&explicit, None, Some(&style));
@@ -975,8 +969,6 @@ fn test_explicit_word_wrap_overrides_the_style_chain() {
         paragraph_space_after_is_explicit: false,
         paragraph_tab_overrides: None,
         heading_level: None,
-        heading_has_document_run_formatting: false,
-        font_size_is_unstated_default: false,
     };
 
     let merged = merge_paragraph_style(&explicit, None, Some(&style));
