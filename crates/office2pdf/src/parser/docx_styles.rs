@@ -847,6 +847,7 @@ pub(super) fn merge_paragraph_style(
         indent_first_line: explicit
             .indent_first_line
             .or(style_paragraph.and_then(|style| style.indent_first_line)),
+        frame_hanging: 0.0,
         starts_after_layout_break: false,
         clearing_breaks: Box::default(),
         has_inline_list_number: false,

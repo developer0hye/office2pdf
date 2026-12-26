@@ -1,0 +1,2807 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 7663.7952,
+      "bbox_pt": {
+        "height": 38.88,
+        "width": 421.44,
+        "x": 86.88,
+        "y": 261.12
+      },
+      "disposition": {
+        "issue": "#2911",
+        "kind": "issue",
+        "note": "White gap between two shaded paragraphs of one group: Word paints the space between them (#2911), and the area stands higher through #3027."
+      },
+      "id": "p2-e0b25cc32640",
+      "region": "top"
+    },
+    {
+      "area_pt2": 7319.808,
+      "bbox_pt": {
+        "height": 33.12,
+        "width": 435.84,
+        "x": 88.8,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c49ef7fa5aae",
+      "region": "center"
+    },
+    {
+      "area_pt2": 5099.6736,
+      "bbox_pt": {
+        "height": 34.56,
+        "width": 439.2,
+        "x": 86.88,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-bfb3ae7eaa0b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 3536.8704,
+      "bbox_pt": {
+        "height": 33.12,
+        "width": 439.68,
+        "x": 86.88,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4c1fad9350b3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 3337.5744,
+      "bbox_pt": {
+        "height": 19.2,
+        "width": 437.28,
+        "x": 87.36,
+        "y": 357.6
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d9ca12a277e2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 2928.8448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 435.84,
+        "x": 88.8,
+        "y": 381.6
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-45d30115e5ba",
+      "region": "center"
+    },
+    {
+      "area_pt2": 1298.9952,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 419.52,
+        "x": 87.84,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-fe7f2e28d6a5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 1178.2656,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 437.28,
+        "x": 87.84,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-faad12e2dbe9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 852.9408,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 439.2,
+        "x": 86.88,
+        "y": 88.8
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-8d9684368892",
+      "region": "top"
+    },
+    {
+      "area_pt2": 824.6016,
+      "bbox_pt": {
+        "height": 19.68,
+        "width": 439.2,
+        "x": 86.88,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d152b6fcb155",
+      "region": "center"
+    },
+    {
+      "area_pt2": 574.1568,
+      "bbox_pt": {
+        "height": 23.04,
+        "width": 439.68,
+        "x": 86.88,
+        "y": 408.96
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4819fd6126ef",
+      "region": "center"
+    },
+    {
+      "area_pt2": 450.2016,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 419.04,
+        "x": 106.08,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-dfd7628eecce",
+      "region": "top"
+    },
+    {
+      "area_pt2": 435.456,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 439.68,
+        "x": 86.88,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-41a24b19344e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 429.696,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 439.68,
+        "x": 86.88,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-10501689cde4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 428.0832,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 439.2,
+        "x": 86.88,
+        "y": 223.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d9721d6351cf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 423.4752,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 439.2,
+        "x": 86.88,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-ef9d72a09be8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 421.8624,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 437.28,
+        "x": 87.84,
+        "y": 157.44
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ea02dac00014",
+      "region": "top"
+    },
+    {
+      "area_pt2": 420.9408,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 421.92,
+        "x": 104.64,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c4d09b5f73d0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 419.7888,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 437.28,
+        "x": 87.84,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-fe96640dc71b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 419.7888,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 437.28,
+        "x": 87.84,
+        "y": 408.96
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-2bccbf4dbb9b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 419.7888,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 437.28,
+        "x": 87.84,
+        "y": 416.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-c45ab11be663",
+      "region": "center"
+    },
+    {
+      "area_pt2": 414.9504,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 421.44,
+        "x": 86.88,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-19a40183bfa1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 408.7296,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 420.96,
+        "x": 86.88,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-d4653929d270",
+      "region": "top"
+    },
+    {
+      "area_pt2": 408.0384,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 419.52,
+        "x": 105.6,
+        "y": 168.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f197b4423721",
+      "region": "top"
+    },
+    {
+      "area_pt2": 406.8864,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 420.96,
+        "x": 105.12,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The edge of a shaded area or a border that stands up to 8pt higher than in Word, because each rule of a paragraph border above takes half its width too little height (#3027)."
+      },
+      "id": "p2-8f32a4ed7758",
+      "region": "top"
+    },
+    {
+      "area_pt2": 226.944,
+      "bbox_pt": {
+        "height": 32.64,
+        "width": 439.68,
+        "x": 86.88,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4f5526352e3a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 221.8752,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 437.28,
+        "x": 87.84,
+        "y": 108.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-52e736adae51",
+      "region": "top"
+    },
+    {
+      "area_pt2": 98.6112,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 15.84,
+        "x": 99.36,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4275ac9de00b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 94.6944,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 18.72,
+        "x": 72.0,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-3e673f7ab39d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 72.3456,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 10.08,
+        "x": 188.64,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-0c388d20cf18",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 70.5024,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 10.08,
+        "x": 159.36,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-2bcaf9d22b93",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 66.5856,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.52,
+        "x": 182.88,
+        "y": 187.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-9c2defbba51e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 18.72,
+        "x": 72.0,
+        "y": 129.6
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-406de89eabae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 63.1296,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 10.08,
+        "x": 181.92,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-dc9fdfda656e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 59.2128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 137.28,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4b16334838c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.04,
+        "x": 254.88,
+        "y": 187.68
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-01105fcaceea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.16,
+        "x": 154.08,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4a5a71e63d7a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.0704,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 7.2,
+        "x": 72.48,
+        "y": 423.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-49581a29da85",
+      "region": "left"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 302.4,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-e54391d3cf36",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 182.88,
+        "y": 129.12
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-eb9108213d9d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 266.4,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f3cd26939b43",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 7.2,
+        "x": 72.48,
+        "y": 245.76
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-5e8493e5851c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-2810def2cde1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 253.44,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f6d5090fc2e4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 267.84,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c47882166eab",
+      "region": "center"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a862463d8533",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.56,
+        "x": 257.76,
+        "y": 129.12
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4384ce65a3b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 7.2,
+        "x": 72.48,
+        "y": 301.44
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ce534b5fcdb6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 104.16,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-1e0e5a533c35",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 205.92,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-db58cb9a3d2b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 244.32,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-6aa262021920",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-53667ac4aeed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 195.36,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-73271d22ea3d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-32c9cda05de9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 104.16,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a4c74173dc4e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 220.32,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ffc4a08ba5c5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ee47c409f4a2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 357.6
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d99fc78d9231",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 10.08,
+        "x": 105.12,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-31e1b2ec6bf9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 154.08,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-75255a69bd23",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c883f6d6f2c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 175.2,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-94e46a300d74",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 11.04,
+        "x": 72.0,
+        "y": 391.2
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-8e4fe43659e2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 227.52,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c6cbaed08c18",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 286.56,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4b5d545d076a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 269.28,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-27b7ffd82b62",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 216.48,
+        "y": 129.6
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-bda5e75114d0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 127.2,
+        "y": 150.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c2795bdaf191",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 169.44,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f0b62170320d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 90.24,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-1a101d4143f2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-86bf71e76e02",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.8,
+        "x": 215.04,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-9b5aa52b5043",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 247.2,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-7952d60714f1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 129.6,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-611afce6c8cb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 117.6,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-28dfa1fd8272",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 4.8,
+        "x": 93.6,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-24dfcfd7d25a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 109.92,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-00768b0035b1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 236.16,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-39ded56f1ee9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 120.96,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a4ffda5b4c10",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 173.76,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-7d32df47b9f5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 93.6,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-232f0b6225fb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.8,
+        "x": 234.24,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-2d9bf34a457d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.8,
+        "x": 109.92,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-cc82ae552f17",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 131.52,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f621ec32486f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 4.32,
+        "x": 284.64,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-6662f9acf66a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.8,
+        "x": 129.6,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f6b8e8b5d2ac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 137.28,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-6a4029dc7513",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 134.88,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-57fead31aae9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.8,
+        "x": 120.96,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-695aefb1a7aa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 72.0,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4489a2191296",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 216.48,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-543d713b9217",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 134.88,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-b21311675c86",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 192.0,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-77d4a50b3e27",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.8,
+        "x": 98.88,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-88274dda6b67",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d315a1c79a46",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 293.76,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f7437551119c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.28,
+        "x": 198.72,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ca27d217792a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 158.4,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-6622be376058",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 94.08,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d930f26c3d4f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 203.52,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a890023bfe0c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 304.32,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-6f27f429ae24",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 174.72,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-1945b65aec50",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 128.16,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-776bbf494f87",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 80.16,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-620b691201a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-7733e18664b1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 126.24,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-3eee87b6fc5e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 299.52,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f28bd129b3df",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 97.44,
+        "y": 150.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a3ad708f0153",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 140.16,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-22ddeb8e4d5f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 143.52,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-31b41fe11116",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 118.56,
+        "y": 150.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-044d76cad08c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 208.8,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-fe0dd4a120eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 141.12,
+        "y": 150.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c44dc4822c16",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 153.12,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-e0620d4cf572",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 147.84,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-95708a45644f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 144.96,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-3f6fa6e9c0d0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.32,
+        "x": 115.68,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-eec0b0ca8241",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 131.52,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-b7f57f963938",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 296.64,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-3e3287706f42",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 288.96,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-68a4505ce862",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-94baec484d9d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 310.08,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-b6963cb997ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 174.72,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-2690ca862e90",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 275.04,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4f1bda0635c2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 222.24,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a22f3389251e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 208.8,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f0e7fdf44954",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 158.4,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-e4f0d7d948fd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 203.52,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-764ac30aed2f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 312.96,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-de941f35eb4c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 153.12,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-7c86792a49ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 135.84,
+        "y": 150.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-107db7851098",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 153.12,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-3067ab690e63",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 115.68,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ec99cf738520",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 224.64,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c0172a0750b6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.32,
+        "x": 226.56,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f32c83161022",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.32,
+        "x": 180.96,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c84189b6a81b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 126.72,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-87fd73e7c9f0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 282.72,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c1b37f2f9428",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4fc3d36bae0d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 239.04,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-7b5623b6d43c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 126.72,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-19ac8a912184",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 226.08,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-4a3098a69944",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 243.36,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-c65e7e8d9b31",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 123.36,
+        "y": 391.2
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-822ab2689ec4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 105.12,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-47c108383605",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 126.24,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-e039e912a97e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-9dc5f5b6ab58",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 201.12,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-115c153f8b2b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 108.96,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-71b8479dd057",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 215.04,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-086b49a64922",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 137.76,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-a71a783eb67d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 95.04,
+        "y": 391.2
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-22876cca13f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 161.28,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-2a69a46674ae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 249.12,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-49b19902e585",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 147.36,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-8df08b0d14e6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 145.92,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-1ef71e785b87",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 145.92,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-2ddae2e83d2b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 195.36,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ca7b5dbe5944",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 180.48,
+        "y": 434.4
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-9dd05ae9949c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-25d00130a67b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 180.48,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-b06adcd5b291",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 79.2,
+        "y": 365.76
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-06b108812102",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 135.36,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-17c438f3068e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 79.2,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-abe20e809eb6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 166.56,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-d6c6a91f7b71",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-ecc07ba620d5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-0686e9c239d1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 132.48,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-302166f1fc8b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 156.0,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-bfbf1abc5d66",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 170.4,
+        "y": 359.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-e5a3ca419121",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 433.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-06d069980c7e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-5ed3c8ff276e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 172.32,
+        "y": 432.48
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-f86d46fbaf31",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 147.84,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "Same words, face and left end as in Word, but up to 8pt higher on the page, because each rule of a paragraph border above takes half its width too little height (#3027). The rest is the antialiasing of the glyph edges."
+      },
+      "id": "p2-67aa0c656d09",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 174,
+    "duplicate": 0,
+    "total": 174,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

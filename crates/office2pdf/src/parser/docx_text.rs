@@ -120,6 +120,7 @@ pub(super) fn extract_paragraph_style(prop: &docx_rs::ParagraphProperty) -> Para
         indent_left,
         indent_right,
         indent_first_line,
+        frame_hanging: 0.0,
         starts_after_layout_break: false,
         clearing_breaks: Box::default(),
         has_inline_list_number: false,

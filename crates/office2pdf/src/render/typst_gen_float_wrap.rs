@@ -481,6 +481,7 @@ pub(super) fn split_at_clearing_break(
     };
     tail.style.space_before = Some(0.0);
     tail.style.decoration_before_spacing = None;
+    tail.style.frame_hanging = super::text::paragraph_frame_hanging_pt(&para.style);
     tail.style.indent_first_line = None;
     tail.style.has_inline_list_number = false;
     tail.style.numbering_suffix = None;

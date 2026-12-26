@@ -124,6 +124,9 @@ pub struct ParagraphStyle {
     pub indent_left: Option<f64>,
     pub indent_right: Option<f64>,
     pub indent_first_line: Option<f64>,
+    /// How far, in points, the shading and the borders of a paragraph fragment start left of
+    /// its lines, because the first line that hangs out there is in an earlier fragment.
+    pub frame_hanging: f64,
     /// This paragraph fragment follows a hard break in its source paragraph.
     /// Typst uses the marker for continuation-specific layout behavior.
     pub starts_after_layout_break: bool,

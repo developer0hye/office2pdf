@@ -372,16 +372,19 @@ pub(super) fn generate_paragraph(
         .indent_first_line
         .filter(|indent| indent.abs() > 0.0001 && !para.runs.is_empty());
 
-    // Word's `w:ind` offsets the paragraph's whole column, and paints
-    // `w:shd` and `w:pBdr` from the indent rather than the margin, so the
-    // indent goes on an outer block as an inset and the fill and border stay
-    // on an inner block that spans only the inset content area (issue #464).
+    // Word's `w:ind` offsets the paragraph's whole column, and paints `w:shd` and
+    // `w:pBdr` from the indent rather than the margin (issue #464), or from further
+    // out where the first line hangs there (issue #2318). That much of the indent
+    // goes on an outer block as an inset, the fill and border stay on an inner
+    // block, and what hangs out goes inside them.
     let indent = paragraph_indent_pt(style);
-    let is_framed_inline_list_number: bool = style.has_inline_list_number
-        && (style.background.is_some() || style.border.is_some())
-        && indent.is_some();
-    let outer_indent: Option<(f64, f64)> = if is_framed_inline_list_number {
-        None
+    let frame_hanging: f64 = paragraph_frame_hanging_pt(style);
+    let has_hanging_frame: bool =
+        frame_hanging > 0.0 && (style.background.is_some() || style.border.is_some());
+    let framed_hanging_pt: Option<f64> =
+        (has_hanging_frame && !is_empty_paragraph).then_some(frame_hanging);
+    let outer_indent: Option<(f64, f64)> = if has_hanging_frame {
+        Some(paragraph_frame_indents_pt(style))
     } else {
         indent
     };
@@ -488,7 +491,7 @@ pub(super) fn generate_paragraph(
         // full line box, which `word_line_height_settings` spans directly,
         // so those gaps reach the block unmodified (issues #394, #452).
         out.push_str("#block(width: 100%");
-        if indent.is_none() && !has_outer_spacing_block {
+        if !has_outer_spacing_block {
             write_block_spacing_params(out, style, true, empty_paragraph_bottom_border_extent_pt);
         }
         write_block_decoration_params(out, style, should_move_empty_top_border_to_before_spacing);
@@ -502,9 +505,9 @@ pub(super) fn generate_paragraph(
         if let Some(open) = float_wrap.as_deref().filter(|_| wraps_in_style_block) {
             out.push_str(open);
         }
-        if is_framed_inline_list_number {
+        if let Some(hanging) = framed_hanging_pt {
             out.push_str("#block(width: 100%, above: 0pt, below: 0pt");
-            write_paragraph_indent_inset(out, indent);
+            write_paragraph_indent_inset(out, Some((hanging, 0.0)));
             out.push_str(")[\n");
         }
         write_line_box_settings(out, style.line_box);
@@ -672,7 +675,7 @@ pub(super) fn generate_paragraph(
         out.push(']');
     }
 
-    if is_framed_inline_list_number {
+    if framed_hanging_pt.is_some() {
         out.push_str("\n]");
     }
 
@@ -911,6 +914,21 @@ pub(super) fn paragraph_indent_pt(style: &ParagraphStyle) -> Option<(f64, f64)> 
     let left: f64 = style.indent_left.unwrap_or(0.0);
     let right: f64 = style.indent_right.unwrap_or(0.0);
     (left != 0.0 || right != 0.0).then_some((left, right))
+}
+
+/// How far left of a paragraph's indent Word starts its shading and its borders, in points: as
+/// far as the first line hangs out (issue #2318).
+pub(super) fn paragraph_frame_hanging_pt(style: &ParagraphStyle) -> f64 {
+    style
+        .frame_hanging
+        .max(-style.indent_first_line.unwrap_or(0.0))
+}
+
+/// How far inside its column Word starts and ends the shading and the borders of a paragraph,
+/// in points.
+pub(super) fn paragraph_frame_indents_pt(style: &ParagraphStyle) -> (f64, f64) {
+    let (left, right) = paragraph_indent_pt(style).unwrap_or_default();
+    (left - paragraph_frame_hanging_pt(style), right)
 }
 
 /// The black outline Word for Mac paints around a shaded horizontal rule,
@@ -3558,7 +3576,7 @@ pub(super) fn paragraph_border_horizontal_outsets(
 }
 
 /// Draw one pair of paragraph-border sides around adjacent matching
-/// paragraphs. Their individual fills remain on the inner paragraph blocks;
+/// paragraphs, whose frames have the same edges. Their individual fills remain on the inner paragraph blocks;
 /// this frame carries the shared sides through the spacing between them, and
 /// stands off the text around it by the space above the first paragraph,
 /// whose `style` this is, and below the last one, which Typst drops at the
@@ -3568,9 +3586,6 @@ pub(super) fn write_joined_paragraph_border_frame_open(
     style: &ParagraphStyle,
     space_below_last: Option<f64>,
 ) -> bool {
-    if paragraph_indent_pt(style).is_some() {
-        return false;
-    }
     let Some(border) = style.border.as_deref() else {
         return false;
     };
@@ -3593,19 +3608,28 @@ pub(super) fn write_joined_paragraph_border_frame_open(
         format_f64(space_below_last.unwrap_or(0.0)),
         strokes.join(", ")
     );
+    write_paragraph_frame_outset(out, style);
+    out.push_str(")[\n");
+    true
+}
+
+/// Write the `outset` that gives a block as wide as the column the edges of a paragraph's
+/// frame, which an indent moves inwards.
+fn write_paragraph_frame_outset(out: &mut String, style: &ParagraphStyle) {
     let (left_outset_pt, right_outset_pt) = paragraph_horizontal_decoration_outsets(style);
-    if (left_outset_pt - right_outset_pt).abs() < 0.0001 {
-        let _ = write!(out, ", outset: (x: {}pt)", format_f64(left_outset_pt));
+    let (left_indent_pt, right_indent_pt) = paragraph_frame_indents_pt(style);
+    let left_pt: f64 = left_outset_pt - left_indent_pt;
+    let right_pt: f64 = right_outset_pt - right_indent_pt;
+    if (left_pt - right_pt).abs() < 0.0001 {
+        let _ = write!(out, ", outset: (x: {}pt)", format_f64(left_pt));
     } else {
         let _ = write!(
             out,
             ", outset: (left: {}pt, right: {}pt)",
-            format_f64(left_outset_pt),
-            format_f64(right_outset_pt)
+            format_f64(left_pt),
+            format_f64(right_pt)
         );
     }
-    out.push_str(")[\n");
-    true
 }
 
 fn paragraph_horizontal_decoration_outsets(style: &ParagraphStyle) -> (f64, f64) {
@@ -3677,7 +3701,14 @@ fn write_paragraph_before_spacing_overlay(
     });
     let left_expansion_pt: f64 = left_outset_pt + left_inset_pt;
     let right_expansion_pt: f64 = right_outset_pt + right_inset_pt;
-    let width_delta_pt: f64 = left_expansion_pt + right_expansion_pt;
+    // The overlay hangs on the first letter. A first line that hangs out starts at the
+    // edge of the frame, but `100%` is the width of the other lines (issue #2318).
+    let first_line_pt: f64 = style
+        .indent_first_line
+        .filter(|_| should_attach_to_following_inline)
+        .unwrap_or(0.0);
+    let left_shift_pt: f64 = left_expansion_pt + first_line_pt.max(0.0);
+    let width_delta_pt: f64 = left_expansion_pt + right_expansion_pt - first_line_pt.min(0.0);
     let width: String = if width_delta_pt < 0.0001 {
         "100%".to_string()
     } else {
@@ -3687,7 +3718,7 @@ fn write_paragraph_before_spacing_overlay(
     let _ = write!(
         out,
         "#box(place(dx: -{}pt, dy: -{}pt, rect(width: {}, height: {}pt, fill: ",
-        format_f64(left_expansion_pt),
+        format_f64(left_shift_pt),
         format_f64(space_before + empty_paragraph_top_inset_pt),
         width,
         format_f64(space_before)
@@ -3737,7 +3768,6 @@ pub(super) fn write_paragraph_after_spacing_shading_block(
         return;
     };
 
-    let (left_expansion_pt, right_expansion_pt) = paragraph_horizontal_decoration_outsets(style);
     out.push_str("#block(width: 100%, height: ");
     let _ = write!(
         out,
@@ -3759,16 +3789,7 @@ pub(super) fn write_paragraph_after_spacing_shading_block(
             let _ = write!(out, ", stroke: ({})", strokes.join(", "));
         }
     }
-    if (left_expansion_pt - right_expansion_pt).abs() < 0.0001 {
-        let _ = write!(out, ", outset: (x: {}pt)", format_f64(left_expansion_pt));
-    } else {
-        let _ = write!(
-            out,
-            ", outset: (left: {}pt, right: {}pt)",
-            format_f64(left_expansion_pt),
-            format_f64(right_expansion_pt)
-        );
-    }
+    write_paragraph_frame_outset(out, style);
     out.push_str(")[#box(width: 0pt, height: 0pt)]");
 }
 

@@ -323,6 +323,8 @@ Numbers run in document order through tables and sections; text boxes share a
 sequence of their own. List paragraphs directly in a header or footer have no
 labels yet (#2893), nor do items that hold only a picture or a break (#2895).
 Custom `TextStyle` values use `line_box: None` for automatic run edges.
+Custom `ParagraphStyle` values use `frame_hanging: 0.0`; a negative
+`indent_first_line` moves shading and borders out by itself.
 
 DOCX child numbering supports never-restart and earlier-level restart rules;
 omitted rules restart after any higher-level item. Word ignores restart rules

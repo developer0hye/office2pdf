@@ -2672,19 +2672,26 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
         if !has_content {
             style.space_before = None;
             style.space_after = None;
-            style.indent_first_line = None;
+            move_hanging_line_to_frame(style);
             style.starts_after_layout_break = false;
             continue;
         }
         style.starts_after_layout_break = index == first_content && starts_after_layout_break;
         if index != first_content {
             style.space_before = None;
-            style.indent_first_line = None;
+            move_hanging_line_to_frame(style);
         }
         if index != last_content {
             style.space_after = None;
         }
     }
+}
+
+/// Give a fragment without the first line of its paragraph no first-line indent of its own. Its
+/// shading and borders still start where that line hangs out to, as in Word (issue #2318).
+fn move_hanging_line_to_frame(style: &mut ParagraphStyle) {
+    let first_line: f64 = style.indent_first_line.take().unwrap_or(0.0);
+    style.frame_hanging = (-first_line).max(0.0);
 }
 
 fn is_empty_paragraph_block(block: &Block) -> bool {

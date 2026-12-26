@@ -7502,7 +7502,7 @@ fn next_non_layout_block_index(blocks: &[Block], index: usize) -> Option<usize> 
 }
 
 /// Return the contiguous run of paragraph blocks with identical paragraph
-/// border settings. Layout-break blocks end a frame segment, while paragraph
+/// border settings and frame edges. Layout-break blocks end a frame segment, while paragraph
 /// spacing inside the run remains within the shared outer frame.
 fn paragraph_border_group_bounds(blocks: &[Block], index: usize) -> Option<(usize, usize)> {
     paragraph_border_style(blocks.get(index)?)?
@@ -7554,7 +7554,12 @@ fn paragraph_borders_match(first: &Block, second: &Block) -> bool {
         .as_deref()
         .copied()
         .unwrap_or_default();
-    first_border == second_border && first_space == second_space
+    let (first_left_pt, first_right_pt) = paragraph_frame_indents_pt(first_style);
+    let (second_left_pt, second_right_pt) = paragraph_frame_indents_pt(second_style);
+    // Word gives paragraphs with other edges boxes of their own (issue #2318).
+    let have_the_same_edges: bool = (first_left_pt - second_left_pt).abs() < 0.01
+        && (first_right_pt - second_right_pt).abs() < 0.01;
+    first_border == second_border && first_space == second_space && have_the_same_edges
 }
 
 fn suppress_joined_paragraph_border_edges(
