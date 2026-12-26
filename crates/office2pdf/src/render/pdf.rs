@@ -2182,7 +2182,7 @@ fn cached_family_metric(
     }
 
     let cache = cache.get_or_init(|| Mutex::new(HashMap::new()));
-    let key: String = family.to_lowercase();
+    let key: String = super::font_subst::family_cache_key(family);
     if let Some(cached) = cache
         .lock()
         .expect("metrics cache mutex should not be poisoned")
@@ -2398,7 +2398,7 @@ pub(crate) fn font_line_metrics_em(family: &str) -> Option<(f64, f64, f64)> {
     }
 
     let cache = METRICS_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    let key: String = family.to_lowercase();
+    let key: String = super::font_subst::family_cache_key(family);
     if let Some(cached) = cache
         .lock()
         .expect("metrics cache mutex should not be poisoned")
@@ -2575,7 +2575,7 @@ fn face_advance_em(
     }
 
     let cache = cache.get_or_init(|| Mutex::new(HashMap::new()));
-    let key: (String, bool) = (family.to_lowercase(), is_bold);
+    let key: (String, bool) = (super::font_subst::family_cache_key(family), is_bold);
     if let Some(cached) = cache
         .lock()
         .expect("face advance cache mutex should not be poisoned")
@@ -2650,7 +2650,7 @@ pub(crate) fn glyph_advances_em(family: &str, bold: bool, text: &str) -> Option<
     let active_font = super::font_subst::active_in_memory_font(family, variant);
 
     let cache = FACE_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    let key: (String, bool) = (family.to_lowercase(), bold);
+    let key: (String, bool) = (super::font_subst::family_cache_key(family), bold);
     let cached_font: Option<Option<typst::text::Font>> = cache
         .lock()
         .expect("resolved face cache mutex should not be poisoned")
@@ -2994,7 +2994,7 @@ pub(crate) fn font_chart_band_metrics_em(family: &str) -> Option<(f64, f64, f64)
     }
 
     let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    let key: String = family.to_lowercase();
+    let key: String = super::font_subst::family_cache_key(family);
     if let Some(cached) = cache
         .lock()
         .expect("metrics cache mutex should not be poisoned")
@@ -3031,7 +3031,7 @@ fn powerpoint_family_metrics_em(family: &str) -> Option<(f64, f64)> {
     }
 
     let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    let key: String = family.to_lowercase();
+    let key: String = super::font_subst::family_cache_key(family);
     if let Some(cached) = cache
         .lock()
         .expect("metrics cache mutex should not be poisoned")

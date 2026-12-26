@@ -16,9 +16,11 @@
 //! serif. A metrics lookup gets no such tail — see [`ChainPurpose`] (issue
 //! #1213).
 //!
-//! Only PPTX populates the declared-class map today; DOCX `w:family` in
-//! `word/fontTable.xml` is not read yet, so a DOCX face still relies on the
-//! table and the name (issue #891).
+//! PPTX and DOCX populate the declared-class map. A DOCX adds the alternate
+//! names of its font table, which come right after a requested family that the
+//! table here does not list. A family without an entry there, and whose name
+//! suggests no class, is a serif one (issue #2363). So it is for Word, except for
+//! a few names (see the TODO in `parser/docx_font_table.rs`).
 
 // The substitution index also serves document- and caller-provided in-memory
 // fonts. Filesystem-facing fallback paths remain compiled on WASM but unused.
@@ -38,7 +40,7 @@ use crate::ir::{
 
 use super::font_context::FontSearchContext;
 use super::typst_gen::escape_typst_string;
-use crate::ir::DeclaredFontClass;
+use crate::ir::{DeclaredFontClass, StyleSheet};
 
 const MONOSPACE_SUBSTITUTES: &[&str] = &[
     "DejaVu Sans Mono",
@@ -64,6 +66,34 @@ const SANS_SERIF_SUBSTITUTES: &[&str] = &[
 /// default face, which is itself a serif (issue #891).
 const SERIF_SUBSTITUTES: &[&str] = &["Liberation Serif", "Tinos", "DejaVu Serif"];
 
+/// What Word for Mac 16.118 paints for a missing face that is not a serif one:
+/// Calibri, whatever the theme names. Carlito has its metrics.
+const WORD_SANS_SERIF_SUBSTITUTES: &[&str] = &[
+    "Calibri",
+    "Carlito",
+    "Liberation Sans",
+    "Arimo",
+    "DejaVu Sans",
+    "Helvetica",
+];
+
+/// The same for a serif face: Cambria, whose widths Caladea has.
+const WORD_SERIF_SUBSTITUTES: &[&str] = &[
+    "Cambria",
+    "Caladea",
+    "Liberation Serif",
+    "Tinos",
+    "DejaVu Serif",
+];
+
+const WORD_MONOSPACE_SUBSTITUTES: &[&str] = &[
+    "Courier New",
+    "Liberation Mono",
+    "Cousine",
+    "DejaVu Sans Mono",
+    "Noto Sans Mono",
+];
+
 /// The class a family belongs to, and so the generic chain its own chain ends
 /// on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -83,6 +113,15 @@ impl FamilyClass {
             Self::Monospace => MONOSPACE_SUBSTITUTES,
         }
     }
+
+    /// The same for a family of a Word document that the table does not list.
+    fn word_substitutes(self) -> &'static [&'static str] {
+        match self {
+            Self::SansSerif => WORD_SANS_SERIF_SUBSTITUTES,
+            Self::Serif => WORD_SERIF_SUBSTITUTES,
+            Self::Monospace => WORD_MONOSPACE_SUBSTITUTES,
+        }
+    }
 }
 
 impl From<DeclaredFontClass> for FamilyClass {
@@ -97,29 +136,81 @@ impl From<DeclaredFontClass> for FamilyClass {
 
 thread_local! {
     static ACTIVE_FONT_CONTEXT: RefCell<Option<FontSearchContext>> = const { RefCell::new(None) };
-    /// The family classes the document itself declares, keyed by lowercased
-    /// family name. A face that states its class outranks any guess drawn
-    /// from its name (issue #891).
-    static DECLARED_FONT_CLASSES: RefCell<HashMap<String, DeclaredFontClass>> =
-        RefCell::new(HashMap::new());
+    static DOCUMENT_FONTS: RefCell<DocumentFonts> = RefCell::new(DocumentFonts::default());
 }
 
-/// Install the family classes a document declares, for the duration of one
-/// render. Returns the previous map so a nested render can restore it.
-pub(crate) fn set_declared_font_classes(
+/// What the document being converted says about its fonts, keyed by lowercased
+/// family name.
+#[derive(Default)]
+struct DocumentFonts {
+    /// A face that states its class outranks any guess drawn from its name
+    /// (issue #891).
     classes: HashMap<String, DeclaredFontClass>,
-) -> HashMap<String, DeclaredFontClass> {
-    DECLARED_FONT_CLASSES.with(|cell| cell.replace(classes))
+    alternate_names: HashMap<String, String>,
+    is_word_document: bool,
+}
+
+/// Run `operation` with what the document of `styles` says about its fonts.
+pub(crate) fn with_document_fonts<T>(styles: &StyleSheet, operation: impl FnOnce() -> T) -> T {
+    /// Puts the fonts of the document around a nested render back, also after
+    /// a panic.
+    struct Restore(DocumentFonts);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            DOCUMENT_FONTS.set(std::mem::take(&mut self.0));
+        }
+    }
+
+    let _restore = Restore(DOCUMENT_FONTS.replace(DocumentFonts {
+        classes: styles.declared_font_classes.clone(),
+        alternate_names: styles.alternate_font_names.clone(),
+        is_word_document: styles.word_compatibility_mode.is_some(),
+    }));
+    operation()
 }
 
 /// The class the document itself declared for a family, if it declared one.
 fn declared_class(normalized_family: &str) -> Option<FamilyClass> {
-    DECLARED_FONT_CLASSES.with(|cell| {
-        cell.borrow()
+    DOCUMENT_FONTS.with_borrow(|fonts| {
+        fonts
+            .classes
             .get(normalized_family)
             .copied()
             .map(FamilyClass::from)
     })
+}
+
+fn is_word_document() -> bool {
+    DOCUMENT_FONTS.with_borrow(|fonts| fonts.is_word_document)
+}
+
+/// The other name the document gives for `font_family`, if any.
+fn alternate_name(font_family: &str) -> Option<String> {
+    DOCUMENT_FONTS.with_borrow(|fonts| {
+        fonts
+            .alternate_names
+            .get(&font_family.trim().to_ascii_lowercase())
+            .cloned()
+    })
+}
+
+/// `font_family` as the key of a cache that outlives the conversion: two
+/// documents can name the same missing family and ask for different faces.
+pub(crate) fn family_cache_key(font_family: &str) -> String {
+    let mut key: String = font_family.to_lowercase();
+    DOCUMENT_FONTS.with_borrow(|fonts| {
+        let family: &str = font_family.trim();
+        let stated: String = family.to_ascii_lowercase();
+        let alternate_name: Option<&String> = fonts.alternate_names.get(&stated);
+        let class: Option<&DeclaredFontClass> = fonts.classes.get(&stated);
+        if fonts.is_word_document || alternate_name.is_some() || class.is_some() {
+            key.push_str(&format!(
+                "\n{} {class:?} {alternate_name:?}",
+                fonts.is_word_document
+            ));
+        }
+    });
+    key
 }
 
 fn normalized_lookup_key(font_family: &str) -> String {
@@ -675,12 +766,22 @@ fn fallback_candidates(
         candidates.push(alias.to_string());
     }
 
+    let push_alternate_name = |candidates: &mut Vec<String>| {
+        if let Some(alternate_name) = alternate_name(requested)
+            && !candidates
+                .iter()
+                .any(|candidate| candidate.eq_ignore_ascii_case(&alternate_name))
+        {
+            candidates.push(alternate_name);
+        }
+    };
+
     // Rank the family's own substitutes by source, then rank the generic class
     // tail separately. The tail is a last resort and must never jump ahead of
     // a metric-compatible stand-in merely because its file came from a
     // higher-priority search path (issue #1213).
     let normalized_family: String = normalized_lookup_key(requested);
-    let mut append_ranked_group = |group: &'static [&'static str]| {
+    let append_ranked_group = |candidates: &mut Vec<String>, group: &'static [&'static str]| {
         let mut ordered: Vec<&'static str> = Vec::new();
         for sub in group.iter().copied() {
             let already_named: bool = sub.eq_ignore_ascii_case(requested)
@@ -705,9 +806,26 @@ fn fallback_candidates(
         candidates.extend(ranked.into_iter().map(|(_, _, sub)| sub.to_string()));
     };
 
-    append_ranked_group(substitutes(requested).unwrap_or(&[]));
+    let own_substitutes: &'static [&'static str] = substitutes(requested).unwrap_or(&[]);
+    if table_entry(&normalized_family).is_some() {
+        // The table is chosen for the look of the face itself, which the author's
+        // Word most likely had; the alternate name only for a host without it.
+        append_ranked_group(&mut candidates, own_substitutes);
+        push_alternate_name(&mut candidates);
+    } else {
+        push_alternate_name(&mut candidates);
+        // Word's own order, wherever the files came from.
+        let group_size: usize = if is_word_document() {
+            1
+        } else {
+            own_substitutes.len().max(1)
+        };
+        for group in own_substitutes.chunks(group_size) {
+            append_ranked_group(&mut candidates, group);
+        }
+    }
     if purpose == ChainPurpose::Paint {
-        append_ranked_group(class_tail(&normalized_family));
+        append_ranked_group(&mut candidates, class_tail(&normalized_family));
     }
 
     candidates
@@ -1017,7 +1135,8 @@ fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'stat
 /// known-brand match on its first word.
 ///
 /// The document's own declaration outranks anything read off the name (issue
-/// #891).
+/// #891). Word takes a family without any of these for a serif one, and so
+/// does a Word document here.
 fn inferred_class(normalized_family: &str) -> Option<FamilyClass> {
     declared_class(normalized_family)
         // Monospace first: a name carrying both tokens, as "… Sans Mono"
@@ -1030,6 +1149,7 @@ fn inferred_class(normalized_family: &str) -> Option<FamilyClass> {
                 || family_name_is_known_sans_serif_brand(normalized_family))
             .then_some(FamilyClass::SansSerif)
         })
+        .or_else(|| is_word_document().then_some(FamilyClass::Serif))
 }
 
 /// The generic chain a family's own substitutes end on when Typst paints with
@@ -1050,12 +1170,14 @@ fn class_tail(normalized_family: &str) -> &'static [&'static str] {
 /// Return metric- or family-class-compatible substitutes for a font family.
 ///
 /// Returns `None` if no substitution is defined and the name provides no
-/// reliable family-class signal.
+/// reliable family-class signal. While a Word document is rendered, a family
+/// without such a signal counts as a serif one, and the class-derived lists
+/// start with the faces Word itself takes.
 ///
 /// The returned slice is ordered by preference. Explicit mappings preserve the
 /// known family's intent; class-derived mappings preserve the class the
 /// document declared for the family, or failing that the one its own name
-/// declares — fixed pitch, or sans-serif. The generic tail a listed family
+/// suggests, fixed pitch or sans-serif. The generic tail a listed family
 /// falls back on once these are exhausted is [`class_tail`], which the chain
 /// builders append; it stands in for the class rather than for the family, so
 /// it is not reported here.
@@ -1064,7 +1186,12 @@ pub fn substitutes(font_family: &str) -> Option<&'static [&'static str]> {
     if let Some((_, families)) = table_entry(&normalized_family) {
         return Some(families);
     }
-    inferred_class(&normalized_family).map(FamilyClass::substitutes)
+    let class: FamilyClass = inferred_class(&normalized_family)?;
+    Some(if is_word_document() {
+        class.word_substitutes()
+    } else {
+        class.substitutes()
+    })
 }
 
 /// OOXML may provide no usable family class beyond the requested name. A
@@ -2287,14 +2414,16 @@ pub(crate) fn detect_missing_font_fallbacks_with_context(
     // A family resolving differently per script yields one warning per
     // resolution; a family used over several scripts that all land on the same
     // face yields one, hence the set rather than a plain map.
-    requested_fonts
-        .into_iter()
-        .filter_map(|(font, script)| {
-            resolve_available_fallback(&font, script, context).map(|to| (font, to))
-        })
-        .collect::<BTreeSet<(String, String)>>()
-        .into_iter()
-        .collect()
+    with_document_fonts(&doc.styles, || {
+        requested_fonts
+            .into_iter()
+            .filter_map(|(font, script)| {
+                resolve_available_fallback(&font, script, context).map(|to| (font, to))
+            })
+            .collect::<BTreeSet<(String, String)>>()
+            .into_iter()
+            .collect()
+    })
 }
 
 #[cfg(target_arch = "wasm32")]

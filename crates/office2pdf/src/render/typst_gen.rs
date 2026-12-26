@@ -730,10 +730,6 @@ pub(crate) fn generate_typst_with_options_and_font_context(
     options: &ConvertOptions,
     font_context: Option<&FontSearchContext>,
 ) -> Result<TypstOutput, ConvertError> {
-    // The classes the source declares travel with it, so a face that states
-    // itself sans is not guessed at by name (issue #891).
-    let previous_classes =
-        super::font_subst::set_declared_font_classes(doc.styles.declared_font_classes.clone());
     // `compatibilityMode` is declared once for the package and decides whether
     // a justified East Asian line may compress to seat one more token, so it
     // travels with the whole generation rather than with any one paragraph
@@ -742,23 +738,25 @@ pub(crate) fn generate_typst_with_options_and_font_context(
         doc.styles.word_compatibility_mode,
         Some(crate::ir::WordCompatibilityMode::Legacy)
     );
-    let generated = super::font_subst::with_font_search_context(font_context, || {
-        text::with_legacy_word_justification(legacy_justification, || {
-            let first_pass: TypstOutput =
-                text::with_rtl_shaping_exemption(false, || generate_pages(doc, options))?;
-            // Whether the document shapes right-to-left is answered by the
-            // markup itself, so nothing about the IR has to be modelled to find
-            // it — see `with_rtl_shaping_exemption`. The pass costs one more
-            // walk of the IR for the documents that do, and nothing for the
-            // ones that do not.
-            if !text::source_shapes_right_to_left(&first_pass.source) {
-                return Ok(first_pass);
-            }
-            text::with_rtl_shaping_exemption(true, || generate_pages(doc, options))
+    // What the source says about its fonts travels with it, so a face that states
+    // itself sans is not guessed at by name (issue #891).
+    super::font_subst::with_document_fonts(&doc.styles, || {
+        super::font_subst::with_font_search_context(font_context, || {
+            text::with_legacy_word_justification(legacy_justification, || {
+                let first_pass: TypstOutput =
+                    text::with_rtl_shaping_exemption(false, || generate_pages(doc, options))?;
+                // Whether the document shapes right-to-left is answered by the
+                // markup itself, so nothing about the IR has to be modelled to find
+                // it — see `with_rtl_shaping_exemption`. The pass costs one more
+                // walk of the IR for the documents that do, and nothing for the
+                // ones that do not.
+                if !text::source_shapes_right_to_left(&first_pass.source) {
+                    return Ok(first_pass);
+                }
+                text::with_rtl_shaping_exemption(true, || generate_pages(doc, options))
+            })
         })
-    });
-    super::font_subst::set_declared_font_classes(previous_classes);
-    generated
+    })
 }
 
 /// The math font of Word, which a new document names in its settings.

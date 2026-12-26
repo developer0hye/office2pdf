@@ -118,6 +118,9 @@ mod table_tests;
 #[path = "docx_image_tests.rs"]
 mod image_tests;
 
+#[path = "docx_missing_font_tests.rs"]
+mod missing_font_tests;
+
 #[path = "docx_image_recovery_tests.rs"]
 mod image_recovery_tests;
 
@@ -5152,6 +5155,8 @@ fn docx_inline_markers_without_font_metrics_keep_ordinary_paragraph_fallback() {
     let (mut document, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
     let missing_family = "Unavailable quarterly report face";
     assert!(crate::render::pdf::font_line_metrics_em(missing_family).is_none());
+    // A Word document takes the metrics of the face that stands in (issue #2363).
+    document.styles.word_compatibility_mode = None;
     for page in &mut document.pages {
         if let Page::Flow(page) = page {
             for block in &mut page.content {
