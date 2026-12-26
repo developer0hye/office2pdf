@@ -47,6 +47,7 @@ pub(crate) mod parser;
 #[cfg(feature = "pdf-ops")]
 pub mod pdf_ops;
 pub(crate) mod render;
+mod symbol_fonts;
 #[cfg(feature = "wasm")]
 pub mod wasm;
 

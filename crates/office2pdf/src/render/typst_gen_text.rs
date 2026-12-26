@@ -4,6 +4,7 @@ use unicode_normalization::UnicodeNormalization;
 
 use crate::parser::omml::{EQUATION_LEADING_EM, EQUATION_LINE_ASCENT_EM, EQUATION_LINE_DESCENT_EM};
 use crate::render::font_subst;
+use crate::symbol_fonts::{is_symbol_character, is_symbol_font};
 
 use super::*;
 
@@ -6595,6 +6596,9 @@ fn generate_run_seated_with_metrics(
         return;
     }
 
+    let drawn_symbols: Option<Run> = run_with_drawable_symbols(run);
+    let run: &Run = drawn_symbols.as_ref().unwrap_or(run);
+
     let run_line_box: Option<RunLineBox> = run
         .style
         .line_box
@@ -6638,6 +6642,21 @@ fn generate_run_seated_with_metrics(
     if run_line_box.is_some() {
         out.push(']');
     }
+}
+
+/// `run` in characters that a font draws, if it is a run of a symbol font.
+fn run_with_drawable_symbols(run: &Run) -> Option<Run> {
+    let (text, is_own_font) =
+        font_subst::symbols_to_draw(run.style.font_family.as_deref()?, &run.text)?;
+    let mut drawable: Run = Run {
+        text,
+        ..run.clone()
+    };
+    if !is_own_font {
+        drawable.style.font_family = None;
+        drawable.style.east_asian_font_family = None;
+    }
+    Some(drawable)
 }
 
 /// Expands the in-text markers. A PPTX soft line break becomes
@@ -7324,7 +7343,13 @@ fn write_text_params_inner(out: &mut String, style: &TextStyle, kerning_text: Ke
     };
 
     if let Some(ref family) = style.font_family {
+        // Another font has another picture for the same private character.
+        let is_symbols: bool = is_symbol_font(family) && text.contains(is_symbol_character);
+        if is_symbols {
+            write_param(out, &mut first, "fallback: false");
+        }
         let font_value = match style.east_asian_font_family {
+            _ if is_symbols => format!("\"{}\"", escape_typst_string(family)),
             Some(ref east_asian) if !east_asian.eq_ignore_ascii_case(family) => {
                 font_subst::font_with_east_asian_fallbacks(family, east_asian, text)
             }

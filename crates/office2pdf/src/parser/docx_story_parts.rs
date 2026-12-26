@@ -1,0 +1,72 @@
+//! Rewrite what docx-rs cannot read in the parts that hold paragraphs.
+//!
+//! docx-rs and the raw-XML scans both read the rewritten package. They count the
+//! same paragraphs and runs that way.
+
+use std::borrow::Cow;
+use std::collections::HashMap;
+use std::io::{Cursor, Read};
+
+use zip::ZipArchive;
+
+use super::docx_math::Equations;
+use super::docx_run_characters;
+use crate::error::ConvertError;
+
+/// The package `data` with the characters of [`docx_run_characters`] as text and
+/// a mark for each of its equations.
+pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
+    let mut equations = Equations::default();
+    let Ok(mut archive) = super::open_zip(data) else {
+        return Ok((Cow::Borrowed(data), equations));
+    };
+    let mut parts: HashMap<String, Vec<u8>> = HashMap::new();
+    let names: Vec<String> = (0..archive.len())
+        .filter_map(|index| Some(archive.by_index_raw(index).ok()?.name().ok()?.into_owned()))
+        .filter(|name| holds_story_text(name))
+        .collect();
+    for name in names {
+        let Some(xml) = read_part(&mut archive, &name) else {
+            continue;
+        };
+        let with_characters: Option<String> = docx_run_characters::as_text(&xml);
+        let marked: Option<String> =
+            equations.mark_part(with_characters.as_deref().unwrap_or(&xml));
+        if let Some(rewritten) = marked.or(with_characters) {
+            parts.insert(name, rewritten.into_bytes());
+        }
+    }
+    if parts.is_empty() {
+        return Ok((Cow::Borrowed(data), equations));
+    }
+    equations.set_default_alignment(read_part(&mut archive, "word/settings.xml").as_deref());
+    tracing::debug!(
+        format = "DOCX",
+        equations = equations.len(),
+        parts = parts.len(),
+        "Rewrote what docx-rs cannot read"
+    );
+    let rewritten: Vec<u8> = super::replace_zip_parts(&mut archive, &parts)?;
+    Ok((Cow::Owned(rewritten), equations))
+}
+
+fn read_part(archive: &mut ZipArchive<Cursor<&[u8]>>, name: &str) -> Option<String> {
+    let mut xml = String::new();
+    archive.by_name(name).ok()?.read_to_string(&mut xml).ok()?;
+    Some(xml)
+}
+
+/// Whether the part `name` holds paragraphs that this converter reads.
+fn holds_story_text(name: &str) -> bool {
+    name.strip_prefix("word/")
+        .and_then(|name| name.strip_suffix(".xml"))
+        .is_some_and(|part| {
+            matches!(part, "document" | "footnotes" | "endnotes")
+                || part.starts_with("header")
+                || part.starts_with("footer")
+        })
+}
+
+#[cfg(test)]
+#[path = "docx_story_parts_tests.rs"]
+mod tests;

@@ -1,22 +1,18 @@
 //! Keep each equation of a DOCX package at its place in the text.
 //!
 //! docx-rs skips `m:oMath`, so a paragraph it reads does not show where its
-//! equations stand (issue #2859). [`mark_equations`] therefore replaces every
-//! equation of the package with a run that holds a mark, before docx-rs and the
+//! equations stand (issue #2859). [`Equations::mark_part`] therefore replaces
+//! every equation of a part with a run that holds a mark, before docx-rs and the
 //! raw-XML scans read it. [`Equations::set_in`] puts the equations in place of
 //! their marks once the document is converted.
 
 use std::borrow::Cow;
-use std::collections::HashMap;
-use std::io::{Cursor, Read};
 
 use quick_xml::Reader;
 use quick_xml::events::Event;
-use zip::ZipArchive;
 
 use super::omml::{ARRAY_LINE_STYLE, omml_to_typst};
 use super::xml_util::get_attr_str;
-use crate::error::ConvertError;
 use crate::ir::{
     Alignment, Block, FixedElementKind, HFInline, HeaderFooter, HeaderFooterShapeContent,
     InlineTextBox, Insets, MathEquation, Page, Paragraph, ParagraphStyle, Run, Table,
@@ -31,67 +27,28 @@ const MARK_CLOSE: char = '\u{FDD1}';
 #[derive(Default)]
 pub(super) struct Equations(Vec<MathEquation>);
 
-/// Replace every equation of the package `data` with a mark.
-pub(super) fn mark_equations(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
-    let mut equations = Equations::default();
-    let Ok(mut archive) = super::open_zip(data) else {
-        return Ok((Cow::Borrowed(data), equations));
-    };
-    let mut parts: HashMap<String, Vec<u8>> = HashMap::new();
-    let names: Vec<String> = (0..archive.len())
-        .filter_map(|index| Some(archive.by_index_raw(index).ok()?.name().ok()?.into_owned()))
-        .filter(|name| holds_story_text(name))
-        .collect();
-    for name in names {
-        if let Some(marked) = read_part(&mut archive, &name)
-            .filter(|xml| xml.contains("oMath"))
-            .and_then(|xml| equations.mark_part(&xml))
-        {
-            parts.insert(name, marked.into_bytes());
+impl Equations {
+    pub(super) fn len(&self) -> usize {
+        self.0.len()
+    }
+
+    /// Align the equations that state no alignment as the document `settings`
+    /// say, or in the centre.
+    pub(super) fn set_default_alignment(&mut self, settings: Option<&str>) {
+        let default_alignment: Alignment = settings
+            .and_then(|settings| equation_alignment(settings, b"defJc"))
+            .unwrap_or(Alignment::Center);
+        for equation in &mut self.0 {
+            equation.alignment.get_or_insert(default_alignment);
         }
     }
-    if parts.is_empty() {
-        return Ok((Cow::Borrowed(data), equations));
-    }
-    let default_alignment: Option<Alignment> = read_part(&mut archive, "word/settings.xml")
-        .and_then(|settings| equation_alignment(&settings, b"defJc"));
-    for equation in &mut equations.0 {
-        equation.alignment = equation
-            .alignment
-            .or(default_alignment)
-            .or(Some(Alignment::Center));
-    }
-    tracing::debug!(
-        format = "DOCX",
-        equations = equations.0.len(),
-        parts = parts.len(),
-        "Marked the equations of the package"
-    );
-    let marked: Vec<u8> = super::replace_zip_parts(&mut archive, &parts)?;
-    Ok((Cow::Owned(marked), equations))
-}
 
-fn read_part(archive: &mut ZipArchive<Cursor<&[u8]>>, name: &str) -> Option<String> {
-    let mut xml = String::new();
-    archive.by_name(name).ok()?.read_to_string(&mut xml).ok()?;
-    Some(xml)
-}
-
-/// Whether the part `name` holds paragraphs that this converter reads.
-fn holds_story_text(name: &str) -> bool {
-    name.strip_prefix("word/")
-        .and_then(|name| name.strip_suffix(".xml"))
-        .is_some_and(|part| {
-            matches!(part, "document" | "footnotes" | "endnotes")
-                || part.starts_with("header")
-                || part.starts_with("footer")
-        })
-}
-
-impl Equations {
-    /// `xml` with its equations replaced by marks, or `None` for a part that is
-    /// not well-formed, which is left for docx-rs to report.
-    fn mark_part(&mut self, xml: &str) -> Option<String> {
+    /// `xml` with its equations replaced by marks, or `None` for a part that has
+    /// none or is not well-formed, which is left for docx-rs to report.
+    pub(super) fn mark_part(&mut self, xml: &str) -> Option<String> {
+        if !xml.contains("oMath") {
+            return None;
+        }
         // The reader does not count a byte order mark in its positions.
         let (byte_order_mark, xml) =
             xml.split_at(xml.len() - xml.trim_start_matches('\u{FEFF}').len());
@@ -633,4 +590,4 @@ fn equation_lines(inner: &str) -> Vec<String> {
 
 #[cfg(test)]
 #[path = "docx_math_tests.rs"]
-mod tests;
+pub(super) mod tests;

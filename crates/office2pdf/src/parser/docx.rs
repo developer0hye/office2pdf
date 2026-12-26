@@ -469,8 +469,8 @@ impl Parser for DocxParser {
         _options: &ConvertOptions,
     ) -> Result<(Document, Vec<ConvertWarning>), ConvertError> {
         let (expanded, mut warnings) = super::docx_alt_chunk::expand(data)?;
-        let (marked, equations) = super::docx_math::mark_equations(expanded.as_ref())?;
-        let data = marked.as_ref();
+        let (rewritten, equations) = super::docx_story_parts::rewrite(expanded.as_ref())?;
+        let data = rewritten.as_ref();
         let default_tab_stop_pt: Option<f64> = extract_default_tab_stop_pt(data);
         let word_compatibility_mode: WordCompatibilityMode = extract_compatibility_mode(data);
         let hyphenates_automatically: bool = extract_auto_hyphenation(data);
