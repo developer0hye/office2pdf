@@ -339,6 +339,10 @@ mod list_tests;
 #[path = "typst_gen_least_line_tests.rs"]
 mod least_line_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_line_end_hyphen_tests.rs"]
+mod line_end_hyphen_tests;
+
 #[path = "typst_gen_page_misc_tests.rs"]
 mod page_misc_tests;
 

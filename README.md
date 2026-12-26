@@ -403,7 +403,9 @@ Webdings, Zapf Dingbats and Monotype Sorts become the common character that look
 like them, or a box if there is none; those of Wingdings 3, Marlett, MT Extra and
 Bookshelf Symbol 7 become a box. In DOCX, a non-breaking hyphen
 (`w:noBreakHyphen`, U+2011 or U+00AD) is the ordinary hyphen of its font. A line
-may end at a `w:softHyphen`, which prints a hyphen only there.
+may end at a `w:softHyphen`, which prints a hyphen only there. After a line that ends
+with a hyphen of the text, the next one starts without another in every language, as in
+Word, PowerPoint and Excel (#2409).
 
 Automatic hyphenation is off unless enabled in the DOCX document settings.
 Paragraph-level suppression and advanced hyphenation controls are not yet supported.

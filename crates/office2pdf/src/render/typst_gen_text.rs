@@ -16,6 +16,10 @@ pub(super) use word_tabs::write_word_tabs_preamble;
 mod word_justify;
 pub(super) use word_justify::SqueezedLines;
 
+#[path = "typst_gen_line_end_hyphens.rs"]
+mod line_end_hyphens;
+pub(super) use line_end_hyphens::with_hyphens_guarded_in;
+
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
@@ -774,7 +778,7 @@ fn write_heading_contents_entry(out: &mut String, level: u8, runs: &[Run]) {
     let _ = writeln!(
         out,
         "#metadata((level: {level}, text: \"{}\", font: {}))<{}>",
-        escape_typst_string(&plain),
+        escape_typst_string(&line_end_hyphens::guard_hyphens_of_string(&plain)),
         crate::render::font_subst::font_with_fallbacks_for_text(
             first_run_family(runs).unwrap_or("Calibri"),
             &plain,
@@ -8381,6 +8385,10 @@ fn opens_line_leading_marker(text: &str) -> bool {
 }
 
 pub(super) fn escape_typst(text: &str) -> String {
+    line_end_hyphens::escape_with_guarded_hyphens(text, escape_typst_markup)
+}
+
+fn escape_typst_markup(text: &str) -> String {
     let normalized_text: String = text.nfc().collect();
     let leading_space: usize = line_leading_markup_index(&normalized_text);
     let after_space: &str = &normalized_text[leading_space..];

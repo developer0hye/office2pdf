@@ -42,6 +42,7 @@ use crate::ir::{
 
 use super::font_context::FontSearchContext;
 use super::typst_gen::escape_typst_string;
+use super::word_text_layer::HYPHEN_GUARD;
 use crate::ir::{DeclaredFontClass, StyleSheet};
 use crate::symbol_fonts::{is_symbol_character, is_symbol_font, unicode_character};
 
@@ -1788,10 +1789,10 @@ fn append_character_coverage_fallbacks(
 
     let mut examined_characters: HashSet<char> = HashSet::new();
     let mut coverage_fallbacks: Vec<(u32, Vec<String>)> = Vec::new();
-    for character in text
-        .chars()
-        .filter(|character| !character.is_whitespace() && !character.is_control())
-    {
+    for character in text.chars().filter(|character| {
+        // Typst looks for no glyph for a guard.
+        !character.is_whitespace() && !character.is_control() && *character != HYPHEN_GUARD
+    }) {
         if !examined_characters.insert(character)
             || families.iter().any(|family| {
                 family.may_draw(character)

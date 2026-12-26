@@ -835,8 +835,10 @@ fn generate_pages(
         .iter()
         .take_while(|page| matches!(page, Page::Fixed(_)))
         .count();
-    with_linkable_pages(linkable_pages, || {
-        generate_page_sequence(doc, &alignment_plan, &mut out, &mut ctx, options)
+    text::with_hyphens_guarded_in(doc.styles.default_language.as_ref(), || {
+        with_linkable_pages(linkable_pages, || {
+            generate_page_sequence(doc, &alignment_plan, &mut out, &mut ctx, options)
+        })
     })?;
     if numbers_restart {
         page_numbers::write_document_end(&mut out);

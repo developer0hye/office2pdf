@@ -551,7 +551,17 @@ mod background_image_tests;
 /// A one-slide deck whose `presentation.xml` carries `default_text_style`
 /// after its slide list, where PowerPoint writes `p:defaultTextStyle`.
 fn build_test_pptx_with_default_text_style(default_text_style: &str) -> Vec<u8> {
-    let slide = make_slide_xml(&[make_text_box(0, 0, 9144000, 6858000, "Nyheder")]);
+    build_test_pptx_with_shapes_and_default_text_style(
+        &[make_text_box(0, 0, 9144000, 6858000, "Nyheder")],
+        default_text_style,
+    )
+}
+
+fn build_test_pptx_with_shapes_and_default_text_style(
+    shapes: &[String],
+    default_text_style: &str,
+) -> Vec<u8> {
+    let slide = make_slide_xml(shapes);
     let data = build_test_pptx(9144000, 6858000, &[slide]);
     let mut archive = zip::ZipArchive::new(Cursor::new(data)).unwrap();
     let mut out = zip::ZipWriter::new(Cursor::new(Vec::new()));
@@ -606,6 +616,49 @@ fn test_presentation_language_falls_back_to_level_one_defaults() {
             region: Some("SE".to_string()),
         })
     );
+}
+
+/// PowerPoint starts no line with the hyphen after which the line before it ends
+/// (issue #2409). A word of ASCII letters is set on PowerPoint's advance grid, another
+/// one is not.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn test_no_slide_line_repeats_a_hyphen() {
+    let placed_text = |language: &str, word: &str| -> Vec<(String, f64, f64)> {
+        // Room for 173pt of text at 18pt, more than either half of a word needs.
+        let data = build_test_pptx_with_shapes_and_default_text_style(
+            &[make_formatted_text_box(
+                0,
+                0,
+                2_380_000,
+                3_000_000,
+                &format!(
+                    r#"<a:r><a:rPr sz="1800"><a:latin typeface="Arial"/></a:rPr><a:t>{word}</a:t></a:r>"#
+                ),
+            )],
+            &format!(
+                r#"<p:defaultTextStyle><a:defPPr><a:defRPr lang="{language}"/></a:defPPr></p:defaultTextStyle>"#
+            ),
+        );
+        let (doc, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let source = crate::render::typst_gen::generate_typst(&doc).unwrap();
+        crate::render::pdf::compiled_text_runs(&source.source, 0)
+            .unwrap()
+            .into_iter()
+            .map(|run| (run.text.trim().to_string(), run.left_pt, run.baseline_pt))
+            .filter(|run| !run.0.is_empty())
+            .collect()
+    };
+    for word in [
+        "međunarodno-gospodarstvenih",
+        "international-understandings",
+    ] {
+        let croatian = placed_text("hr-HR", word);
+        let texts: Vec<&str> = croatian.iter().map(|(text, ..)| text.as_str()).collect();
+        let (first, second) = word.split_once('-').unwrap();
+        assert_eq!(texts, [format!("{first}-").as_str(), second]);
+        assert_eq!(croatian, placed_text("en-US", word));
+    }
 }
 
 #[test]

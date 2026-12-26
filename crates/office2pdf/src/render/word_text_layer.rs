@@ -8,13 +8,20 @@
 //!   glyph for it, so Typst would draw one of another font. The DOCX parser
 //!   writes [`NO_BREAK_HYPHEN`] instead, whose word joiner keeps the line
 //!   together (issue #2431).
+//! - A [`HYPHEN_GUARD`] keeps Typst from repeating the hyphen before it at the start of
+//!   the next line (issue #2409).
 //! - A soft hyphen shows only where a line ends at it. Word writes a hyphen there
 //!   and nothing for the others.
 //! - A glyph of a symbol font has a private character, and PDF/A-2a, 3a and 4
 //!   allow none. Word writes the number of the glyph (issue #2947).
+//!
+//! The bookmarks of the PDF take their text from the headings, not from the pages.
 
+use typst::foundations::Content;
+use typst::introspection::Tag;
 use typst::layout::{Frame, FrameItem, Point};
-use typst::text::{Glyph, TextItem};
+use typst::model::HeadingElem;
+use typst::text::{Glyph, TextElem, TextItem};
 use typst_layout::Page;
 
 use crate::symbol_fonts::{is_symbol_character, is_symbol_font, number_character};
@@ -24,6 +31,10 @@ pub(crate) const WORD_JOINER: char = '\u{2060}';
 
 /// A hyphen of the font at which no line ends.
 pub(crate) const NO_BREAK_HYPHEN: &str = "-\u{2060}";
+
+/// A character after a hyphen that hides it from Typst: a variation selector, which
+/// draws nothing, has no width and belongs to the character before it.
+pub(crate) const HYPHEN_GUARD: char = '\u{FE00}';
 
 /// A place in a word at which a line may end, with a hyphen.
 pub(crate) const SOFT_HYPHEN: &str = "\u{AD}";
@@ -43,6 +54,7 @@ fn rewrite_frame(frame: &mut Frame) {
         match item {
             FrameItem::Group(group) => rewrite_frame(&mut group.frame),
             FrameItem::Text(text) => rewrite_item(text),
+            FrameItem::Tag(Tag::Start(element, _)) => rewrite_heading(element),
             _ => {}
         }
     }
@@ -54,8 +66,22 @@ fn holds_layout_characters(frame: &Frame) -> bool {
     frame.items().any(|(_, item)| match item {
         FrameItem::Group(group) => holds_layout_characters(&group.frame),
         FrameItem::Text(text) => has_layout_characters(&text.text, is_of_symbol_font(text)),
+        FrameItem::Tag(Tag::Start(element, _)) => element
+            .to_packed::<HeadingElem>()
+            .is_some_and(|heading| has_layout_characters(&heading.body.plain_text(), false)),
         _ => false,
     })
+}
+
+fn rewrite_heading(element: &mut Content) {
+    let Some(heading) = element.to_packed_mut::<HeadingElem>() else {
+        return;
+    };
+    let text = heading.body.plain_text();
+    if has_layout_characters(&text, false) {
+        let (written, _) = text_of_word(&text, false, |_| false);
+        heading.body = TextElem::packed(written);
+    }
 }
 
 fn is_of_symbol_font(text: &TextItem) -> bool {
@@ -64,6 +90,7 @@ fn is_of_symbol_font(text: &TextItem) -> bool {
 
 fn has_layout_characters(text: &str, is_symbol_font: bool) -> bool {
     text.contains(NO_BREAK_HYPHEN)
+        || text.contains(HYPHEN_GUARD)
         || text.contains(SOFT_HYPHEN)
         || (is_symbol_font && text.contains(is_symbol_character))
 }
@@ -116,7 +143,7 @@ fn text_of_word(
             if shows(start) {
                 written.push('-');
             }
-        } else if character != WORD_JOINER || previous != Some('-') {
+        } else if !matches!(character, WORD_JOINER | HYPHEN_GUARD) || previous != Some('-') {
             written.push(character);
         }
         previous = Some(character);
