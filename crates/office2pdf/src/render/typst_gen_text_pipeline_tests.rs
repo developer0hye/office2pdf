@@ -777,6 +777,34 @@ fn test_escape_typst_preserves_spaces_after_hard_linebreak() {
     );
 }
 
+/// A slide's line break and the text after it can stand in one run.
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn a_space_after_a_soft_line_break_is_printed() {
+    let left_pt = |text: &str| {
+        let mut source: String = "#set page(width: 200pt, height: 100pt, margin: 10pt)\n".into();
+        let run = Run {
+            text: text.to_string(),
+            style: TextStyle::default(),
+            href: None,
+            footnote: None,
+            inline_box: None,
+        };
+        super::text::generate_run(&mut source, &run);
+        let runs = crate::render::pdf::compiled_glyph_runs(&source, 0, true).unwrap();
+        let run = runs.iter().find(|run| run.text.contains('b')).unwrap();
+        let at: usize = run.text.find('b').unwrap();
+        run.left_pt + run.advances_pt[..at].iter().sum::<f64>()
+    };
+    let space_pt: f64 = left_pt("a\u{000B}  b") - left_pt("a\u{000B}b");
+    assert!(space_pt > 1.0, "{space_pt}");
+    let one_space_pt: f64 = left_pt("a\u{000B} b") - left_pt("a\u{000B}b");
+    assert!(
+        (one_space_pt * 2.0 - space_pt).abs() < 0.05,
+        "{one_space_pt} {space_pt}"
+    );
+}
+
 #[test]
 fn test_escape_typst_terminates_hard_linebreak_before_parenthesis() {
     // A fee-schedule cell reads "New York" over "(07) Western". Typst parses

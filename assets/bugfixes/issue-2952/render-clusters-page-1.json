@@ -1,0 +1,151 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 93.6,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-234901ebf4c4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 132.48,
+        "y": 195.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-96c184458537",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 80.16,
+        "y": 178.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-d8af8380ab99",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 95.52,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-606016c8b424",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 83.52,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-27a33236605d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 266.88,
+        "y": 178.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-123d02ad0645",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 138.72,
+        "y": 195.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-e192d5c35061",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 78.72,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: all 15 lines hold Word's words, no line wraps differently, and the two blank lines are as tall as Word's. The baselines differ by 0.08pt on average and 0.12pt at most, line starts by 0.002pt at most and line widths by 0.04% at most."
+      },
+      "id": "p1-1982a6a93082",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 8,
+    "duplicate": 0,
+    "total": 8,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

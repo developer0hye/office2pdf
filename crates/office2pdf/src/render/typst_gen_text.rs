@@ -4911,6 +4911,7 @@ pub(super) fn generate_runs_with_tabs_from_origin_context(
 pub(super) fn generate_run_with_context(
     out: &mut String,
     run: &Run,
+    keeps_opening_space: bool,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     if let Some(equation) = run_equation(run) {
@@ -4928,7 +4929,7 @@ pub(super) fn generate_run_with_context(
         return Ok(());
     }
 
-    generate_run(out, run);
+    generate_run_at(out, run, keeps_opening_space);
     Ok(())
 }
 
@@ -4951,7 +4952,7 @@ fn generate_runs_with_metrics_in_context(
     // A footnote can carry a box indirectly; its nested blocks still need the
     // image registry and table context used by boxes in the anchor paragraph.
     if runs.iter().any(run_needs_generation_context) {
-        for (index, run) in runs.iter().enumerate() {
+        for (run, keeps_opening_space) in runs.iter().zip(opening_spaces_to_keep(runs)) {
             if let Some(equation) = run_equation(run) {
                 write_line_equation(
                     out,
@@ -4969,9 +4970,9 @@ fn generate_runs_with_metrics_in_context(
                     ctx,
                 )?;
             } else if run.footnote.is_some() {
-                generate_run_with_context(out, run, ctx)?;
+                generate_run_with_context(out, run, keeps_opening_space, ctx)?;
             } else {
-                generate_run_at_with_metrics(out, run, index == 0, run_line_metrics);
+                generate_run_at_with_metrics(out, run, keeps_opening_space, run_line_metrics);
             }
         }
         return Ok(());
@@ -5123,7 +5124,8 @@ fn write_tab_segment_bindings(
     let previous = index - 1;
     let _ = write!(
         out,
-        "  let tab_prefix_width_{index} = measure(tab_prefix_{previous}).width"
+        // `measure` leaves out a space that ends its content.
+        "  let tab_prefix_width_{index} = measure([#tab_prefix_{previous}#box(width: 0pt)]).width"
     );
     // The stops and the default grid count from the origin, not from where
     // these runs begin, so the pen is the measured prefix past that origin.
@@ -5335,6 +5337,7 @@ fn generate_runs_with_metrics(
     eojeol_wrap: EojeolWrap,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
+    let mut keeps_opening_space: Vec<bool> = opening_spaces_to_keep(runs);
     // The eojeol path rebuilds the line from Hangul tokens, and a run carrying
     // an inline text box holds no text to tokenise — it would be dropped, and
     // the box with it. Such a paragraph keeps the plain path (issue #1690).
@@ -5343,8 +5346,8 @@ fn generate_runs_with_metrics(
         measure_pt,
     } = eojeol_wrap.without_eojeol_frames_if(runs.iter().any(|run| run.inline_box.is_some()))
     else {
-        for (index, run) in runs.iter().enumerate() {
-            generate_run_at_with_metrics(out, run, index == 0, run_line_metrics);
+        for (run, keeps_opening_space) in runs.iter().zip(keeps_opening_space) {
+            generate_run_at_with_metrics(out, run, keeps_opening_space, run_line_metrics);
         }
         return;
     };
@@ -5394,7 +5397,13 @@ fn generate_runs_with_metrics(
     for unit in &units {
         match unit {
             WordUnit::Plain(pieces) => {
-                write_eojeol_pieces(out, pieces, None, run_line_metrics);
+                write_eojeol_pieces(
+                    out,
+                    pieces,
+                    &mut keeps_opening_space,
+                    None,
+                    run_line_metrics,
+                );
             }
             WordUnit::FramedEojeol(pieces) => {
                 // A framed eojeol restores the paragraph's edges inside
@@ -5402,12 +5411,24 @@ fn generate_runs_with_metrics(
                 // the same descent or the frame's baseline shift
                 // over-corrects by exactly that much.
                 let seat_bottom_pt = write_eojeol_frame_open(out, pieces, line_box_em);
-                write_eojeol_pieces(out, pieces, seat_bottom_pt, run_line_metrics);
+                write_eojeol_pieces(
+                    out,
+                    pieces,
+                    &mut keeps_opening_space,
+                    seat_bottom_pt,
+                    run_line_metrics,
+                );
                 write_eojeol_frame_close(out, line_box_em);
             }
             WordUnit::OverlongLatin(chunks) => {
                 for (index, chunk) in chunks.iter().enumerate() {
-                    write_eojeol_pieces(out, chunk, None, run_line_metrics);
+                    write_eojeol_pieces(
+                        out,
+                        chunk,
+                        &mut keeps_opening_space,
+                        None,
+                        run_line_metrics,
+                    );
                     if index + 1 < chunks.len() {
                         // The boundary was already measured against the real
                         // line, so force it without adding a character to the
@@ -5681,9 +5702,20 @@ fn push_overlong_character(chunk: &mut Vec<EojeolPiece>, source: &EojeolPiece, c
 fn write_eojeol_pieces(
     out: &mut String,
     pieces: &[EojeolPiece],
+    keeps_opening_space: &mut [bool],
     seat_bottom_pt: Option<f64>,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
+    let mut write_piece = |run_index: usize, run: &Run| {
+        generate_run_seated_with_metrics(
+            out,
+            run,
+            // Only the first piece of a run holds the space that opens it.
+            std::mem::take(&mut keeps_opening_space[run_index]),
+            seat_bottom_pt,
+            run_line_metrics,
+        );
+    };
     let mut pending: Option<(usize, Run)> = None;
     for piece in pieces {
         match pending {
@@ -5691,21 +5723,15 @@ fn write_eojeol_pieces(
                 previous.text.push_str(&piece.run.text);
             }
             _ => {
-                if let Some((_, previous)) = pending.take() {
-                    generate_run_seated_with_metrics(
-                        out,
-                        &previous,
-                        false,
-                        seat_bottom_pt,
-                        run_line_metrics,
-                    );
+                if let Some((run_index, previous)) = pending.take() {
+                    write_piece(run_index, &previous);
                 }
                 pending = Some((piece.run_index, piece.run.clone()));
             }
         }
     }
-    if let Some((_, previous)) = pending {
-        generate_run_seated_with_metrics(out, &previous, false, seat_bottom_pt, run_line_metrics);
+    if let Some((run_index, previous)) = pending {
+        write_piece(run_index, &previous);
     }
 }
 
@@ -6288,39 +6314,91 @@ fn tab_alignment_offset_expr(
     }
 }
 
+/// For each of `runs`, which are written together (a paragraph's, or those of a
+/// part beside a tab), whether a single space that opens the run has to be a
+/// code-mode string for Typst to print it.
+fn opening_spaces_to_keep(runs: &[Run]) -> Vec<bool> {
+    opening_spaces_to_keep_among(runs.iter().map(run_text_on_line))
+}
+
+/// `run`'s text, or `None` for a run that stands for something else on the
+/// line: a note's reference, a box or an equation.
+pub(super) fn run_text_on_line(run: &Run) -> Option<&str> {
+    (run.footnote.is_none() && run.inline_box.is_none()).then_some(run.text.as_str())
+}
+
+/// [`opening_spaces_to_keep`] for `texts` that follow each other, `None` where
+/// something other than text stands on the line.
+///
+/// Markup drops a space that starts a line, and prints one space for two that
+/// meet at the boundary of two runs. Word and PowerPoint print them all
+/// (issues #752, #2443 and #2952). Every other space stays literal. So does one
+/// that only ends a line, which markup drops: Word leaves the spaces that end a
+/// line out of its alignment. A line of nothing but a space keeps it, since the
+/// line would be gone without it.
+pub(super) fn opening_spaces_to_keep_among<'a>(
+    texts: impl Iterator<Item = Option<&'a str>>,
+) -> Vec<bool> {
+    const LINE_BREAKS: [char; 2] = ['\n', PPTX_SOFT_LINE_BREAK_CHAR];
+    /// What a text follows.
+    #[derive(Clone, Copy, PartialEq)]
+    enum Before {
+        LineStart,
+        Space,
+        Other,
+    }
+
+    let texts: Vec<Option<&str>> = texts.collect();
+    let mut before: Before = Before::LineStart;
+    let mut opening: Vec<Before> = Vec::with_capacity(texts.len());
+    for text in &texts {
+        opening.push(match text {
+            Some(text) if text.starts_with(' ') => before,
+            _ => Before::Other,
+        });
+        before = match text {
+            None => Before::Other,
+            Some("") => before,
+            Some(text) if text.ends_with(LINE_BREAKS) => Before::LineStart,
+            Some(text) if text.ends_with(' ') => Before::Space,
+            Some(_) => Before::Other,
+        };
+    }
+
+    let mut line_goes_on: bool = false;
+    let mut keeps: Vec<bool> = vec![false; texts.len()];
+    for (index, text) in texts.iter().enumerate().rev() {
+        line_goes_on = match text.map(|text| text.trim_start_matches(' ').chars().next()) {
+            None => true,
+            Some(None) => line_goes_on,
+            Some(Some(ch)) => !LINE_BREAKS.contains(&ch),
+        };
+        keeps[index] = match opening[index] {
+            Before::LineStart => true,
+            Before::Space => line_goes_on,
+            Before::Other => false,
+        };
+    }
+    keeps
+}
+
 pub(super) fn generate_run(out: &mut String, run: &Run) {
     generate_run_at(out, run, false);
 }
 
-/// As [`generate_run`], but stating whether this run opens its markup line.
-///
-/// Typst drops a space that opens a line, so a run leading the paragraph with
-/// exactly one loses it (issue #752). A run-leading space further along sits
-/// between siblings, survives literally, and must stay a break opportunity so
-/// the line can still wrap there — hence the flag rather than a blanket rule
-/// inside [`escape_typst`].
-///
-/// Two of the three paths that emit runs carry the flag: the plain loop in
-/// [`generate_runs`], and the segment split around PPTX break markers, where
-/// only the segment starting the run can open the line.
-///
-/// [`write_eojeol_pieces`] deliberately does not. Each eojeol is emitted into
-/// its own frame, so "first piece" there means first-in-frame rather than
-/// first-in-paragraph, and threading the flag through it put a code-mode
-/// space in front of every framed eojeol. A Korean paragraph opening with a
-/// single space therefore still loses it; that path needs a paragraph-level
-/// notion of line start, which this does not add.
-pub(super) fn generate_run_at(out: &mut String, run: &Run, opens_line: bool) {
-    generate_run_seated(out, run, opens_line, None);
+/// As [`generate_run`], but stating whether a single space that opens the run
+/// is one of the [`opening_spaces_to_keep`].
+pub(super) fn generate_run_at(out: &mut String, run: &Run, keeps_opening_space: bool) {
+    generate_run_seated(out, run, keeps_opening_space, None);
 }
 
 fn generate_run_at_with_metrics(
     out: &mut String,
     run: &Run,
-    opens_line: bool,
+    keeps_opening_space: bool,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
-    generate_run_seated_with_metrics(out, run, opens_line, None, run_line_metrics);
+    generate_run_seated_with_metrics(out, run, keeps_opening_space, None, run_line_metrics);
 }
 
 /// Write an inline DrawingML text box, diagram or picture as one item on its
@@ -6566,14 +6644,19 @@ fn write_inline_text_box_without_context(out: &mut String, inline_box: &InlineTe
 /// `None` means "not stated", and the box then ends at the baseline — exact
 /// wherever nothing outside it depends on that descent, which is every path
 /// but the eojeol frame's (issue #686).
-fn generate_run_seated(out: &mut String, run: &Run, opens_line: bool, seat_bottom_pt: Option<f64>) {
-    generate_run_seated_with_metrics(out, run, opens_line, seat_bottom_pt, None);
+fn generate_run_seated(
+    out: &mut String,
+    run: &Run,
+    keeps_opening_space: bool,
+    seat_bottom_pt: Option<f64>,
+) {
+    generate_run_seated_with_metrics(out, run, keeps_opening_space, seat_bottom_pt, None);
 }
 
 fn generate_run_seated_with_metrics(
     out: &mut String,
     run: &Run,
-    opens_line: bool,
+    keeps_opening_space: bool,
     seat_bottom_pt: Option<f64>,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
@@ -6634,9 +6717,9 @@ fn generate_run_seated_with_metrics(
             .text
             .contains([PAGE_NUMBER_FIELD_CHAR, TOTAL_PAGES_FIELD_CHAR])
     {
-        write_run_with_break_markers(out, run, opens_line, seat_bottom_pt);
+        write_run_with_break_markers(out, run, keeps_opening_space, seat_bottom_pt);
     } else {
-        write_run_segment(out, run, &run.text, opens_line, seat_bottom_pt);
+        write_run_segment(out, run, &run.text, keeps_opening_space, seat_bottom_pt);
     }
 
     if run_line_box.is_some() {
@@ -6676,10 +6759,12 @@ fn run_with_drawable_symbols(run: &Run) -> Option<Run> {
 fn write_run_with_break_markers(
     out: &mut String,
     run: &Run,
-    opens_line: bool,
+    keeps_opening_space: bool,
     seat_bottom_pt: Option<f64>,
 ) {
     let mut segment_start: usize = 0;
+    // Of the segments after a marker, only one after a line break opens a line.
+    let mut keeps_opening_space: bool = keeps_opening_space;
 
     for (offset, ch) in run.text.char_indices() {
         let auto_space: String;
@@ -6698,18 +6783,17 @@ fn write_run_with_break_markers(
             _ => continue,
         };
         if segment_start < offset {
-            // Only the segment that starts the run can open the line; the
-            // ones after a marker are mid-line by construction (issue #752).
             write_run_segment(
                 out,
                 run,
                 &run.text[segment_start..offset],
-                opens_line && segment_start == 0,
+                keeps_opening_space,
                 seat_bottom_pt,
             );
         }
         out.push_str(replacement);
         segment_start = offset + ch.len_utf8();
+        keeps_opening_space = ch == PPTX_SOFT_LINE_BREAK_CHAR;
     }
 
     if segment_start < run.text.len() {
@@ -6717,7 +6801,7 @@ fn write_run_with_break_markers(
             out,
             run,
             &run.text[segment_start..],
-            opens_line && segment_start == 0,
+            keeps_opening_space,
             seat_bottom_pt,
         );
     }
@@ -6741,7 +6825,7 @@ fn write_run_segment(
     out: &mut String,
     run: &Run,
     text: &str,
-    opens_line: bool,
+    keeps_opening_space: bool,
     seat_bottom_pt: Option<f64>,
 ) {
     let baseline_move: Option<String> = baseline_shift_move(&run.style);
@@ -6759,12 +6843,12 @@ fn write_run_segment(
     } else {
         text.to_string()
     };
-    // A lone space opening the line has to become a code-mode string here,
+    // A lone space that markup would drop has to become a code-mode string here,
     // inside the run's own `#text(...)`, so it takes the run's font and size —
     // emitted outside the wrapper it would be set in the ambient face and come
     // out the wrong width (issue #752).
     let escaped: String = match source.strip_prefix(' ') {
-        Some(rest) if opens_line && !rest.starts_with(' ') => {
+        Some(rest) if keeps_opening_space && !rest.starts_with(' ') => {
             format!("#\" \";{}", escape_typst(rest))
         }
         _ => escape_typst(&source),
@@ -6787,9 +6871,14 @@ fn write_run_segment(
     }
 
     match synthetic_oblique_units(style, &source) {
-        Some(units) => {
-            write_synthetic_oblique_content(out, style, &source, &units, opens_line, seat_bottom_pt)
-        }
+        Some(units) => write_synthetic_oblique_content(
+            out,
+            style,
+            &source,
+            &units,
+            keeps_opening_space,
+            seat_bottom_pt,
+        ),
         // A tracked run keeps one shaped item: the grid path splits words and
         // spaces into separate Typst items, and Typst trims tracking at every
         // item boundary, so the inter-word gaps lost their tracking — the
@@ -7042,7 +7131,7 @@ fn write_synthetic_oblique_content(
     style: &TextStyle,
     source: &str,
     units: &[ObliqueUnit<'_>],
-    opens_line: bool,
+    keeps_opening_space: bool,
     seat_bottom_pt: Option<f64>,
 ) {
     let upright_style: TextStyle = TextStyle {
@@ -7055,10 +7144,10 @@ fn write_synthetic_oblique_content(
 
     for (index, unit) in units.iter().enumerate() {
         match unit {
-            // The line-opening space has to be a code-mode string for the same
-            // reason it does on the ordinary path: markup collapses a space at
-            // the start of a line (issue #752).
-            ObliqueUnit::Space(spaces) if index == 0 && opens_line => {
+            // The opening space has to be a code-mode string for the same
+            // reason it does on the ordinary path: markup would drop it
+            // (issue #752).
+            ObliqueUnit::Space(spaces) if index == 0 && keeps_opening_space => {
                 let _ = write!(out, "#\"{spaces}\";");
             }
             ObliqueUnit::Space(spaces) => out.push_str(&escape_typst(spaces)),
@@ -8197,8 +8286,9 @@ pub(super) fn escape_typst(text: &str) -> String {
             // markup collapses consecutive and line-leading spaces to one.
             // Emit runs of two or more — and post-break indentation — as a
             // code-mode string, which markup cannot collapse (issue #352).
-            // Single run-leading spaces stay literal: they sit between
-            // sibling runs in the same markup line and survive as-is.
+            // Single spaces stay literal here. Markup drops one that opens a
+            // line, and one of two that meet at a run boundary;
+            // `write_run_segment` writes those as code-mode strings.
             ' ' if after_linebreak || chars.peek().is_some_and(|next| *next == ' ') => {
                 let mut run_len: usize = 1;
                 while chars.peek().is_some_and(|next| *next == ' ') {
