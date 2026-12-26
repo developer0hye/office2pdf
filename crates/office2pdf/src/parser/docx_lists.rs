@@ -79,6 +79,8 @@ struct NumberingCounter {
     is_implicit: bool,
     /// Whether the first item of the series, a descendant, counted it implicitly.
     opens_series: bool,
+    /// Whether it is the number of a hidden paragraph, which no list block holds.
+    is_hidden: bool,
 }
 
 pub(super) type NumberingMap = HashMap<usize, ResolvedNumbering>;
@@ -100,6 +102,8 @@ pub(super) struct ListNumber {
     value: Option<u32>,
     /// Whether the counter did more than continue from the item before.
     starts_run: bool,
+    /// Whether it is below the number of a hidden paragraph.
+    has_hidden_parent: bool,
     /// The label of a numbered level, with the counters of the levels it names.
     label: String,
 }
@@ -181,12 +185,22 @@ impl NumberingContext {
 
     /// Counts the story's next list paragraph.
     pub(super) fn count(&self, info: &NumInfo) -> ListNumber {
-        let story = if self.text_box_depth.get() == 0 {
+        self.story().borrow_mut().count(info, &self.numberings)
+    }
+
+    /// Counts the story's next list paragraph, of which nothing shows.
+    pub(super) fn count_hidden(&self, info: &NumInfo) {
+        self.story()
+            .borrow_mut()
+            .count_hidden(info, &self.numberings);
+    }
+
+    fn story(&self) -> &RefCell<StoryCounters> {
+        if self.text_box_depth.get() == 0 {
             &self.text
         } else {
             &self.text_boxes
-        };
-        story.borrow_mut().count(info, &self.numberings)
+        }
     }
 }
 
@@ -620,6 +634,7 @@ fn initialize_implicit_numbering_ancestors(
                 value: start,
                 is_implicit: true,
                 opens_series,
+                is_hidden: false,
             }
         });
     }
@@ -726,6 +741,7 @@ impl StoryCounters {
             return ListNumber {
                 value: None,
                 starts_run: false,
+                has_hidden_parent: false,
                 label: String::new(),
             };
         };
@@ -750,6 +766,9 @@ impl StoryCounters {
                 && previous.is_some_and(|counter| counter.is_implicit && counter.opens_series);
             start_override.start.saturating_add(u32::from(takes_second))
         });
+        let has_hidden_parent: bool = counters
+            .range(..info.level)
+            .any(|(_, counter)| counter.is_hidden);
         let value: u32 = restart.unwrap_or_else(|| match previous {
             Some(counter) => counter.value.saturating_add(1),
             None => level
@@ -762,14 +781,28 @@ impl StoryCounters {
                 value,
                 is_implicit: false,
                 opens_series: false,
+                is_hidden: false,
             },
         );
         ListNumber {
             value: Some(value),
             starts_run: level.restart_trigger.is_some()
                 || restart.is_some()
-                || previous.is_none_or(|counter| counter.is_implicit),
+                || previous.is_none_or(|counter| counter.is_implicit || counter.is_hidden),
+            has_hidden_parent,
             label: format_inline_number(info.level, numbering, counters),
+        }
+    }
+
+    fn count_hidden(&mut self, info: &NumInfo, numberings: &NumberingMap) {
+        let number: ListNumber = self.count(info, numberings);
+        if number.value.is_some()
+            && let Some(counter) = self
+                .counters
+                .get_mut(&numbering_series(info.num_id, numberings))
+                .and_then(|counters| counters.get_mut(&info.level))
+        {
+            counter.is_hidden = true;
         }
     }
 }
@@ -800,6 +833,18 @@ fn put_label_in_line(
     replaces_symbol_font: bool,
     level: &ResolvedListLevel,
 ) {
+    let suffix: ListMarkerSuffix = level
+        .paragraph_style
+        .numbering_suffix
+        .unwrap_or(ListMarkerSuffix::Tab);
+    // The tab after an empty label ends at the indent of the paragraph, where Word starts
+    // the line if the first line has no indent of its own.
+    if label.is_empty()
+        && suffix == ListMarkerSuffix::Tab
+        && paragraph.style.indent_first_line.unwrap_or(0.0) == 0.0
+    {
+        return;
+    }
     paragraph.style.has_inline_list_number = true;
     paragraph.style.numbering_suffix = level.paragraph_style.numbering_suffix;
     // The paragraph mark formats the number, not the first run (issue #2337).
@@ -817,10 +862,6 @@ fn put_label_in_line(
             label_style.font_family = text_family;
         }
     }
-    let suffix = paragraph
-        .style
-        .numbering_suffix
-        .unwrap_or(ListMarkerSuffix::Tab);
     let label_run = |text: String, style: TextStyle| Run {
         text,
         style,
@@ -933,7 +974,20 @@ pub(super) fn group_into_lists(
                 let returns_to_shallower_root: bool = current_list
                     .first()
                     .is_some_and(|numbered| info.level < numbered.item.level);
-                if starts_new_list || returns_to_shallower_root {
+                // A list has one label per level, so items with a label and items of a
+                // definition that gives them none cannot share it.
+                let changes_label: bool = changes_series
+                    && current_list
+                        .iter()
+                        .find(|numbered| numbered.item.level == info.level)
+                        .and_then(|numbered| {
+                            numberings.get(&numbered.num_id)?.levels.get(&info.level)
+                        })
+                        .zip(resolved_level)
+                        .is_some_and(|(shared, own)| {
+                            shared.level_text.is_empty() != own.level_text.is_empty()
+                        });
+                if starts_new_list || returns_to_shallower_root || changes_label {
                     result.push(Block::List(finalize_list(
                         std::mem::take(&mut current_list),
                         numberings,
@@ -963,8 +1017,9 @@ pub(super) fn group_into_lists(
                     && paragraph.style.indent_first_line.unwrap_or(0.0) == 0.0;
                 let has_paragraph_frame: bool =
                     paragraph.style.background.is_some() || paragraph.style.border.is_some();
+                // A list block takes the numbers above a label from the items it holds.
                 if number.value.is_some()
-                    && (is_flush_numbered || has_paragraph_frame)
+                    && (is_flush_numbered || has_paragraph_frame || number.has_hidden_parent)
                     && let Some(level) = resolved_level
                 {
                     if !is_flush_numbered {

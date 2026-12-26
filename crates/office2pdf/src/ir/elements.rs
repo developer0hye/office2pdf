@@ -1605,7 +1605,8 @@ pub struct Run {
     /// Optional hyperlink. When present, the run is rendered as a clickable link.
     pub href: Option<LinkTarget>,
     /// Optional footnote/endnote content. When present, a footnote marker is emitted and
-    /// the content is rendered at the bottom of the page.
+    /// the content is rendered at the bottom of the page. A `style` with a `color_alpha`
+    /// of 0.0 leaves the marker out, not the content.
     pub footnote: Option<Vec<Run>>,
     /// A DrawingML text box, diagram or picture anchored inline at this run
     /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because

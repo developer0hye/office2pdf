@@ -1,5 +1,5 @@
 //! Rewrite what docx-rs cannot read, or reads with other values than Word's, in the
-//! parts that hold paragraphs.
+//! parts that hold paragraphs, and the list levels that hide their labels.
 //!
 //! docx-rs and the raw-XML scans both read the rewritten package. They count the
 //! same paragraphs and runs that way.
@@ -10,6 +10,7 @@ use std::io::{Cursor, Read};
 
 use zip::ZipArchive;
 
+use super::docx_hidden_text::{self, HiddenText};
 use super::docx_math::Equations;
 use super::{
     docx_contents_links, docx_page_setup, docx_run_characters, docx_sequence_fields,
@@ -17,10 +18,10 @@ use super::{
 };
 use crate::error::ConvertError;
 
-/// The package `data` with the characters of [`docx_run_characters`] as text, the shapes
+/// The package `data` with the numbers of [`docx_sequence_fields`] and without the text of
+/// [`docx_hidden_text`], with the characters of [`docx_run_characters`] as text, the shapes
 /// of [`docx_vml_pictures`], the contents entries of [`docx_contents_links`] without their
-/// link style, the numbers of [`docx_sequence_fields`], the page setup of
-/// [`docx_page_setup`] and a mark for each of its equations.
+/// link style, the page setup of [`docx_page_setup`] and a mark for each of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -31,36 +32,42 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         .filter_map(|index| Some(archive.by_index_raw(index).ok()?.name().ok()?.into_owned()))
         .filter(|name| holds_story_text(name))
         .collect();
-    let link_styles: Vec<String> = read_part(&mut archive, "word/styles.xml")
-        .map(|styles| docx_contents_links::link_style_ids(&styles))
-        .unwrap_or_default();
+    let styles: String = read_part(&mut archive, "word/styles.xml").unwrap_or_default();
+    let hidden_text = HiddenText::new(&styles);
+    let link_styles: Vec<String> = docx_contents_links::link_style_ids(&styles);
+    let numbering: &str = "word/numbering.xml";
+    if let Some(rewritten) =
+        read_part(&mut archive, numbering).and_then(|xml| docx_hidden_text::remove_labels(&xml))
+    {
+        parts.insert(numbering.to_string(), rewritten.into_bytes());
+    }
     for name in names {
         let Some(xml) = read_part(&mut archive, &name) else {
             continue;
         };
-        let mut rewritten: Option<String> = docx_run_characters::as_text(&xml);
-        let with_shapes: Option<String> =
-            docx_vml_pictures::with_shapes(rewritten.as_deref().unwrap_or(&xml));
-        rewritten = with_shapes.or(rewritten);
+        let is_document: bool = name == "word/document.xml";
+        let mut rewritten: Option<String> = None;
+        // Before the hidden text goes, because its fields count.
+        if is_document && docx_sequence_fields::may_have_fields(&xml) {
+            let headings = docx_sequence_fields::heading_levels(&styles);
+            rewritten = docx_sequence_fields::with_current_numbers(&xml, &headings);
+        }
+        // Before the rest, so that nothing is made of what is hidden.
+        rewritten = hidden_text
+            .remove_from(rewritten.as_deref().unwrap_or(&xml), is_document)
+            .or(rewritten);
+        rewritten =
+            docx_run_characters::as_text(rewritten.as_deref().unwrap_or(&xml)).or(rewritten);
+        rewritten =
+            docx_vml_pictures::with_shapes(rewritten.as_deref().unwrap_or(&xml)).or(rewritten);
         rewritten = docx_contents_links::without_link_styles(
             rewritten.as_deref().unwrap_or(&xml),
             &link_styles,
         )
         .or(rewritten);
-        if name == "word/document.xml" {
-            if docx_sequence_fields::may_have_fields(&xml) {
-                let headings = docx_sequence_fields::heading_levels(
-                    &read_part(&mut archive, "word/styles.xml").unwrap_or_default(),
-                );
-                let with_numbers: Option<String> = docx_sequence_fields::with_current_numbers(
-                    rewritten.as_deref().unwrap_or(&xml),
-                    &headings,
-                );
-                rewritten = with_numbers.or(rewritten);
-            }
-            let with_page_setup: Option<String> =
-                docx_page_setup::with_word_defaults(rewritten.as_deref().unwrap_or(&xml));
-            rewritten = with_page_setup.or(rewritten);
+        if is_document {
+            rewritten = docx_page_setup::with_word_defaults(rewritten.as_deref().unwrap_or(&xml))
+                .or(rewritten);
         }
         let marked: Option<String> = equations.mark_part(rewritten.as_deref().unwrap_or(&xml));
         if let Some(rewritten) = marked.or(rewritten) {
