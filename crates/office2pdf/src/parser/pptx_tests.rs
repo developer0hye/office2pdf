@@ -511,6 +511,9 @@ mod chart_tests;
 #[path = "pptx_image_tests.rs"]
 mod image_tests;
 
+#[path = "pptx_ole_tests.rs"]
+mod ole_tests;
+
 #[path = "pptx_shape_style_tests.rs"]
 mod shape_style_tests;
 

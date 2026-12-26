@@ -4,7 +4,7 @@ use zip::write::SimpleFileOptions as FileOptions;
 
 // ── Helpers ──────────────────────────────────────────────────────────
 
-const BG_IMAGE_RID: &str = "rId9";
+pub(super) const BG_IMAGE_RID: &str = "rId9";
 
 fn make_picture_fill_bg() -> String {
     format!(
@@ -33,7 +33,11 @@ fn make_master_xml(bg_xml: &str) -> String {
 /// Build a PPTX whose slide/layout/master can each carry a `<p:bg>` and where
 /// EVERY layer's rels expose the same BMP image relationship, so any layer's
 /// picture-fill background is resolvable.
-fn build_test_pptx_with_bg_layers(slide_xml: &str, layout_xml: &str, master_xml: &str) -> Vec<u8> {
+pub(super) fn build_test_pptx_with_bg_layers(
+    slide_xml: &str,
+    layout_xml: &str,
+    master_xml: &str,
+) -> Vec<u8> {
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
     let opts = FileOptions::default();
 

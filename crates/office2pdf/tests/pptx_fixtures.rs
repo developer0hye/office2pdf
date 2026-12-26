@@ -2091,3 +2091,39 @@ fn issue_2497_emf_table_picture_keeps_its_cells_as_text() {
     .concat();
     assert!(text.contains(&cells), "{text:?}");
 }
+
+// ---------------------------------------------------------------------------
+// issue-2500-ole-preview.pptx — embedded workbooks and their previews
+// ---------------------------------------------------------------------------
+
+const ISSUE_2500_FIXTURE: &str = "issue-2500-ole-preview.pptx";
+
+#[test]
+fn smoke_issue_2500_ole_preview() {
+    assert_produces_valid_pdf(ISSUE_2500_FIXTURE);
+}
+
+/// PowerPoint fills each object's `p:graphicFrame` with its preview picture:
+/// one in `mc:Fallback`, one stated directly whose own `a:xfrm` is stale, and
+/// one in a group drawn at twice its size (issue #2500).
+#[test]
+fn issue_2500_ole_previews_fill_their_graphic_frames() {
+    let pages = fixed_pages(ISSUE_2500_FIXTURE);
+    assert_eq!(pages.len(), 1);
+    let seats: Vec<[i64; 4]> = pages[0]
+        .elements
+        .iter()
+        .filter(|element| matches!(element.kind, FixedElementKind::Image(_)))
+        .map(|element| {
+            [element.x, element.y, element.width, element.height].map(|value| value.round() as i64)
+        })
+        .collect();
+    assert_eq!(
+        seats,
+        [
+            [60, 110, 280, 140],
+            [400, 110, 280, 140],
+            [100, 320, 280, 140],
+        ]
+    );
+}

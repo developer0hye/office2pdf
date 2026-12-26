@@ -47,7 +47,7 @@ fn push_emf_record(out: &mut Vec<u8>, record_type: u32, body: &[u8]) {
     out.extend_from_slice(body);
 }
 
-fn make_test_emf_polybezier_fill() -> Vec<u8> {
+pub(super) fn make_test_emf_polybezier_fill() -> Vec<u8> {
     let mut emf = Vec::new();
 
     push_emf_record(&mut emf, 1, &[]);
