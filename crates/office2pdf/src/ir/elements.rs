@@ -204,7 +204,9 @@ pub enum PositionedTabRelativeTo {
 pub enum HFInline {
     /// A text run with styling.
     Run(Run),
-    /// An inline image embedded in the header or footer part.
+    /// A picture without a box on its line: one whose anchor could not be placed, or one
+    /// without a stated size. Any other inline picture is a [`HFInline::Run`] with a
+    /// [`Run::inline_box`].
     Image(ImageData),
     /// Current page number field, carrying the run properties of the `w:r`
     /// that holds it so the number matches the surrounding literals.
@@ -1334,7 +1336,8 @@ pub struct FloatingTextBox {
 /// blocks into the body instead gives the box's content its own flow and loses
 /// the outline, so the box travels with the run it was anchored to (issues
 /// #1690, #1889). An inline cached diagram, and an inline picture that shares
-/// its paragraph with text, ride the line in the same box (issue #2227).
+/// its paragraph with text, ride the line in the same box (issue #2227), as does
+/// every inline picture of a stated size in a header or footer (issue #2164).
 ///
 /// A box that holds one [`Block::MathEquation`] and nothing else is the
 /// equation itself: it is set in the line without a box, so its size is not

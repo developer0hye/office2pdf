@@ -6484,7 +6484,7 @@ fn generate_run_at_with_metrics(
 /// baseline. A taller box keeps its bottom on the baseline inside a clipping
 /// box of that height, so the line keeps its stated height and only the part
 /// inside the line is painted, as in Word (issue #2228).
-fn write_inline_text_box(
+pub(super) fn write_inline_text_box(
     out: &mut String,
     inline_box: &InlineTextBox,
     inline_drawing_spacing_pt: f64,
