@@ -374,10 +374,14 @@ struct StreamingProbeContext<'a> {
 impl StreamingProbeContext<'_> {
     fn page_count(&mut self, document: &ir::Document) -> Result<u32, ConvertError> {
         let codegen_start: Instant = Instant::now();
-        let output = render::typst_gen::generate_typst_with_options_and_font_context(
+        // No page break depends on the page numbers, which only the finished
+        // plan tells. With the markup of the export, the layouts that Typst
+        // caches here serve the export too.
+        let output = render::typst_gen::generate_typst_for_output_part(
             document,
             self.options,
             self.font_context,
+            Some(render::typst_gen::OutputPart::default()),
         )?;
         self.codegen_duration += codegen_start.elapsed();
 
@@ -770,6 +774,13 @@ fn convert_bytes_streaming_xlsx(
     }
 
     let mut all_pdfs: Vec<Vec<u8>> = Vec::with_capacity(planned_chunks.len());
+    // Each chunk is laid out alone, so the page numbers of its headers and
+    // footers come from the plan. They count blank sheet pages, as in one
+    // layout: those are left out only afterwards.
+    let mut output_part = render::typst_gen::OutputPart {
+        pages_before: 0,
+        page_total: planned_chunks.iter().map(|chunk| chunk.page_count).sum(),
+    };
     let mut total_page_count: u32 = 0;
     let mut blank_chunk: Option<(Vec<u8>, u32)> = None;
     for planned_chunk in planned_chunks {
@@ -789,12 +800,14 @@ fn convert_bytes_streaming_xlsx(
         }
 
         let codegen_start: Instant = Instant::now();
-        let output = render::typst_gen::generate_typst_with_options_and_font_context(
+        let output = render::typst_gen::generate_typst_for_output_part(
             &planned_chunk.document,
             options,
             font_context.as_ref(),
+            Some(output_part),
         )?;
         codegen_duration_total += codegen_start.elapsed();
+        output_part.pages_before += planned_chunk.page_count;
 
         let compile_start: Instant = Instant::now();
         let compiled = render::pdf::compile_to_pdf_with_fonts_reported(
