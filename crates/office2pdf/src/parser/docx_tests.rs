@@ -1704,16 +1704,28 @@ fn issue_189_footer_preserves_inline_image_and_rtl_text() {
     assert_eq!(typst.images.len(), 1, "footer image asset");
     assert!(typst.source.contains("#image(\"img-0.png\""));
     assert!(typst.source.contains("#text(dir: rtl)["));
-    // Word prints the picture 748.6pt below the top edge of the page, on the two lines of
-    // text above the footer margin (issue #2164). The lines have a theme font that a test
-    // host may lack, so a little room is left for their height.
+    // Word gives the picture a line of its own and ends it 8.6pt above the baseline of the
+    // first of the two lines of text (issue #2164). The lines have a theme font that a test
+    // host may lack, and another one can be higher, so the place on the page is not compared.
     #[cfg(not(target_arch = "wasm32"))]
     {
         let pictures =
             crate::render::pdf::compiled_image_boxes(&typst.source, &typst.images, 0).unwrap();
-        let (left_pt, top_pt) = pictures[0].corners[0];
+        let (left_pt, _) = pictures[0].corners[0];
+        let (_, bottom_pt) = pictures[0].corners[2];
         assert!((left_pt - 279.5).abs() <= 0.5, "left edge {left_pt:.1}pt");
-        assert!((top_pt - 748.6).abs() <= 3.0, "top edge {top_pt:.1}pt");
+        let baseline_pt: f64 =
+            crate::render::pdf::compiled_text_runs_with_images(&typst.source, &typst.images, 0)
+                .unwrap()
+                .iter()
+                .find(|run| run.text.starts_with("Généré"))
+                .expect("the first line of the text")
+                .baseline_pt;
+        let distance_pt: f64 = baseline_pt - bottom_pt;
+        assert!(
+            (5.0..=14.0).contains(&distance_pt),
+            "the picture ends {distance_pt:.1}pt above the baseline"
+        );
     }
     assert!(typst.source.contains("Généré par m3llm.cafe"));
     assert!(typst.source.contains("صنع بواسطة m3llm.cafe"));
