@@ -11,11 +11,15 @@ use std::io::{Cursor, Read};
 use zip::ZipArchive;
 
 use super::docx_math::Equations;
-use super::{docx_page_setup, docx_run_characters, docx_sequence_fields, docx_vml_pictures};
+use super::{
+    docx_contents_links, docx_page_setup, docx_run_characters, docx_sequence_fields,
+    docx_vml_pictures,
+};
 use crate::error::ConvertError;
 
 /// The package `data` with the characters of [`docx_run_characters`] as text, the shapes
-/// of [`docx_vml_pictures`], the numbers of [`docx_sequence_fields`], the page setup of
+/// of [`docx_vml_pictures`], the contents entries of [`docx_contents_links`] without their
+/// link style, the numbers of [`docx_sequence_fields`], the page setup of
 /// [`docx_page_setup`] and a mark for each of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
@@ -27,6 +31,9 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         .filter_map(|index| Some(archive.by_index_raw(index).ok()?.name().ok()?.into_owned()))
         .filter(|name| holds_story_text(name))
         .collect();
+    let link_styles: Vec<String> = read_part(&mut archive, "word/styles.xml")
+        .map(|styles| docx_contents_links::link_style_ids(&styles))
+        .unwrap_or_default();
     for name in names {
         let Some(xml) = read_part(&mut archive, &name) else {
             continue;
@@ -35,6 +42,11 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         let with_shapes: Option<String> =
             docx_vml_pictures::with_shapes(rewritten.as_deref().unwrap_or(&xml));
         rewritten = with_shapes.or(rewritten);
+        rewritten = docx_contents_links::without_link_styles(
+            rewritten.as_deref().unwrap_or(&xml),
+            &link_styles,
+        )
+        .or(rewritten);
         if name == "word/document.xml" {
             if docx_sequence_fields::may_have_fields(&xml) {
                 let headings = docx_sequence_fields::heading_levels(
