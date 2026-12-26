@@ -1824,11 +1824,11 @@ fn test_document_requests_font_families_true_for_a_chart_only_document() {
     chart.value_axis_text_font_family = Some("Arial".to_string());
     let mut faces = Vec::new();
     assert!(visit_chart_fonts(&chart, &mut |family, _| {
-        faces.push(family.to_string());
+        faces.extend(family.map(str::to_string));
         true
     }));
     assert_eq!(faces, ["Cambria", "Arial"]);
-    assert!(!visit_chart_fonts(&chart, &mut |family, _| family != "Arial"));
+    assert!(!visit_chart_fonts(&chart, &mut |family, _| family != Some("Arial")));
 
     // A secondary axis' own face is a request like the primary's (#1374).
     chart.secondary_value_axis = Some(crate::ir::ChartSecondaryValueAxis {
@@ -1845,7 +1845,7 @@ fn test_document_requests_font_families_true_for_a_chart_only_document() {
     });
     let mut faces = Vec::new();
     assert!(visit_chart_fonts(&chart, &mut |family, _| {
-        faces.push(family.to_string());
+        faces.extend(family.map(str::to_string));
         true
     }));
     assert_eq!(faces, ["Cambria", "Arial", "Georgia"]);
