@@ -4281,6 +4281,21 @@ fn generate_cell_paragraph(
     let first_line_indent_pt: Option<f64> = style
         .indent_first_line
         .filter(|indent| indent.abs() > 0.0001 && !para.runs.is_empty());
+    // Word counts a cell paragraph's stops from the cell's text edge, as it counts a
+    // body paragraph's from the margin.
+    let tab_lines: Option<WordTabLines> = cell
+        .breaks_hangul_at_eojeol
+        .then(|| {
+            word_paragraph_tab_lines(
+                style,
+                indent,
+                first_line_indent_pt,
+                cell.available_measure_pt,
+            )
+        })
+        .flatten();
+    let squeezed_lines: Option<SqueezedLines> =
+        tab_lines.and_then(|lines| SqueezedLines::of(&para.runs, style, lines));
     let has_block_wrapper = cell_paragraph_needs_block_wrapper(style)
         || align_str.is_some()
         || line_height_settings.is_some()
@@ -4323,7 +4338,7 @@ fn generate_cell_paragraph(
         );
         out.push_str(")[\n");
         write_line_box_settings(out, style.line_box);
-        write_par_settings(out, style, metric_runs, true);
+        write_par_settings(out, style, metric_runs, squeezed_lines.is_some());
         if let Some(align_str) = align_str {
             let _ = writeln!(out, "  #set align({align_str})");
         }
@@ -4403,19 +4418,6 @@ fn generate_cell_paragraph(
                     let _ = write!(out, "#h({}pt)", format_f64(spacing));
                 }
             } else {
-                // Word counts a cell paragraph's stops from the cell's text
-                // edge, as it counts a body paragraph's from the margin.
-                let tab_lines: Option<WordTabLines> = cell
-                    .breaks_hangul_at_eojeol
-                    .then(|| {
-                        word_paragraph_tab_lines(
-                            style,
-                            indent,
-                            first_line_indent_pt,
-                            cell.available_measure_pt,
-                        )
-                    })
-                    .flatten();
                 let tab_stops: Option<Vec<TabStop>> =
                     with_hanging_indent_stop(style.tab_stops.as_deref(), tab_lines);
                 generate_cell_runs_with_tabs_context(
@@ -4425,6 +4427,7 @@ fn generate_cell_paragraph(
                     tab_stops.as_deref(),
                     paragraph_default_tab_width_pt(style, cell.default_tab_width_pt),
                     tab_lines,
+                    squeezed_lines.as_ref(),
                     eojeol_wrap,
                     InlineBoxLine {
                         line_spacing: None,

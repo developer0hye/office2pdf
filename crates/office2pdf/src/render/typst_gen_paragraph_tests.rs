@@ -895,25 +895,26 @@ fn test_word_2013_justified_east_asian_paragraph_keeps_the_optimized_breaker() {
     );
 }
 
-/// The switch is East Asian, not legacy-wide: the same legacy export takes up
-/// to 2.5pt of overrun on its Latin paragraph, so Latin keeps the breaker that
-/// already reproduces the corpus's compressed English lines (issue #1130).
+/// Word below compatibility mode 15 squeezes no space in Latin text either: of
+/// 3,732 justified lines in public documents with a PDF made by Word, 3,685 hold
+/// exactly the words that fit at their natural width (issue #2063).
 #[test]
-fn test_legacy_justified_latin_paragraph_keeps_the_optimized_breaker() {
-    let doc = justified_paragraph_document(
-        "Monthly active users crossed 21,300 in June, up 72% since January.",
+fn test_legacy_justified_latin_paragraph_breaks_at_natural_width() {
+    let text = "Monthly active users crossed 21,300 in June, up 72% since January.";
+    let legacy: String = generate_typst(&justified_paragraph_document(
+        text,
         WordCompatibilityMode::Legacy,
-    );
-    let result = generate_typst(&doc).unwrap().source;
+    ))
+    .unwrap()
+    .source;
     assert!(
-        !result.contains("linebreaks:"),
-        "legacy Latin justification compresses, so the breaker stays: {result}"
+        legacy.contains(r#"set par(linebreaks: "simple")"#),
+        "{legacy}"
     );
 }
 
-/// Word's legacy table-cell paragraph uses first-fit breaks, while the same
-/// Latin justification in a body paragraph retains the optimized breaker
-/// (issues #1130, #2020).
+/// Word's legacy table-cell paragraph uses first-fit breaks, as a body
+/// paragraph does (issues #1130, #2020, #2063).
 #[test]
 fn test_legacy_justified_latin_table_cell_uses_first_fit_breaker() {
     let paragraph: Paragraph = Paragraph {
@@ -952,7 +953,7 @@ fn test_legacy_justified_latin_table_cell_uses_first_fit_breaker() {
     );
 }
 
-/// The cell-specific first-fit rule belongs to Word's legacy layout engine.
+/// The first-fit rule belongs to Word's legacy layout engine in a cell too.
 #[test]
 fn test_word_2013_justified_latin_table_cell_keeps_the_optimized_breaker() {
     let paragraph: Paragraph = Paragraph {

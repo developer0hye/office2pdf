@@ -1152,6 +1152,7 @@ fn a_legacy_justified_table_paragraph_fills_the_cell_measure() {
         let last_run_width_pt: f64 = crate::render::pdf::glyph_advances_em_with_typst_fallback(
             &[last_run.family.as_str().into()],
             false,
+            false,
             &last_run.text,
         )
         .expect("the compiled face supplies its final run metrics")
@@ -1906,18 +1907,26 @@ fn a_docx_table_cell_breaks_only_an_overlong_latin_token() {
     const FAMILY: &str = "Office2pdf Missing Hand Fixture";
     const SIZE_PT: f64 = 66.0;
     let family_chain = [FAMILY.into()];
-    let welc_width =
-        crate::render::pdf::glyph_advances_em_with_typst_fallback(&family_chain, false, "WELC")
-            .expect("Typst's fallback face should measure")
-            .iter()
-            .sum::<f64>()
-            * SIZE_PT;
-    let welco_width =
-        crate::render::pdf::glyph_advances_em_with_typst_fallback(&family_chain, false, "WELCO")
-            .expect("Typst's fallback face should measure")
-            .iter()
-            .sum::<f64>()
-            * SIZE_PT;
+    let welc_width = crate::render::pdf::glyph_advances_em_with_typst_fallback(
+        &family_chain,
+        false,
+        false,
+        "WELC",
+    )
+    .expect("Typst's fallback face should measure")
+    .iter()
+    .sum::<f64>()
+        * SIZE_PT;
+    let welco_width = crate::render::pdf::glyph_advances_em_with_typst_fallback(
+        &family_chain,
+        false,
+        false,
+        "WELCO",
+    )
+    .expect("Typst's fallback face should measure")
+    .iter()
+    .sum::<f64>()
+        * SIZE_PT;
     let available_width = (welc_width + welco_width) / 2.0;
     let linked_style = |color| TextStyle {
         font_family: Some(FAMILY.to_string()),

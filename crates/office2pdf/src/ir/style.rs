@@ -19,10 +19,9 @@ pub enum DeclaredFontClass {
 /// paragraph at eleven measures (issue #1130): declaring mode 15 makes Word
 /// pull one more eojeol onto a justified line and compress its word spaces to
 /// fit, up to at least 3.5pt of overrun, while declaring an earlier mode — or
-/// none, which is how Word treats a pre-2013 document — makes legacy East
-/// Asian paragraphs and legacy table-cell paragraphs take only what fits at
-/// natural width and stretch the remainder. Legacy Latin body paragraphs can
-/// still overrun natural width slightly, so they retain the optimized breaker.
+/// none, which is how Word treats a pre-2013 document — makes every justified
+/// line take only what fits at natural width and stretch the remainder
+/// (issue #2063).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WordCompatibilityMode {
     /// `compatibilityMode` 15 or higher.
@@ -54,7 +53,7 @@ pub struct StyleSheet {
     pub default_text: Option<TextStyle>,
     /// The layout engine Word would use, from `word/settings.xml`. `None` for
     /// a format that has no such setting — a presentation or a workbook —
-    /// which leaves the modern justification in place for both.
+    /// which leaves their justified lines to Typst's optimized breaker.
     pub word_compatibility_mode: Option<WordCompatibilityMode>,
     /// The language body text is written in, from the source's own defaults.
     /// `None` when the source states none — always for a workbook, which has

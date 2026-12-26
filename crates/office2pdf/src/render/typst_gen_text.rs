@@ -12,6 +12,10 @@ use super::*;
 mod word_tabs;
 pub(super) use word_tabs::write_word_tabs_preamble;
 
+#[path = "typst_gen_word_justify.rs"]
+mod word_justify;
+pub(super) use word_justify::SqueezedLines;
+
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
@@ -433,6 +437,12 @@ pub(super) fn generate_paragraph(
         super::float_wrap::advance_past_floats(&mut ctx.body_floats, advance_pt);
     }
     let float_wrap: Option<String> = float_wrap.map(|(open, _)| open);
+    let tab_lines: Option<WordTabLines> =
+        word_paragraph_tab_lines(style, indent, first_line_indent, available_measure_pt);
+    // Lines beside a float are shorter than the others.
+    let squeezed_lines: Option<SqueezedLines> = tab_lines
+        .filter(|_| breaks_hangul_at_eojeol && float_wrap.is_none())
+        .and_then(|lines| SqueezedLines::of(runs, style, lines));
     let should_move_empty_top_border_to_before_spacing: bool = is_empty_paragraph
         && style.decoration_before_spacing.is_some()
         && style.background.is_some()
@@ -495,7 +505,7 @@ pub(super) fn generate_paragraph(
         }
         write_line_box_settings(out, style.line_box);
         if !is_empty_paragraph {
-            write_par_settings(out, style, line_metric_runs, false);
+            write_par_settings(out, style, line_metric_runs, squeezed_lines.is_some());
         }
         if let Some(ref settings) = line_height_settings {
             out.push_str(settings);
@@ -583,8 +593,6 @@ pub(super) fn generate_paragraph(
         line_box_em,
         available_measure_pt,
     );
-    let tab_lines: Option<WordTabLines> =
-        word_paragraph_tab_lines(style, indent, first_line_indent, available_measure_pt);
     let tab_stops: Option<Vec<TabStop>> =
         with_hanging_indent_stop(style.tab_stops.as_deref(), tab_lines);
     let exact_line_ascent_pt: Option<f64> = exact_line_ascent_pt(
@@ -600,21 +608,24 @@ pub(super) fn generate_paragraph(
                 word_mark_strut_after_tabs(runs, style, line_grid_pitch);
             let _ = write!(out, "#heading(level: {level})[");
             write_paragraph_before_spacing_overlay(out, style, true, false);
-            generate_runs_with_tabs_and_metrics_in_context(
-                out,
-                runs,
-                tab_stops.as_deref(),
-                paragraph_tab_width_pt,
-                TabPen::from_word_lines(tab_lines, mark_strut.as_deref()),
-                eojeol_wrap,
-                None,
-                InlineBoxLine {
-                    line_spacing: style.line_spacing,
-                    exact_ascent_pt: exact_line_ascent_pt,
-                    equation_line_spacing: style.line_spacing,
-                },
-                ctx,
-            )?;
+            match &squeezed_lines {
+                Some(lines) => lines.write(out, None),
+                None => generate_runs_with_tabs_and_metrics_in_context(
+                    out,
+                    runs,
+                    tab_stops.as_deref(),
+                    paragraph_tab_width_pt,
+                    TabPen::from_word_lines(tab_lines, mark_strut.as_deref()),
+                    eojeol_wrap,
+                    None,
+                    InlineBoxLine {
+                        line_spacing: style.line_spacing,
+                        exact_ascent_pt: exact_line_ascent_pt,
+                        equation_line_spacing: style.line_spacing,
+                    },
+                    ctx,
+                )?,
+            }
             write_terminal_word_paragraph_mark(out, runs, style, line_grid_pitch);
             out.push(']');
         }
@@ -629,6 +640,7 @@ pub(super) fn generate_paragraph(
                 style,
                 line_grid_pitch,
                 tab_lines,
+                squeezed_lines.as_ref(),
                 exact_line_ascent_pt,
                 ctx,
             )?;
@@ -3938,11 +3950,13 @@ fn write_paragraph_double_border_overlays(
     }
 }
 
+/// Write the settings of a paragraph's lines. `fills_lines` states that its justified
+/// lines take the words that fit, as [`SqueezedLines`] asks for.
 pub(super) fn write_par_settings(
     out: &mut String,
     style: &ParagraphStyle,
     runs: &[Run],
-    is_word_table_cell: bool,
+    fills_lines: bool,
 ) {
     if let Some(ref spacing) = style.line_spacing {
         match spacing {
@@ -3967,7 +3981,7 @@ pub(super) fn write_par_settings(
         write_justification_settings(
             out,
             runs,
-            justified_lines_use_first_fit_breaker(is_word_table_cell, runs),
+            fills_lines || justified_lines_use_first_fit_breaker(),
         );
     }
     if matches!(style.direction, Some(TextDirection::Rtl)) {
@@ -4031,32 +4045,29 @@ pub(super) fn write_east_asian_justification_limits(out: &mut String, runs: &[Ru
     );
 }
 
-/// Whether this justified paragraph uses Word's first-fit line breaker.
+/// Whether every justified paragraph uses Typst's first-fit line breaker.
 ///
 /// Typst's justified line breaker is Knuth-Plass, which prices a slightly
 /// squeezed line far below a very loose one and so takes that trade whenever
-/// the shrink allowance permits it. Word's does the same under its post-2013
-/// engine: at `compatibilityMode 15` a native export pulls one more eojeol onto
-/// the line and compresses twelve word spaces to 0.9746 of natural to seat it,
-/// which is our own 0.9746 to within 0.0001pt.
+/// the shrink allowance permits it. Word does squeeze from `compatibilityMode`
+/// 15: there a native export pulls one more eojeol onto the line and compresses
+/// twelve word spaces to 0.9746 of natural to seat it, which is our own 0.9746
+/// to within 0.0001pt. Where [`SqueezedLines`] knows which words Word seats,
+/// its paragraph uses the first-fit breaker too.
 ///
-/// Word's pre-2013 East Asian justification has no such phase. Swept over
-/// eleven measures either side of the fit boundary, a native legacy export
-/// seats the extra token only while it fits at natural width and refuses a
-/// 0.5pt overrun — even though the same package's Latin body paragraph, in the
-/// same export, takes up to 2.5pt of overrun. A justified legacy table-cell
-/// paragraph also follows first-fit: on issue #2020's Pullquote, it reproduces
-/// the native three-line word wrap where Knuth–Plass places one more word on
-/// line one. The body-Latin and table-cell cases therefore remain separate
-/// (issues #1130, #2020).
+/// Below mode 15 Word fills each line with the words that fit at their natural
+/// width, whatever the script: swept over eleven measures either side of the
+/// fit boundary, a native export of Korean text refuses a 0.5pt overrun (issue
+/// #1130), and 3,685 of 3,732 justified Latin and Cyrillic lines of public
+/// documents with a PDF made by Word end where this rule says (issue #2063).
 ///
 /// `linebreaks: "simple"` is Typst's first-fit breaker; a line only ever
-/// shrinks under it when a single unbreakable token
-/// overflows the measure, where Word overflows too. Typst already uses it for
-/// every unjustified paragraph, which is why left-aligned Korean text has
-/// always broken where Word breaks it.
-fn justified_lines_use_first_fit_breaker(is_word_table_cell: bool, runs: &[Run]) -> bool {
-    legacy_word_justification_is_active() && (is_word_table_cell || has_east_asian_text(runs))
+/// shrinks under it when a single unbreakable token overflows the measure,
+/// where Word overflows too. Typst already uses it for every unjustified
+/// paragraph, which is why left-aligned Korean text has always broken where
+/// Word breaks it.
+fn justified_lines_use_first_fit_breaker() -> bool {
+    legacy_word_justification_is_active()
 }
 
 pub(super) fn write_line_box_settings(out: &mut String, line_box: Option<LineBox>) {
@@ -4491,11 +4502,16 @@ fn generate_word_runs_with_tabs_in_context(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
     tab_lines: Option<WordTabLines>,
+    squeezed_lines: Option<&SqueezedLines>,
     exact_line_ascent_pt: Option<f64>,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     let metrics: Option<WordRunLineMetrics<'_>> =
         WordRunLineMetrics::for_mixed_runs(runs, style, line_grid_pitch);
+    if let Some(lines) = squeezed_lines {
+        lines.write(out, metrics.map(RunLineMetrics::Word));
+        return Ok(());
+    }
     let mark_strut: Option<String> = word_mark_strut_after_tabs(runs, style, line_grid_pitch);
     generate_runs_with_tabs_and_metrics_in_context(
         out,
@@ -4857,6 +4873,7 @@ pub(super) fn generate_cell_runs_with_tabs_context(
     tab_stops: Option<&[TabStop]>,
     default_tab_width_pt: f64,
     tab_lines: Option<WordTabLines>,
+    squeezed_lines: Option<&SqueezedLines>,
     eojeol_wrap: EojeolWrap,
     inline_box_line: InlineBoxLine,
     line_grid_pitch: Option<f64>,
@@ -4869,6 +4886,10 @@ pub(super) fn generate_cell_runs_with_tabs_context(
         line_grid_pitch,
         Some(row_east_asian),
     );
+    if let Some(lines) = squeezed_lines {
+        lines.write(out, metrics.map(RunLineMetrics::Word));
+        return Ok(());
+    }
     let mark_strut: Option<String> = word_mark_strut_after_tabs(runs, style, line_grid_pitch);
     generate_runs_with_tabs_and_metrics_in_context(
         out,
@@ -5663,6 +5684,7 @@ fn glyph_advances_with_typst_fallback_pt(run: &Run) -> Option<Vec<(char, f64)>> 
     let advances_em: Vec<f64> = crate::render::pdf::glyph_advances_em_with_typst_fallback(
         &family_chain,
         is_bold,
+        run.style.italic == Some(true),
         &run.text,
     )?;
     Some(
@@ -7637,11 +7659,10 @@ thread_local! {
     /// unscaled sheet or inside a drawing that is scaled as a whole.
     static SHEET_ADVANCE_GRID_SCALE: std::cell::Cell<Option<f64>> =
         const { std::cell::Cell::new(None) };
-    /// Whether the document being generated is laid out by Word's pre-2013
-    /// engine, whose East Asian justification never compresses a line to fit
-    /// one more token. See [`with_legacy_word_justification`].
-    static LEGACY_WORD_JUSTIFICATION: std::cell::Cell<bool> =
-        const { std::cell::Cell::new(false) };
+    /// How the document being generated breaks its justified lines. See
+    /// [`with_word_justification`].
+    static WORD_JUSTIFICATION: std::cell::Cell<WordJustification> =
+        const { std::cell::Cell::new(WordJustification::Unknown) };
     /// How many of the document's first pages are fixed pages, each printing
     /// exactly one PDF page. See [`with_linkable_pages`].
     static LINKABLE_PAGE_COUNT: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
@@ -7682,18 +7703,48 @@ pub(super) fn link_destination(target: &LinkTarget) -> Option<String> {
     }
 }
 
-/// Run `operation` with Word's pre-2013 justification in the requested state,
-/// restoring the enclosing state even when generation panics.
+/// How Word breaks the justified lines of a document.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum WordJustification {
+    /// The words that fit at their natural width: compatibility modes below 15. See
+    /// [`justified_lines_use_first_fit_breaker`].
+    Legacy,
+    /// One more word where the spaces can be squeezed for it: mode 15. See
+    /// [`SqueezedLines`].
+    Squeezing,
+    /// Not a Word document, or one of mode 15 that is hyphenated automatically.
+    // TODO(automatic hyphenation): measure how Word chooses between a squeezed word
+    // and a hyphenated one.
+    Unknown,
+}
+
+impl WordJustification {
+    pub(super) fn of(styles: &crate::ir::StyleSheet) -> Self {
+        use crate::ir::WordCompatibilityMode;
+
+        match styles.word_compatibility_mode {
+            Some(WordCompatibilityMode::Legacy) => Self::Legacy,
+            Some(WordCompatibilityMode::Word2013OrLater) if !styles.hyphenates_automatically => {
+                Self::Squeezing
+            }
+            _ => Self::Unknown,
+        }
+    }
+}
+
+/// Run `operation` with the document's justification, restoring the enclosing
+/// state even when generation panics.
 ///
 /// This is a *document*-wide switch because `compatibilityMode` is declared
-/// once for the package, in `word/settings.xml`. Which paragraphs it then
-/// governs is a per-paragraph question, answered where the setting is emitted;
-/// see [`write_par_settings`].
-pub(super) fn with_legacy_word_justification<T>(active: bool, operation: impl FnOnce() -> T) -> T {
-    LEGACY_WORD_JUSTIFICATION.with(|legacy| {
-        let previous: bool = legacy.replace(active);
+/// once for the package, in `word/settings.xml`.
+pub(super) fn with_word_justification<T>(
+    justification: WordJustification,
+    operation: impl FnOnce() -> T,
+) -> T {
+    WORD_JUSTIFICATION.with(|current| {
+        let previous: WordJustification = current.replace(justification);
         let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(operation));
-        legacy.set(previous);
+        current.set(previous);
         match result {
             Ok(value) => value,
             Err(panic) => std::panic::resume_unwind(panic),
@@ -7702,7 +7753,7 @@ pub(super) fn with_legacy_word_justification<T>(active: bool, operation: impl Fn
 }
 
 fn legacy_word_justification_is_active() -> bool {
-    LEGACY_WORD_JUSTIFICATION.with(std::cell::Cell::get)
+    WORD_JUSTIFICATION.with(std::cell::Cell::get) == WordJustification::Legacy
 }
 
 /// Run `operation` with Excel's whole-point advance grid at `print_scale`,

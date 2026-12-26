@@ -1900,9 +1900,10 @@ fn write_list_paragraph_runs(
 /// The lines break where an unjustified item's do, first-fit at natural
 /// width. On docxide-pdf's scraped `k4_regulations_synthesis_document` that
 /// keeps Word's break on every numbered line, where Typst's optimized breaker
-/// rewrapped 25 of page 1's 48 lines away from Word's.
-/// TODO(#2063): body paragraphs keep the optimized breaker; settle one rule
-/// for both with a native probe.
+/// rewrapped 25 of page 1's 48 lines away from Word's. Body paragraphs below
+/// compatibility mode 15 break the same way.
+// TODO(#2957): from mode 15 Word squeezes the spaces of a line for one more word
+// in list items too. See `SqueezedLines`.
 fn write_list_paragraph_justification_open(out: &mut String, para: &Paragraph) -> bool {
     if para.style.alignment != Some(Alignment::Justify) {
         return false;

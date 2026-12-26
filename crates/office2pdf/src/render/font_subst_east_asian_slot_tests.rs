@@ -118,6 +118,7 @@ fn metrics_follow_the_font_that_draws_the_script() {
             crate::render::pdf::glyph_advances_em_with_typst_fallback(
                 &family_chain_for_text(LATIN_SLOT, Some(EAST_ASIAN_SLOT), text),
                 false,
+                false,
                 text,
             )
         };

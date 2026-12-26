@@ -352,6 +352,16 @@ whose only stop is a decimal one needs no tab character, though lines reached by
 wrapping do not move to the stop yet.
 Headers, footers and justified lines do not follow all of these rules yet
 (#2330, #2408, #2467, #2457).
+
+Justified DOCX lines below compatibility mode 15, or without a mode, hold the
+words that fit at their natural width. From mode 15, a line of a body or table
+cell paragraph also keeps one more word when its spaces can be squeezed for it,
+by at most a quarter of their width. Justified list items hold only the words
+that fit (#2957). Documents that are hyphenated automatically, paragraphs beside
+a float and paragraphs whose character widths are not known in advance, such as
+those with footnotes, tabs, kerning, letter spacing or East Asian text, do not
+follow the mode 15 rule yet: the typesetter chooses their breaks.
+
 Single spaces that open a line or stand beside a tab or between two runs are
 printed, in the body, headers and footers, and a line of nothing but a space
 takes a line. Two or more spaces that end a centred or right-aligned line still
