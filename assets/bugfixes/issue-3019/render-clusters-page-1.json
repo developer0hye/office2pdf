@@ -1,0 +1,135 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 246.2976,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 43.68,
+        "x": 292.32,
+        "y": 221.28
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-3b4fa04956e4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 214.272,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 34.56,
+        "x": 246.24,
+        "y": 179.52
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-9da6a121e9f7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 214.272,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 34.56,
+        "x": 54.24,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-cfa0a5c92b5c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 214.0416,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 34.56,
+        "x": 126.24,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-f550efb6e06c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 281.28,
+        "y": 179.52
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-3232735a98e8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 161.28,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-d8c1821e3729",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 89.76,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#2781",
+        "kind": "issue",
+        "note": "The text of the shape states insets of 0. Excel starts it on the shape's edge, we start it 4pt further in (#2781). The same before and after."
+      },
+      "id": "p1-4e29d7d2578e",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 7,
+    "duplicate": 0,
+    "total": 7,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
