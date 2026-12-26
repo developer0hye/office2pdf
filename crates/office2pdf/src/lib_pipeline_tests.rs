@@ -635,6 +635,106 @@ fn test_convert_bytes_with_pdf_ua_option() {
     );
 }
 
+/// The title in the PDF's own metadata, as a reader shows it.
+fn pdf_title(pdf: &[u8]) -> Option<String> {
+    let text = String::from_utf8_lossy(pdf);
+    let title = text
+        .split_once("<dc:title>")?
+        .1
+        .split_once("</dc:title>")?
+        .0;
+    Some(
+        title
+            .split_once("</rdf:li>")?
+            .0
+            .rsplit_once('>')?
+            .1
+            .to_string(),
+    )
+}
+
+/// PDF/UA-1 requires a title, which many documents do not state (issue #2507).
+#[test]
+fn a_document_without_a_title_gets_the_fallback_title() {
+    let options = ConvertOptions {
+        pdf_ua: true,
+        fallback_title: Some("Harbour rules".to_string()),
+        ..Default::default()
+    };
+    for (stated, expected) in [
+        ("", "Harbour rules"),
+        ("  ", "Harbour rules"),
+        ("Tide table", "Tide table"),
+    ] {
+        let data = build_docx_with_title(stated);
+        let result = convert_bytes(&data, Format::Docx, &options).unwrap();
+        assert_eq!(
+            pdf_title(&result.pdf).as_deref(),
+            Some(expected),
+            "{stated:?}"
+        );
+    }
+}
+
+/// `convert_bytes` knows no file name, so its error names the option to set.
+#[test]
+fn pdf_ua_without_any_title_names_the_option_to_set() {
+    let data = build_docx_with_title("");
+    for fallback_title in [None, Some("  ".to_string())] {
+        let options = ConvertOptions {
+            pdf_ua: true,
+            fallback_title,
+            ..Default::default()
+        };
+        let error = convert_bytes(&data, Format::Docx, &options).unwrap_err();
+        assert!(error.to_string().contains("fallback_title"), "{error}");
+    }
+}
+
+/// The file name becomes the title only for PDF/UA.
+#[test]
+fn a_file_without_a_title_is_named_after_the_file_only_for_pdf_ua() {
+    let path = std::env::temp_dir().join(format!(
+        "office2pdf-issue-2507-harbour-{}.docx",
+        std::process::id()
+    ));
+    std::fs::write(&path, build_docx_with_title("")).unwrap();
+    let title_of = |pdf_ua: bool, fallback_title: Option<&str>| {
+        let options = ConvertOptions {
+            pdf_ua,
+            fallback_title: fallback_title.map(str::to_string),
+            ..Default::default()
+        };
+        pdf_title(&convert_with_options(&path, &options).unwrap().pdf)
+    };
+    let titles = [
+        title_of(true, None),
+        title_of(true, Some("Harbour rules")),
+        title_of(false, None),
+    ];
+    std::fs::remove_file(&path).unwrap();
+    let stem = path.file_stem().unwrap().to_string_lossy().into_owned();
+    assert_eq!(
+        titles,
+        [Some(stem), Some("Harbour rules".to_string()), None]
+    );
+}
+
+#[cfg(feature = "pdf-ops")]
+#[test]
+fn a_streamed_workbook_without_a_title_gets_the_fallback_title() {
+    let mut data = std::io::Cursor::new(Vec::new());
+    umya_spreadsheet::writer::xlsx::write_writer(&umya_spreadsheet::new_file(), &mut data).unwrap();
+    let options = ConvertOptions {
+        pdf_ua: true,
+        streaming: true,
+        fallback_title: Some("Harbour rules".to_string()),
+        ..Default::default()
+    };
+    let result = convert_bytes(data.get_ref(), Format::Xlsx, &options).unwrap();
+    assert_eq!(pdf_title(&result.pdf).as_deref(), Some("Harbour rules"));
+}
+
 #[test]
 fn test_convert_bytes_with_pdf_a_and_pdf_ua_together() {
     // typst 0.14 took a single PDF substandard, so asking for both failed with

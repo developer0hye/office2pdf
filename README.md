@@ -272,6 +272,7 @@ Native Rust callers can use the same per-conversion path through
 | `--map-paper` | With `--default-paper letter`, print XLSX sheets that declare A4 on Letter, shrunk unless fitted to pages or declaring `usePrinterDefaults="0"`, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes" does; `--paper` and `--landscape` turn it off |
 | `--landscape` | Force landscape orientation |
 | `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
+| `--pdf-ua` | Produce tagged PDF/UA-1 output for accessibility. PDF/UA requires a title: a document that states none gets its file name without the extension (in the library, `ConvertOptions::fallback_title`) |
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |
 | `--xlsx-ui-script <SCRIPT>` | UI script of the Excel to reproduce: `hangul` (default) or `latin`; picks the theme face for theme (scheme) fonts |
 | `--max-page-columns <N>` | Most pages one XLSX sheet prints across (default 12); columns past them are clipped, with a warning. `0` prints every column, so a cell far to the right can add thousands of pages |

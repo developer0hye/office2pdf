@@ -182,7 +182,14 @@ pub(super) fn convert_with_options(
         .ok_or_else(|| ConvertError::UnsupportedFormat(ext.to_string()))?;
 
     let data = std::fs::read(path)?;
-    convert_bytes(&data, format, options)
+    // Only PDF/UA needs a title, so only it takes one from the file name.
+    let file_title = path.file_stem().filter(|_| options.pdf_ua);
+    convert_document(
+        &data,
+        format,
+        options,
+        file_title.map(|stem| stem.to_string_lossy()).as_deref(),
+    )
 }
 
 pub(super) fn convert_bytes(
@@ -190,13 +197,51 @@ pub(super) fn convert_bytes(
     format: Format,
     options: &ConvertOptions,
 ) -> Result<ConvertResult, ConvertError> {
+    convert_document(data, format, options, None)
+}
+
+/// Title a document that states none, and report a missing title before the layout,
+/// after which PDF/UA-1 would refuse the export (issue #2507).
+fn settle_title(
+    metadata: &mut ir::Metadata,
+    options: &ConvertOptions,
+    file_title: Option<&str>,
+) -> Result<(), ConvertError> {
+    let is_title = |title: &&str| !title.trim().is_empty();
+    if metadata.title.as_deref().filter(is_title).is_some() {
+        return Ok(());
+    }
+    let fallback: Option<&str> = [options.fallback_title.as_deref(), file_title]
+        .into_iter()
+        .flatten()
+        .find(is_title);
+    if let Some(title) = fallback {
+        metadata.title = Some(title.to_string());
+        return Ok(());
+    }
+    if options.pdf_ua {
+        return Err(ConvertError::Render(
+            "PDF/UA-1 requires a document title, and this document states none; \
+             set ConvertOptions::fallback_title"
+                .to_string(),
+        ));
+    }
+    Ok(())
+}
+
+fn convert_document(
+    data: &[u8],
+    format: Format,
+    options: &ConvertOptions,
+    file_title: Option<&str>,
+) -> Result<ConvertResult, ConvertError> {
     if is_ole2(data) {
         return Err(ConvertError::UnsupportedEncryption);
     }
 
     #[cfg(feature = "pdf-ops")]
     if options.streaming && format == Format::Xlsx {
-        return convert_bytes_streaming_xlsx(data, options);
+        return convert_bytes_streaming_xlsx(data, options, file_title);
     }
 
     let total_start: Instant = Instant::now();
@@ -223,7 +268,7 @@ pub(super) fn convert_bytes(
     let parse_start: Instant = Instant::now();
     let parse_result =
         std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| parser.parse(data, options)));
-    let (doc, mut warnings) = match parse_result {
+    let (mut doc, mut warnings) = match parse_result {
         Ok(result) => result?,
         Err(panic_info) => {
             return Err(ConvertError::Parse(format!(
@@ -233,6 +278,7 @@ pub(super) fn convert_bytes(
         }
     };
     let parse_duration = parse_start.elapsed();
+    settle_title(&mut doc.metadata, options, file_title)?;
     extend_document_fonts(&mut additional_fonts, &doc);
 
     #[cfg(target_arch = "wasm32")]
@@ -672,6 +718,7 @@ fn plan_streaming_sheet_chunks(
 fn convert_bytes_streaming_xlsx(
     data: &[u8],
     options: &ConvertOptions,
+    file_title: Option<&str>,
 ) -> Result<ConvertResult, ConvertError> {
     let total_start: Instant = Instant::now();
     let input_size_bytes = data.len() as u64;
@@ -686,7 +733,7 @@ fn convert_bytes_streaming_xlsx(
     let parse_result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         xlsx_parser.parse(data, options)
     }));
-    let (document, mut warnings) = match parse_result {
+    let (mut document, mut warnings) = match parse_result {
         Ok(result) => result?,
         Err(panic_info) => {
             return Err(ConvertError::Parse(format!(
@@ -696,6 +743,7 @@ fn convert_bytes_streaming_xlsx(
         }
     };
     let parse_duration = parse_start.elapsed();
+    settle_title(&mut document.metadata, options, file_title)?;
     extend_document_fonts(&mut additional_fonts, &document);
 
     let needs_in_memory_font_context = !additional_fonts.is_empty()
