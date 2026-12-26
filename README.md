@@ -345,6 +345,11 @@ A stop between the right indent and the margin holds. From compatibility mode
 and a tab whose next word does not fit starts the next line with that word.
 Below mode 15, text at a stop on or past the line's end runs on without a
 limit. A last line that holds only tabs is as tall as the paragraph mark.
+A decimal stop holds the first decimal sign of the text, or the end of a number
+before it. The sign is a point, or a comma that separates no group of three
+digits; the setting of the computer is not known. In a table cell, a paragraph
+whose only stop is a decimal one needs no tab character, though lines reached by
+wrapping do not move to the stop yet.
 Headers, footers and justified lines do not follow all of these rules yet
 (#2330, #2408, #2467, #2457).
 A negative left or right indent widens a body paragraph's lines into the

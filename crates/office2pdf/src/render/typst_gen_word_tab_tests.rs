@@ -208,9 +208,25 @@ fn a_document_grid_widens_the_default_stops() {
     assert!((value.left_pt - MARGIN_PT - 40.0).abs() < 0.05, "{value:?}");
 }
 
+/// The part of the text that ends at the stop, as in exports of Word 16.118.1 and
+/// PowerPoint for Mac, except for the two numbers with a decimal comma.
 #[test]
-fn a_decimal_stop_takes_the_separator_of_the_number() {
-    for (number, whole) in [("1,234.56", "1,234"), ("1.234,56", "1.234")] {
+fn a_decimal_stop_takes_the_first_decimal_sign_or_the_end_of_the_number() {
+    for (number, whole) in [
+        ("1,234.56", "1,234"),
+        ("12.345", "12"),
+        ("0.125", "0"),
+        ("1,234", "1,234"),
+        ("1,234.567", "1,234"),
+        ("1.234.567", "1"),
+        ("(12.345)", "(12"),
+        ("12%", "12"),
+        ("12.345 kg", "12"),
+        ("5 of 12.5", "5"),
+        ("total", "total"),
+        ("1.234,56", "1.234"),
+        ("12,5", "12"),
+    ] {
         let whole: Placed = Probe::new(whole, &[]).find(whole);
         let probe = Probe::new(
             &format!("Total\t{number}"),

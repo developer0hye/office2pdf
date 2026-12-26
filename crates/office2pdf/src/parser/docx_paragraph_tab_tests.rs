@@ -284,6 +284,37 @@ fn cell_paragraph_tab_stops_count_from_the_cells_text_edge() {
     }
 }
 
+/// Word 16.118.1 lines numbers in a cell up at its decimal stop without a tab
+/// character, and leaves those of a body paragraph at the margin (issue #2949).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn numbers_of_a_table_cell_line_up_at_a_decimal_stop_without_a_tab() {
+    const STOP: &str = r#"<w:tabs><w:tab w:val="decimal" w:pos="2000"/></w:tabs>"#;
+    let number = |text: &str| paragraph(STOP, &run(28, &format!("<w:t>{text}</w:t>")));
+    let cell = format!(
+        r#"<w:tbl><w:tblPr><w:tblW w:w="9026" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="9026"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="9026" w:type="dxa"/></w:tcPr>{}{}{}{}</w:tc></w:tr></w:tbl>"#,
+        number("12"),
+        number("12.345"),
+        number("12%"),
+        paragraph("", &run(28, "<w:t>Edge</w:t>")),
+    );
+    let runs = placed(&tab_docx(&[cell, number("7.25")]));
+    let edge: f64 = find(&runs, "Edge").0.left_pt;
+    let (whole, width) = find(&runs, "12");
+    assert_close(
+        whole.left_pt + width,
+        edge + 100.0,
+        "a whole number ends at the stop",
+    );
+    assert_close(
+        find(&runs, "12.345").0.left_pt,
+        whole.left_pt,
+        "a decimal number",
+    );
+    assert_close(find(&runs, "12%").0.left_pt, whole.left_pt, "a percentage");
+    assert_close(find(&runs, "7.25").0.left_pt, MARGIN_PT, "a body paragraph");
+}
+
 /// `probe` is a paragraph whose tabs run past the line; `lines` lists the
 /// sizes of the tabs Word leaves on each line above the text's own line.
 /// The text's line, and every line after it, must sit where a stack of
