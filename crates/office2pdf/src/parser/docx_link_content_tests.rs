@@ -135,10 +135,8 @@ fn pictures_in_and_after_links_keep_their_own_crop() {
             .paragraphs
             .iter()
             .flat_map(|paragraph| &paragraph.elements)
-            .filter_map(|element| match element {
-                HFInline::Image(picture) => Some(picture.crop.map(|crop| crop.left)),
-                _ => None,
-            })
+            .filter_map(story_picture)
+            .map(|picture| picture.crop.map(|crop| crop.left))
             .collect();
         assert_eq!(crops, [Some(0.125), Some(0.25)]);
     }

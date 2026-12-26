@@ -1,11 +1,25 @@
 use super::contexts::DocxConversionContext;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
-    HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, StyleMap,
-    VmlTextBoxInfo, WrapContext, convert_labelled_paragraph_blocks, convert_table,
-    convert_table_in_text_box, withheld_paragraph_block,
+    HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets, StyleMap,
+    TextBoxVerticalAlign, VmlTextBoxInfo, WrapContext, convert_labelled_paragraph_blocks,
+    convert_table, convert_table_in_text_box, withheld_paragraph_block,
 };
 use crate::parser::units::emu_to_pt;
+
+/// The box an inline picture of this size takes on its line. Its bottom edge
+/// stands on the baseline.
+pub(super) fn inline_picture_box(image: ImageData, width: f64, height: f64) -> InlineTextBox {
+    InlineTextBox {
+        content: vec![Block::Image(image)],
+        width,
+        height,
+        padding: Insets::default(),
+        vertical_align: TextBoxVerticalAlign::Top,
+        stroke: None,
+        fill: None,
+    }
+}
 
 pub(super) fn extract_drawing_image(
     drawing: &docx_rs::Drawing,

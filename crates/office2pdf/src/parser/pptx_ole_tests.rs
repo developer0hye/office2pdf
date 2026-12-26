@@ -171,26 +171,26 @@ fn the_frames_own_rotation_and_mirrors_turn_the_preview() {
     }
 }
 
-/// Each frame starts afresh: neither the transform nor the hidden state of the
-/// object before it carries over, and an ordinary picture after them still
-/// takes its own transform.
+/// Each frame starts afresh: the transform of the object before it does not carry
+/// over, and an ordinary picture after them still takes its own.
 #[test]
 fn an_ordinary_picture_after_an_ole_frame_keeps_its_own_transform() {
-    let hidden = ole_frame(
+    let turned = ole_frame(
         Wrapper::Direct,
         r#" rot="1800000""#,
-        r#" hidden="1""#,
+        "",
         &preview("rId3", "", SAME_XFRM),
     );
-    let shown = ole_frame(Wrapper::Direct, "", "", &preview("rId3", "", SAME_XFRM));
+    let upright = ole_frame(Wrapper::Direct, "", "", &preview("rId3", "", SAME_XFRM));
     let picture = preview("rId3", "", STALE_XFRM);
-    let (elements, _) = parse_bitmap_slide(format!("{hidden}{shown}{picture}"));
+    let (elements, _) = parse_bitmap_slide(format!("{turned}{upright}{picture}"));
 
-    assert_eq!(elements.len(), 2);
-    assert_seat(&elements[0], FRAME, "object");
-    assert_eq!(get_image(&elements[0]).rotation_deg.unwrap_or(0.0), 0.0);
-    assert_seat(&elements[1], (400.0, 300.0, 50.0, 150.0), "picture");
-    let picture = get_image(&elements[1]);
+    assert_eq!(elements.len(), 3);
+    assert_eq!(get_image(&elements[0]).rotation_deg, Some(30.0));
+    assert_seat(&elements[1], FRAME, "object");
+    assert_eq!(get_image(&elements[1]).rotation_deg.unwrap_or(0.0), 0.0);
+    assert_seat(&elements[2], (400.0, 300.0, 50.0, 150.0), "picture");
+    let picture = get_image(&elements[2]);
     assert_eq!(picture.rotation_deg, Some(90.0));
     assert!(picture.flip_h && picture.flip_v);
 }

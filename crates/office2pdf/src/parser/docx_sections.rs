@@ -16,7 +16,7 @@ use super::contexts::{
     WrapContext, doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
-use super::media::extract_drawing_image;
+use super::media::{extract_drawing_image, inline_picture_box};
 use super::tables::convert_table;
 use super::text::ThemeFonts;
 use super::{
@@ -1575,6 +1575,21 @@ fn apply_doc_default_text_style(
     }
 }
 
+/// An inline picture stands in its line like a letter, in a run that has the style
+/// the line's spacing is measured in (issue #2164).
+fn hf_inline_picture(image: ImageData, run_style: &TextStyle) -> HFInline {
+    let (Some(width), Some(height)) = (image.width, image.height) else {
+        return HFInline::Image(image);
+    };
+    HFInline::Run(Run {
+        text: String::new(),
+        style: run_style.clone(),
+        href: None,
+        footnote: None,
+        inline_box: Some(Box::new(inline_picture_box(image, width, height))),
+    })
+}
+
 /// Convert a docx-rs Paragraph into a HeaderFooterParagraph.
 /// Detects PAGE/NUMPAGES field codes within runs and emits page counter inlines.
 /// The pictures it anchors against the page or its margins are drawn in the
@@ -1665,7 +1680,9 @@ fn convert_hf_paragraph(
                             continue;
                         };
                         match block {
-                            Block::Image(image) => elements.push(HFInline::Image(image)),
+                            Block::Image(image) => {
+                                elements.push(hf_inline_picture(image, &run_style));
+                            }
                             Block::FloatingImage(image) => {
                                 match metadata.anchor.as_ref().and_then(|anchor| {
                                     Some((hf_picture_frame(&image.image, anchor)?, anchor))
@@ -2195,11 +2212,11 @@ fn hf_drawing_is_inline(drawing: &docx_rs::Drawing) -> bool {
     position_type == docx_rs::DrawingPositionType::Inline
 }
 
-/// Whether a converted story paragraph carries any text at all, so an empty
+/// Whether a converted story paragraph carries any text or inline picture, so an empty
 /// `w:txbxContent` line does not place a blank frame on the page.
 fn hf_paragraph_carries_text(paragraph: &HeaderFooterParagraph) -> bool {
     paragraph.elements.iter().any(|element| match element {
-        crate::ir::HFInline::Run(run) => !run.text.trim().is_empty(),
+        crate::ir::HFInline::Run(run) => run.inline_box.is_some() || !run.text.trim().is_empty(),
         _ => true,
     })
 }

@@ -43,7 +43,7 @@ use self::lists::{
 };
 use self::media::{
     DrawingTextBoxPlacement, extract_drawing_image, extract_drawing_text_box_blocks,
-    extract_shape_image, extract_vml_shape_text_box,
+    extract_shape_image, extract_vml_shape_text_box, inline_picture_box,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -1720,15 +1720,9 @@ fn extract_run_children_media(
                 {
                     Some(Block::Image(image)) if pictures_ride_runs => {
                         match (image.width, image.height) {
-                            (Some(width), Some(height)) => inline_pictures.push(InlineTextBox {
-                                content: vec![Block::Image(image)],
-                                width,
-                                height,
-                                padding: Insets::default(),
-                                vertical_align: TextBoxVerticalAlign::Top,
-                                stroke: None,
-                                fill: None,
-                            }),
+                            (Some(width), Some(height)) => {
+                                inline_pictures.push(inline_picture_box(image, width, height));
+                            }
                             _ => inline_images.push(Block::Image(image)),
                         }
                     }

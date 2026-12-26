@@ -1,3 +1,4 @@
+use super::hidden_objects::Layer;
 use super::package::{
     load_chart_data, load_slide_images, load_smartart_data, parse_rels_xml, rels_path_for,
     resolve_layout_master_paths, resolve_relative_path, scan_chart_refs,
@@ -21,6 +22,12 @@ struct SlideInheritanceChain {
     master_text_styles: PptxMasterTextStyles,
 }
 
+/// What PowerPoint prints of a slide, layout or master part.
+fn printed_xml(xml: &str, layer: Layer) -> Result<String, ConvertError> {
+    let selected = super::compatibility::select_alternate_content(xml)?;
+    Ok(super::hidden_objects::without_hidden_objects(&selected, layer).into_owned())
+}
+
 /// Build the full inheritance chain by reading master/layout/slide XML and
 /// resolving each layer's effective color map from a single master base.
 fn resolve_inheritance_chain<R: Read + std::io::Seek>(
@@ -29,7 +36,7 @@ fn resolve_inheritance_chain<R: Read + std::io::Seek>(
     archive: &mut ZipArchive<R>,
 ) -> Result<SlideInheritanceChain, ConvertError> {
     let slide_xml: String = read_zip_entry(archive, slide_path)?;
-    let slide_xml = super::compatibility::select_alternate_content(&slide_xml)?.into_owned();
+    let slide_xml = printed_xml(&slide_xml, Layer::Slide)?;
     let (layout_path, master_path) = resolve_layout_master_paths(slide_path, archive);
 
     let master_xml: Option<String> = master_path
@@ -40,10 +47,10 @@ fn resolve_inheritance_chain<R: Read + std::io::Seek>(
         .and_then(|path| read_zip_entry(archive, path).ok());
 
     let master_xml = master_xml
-        .map(|xml| super::compatibility::select_alternate_content(&xml).map(|xml| xml.into_owned()))
+        .map(|xml| printed_xml(&xml, Layer::Template))
         .transpose()?;
     let layout_xml = layout_xml
-        .map(|xml| super::compatibility::select_alternate_content(&xml).map(|xml| xml.into_owned()))
+        .map(|xml| printed_xml(&xml, Layer::Template))
         .transpose()?;
 
     let master_color_map: ColorMapData = master_xml
@@ -846,11 +853,6 @@ impl PictureState {
     }
 }
 
-/// Whether a `p:cNvPr` marks its object as not shown.
-fn is_hidden(non_visual_properties: &BytesStart<'_>) -> bool {
-    get_attr_str(non_visual_properties, b"hidden").is_some_and(|v| v == "1" || v == "true")
-}
-
 /// Accumulated state for a `<p:graphicFrame>` element.
 #[derive(Default)]
 struct GraphicFrameState {
@@ -863,8 +865,6 @@ struct GraphicFrameState {
     rotation_deg: Option<f64>,
     flip_h: bool,
     flip_v: bool,
-    /// `p:cNvPr/@hidden` of the frame itself.
-    hidden: bool,
     /// True while the frame holds a `p:oleObj` whose preview `p:pic` has not
     /// been seen.
     lacks_ole_preview: bool,
@@ -2244,9 +2244,6 @@ impl<'a> SlideXmlParser<'a> {
                 self.in_graphic_frame = true;
                 self.gf.reset();
             }
-            b"cNvPr" if self.in_graphic_frame && !self.in_pic => {
-                self.gf.hidden = is_hidden(e);
-            }
             b"xfrm" if self.in_graphic_frame && !self.in_shape && !self.in_pic => {
                 self.gf.in_xfrm = true;
                 self.gf.rotation_deg = get_attr_i64(e, b"rot").map(|rot| rot as f64 / 60_000.0);
@@ -2958,9 +2955,6 @@ impl<'a> SlideXmlParser<'a> {
                 self.pic.cx = get_attr_i64(e, b"cx").unwrap_or(0);
                 self.pic.cy = get_attr_i64(e, b"cy").unwrap_or(0);
             }
-            b"cNvPr" if self.in_graphic_frame && !self.in_pic => {
-                self.gf.hidden = is_hidden(e);
-            }
             b"off" if self.gf.in_xfrm => {
                 self.gf.x = get_attr_i64(e, b"x").unwrap_or(0);
                 self.gf.y = get_attr_i64(e, b"y").unwrap_or(0);
@@ -3660,12 +3654,6 @@ impl<'a> SlideXmlParser<'a> {
     /// arm-order preservation as the `handle_start_*` sub-handlers).
     fn handle_end_picture_and_frame(&mut self, local_name: &[u8]) -> bool {
         match local_name {
-            // PowerPoint does not print a hidden embedded object.
-            // TODO(#2979: `hidden` is read for embedded objects only): other shapes,
-            // pictures, tables, charts and SmartArt still print.
-            b"pic" if self.in_pic && self.in_graphic_frame && self.gf.hidden => {
-                self.in_pic = false;
-            }
             b"pic" if self.in_pic => {
                 if self.pic.has_placeholder
                     && !self.pic.has_explicit_xfrm
@@ -3721,7 +3709,7 @@ impl<'a> SlideXmlParser<'a> {
                 // TODO(#2980: VML drawings of a slide are not read): PowerPoint 2007
                 // keeps the preview there alone, under the object's `spid`,
                 // and PowerPoint still fills this frame with it.
-                if self.gf.lacks_ole_preview && !self.gf.hidden {
+                if self.gf.lacks_ole_preview {
                     self.warnings.push(ConvertWarning::UnsupportedElement {
                         format: "PPTX".to_string(),
                         element: format!(
