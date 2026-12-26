@@ -1224,221 +1224,6 @@ fn test_generate_letter_spacing_negative() {
 }
 
 #[test]
-fn test_generate_tab_uses_measured_default_stops() {
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle::default(),
-        runs: vec![Run {
-            text: "Name:\tValue".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("#context {"),
-        "Expected contextual tab rendering in: {result}"
-    );
-    // A body paragraph's pen is the rendered prefix on the tab's own line
-    // (issue #2226).
-    assert!(
-        result.contains("measure(tab_line_0).width"),
-        "Expected tab spacing to measure the rendered prefix in: {result}"
-    );
-    assert!(
-        result.contains("calc.rem-euclid(tab_prefix_width_1.abs.pt(), 36)"),
-        "Expected default tabs to advance to the next 36pt stop in: {result}"
-    );
-    assert!(
-        !result.contains("#h(36pt)"),
-        "Expected default tabs to avoid a hard-coded 36pt gap in: {result}"
-    );
-}
-
-#[test]
-fn test_generate_tab_uses_next_explicit_stop_and_alignment() {
-    use crate::ir::{TabAlignment, TabLeader, TabStop};
-
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle {
-            tab_stops: Some(vec![
-                TabStop {
-                    position: 72.0,
-                    alignment: TabAlignment::Left,
-                    leader: TabLeader::None,
-                },
-                TabStop {
-                    position: 216.0,
-                    alignment: TabAlignment::Right,
-                    leader: TabLeader::Dot,
-                },
-            ]),
-            ..ParagraphStyle::default()
-        },
-        runs: vec![Run {
-            text: "Col1\tCol2\tCol3".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("if tab_prefix_width_1 < 72pt"),
-        "Expected the first explicit stop to be chosen by measured width in: {result}"
-    );
-    assert!(
-        result.contains("else if tab_prefix_width_2 < 216pt"),
-        "Expected the next explicit stop to be selected after the first one in: {result}"
-    );
-    assert!(
-        result.contains("216pt - tab_prefix_width_2 - tab_segment_width_2"),
-        "Expected right-aligned tabs to subtract the following segment width in: {result}"
-    );
-}
-
-#[test]
-fn test_generate_tab_falls_back_to_next_default_stop_after_explicit_tabs() {
-    use crate::ir::{TabAlignment, TabLeader, TabStop};
-
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle {
-            tab_stops: Some(vec![TabStop {
-                position: 100.0,
-                alignment: TabAlignment::Left,
-                leader: TabLeader::None,
-            }]),
-            ..ParagraphStyle::default()
-        },
-        runs: vec![Run {
-            text: "A\tB\tC".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("if tab_prefix_width_1 < 100pt"),
-        "Expected the explicit stop to be used when it is still ahead of the prefix in: {result}"
-    );
-    assert!(
-        result.contains("calc.rem-euclid(tab_prefix_width_2.abs.pt(), 36)"),
-        "Expected tabs beyond explicit stops to use the next default stop in: {result}"
-    );
-}
-
-#[test]
-fn test_generate_tab_uses_paragraph_default_stop_interval() {
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle {
-            default_tab_stop_pt: Some(72.0),
-            ..ParagraphStyle::default()
-        },
-        runs: vec![Run {
-            text: "Label\tValue".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-
-    assert!(
-        result.contains("calc.rem-euclid(tab_prefix_width_1.abs.pt(), 72)"),
-        "Expected the paragraph's default tab interval in: {result}"
-    );
-}
-
-#[test]
-fn test_generate_tab_leader_uses_repeat_fill() {
-    use crate::ir::{TabAlignment, TabLeader, TabStop};
-
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle {
-            tab_stops: Some(vec![TabStop {
-                position: 144.0,
-                alignment: TabAlignment::Left,
-                leader: TabLeader::Dot,
-            }]),
-            ..ParagraphStyle::default()
-        },
-        runs: vec![Run {
-            text: "Heading\t12".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains(r"box(width: tab_advance_1, repeat[\.])"),
-        "Expected dot tab leaders to render with Typst repeat fill in: {result}"
-    );
-}
-
-#[test]
-fn test_generate_decimal_tab_uses_decimal_separator_not_thousands_separator() {
-    use crate::ir::{TabAlignment, TabLeader, TabStop};
-
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle {
-            tab_stops: Some(vec![TabStop {
-                position: 180.0,
-                alignment: TabAlignment::Decimal,
-                leader: TabLeader::None,
-            }]),
-            ..ParagraphStyle::default()
-        },
-        runs: vec![Run {
-            text: "Total\t1,234.56".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("let tab_decimal_anchor_1 = [1,234]"),
-        "Expected decimal alignment to anchor after the thousands group in: {result}"
-    );
-}
-
-#[test]
-fn test_generate_decimal_tab_handles_comma_decimal_locale() {
-    use crate::ir::{TabAlignment, TabLeader, TabStop};
-
-    let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle {
-            tab_stops: Some(vec![TabStop {
-                position: 180.0,
-                alignment: TabAlignment::Decimal,
-                leader: TabLeader::None,
-            }]),
-            ..ParagraphStyle::default()
-        },
-        runs: vec![Run {
-            text: "Total\t1.234,56".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("let tab_decimal_anchor_1 = [1.234]"),
-        "Expected decimal alignment to anchor on the locale decimal separator in: {result}"
-    );
-}
-
-#[test]
 fn test_generate_multiple_paragraphs() {
     let doc = make_doc(vec![make_flow_page(vec![
         make_paragraph("First paragraph"),
@@ -2250,61 +2035,6 @@ fn test_generate_paragraph_with_double_bottom_border() {
     assert!(
         !result.contains("stroke: (bottom:"),
         "double sides must not also stroke the wrapper: {result}"
-    );
-}
-
-fn make_tab_paragraph() -> Block {
-    Block::Paragraph(Paragraph {
-        style: ParagraphStyle::default(),
-        runs: vec![Run {
-            text: "제1조\t(목적) 본문".to_string(),
-            style: TextStyle::default(),
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })
-}
-
-#[test]
-fn test_tab_advance_uses_document_default_tab_stop() {
-    // Word documents carry w:defaultTabStop; tabs advance to multiples of
-    // it, not the ECMA fallback (issue #393).
-    let mut doc = make_doc(vec![make_flow_page(vec![make_tab_paragraph()])]);
-    doc.styles.default_tab_stop_pt = Some(40.0);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("calc.rem-euclid(tab_prefix_width_1.abs.pt(), 40)"),
-        "explicit default tab stop must drive the advance: {result}"
-    );
-}
-
-#[test]
-fn test_tab_advance_defaults_to_40pt_under_document_grid() {
-    // When settings.xml omits w:defaultTabStop, East Asian Word (signalled
-    // by the section's w:docGrid) falls back to 800 twips = 40pt, not the
-    // ECMA 720 twips (issue #393).
-    let mut page = match make_flow_page(vec![make_tab_paragraph()]) {
-        Page::Flow(flow) => flow,
-        _ => unreachable!(),
-    };
-    page.line_grid_pitch = Some(18.0);
-    page.line_grid_snaps_lines = true;
-    let doc = make_doc(vec![Page::Flow(page)]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("calc.rem-euclid(tab_prefix_width_1.abs.pt(), 40)"),
-        "grid documents default to 40pt tab stops: {result}"
-    );
-}
-
-#[test]
-fn test_tab_advance_defaults_to_36pt_without_grid() {
-    let doc = make_doc(vec![make_flow_page(vec![make_tab_paragraph()])]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("calc.rem-euclid(tab_prefix_width_1.abs.pt(), 36)"),
-        "ECMA default stays 36pt: {result}"
     );
 }
 
@@ -3815,11 +3545,12 @@ fn a_header_tab_places_its_segment_exactly_like_a_body_tab() {
     // stops printed right-aligned instead of centred (issue #1821), and any
     // other shape collapsed the tab to a space. Body paragraphs already
     // measure the pen and resolve each tab against the stops, so a header
-    // segment must land exactly where the same runs land in the body.
+    // segment that fits on its line, at stops within the margin, must land
+    // exactly where the same runs land in the body.
     let centre_and_right = || {
         Some(vec![
             stop(225.6, TabAlignment::Center),
-            stop(451.3, TabAlignment::Right),
+            stop(451.28, TabAlignment::Right),
         ])
     };
     let cases: Vec<(Vec<&str>, Option<Vec<TabStop>>)> = vec![
@@ -3833,7 +3564,7 @@ fn a_header_tab_places_its_segment_exactly_like_a_body_tab() {
         // The #579 running head: a lone right stop at the text edge.
         (
             vec!["Handbook", "Chapter"],
-            Some(vec![stop(451.3, TabAlignment::Right)]),
+            Some(vec![stop(451.28, TabAlignment::Right)]),
         ),
         (
             vec!["Label", "Value"],

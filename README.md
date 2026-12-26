@@ -336,12 +336,17 @@ their indent. Tabs in a list item's first paragraph, when it has a hanging
 indent, advance from where its text starts to the paragraph's next stop,
 counted from the margin.
 
-DOCX body paragraph tabs also count stops and the default grid from the margin,
-and those of a table cell from the cell's text edge, past the paragraph's left
-and first-line indents. When a tab's left or default stop leaves no room for the
-next word before the line's end, the tab and that word start the next line. A
-line left holding only tabs keeps their runs' height. Centred, right and decimal
-stops keep their field on the line.
+DOCX body and table cell tabs in left-to-right paragraphs that are neither
+centred nor right-aligned also count stops and the default grid from the
+margin, or from the cell's text edge, past the paragraph's left and first-line
+indents. A tab advances from where its line really ends, wrapped text included.
+A stop between the right indent and the margin holds. From compatibility mode
+15, a centred, right or decimal stop past the margin acts at the line's end,
+and a tab whose next word does not fit starts the next line with that word.
+Below mode 15, text at a stop on or past the line's end runs on without a
+limit. A last line that holds only tabs is as tall as the paragraph mark.
+Headers, footers and justified lines do not follow all of these rules yet
+(#2330, #2408, #2467, #2457).
 A negative left or right indent widens a body paragraph's lines into the
 margin, as Word does; table cells still clamp it to zero until they clip their
 content at the cell edge (#2261). A body list item's marker likewise starts at

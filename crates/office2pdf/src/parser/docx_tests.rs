@@ -596,7 +596,7 @@ fn test_numbered_paragraph_frame_survives_a_leading_column_break() {
         "the visible numbered paragraph must retain its shading in addition to its empty break fragment: {source}"
     );
     assert!(
-        source.contains("if tab_prefix_width_1 < 17.85pt"),
+        source.contains("(at: 17.85pt, target: 17.85pt, reach: "),
         "the inline number must place its suffix tab at the paragraph's 17.85pt text indent: {source}"
     );
     assert!(

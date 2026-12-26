@@ -3446,7 +3446,8 @@ fn build_paragraph_block(
     // reaches codegen as no run at all. Resolved through the same cascade a
     // run takes, so `w:pPr/w:rPr` outranks the `w:pStyle` and both outrank
     // `w:rPrDefault`.
-    if runs.is_empty() {
+    // A last line that holds only tabs is as tall as that mark too.
+    if runs.is_empty() || crate::render::typst_gen::ends_with_tab(runs) {
         style.paragraph_mark_text_style = Some(Box::new(resolve_run_style(
             &para.property.run_property,
             false,

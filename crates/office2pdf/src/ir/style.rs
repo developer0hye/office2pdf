@@ -215,10 +215,10 @@ pub struct ParagraphStyle {
     pub paragraph_mark_font_family: Option<Box<str>>,
     /// Resolved formatting of a paragraph mark that needs a line of its own.
     ///
-    /// Word sizes an empty table-cell paragraph from its mark; PowerPoint uses
-    /// the mark to size an empty paragraph and the final empty line after a
-    /// hard break. In both cases the runs a codegen would measure that line
-    /// from do not exist, so the resolved formatting has to travel from the
+    /// Word sizes an empty paragraph and a last line that holds only tabs from
+    /// the mark; PowerPoint uses it to size an empty paragraph and the final
+    /// empty line after a hard break. In all of them no run gives a codegen the
+    /// height of that line, so the resolved formatting has to travel from the
     /// parser (issues #1700, #1917).
     ///
     /// Boxed for the same reason `border` is: `TextStyle` inline would push

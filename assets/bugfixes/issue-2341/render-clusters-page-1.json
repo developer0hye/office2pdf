@@ -1,0 +1,1319 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 454.8096,
+      "bbox_pt": {
+        "height": 39.84,
+        "width": 435.84,
+        "x": 72.0,
+        "y": 324.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-b84d51359752",
+      "region": "center"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 460.32,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-bbd0c223ff2c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.12,
+        "x": 87.36,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-98ae5667db43",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.0,
+        "x": 301.44,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d6b50320ee00",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 480.48,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-4c7f7e04cdbd",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 194.4,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ded82a8f7cd3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.56,
+        "x": 108.0,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-5ce2ab3f7826",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 183.84,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d8a40c4654b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 139.2,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-0db9dfe71816",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 417.12,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a3ed46c12555",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 374.4,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-fd0c2fa16ac0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 283.2,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-7ed602fa4888",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 81.6,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a19521101ba8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 243.84,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-23fde9b951a0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 368.16,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-7c8c3a4dea30",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 333.12,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-b962d0390308",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 89.28,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-9c571ca5d110",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 451.2,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-49d79b6d0eff",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 395.52,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-cda025419f15",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 118.08,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-75749a214a2e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 193.92,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-3c77ba729d7d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 471.36,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-1b4bf7292997",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 262.56,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-03ae6eb8b5df",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 249.6,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-bfd925a2666b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.4,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-5e99cafe6e06",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 177.12,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-21c7029c6845",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 84.96,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-9aa47c9eb192",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 371.52,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-8aa26b34e285",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 432.48,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-75ba63cfa621",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 489.6,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-5a1ac668146f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 289.92,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-04f51bc97771",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 278.4,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-4b8f241a5d45",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 227.04,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-653e32da6c24",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 99.84,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-057699fd25a0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 275.04,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-f1c3f591a627",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 182.4,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-0e4061020f43",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 457.44,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-4d621861cf2a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 106.08,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-1cc6c36d4e20",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 170.88,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-c4f95c8dea6b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 253.44,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-8e541af0ff57",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-92579a91d8b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 256.8,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-01363be4d8b6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 225.6,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-36dd3579d0ab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 471.84,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-bd977b3a5060",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 377.76,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2d6b953ff4d6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 123.84,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d7a93964450c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 152.64,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-0f3058e64be5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 178.56,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-33253c7db14a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 151.68,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-23faf8b336ca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 120.96,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2436c093e580",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 274.56,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-7a4ee8634abd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 262.56,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ced7f6e4ba3d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 433.92,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-1da219457cfd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 338.4,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-6e57c8a6da47",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 265.92,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-9e3042a361dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 132.48,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-813fe29956e6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 427.68,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-04e123f04e18",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 267.36,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-b5283e24be3d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 349.92,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-f1145c306bab",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 448.32,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-0fdbc46ec22a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 410.4,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-db9c7b5d55b4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 80.16,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-9466513497bc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 188.16,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2c4930a55a8a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 140.64,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-67c9fccb3c4e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 440.16,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ef58652c9727",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 296.16,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-3ed144dcd0c1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 465.12,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ccd5950a09e9",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 426.72,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-4758b7276142",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 345.6,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d70daf4d56dc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 486.72,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-5d88a7bc97fa",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 320.64,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a21c61f5fae0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 127.68,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a4034cdda943",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 73.44,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-19fa75344353",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 454.08,
+        "y": 329.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-05c000f0bfb0",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 114.24,
+        "y": 328.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-0f9644cc94c3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 411.36,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a3feea1c3c87",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 233.28,
+        "y": 232.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2252b3c9b14c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 14.88,
+        "x": 384.48,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#2397",
+        "kind": "issue",
+        "note": "Periods of a leader: ours start right after the text, Word's stand on a grid of their own width, so Word leaves up to one period free after the text or before the number. The leaders stand at Word's height, and the numbers after them are at Word's place."
+      },
+      "id": "p1-c751cbfe6561",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 14.88,
+        "x": 292.8,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#2397",
+        "kind": "issue",
+        "note": "Periods of a leader: ours start right after the text, Word's stand on a grid of their own width, so Word leaves up to one period free after the text or before the number. The leaders stand at Word's height, and the numbers after them are at Word's place."
+      },
+      "id": "p1-f40781d5d433",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 405.12,
+        "y": 254.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-889e838ad1f7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 402.24,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every word after a tab starts within 0.14pt of Word's place; the line widths differ by at most 0.4%, the baselines by 0.12pt on average and 0.30pt at most (the line 'Gate'). The table lines stand within 0.12pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d15c0f4aad65",
+      "region": "right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 81,
+    "duplicate": 0,
+    "total": 81,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
