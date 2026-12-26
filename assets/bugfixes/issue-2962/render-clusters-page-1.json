@@ -1,0 +1,535 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 95.616,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 199.2,
+        "x": 222.72,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-fd55fb7ba113",
+      "region": "center"
+    },
+    {
+      "area_pt2": 87.0912,
+      "bbox_pt": {
+        "height": 45.6,
+        "width": 135.84,
+        "x": 77.28,
+        "y": 445.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-c70660034264",
+      "region": "left"
+    },
+    {
+      "area_pt2": 71.8848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 149.76,
+        "x": 72.48,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-f6b5e788b437",
+      "region": "left"
+    },
+    {
+      "area_pt2": 64.7424,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 134.88,
+        "x": 77.76,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-3d00c38a7807",
+      "region": "left"
+    },
+    {
+      "area_pt2": 64.7424,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 134.88,
+        "x": 77.76,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-ece89f019137",
+      "region": "left"
+    },
+    {
+      "area_pt2": 64.0512,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 66.72,
+        "x": 124.32,
+        "y": 468.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-a60e4a19a416",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 51.36,
+        "x": 124.32,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-9285cc64f2ac",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 259.68,
+        "y": 395.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-22380cd5992b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 29.76,
+        "x": 85.92,
+        "y": 475.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-b328bb2a96d6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.52,
+        "x": 124.32,
+        "y": 456.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-71010fd9e4e4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.52,
+        "x": 124.32,
+        "y": 405.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-f64c04904112",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.52,
+        "x": 124.32,
+        "y": 464.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-e1ee123b2424",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.52,
+        "x": 124.32,
+        "y": 412.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-8811c9310d83",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 228.0,
+        "y": 395.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-8c3917103879",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 66.72,
+        "x": 124.32,
+        "y": 417.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-fca38e4e71db",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 66.72,
+        "x": 124.32,
+        "y": 422.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-10dd6826581a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 66.72,
+        "x": 124.32,
+        "y": 473.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-121971d58a99",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 309.6,
+        "y": 395.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-151aa2b8a39a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 236.64,
+        "y": 396.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-a723828bd954",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 27.84,
+        "x": 86.88,
+        "y": 450.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-cfe5bc2aaedf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 120.48,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-addce05f5899",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 169.92,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-7128e02a0967",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 51.36,
+        "x": 124.32,
+        "y": 480.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-916b29963078",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 282.24,
+        "y": 396.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-27748ee6157d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 50.88,
+        "x": 124.8,
+        "y": 425.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-69ec9b3e078d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 99.84,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-7c7ffcc056be",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 158.88,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-2bb9916a07b9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-a1cb436aef3c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-8b28abaa1c46",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 27.84,
+        "x": 86.88,
+        "y": 399.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-c38016a624ac",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 505.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The text of the page: all 8 lines are matched, their baselines differ by 0.16pt on average and by at most 0.43pt (the last line), and no text instance is 0.5pt or more off."
+      },
+      "id": "p1-3e20cb9eeef0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 45.12,
+        "width": 0.48,
+        "x": 212.64,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table: the ends and edges of its borders are at most 0.57pt off, their centres 0.22pt on average, and the two pictures in it move with their rows. The three pictures outside the table have no cluster."
+      },
+      "id": "p1-8de3b74dd654",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 32,
+    "duplicate": 0,
+    "total": 32,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

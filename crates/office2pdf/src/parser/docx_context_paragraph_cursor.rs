@@ -9,7 +9,7 @@
 //! sequences have to agree.
 //!
 //! `document.xml` holds `w:p` elements the converter never reaches. docx-rs
-//! reads and discards `mc:Fallback`, which is where Word puts the VML copy of
+//! reads and discards the `mc:Fallback` of a run, which is where Word puts the VML copy of
 //! every text box, and a VML `w:pict`/`w:object` text box is rebuilt from the
 //! raw XML without paragraph conversion. Counting those paragraphs shifts
 //! every later one onto its predecessor's entry, which is how a yellow `w:shd`
