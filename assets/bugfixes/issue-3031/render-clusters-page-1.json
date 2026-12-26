@@ -1,0 +1,103 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 96.3072,
+      "bbox_pt": {
+        "height": 60.48,
+        "width": 80.64,
+        "x": 72.48,
+        "y": 36.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a cell border or of the picture beside it stands within 0.5pt of Word's place, 1pt under the table that holds another table, and is rounded to the other row of pixels. Sub-material (#1874)."
+      },
+      "id": "p1-aebe14cc2e64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 192.96,
+        "y": 38.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.5pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-db29d4b922cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 217.92,
+        "y": 39.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.5pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-f9c623659c68",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 199.68,
+        "y": 39.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.5pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-db6dd7e95f88",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 204.96,
+        "y": 39.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.5pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p1-136f8a3e1ef0",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 5,
+    "duplicate": 0,
+    "total": 5,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

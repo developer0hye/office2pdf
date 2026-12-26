@@ -41,7 +41,7 @@ use self::shapes::{
 use self::story_lines::{
     PictureLine, RunLine, hf_element_run, hf_line_box_pt, hf_line_is_pictures_only,
     hf_lines_height_pt, hf_paragraph_holds_a_picture, hf_paragraph_lines, hf_picture_metric_runs,
-    run_picture, runs_line_count,
+    run_picture, runs_lines,
 };
 use self::tables::generate_table;
 use self::text::*;
@@ -4282,20 +4282,8 @@ fn hf_story_holds_a_table(story: &HeaderFooter) -> bool {
 /// stacks with the story's paragraphs (issue #2250).
 fn hf_story_tables_height_pt(story: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
     hf_story_tables(story)
-        .map(|(_, table)| hf_story_table_height_pt(table, line_grid_pitch))
+        .map(|(_, table)| tables::word_story_table_height_pt(table, line_grid_pitch))
         .sum()
-}
-
-/// The height Word gives a table in a story's flow, in points. One that cannot
-/// be measured takes none, so that a margin never grows on a guess.
-fn hf_story_table_height_pt(table: &Table, line_grid_pitch: Option<f64>) -> f64 {
-    tables::word_story_table_height_pt(table, line_grid_pitch).unwrap_or_else(|| {
-        tracing::debug!(
-            rows = table.rows.len(),
-            "table in a header or footer story is not measurable; not reserved"
-        );
-        0.0
-    })
 }
 
 /// A part of a header or footer story: a table in its flow, which only the first
@@ -4349,7 +4337,7 @@ fn hf_story_table_distance_pt(
     let segments: Vec<HfStorySegment<'_>> = hf_story_segments(story);
     let table_pt = |segment: &HfStorySegment<'_>| {
         segment.table.map_or(0.0, |table| {
-            hf_story_table_height_pt(table, line_grid_pitch)
+            tables::word_story_table_height_pt(table, line_grid_pitch)
         })
     };
     let paragraph_heights_pt: Vec<f64> = if hf_story_draws_line_boxes(story, edge) {
@@ -4405,7 +4393,7 @@ fn write_hf_story_table_space(
     line_grid_pitch: Option<f64>,
 ) {
     let height_pt: f64 = table.map_or(0.0, |table| {
-        hf_story_table_height_pt(table, line_grid_pitch)
+        tables::word_story_table_height_pt(table, line_grid_pitch)
     });
     if height_pt > 0.0 {
         let _ = writeln!(out, "\n#v({}pt)", format_f64(height_pt));
@@ -5343,7 +5331,7 @@ fn hf_story_paragraph_span_pt(
     let mut story_height: f64 = 0.0;
     let mut preceding_height: f64 = 0.0;
     for (position, table) in hf_story_tables(hf) {
-        let table_height: f64 = hf_story_table_height_pt(table, line_grid_pitch);
+        let table_height: f64 = tables::word_story_table_height_pt(table, line_grid_pitch);
         story_height += table_height;
         if position <= paragraph_index {
             preceding_height += table_height;

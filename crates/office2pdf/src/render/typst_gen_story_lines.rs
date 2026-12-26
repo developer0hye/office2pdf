@@ -68,11 +68,6 @@ pub(super) fn hf_paragraph_lines(paragraph: &HeaderFooterParagraph, width_pt: f6
     runs_lines(&hf_paragraph_layout_runs(paragraph), available_pt)
 }
 
-/// How many lines a paragraph's runs take in `available_pt`: see [`runs_lines`].
-pub(super) fn runs_line_count(runs: &[Run], available_pt: f64) -> usize {
-    runs_lines(runs, available_pt).len()
-}
-
 /// The lines a paragraph's runs take in `available_pt`.
 ///
 /// Its words and pictures are laid greedily on their widths, as a line breaker

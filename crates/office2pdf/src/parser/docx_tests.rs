@@ -1663,6 +1663,9 @@ mod story_inline_picture_tests;
 mod story_numbering_tests;
 #[path = "docx_story_picture_tests.rs"]
 mod story_picture_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_story_table_height_tests.rs"]
+mod story_table_height_tests;
 #[path = "docx_story_table_tests.rs"]
 mod story_table_tests;
 #[path = "docx_tall_footer_tests.rs"]
