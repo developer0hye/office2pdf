@@ -1,8 +1,9 @@
 /// The family class a font declares about itself, independent of its name.
 ///
-/// OOXML states this on the very element that names the face, and it outranks
-/// any guess drawn from the name: `Posterama` and `Avenir Next LT Pro` carry
-/// no `sans` token yet both declare themselves sans-serif (issue #891).
+/// PresentationML states this on the very element that names the face, and a DOCX
+/// in its font table (`word/fontTable.xml`). It outranks any guess drawn from the
+/// name: `Posterama` and `Avenir Next LT Pro` carry no `sans` token yet both
+/// declare themselves sans-serif (issue #891).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DeclaredFontClass {
     Serif,
@@ -38,6 +39,10 @@ pub struct StyleSheet {
     /// name. A face that states its class outranks any guess drawn from its
     /// name when a substitute has to be chosen (issue #891).
     pub declared_font_classes: std::collections::HashMap<String, DeclaredFontClass>,
+    /// Other names the source gives for its fonts (`w:altName` in a DOCX), keyed by
+    /// lowercased family name. A host without the font takes this one if it has it,
+    /// except where the renderer knows a closer substitute.
+    pub alternate_font_names: std::collections::HashMap<String, String>,
     /// Document default tab stop interval in points (`w:defaultTabStop`
     /// from `word/settings.xml`). `None` when the document does not
     /// declare one.

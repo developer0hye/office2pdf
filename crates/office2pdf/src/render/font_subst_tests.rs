@@ -1979,19 +1979,22 @@ fn a_declared_sans_family_stops_falling_back_to_a_serif() {
     assert_eq!(substitutes("Posterama"), None);
     let courier_before = substitutes("Courier New");
 
-    let previous = set_declared_font_classes(HashMap::from([(
-        "posterama".to_string(),
-        DeclaredFontClass::SansSerif,
-    )]));
-    let declared = substitutes("Posterama").expect("a declared class must yield substitutes");
-    assert_eq!(declared, SANS_SERIF_SUBSTITUTES);
-    // The lookup normalizes, so the spelling at the call site does not matter.
-    assert_eq!(substitutes("  POSTERAMA "), Some(SANS_SERIF_SUBSTITUTES));
+    let styles = StyleSheet {
+        declared_font_classes: HashMap::from([(
+            "posterama".to_string(),
+            DeclaredFontClass::SansSerif,
+        )]),
+        ..StyleSheet::default()
+    };
+    with_document_fonts(&styles, || {
+        let declared = substitutes("Posterama").expect("a declared class must yield substitutes");
+        assert_eq!(declared, SANS_SERIF_SUBSTITUTES);
+        // The lookup normalizes, so the spelling at the call site does not matter.
+        assert_eq!(substitutes("  POSTERAMA "), Some(SANS_SERIF_SUBSTITUTES));
 
-    // A family the map says nothing about keeps whatever it resolved to.
-    assert_eq!(substitutes("Courier New"), courier_before);
-
-    set_declared_font_classes(previous);
+        // A family the map says nothing about keeps whatever it resolved to.
+        assert_eq!(substitutes("Courier New"), courier_before);
+    });
     assert_eq!(substitutes("Posterama"), None);
 }
 
@@ -2661,4 +2664,86 @@ fn aptos_width_members_preserve_explicit_font_input_policy() {
             }
         }
     }
+}
+
+// --- Fonts a Word document names and the host lacks (issue #2363) ---
+
+fn word_styles(
+    classes: &[(&str, DeclaredFontClass)],
+    alternate_names: &[(&str, &str)],
+) -> StyleSheet {
+    StyleSheet {
+        word_compatibility_mode: Some(crate::ir::WordCompatibilityMode::Legacy),
+        declared_font_classes: classes
+            .iter()
+            .map(|(family, class)| (family.to_string(), *class))
+            .collect(),
+        alternate_font_names: alternate_names
+            .iter()
+            .map(|(family, name)| (family.to_string(), name.to_string()))
+            .collect(),
+        ..StyleSheet::default()
+    }
+}
+
+/// Word for Mac 16.118: Cambria for a family without an entry or with `roman`, else Calibri.
+/// Reading a class off the name (`Zqd Grotesk`, `Zqe Mono`) is ours, not Word's.
+#[test]
+fn a_word_document_takes_words_own_faces_for_a_missing_one() {
+    use DeclaredFontClass::{SansSerif, Serif};
+    let styles = word_styles(&[("zqb", Serif), ("zqc", SansSerif)], &[]);
+    let first_two = |family: &str| -> Vec<String> {
+        with_document_fonts(&styles, || {
+            fallback_candidates(family, None, ChainPurpose::Metrics)[..2].to_vec()
+        })
+    };
+    assert_eq!(first_two("Zqa"), ["Cambria", "Caladea"]);
+    assert_eq!(first_two("Zqb"), ["Cambria", "Caladea"]);
+    assert_eq!(first_two("ZQC "), ["Calibri", "Carlito"]);
+    // The name still tells what the entry does not, and a listed family keeps its own.
+    assert_eq!(first_two("Zqd Grotesk"), ["Calibri", "Carlito"]);
+    assert_eq!(first_two("Zqe Mono"), ["Courier New", "Liberation Mono"]);
+    assert_eq!(first_two("Tahoma"), ["Liberation Sans", "Arimo"]);
+    assert_eq!(substitutes("Zqa"), None);
+}
+
+#[test]
+fn an_alternate_name_comes_before_words_own_faces_but_after_measured_ones() {
+    let styles = word_styles(&[], &[("zqa", "Georgia"), ("aptos", "Calibri")]);
+    with_document_fonts(&styles, || {
+        assert_eq!(family_candidates("Zqa")[..3], ["Zqa", "Georgia", "Cambria"]);
+        assert_eq!(
+            family_candidates("Aptos")[..3],
+            ["Aptos", "Noto Sans", "Calibri"]
+        );
+        let painted: String = font_with_fallbacks_for_text("Zqa", "text");
+        assert!(
+            painted.starts_with(r#"("Zqa", "Georgia", "Cambria""#),
+            "{painted}"
+        );
+    });
+    assert_eq!(family_candidates("Zqa"), ["Zqa"]);
+}
+
+/// The metrics of a family are cached for the process, not for the document.
+#[test]
+fn two_documents_do_not_share_the_cache_key_of_a_family_they_describe_differently() {
+    let key = |styles: &StyleSheet| with_document_fonts(styles, || family_cache_key("Zqa"));
+    let keys: Vec<String> = vec![
+        key(&StyleSheet::default()),
+        key(&word_styles(&[], &[])),
+        key(&word_styles(&[("zqa", DeclaredFontClass::SansSerif)], &[])),
+        key(&word_styles(&[], &[("zqa", "Georgia")])),
+    ];
+    assert_eq!(keys[0], "zqa");
+    let distinct: std::collections::BTreeSet<&String> = keys.iter().collect();
+    assert_eq!(distinct.len(), keys.len());
+}
+
+#[test]
+fn a_panic_does_not_leave_the_fonts_of_its_document_behind() {
+    let styles = word_styles(&[], &[]);
+    let result = std::panic::catch_unwind(|| with_document_fonts(&styles, || panic!("inner")));
+    assert!(result.is_err());
+    assert!(!is_word_document());
 }

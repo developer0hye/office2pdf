@@ -1,0 +1,183 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.52,
+        "x": 72.48,
+        "y": 348.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-b4633555a638",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 10.08,
+        "x": 159.84,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-6d03f26eb61f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 190.56,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-f97f3c3281ae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 146.88,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-03b2baa4e7c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 389.76,
+        "y": 243.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-3747338e27f2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 389.76,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-8e913197a8ef",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 103.68,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-6a16456de219",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 126.72,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-810afa63737a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 239.52,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-e4730752eda7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 239.52,
+        "y": 243.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters: the line stands within 0.26pt of Word's vertically and 0.10pt horizontally and has the same words, face and size, so only the anti-aliasing of its glyph edges differs."
+      },
+      "id": "p1-e40011ff9d4a",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 10,
+    "duplicate": 0,
+    "total": 10,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

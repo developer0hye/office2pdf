@@ -35,6 +35,7 @@ use self::contexts::{
     scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
     scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
 };
+use self::font_table::{FontTable, parse_font_table};
 use self::lists::{
     ListNumber, NumInfo, NumberingContext, NumberingMap, StyleSuppliedIndents, TaggedElement,
     build_numbering_map, group_into_lists, label_paragraph,
@@ -73,6 +74,8 @@ use self::text::{extract_pair_kerning, extract_tab_stops, resolve_highlight_colo
 
 #[path = "docx_contexts.rs"]
 mod contexts;
+#[path = "docx_font_table.rs"]
+mod font_table;
 #[path = "docx_image_assets.rs"]
 mod image_assets;
 #[path = "docx_lists.rs"]
@@ -892,6 +895,12 @@ impl Parser for DocxParser {
             });
         }
 
+        let font_table: FontTable = crate::parser::open_zip(data)
+            .ok()
+            .and_then(|mut archive| read_zip_text(&mut archive, "word/fontTable.xml"))
+            .map(|xml| parse_font_table(&xml))
+            .unwrap_or_default();
+
         equations.set_in(&mut pages);
         if paragraph_gaps_add_up(data) {
             super::docx_paragraph_gaps::add_up_paragraph_gaps(&mut pages);
@@ -912,6 +921,8 @@ impl Parser for DocxParser {
                     word_compatibility_mode: Some(word_compatibility_mode),
                     default_language,
                     hyphenates_automatically,
+                    declared_font_classes: font_table.classes,
+                    alternate_font_names: font_table.alternate_names,
                     ..StyleSheet::default()
                 },
             },
