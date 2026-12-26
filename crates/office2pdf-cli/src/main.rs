@@ -385,6 +385,7 @@ fn build_convert_options(
         font_paths: cli.font_path.clone(),
         font_bytes: Vec::new(),
         last_resort_font_family: None,
+        excluded_fallback_font_families: Vec::new(),
         landscape: if cli.landscape { Some(true) } else { None },
         tagged: cli.tagged,
         pdf_ua: cli.pdf_ua,

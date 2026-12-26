@@ -1554,6 +1554,52 @@ fn installed_font_coverage_precedes_last_resort_for_unclassified_unicode() {
 }
 
 #[test]
+fn excluded_installed_family_is_not_a_coverage_fallback() {
+    let characters = "0123 Aa";
+    let context = FontSearchContext::for_test(
+        Vec::new(),
+        &["Clock Face", "Noto Sans", "LastResort"],
+        &[],
+        &[],
+    )
+    .with_last_resort_family(Some("LastResort"))
+    .with_excluded_fallback_families(&["  clock face ".to_string()])
+    .with_test_character_coverage("Clock Face", characters)
+    .with_test_character_coverage("Noto Sans", characters)
+    .with_test_character_coverage("LastResort", characters);
+
+    let chain = with_font_search_context(Some(&context), || {
+        font_with_fallbacks_for_text("Missing Body Font", characters)
+    });
+
+    assert!(
+        !chain.contains("Clock Face"),
+        "an excluded installed family must not stand in for body text: {chain}"
+    );
+    assert!(
+        chain.contains("Noto Sans") && chain.ends_with(", \"LastResort\")"),
+        "other coverage fallbacks and the last resort stay: {chain}"
+    );
+}
+
+#[test]
+fn excluded_family_declared_by_the_document_is_still_used() {
+    let characters = "0123";
+    let context = FontSearchContext::for_test(Vec::new(), &["Clock Face"], &[], &[])
+        .with_excluded_fallback_families(&["Clock Face".to_string()])
+        .with_test_character_coverage("Clock Face", characters);
+
+    let chain = with_font_search_context(Some(&context), || {
+        font_with_fallbacks_for_text("Clock Face", characters)
+    });
+
+    assert!(
+        chain.contains("Clock Face"),
+        "a family the document names is not a fallback and stays: {chain}"
+    );
+}
+
+#[test]
 fn declared_unicode_coverage_does_not_append_unneeded_fallback_families() {
     let characters = "𐌲𐌿";
     let context = FontSearchContext::for_test(
