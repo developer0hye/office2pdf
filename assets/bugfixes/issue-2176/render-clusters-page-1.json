@@ -1,0 +1,2199 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 828.7488,
+      "bbox_pt": {
+        "height": 29.76,
+        "width": 468.48,
+        "x": 72.0,
+        "y": 386.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-5234bcf43b5a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 226.0224,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 470.88,
+        "x": 70.56,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-dc19b4b679e3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 226.0224,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 470.88,
+        "x": 70.56,
+        "y": 338.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-486ecdf46319",
+      "region": "center"
+    },
+    {
+      "area_pt2": 111.9744,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 233.28,
+        "x": 72.48,
+        "y": 415.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-9c9879381236",
+      "region": "left"
+    },
+    {
+      "area_pt2": 79.2576,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 12.0,
+        "x": 302.4,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-baabc3812ee0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 77.6448,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 16.8,
+        "x": 100.8,
+        "y": 417.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-7c4435375677",
+      "region": "left"
+    },
+    {
+      "area_pt2": 65.8944,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.16,
+        "x": 443.04,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-5c2bb7b337ea",
+      "region": "right"
+    },
+    {
+      "area_pt2": 62.208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 249.12,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-6e286737c094",
+      "region": "center"
+    },
+    {
+      "area_pt2": 62.208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 339.84,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-07ce5c94d07d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 159.36,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-354e865f92de",
+      "region": "left"
+    },
+    {
+      "area_pt2": 60.8256,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 400.32,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-f0f7d1d5f3fa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 120.48,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-31086631a8e9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 388.32,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-bdfa4b99b354",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 271.68,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-8e23006bc11c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 129.12,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-14df30dea002",
+      "region": "left"
+    },
+    {
+      "area_pt2": 55.5264,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 366.72,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a66ecaa20141",
+      "region": "center"
+    },
+    {
+      "area_pt2": 55.5264,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 469.92,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-57d05292c9ec",
+      "region": "right"
+    },
+    {
+      "area_pt2": 54.6048,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 205.92,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a953c286d605",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.52,
+        "x": 172.32,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d5cd1965d24c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 135.36,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a8ed5619f535",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 135.36,
+        "y": 323.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-618bfe37548b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 11.04,
+        "x": 96.0,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-2440781ecd76",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 285.6,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-50f3a39cba88",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 190.56,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-7361289bc011",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 280.32,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-6f7a6f799a2c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 240.48,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-4ffcb517e822",
+      "region": "center"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 461.28,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-200235875759",
+      "region": "right"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 138.24,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-f357b069b439",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 72.48,
+        "y": 417.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-27d1037a4222",
+      "region": "left"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 165.12,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-5421f9f41976",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 10.08,
+        "x": 370.56,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-accd3ec29e63",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 408.48,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-337cc4775bf9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.2,
+        "x": 293.28,
+        "y": 348.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-83a2f40e4731",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 425.28,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-bd726822c76a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 198.24,
+        "y": 221.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d5692eb0dee4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 130.56,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-e46ceb840f52",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 71.52,
+        "y": 219.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-682070d16e05",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 227.04,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-90adfaac6a4a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 146.4,
+        "y": 417.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-9e999bc79288",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 114.24,
+        "y": 320.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-e501f9182b6c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 114.24,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d18c620742cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 155.04,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-558055007246",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 128.16,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-aa4e08672f1a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 182.4,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-ff8312249e0f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 94.56,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-401a30b0a884",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 276.96,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-df0e93596258",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 206.88,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-8359509299a0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 143.52,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a496090427f4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 99.84,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-652c581a4652",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 300.96,
+        "y": 293.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-501f7d223693",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.2,
+        "x": 362.88,
+        "y": 297.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-f82332f7edf6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.2,
+        "x": 111.84,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-efd1c816235d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-eea72e94e8ef",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 173.76,
+        "y": 417.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-f56c8a1a6df8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 72.0,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d9177ceee65c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 231.84,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-4896b4059e50",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.2,
+        "x": 174.24,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-c0a10a5b30cd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 162.72,
+        "y": 221.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-5d4c27fdf8bd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 102.72,
+        "y": 198.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-4845f3de5b74",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 215.04,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-923edb2a8cdb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 135.84,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-93b2b46f3461",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 115.68,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-23260dc6cb94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 247.68,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-ba9913a2ddfb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 11.52,
+        "x": 79.68,
+        "y": 423.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-1e54d2fc3e43",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 434.88,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-269a9569eaf4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 176.16,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d2236abb9e8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 203.04,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-514aae7fea8b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 331.68,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-cc54e2250616",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 96.48,
+        "y": 177.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-f8a5ab8bf12a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 96.48,
+        "y": 327.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d842bc26f094",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 211.2,
+        "y": 327.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-faffccb84a09",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 81.12,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-76876c707921",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 90.24,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-c4b040118027",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 141.6,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-2cb8aca35053",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 144.96,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-db3f42c1d2ba",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 2.4,
+        "x": 242.4,
+        "y": 320.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-6771e92c5142",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.64,
+        "x": 120.48,
+        "y": 399.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-da59b07f2a88",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 88.8,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-de07ee6428af",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 294.72,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-5be023a18930",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 264.48,
+        "y": 301.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-92865f7244e0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 171.36,
+        "y": 399.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-f7ace15f2697",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 185.28,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d6fe463c32d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 254.88,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-360eb0b9b4c5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 292.32,
+        "y": 301.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-4040c66c87af",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 205.92,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-ac4154d1c992",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 91.68,
+        "y": 419.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-6fa99507475e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 219.84,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-edee0d1992dd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 105.12,
+        "y": 326.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-e1448ee80e3c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 6.72,
+        "x": 358.56,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-142be21f899e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 105.12,
+        "y": 176.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-6631905894b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 209.28,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-c4254035206b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 159.36,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-b6fc0d9e583e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 150.72,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-399a24669c0f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 120.48,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a826a12f6509",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 10.56,
+        "x": 79.68,
+        "y": 419.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-5ed86fc93b25",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 94.56,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-94771dd1cd42",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 15.36,
+        "x": 151.2,
+        "y": 374.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-2fc3fdf5461f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.8,
+        "x": 456.0,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-68ae222cc960",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 175.68,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-22d85e74204c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 273.12,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-e4ad8d0b07c7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 264.48,
+        "y": 296.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-230975d71e0b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 294.72,
+        "y": 370.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-7d2fe6cbe455",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 123.36,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-0cdac47da360",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 72.48,
+        "y": 397.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and weight. The top of the table stands 0.4pt higher than in Word and its bottom 0.6pt higher, and the line below it stands 1.1pt higher."
+      },
+      "id": "p1-2a65c7e6c156",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.32,
+        "x": 375.36,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-2083e1c76b16",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.32,
+        "x": 314.88,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-ee23efd40eb6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.32,
+        "x": 478.56,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-31de54bf34c9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.24,
+        "x": 92.16,
+        "y": 224.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-912dbbb1f5e1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 248.64,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-681938d3fdbc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 233.76,
+        "y": 325.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a28183105113",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 241.92,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-c3efa6d1ee49",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 340.32,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-cbf91db86552",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 273.6,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-0ef93e4f9c26",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 141.6,
+        "y": 370.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-c11abeca16a1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 81.12,
+        "y": 370.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-4961dbcebe86",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 135.36,
+        "y": 249.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-13496b5f5d05",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 90.24,
+        "y": 370.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-39be9e94b13a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 96.48,
+        "y": 323.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-289e2644c7fb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 211.2,
+        "y": 323.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-a3cc67ec2988",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.68,
+        "x": 348.96,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-b2b564db9f9a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 96.48,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-0f194944cf0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 324.0,
+        "y": 299.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-444ce8104930",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.32,
+        "x": 353.28,
+        "y": 349.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-f45563b5019b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.32,
+        "x": 491.04,
+        "y": 349.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-d137fbedb0a4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 181.92,
+        "y": 325.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-61429dea85a5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 332.16,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-3b3242a73e47",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 157.44,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-072d16bef10c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 240.0,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-e7e9761bc1a7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 109.92,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-5f9b855fe877",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 87.84,
+        "y": 320.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-04a418139ed7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 87.84,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-47185e4f4cd1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 3.84,
+        "x": 194.4,
+        "y": 219.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-0f7c7813ebc5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 108.0,
+        "y": 373.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-49dc57e0a7fc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 99.36,
+        "y": 367.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-5d6fc5a3d2a3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 131.52,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-649ddcd86a9b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.72,
+        "x": 98.88,
+        "y": 221.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face, weight and line breaks. The baselines are up to 0.65pt higher than Word's; the rest is the antialiasing of the glyphs."
+      },
+      "id": "p1-6e345dce564a",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 136,
+    "duplicate": 0,
+    "total": 136,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
