@@ -11,11 +11,12 @@ use std::io::{Cursor, Read};
 use zip::ZipArchive;
 
 use super::docx_math::Equations;
-use super::{docx_page_setup, docx_run_characters};
+use super::{docx_page_setup, docx_run_characters, docx_sequence_fields};
 use crate::error::ConvertError;
 
-/// The package `data` with the characters of [`docx_run_characters`] as text, the page
-/// setup of [`docx_page_setup`] and a mark for each of its equations.
+/// The package `data` with the characters of [`docx_run_characters`] as text, the numbers
+/// of [`docx_sequence_fields`], the page setup of [`docx_page_setup`] and a mark for each
+/// of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -32,6 +33,16 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         };
         let mut rewritten: Option<String> = docx_run_characters::as_text(&xml);
         if name == "word/document.xml" {
+            if docx_sequence_fields::may_have_fields(&xml) {
+                let headings = docx_sequence_fields::heading_levels(
+                    &read_part(&mut archive, "word/styles.xml").unwrap_or_default(),
+                );
+                let with_numbers: Option<String> = docx_sequence_fields::with_current_numbers(
+                    rewritten.as_deref().unwrap_or(&xml),
+                    &headings,
+                );
+                rewritten = with_numbers.or(rewritten);
+            }
             let with_page_setup: Option<String> =
                 docx_page_setup::with_word_defaults(rewritten.as_deref().unwrap_or(&xml));
             rewritten = with_page_setup.or(rewritten);

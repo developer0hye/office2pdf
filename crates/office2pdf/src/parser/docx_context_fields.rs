@@ -1,5 +1,4 @@
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::cell::Cell;
 
 use quick_xml::Reader;
 use quick_xml::events::Event;
@@ -7,18 +6,10 @@ use quick_xml::events::Event;
 use crate::ir::{PAGE_NUMBER_FIELD_CHAR, TOTAL_PAGES_FIELD_CHAR};
 use crate::parser::xml_util::{OOXML_XML_VERSION, decode_general_ref, get_attr_str};
 
-/// Running values for the document's `SEQ` fields, one counter per
-/// identifier, and whether a story's `PAGE` and `NUMPAGES` fields are
-/// computed per page, which only a header or footer story's are.
-///
-/// Word numbers a caption with `SEQ Figure` or `SEQ Table`, so the number
-/// lives in the field rather than in the text. Dropping the field left every
-/// caption in the technical brief reading `표` where Word reads `표 26`, and
-/// left the prose that cross-references those numbers pointing at nothing
-/// (issue #577).
+/// Whether a story's `PAGE` and `NUMPAGES` fields are computed per page, which only a
+/// header or footer story's are, and which `TOC` fields have a stored result.
 #[derive(Debug, Default)]
 pub(in super::super) struct FieldContext {
-    sequences: RefCell<HashMap<String, u32>>,
     /// Whether a `PAGE` or `NUMPAGES` field shows the page it lands on rather
     /// than the result Word cached. Set for a header or footer story, whose
     /// tables carry the field in ordinary runs (issue #2338).
@@ -67,17 +58,6 @@ impl FieldContext {
             active: self.evaluates_page_fields,
             open: Vec::new(),
         }
-    }
-
-    /// Advance `identifier`'s counter and return its new value.
-    ///
-    /// Word counts a `SEQ` in document order, so the paragraphs must be
-    /// visited in order — which is how the body is converted.
-    pub(in super::super) fn next_in_sequence(&self, identifier: &str) -> u32 {
-        let mut sequences = self.sequences.borrow_mut();
-        let value = sequences.entry(identifier.to_string()).or_insert(0);
-        *value += 1;
-        *value
     }
 }
 
@@ -300,10 +280,8 @@ impl PageFieldScan {
 
 /// The identifier a `SEQ` field instruction counts, if it is one.
 ///
-/// The instruction is `SEQ <identifier>` followed by optional switches —
-/// `\* ARABIC` for the numeral format, `\n`/`\c`/`\r` for what to do with the
-/// counter. Only the identifier is read here; a switch that resets or repeats
-/// the counter is rare in a caption and would need the whole field grammar.
+/// The instruction is `SEQ <identifier>` followed by optional switches, which
+/// `docx_sequence_fields` reads.
 pub(in super::super) fn seq_identifier(instruction: &str) -> Option<&str> {
     let rest = instruction.trim().strip_prefix("SEQ")?;
     // `SEQ` has to be a whole word: `SEQUENCE Table` is not a sequence field.
