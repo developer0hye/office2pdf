@@ -120,9 +120,9 @@ fn measured_glyphs(runs: &[Run]) -> Option<Vec<Glyph>> {
             .chars()
             .map(BreakClass::of)
             .collect::<Option<Vec<_>>>()?;
-        // A line break has no glyph to measure.
+        // A line break and a check box have no glyph to measure.
         let mut measured: Run = run.clone();
-        measured.text = run.text.replace('\n', " ");
+        measured.text = run.text.replace(|ch| ch == '\n' || is_check_box(ch), " ");
         let advances: Vec<(char, f64)> = glyph_advances_with_typst_fallback_pt(&measured)?;
         glyphs.extend(run.text.char_indices().zip(classes).zip(advances).map(
             |(((offset, ch), class), (_, advance_pt))| Glyph {
@@ -130,7 +130,11 @@ fn measured_glyphs(runs: &[Run]) -> Option<Vec<Glyph>> {
                 offset,
                 ch,
                 class,
-                advance_pt,
+                advance_pt: if class == BreakClass::Frame {
+                    check_box_side_pt(run)
+                } else {
+                    advance_pt
+                },
             },
         ));
     }
@@ -188,6 +192,8 @@ enum BreakClass {
     Prefix,
     Postfix,
     Glue,
+    /// A check box, which is a frame to Typst.
+    Frame,
 }
 
 impl BreakClass {
@@ -196,6 +202,7 @@ impl BreakClass {
             '\n' => Self::NewLine,
             ' ' => Self::Space,
             '\u{A0}' => Self::Glue,
+            ch if is_check_box(ch) => Self::Frame,
             '(' | '[' | '{' | '„' | '¿' | '¡' => Self::Open,
             ')' | ']' => Self::CloseParenthesis,
             '}' => Self::ClosePunctuation,
@@ -281,6 +288,7 @@ fn typst_breaks_before(classes: &[BreakClass], at: usize) -> bool {
         (Glue, _) => false,
         (_, Glue) => matches!(before, BreakAfter | Hyphen),
         (before, next) if before.is_quote() || next.is_quote() => false,
+        (Frame, _) | (_, Frame) => true,
         (_, BreakAfter | Hyphen | Inseparable) => false,
         (Letter | Digit, Letter | Digit | Prefix | Postfix | Open)
         | (Prefix | Postfix, Letter | Digit | Open)
@@ -569,6 +577,7 @@ fn slice_runs(runs: &[Run], start: (usize, usize), end: (usize, usize)) -> Vec<R
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::{BreakClass, typst_breaks_before};
+    use crate::ir::EMPTY_BOX_CHAR;
     use crate::render::pdf::compiled_text_runs;
 
     /// Every two characters of the classes in a word, after a space and before one: the
@@ -577,6 +586,7 @@ mod tests {
     fn typst_ends_a_line_where_the_rules_say() {
         let marks: Vec<char> = "a5([„)]}\"'’“”«»!?,.:;/-–|—…$€+%°&*\u{A0}"
             .chars()
+            .chain([EMPTY_BOX_CHAR])
             .collect();
         let mut texts: Vec<String> = Vec::new();
         for first in &marks {
@@ -597,7 +607,10 @@ mod tests {
         );
         for text in &texts {
             let escaped: String = text.replace('"', "\\\"");
-            source.push_str(&format!("#block(width: 0pt, text(\"{escaped}\"))\n"));
+            // A letter in a frame, so that its line can be read.
+            const FRAME: &str = "\") + box(width: 9pt)[□] + text(\"";
+            let framed: String = escaped.replace(EMPTY_BOX_CHAR, FRAME);
+            source.push_str(&format!("#block(width: 0pt, text(\"{framed}\"))\n"));
         }
         let runs = compiled_text_runs(&source, 0).unwrap();
         let mut lines = runs.iter();
@@ -629,7 +642,8 @@ mod tests {
                 if at > 0 && ch != ' ' && typst_breaks_before(&classes, at) {
                     expected.push(String::new());
                 }
-                expected.last_mut().unwrap().push(ch);
+                let shown: char = if ch == EMPTY_BOX_CHAR { '□' } else { ch };
+                expected.last_mut().unwrap().push(shown);
             }
             for part in expected {
                 assert_eq!(

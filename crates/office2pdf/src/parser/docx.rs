@@ -3442,7 +3442,8 @@ fn caption_entry_text(runs: &[Run]) -> String {
         .unwrap_or(0);
     runs[after_number..]
         .iter()
-        .map(|run| run.text.as_str())
+        .flat_map(|run| run.text.chars())
+        .filter(|ch| !crate::render::typst_gen::is_check_box(*ch))
         .collect::<String>()
         .trim()
         .to_string()

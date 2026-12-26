@@ -109,7 +109,10 @@ fn measured_advance_pt(run: &Run, text: &str) -> Option<f64> {
         .style
         .font_size
         .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
-    Some(crate::render::pdf::text_advance_em(family, is_bold, &text)? * font_size_pt)
+    let boxes_pt: f64 = text.matches(is_check_box).count() as f64 * check_box_side_pt(run);
+    let text: String = text.replace(is_check_box, "");
+    let text_em: f64 = crate::render::pdf::text_advance_em(family, is_bold, &text)?;
+    Some(text_em * font_size_pt + boxes_pt)
 }
 
 const LINE_BREAKS: [char; 3] = ['\n', '\r', '\u{000B}'];

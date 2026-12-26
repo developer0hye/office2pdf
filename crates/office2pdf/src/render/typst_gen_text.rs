@@ -4843,7 +4843,8 @@ fn tab_leader_text(leader: TabLeader) -> Option<&'static str> {
 
 /// A tab segment's runs up to its first break opportunity: the word Word
 /// keeps on the tab's line, so the tab moves with it (issue #2226). An
-/// object ends the word, and an East Asian character is a word of its own.
+/// object ends the word, and an East Asian character or a check box is a word of
+/// its own.
 fn tab_segment_lead_runs(segment: &[Run]) -> Vec<Run> {
     let mut lead: Vec<Run> = Vec::new();
     for run in segment {
@@ -4853,7 +4854,7 @@ fn tab_segment_lead_runs(segment: &[Run]) -> Vec<Run> {
         let end: Option<usize> = run.text.char_indices().find_map(|(at, ch)| {
             if ch.is_whitespace() {
                 Some(at)
-            } else if is_cjk_like(ch) {
+            } else if is_cjk_like(ch) || is_check_box(ch) {
                 Some(at + ch.len_utf8())
             } else {
                 None
@@ -5814,7 +5815,7 @@ fn is_eojeol_delimiter(ch: char) -> bool {
     matches!(
         ch,
         ' ' | '\u{00A0}' | '\t' | '\n' | PPTX_SOFT_LINE_BREAK_CHAR | EAST_ASIAN_AUTO_SPACE_CHAR
-    )
+    ) || is_check_box(ch)
 }
 
 /// Hangul: a precomposed syllable block, a conjoining jamo, or a
@@ -6772,6 +6773,7 @@ fn generate_run_seated_with_metrics(
         || run
             .text
             .contains([PAGE_NUMBER_FIELD_CHAR, TOTAL_PAGES_FIELD_CHAR])
+        || run.text.contains(is_check_box)
     {
         write_run_with_break_markers(out, run, keeps_opening_space, seat_bottom_pt);
     } else {
@@ -6811,7 +6813,7 @@ fn run_with_drawable_symbols(run: &Run) -> Option<Run> {
 /// page field marker, [`PAGE_NUMBER_FIELD_CHAR`] or
 /// [`TOTAL_PAGES_FIELD_CHAR`], becomes the page number or the page count, set
 /// in the run's own text properties as a header paragraph's field is
-/// (issue #2338).
+/// (issue #2338). A check box of a DOCX form field becomes a [`check_box`].
 fn write_run_with_break_markers(
     out: &mut String,
     run: &Run,
@@ -6825,6 +6827,7 @@ fn write_run_with_break_markers(
     for (offset, ch) in run.text.char_indices() {
         let auto_space: String;
         let page_field: String;
+        let drawn_box: String;
         let replacement: &str = match ch {
             PPTX_SOFT_LINE_BREAK_CHAR => "#linebreak()",
             HANGUL_KINSOKU_BREAK_CHAR => "#box[]",
@@ -6835,6 +6838,10 @@ fn write_run_with_break_markers(
             PAGE_NUMBER_FIELD_CHAR | TOTAL_PAGES_FIELD_CHAR => {
                 page_field = page_field_markup(run, ch);
                 &page_field
+            }
+            EMPTY_BOX_CHAR | CHECKED_BOX_CHAR => {
+                drawn_box = check_box(run, ch == CHECKED_BOX_CHAR);
+                &drawn_box
             }
             _ => continue,
         };
@@ -6874,6 +6881,96 @@ fn page_field_markup(run: &Run, marker: char) -> String {
     };
     let mut markup: String = String::new();
     super::write_hf_field(&mut markup, &run.style, &field);
+    markup
+}
+
+/// Whether `ch` stands for a check box of a DOCX form field.
+pub(crate) fn is_check_box(ch: char) -> bool {
+    matches!(ch, EMPTY_BOX_CHAR | CHECKED_BOX_CHAR)
+}
+
+/// The ascent and descent of a line in Arial, in em: the size of a check box whose font
+/// is not known.
+const UNKNOWN_CHECK_BOX_LINE_EM: (f64, f64) = (0.938, 0.212);
+
+/// How far a check box in `run` reaches above and below the baseline, in points.
+///
+/// Word for Mac 16.118.1 gives it the natural line of the run's font, whatever the
+/// spacing of the paragraph or a document grid adds to the line (issue #3000).
+fn check_box_line_pt(run: &Run) -> (f64, f64) {
+    let runs: &[Run] = std::slice::from_ref(run);
+    word_header_line_box_pt(runs).unwrap_or_else(|| {
+        let font_size_pt: f64 = paragraph_font_size_pt(runs);
+        (
+            UNKNOWN_CHECK_BOX_LINE_EM.0 * font_size_pt,
+            UNKNOWN_CHECK_BOX_LINE_EM.1 * font_size_pt,
+        )
+    })
+}
+
+/// The width and height, in points, of the place that a check box in `run` takes.
+pub(crate) fn check_box_side_pt(run: &Run) -> f64 {
+    let (ascent_pt, descent_pt) = check_box_line_pt(run);
+    ascent_pt + descent_pt
+}
+
+/// How far inside its place Word draws the outline of a check box, up to the centre of
+/// the line, and the widths of the outline and of the cross.
+const CHECK_BOX_INSET_PT: f64 = 1.05;
+const CHECK_BOX_OUTLINE_PT: f64 = 0.72;
+const CHECK_BOX_CROSS_PT: f64 = 0.48;
+
+/// A check box of a form field, which Word draws as lines and leaves out of the text
+/// (issue #3000).
+///
+/// The drawing takes no height of its own. A hidden letter gives the line what other
+/// text of the run would, so an exact line keeps its height and a taller box reaches
+/// out of it, as in Word. The letter stands in a `context` because Typst reads the
+/// bookmark of a heading from its content, hidden text included.
+///
+/// TODO(rare in forms): Word underlines and strikes through the box, and moves it with
+/// `w:position` and `w:vertAlign`.
+fn check_box(run: &Run, is_checked: bool) -> String {
+    let (ascent_pt, descent_pt) = check_box_line_pt(run);
+    let place_pt: f64 = ascent_pt + descent_pt;
+    let side_pt: f64 = (place_pt - 2.0 * CHECK_BOX_INSET_PT).max(0.0);
+    let color: String = rgb(&run.style.color.unwrap_or(Color::black()));
+    let mut markup = String::from("#box[#box(width: 0pt)[#hide(context [");
+    super::write_hf_field(&mut markup, &run.style, "x");
+    let _ = write!(
+        markup,
+        "])]#box(width: {}pt, height: 0pt)[",
+        format_f64(place_pt)
+    );
+    if let Some(highlight) = &run.style.highlight {
+        let _ = write!(
+            markup,
+            "#place(top + left, dy: -{}pt, rect(width: {place}pt, height: {place}pt, fill: {}))",
+            format_f64(ascent_pt),
+            rgb(highlight),
+            place = format_f64(place_pt),
+        );
+    }
+    let _ = write!(
+        markup,
+        "#place(top + left, dx: {inset}pt, dy: {}pt, box(width: {side}pt, height: {side}pt, \
+         stroke: {}pt + {color})[",
+        format_f64(CHECK_BOX_INSET_PT - ascent_pt),
+        format_f64(CHECK_BOX_OUTLINE_PT),
+        inset = format_f64(CHECK_BOX_INSET_PT),
+        side = format_f64(side_pt),
+    );
+    if is_checked {
+        for (start, end) in [("0%", "100%"), ("100%", "0%")] {
+            let _ = write!(
+                markup,
+                "#place(line(start: ({start}, 0%), end: ({end}, 100%), \
+                 stroke: {}pt + {color}))",
+                format_f64(CHECK_BOX_CROSS_PT)
+            );
+        }
+    }
+    markup.push_str("])]]");
     markup
 }
 
@@ -8501,7 +8598,10 @@ pub(super) const TOC_ENTRY_LABEL: &str = "o2p-toc";
 
 /// A heading's text with no markup, for the contents entry that points at it.
 fn paragraph_plain_text(runs: &[Run]) -> String {
-    runs.iter().map(|run| run.text.as_str()).collect()
+    runs.iter()
+        .flat_map(|run| run.text.chars())
+        .filter(|ch| !is_check_box(*ch))
+        .collect()
 }
 
 /// Escape a Rust string for use inside a Typst double-quoted string literal.

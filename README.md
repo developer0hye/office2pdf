@@ -407,6 +407,11 @@ may end at a `w:softHyphen`, which prints a hyphen only there. After a line that
 with a hyphen of the text, the next one starts without another in every language, as in
 Word, PowerPoint and Excel (#2409).
 
+Check boxes and drop-down lists of legacy DOCX form fields show their state: a
+`FORMCHECKBOX` is a drawn square, crossed when it is checked, and a `FORMDROPDOWN`
+the text of the chosen entry. As in a PDF from Word, a check box adds nothing to the
+text of the page.
+
 Automatic hyphenation is off unless enabled in the DOCX document settings.
 Paragraph-level suppression and advanced hyphenation controls are not yet supported.
 

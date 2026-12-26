@@ -6,6 +6,7 @@ pub(crate) mod cond_fmt;
 pub mod docx;
 mod docx_alt_chunk;
 mod docx_contents_links;
+mod docx_form_fields;
 mod docx_hidden_text;
 mod docx_html_import;
 mod docx_math;

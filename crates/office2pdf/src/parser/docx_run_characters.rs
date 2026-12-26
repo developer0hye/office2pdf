@@ -27,12 +27,12 @@ use crate::symbol_fonts::symbol_character;
 const DRAWN_HYPHENS: [char; 2] = ['\u{2011}', '\u{AD}'];
 
 /// An open `w:r`.
-struct OpenRun<'a> {
+pub(super) struct OpenRun<'a> {
     /// Its start tag and its `w:rPr`, empty for a run without one.
-    tag: &'a str,
-    properties: &'a str,
+    pub(super) tag: &'a str,
+    pub(super) properties: &'a str,
     /// How many elements are open inside it.
-    depth: usize,
+    pub(super) depth: usize,
 }
 
 /// `xml` with the character elements of its runs written as text, or `None` when
@@ -212,13 +212,7 @@ fn symbol_run(symbol: &BytesStart<'_>, word: &str, run: &OpenRun<'_>) -> Option<
     let font: String = get_attr_str(symbol, b"font")?;
     let code: u32 = u32::from_str_radix(get_attr_str(symbol, b"char")?.trim(), 16).ok()?;
     let character: String = symbol_character(&font, code)?.to_string();
-    // An attribute does not take a default namespace, so its prefix can differ
-    // from that of the element.
-    let attribute: String = symbol.attributes().flatten().find_map(|attribute| {
-        let name: &[u8] = attribute.key.as_ref();
-        let prefix: &[u8] = name.strip_suffix(b"font")?;
-        String::from_utf8(prefix.to_vec()).ok()
-    })?;
+    let attribute: String = attribute_prefix(symbol, b"font")?;
     let fonts: String = ["ascii", "hAnsi", "eastAsia", "cs"]
         .map(|script| format!(" {attribute}{script}=\"{}\"", escape(font.as_str())))
         .concat();
@@ -226,13 +220,24 @@ fn symbol_run(symbol: &BytesStart<'_>, word: &str, run: &OpenRun<'_>) -> Option<
         "{tag}<{word}rPr><{word}rFonts{fonts}/>{properties}</{word}rPr>\
          <{word}t xml:space=\"preserve\">{character}</{word}t></{word}r>",
         tag = run.tag,
-        properties = properties_without_fonts(run.properties)?,
+        properties = properties_without(&[b"rFonts"], run.properties)?,
         character = escape(character.as_str()),
     ))
 }
 
-/// The children of the `w:rPr` element `properties` except its `w:rFonts`.
-fn properties_without_fonts(properties: &str) -> Option<String> {
+/// The prefix, with its colon, of the attribute `local_name` of `element`. An attribute
+/// does not take a default namespace, so it can differ from that of the element.
+pub(super) fn attribute_prefix(element: &BytesStart<'_>, local_name: &[u8]) -> Option<String> {
+    element.attributes().flatten().find_map(|attribute| {
+        let name: &[u8] = attribute.key.as_ref();
+        let prefix: &[u8] = name.strip_suffix(local_name)?;
+        String::from_utf8(prefix.to_vec()).ok()
+    })
+}
+
+/// The children of the `w:rPr` element `properties` except those with one of the
+/// `local_names`.
+pub(super) fn properties_without(local_names: &[&[u8]], properties: &str) -> Option<String> {
     let mut reader = Reader::from_str(properties);
     let mut kept = String::new();
     let mut depth: usize = 0;
@@ -252,15 +257,15 @@ fn properties_without_fonts(properties: &str) -> Option<String> {
             Event::Eof => return Some(kept),
             _ => depth,
         };
-        let is_fonts: bool = own_depth == 1
+        let is_left_out: bool = own_depth == 1
             && match &event {
                 Event::Start(element) | Event::Empty(element) => {
-                    element.local_name().as_ref() == b"rFonts"
+                    local_names.contains(&element.local_name().as_ref())
                 }
-                Event::End(element) => element.local_name().as_ref() == b"rFonts",
+                Event::End(element) => local_names.contains(&element.local_name().as_ref()),
                 _ => false,
             };
-        if own_depth > 0 && !is_fonts {
+        if own_depth > 0 && !is_left_out {
             kept.push_str(properties.get(start..reader.buffer_position() as usize)?);
         }
     }

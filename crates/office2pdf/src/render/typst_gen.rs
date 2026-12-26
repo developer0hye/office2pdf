@@ -7,19 +7,20 @@ use crate::config::ConvertOptions;
 use crate::error::ConvertError;
 use crate::ir::{
     Alignment, ArrowHead, AxisTickMark, BarBandLayout, BaselineShiftEm, Block, BorderLineStyle,
-    BorderSide, BreakClear, CellBorder, CellVerticalAlign, Chart, ChartGrouping, ChartType, Color,
-    ColumnLayout, Document, FixedElement, FixedElementKind, FixedPage, FloatingImage,
-    FloatingImageVerticalAnchor, FloatingShape, FloatingTable, FloatingTextBox, FlowPage,
-    FrameAnchor, GradientFill, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
-    HeaderFooterShapeContent, HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth,
-    IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
-    InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin, LineSpacing, LinkArea,
-    LinkTarget, List, ListKind, Margins, MathEquation, Metadata, PAGE_NUMBER_FIELD_CHAR, Page,
-    PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill,
-    PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind,
-    SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop,
-    Table, TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData,
-    TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
+    BorderSide, BreakClear, CHECKED_BOX_CHAR, CellBorder, CellVerticalAlign, Chart, ChartGrouping,
+    ChartType, Color, ColumnLayout, Document, EMPTY_BOX_CHAR, FixedElement, FixedElementKind,
+    FixedPage, FloatingImage, FloatingImageVerticalAnchor, FloatingShape, FloatingTable,
+    FloatingTextBox, FlowPage, FrameAnchor, GradientFill, HFInline, HeaderFooter,
+    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule,
+    HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
+    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
+    LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
+    Metadata, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap,
+    Paragraph, ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment,
+    PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo,
+    TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
+    TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
+    TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
@@ -74,7 +75,7 @@ pub(crate) use self::text::{
     EAST_ASIAN_AUTO_SPACE_EM, EAST_ASIAN_AUTO_SPACE_GLYPH, EAST_ASIAN_JUSTIFIED_GAP_CEILING_EM,
     EAST_ASIAN_JUSTIFIED_GAP_RATIO_TERM_PERCENT,
 };
-pub(crate) use self::text::{ends_with_tab, is_cjk_like};
+pub(crate) use self::text::{check_box_side_pt, ends_with_tab, is_check_box, is_cjk_like};
 
 /// A virtual file of the Typst compilation: an embedded image, or the data file
 /// that tells an output part its page numbers.

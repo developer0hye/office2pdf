@@ -1628,6 +1628,15 @@ pub(crate) const PAGE_NUMBER_FIELD_CHAR: char = '\u{11}';
 /// document's page count.
 pub(crate) const TOTAL_PAGES_FIELD_CHAR: char = '\u{12}';
 
+/// In-text marker for a check box of a legacy form field that is not checked: the
+/// renderer draws a square in its place, as large as the text of its run (issue
+/// #3000). Unicode keeps the character for the internal use of a program, so document
+/// text does not hold it.
+pub(crate) const EMPTY_BOX_CHAR: char = '\u{FDD2}';
+
+/// As [`EMPTY_BOX_CHAR`], for a check box that is checked.
+pub(crate) const CHECKED_BOX_CHAR: char = '\u{FDD3}';
+
 /// A table.
 #[derive(Debug, Clone, Default)]
 pub struct Table {
