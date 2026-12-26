@@ -1,4 +1,5 @@
-//! Rewrite what docx-rs cannot read in the parts that hold paragraphs.
+//! Rewrite what docx-rs cannot read, or reads with other values than Word's, in the
+//! parts that hold paragraphs.
 //!
 //! docx-rs and the raw-XML scans both read the rewritten package. They count the
 //! same paragraphs and runs that way.
@@ -10,11 +11,11 @@ use std::io::{Cursor, Read};
 use zip::ZipArchive;
 
 use super::docx_math::Equations;
-use super::docx_run_characters;
+use super::{docx_page_setup, docx_run_characters};
 use crate::error::ConvertError;
 
-/// The package `data` with the characters of [`docx_run_characters`] as text and
-/// a mark for each of its equations.
+/// The package `data` with the characters of [`docx_run_characters`] as text, the page
+/// setup of [`docx_page_setup`] and a mark for each of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -29,10 +30,14 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         let Some(xml) = read_part(&mut archive, &name) else {
             continue;
         };
-        let with_characters: Option<String> = docx_run_characters::as_text(&xml);
-        let marked: Option<String> =
-            equations.mark_part(with_characters.as_deref().unwrap_or(&xml));
-        if let Some(rewritten) = marked.or(with_characters) {
+        let mut rewritten: Option<String> = docx_run_characters::as_text(&xml);
+        if name == "word/document.xml" {
+            let with_page_setup: Option<String> =
+                docx_page_setup::with_word_defaults(rewritten.as_deref().unwrap_or(&xml));
+            rewritten = with_page_setup.or(rewritten);
+        }
+        let marked: Option<String> = equations.mark_part(rewritten.as_deref().unwrap_or(&xml));
+        if let Some(rewritten) = marked.or(rewritten) {
             parts.insert(name, rewritten.into_bytes());
         }
     }
@@ -44,7 +49,7 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         format = "DOCX",
         equations = equations.len(),
         parts = parts.len(),
-        "Rewrote what docx-rs cannot read"
+        "Rewrote parts for docx-rs"
     );
     let rewritten: Vec<u8> = super::replace_zip_parts(&mut archive, &parts)?;
     Ok((Cow::Owned(rewritten), equations))

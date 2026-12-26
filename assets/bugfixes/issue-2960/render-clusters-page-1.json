@@ -1,0 +1,711 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 341.28,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-63b8d1600c38",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.96,
+        "x": 501.6,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-340c2a1194a4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 436.32,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-338aeb73c413",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 143.04,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-a57d3d57abcf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 475.68,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-98fe80212d5a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 139.2,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-94b5ed44c05c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 401.28,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-2147a1ccbe45",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 318.72,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-8c01b3fb999c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 445.44,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-a9ece01d0f86",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.52,
+        "x": 147.36,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-e186234b5633",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 91.68,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-4ff326966eed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 522.72,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-51068cadfb58",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 125.28,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-28a4121a8ef0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 161.76,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-ddb158cff58a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 277.92,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-715a51f765e3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 354.24,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-018611f370e0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 252.48,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-b88d7194740d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 291.84,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-d498d414e473",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 300.0,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-f9dc9d4e27c2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 272.16,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-e49bb71e7197",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 362.88,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-c3e7f7a5c783",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 492.48,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-501e0b666332",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 371.04,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-bf8fc83cb3c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 135.36,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-a6ab194d02a8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 111.84,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-d5ba43281c14",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 167.52,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-428b5f4a4987",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 164.16,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-e98978d1bee1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 185.28,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-04558cd80344",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 77.76,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-c6e214b2284d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 180.0,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-e9bb8258a296",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 197.28,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-ccf9e17c64aa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-5b3d07393833",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 483.84,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-c29ea7532758",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-e9bf6471a53e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 244.8,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-fe0d64dca3e1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 178.08,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-1beec63e6b08",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 416.64,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-879cacf19688",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 384.96,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-b4c351bf392d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 261.12,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-50af5cda7083",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 236.64,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-cde941996dbe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 97.92,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-91c5d7a63451",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 456.48,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-a0dcd3c76498",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 186.24,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The page has the size and margins of Word and every line holds the same words. Line starts differ by at most 0.2pt and baselines by at most 0.15pt, which is sub-material (#1874)."
+      },
+      "id": "p1-9c2929f3ca72",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 43,
+    "duplicate": 0,
+    "total": 43,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
