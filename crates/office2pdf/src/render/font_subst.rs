@@ -36,7 +36,8 @@ use tracing::debug;
 use typst::text::{FontStretch, FontWeight};
 
 use crate::ir::{
-    Block, Document, FixedElementKind, HFInline, HeaderFooter, Page, Paragraph, Table,
+    Block, Document, FixedElementKind, HFInline, HeaderFooter, HeaderFooterShapeContent, Page,
+    Paragraph, Run, Table, TextStyle,
 };
 
 use super::font_context::FontSearchContext;
@@ -2189,15 +2190,15 @@ pub(crate) fn with_font_search_context<T>(
     })
 }
 
-/// Walk the IR tree rooted at a `Block`, calling `visitor` with each font
-/// family encountered and the run text it was declared over. The visitor
-/// returns `true` to continue walking or `false` to short-circuit. Returns
-/// `false` when the visitor short-circuited.
+/// Walk the IR tree rooted at a `Block`, calling `visitor` with each text it
+/// draws and the font family declared for it, `None` where the text leaves the
+/// family to the defaults. The visitor returns `true` to continue walking or
+/// `false` to short-circuit. Returns `false` when the visitor short-circuited.
 ///
 /// The text travels with the family because the face a run ends up in depends
 /// on both: the same family resolves to a different face over Hangul than over
 /// Latin (issue #617).
-fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(&str, &str) -> bool) -> bool {
+fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(Option<&str>, &str) -> bool) -> bool {
     match block {
         Block::Paragraph(paragraph) => visit_paragraph_fonts(paragraph, visitor),
         // A contents page's entries are built from what it points at, so it
@@ -2208,29 +2209,70 @@ fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(&str, &str) -> bool
         Block::FloatingTable(table) => visit_table_fonts(&table.table, visitor),
         Block::FloatingTextBox(text_box) => visit_blocks_fonts(&text_box.content, visitor),
         Block::TextFrame(frame) => visit_blocks_fonts(&frame.content, visitor),
-        Block::List(list) => list.items.iter().all(|item| {
-            item.content
-                .iter()
-                .all(|paragraph| visit_paragraph_fonts(paragraph, visitor))
-        }),
+        Block::List(list) => {
+            list.level_styles.values().all(|level| {
+                // The literal text of a number (`제1장`) decides the font, not
+                // the digits.
+                let number_literals: String = level
+                    .numbering_pattern
+                    .iter()
+                    .flat_map(|pattern| {
+                        pattern
+                            .pieces
+                            .iter()
+                            .map(|(literal, _)| literal.as_str())
+                            .chain([pattern.suffix.as_str()])
+                    })
+                    .collect();
+                let label: &str = level.marker_text.as_deref().unwrap_or(&number_literals);
+                let style: Option<&TextStyle> = level.marker_style.as_ref();
+                let family: Option<&str> = style.and_then(|style| style.font_family.as_deref());
+                // The bullet of a symbol font is drawn with another character
+                // (`displayable_bullet`), which that font may not have: finding the
+                // font would not help.
+                let (drawn_label, _) = crate::numbering::displayable_bullet(label, family);
+                let style: Option<&TextStyle> = style.filter(|_| drawn_label == label);
+                visit_text_fonts(style, &drawn_label, visitor)
+            }) && list.items.iter().all(|item| {
+                item.content
+                    .iter()
+                    .all(|paragraph| visit_paragraph_fonts(paragraph, visitor))
+            })
+        }
         Block::Chart(chart) => visit_chart_fonts(chart, visitor),
-        Block::DrawingGroup(group) => group.elements.iter().all(|element| match &element.kind {
-            FixedElementKind::TextBox(text_box) => visit_blocks_fonts(&text_box.content, visitor),
-            FixedElementKind::Table(table) => visit_table_fonts(table, visitor),
-            FixedElementKind::Chart(chart) => visit_chart_fonts(chart, visitor),
-            _ => true,
-        }),
+        Block::DrawingGroup(group) => group
+            .elements
+            .iter()
+            .all(|element| visit_element_fonts(&element.kind, visitor)),
         Block::Image(_)
         | Block::InlineImages(_)
         | Block::FloatingImage(_)
         | Block::FloatingShape(_)
         | Block::PageBreak
         | Block::ColumnBreak => true,
-        Block::MathEquation(_) => visitor(super::typst_gen::EQUATION_FONT, ""),
+        Block::MathEquation(_) => visitor(Some(super::typst_gen::EQUATION_FONT), ""),
     }
 }
 
-/// Offer the chart default and axis faces to the visitor with their text sample.
+/// Walk an element of a slide or of a drawing group.
+fn visit_element_fonts(
+    element: &FixedElementKind,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
+) -> bool {
+    match element {
+        FixedElementKind::TextBox(text_box) => visit_blocks_fonts(&text_box.content, visitor),
+        FixedElementKind::Table(table) => visit_table_fonts(table, visitor),
+        FixedElementKind::Chart(chart) => visit_chart_fonts(chart, visitor),
+        FixedElementKind::SmartArt(smart_art) => {
+            smart_art.items.iter().all(|node| visitor(None, &node.text))
+        }
+        FixedElementKind::Image(_) | FixedElementKind::Shape(_) => true,
+    }
+}
+
+/// Offer the chart default and axis faces to the visitor with their text
+/// sample, `None` for a face the chart leaves to the defaults, and walk the
+/// paragraphs of the shapes drawn on the chart.
 ///
 /// Chart strings decide each face's fallback chain as a run's text does.
 /// A document whose *only* font request
@@ -2240,7 +2282,7 @@ fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(&str, &str) -> bool
 /// meant to stop (issues #668, #461).
 pub(super) fn visit_chart_fonts(
     chart: &crate::ir::Chart,
-    visitor: &mut impl FnMut(&str, &str) -> bool,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
 ) -> bool {
     let sample: String = chart.text_sample();
     [
@@ -2254,37 +2296,68 @@ pub(super) fn visit_chart_fonts(
             .and_then(|axis| axis.text_font_family.as_deref()),
     ]
     .into_iter()
-    .flatten()
-    .all(|family| visitor(family, &sample))
+    .all(|family| visitor(declared_family(family), &sample))
+        && chart.user_shapes.iter().all(|shape| {
+            shape
+                .paragraphs
+                .iter()
+                .all(|paragraph| visit_paragraph_fonts(paragraph, visitor))
+        })
 }
 
 /// Walk a slice of blocks, calling `visitor` for each font family found.
-fn visit_blocks_fonts(blocks: &[Block], visitor: &mut impl FnMut(&str, &str) -> bool) -> bool {
+fn visit_blocks_fonts(
+    blocks: &[Block],
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
+) -> bool {
     blocks.iter().all(|block| visit_block_fonts(block, visitor))
+}
+
+/// Call `visitor` with the families that draw `text`: the East Asian one of the
+/// style where the text has such characters, and the Latin one.
+fn visit_text_fonts(
+    style: Option<&TextStyle>,
+    text: &str,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
+) -> bool {
+    let latin: Option<&str> = declared_family(style.and_then(|style| style.font_family.as_deref()));
+    let east_asian: Option<&str> =
+        declared_family(style.and_then(|style| style.east_asian_font_family.as_deref()))
+            .filter(|_| text_script(text) != TextScript::Latin);
+    match east_asian {
+        Some(east_asian) => visitor(Some(east_asian), text) && visitor(latin, ""),
+        None => visitor(latin, text),
+    }
+}
+
+/// Walk runs, calling `visitor` for the fonts of each.
+fn visit_runs_fonts(runs: &[Run], visitor: &mut impl FnMut(Option<&str>, &str) -> bool) -> bool {
+    runs.iter().all(|run| {
+        visit_text_fonts(Some(&run.style), &run.text, visitor)
+            // Neither a note nor an inline text box is in the body's flow, so
+            // walk them here or their declared faces fall back to the engine
+            // default (issues #1690, #1889, #2938).
+            && run
+                .footnote
+                .as_ref()
+                .is_none_or(|note| visit_runs_fonts(note, visitor))
+            && run
+                .inline_box
+                .as_ref()
+                .is_none_or(|inline_box| visit_blocks_fonts(&inline_box.content, visitor))
+    })
 }
 
 /// Walk a `Paragraph`'s runs, calling `visitor` for each font family.
 fn visit_paragraph_fonts(
     paragraph: &Paragraph,
-    visitor: &mut impl FnMut(&str, &str) -> bool,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
 ) -> bool {
-    paragraph.runs.iter().all(|run| {
-        if !declared_family(run.style.font_family.as_deref())
-            .is_none_or(|family| visitor(family, &run.text))
-        {
-            return false;
-        }
-        // An inline text box's flow is not in the body, so walk its paragraphs
-        // and nested table cells here or their declared faces fall back to the
-        // engine default (issues #1690, #1889).
-        run.inline_box
-            .as_ref()
-            .is_none_or(|inline_box| visit_blocks_fonts(&inline_box.content, visitor))
-    })
+    visit_runs_fonts(&paragraph.runs, visitor)
 }
 
 /// Walk a `Table`'s cells, calling `visitor` for each font family found.
-fn visit_table_fonts(table: &Table, visitor: &mut impl FnMut(&str, &str) -> bool) -> bool {
+fn visit_table_fonts(table: &Table, visitor: &mut impl FnMut(Option<&str>, &str) -> bool) -> bool {
     table.rows.iter().all(|row| {
         row.cells
             .iter()
@@ -2292,20 +2365,67 @@ fn visit_table_fonts(table: &Table, visitor: &mut impl FnMut(&str, &str) -> bool
     })
 }
 
-/// Walk a `HeaderFooter`'s paragraphs, calling `visitor` for each font family.
+/// Walk a `HeaderFooter`'s paragraphs and the tables that float in it, calling
+/// `visitor` for each font family.
 fn visit_header_footer_fonts(
     header_footer: &HeaderFooter,
-    visitor: &mut impl FnMut(&str, &str) -> bool,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
 ) -> bool {
     header_footer.paragraphs.iter().all(|paragraph| {
         paragraph.elements.iter().all(|inline| match inline {
-            HFInline::Run(run) => declared_family(run.style.font_family.as_deref())
-                .is_none_or(|family| visitor(family, &run.text)),
-            HFInline::Image(_)
-            | HFInline::PageNumber(_)
-            | HFInline::TotalPages(_)
-            | HFInline::PositionedTab(_) => true,
+            HFInline::Run(run) => visit_runs_fonts(std::slice::from_ref(run), visitor),
+            HFInline::PageNumber(style) | HFInline::TotalPages(style) => {
+                visit_text_fonts(Some(style), "", visitor)
+            }
+            HFInline::Image(_) | HFInline::PositionedTab(_) => true,
         })
+    }) && header_footer
+        .shapes
+        .iter()
+        .all(|shape| match &shape.content {
+            HeaderFooterShapeContent::Table(table) => visit_table_fonts(table, visitor),
+            HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => true,
+        })
+}
+
+/// Walk every text of the document, as [`visit_block_fonts`] does for a block.
+/// The margin line numbers, which take the document's default font, are not
+/// walked.
+fn visit_document_fonts(
+    doc: &Document,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
+) -> bool {
+    doc.pages.iter().all(|page| match page {
+        Page::Flow(page) | Page::FlowContinuous(page) => {
+            page.stories()
+                .all(|story| visit_header_footer_fonts(story, visitor))
+                && visit_blocks_fonts(&page.content, visitor)
+        }
+        Page::Fixed(page) => page
+            .elements
+            .iter()
+            .all(|element| visit_element_fonts(&element.kind, visitor)),
+        // Worksheet drawings carry their own text; a workbook whose only font
+        // request comes from a shape label or a chart still needs the font
+        // search context, or the compiler never sees the directories that hold
+        // the requested face (issue #461).
+        Page::Sheet(page) => {
+            [&page.header, &page.footer]
+                .into_iter()
+                .flatten()
+                .all(|story| visit_header_footer_fonts(story, visitor))
+                && visit_table_fonts(&page.table, visitor)
+                && page.text_boxes.iter().all(|text_box| {
+                    text_box
+                        .paragraphs
+                        .iter()
+                        .all(|paragraph| visit_paragraph_fonts(paragraph, visitor))
+                })
+                && page
+                    .charts
+                    .iter()
+                    .all(|sheet_chart| visit_chart_fonts(&sheet_chart.chart, visitor))
+        }
     })
 }
 
@@ -2316,19 +2436,7 @@ fn declared_family(font_family: Option<&str>) -> Option<&str> {
         .filter(|family| !family.is_empty())
 }
 
-fn block_requests_font_family(block: &Block) -> bool {
-    !visit_block_fonts(block, &mut font_family_uses_context_free_fallbacks)
-}
-
-fn table_requests_font_family(table: &Table) -> bool {
-    !visit_table_fonts(table, &mut font_family_uses_context_free_fallbacks)
-}
-
-fn header_footer_requests_font_family(header_footer: &HeaderFooter) -> bool {
-    !visit_header_footer_fonts(header_footer, &mut font_family_uses_context_free_fallbacks)
-}
-
-fn font_family_uses_context_free_fallbacks(font_family: &str, _text: &str) -> bool {
+fn text_uses_context_free_fallbacks(font_family: Option<&str>, text: &str) -> bool {
     // These two families' static substitution chains are sufficient for Typst
     // to select the installed face, so the separate availability scan is
     // skipped for them. Both are ubiquitous, and Times New Roman is also the
@@ -2338,91 +2446,34 @@ fn font_family_uses_context_free_fallbacks(font_family: &str, _text: &str) -> bo
     // host that does not install the face: the scan is what emits
     // `ConvertWarning::FallbackUsed`, and a synthetic default is not a request
     // the document made.
-    CONTEXT_FREE_FALLBACK_FAMILIES
-        .iter()
-        .any(|family| font_family.eq_ignore_ascii_case(family))
+    //
+    // That holds for Latin text only. Neither family has East Asian
+    // characters, and the faces that Word takes for them, such as Batang,
+    // Gulim or Malgun Gothic, come with Office for Mac and not with the
+    // system, so only the scan finds them there (issue #2938). A substitution
+    // that it then reports, also for the synthetic default, did take place.
+    text_script(text) == TextScript::Latin
+        && font_family.is_none_or(|font_family| {
+            CONTEXT_FREE_FALLBACK_FAMILIES
+                .iter()
+                .any(|family| font_family.eq_ignore_ascii_case(family))
+        })
 }
 
-/// Families the availability scan skips; see
-/// [`font_family_uses_context_free_fallbacks`].
+/// Families the availability scan skips for Latin text; see
+/// [`text_uses_context_free_fallbacks`].
 const CONTEXT_FREE_FALLBACK_FAMILIES: [&str; 2] = ["Arial", "Times New Roman"];
 
 /// A family as declared, paired with the script of the text it was declared
 /// over. Both halves decide which face the run ends up in.
 type FontRequest = (String, TextScript);
 
-fn collect_block_fonts(block: &Block, fonts: &mut BTreeSet<FontRequest>) {
-    visit_block_fonts(block, &mut |font, text| {
-        fonts.insert((font.to_string(), text_script(text)));
-        true
-    });
-}
-
-fn collect_table_fonts(table: &Table, fonts: &mut BTreeSet<FontRequest>) {
-    visit_table_fonts(table, &mut |font, text| {
-        fonts.insert((font.to_string(), text_script(text)));
-        true
-    });
-}
-
-fn collect_header_footer_fonts(header_footer: &HeaderFooter, fonts: &mut BTreeSet<FontRequest>) {
-    visit_header_footer_fonts(header_footer, &mut |font, text| {
-        fonts.insert((font.to_string(), text_script(text)));
-        true
-    });
-}
-
 fn collect_document_font_requests(doc: &Document) -> BTreeSet<FontRequest> {
     let mut fonts = BTreeSet::new();
-
-    for page in &doc.pages {
-        match page {
-            Page::Flow(page) | Page::FlowContinuous(page) => {
-                for story in page.stories() {
-                    collect_header_footer_fonts(story, &mut fonts);
-                }
-                for block in &page.content {
-                    collect_block_fonts(block, &mut fonts);
-                }
-            }
-            Page::Fixed(page) => {
-                for element in &page.elements {
-                    match &element.kind {
-                        FixedElementKind::TextBox(text_box) => {
-                            for block in &text_box.content {
-                                collect_block_fonts(block, &mut fonts);
-                            }
-                        }
-                        FixedElementKind::Table(table) => collect_table_fonts(table, &mut fonts),
-                        FixedElementKind::Chart(chart) => {
-                            visit_chart_fonts(chart, &mut |font, text| {
-                                fonts.insert((font.to_string(), text_script(text)));
-                                true
-                            });
-                        }
-                        FixedElementKind::Image(_)
-                        | FixedElementKind::Shape(_)
-                        | FixedElementKind::SmartArt(_) => {}
-                    }
-                }
-            }
-            Page::Sheet(page) => {
-                if let Some(header) = &page.header {
-                    collect_header_footer_fonts(header, &mut fonts);
-                }
-                if let Some(footer) = &page.footer {
-                    collect_header_footer_fonts(footer, &mut fonts);
-                }
-                collect_table_fonts(&page.table, &mut fonts);
-                for text_box in &page.text_boxes {
-                    for paragraph in &text_box.paragraphs {
-                        collect_block_fonts(&Block::Paragraph(paragraph.clone()), &mut fonts);
-                    }
-                }
-            }
-        }
-    }
-
+    visit_document_fonts(doc, &mut |font, text| {
+        fonts.extend(font.map(|font| (font.to_string(), text_script(text))));
+        true
+    });
     fonts
 }
 
@@ -2460,49 +2511,9 @@ pub(crate) fn document_requests_bundled_selawik(doc: &Document) -> bool {
         .any(|(family, _)| normalized_lookup_key(&family) == "segoe ui")
 }
 
+/// Whether the document has a text whose face only the font search can find.
 pub(crate) fn document_requests_font_families(doc: &Document) -> bool {
-    doc.pages.iter().any(|page| match page {
-        Page::Flow(page) | Page::FlowContinuous(page) => {
-            page.stories().any(header_footer_requests_font_family)
-                || page.content.iter().any(block_requests_font_family)
-        }
-        Page::Fixed(page) => page.elements.iter().any(|element| match &element.kind {
-            FixedElementKind::TextBox(text_box) => {
-                text_box.content.iter().any(block_requests_font_family)
-            }
-            FixedElementKind::Table(table) => table_requests_font_family(table),
-            // A slide whose only font request is a chart's face still needs the
-            // context resolved (#668).
-            FixedElementKind::Chart(chart) => {
-                !visit_chart_fonts(chart, &mut font_family_uses_context_free_fallbacks)
-            }
-            FixedElementKind::Image(_)
-            | FixedElementKind::Shape(_)
-            | FixedElementKind::SmartArt(_) => false,
-        }),
-        Page::Sheet(page) => {
-            page.header
-                .as_ref()
-                .is_some_and(header_footer_requests_font_family)
-                || page
-                    .footer
-                    .as_ref()
-                    .is_some_and(header_footer_requests_font_family)
-                || table_requests_font_family(&page.table)
-                // Worksheet drawings carry their own runs; a workbook whose
-                // only font request comes from a shape label still needs the
-                // font search context, or the compiler never sees the
-                // directories that hold the requested face (issue #461).
-                || page.text_boxes.iter().any(sheet_text_box_requests_font_family)
-        }
-    })
-}
-
-fn sheet_text_box_requests_font_family(text_box: &crate::ir::SheetTextBox) -> bool {
-    text_box
-        .paragraphs
-        .iter()
-        .any(|paragraph| block_requests_font_family(&Block::Paragraph(paragraph.clone())))
+    !visit_document_fonts(doc, &mut text_uses_context_free_fallbacks)
 }
 
 /// The face a run declaring `font_family` over `script` actually renders in, or
@@ -2594,3 +2605,7 @@ mod east_asian_slot_tests;
 #[cfg(test)]
 #[path = "font_subst_own_families_tests.rs"]
 mod own_families_tests;
+
+#[cfg(test)]
+#[path = "font_subst_request_tests.rs"]
+mod request_tests;
