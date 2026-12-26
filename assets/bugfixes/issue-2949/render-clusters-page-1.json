@@ -1,0 +1,919 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 422.3232,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 440.64,
+        "x": 72.0,
+        "y": 163.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-e5d860108ccb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 422.0928,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 440.64,
+        "x": 72.0,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-8bc29858f0ac",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 286.08,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-644f30d7e77f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.56,
+        "x": 137.28,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-c0f166e7205e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 73.44,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-6ff303a07094",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 73.44,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-b1b201cae904",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 133.92,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-69be6bac2668",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 276.96,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-9b7be63bd231",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 80.64,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-d18cafc7431d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 244.32,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-609151f67d4f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 106.56,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-e11c4cefce3e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 142.08,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-e54a4799d178",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.52,
+        "x": 91.2,
+        "y": 141.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-1547cc59e08e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 140.16,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-513905327a30",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 135.84,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-bee66354e782",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 428.16,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-eaaf81740df5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 362.4,
+        "y": 237.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-2eef3bd83f95",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 437.28,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-6fb60a1b2c40",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 257.28,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-3d2465b0c4cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 395.52,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-8d6e18a1bcff",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 325.44,
+        "y": 221.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-f32e416afd51",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 87.36,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-a4496eecc3a8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 316.32,
+        "y": 237.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-ff4d9f3f133a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 80.16,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-367eaad3604f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 118.08,
+        "y": 207.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-3216e5c85f14",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 86.88,
+        "y": 207.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-a9852d61f3af",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 82.56,
+        "y": 239.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-067776b17949",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 86.4,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-04731b58fd7d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 291.84,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-b7e0b9ac1a56",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 94.56,
+        "y": 223.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-ab4d13054f44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 73.44,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-4ae944057e49",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 382.56,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-67a9c92e2285",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 231.84,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-cb892c71027c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 431.04,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-eefad6a4d050",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 83.04,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-41c9b54903ab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 421.92,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-77ca8fbfed04",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 153.12,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-7d5011f2f296",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 108.48,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-06f88e49096a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-825d50c6a9c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 119.52,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-2bdb8a916dc2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 88.8,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-c7b18d060807",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 151.2,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-a494072de17f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 88.8,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-58947a3057a3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 149.28,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-036ce7b1679d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 122.88,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-642958d3f84b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 105.6,
+        "y": 207.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-c7b187651cd4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 87.36,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-6df8b9da98a7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 82.56,
+        "y": 223.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-5a620202511e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 93.12,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-7c3d6eea727f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 103.2,
+        "y": 142.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-5e88d4620f7d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 128.64,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-15a0608df3d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 110.88,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-ca6d8bb31293",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 112.8,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-a9d03e38889a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 331.2,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-8b48876a6987",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 107.04,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-9dfcdf00d0d3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 105.12,
+        "y": 115.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters and table lines: every line has Word's words and breaks, and every number stands at Word's horizontal place. The first letters stand within 0.14pt of Word's horizontally and the line widths differ by at most 0.2%. The baselines differ by 0.36pt on average and 0.58pt at most; five text instances in three lines ('* weighed twice', 'Filter paper', 'Transport') stand 0.53 to 0.58pt higher than in Word. The table lines stand within 0.12pt of Word's vertically and end 0.4pt short of them at the right."
+      },
+      "id": "p1-814c396b5356",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 56,
+    "duplicate": 0,
+    "total": 56,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

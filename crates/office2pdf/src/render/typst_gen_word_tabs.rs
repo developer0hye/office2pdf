@@ -272,7 +272,7 @@ pub(super) fn write_word_tabs(
             write_entry(out, "tail", &tail, eojeol_wrap)?;
         }
         write_entry(out, "lead", &tab_segment_lead_runs(&text), eojeol_wrap)?;
-        if let Some(anchor) = extract_decimal_anchor_runs(&text) {
+        if let Some(anchor) = extract_decimal_anchor_runs(&text, tab_stops) {
             // Measured for its width only, which a frame does not change.
             write_entry(out, "anchor", &anchor, EojeolWrap::Syllable)?;
         }

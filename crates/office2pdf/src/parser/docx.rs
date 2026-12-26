@@ -74,6 +74,8 @@ use self::text::{
     word_built_in_doc_defaults,
 };
 
+#[path = "docx_cell_decimal_tabs.rs"]
+mod cell_decimal_tabs;
 #[path = "docx_contexts.rs"]
 mod contexts;
 #[path = "docx_font_table.rs"]

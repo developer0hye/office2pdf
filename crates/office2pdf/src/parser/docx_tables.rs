@@ -1,3 +1,4 @@
+use super::cell_decimal_tabs::write_implied_decimal_tabs;
 use super::contexts::{DocxConversionContext, ResolvedTableStyle, apply_table_text_style};
 use super::{
     Alignment, Block, BorderLineStyle, BorderSide, CellBorder, CellVerticalAlign, Color,
@@ -435,7 +436,7 @@ fn extract_raw_rows(
                     column_count,
                 )
             });
-            let content = extract_cell_content(
+            let mut content = extract_cell_content(
                 cell,
                 CellContentExtractionContext {
                     is_hidden: vmerge.as_deref() == Some("continue"),
@@ -443,6 +444,7 @@ fn extract_raw_rows(
                 },
                 table_space_after,
             );
+            write_implied_decimal_tabs(&mut content);
             if let Some(picture_height) = in_cell_floating_picture_height(cell) {
                 in_cell_picture_floor = Some(
                     in_cell_picture_floor.map_or(picture_height, |floor| floor.max(picture_height)),

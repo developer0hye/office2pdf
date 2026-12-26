@@ -5136,7 +5136,7 @@ fn write_tab_segment_bindings(
         "  let tab_segment_width_{index} = measure(tab_segment_{index}).width"
     );
 
-    if let Some(anchor_runs) = extract_decimal_anchor_runs(segment) {
+    if let Some(anchor_runs) = extract_decimal_anchor_runs(segment, tab_stops) {
         let _ = write!(out, "  let tab_decimal_anchor_{index} = [");
         // Measured for its width only, which a frame does not change, so the
         // anchor stays the plain emission.
@@ -6070,7 +6070,15 @@ fn split_runs_on_tabs(runs: &[Run]) -> Vec<Vec<Run>> {
     segments
 }
 
-fn extract_decimal_anchor_runs(runs: &[Run]) -> Option<Vec<Run>> {
+/// What of `runs` stands before a decimal stop. `None` if that is all of them, or
+/// if no stop is a decimal one.
+fn extract_decimal_anchor_runs(runs: &[Run], tab_stops: Option<&[TabStop]>) -> Option<Vec<Run>> {
+    if !tab_stops?
+        .iter()
+        .any(|stop| stop.alignment == TabAlignment::Decimal)
+    {
+        return None;
+    }
     let visible_text: String = runs
         .iter()
         .filter(|run| run.footnote.is_none())
@@ -6116,48 +6124,44 @@ fn extract_decimal_anchor_runs(runs: &[Run]) -> Option<Vec<Run>> {
     None
 }
 
+/// Where the part of `text` that ends at a decimal tab stop ends. `None` if all
+/// of it does.
+///
+/// Word 16.118.1 and PowerPoint for Mac end it at the first decimal sign or at
+/// the end of a number that comes first, Word also at a sign outside a number
+/// (`sum. of 3`). A comma that groups digits belongs to the number, a space does
+/// not (issue #2949).
+///
+/// The sign is not the document's: Word exports the same with `w:decimalSymbol`
+/// set to a comma. The setting of the reader's computer is unknown here, so it is
+/// a point, and a comma where the number shows it: the comma of `1.234,56` or
+/// `12,5` separates no group of three digits.
 fn find_decimal_separator_offset(text: &str) -> Option<usize> {
-    let separator = text.char_indices().rev().find(|(offset, ch)| {
-        matches!(ch, '.' | ',')
-            && has_ascii_digit_before(text, *offset)
-            && has_ascii_digit_after(text, *offset + ch.len_utf8())
-    })?;
-
-    if is_grouped_integer(
-        &text
-            .chars()
-            .filter(|ch| ch.is_ascii_digit() || matches!(ch, '.' | ','))
-            .collect::<String>(),
-        separator.1,
-    ) {
-        return None;
+    if let Some(comma) = find_decimal_comma(text) {
+        return Some(comma);
     }
-
-    Some(separator.0)
+    let mut follows_number: bool = false;
+    text.char_indices().find_map(|(offset, ch)| {
+        if ch.is_numeric() {
+            follows_number = true;
+            return None;
+        }
+        (ch == '.' || (follows_number && ch != ',')).then_some(offset)
+    })
 }
 
-fn has_ascii_digit_before(text: &str, offset: usize) -> bool {
-    text[..offset].chars().rev().any(|ch| ch.is_ascii_digit())
-}
-
-fn has_ascii_digit_after(text: &str, offset: usize) -> bool {
-    text[offset..].chars().any(|ch| ch.is_ascii_digit())
-}
-
-fn is_grouped_integer(text: &str, separator: char) -> bool {
-    if text
-        .chars()
-        .any(|ch| matches!(ch, '.' | ',') && ch != separator)
-    {
-        return false;
-    }
-
-    let parts: Vec<&str> = text.split(separator).collect();
-    parts.len() > 1
-        && parts
-            .iter()
-            .all(|part| !part.is_empty() && part.chars().all(|ch| ch.is_ascii_digit()))
-        && parts[1..].iter().all(|part| part.len() == 3)
+/// The comma after a digit that ends the whole part of a number.
+fn find_decimal_comma(text: &str) -> Option<usize> {
+    text.match_indices(',').find_map(|(offset, comma)| {
+        let after: &str = &text[offset + comma.len()..];
+        let decimals: usize = after.chars().take_while(char::is_ascii_digit).count();
+        let continues: bool = after[decimals..].starts_with(['.', ',']);
+        (text[..offset].ends_with(|ch: char| ch.is_ascii_digit())
+            && decimals != 0
+            && decimals != 3
+            && !continues)
+            .then_some(offset)
+    })
 }
 
 /// The advance of tab `index` from the pen held in `prefix_width_var`, whose
@@ -6171,8 +6175,8 @@ fn build_tab_advance_expr(
     default_tab_width_pt: f64,
 ) -> String {
     let segment_width_var = format!("tab_segment_width_{index}");
-    let decimal_width_var =
-        extract_decimal_anchor_runs(segment).map(|_| format!("tab_decimal_width_{index}"));
+    let decimal_width_var = extract_decimal_anchor_runs(segment, tab_stops)
+        .map(|_| format!("tab_decimal_width_{index}"));
     let default_expr = build_default_tab_advance_expr(remainder_var, default_tab_width_pt);
 
     let Some(tab_stops) = tab_stops else {
