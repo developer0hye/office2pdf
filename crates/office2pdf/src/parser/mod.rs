@@ -68,7 +68,11 @@ pub(crate) fn replace_zip_parts(
             writer.start_file(name, options).map_err(parse_err)?;
             writer.write_all(part).map_err(parse_err)?;
         } else {
-            writer.raw_copy_file(entry).map_err(parse_err)?;
+            // Unlike `raw_copy_file`, this leaves out the extra fields, some of
+            // which the writer refuses. Only the parser reads this package.
+            writer
+                .raw_copy_file_touch(entry, zip::DateTime::default(), None)
+                .map_err(parse_err)?;
         }
     }
     Ok(writer.finish().map_err(parse_err)?.into_inner())
@@ -121,6 +125,51 @@ mod tests {
             matches!(err, ConvertError::Parse(_)),
             "Expected Parse error, got: {err:?}"
         );
+    }
+
+    /// Info-ZIP, the `zip` command of Linux and macOS, writes the owner of a
+    /// file into an extra field whose number the zip writer refuses to write.
+    #[test]
+    fn a_part_is_replaced_in_a_package_made_by_the_zip_command() {
+        // An unassigned number of the same length, which the writer accepts,
+        // stands for the "ux" field until the archive is complete.
+        const STAND_IN: u16 = 0x7876;
+        let mut options = zip::write::FullFileOptions::default();
+        for central_directory_only in [false, true] {
+            options
+                .add_extra_field(
+                    STAND_IN,
+                    [1, 4, 0xF5, 1, 0, 0, 4, 20, 0, 0, 0],
+                    central_directory_only,
+                )
+                .unwrap();
+        }
+        let mut writer = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        for (name, text) in [("kept.xml", "kept"), ("replaced.xml", "before")] {
+            writer.start_file(name, options.clone()).unwrap();
+            writer.write_all(text.as_bytes()).unwrap();
+        }
+        let mut package: Vec<u8> = writer.finish().unwrap().into_inner();
+        for index in 0..package.len() - 1 {
+            if package[index..index + 2] == STAND_IN.to_le_bytes() {
+                package[index..index + 2].copy_from_slice(b"ux");
+            }
+        }
+
+        let parts = HashMap::from([("replaced.xml".to_string(), b"after".to_vec())]);
+        let replaced: Vec<u8> = replace_zip_parts(&mut open_zip(&package).unwrap(), &parts)
+            .expect("the extra field does not matter");
+
+        let mut archive = open_zip(&replaced).unwrap();
+        for (name, expected) in [("kept.xml", "kept"), ("replaced.xml", "after")] {
+            let mut entry = archive.by_name(name).unwrap();
+            let mut text = String::new();
+            std::io::Read::read_to_string(&mut entry, &mut text).unwrap();
+            assert_eq!(text, expected);
+            // Checked too because another crate of the workspace can turn on
+            // the zip feature that lets the writer accept the field.
+            assert!(entry.extra_data().is_none_or(|data| data.is_empty()));
+        }
     }
 
     #[test]
