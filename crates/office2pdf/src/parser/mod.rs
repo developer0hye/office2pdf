@@ -7,6 +7,7 @@ pub mod docx;
 mod docx_alt_chunk;
 mod docx_html_import;
 mod docx_math;
+mod docx_page_setup;
 mod docx_paragraph_gaps;
 mod docx_run_characters;
 mod docx_story_parts;
