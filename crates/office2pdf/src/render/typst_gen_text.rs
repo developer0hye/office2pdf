@@ -5432,15 +5432,18 @@ fn generate_runs_with_metrics(
     // Everything between a framed eojeol or an overlong Latin token is
     // coalesced and spliced back into whole runs before it is emitted, so a
     // paragraph whose tokens all fit keeps byte-identical markup.
-    let latin_metric_shell: Option<TextStyle> = overlong_latin_metric_shell(runs);
     let mut units: Vec<WordUnit> = Vec::new();
     for token in split_runs_into_eojeol_tokens(runs) {
         if is_framed_eojeol(&token, measure_pt) {
             units.push(WordUnit::FramedEojeol(token));
-        } else if let Some(chunks) = latin_metric_shell
-            .as_ref()
-            .and_then(|_| split_overlong_latin_token(&token, measure_pt))
-        {
+        } else if let Some(chunks) = split_overlong_latin_token(
+            match units.last() {
+                Some(WordUnit::Plain(before)) => before,
+                _ => &[],
+            },
+            &token,
+            measure_pt,
+        ) {
             units.push(WordUnit::OverlongLatin(chunks));
         } else if let Some(WordUnit::Plain(unframed)) = units.last_mut() {
             unframed.extend(token);
@@ -5452,10 +5455,10 @@ fn generate_runs_with_metrics(
     let has_overlong_latin: bool = units
         .iter()
         .any(|unit| matches!(unit, WordUnit::OverlongLatin(_)));
-    if has_overlong_latin {
-        let shell = latin_metric_shell
-            .as_ref()
-            .expect("an overlong Latin unit requires its metric shell");
+    let latin_metric_shell: Option<TextStyle> = has_overlong_latin
+        .then(|| overlong_latin_metric_shell(runs))
+        .flatten();
+    if let Some(shell) = &latin_metric_shell {
         let paragraph_text: String = runs.iter().map(|run| run.text.as_str()).collect();
         out.push_str("#text(");
         write_text_params_for_text(out, shell, &paragraph_text);
@@ -5482,16 +5485,17 @@ fn generate_runs_with_metrics(
                     if index + 1 < chunks.len() {
                         // The boundary was already measured against the real
                         // line, so force it without adding a character to the
-                        // PDF text layer. Keeping it inside the metric shell
-                        // preserves the original line advance even when the
-                        // pieces have different colours or links (#1454).
+                        // PDF text layer. Where the paragraph has a metric
+                        // shell, that preserves the original line advance even
+                        // when the pieces have different colours or links
+                        // (#1454).
                         out.push_str("#linebreak()");
                     }
                 }
             }
         }
     }
-    if has_overlong_latin {
+    if latin_metric_shell.is_some() {
         out.push(']');
     }
 }
@@ -5503,8 +5507,8 @@ fn generate_runs_with_metrics(
 /// once one run becomes neighbouring `#text` nodes. One surrounding text scope
 /// retains the paragraph's original family, size, weight and style while the
 /// nested runs continue to carry their own colour, decoration and hyperlink.
-/// The conservative gate leaves mixed metric faces and non-Latin paragraphs on
-/// their existing path until their per-line shell can be modelled safely.
+/// Only a paragraph of one metric face in basic Latin gets the scope; the runs
+/// of any other one bring their own line metrics to each line.
 fn overlong_latin_metric_shell(runs: &[Run]) -> Option<TextStyle> {
     let visible: Vec<&Run> = runs
         .iter()
@@ -5568,21 +5572,42 @@ struct EojeolPiece {
 /// Word line.
 ///
 /// Typst keeps a Latin word unbroken even when it is wider than its container;
-/// Word instead moves the token to a fresh line and then breaks it at a
-/// character boundary. Only a token proven wider than the paragraph's real
-/// measure reaches this path. Fitting words therefore retain the engine's
-/// ordinary word-level breaking, kerning, and run emission.
+/// Word instead moves the token to a fresh line, unless it cannot start one,
+/// and then breaks it at a character boundary. `before` is the text that ends
+/// at the token.
+///
+/// Only a token proven wider than the paragraph's real measure, together with
+/// the word it cannot leave ([`glued_word_advance_pt`]), reaches this path.
+/// Fitting words therefore retain the engine's ordinary word-level breaking,
+/// kerning, and run emission.
 ///
 /// Each returned chunk preserves the original run indices, styles and links.
 /// [`generate_runs_with_metrics`] places a markup line break between chunks,
 /// so no hidden character reaches the PDF text layer.
 fn split_overlong_latin_token(
+    before: &[EojeolPiece],
     token: &[EojeolPiece],
     measure_pt: Option<f64>,
 ) -> Option<Vec<Vec<EojeolPiece>>> {
+    // Far wider than a basic-Latin character of a text face, so most words need
+    // no measuring.
+    const WIDEST_CHARACTER_EM: f64 = 2.5;
     let measure_pt = measure_pt.filter(|measure| *measure > 0.0)?;
+    let line_start_pt: f64 = glued_word_advance_pt(before, token);
+    let widest_pt: f64 = token
+        .iter()
+        .map(|piece| {
+            let size_pt: f64 = piece.run.style.font_size?;
+            Some(piece.run.text.len() as f64 * size_pt * WIDEST_CHARACTER_EM)
+        })
+        .sum::<Option<f64>>()?;
+    if measure_pt <= line_start_pt || line_start_pt + widest_pt <= measure_pt {
+        return None;
+    }
     if token.iter().any(|piece| {
         piece.run.footnote.is_some()
+            || piece.run.style.vertical_align.is_some()
+            || piece.run.style.baseline_shift.is_some()
             || piece
                 .run
                 .style
@@ -5604,12 +5629,12 @@ fn split_overlong_latin_token(
         token_advance_pt += glyphs.iter().map(|(_, advance_pt)| advance_pt).sum::<f64>();
         measured_pieces.push((piece, glyphs));
     }
-    if token_advance_pt <= measure_pt {
+    if line_start_pt + token_advance_pt <= measure_pt {
         return None;
     }
 
     let mut chunks: Vec<Vec<EojeolPiece>> = vec![Vec::new()];
-    let mut chunk_advance_pt: f64 = 0.0;
+    let mut chunk_advance_pt: f64 = line_start_pt;
     for (piece, glyphs) in measured_pieces {
         if glyphs.is_empty() {
             chunks
@@ -5639,6 +5664,36 @@ fn split_overlong_latin_token(
     }
 
     (chunks.len() > 1).then_some(chunks)
+}
+
+/// The width of the last word and the spaces of `before`, when `token` cannot
+/// start a line of its own.
+///
+/// Typst breaks no line in front of a period or other closing punctuation, also
+/// not after a space, so `Name: ........` stays together. Word 16.118.1 for Mac
+/// keeps the same characters with the word before them (probed with rows of
+/// each), except `/`, which starts a line there.
+fn glued_word_advance_pt(before: &[EojeolPiece], token: &[EojeolPiece]) -> f64 {
+    let first: Option<char> = token.iter().find_map(|piece| piece.run.text.chars().next());
+    if !first.is_some_and(|first| "!),./:;?]}".contains(first)) {
+        return 0.0;
+    }
+    let mut advance_pt: f64 = 0.0;
+    let mut in_word = false;
+    for piece in before.iter().rev() {
+        let text: &str = &piece.run.text;
+        let word_start: Option<usize> = text.char_indices().rev().find_map(|(offset, ch)| {
+            in_word |= !ch.is_whitespace();
+            (ch == '\n' || (in_word && ch.is_whitespace())).then_some(offset + ch.len_utf8())
+        });
+        let mut glued: Run = piece.run.clone();
+        glued.text = text[word_start.unwrap_or(0)..].to_string();
+        advance_pt += run_advance_with_typst_fallback_pt(&glued).unwrap_or(0.0);
+        if word_start.is_some() {
+            break;
+        }
+    }
+    advance_pt
 }
 
 /// The characters of a run with their advances in points; `None` if a face is unknown.
@@ -8212,6 +8267,7 @@ pub(super) fn escape_typst(text: &str) -> String {
     let mut char_index: usize = 0;
 
     let mut after_linebreak = false;
+    let mut after_period = false;
     while let Some(ch) = chars.next() {
         let should_escape_list_prefix: bool = line_leading_marker == Some(char_index);
 
@@ -8263,7 +8319,14 @@ pub(super) fn escape_typst(text: &str) -> String {
                 result.push('\\');
                 result.push(ch);
             }
-            '.' if enum_marker_dot == Some(char_index) => {
+            // Three periods in a row are the shorthand of an ellipsis (issue
+            // #2413). Neighbouring runs can add up to three, so a pair and a
+            // period that is a whole run are escaped too.
+            '.' if enum_marker_dot == Some(char_index)
+                || after_period
+                || chars.peek() == Some(&'.')
+                || normalized_text == "." =>
+            {
                 result.push('\\');
                 result.push('.');
             }
@@ -8271,6 +8334,7 @@ pub(super) fn escape_typst(text: &str) -> String {
         }
 
         after_linebreak = ch == '\n';
+        after_period = ch == '.';
         char_index += 1;
     }
     result

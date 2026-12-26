@@ -1,0 +1,407 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 274.4064,
+      "bbox_pt": {
+        "height": 26.88,
+        "width": 260.16,
+        "x": 247.68,
+        "y": 293.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-8767534376a0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 167.7312,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 174.72,
+        "x": 72.48,
+        "y": 306.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-03b1e706a7f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 156.672,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 259.2,
+        "x": 247.68,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2b2c46623fa1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 84.5568,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 174.72,
+        "x": 72.48,
+        "y": 318.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-a0c634083178",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 285.6,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-08c2d2bb02db",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 173.76,
+        "y": 270.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-1f6d999fcb43",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 269.76,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d7c9f23c562f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.96,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-21280aba8a16",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 73.44,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-19f2b4094b21",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 86.4,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-549152df6be2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 80.16,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-8d71a5dfe2fc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 180.96,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-c867ba8fdd44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 98.88,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-46946535e5a2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 187.2,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-157ef458afae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 75.84,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-624da330cc92",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 116.16,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-2225e9e9d009",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 161.76,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-e883be608e71",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 149.76,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-42f528026c24",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 144.0,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-d0023c700adc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 103.2,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-ae5c6a1703b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 103.68,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-403675116208",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 248.16,
+        "y": 311.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-4b4fb98381a5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 137.28,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-1f45890c4b11",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 381.6,
+        "y": 185.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of the same letters, periods and table lines: every line has the words, the periods and the breaks of Word's; the line widths differ by at most 0.09%, the left edges by at most 0.14pt, and the baselines by 0.12pt on average and 0.39pt at most (the line 'Keeper ............'). The horizontal table lines stand within 0.1pt of Word's vertically and end 0.6pt short of them at the right. No text instance is shifted by more than 0.5pt."
+      },
+      "id": "p1-dbab58fa7d51",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 24,
+    "duplicate": 0,
+    "total": 24,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

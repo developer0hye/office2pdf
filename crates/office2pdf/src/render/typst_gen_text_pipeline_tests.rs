@@ -625,6 +625,120 @@ fn test_escape_typst_numeric_without_following_space_untouched() {
     assert_eq!(escape_typst("3.14"), "3.14");
 }
 
+/// Periods stay the characters the author typed, within a run and across the
+/// runs of a paragraph (issue #2413).
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn periods_in_a_row_are_not_an_ellipsis() {
+    let run = |text: &str| Run {
+        text: text.to_string(),
+        style: TextStyle::default(),
+        href: None,
+        footnote: None,
+        inline_box: None,
+    };
+    let drawn = |texts: &[&str]| -> String {
+        let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
+            style: ParagraphStyle::default(),
+            runs: texts.iter().map(|text| run(text)).collect(),
+        })])]);
+        let source: String = generate_typst(&doc).unwrap().source;
+        crate::render::pdf::compiled_text_runs(&source, 0)
+            .unwrap()
+            .iter()
+            .map(|run| run.text.as_str())
+            .collect()
+    };
+    let form: String = format!("Name: {} date ..", ".".repeat(40));
+    for texts in [
+        vec!["wait... what"],
+        vec!["...first"],
+        vec!["last..."],
+        vec!["a..b.c....d"],
+        vec![form.as_str()],
+        vec!["one", ".", ".", "."],
+        vec!["one.", ".", ". two"],
+        vec!["one..", "."],
+        vec![".", ".."],
+        vec!["12...", "13."],
+        vec!["kept\u{2026} as typed"],
+    ] {
+        assert_eq!(drawn(&texts), texts.concat(), "{texts:?}");
+    }
+}
+
+/// A row of periods or semicolons that is wider than the line breaks at the
+/// edge of the text, and the word before it stays on its line, as in Word for
+/// Mac 16.118.1 (issue #2413). The first line holds only what stands before
+/// that word.
+#[test]
+#[cfg(not(target_arch = "wasm32"))]
+fn a_long_run_of_periods_breaks_at_the_edge_and_keeps_the_word_before_it() {
+    let lines = |label: &str, is_bold: bool, row: String| -> Vec<(String, f64)> {
+        let run = |text: String, bold: Option<bool>| Run {
+            text,
+            style: TextStyle {
+                font_family: Some("Arial".to_string()),
+                font_size: Some(10.0),
+                bold,
+                ..TextStyle::default()
+            },
+            href: None,
+            footnote: None,
+            inline_box: None,
+        };
+        let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
+            style: ParagraphStyle::default(),
+            runs: vec![
+                run(format!("a {label} "), is_bold.then_some(true)),
+                run(row, None),
+            ],
+        })])]);
+        let source: String = generate_typst(&doc).unwrap().source;
+        let mut lines: Vec<(f64, String, f64)> = Vec::new();
+        for run in crate::render::pdf::compiled_text_runs(&source, 0).unwrap() {
+            let right_pt: f64 = run.ink_end_pt;
+            match lines.last_mut() {
+                Some((baseline, text, right)) if (run.baseline_pt - *baseline).abs() < 0.1 => {
+                    text.push_str(&run.text);
+                    *right = right.max(right_pt);
+                }
+                _ => lines.push((run.baseline_pt, run.text, right_pt)),
+            }
+        }
+        lines
+            .into_iter()
+            .map(|(_, text, right_pt)| (text.trim().to_string(), right_pt))
+            .collect()
+    };
+    for (name, is_bold) in [
+        ("Name:", false),
+        ("Name:", true),
+        ("n\u{e1}zov:", false),
+        ("n\u{e1}zov:", true),
+    ] {
+        for (mark, count) in [('.', 200), ('.', 400), (';', 200)] {
+            let row = |length: usize| mark.to_string().repeat(length);
+            let found = lines(name, is_bold, row(count));
+            let texts: Vec<&str> = found.iter().map(|(text, _)| text.as_str()).collect();
+            assert_eq!(texts[0], "a", "{found:?}");
+            assert!(
+                texts[1].starts_with(&format!("{name} {}", row(3))),
+                "{found:?}"
+            );
+            assert!(texts[2].starts_with(&row(3)), "{found:?}");
+            assert_eq!(texts.concat().matches(mark).count(), count, "{found:?}");
+            let edge_pt: f64 = PageSize::default().width - Margins::default().right;
+            assert!(
+                found
+                    .iter()
+                    .all(|(_, right_pt)| *right_pt <= edge_pt + 0.05),
+                "{found:?}"
+            );
+        }
+    }
+}
+
 // ── Preserved-space tests (issue #352) ───────────────────────────
 
 #[test]
