@@ -1,0 +1,1975 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 1376.8704,
+      "bbox_pt": {
+        "height": 29.76,
+        "width": 661.44,
+        "x": 29.28,
+        "y": 474.72
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-8b48b7781d27",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 438.2208,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 48.0,
+        "x": 460.8,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-7bfb057de8a5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 288.6912,
+      "bbox_pt": {
+        "height": 16.8,
+        "width": 39.84,
+        "x": 278.88,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The full stop after August stands before the word, because the language of the run is not used for its direction."
+      },
+      "id": "p1-7abb17827409",
+      "region": "top"
+    },
+    {
+      "area_pt2": 283.1616,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 34.08,
+        "x": 94.08,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-72f610e89c2c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 267.264,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 29.76,
+        "x": 238.56,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-4a154ce2d3bd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 264.2688,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 35.52,
+        "x": 168.96,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-00746ad9c9d0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 214.9632,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 24.0,
+        "x": 511.2,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-614758b502b9",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 205.9776,
+      "bbox_pt": {
+        "height": 16.8,
+        "width": 29.76,
+        "x": 289.44,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-09a54b272da7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 196.5312,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 20.64,
+        "x": 146.88,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-8c9ed528a848",
+      "region": "left"
+    },
+    {
+      "area_pt2": 185.0112,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 25.44,
+        "x": 252.48,
+        "y": 255.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-812ff40778c1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 181.3248,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 25.92,
+        "x": 192.48,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-10eae9d40eb5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 180.1728,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 23.52,
+        "x": 282.72,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-60a4fb36ea2b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 173.2608,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 32.64,
+        "x": 576.48,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-a76ed21c0ccf",
+      "region": "right"
+    },
+    {
+      "area_pt2": 164.736,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 32.64,
+        "x": 509.28,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-42e5b8900e71",
+      "region": "right"
+    },
+    {
+      "area_pt2": 155.52,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 19.2,
+        "x": 217.44,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-b3e7fcfa7a96",
+      "region": "left"
+    },
+    {
+      "area_pt2": 153.6768,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 20.16,
+        "x": 319.2,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The full stop after August stands before the word, because the language of the run is not used for its direction."
+      },
+      "id": "p1-63040066ec9a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 147.9168,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 21.6,
+        "x": 597.6,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-6ff99fcaaf2f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 145.152,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 22.08,
+        "x": 573.6,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-cf6fbe47b708",
+      "region": "right"
+    },
+    {
+      "area_pt2": 137.7792,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 20.64,
+        "x": 541.44,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-ba62bc315ac7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 136.3968,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 20.16,
+        "x": 141.6,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-d8ca197d9517",
+      "region": "left"
+    },
+    {
+      "area_pt2": 131.328,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 23.52,
+        "x": 396.96,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-3836d5420659",
+      "region": "top"
+    },
+    {
+      "area_pt2": 129.4848,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 22.56,
+        "x": 485.28,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-e8bc9b1155da",
+      "region": "right"
+    },
+    {
+      "area_pt2": 126.9504,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 24.96,
+        "x": 572.16,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-2a9ca90f92a6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 112.896,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 16.32,
+        "x": 162.24,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-d414eef140c9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 108.7488,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 22.56,
+        "x": 536.64,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-63478b094ca8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 108.288,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 21.12,
+        "x": 539.52,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-1b6c44afbace",
+      "region": "right"
+    },
+    {
+      "area_pt2": 105.5232,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.48,
+        "x": 179.04,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-aae2ada7fedb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 95.616,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 10.56,
+        "x": 206.4,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-d7be354f1c3b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 95.616,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 16.32,
+        "x": 638.88,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-c75135212815",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 95.1552,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 12.96,
+        "x": 228.96,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-ac1334150f5e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 92.16,
+      "bbox_pt": {
+        "height": 14.4,
+        "width": 11.04,
+        "x": 447.36,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-dab75091792e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 89.856,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.0,
+        "x": 128.64,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-a0f7058360b5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 88.0128,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 13.44,
+        "x": 562.56,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-d06999fb2b31",
+      "region": "right"
+    },
+    {
+      "area_pt2": 84.096,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 9.6,
+        "x": 217.92,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-a8f359bd9f0d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 83.6352,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 12.0,
+        "x": 434.4,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-abee3155e2a9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 83.1744,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 11.04,
+        "x": 137.76,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-63f73b09a3f8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 81.3312,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 259.68,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-0c29f59dbbac",
+      "region": "center"
+    },
+    {
+      "area_pt2": 76.4928,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 11.52,
+        "x": 269.28,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-321916ad2ad8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 73.9584,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 423.36,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-5c1598b72926",
+      "region": "top"
+    },
+    {
+      "area_pt2": 71.6544,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.56,
+        "x": 246.72,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-71caed4061c9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 70.5024,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.52,
+        "x": 509.76,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-3429bd5659c5",
+      "region": "right"
+    },
+    {
+      "area_pt2": 70.272,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 13.44,
+        "x": 522.72,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-113b83fc9171",
+      "region": "right"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 282.72,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-83e395593935",
+      "region": "center"
+    },
+    {
+      "area_pt2": 66.816,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.08,
+        "x": 326.88,
+        "y": 481.92
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-2bf590169171",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 64.512,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 10.56,
+        "x": 83.04,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-5abfa0e12bcf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 62.6688,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.64,
+        "x": 561.6,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-ea2aba27e796",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.6,
+        "x": 243.36,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-0b57f3d12d3c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.8256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 271.68,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-f2d36ea4a035",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 232.32,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-08f6b9115972",
+      "region": "left"
+    },
+    {
+      "area_pt2": 55.0656,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 307.68,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-72661bee1307",
+      "region": "center"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.08,
+        "x": 296.16,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-6f384f7ca98e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 402.72,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-8d394a51cd03",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 657.6,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-f7d13f6a21a0",
+      "region": "right"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 571.68,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-2476d43553c1",
+      "region": "right"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 500.64,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-e186c2ed442a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 318.72,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-50176659c7cf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 653.76,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-a297f39d20f1",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 414.24,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-229774a99d2d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.56,
+        "x": 307.2,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-caaf5d152aee",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 211.2,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-874a15ae37e5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 392.64,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-bfb4d6761f39",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 404.16,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-ba278834795b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 561.6,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-341fe49df245",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 643.68,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-807bc7037ac0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 441.12,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-12fe17a34a82",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 680.64,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-8f366ecc5a54",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 598.56,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-0ae87c5d8771",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 429.6,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-fcc4af261f5b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 11.04,
+        "x": 126.24,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-e449a224ed3e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 621.6,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-4066d24c79be",
+      "region": "right"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 464.64,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-9e492a85ff1a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 9.12,
+        "x": 319.68,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-440578033791",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.6,
+        "x": 305.76,
+        "y": 481.44
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-0ca9473d1d09",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 8.16,
+        "x": 624.96,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-065238cafd8e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.16,
+        "x": 239.04,
+        "y": 481.92
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-7e30f755ec24",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 337.92,
+        "y": 484.32
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-3fbfd84e6b35",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 7.68,
+        "x": 345.12,
+        "y": 484.32
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-87afb9eff1f3",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 255.84,
+        "y": 481.92
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-38a8c6fb318c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 286.56,
+        "y": 484.32
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-e478f86c1b69",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 424.32,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-e785425686ea",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.48,
+        "x": 560.16,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-23182674ffbc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 432.48,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-5d9c74b168bc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.2,
+        "x": 276.0,
+        "y": 484.32
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-e7af9ecdb69e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 471.36,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-03cdc55d8b9b",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.12,
+        "x": 455.52,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-60adf8ea1b00",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.12,
+        "x": 612.48,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-c713fe32a4f9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 624.0,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-0e8234f3330a",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 649.92,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-749d416ff413",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 417.12,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-9f5ce710b8d5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 428.64,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-f06fcb579521",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 585.6,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-62edc5bc51e2",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 492.96,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-d8caf714a131",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 668.16,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-e0f579434ce4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 280.8,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-0bf46a9dc6c4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 657.6,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-bbb6f50c55f7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.76,
+        "x": 635.04,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-2de9f1f5dcd4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 479.04,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-4f74613b3f0c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 636.0,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-1bb2906b97eb",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 6.24,
+        "x": 535.2,
+        "y": 134.4
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-c355c168daad",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 406.56,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-ab6d44fceb96",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 660.0,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-d46ef1bc4fb6",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 503.52,
+        "y": 278.88
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-9becf1ded127",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 317.76,
+        "y": 484.32
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-f372e654ce25",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 582.24,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-8ce58584758c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 425.28,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-4638f779a928",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 413.28,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-46739a508788",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 676.32,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-1c9bc474a90c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 664.8,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-ee62374f3ab3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 425.28,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-080128ffe454",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 436.8,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-c8b65f54d5f7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 489.12,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-57e7b2b3c593",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 646.08,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-04c4ac999769",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 593.76,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-ed58aecbad4c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.8,
+        "x": 548.16,
+        "y": 483.36
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-d712fa3680c9",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 222.24,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2991",
+        "kind": "issue",
+        "note": "The words read in the right order. The list is laid out from the left edge, or its text stands up to 12pt from where PowerPoint puts it beside the bullet, because the indent of a right-to-left list counts from the left."
+      },
+      "id": "p1-0311758ccf9c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 645.12,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-f707a960fc27",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 443.52,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-7a1024507cfe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 294.72,
+        "y": 484.32
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-ea5d2d747ab5",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 583.2,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-5f1acbea9f53",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 422.4,
+        "y": 279.36
+      },
+      "disposition": {
+        "issue": "#2992",
+        "kind": "issue",
+        "note": "The words read in the right order. The spaces at the end of the Hebrew runs stand on the other side of the Hebrew words in PowerPoint, which gives them the direction of the run's language, so the words after them are up to 6pt away."
+      },
+      "id": "p1-76c35cac21ec",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 453.12,
+        "y": 488.16
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-10acd2c91d0e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 283.68,
+        "y": 481.92
+      },
+      "disposition": {
+        "issue": "#2974",
+        "kind": "issue",
+        "note": "The cells hold their words in the right order. The black grid that PowerPoint draws around a table without a style is missing."
+      },
+      "id": "p1-e060eea93671",
+      "region": "bottom"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 122,
+    "duplicate": 0,
+    "total": 122,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
