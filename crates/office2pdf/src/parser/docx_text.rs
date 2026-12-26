@@ -23,7 +23,7 @@ use crate::parser::xml_util::OOXML_XML_VERSION;
 //
 // Unmeasured: whether a package that carries a `word/theme/theme1.xml` while
 // still naming no `w:rFonts` takes `minorHAnsi` instead. Nothing reaches the
-// theme without an attribute naming a slot — `resolve_theme_font_family`
+// theme without an attribute naming a slot — `RunFontFamilies::resolve`
 // requires one — so both readings agree on every package that has no theme
 // part, which is every fixture in the corpus of this shape.
 const WORD_COMPATIBLE_DEFAULT_FONT: &str = "Times New Roman";
@@ -358,18 +358,29 @@ pub(super) fn extract_tab_stop_overrides(tabs: &[docx_rs::Tab]) -> Option<Vec<Ta
     )
 }
 
-pub(super) fn extract_run_style(rp: &docx_rs::RunProperty) -> TextStyle {
+pub(super) fn extract_run_style(rp: &docx_rs::RunProperty, theme_fonts: &ThemeFonts) -> TextStyle {
     let json = serde_json::to_value(rp).unwrap_or(serde_json::Value::Null);
-    extract_run_style_from_json(&json)
+    extract_run_style_from_json(&json, theme_fonts)
 }
 
-pub(super) fn extract_run_style_from_json(rp: &serde_json::Value) -> TextStyle {
+/// The formatting that a `w:rPr` states itself, with its theme fonts resolved.
+pub(super) fn extract_run_style_from_json(
+    rp: &serde_json::Value,
+    theme_fonts: &ThemeFonts,
+) -> TextStyle {
     let vertical_align: Option<VerticalTextAlign> =
         rp.get("vertAlign").and_then(|va| match va.as_str()? {
             "superscript" => Some(VerticalTextAlign::Superscript),
             "subscript" => Some(VerticalTextAlign::Subscript),
             _ => None,
         });
+    let RunFontFamilies {
+        latin: font_family,
+        east_asian: east_asian_font_family,
+    } = rp
+        .get("fonts")
+        .map(|fonts| RunFontFamilies::resolve(fonts, theme_fonts))
+        .unwrap_or_default();
 
     let all_caps: Option<bool> = rp.get("caps").and_then(serde_json::Value::as_bool);
 
@@ -390,27 +401,8 @@ pub(super) fn extract_run_style_from_json(rp: &serde_json::Value) -> TextStyle {
             .get("color")
             .and_then(serde_json::Value::as_str)
             .and_then(xml_util::parse_hex_color),
-        // TextStyle::font_family carries Latin text. The East Asian slot is
-        // retained separately below; neither it nor the complex-script slot
-        // can replace an inherited Latin family.
-        font_family: rp.get("fonts").and_then(|fonts| {
-            fonts
-                .get("ascii")
-                .or_else(|| fonts.get("hiAnsi"))
-                .or_else(|| fonts.get("hAnsi"))
-                .and_then(serde_json::Value::as_str)
-                .map(String::from)
-        }),
-        // Word shapes East Asian codepoints with `w:eastAsia` and Latin ones
-        // with `w:ascii` in the same run. Collapsing the two into one family
-        // dropped whichever came second, so Hangul was shaped by falling back
-        // from the Latin family instead (issue #575).
-        east_asian_font_family: rp.get("fonts").and_then(|fonts| {
-            fonts
-                .get("eastAsia")
-                .and_then(serde_json::Value::as_str)
-                .map(String::from)
-        }),
+        font_family,
+        east_asian_font_family,
         // `w:rPr/w:color` is a bare hex value with no opacity channel.
         color_alpha: None,
         highlight: rp
@@ -482,12 +474,10 @@ pub(super) fn extract_doc_default_text_style_with_theme(
             .and_then(|value| value.get("runProperty"))
     });
     let mut style = run_property
-        .map(extract_run_style_from_json)
+        .map(|run_property| extract_run_style_from_json(run_property, theme_fonts))
         .unwrap_or_default();
     if style.font_family.is_none() {
-        style.font_family = run_property
-            .and_then(|property| resolve_theme_font_family(property, theme_fonts))
-            .or_else(|| Some(WORD_COMPATIBLE_DEFAULT_FONT.to_string()));
+        style.font_family = Some(WORD_COMPATIBLE_DEFAULT_FONT.to_string());
     }
     style
 }
@@ -533,43 +523,147 @@ pub(super) fn extract_doc_default_paragraph_style(styles: &docx_rs::Styles) -> P
     }
 }
 
-/// Latin typefaces of the document theme's minor (body) and major (heading)
-/// font schemes, from `word/theme/theme1.xml`.
+/// The fonts of the document theme's minor (body) and major (heading) sets.
 #[derive(Debug, Clone, Default)]
 pub(super) struct ThemeFonts {
     pub(super) minor_latin: Option<String>,
     pub(super) major_latin: Option<String>,
+    /// The fonts for East Asian text in the language of the theme fonts.
+    pub(super) minor_east_asian: Option<String>,
+    pub(super) major_east_asian: Option<String>,
 }
 
-/// Parse the theme's font scheme latin typefaces.
-pub(super) fn parse_theme_fonts(theme_xml: &str) -> ThemeFonts {
+impl ThemeFonts {
+    /// The family of a theme slot as `w:rFonts` names it: `minorHAnsi`,
+    /// `majorEastAsia`.
+    fn family(&self, slot: &str) -> Option<&str> {
+        let (latin, east_asian) = self.set(slot)?;
+        if slot.ends_with("EastAsia") {
+            east_asian
+        } else {
+            latin
+        }
+    }
+
+    /// The Latin and the East Asian font of the set that a theme slot is in.
+    fn set(&self, slot: &str) -> Option<(Option<&str>, Option<&str>)> {
+        let (latin, east_asian) = if slot.starts_with("minor") {
+            (&self.minor_latin, &self.minor_east_asian)
+        } else if slot.starts_with("major") {
+            (&self.major_latin, &self.major_east_asian)
+        } else {
+            return None;
+        };
+        Some((latin.as_deref(), east_asian.as_deref()))
+    }
+}
+
+/// The languages for which a font scheme names an East Asian font of its own.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum EastAsianThemeLanguage {
+    Japanese,
+    Korean,
+    SimplifiedChinese,
+    TraditionalChinese,
+}
+
+impl EastAsianThemeLanguage {
+    /// Read the language tag of `w:themeFontLang w:eastAsia`, such as `zh-CN`.
+    fn from_tag(tag: &str) -> Option<Self> {
+        let tag: String = tag.to_ascii_lowercase();
+        let mut subtags = tag.split('-');
+        match subtags.next()? {
+            "ja" => Some(Self::Japanese),
+            "ko" => Some(Self::Korean),
+            "zh" if subtags.any(|subtag| matches!(subtag, "tw" | "hk" | "mo" | "hant")) => {
+                Some(Self::TraditionalChinese)
+            }
+            "zh" => Some(Self::SimplifiedChinese),
+            _ => None,
+        }
+    }
+
+    /// The `script` of its `a:font` entry.
+    fn script(self) -> &'static str {
+        match self {
+            Self::Japanese => "Jpan",
+            Self::Korean => "Hang",
+            Self::SimplifiedChinese => "Hans",
+            Self::TraditionalChinese => "Hant",
+        }
+    }
+
+    /// The minor and the major font that Word takes where the scheme names none
+    /// (measured in Word for Mac 16.118.1).
+    fn default_fonts(self) -> (&'static str, &'static str) {
+        match self {
+            Self::Japanese => ("MS Mincho", "MS Gothic"),
+            Self::Korean => ("Batang", "Dotum"),
+            Self::SimplifiedChinese => ("SimSun", "SimHei"),
+            Self::TraditionalChinese => ("PMingLiU", "MingLiU"),
+        }
+    }
+}
+
+/// The fonts of one set of a font scheme that its elements name.
+#[derive(Default)]
+struct ThemeFontSet {
+    latin: Option<String>,
+    east_asian: Option<String>,
+    /// The `a:font` of the theme language's script.
+    script: Option<String>,
+}
+
+/// Parse the theme's font scheme. `east_asian_language` is the
+/// `w:themeFontLang w:eastAsia` of the settings.
+///
+/// Word takes the `a:font` for the script of that language, also beside a
+/// stated `a:ea` (issue #2935). Without a language it takes the fonts for the
+/// language of its user interface, which a document does not tell. Here the
+/// characters of the text decide then, as for any run that names no East Asian
+/// font, unless the scheme states an `a:ea`.
+///
+/// TODO(user interface language): Word for Mac 16.118.1 with a Korean user
+/// interface drew a stated `a:ea` only when it was a Korean font, whatever the
+/// theme language, and its own Korean fonts otherwise. We take every stated
+/// one, the font that the author of the theme chose.
+pub(super) fn parse_theme_fonts(theme_xml: &str, east_asian_language: Option<&str>) -> ThemeFonts {
     use quick_xml::Reader;
     use quick_xml::events::Event;
 
-    let mut fonts = ThemeFonts::default();
+    let language: Option<EastAsianThemeLanguage> =
+        east_asian_language.and_then(EastAsianThemeLanguage::from_tag);
+    let mut minor = ThemeFontSet::default();
+    let mut major = ThemeFontSet::default();
     let mut reader = Reader::from_str(theme_xml);
     let mut in_minor = false;
     let mut in_major = false;
 
     loop {
         match reader.read_event() {
-            Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
-                b"minorFont" => in_minor = true,
-                b"majorFont" => in_major = true,
-                _ => {}
-            },
-            Ok(Event::Empty(ref e)) if e.local_name().as_ref() == b"latin" => {
-                let typeface: Option<String> = e.attributes().flatten().find_map(|attr| {
-                    (attr.key.local_name().as_ref() == b"typeface")
-                        .then(|| attr.normalized_value(OOXML_XML_VERSION).ok())
+            Ok(Event::Start(ref e)) if e.local_name().as_ref() == b"minorFont" => in_minor = true,
+            Ok(Event::Start(ref e)) if e.local_name().as_ref() == b"majorFont" => in_major = true,
+            Ok(Event::Start(ref e) | Event::Empty(ref e)) if in_minor || in_major => {
+                let attribute = |name: &[u8]| {
+                    e.attributes()
                         .flatten()
-                        .map(|v| v.to_string())
-                        .filter(|v| !v.is_empty())
-                });
-                if in_minor {
-                    fonts.minor_latin = typeface;
-                } else if in_major {
-                    fonts.major_latin = typeface;
+                        .find(|attribute| attribute.key.local_name().as_ref() == name)
+                        .and_then(|attribute| attribute.normalized_value(OOXML_XML_VERSION).ok())
+                        .map(|value| value.into_owned())
+                        .filter(|value| !value.is_empty())
+                };
+                let set: &mut ThemeFontSet = if in_minor { &mut minor } else { &mut major };
+                match e.local_name().as_ref() {
+                    b"latin" => set.latin = attribute(b"typeface"),
+                    b"ea" => set.east_asian = attribute(b"typeface"),
+                    b"font"
+                        if language.is_some_and(|language| {
+                            attribute(b"script").as_deref() == Some(language.script())
+                        }) =>
+                    {
+                        set.script = attribute(b"typeface");
+                    }
+                    _ => {}
                 }
             }
             Ok(Event::End(ref e)) => match e.local_name().as_ref() {
@@ -577,44 +671,68 @@ pub(super) fn parse_theme_fonts(theme_xml: &str) -> ThemeFonts {
                 b"majorFont" => in_major = false,
                 _ => {}
             },
-            Ok(Event::Eof) => break,
-            Err(_) => break,
+            Ok(Event::Eof) | Err(_) => break,
             _ => {}
         }
     }
 
+    let (minor_default, major_default) = language.map(|language| language.default_fonts()).unzip();
+    let east_asian = |set: &ThemeFontSet, default: Option<&str>| {
+        set.script
+            .clone()
+            .or_else(|| set.east_asian.clone())
+            .or_else(|| default.map(str::to_string))
+    };
+    let fonts = ThemeFonts {
+        minor_east_asian: east_asian(&minor, minor_default),
+        major_east_asian: east_asian(&major, major_default),
+        minor_latin: minor.latin,
+        major_latin: major.latin,
+    };
+    tracing::debug!(?language, ?fonts, "Read DOCX theme fonts");
     fonts
 }
 
-/// Resolve the Latin rFonts theme slots against the document theme when no
-/// literal Latin font family is given. East Asian and complex-script slots do
-/// not override the inherited Latin family.
-pub(super) fn resolve_theme_font_family(
-    run_property_json: &serde_json::Value,
-    theme_fonts: &ThemeFonts,
-) -> Option<String> {
-    resolve_latin_theme_font_family(run_property_json, theme_fonts)
+/// The families that one `w:rFonts` names for Latin and for East Asian text.
+///
+/// Word shapes East Asian codepoints with `w:eastAsia` and Latin ones with
+/// `w:ascii` in the same run. Collapsing the two into one family dropped
+/// whichever came second, so Hangul was shaped by falling back from the Latin
+/// family instead (issue #575). `w:eastAsia`, `w:cs` and their theme attributes
+/// never set the Latin family, so an inherited one stays.
+#[derive(Default)]
+pub(super) struct RunFontFamilies {
+    pub(super) latin: Option<String>,
+    pub(super) east_asian: Option<String>,
 }
 
-/// Resolve only the Latin theme slots a run uses for ASCII and high-ANSI
-/// text. East Asian and complex-script slots need their own families; using
-/// the theme's Latin face for either one can replace an inherited Latin font.
-pub(super) fn resolve_latin_theme_font_family(
-    run_property_json: &serde_json::Value,
-    theme_fonts: &ThemeFonts,
-) -> Option<String> {
-    let fonts = run_property_json.get("fonts")?;
-    let slot: &str = fonts
-        .get("asciiTheme")
-        .or_else(|| fonts.get("hiAnsiTheme"))
-        .or_else(|| fonts.get("hAnsiTheme"))
-        .and_then(serde_json::Value::as_str)?;
-    if slot.starts_with("minor") {
-        theme_fonts.minor_latin.clone()
-    } else if slot.starts_with("major") {
-        theme_fonts.major_latin.clone()
-    } else {
-        None
+impl RunFontFamilies {
+    /// Read the attributes of a `w:rFonts`, keyed as docx-rs serializes them.
+    /// A theme attribute wins over the plain one beside it (issue #2935).
+    pub(super) fn resolve(fonts: &serde_json::Value, theme_fonts: &ThemeFonts) -> Self {
+        let stated = |key: &str| fonts.get(key).and_then(serde_json::Value::as_str);
+        // `minorEastAsia` puts Latin letters in the East Asian font too, and in
+        // the Latin one of its set where the theme has no East Asian font.
+        let latin_theme = |key: &str| {
+            let slot: &str = stated(key)?;
+            theme_fonts
+                .family(slot)
+                .or_else(|| theme_fonts.set(slot).and_then(|(latin, _)| latin))
+        };
+        let latin: Option<&str> = [
+            ("asciiTheme", "ascii"),
+            ("hiAnsiTheme", "hiAnsi"),
+            ("hAnsiTheme", "hAnsi"),
+        ]
+        .into_iter()
+        .find_map(|(theme, plain)| latin_theme(theme).or_else(|| stated(plain)));
+        let east_asian: Option<&str> = stated("eastAsiaTheme")
+            .and_then(|slot| theme_fonts.family(slot))
+            .or_else(|| stated("eastAsia"));
+        Self {
+            latin: latin.map(str::to_string),
+            east_asian: east_asian.map(str::to_string),
+        }
     }
 }
 

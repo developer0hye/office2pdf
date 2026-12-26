@@ -1623,6 +1623,8 @@ mod story_table_tests;
 mod tall_footer_tests;
 #[path = "docx_text_frame_tests.rs"]
 mod text_frame_tests;
+#[path = "docx_theme_font_tests.rs"]
+mod theme_font_tests;
 #[path = "docx_tracked_paragraph_mark_tests.rs"]
 mod tracked_paragraph_mark_tests;
 
