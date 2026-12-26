@@ -1,7 +1,11 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 
+use quick_xml::Reader;
+use quick_xml::events::Event;
+
 use crate::ir::{PAGE_NUMBER_FIELD_CHAR, TOTAL_PAGES_FIELD_CHAR};
+use crate::parser::xml_util::{OOXML_XML_VERSION, decode_general_ref, get_attr_str};
 
 /// Running values for the document's `SEQ` fields, one counter per
 /// identifier, and whether a story's `PAGE` and `NUMPAGES` fields are
@@ -22,9 +26,32 @@ pub(in super::super) struct FieldContext {
     /// FIXME(body page fields): Word computes a body `PAGE` field per page as
     /// well; the body still prints the cached result.
     evaluates_page_fields: bool,
+    /// Whether the document stores the result of each `TOC` field, in document order,
+    /// and how many the conversion has passed.
+    stored_contents: Vec<bool>,
+    passed_contents: Cell<usize>,
 }
 
 impl FieldContext {
+    /// The fields of the body, whose raw XML is `xml`.
+    pub(in super::super) fn for_body(xml: Option<&str>) -> Self {
+        Self {
+            stored_contents: xml.map(scan_stored_contents).unwrap_or_default(),
+            ..Self::default()
+        }
+    }
+
+    /// Whether the document stores the entries of the next `TOC` field. Must be called
+    /// once for each paragraph with such a field, in document order.
+    /// FIXME(TOC order): the list holds every `TOC` field of the body, so one that
+    /// `toc_field` does not see (inside `w:ins`, or a second one in a paragraph) shifts
+    /// the later answers.
+    pub(in super::super) fn next_contents_are_stored(&self) -> bool {
+        let index: usize = self.passed_contents.get();
+        self.passed_contents.set(index + 1);
+        self.stored_contents.get(index).copied().unwrap_or(false)
+    }
+
     /// The fields of a header or footer story, which Word computes on every
     /// page the story is drawn on.
     pub(in super::super) fn for_header_footer_story() -> Self {
@@ -52,6 +79,92 @@ impl FieldContext {
         *value += 1;
         *value
     }
+}
+
+/// Whether text stands between the `separate` and the `end` of each `TOC` field.
+///
+/// The result spans paragraphs, and in the default form of Word each entry is a link
+/// (issue #2399).
+fn scan_stored_contents(xml: &str) -> Vec<bool> {
+    /// An open field, with its place in the list once it is known to be a `TOC`.
+    #[derive(Default)]
+    struct Open {
+        instruction: String,
+        contents: Option<usize>,
+    }
+    let mut stored: Vec<bool> = Vec::new();
+    if !xml.contains("TOC") {
+        return stored;
+    }
+    let mut open: Vec<Open> = Vec::new();
+    let mut reader = Reader::from_str(xml);
+    let mut in_text = false;
+    let mut in_instruction = false;
+    loop {
+        let event = reader.read_event();
+        let has_content = matches!(event, Ok(Event::Start(_)));
+        match event {
+            Ok(Event::Start(element) | Event::Empty(element)) => {
+                match element.local_name().as_ref() {
+                    b"fldChar" => match get_attr_str(&element, b"fldCharType").as_deref() {
+                        Some("begin") => open.push(Open::default()),
+                        Some("separate") => {
+                            if let Some(field) = open.last_mut()
+                                && is_contents_instruction(&field.instruction)
+                            {
+                                field.contents = Some(stored.len());
+                                stored.push(false);
+                            }
+                        }
+                        Some("end") => {
+                            // A field without a `separate` has no result.
+                            if open.pop().is_some_and(|field| {
+                                field.contents.is_none()
+                                    && is_contents_instruction(&field.instruction)
+                            }) {
+                                stored.push(false);
+                            }
+                        }
+                        _ => {}
+                    },
+                    b"t" => in_text = has_content,
+                    b"instrText" => in_instruction = has_content,
+                    _ => {}
+                }
+            }
+            Ok(Event::End(element)) => match element.local_name().as_ref() {
+                b"t" => in_text = false,
+                b"instrText" => in_instruction = false,
+                _ => {}
+            },
+            Ok(Event::Text(text)) => {
+                if in_text {
+                    for index in open.iter().filter_map(|field| field.contents) {
+                        stored[index] = true;
+                    }
+                } else if in_instruction
+                    && let Some(field) = open.last_mut()
+                    && let Ok(text) = text.xml_content(OOXML_XML_VERSION)
+                {
+                    field.instruction.push_str(&text);
+                }
+            }
+            Ok(Event::GeneralRef(reference)) => {
+                if in_instruction
+                    && let Some(field) = open.last_mut()
+                    && let Some(text) = decode_general_ref(&reference)
+                {
+                    field.instruction.push_str(&text);
+                }
+            }
+            Ok(Event::Eof) | Err(_) => return stored,
+            _ => {}
+        }
+    }
+}
+
+fn is_contents_instruction(instruction: &str) -> bool {
+    toc_heading_depth(instruction).is_some() || toc_caption_identifier(instruction).is_some()
 }
 
 /// The `w:fldChar` fields open at the current point of a paragraph, read run

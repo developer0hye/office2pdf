@@ -268,22 +268,36 @@ fn docx_cached_smartart_keeps_a_neighboring_picture_source_crop() {
 }
 
 #[test]
-fn docx_cached_smartart_reports_a_diagram_in_an_unsupported_hyperlink() {
+fn docx_cached_smartart_in_a_hyperlink_is_drawn() {
+    let groups_of = |package: &[u8]| {
+        let (document, warnings) = DocxParser
+            .parse(package, &ConvertOptions::default())
+            .unwrap();
+        let elements: Vec<usize> = drawing_groups(all_blocks(&document))
+            .iter()
+            .map(|group| group.elements.len())
+            .collect();
+        (elements, warnings)
+    };
+    let (without_link, _) = groups_of(SMARTART_REPORT);
     let package = rewrite_part(SMARTART_REPORT, "word/document.xml", |xml| {
         let start = xml.find("<w:drawing>").unwrap();
         let end = xml[start..].find("</w:drawing>").unwrap() + start + "</w:drawing>".len();
         let drawing = &xml[start..end];
         xml.replacen("<w:body>", &format!("<w:body><w:p><w:hyperlink w:anchor=\"synthetic\"><w:r>{drawing}</w:r></w:hyperlink></w:p>"), 1)
     });
-    let (_, warnings) = DocxParser
-        .parse(&package, &ConvertOptions::default())
-        .unwrap();
+    let (with_link, warnings) = groups_of(&package);
+    let expected: Vec<usize> = without_link[..1]
+        .iter()
+        .chain(&without_link)
+        .copied()
+        .collect();
+    assert_eq!(with_link, expected, "the diagram in the link comes first");
     assert!(
-        warnings.iter().any(|warning| matches!(warning,
-            ConvertWarning::ParseSkipped { format, reason }
-                if format == "DOCX" && reason.contains("SmartArt") && reason.contains("hyperlink")
-        )),
-        "unsupported visible diagram must not disappear without a diagnostic"
+        !warnings
+            .iter()
+            .any(|warning| format!("{warning:?}").contains("SmartArt")),
+        "{warnings:?}"
     );
 }
 

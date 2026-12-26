@@ -61,7 +61,6 @@ impl SmartArtContext {
         let mut reader = NsReader::from_str(xml);
         let mut depth: usize = 0;
         let mut skipped_depth: Option<usize> = None;
-        let mut skipped_hyperlink: bool = false;
         let mut frames: Vec<(usize, usize, Frame)> = Vec::new();
         loop {
             match reader.read_event() {
@@ -80,25 +79,11 @@ impl SmartArtContext {
                     // Keep cache occurrences aligned with the drawings reached
                     // by paragraph conversion, including final-view revisions.
                     let skip: bool = super::contexts::is_skipped_subtree(name.as_ref())
-                        || (is_word
-                            && matches!(name.as_ref(), b"del" | b"moveFrom" | b"hyperlink"));
+                        || (is_word && matches!(name.as_ref(), b"del" | b"moveFrom"));
                     if skipped_depth.is_some() || skip {
-                        if skipped_hyperlink && is_diagram && name.as_ref() == b"relIds" {
-                            tracing::warn!(
-                                format = "DOCX",
-                                subtree = "hyperlink",
-                                outcome = "skipped",
-                                "SmartArt in an unsupported hyperlink"
-                            );
-                            context.warnings.push(ConvertWarning::ParseSkipped {
-                                format: "DOCX".into(),
-                                reason: "SmartArt inside a hyperlink is not yet rendered".into(),
-                            });
-                        }
                         if children {
                             if skipped_depth.is_none() {
                                 skipped_depth = Some(depth);
-                                skipped_hyperlink = is_word && name.as_ref() == b"hyperlink";
                             }
                             depth += 1;
                         }
@@ -177,7 +162,6 @@ impl SmartArtContext {
                     if skipped_depth.is_some() {
                         if skipped_depth == Some(depth) {
                             skipped_depth = None;
-                            skipped_hyperlink = false;
                         }
                         continue;
                     }

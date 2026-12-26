@@ -292,7 +292,7 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
         let uri: Vec<u8> = namespace(&reader, &element);
         let local: Vec<u8> = element.local_name().as_ref().to_vec();
         let skip: bool = super::paragraph_cursor::is_skipped_subtree(&local)
-            || (uri == WORD && matches!(local.as_slice(), b"del" | b"moveFrom" | b"hyperlink"));
+            || (uri == WORD && matches!(local.as_slice(), b"del" | b"moveFrom"));
         if skipped_depth.is_none() && skip && !empty {
             skipped_depth = Some(path.len() + 1);
         }

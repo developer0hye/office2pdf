@@ -1604,6 +1604,9 @@ mod horizontal_rule_tests;
 mod layout_rtl_tests;
 #[path = "docx_line_break_tests.rs"]
 mod line_break_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_link_content_tests.rs"]
+mod link_content_tests;
 #[path = "docx_list_label_tests.rs"]
 mod list_label_tests;
 #[path = "docx_note_reference_tests.rs"]

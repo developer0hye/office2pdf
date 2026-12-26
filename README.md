@@ -478,7 +478,7 @@ text, inline or anchored in Word flow. The IR represents them as `DrawingGroup`
 blocks; inline frames reserve their effect extents. Picture fills apply source
 crops and signed stretch rectangles before shape clipping. Unavailable linked caches
 and unsupported per-path painting produce warnings.
-Header/footer and hyperlinked diagrams are not yet imported.
+Header and footer diagrams are not yet imported.
 
 ## Unattended issue runner
 
