@@ -461,6 +461,11 @@ PPTX shapes also paint `<a:alpha>` on their outlines and on solid or gradient
 fills, including colours supplied by `<p:style>` fill and line references.
 A shape casts its outer shadow from what it paints, each fill and outline at
 its own alpha, so an unfilled shape's shadow is a ring under its outline.
+An embedded (OLE) object on a slide prints its preview picture, filling the
+object's frame and turned and mirrored with it; a hidden object prints nothing.
+A WMF preview, or one kept only in the slide's VML drawing, is not drawn. A
+warning reports it, except when the object is offered only as a VML choice in
+`mc:AlternateContent`, with no fallback.
 PPTX click actions become PDF links: an external URL becomes a URI link, and a
 slide jump or a next/previous/first/last-slide jump becomes a link to the page
 that slide prints on. A jump to a slide that is not printed is dropped. A

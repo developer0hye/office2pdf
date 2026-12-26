@@ -777,8 +777,9 @@ struct PictureState {
     has_placeholder: bool,
     ph_type: Option<String>,
     ph_idx: Option<String>,
-    /// True when the slide itself provides `<a:xfrm>`; placeholders without
-    /// one inherit geometry from the layout/master chain.
+    /// True when the slide itself places the picture: by its `<a:xfrm>`, or by
+    /// the graphic frame of an embedded object. Placeholders without either
+    /// inherit geometry from the layout/master chain.
     has_explicit_xfrm: bool,
     blip_embed: Option<String>,
     /// Fill alpha from `<a:blip><a:alphaModFix amt>` (0.0-1.0).
@@ -803,9 +804,11 @@ struct PictureState {
     img_layer_embeds: Vec<String>,
     crop: Option<ImageCrop>,
     fill_rect: Option<crate::ir::ImageFillRect>,
-    /// Clockwise rotation from `a:xfrm/@rot` (issue #682).
+    /// Clockwise rotation from `a:xfrm/@rot` (issue #682), or from the graphic
+    /// frame's `p:xfrm/@rot` for an embedded object's preview.
     rotation_deg: Option<f64>,
-    /// Picture-frame mirrors from `a:xfrm` (issue #1017).
+    /// Picture-frame mirrors from `a:xfrm` (issue #1017), or from the graphic
+    /// frame's `p:xfrm` for an embedded object's preview.
     flip_h: bool,
     flip_v: bool,
     in_xfrm: bool,
@@ -826,6 +829,26 @@ impl PictureState {
     fn reset(&mut self) {
         *self = Self::default();
     }
+
+    /// Seat the preview picture of an embedded object. PowerPoint fills the
+    /// graphic frame with it and turns it with the frame's own `rot` and `flipH`
+    /// (`flipV`, not probed, is applied the same way); the picture's `a:xfrm` is
+    /// not read, stale or not (issue #2500).
+    fn fill_graphic_frame(&mut self, frame: &GraphicFrameState) {
+        self.x = frame.x;
+        self.y = frame.y;
+        self.cx = frame.cx;
+        self.cy = frame.cy;
+        self.rotation_deg = frame.rotation_deg;
+        self.flip_h = frame.flip_h;
+        self.flip_v = frame.flip_v;
+        self.has_explicit_xfrm = true;
+    }
+}
+
+/// Whether a `p:cNvPr` marks its object as not shown.
+fn is_hidden(non_visual_properties: &BytesStart<'_>) -> bool {
+    get_attr_str(non_visual_properties, b"hidden").is_some_and(|v| v == "1" || v == "true")
 }
 
 /// Accumulated state for a `<p:graphicFrame>` element.
@@ -836,6 +859,15 @@ struct GraphicFrameState {
     cx: i64,
     cy: i64,
     in_xfrm: bool,
+    /// Clockwise rotation from `p:xfrm/@rot`.
+    rotation_deg: Option<f64>,
+    flip_h: bool,
+    flip_v: bool,
+    /// `p:cNvPr/@hidden` of the frame itself.
+    hidden: bool,
+    /// True while the frame holds a `p:oleObj` whose preview `p:pic` has not
+    /// been seen.
+    lacks_ole_preview: bool,
 }
 
 impl GraphicFrameState {
@@ -2212,8 +2244,17 @@ impl<'a> SlideXmlParser<'a> {
                 self.in_graphic_frame = true;
                 self.gf.reset();
             }
-            b"xfrm" if self.in_graphic_frame && !self.in_shape => {
+            b"cNvPr" if self.in_graphic_frame && !self.in_pic => {
+                self.gf.hidden = is_hidden(e);
+            }
+            b"xfrm" if self.in_graphic_frame && !self.in_shape && !self.in_pic => {
                 self.gf.in_xfrm = true;
+                self.gf.rotation_deg = get_attr_i64(e, b"rot").map(|rot| rot as f64 / 60_000.0);
+                self.gf.flip_h = get_attr_str(e, b"flipH").is_some_and(|v| v == "1" || v == "true");
+                self.gf.flip_v = get_attr_str(e, b"flipV").is_some_and(|v| v == "1" || v == "true");
+            }
+            b"oleObj" if self.in_graphic_frame => {
+                self.gf.lacks_ole_preview = true;
             }
             b"tbl" if self.in_graphic_frame => {
                 if let Ok(mut table) = parse_pptx_table(
@@ -2799,11 +2840,15 @@ impl<'a> SlideXmlParser<'a> {
             b"pic" if !self.in_shape && !self.in_pic => {
                 self.in_pic = true;
                 self.pic.reset();
+                if self.in_graphic_frame {
+                    self.pic.fill_graphic_frame(&self.gf);
+                    self.gf.lacks_ole_preview = false;
+                }
             }
             b"spPr" if self.in_pic => {
                 self.pic.in_sp_pr = true;
             }
-            b"xfrm" if self.in_pic && self.pic.in_sp_pr => {
+            b"xfrm" if self.in_pic && self.pic.in_sp_pr && !self.in_graphic_frame => {
                 self.pic.in_xfrm = true;
                 self.pic.has_explicit_xfrm = true;
                 // The shape path reads this a few arms up; the picture path
@@ -2912,6 +2957,9 @@ impl<'a> SlideXmlParser<'a> {
             b"ext" if self.pic.in_xfrm => {
                 self.pic.cx = get_attr_i64(e, b"cx").unwrap_or(0);
                 self.pic.cy = get_attr_i64(e, b"cy").unwrap_or(0);
+            }
+            b"cNvPr" if self.in_graphic_frame && !self.in_pic => {
+                self.gf.hidden = is_hidden(e);
             }
             b"off" if self.gf.in_xfrm => {
                 self.gf.x = get_attr_i64(e, b"x").unwrap_or(0);
@@ -3612,6 +3660,12 @@ impl<'a> SlideXmlParser<'a> {
     /// arm-order preservation as the `handle_start_*` sub-handlers).
     fn handle_end_picture_and_frame(&mut self, local_name: &[u8]) -> bool {
         match local_name {
+            // PowerPoint does not print a hidden embedded object.
+            // TODO(#2979: `hidden` is read for embedded objects only): other shapes,
+            // pictures, tables, charts and SmartArt still print.
+            b"pic" if self.in_pic && self.in_graphic_frame && self.gf.hidden => {
+                self.in_pic = false;
+            }
             b"pic" if self.in_pic => {
                 if self.pic.has_placeholder
                     && !self.pic.has_explicit_xfrm
@@ -3664,6 +3718,18 @@ impl<'a> SlideXmlParser<'a> {
                 self.pic.in_xfrm = false;
             }
             b"graphicFrame" if self.in_graphic_frame => {
+                // TODO(#2980: VML drawings of a slide are not read): PowerPoint 2007
+                // keeps the preview there alone, under the object's `spid`,
+                // and PowerPoint still fills this frame with it.
+                if self.gf.lacks_ole_preview && !self.gf.hidden {
+                    self.warnings.push(ConvertWarning::UnsupportedElement {
+                        format: "PPTX".to_string(),
+                        element: format!(
+                            "{} OLE object omitted: no DrawingML preview picture",
+                            self.ctx.warning_context
+                        ),
+                    });
+                }
                 self.in_graphic_frame = false;
             }
             b"xfrm" if self.gf.in_xfrm => {

@@ -1,0 +1,487 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 140.64,
+        "width": 0.48,
+        "x": 99.84,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One-pixel columns (0.48 pt wide) on the left and right edges of the preview pictures. Both PDFs place the three pictures with the same matrices (280 x 140 pt at (60, 110), (400, 110) and (100, 320) pt), so only the rasterizer's rounding of an edge that sits near a pixel boundary differs."
+      },
+      "id": "p1-afa30e872111",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 140.64,
+        "width": 0.48,
+        "x": 379.68,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One-pixel columns (0.48 pt wide) on the left and right edges of the preview pictures. Both PDFs place the three pictures with the same matrices (280 x 140 pt at (60, 110), (400, 110) and (100, 320) pt), so only the rasterizer's rounding of an edge that sits near a pixel boundary differs."
+      },
+      "id": "p1-af0c744a7664",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 140.16,
+        "width": 0.48,
+        "x": 339.84,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One-pixel columns (0.48 pt wide) on the left and right edges of the preview pictures. Both PDFs place the three pictures with the same matrices (280 x 140 pt at (60, 110), (400, 110) and (100, 320) pt), so only the rasterizer's rounding of an edge that sits near a pixel boundary differs."
+      },
+      "id": "p1-268aad10c5ce",
+      "region": "top"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 140.16,
+        "width": 0.48,
+        "x": 679.68,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One-pixel columns (0.48 pt wide) on the left and right edges of the preview pictures. Both PDFs place the three pictures with the same matrices (280 x 140 pt at (60, 110), (400, 110) and (100, 320) pt), so only the rasterizer's rounding of an edge that sits near a pixel boundary differs."
+      },
+      "id": "p1-2f31dec70617",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 140.16,
+        "width": 0.48,
+        "x": 399.84,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One-pixel columns (0.48 pt wide) on the left and right edges of the preview pictures. Both PDFs place the three pictures with the same matrices (280 x 140 pt at (60, 110), (400, 110) and (100, 320) pt), so only the rasterizer's rounding of an edge that sits near a pixel boundary differs."
+      },
+      "id": "p1-9ae5a325e6a7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.64,
+        "x": 400.32,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-cd2234ff46a0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 575.52,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-1e40a5b9f840",
+      "region": "right"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 228.0,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-1e8f76c37bb9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 529.92,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-75ea83968765",
+      "region": "right"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 422.4,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-baf7272b76e1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 188.64,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-1f0de4242bbb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 591.84,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-e96e2bf45cdb",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 150.24,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-2adc79657698",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 68.64,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-b3b2a18c2a00",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 621.6,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-da7e7627f4e9",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 610.56,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-1f540aff349b",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 10.56,
+        "x": 552.48,
+        "y": 265.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-62b039e17987",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 483.84,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-1430bc8dd571",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 90.72,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-ee6b3680735a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 552.48,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-19db4402a68b",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 413.28,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-ac7fd108f608",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 470.88,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-5a42872baa0d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 444.48,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-a85bd9f3d597",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 208.32,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-cb45853df3e1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 459.36,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-c861deb4dee2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 522.72,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-64502f4e5476",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 424.8,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-22c683236364",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 638.88,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-eec96b6f60e4",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 448.32,
+        "y": 387.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of the three captions. The caption glyphs are painted one device pixel (0.48 pt at 150 DPI) lower, although the text layer seats every line within 0.04 pt of PowerPoint (mean 0.01 pt, layout-audit.json): the baseline sits on a pixel boundary. Same words, face, size and line starts."
+      },
+      "id": "p1-2888e7dc86d7",
+      "region": "bottom"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 29,
+    "duplicate": 0,
+    "total": 29,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
