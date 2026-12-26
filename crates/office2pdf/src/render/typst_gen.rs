@@ -224,9 +224,9 @@ struct GenCtx {
     /// the enclosing table is a spreadsheet and the cell's effective vertical
     /// alignment is bottom (issue #618).
     cell_seats_text_on_descender: bool,
-    /// The current cell's effective vertical alignment. Word's compressed
-    /// line box needs the resolved table default as well as an explicit cell
-    /// value to reproduce the anchor-specific baseline seat (issue #1479).
+    /// The current cell's effective vertical alignment, the table's default
+    /// included. A line that its spacing makes taller sits otherwise at the
+    /// bottom of a Word cell (issue #1486).
     cell_vertical_align: Option<CellVerticalAlign>,
     /// Shared metrics for tight-row centered cells and horizontal bottom
     /// merges (#839). Unmerged top/bottom cells keep their own seats (#1721).
@@ -8380,15 +8380,6 @@ fn generate_image(out: &mut String, img: &ImageData, ctx: &mut GenCtx) {
 /// - Square/Tight: `#place()` with `float: true` for best-effort text flow
 /// - TopAndBottom: a block reserves the image height
 fn generate_floating_image(out: &mut String, fi: &FloatingImage, ctx: &mut GenCtx) {
-    generate_floating_image_with_vertical_offset(out, fi, ctx, fi.offset_y);
-}
-
-fn generate_floating_image_with_vertical_offset(
-    out: &mut String,
-    fi: &FloatingImage,
-    ctx: &mut GenCtx,
-    offset_y: f64,
-) {
     let path = ctx.add_image(&fi.image);
 
     match fi.wrap_mode {
@@ -8414,7 +8405,7 @@ fn generate_floating_image_with_vertical_offset(
                 out,
                 "#place(top + left, dx: {}pt, dy: {}pt)[",
                 format_f64(fi.offset_x),
-                format_f64(offset_y)
+                format_f64(fi.offset_y)
             );
             generate_floating_image_content(out, &fi.image, &path);
             out.push_str("]\n");
@@ -8425,7 +8416,7 @@ fn generate_floating_image_with_vertical_offset(
                 out,
                 "#place(top + left, dx: {}pt, dy: {}pt, float: true)[",
                 format_f64(fi.offset_x),
-                format_f64(offset_y)
+                format_f64(fi.offset_y)
             );
             generate_floating_image_content(out, &fi.image, &path);
             out.push_str("]\n");

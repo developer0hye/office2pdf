@@ -1642,6 +1642,9 @@ mod text_box_text_tests;
 mod text_frame_tests;
 #[path = "docx_theme_font_tests.rs"]
 mod theme_font_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_tight_line_multiple_tests.rs"]
+mod tight_line_multiple_tests;
 #[path = "docx_tracked_paragraph_mark_tests.rs"]
 mod tracked_paragraph_mark_tests;
 #[path = "docx_vml_picture_tests.rs"]

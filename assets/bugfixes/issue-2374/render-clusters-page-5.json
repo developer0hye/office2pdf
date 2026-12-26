@@ -1,0 +1,295 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 191.6928,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 199.68,
+        "x": 72.48,
+        "y": 242.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a cell border or of a blue square, which stands within 0.6pt of Word's place and is rounded to the other row of pixels. Sub-material (#1874)."
+      },
+      "id": "p5-ecf4f9863286",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 191.6928,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 199.68,
+        "x": 72.48,
+        "y": 136.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a cell border or of a blue square, which stands within 0.6pt of Word's place and is rounded to the other row of pixels. Sub-material (#1874)."
+      },
+      "id": "p5-239e7c70fa63",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 95.8464,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 199.68,
+        "x": 72.48,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a cell border or of a blue square, which stands within 0.6pt of Word's place and is rounded to the other row of pixels. Sub-material (#1874)."
+      },
+      "id": "p5-646ccf0bf188",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 89.6256,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 186.72,
+        "x": 85.44,
+        "y": 97.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a cell border or of a blue square, which stands within 0.6pt of Word's place and is rounded to the other row of pixels. Sub-material (#1874)."
+      },
+      "id": "p5-c8b8538d1863",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 114.24,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-5a6b8e8ffde6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 156.48,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-a6cc0a6055d8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 79.68,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-37d1cda344e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 87.36,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-487303852fc1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 87.36,
+        "y": 141.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-1c938bc75e90",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 87.36,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-18b4a58f4d6e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 150.72,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-2ccf89151350",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 87.36,
+        "y": 88.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-c0dfcbd65b60",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 72.48,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-2bd20348d1db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 87.36,
+        "y": 314.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-9444b637b606",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 72.48,
+        "y": 312.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-88a40f2e18b3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 11.52,
+        "x": 105.6,
+        "y": 199.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-6917de48499e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 11.52,
+        "x": 105.6,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words and face as in Word, within 0.6pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p5-a9878a9f5fab",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 5,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 17,
+    "duplicate": 0,
+    "total": 17,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
