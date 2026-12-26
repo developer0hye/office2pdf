@@ -76,7 +76,7 @@ fn test_fallback_glyph_advances_do_not_resolve_a_font_context() {
     // Outside an active context the lookup needs only the default paths.
     let families = ["Calibri".into()];
     crate::render::font_context::FONT_CONTEXT_RESOLUTIONS.with(|count| count.set(0));
-    let _ = glyph_advances_em_with_typst_fallback(&families, false, "overlong-token");
+    let _ = glyph_advances_em_with_typst_fallback(&families, false, false, "overlong-token");
     let resolutions: usize =
         crate::render::font_context::FONT_CONTEXT_RESOLUTIONS.with(|count| count.get());
     assert_eq!(

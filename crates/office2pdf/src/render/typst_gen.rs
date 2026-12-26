@@ -91,9 +91,10 @@ pub struct TypstOutput {
 const MAX_TABLE_DEPTH: usize = 64;
 /// Word's 0.96pt measured rule rounds to Typst's 1pt stroke for this separator.
 const DOCX_COLUMN_SEPARATOR_STROKE_PT: f64 = 1.0;
-/// How far a justified line may squeeze its spaces, as a share of the space's
-/// own width. Calibrated on the corpus in [`write_page_format_state`], which
-/// is where the measurements behind it are recorded.
+/// How far Typst's optimized breaker may squeeze the spaces of a justified line,
+/// as a share of the space's own width. Calibrated on the corpus in
+/// [`write_page_format_state`], which is where the measurements behind it are
+/// recorded.
 pub(super) const JUSTIFIED_SPACING_FLOOR: &str = "80%";
 
 /// Typst's line box leaves more top leading than Word/LibreOffice text frames.
@@ -738,18 +739,15 @@ pub(crate) fn generate_typst_with_options_and_font_context(
     font_context: Option<&FontSearchContext>,
 ) -> Result<TypstOutput, ConvertError> {
     // `compatibilityMode` is declared once for the package and decides whether
-    // a justified East Asian line may compress to seat one more token, so it
+    // a justified line may compress to seat one more word, so it
     // travels with the whole generation rather than with any one paragraph
     // (issue #1130).
-    let legacy_justification: bool = matches!(
-        doc.styles.word_compatibility_mode,
-        Some(crate::ir::WordCompatibilityMode::Legacy)
-    );
+    let justification = text::WordJustification::of(&doc.styles);
     // What the source says about its fonts travels with it, so a face that states
     // itself sans is not guessed at by name (issue #891).
     super::font_subst::with_document_fonts(&doc.styles, || {
         super::font_subst::with_font_search_context(font_context, || {
-            text::with_legacy_word_justification(legacy_justification, || {
+            text::with_word_justification(justification, || {
                 let first_pass: TypstOutput =
                     text::with_rtl_shaping_exemption(false, || generate_pages(doc, options))?;
                 // Whether the document shapes right-to-left is answered by the
@@ -7750,8 +7748,9 @@ fn toc_entry_text_settings(default_text: Option<&crate::ir::TextStyle>) -> Strin
 /// print (issue #605). Entry indentation and the leader stay Typst's, because the
 /// entry's *styling* is a separate defect (issue #610).
 fn write_page_format_state(out: &mut String) {
-    // No Office application hangs punctuation into the margin; Typst does, and
-    // it leaks two ways. In justified text a line ending in a comma pushed the
+    // Typst hangs punctuation into the margin. No Office application does, apart
+    // from the justified lines of Word on some systems (issue #2958), and it
+    // leaks two ways. In justified text a line ending in a comma pushed the
     // comma past the right margin (#640), and because a hung glyph leaves the
     // line's layout box, a centred line opening with a hyphen was measured
     // narrow and drawn off centre (#645). Set once for the document so header
@@ -7768,10 +7767,11 @@ fn write_page_format_state(out: &mut String) {
     // Measuring every justified line of the ten native DOCX exports in
     // `tests/golden_mocks/business/expected/docx/`, as the rendered space gap
     // over the face's own `hmtx` advance, Word's spaces run from 0.9332 to
-    // 1.3400 of natural. So the real floor sits in (0.9014, 0.9332]: below the
-    // tightest line Word does set, above the one it refused.
+    // 1.3400 of natural, and the line it refused would have needed 0.9014. Word
+    // squeezes further where a line calls for it; see `SqueezedLines` (issue
+    // #2063).
     //
-    // The number here is not that floor, because Typst's line breaker also
+    // The number here is not a limit of Word's, because Typst's line breaker also
     // *prices* a shrink against the allowance it is given — halve the
     // allowance and a 6.6% squeeze it used to prefer loses to the alternative
     // break. So the constant is calibrated on the corpus instead: the letter's
@@ -7788,15 +7788,15 @@ fn write_page_format_state(out: &mut String) {
     // `write_east_asian_justification_limits` (issue #1193).
     //
     // Every one of those ten exports declares `compatibilityMode 15`, so this
-    // floor is calibrated on — and governs — Word's post-2013 justification.
-    // The pre-2013 engine has no East Asian compression phase at all, and a
-    // squeeze allowance is the wrong lever to model that with: the breaker
-    // takes any allowance it is given. Such a paragraph gets Typst's first-fit
-    // breaker instead, which never squeezes to seat a token. The gate is
-    // `justified_lines_use_first_fit_breaker`: it covers legacy East Asian
-    // paragraphs and legacy table-cell paragraphs while leaving Latin body
-    // paragraphs on the optimized breaker (issues #1130, #2020). A justified
-    // list item always breaks first-fit (issue #2336).
+    // floor is calibrated on Word's post-2013 justification, and it governs the
+    // paragraphs left to Typst's optimized breaker. The pre-2013 engine has no
+    // compression phase at all, and a squeeze allowance is the wrong lever to
+    // model that with: the breaker takes any allowance it is given. Such a
+    // paragraph gets Typst's first-fit breaker instead, which never squeezes to
+    // seat a token (`justified_lines_use_first_fit_breaker`, issues #1130,
+    // #2020, #2063). So does a mode 15 paragraph whose squeezed lines
+    // `SqueezedLines` writes itself (issue #2063), and a justified list item
+    // (issue #2336).
     //
     // Set for the document, next to the overhang rule above, so every
     // justified paragraph is covered whether it comes through the body, a

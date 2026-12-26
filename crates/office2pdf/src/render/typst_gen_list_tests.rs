@@ -2370,8 +2370,7 @@ fn a_justified_word_list_item_fills_every_line_but_its_last() {
     // Justifying moves no word to another line, and adds no space before the
     // body. Typst's optimized breaker, which `justify` would otherwise bring,
     // rewrapped 25 of the 48 lines on k4's page 1 away from Word's, where
-    // first-fit keeps Word's break on every numbered line (TODO(#2063): body
-    // paragraphs still use it).
+    // first-fit keeps Word's break on every numbered line.
     let item_text = |alignment: Option<Alignment>| -> Vec<String> {
         list_item_lines(aligned_word_list(&[(0, alignment)]), &["1."])[0]
             .iter()

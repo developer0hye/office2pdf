@@ -2759,9 +2759,15 @@ pub(crate) fn glyph_advances_em(family: &str, bold: bool, text: &str) -> Option<
 pub(crate) fn glyph_advances_em_with_typst_fallback(
     families: &[super::font_subst::RunFamily],
     bold: bool,
+    italic: bool,
     text: &str,
 ) -> Option<Vec<f64>> {
     let variant = typst::text::FontVariant {
+        style: if italic {
+            typst::text::FontStyle::Italic
+        } else {
+            typst::text::FontStyle::Normal
+        },
         weight: if bold {
             typst::text::FontWeight::BOLD
         } else {

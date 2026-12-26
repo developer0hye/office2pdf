@@ -346,6 +346,10 @@ mod page_misc_tests;
 #[path = "typst_gen_word_tab_tests.rs"]
 mod word_tab_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_word_justify_tests.rs"]
+mod word_justify_tests;
+
 #[path = "typst_gen_visual_tests.rs"]
 mod visual_tests;
 
