@@ -1626,6 +1626,9 @@ mod story_picture_tests;
 mod story_table_tests;
 #[path = "docx_tall_footer_tests.rs"]
 mod tall_footer_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_text_box_text_tests.rs"]
+mod text_box_text_tests;
 #[path = "docx_text_frame_tests.rs"]
 mod text_frame_tests;
 #[path = "docx_theme_font_tests.rs"]

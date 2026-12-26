@@ -16,6 +16,7 @@ use super::xml_util::get_attr_str;
 use crate::ir::{
     Alignment, Block, FixedElementKind, HFInline, HeaderFooter, HeaderFooterShapeContent,
     InlineTextBox, Insets, MathEquation, Page, Paragraph, ParagraphStyle, Run, Table,
+    TextBoxVerticalAlign,
 };
 
 /// The characters around the number of an equation in its mark. Unicode keeps
@@ -291,6 +292,7 @@ impl Equations {
                     width: 0.0,
                     height: 0.0,
                     padding: Insets::default(),
+                    vertical_align: TextBoxVerticalAlign::Top,
                     stroke: None,
                     fill: None,
                 })),

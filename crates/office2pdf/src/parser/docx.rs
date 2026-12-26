@@ -15,8 +15,9 @@ use crate::ir::{
     FloatingTable, FloatingTextBox, HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent,
     ImageParagraphSpacing, InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing,
     LinkTarget, Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet,
-    TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow, TextDirection,
-    TextFrame, TextStyle, VerticalTextAlign, WordCompatibilityMode,
+    TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
+    TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle, VerticalTextAlign,
+    WordCompatibilityMode,
 };
 use crate::parser::Parser;
 
@@ -1695,6 +1696,7 @@ fn extract_run_children_media(
                         height: group.height + padding.top + padding.bottom,
                         content: vec![Block::DrawingGroup(Box::new(group))],
                         padding,
+                        vertical_align: TextBoxVerticalAlign::Top,
                         stroke: None,
                         fill: None,
                     });
@@ -1719,6 +1721,7 @@ fn extract_run_children_media(
                                 width,
                                 height,
                                 padding: Insets::default(),
+                                vertical_align: TextBoxVerticalAlign::Top,
                                 stroke: None,
                                 fill: None,
                             }),

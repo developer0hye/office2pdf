@@ -28,9 +28,9 @@ use self::diagrams::{
 use self::fmt::*;
 use self::lists::{
     ListEojeolWrap, can_render_fixed_text_list_inline, common_text_style,
-    fixed_text_label_tab_stops, fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset,
-    generate_fixed_text_list, generate_list, generate_list_with_spacing_model,
-    write_common_text_settings, write_fixed_text_default_par_settings,
+    fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset, generate_fixed_text_list,
+    generate_list, generate_list_with_spacing_model, write_common_text_settings,
+    write_fixed_text_default_par_settings,
 };
 use self::shapes::{
     clamp_ring_corner_radius, generate_shape, shadow_alpha, shadow_outline_outset,
@@ -91,14 +91,14 @@ pub struct TypstOutput {
 const MAX_TABLE_DEPTH: usize = 64;
 /// Word's 0.96pt measured rule rounds to Typst's 1pt stroke for this separator.
 const DOCX_COLUMN_SEPARATOR_STROKE_PT: f64 = 1.0;
+/// Room for the text of a DOCX text box, more than any page has. Typst moves the last
+/// paragraphs of a text that is taller than its room up over the lines before them.
+const TEXT_BOX_TEXT_HEIGHT_PT: f64 = 14400.0;
 /// How far Typst's optimized breaker may squeeze the spaces of a justified line,
 /// as a share of the space's own width. Calibrated on the corpus in
 /// [`write_page_format_state`], which is where the measurements behind it are
 /// recorded.
 pub(super) const JUSTIFIED_SPACING_FLOOR: &str = "80%";
-
-/// Typst's line box leaves more top leading than Word/LibreOffice text frames.
-const FLOATING_TEXT_BOX_TOP_LEADING_COMPENSATION_PT: f64 = 6.0;
 
 /// LibreOffice Writer's page-left WPS text origin sits 0.15pt inside the
 /// DrawingML inset. The #1219 / PR #1407 footer isolates the seat on both
@@ -253,11 +253,10 @@ struct GenCtx {
     /// sheets keep the engine's syllable breaking, which is what PowerPoint
     /// and Excel do.
     ///
-    /// The flag reaches the body, the headers and footers, the tables and the
-    /// lists of a flow page. It deliberately does NOT reach a *floating* text
-    /// box: those go through [`generate_fixed_text_paragraph`], which pins
-    /// `EojeolWrap::Syllable` because that path resolves neither the frame's
-    /// fixed text edges nor the box's inner measure — see the note there.
+    /// The flag reaches the body, the headers and footers, the tables, the lists
+    /// and the text boxes of a flow page (issue #2314). It does not reach the text
+    /// of a cached diagram, which goes through [`generate_fixed_text_paragraph`]
+    /// and keeps `EojeolWrap::Syllable`.
     ///
     /// The flag is the flow page's *default*, not the last word. A paragraph
     /// carrying `w:wordWrap w:val="0"` — how a document asks Word for
@@ -7590,6 +7589,15 @@ fn take_layout_break_space_before(
     {
         return None;
     }
+    take_block_space_before(block, should_collapse_with_after_spacing)
+}
+
+/// [`take_layout_break_space_before`] for a block of any content, an empty paragraph
+/// included.
+fn take_block_space_before(
+    block: &mut Block,
+    should_collapse_with_after_spacing: bool,
+) -> Option<f64> {
     let (space_before, space_after): (&mut Option<f64>, Option<f64>) = match block {
         Block::Paragraph(paragraph) => (
             &mut paragraph.style.space_before,
@@ -9182,90 +9190,101 @@ fn generate_floating_text_box_content(
     write_shape_stroke(out, &ftb.stroke);
     out.push_str(")[\n");
 
-    if matches!(ftb.vertical_align, TextBoxVerticalAlign::Top) {
-        // Paragraph-first boxes need the correction for Typst's extra line-box
-        // leading. A table carries its own top geometry, so its border stays
-        // fixed while its expanded exact cell line is seated in the line box.
-        let needs_top_leading_compensation: bool =
-            matches!(ftb.content.first(), Some(Block::Paragraph(_)));
-        if needs_top_leading_compensation {
-            let _ = writeln!(
+    let was_in_top_aligned_floating_text_box: bool = std::mem::replace(
+        &mut ctx.in_top_aligned_floating_text_box,
+        ftb.vertical_align == TextBoxVerticalAlign::Top,
+    );
+    let result: Result<(), ConvertError> = write_text_box_text(
+        out,
+        &ftb.content,
+        (inner_width, inner_height),
+        ftb.vertical_align,
+        ctx,
+    );
+    ctx.in_top_aligned_floating_text_box = was_in_top_aligned_floating_text_box;
+    result?;
+    out.push_str("]\n");
+    Ok(())
+}
+
+/// Write the text of a DOCX text box into the box that is already open.
+///
+/// Word sets it as it sets the text of the page: on the document grid, with the same
+/// line breaks and tab stops, and with the space before the first paragraph and after
+/// the last one. Text that is centred or at the bottom moves by the room it leaves;
+/// text taller than the box starts at the top whatever its alignment (measured for
+/// issue #2314).
+fn write_text_box_text(
+    out: &mut String,
+    content: &[Block],
+    (width, height): (f64, f64),
+    vertical_align: TextBoxVerticalAlign,
+    ctx: &mut GenCtx,
+) -> Result<(), ConvertError> {
+    let mut content: Vec<Block> = content.to_vec();
+    // Typst drops the outer gaps of a container's first and last block.
+    let space_before: Option<(usize, f64)> = content
+        .first_mut()
+        .and_then(|first| take_block_space_before(first, false))
+        .map(|space_pt| (0, space_pt));
+    let space_after: f64 = content
+        .last()
+        .and_then(section_alignment::paragraph_edge_spacing)
+        .map_or(0.0, |(_, after)| after);
+    let seat: Option<(usize, &str)> = match vertical_align {
+        TextBoxVerticalAlign::Top => None,
+        TextBoxVerticalAlign::Center => Some((ctx.next_text_box_id(), " / 2")),
+        TextBoxVerticalAlign::Bottom => Some((ctx.next_text_box_id(), "")),
+    };
+    match seat {
+        None => {
+            let _ = write!(
                 out,
-                "#place(top + left, dy: -{}pt)[",
-                format_f64(FLOATING_TEXT_BOX_TOP_LEADING_COMPENSATION_PT),
+                "#place(top + left)[#block(width: {}pt, height: {}pt)[",
+                format_f64(width),
+                format_f64(TEXT_BOX_TEXT_HEIGHT_PT)
             );
         }
-        let was_in_top_aligned_floating_text_box: bool =
-            std::mem::replace(&mut ctx.in_top_aligned_floating_text_box, true);
-        let generation_result: Result<(), ConvertError> = (|| {
-            let _ = writeln!(out, "#block(width: {}pt)[", format_f64(inner_width));
-            for (index, block) in ftb.content.iter().enumerate() {
-                if index > 0 {
-                    out.push('\n');
-                }
-                generate_fixed_text_box_block(
-                    out,
-                    block,
-                    ctx,
-                    Some(inner_width),
-                    false,
-                    PowerPointBaselineMode::Disabled,
-                )?;
-            }
-            out.push_str("]\n");
-            Ok(())
-        })();
-        ctx.in_top_aligned_floating_text_box = was_in_top_aligned_floating_text_box;
-        generation_result?;
-        if needs_top_leading_compensation {
-            out.push_str("]\n");
+        Some((id, _)) => {
+            let _ = write!(
+                out,
+                "#let text_box_text_{id} = block(width: {}pt)[",
+                format_f64(width)
+            );
         }
-        out.push_str("]\n");
-        return Ok(());
     }
 
-    let text_box_id: usize = ctx.next_text_box_id();
-    let _ = writeln!(
+    let previous_measure_pt: Option<f64> = ctx.available_measure_pt.replace(width);
+    // The text is not at the root of the flow, so it wraps around no float of the page.
+    ctx.block_depth += 1;
+    let result: Result<(), ConvertError> = generate_blocks_with_layout_space_before(
         out,
-        "#let floating_text_box_content_{text_box_id} = block(width: {}pt)[",
-        format_f64(inner_width)
+        &content,
+        ctx,
+        space_before,
+        false,
+        false,
+        false,
     );
-    let was_in_top_aligned_floating_text_box: bool =
-        std::mem::replace(&mut ctx.in_top_aligned_floating_text_box, false);
-    let generation_result: Result<(), ConvertError> = (|| {
-        for (index, block) in ftb.content.iter().enumerate() {
-            if index > 0 {
+    ctx.block_depth -= 1;
+    ctx.available_measure_pt = previous_measure_pt;
+    result?;
+
+    match seat {
+        None => out.push_str("]]"),
+        Some((id, share)) => {
+            if space_after > 0.0 {
                 out.push('\n');
+                write_explicit_vertical_space(out, space_after);
             }
-            generate_fixed_text_box_block(
+            let _ = write!(
                 out,
-                block,
-                ctx,
-                Some(inner_width),
-                false,
-                PowerPointBaselineMode::Disabled,
-            )?;
+                "]\n#context place(top + left, dy: calc.max({}pt - measure(text_box_text_{id}).height, 0pt){share}, block(height: {}pt, text_box_text_{id}))\n",
+                format_f64(height),
+                format_f64(TEXT_BOX_TEXT_HEIGHT_PT)
+            );
         }
-        Ok(())
-    })();
-    ctx.in_top_aligned_floating_text_box = was_in_top_aligned_floating_text_box;
-    generation_result?;
-    out.push_str("]\n#context {\n");
-    let _ = writeln!(
-        out,
-        "  let floating_text_box_slack_{text_box_id} = calc.max({}pt - measure(floating_text_box_content_{text_box_id}).height, 0pt)",
-        format_f64(inner_height)
-    );
-    let spacer: String = match ftb.vertical_align {
-        TextBoxVerticalAlign::Center => format!("floating_text_box_slack_{text_box_id} / 2"),
-        TextBoxVerticalAlign::Bottom => format!("floating_text_box_slack_{text_box_id}"),
-        TextBoxVerticalAlign::Top => unreachable!(),
-    };
-    out.push_str("  [\n");
-    let _ = writeln!(out, "    #v({spacer})");
-    let _ = writeln!(out, "    #floating_text_box_content_{text_box_id}");
-    out.push_str("  ]\n");
-    out.push_str("}\n]\n");
+    }
     Ok(())
 }
 
@@ -9664,12 +9683,7 @@ fn generate_fixed_text_paragraph(
 
     let needs_cjk_line_start_guard: bool =
         starts_with_cjk_line_start_shrinkable_punctuation(&para.runs);
-    // TODO(stops counted from the first line): a Word paragraph without a label, in a floating
-    // text box, still counts its own stops from its first line instead of the text's edge.
-    let label_tab_stops: Option<Vec<TabStop>> = style
-        .has_inline_list_number
-        .then(|| fixed_text_label_tab_stops(style));
-    let tab_stops: Option<&[TabStop]> = label_tab_stops.as_deref().or(style.tab_stops.as_deref());
+    let tab_stops: Option<&[TabStop]> = style.tab_stops.as_deref();
 
     if no_wrap {
         out.push_str("#box[");
@@ -9698,15 +9712,8 @@ fn generate_fixed_text_paragraph(
             paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
             // PowerPoint splits Korean mid-word, so a slide's text box already
             // sits on the engine default.
-            //
-            // A Word *floating* text box also lands here, and Word does break
-            // its Hangul at eojeol — but this path resolves neither input a
-            // frame needs: the fixed text edges it would have to restore, and
-            // the box's inner measure that bounds how wide a framed token may
-            // be. Framing without them would shift baselines and overflow
-            // narrow boxes, so a DOCX floating text box is a known gap in
-            // #626 rather than a silently wrong emission. `GenCtx`'s
-            // `breaks_hangul_at_eojeol` documents the same exclusion.
+            // TODO(#626): the text of a Word cached diagram lands here too and keeps
+            // that default; how Word breaks its Hangul is not measured.
             EojeolWrap::Syllable,
             available_width_pt,
             true,
@@ -9770,21 +9777,10 @@ fn starts_with_cjk_line_start_shrinkable_punctuation(runs: &[Run]) -> bool {
 /// paragraph with no hard break uses only the mark's line height (#1917).
 fn powerpoint_blank_paragraph_height_pt(paragraph: &Paragraph) -> Option<f64> {
     let mark_style: &TextStyle = paragraph.style.paragraph_mark_text_style.as_deref()?;
-    // The text box of a Word document can hold a tab that draws a leader.
-    let has_leader: bool = paragraph
-        .style
-        .tab_stops
-        .iter()
-        .flatten()
-        .any(|stop| stop.leader != TabLeader::None);
     let has_visible_content: bool = paragraph.runs.iter().any(|run| {
         run.footnote.is_some()
             || run.inline_box.is_some()
-            || run.text.chars().any(|character| match character {
-                '\t' => has_leader,
-                '\u{000B}' => false,
-                _ => !character.is_whitespace(),
-            })
+            || run.text.chars().any(|character| !character.is_whitespace())
     });
     if has_visible_content {
         return None;
