@@ -773,7 +773,8 @@ fn anchored_image(
 ) -> crate::ir::SheetImage {
     const EMU_PER_PT: f64 = 12_700.0;
 
-    let column_width_at = |col_zero_based: u32| -> f64 { ctx.column_width_pt(col_zero_based + 1) };
+    let column_width_at =
+        |col_zero_based: u32| -> f64 { ctx.column_width_pt(sheet, col_zero_based + 1) };
     // Excel prints a drawing against the same grid it prints the cells
     // against, so an anchor spans printed tracks rather than the heights the
     // worksheet holds. The two agree wherever a workbook's grid does not
@@ -914,6 +915,7 @@ fn empty_sheet_context(
         num_cols: column_widths.len(),
         column_widths,
         default_column_width_pt: default_width_pt,
+        column_unit_pt: unit_pt,
         merge_tops: std::collections::HashMap::new(),
         merge_skips: std::collections::HashSet::new(),
         cond_fmt_overrides: std::collections::HashMap::new(),

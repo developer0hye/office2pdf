@@ -1858,6 +1858,8 @@ pub(super) struct SheetContext {
     /// Printed width of a column with no `<col>` entry, honouring a declared
     /// `defaultColWidth` (issue #621).
     pub(super) default_column_width_pt: f64,
+    /// Points that one character of a `<col>` entry's width prints as.
+    pub(super) column_unit_pt: f64,
     pub(super) merge_tops: HashMap<(u32, u32), MergeInfo>,
     pub(super) merge_skips: HashSet<(u32, u32)>,
     pub(super) cond_fmt_overrides: HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
@@ -1966,8 +1968,9 @@ impl HiddenTracks {
 
 impl SheetContext {
     /// The printed width of worksheet column `col`: its track inside the
-    /// cell window, zero for a hidden column outside it, else the default.
-    pub(super) fn column_width_pt(&self, col: u32) -> f64 {
+    /// cell window, and outside it zero for a hidden column, else the width
+    /// its `<col>` entry declares, or the default (issue #3019).
+    pub(super) fn column_width_pt(&self, sheet: &umya_spreadsheet::Worksheet, col: u32) -> f64 {
         if col >= self.col_start && col <= self.col_end {
             self.column_widths
                 .get((col - self.col_start) as usize)
@@ -1976,7 +1979,11 @@ impl SheetContext {
         } else if self.hidden.columns.contains(&col) {
             0.0
         } else {
-            self.default_column_width_pt
+            sheet
+                .get_column_dimension_by_number(&col)
+                .map_or(self.default_column_width_pt, |column| {
+                    column_width_to_pt(*column.get_width(), self.column_unit_pt)
+                })
         }
     }
 
@@ -4626,6 +4633,7 @@ pub(super) fn prepare_sheet_context(
             num_cols,
             column_widths,
             default_column_width_pt: default_width_pt,
+            column_unit_pt: unit_pt,
             merge_tops,
             merge_skips,
             cond_fmt_overrides,
