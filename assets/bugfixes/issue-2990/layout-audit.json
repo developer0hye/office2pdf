@@ -1,0 +1,523 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 16,
+    "out": 16,
+    "matched": 13,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 2,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 0.0564758823529567,
+    "worst_dy": 0.12000000000000455,
+    "worst_dy_signed": 0.12000000000000455,
+    "worst_line": "west-sidequay"
+   },
+   "dx0": {
+    "mean_abs": 16.881085096484707,
+    "worst": -251.20944475263997
+   },
+   "width": {
+    "mean_abs_pct": 0.838500787097017,
+    "worst_pct": 8.628256118215814
+   },
+   "instances": {
+    "compared": 17,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 4,
+    "large_shifts": [
+     {
+      "label": "\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0",
+      "gt_x": 643.01121475264,
+      "gt_y": 168.96000000000004,
+      "out_x": 391.80177,
+      "out_y": 169.0,
+      "dx": -251.20944475263997,
+      "dy": 0.03999999999996362,
+      "width_pct": 0.3639272536436723
+     },
+     {
+      "label": "Pilotsboardattheouterbuoy\u2022",
+      "gt_x": 82.505,
+      "gt_y": 268.07998,
+      "out_x": 93.5459,
+      "out_y": 268.0,
+      "dx": 11.040900000000008,
+      "dy": -0.07997999999997774,
+      "width_pct": -4.308930295760754
+     },
+     {
+      "label": "Tugswaitatquaynine",
+      "gt_x": 138.175,
+      "gt_y": 294.95998999999995,
+      "out_x": 126.52246,
+      "out_y": 295.0,
+      "dx": -11.652540000000016,
+      "dy": 0.04001000000005206,
+      "width_pct": 0.04206090408917716
+     },
+     {
+      "label": "\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0\u05d3\u05e2\u05e8\u05d5\u05d2\u05e1\u2022",
+      "gt_x": 210.64268386912,
+      "gt_y": 323.04006000000004,
+      "out_x": 221.75196,
+      "out_y": 323.0,
+      "dx": 11.109276130880005,
+      "dy": -0.04006000000003951,
+      "width_pct": -8.628256118215814
+     }
+    ],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 5,
+    "fine_shifts": [
+     {
+      "label": "\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0",
+      "gt_x": 643.01121475264,
+      "gt_y": 168.96000000000004,
+      "out_x": 391.80177,
+      "out_y": 169.0,
+      "dx": -251.20944475263997,
+      "dy": 0.03999999999996362,
+      "width_pct": 0.3639272536436723
+     },
+     {
+      "label": "Pilotsboardattheouterbuoy\u2022",
+      "gt_x": 82.505,
+      "gt_y": 268.07998,
+      "out_x": 93.5459,
+      "out_y": 268.0,
+      "dx": 11.040900000000008,
+      "dy": -0.07997999999997774,
+      "width_pct": -4.308930295760754
+     },
+     {
+      "label": "Tugswaitatquaynine",
+      "gt_x": 138.175,
+      "gt_y": 294.95998999999995,
+      "out_x": 126.52246,
+      "out_y": 295.0,
+      "dx": -11.652540000000016,
+      "dy": 0.04001000000005206,
+      "width_pct": 0.04206090408917716
+     },
+     {
+      "label": "\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0\u05d3\u05e2\u05e8\u05d5\u05d2\u05e1\u2022",
+      "gt_x": 210.64268386912,
+      "gt_y": 323.04006000000004,
+      "out_x": 221.75196,
+      "out_y": 323.0,
+      "dx": 11.109276130880005,
+      "dy": -0.04006000000003951,
+      "width_pct": -8.628256118215814
+     },
+     {
+      "label": "\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0\u05d3\u05e2\u05e8\u05d5\u05d2\u05e1NightDesk\u05d9\u05d7\u05e8\u05d6\u05de\u05d4\u05e3\u05d9\u05e6\u05e8\u05d4",
+      "gt_x": 423.7127514652,
+      "gt_y": 495.5999999999999,
+      "out_x": 424.35908,
+      "out_y": 495.6,
+      "dx": 0.646328534800034,
+      "dy": 1.1368683772161603e-13,
+      "width_pct": -0.016737448818064764
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 12,
+    "worst_delta": 0.16006000000004406
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 3,
+    "out_lines": 3,
+    "samples": [
+     "August.\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0\u05d3\u05e2\u05e8\u05d5\u05d2\u05e1Quay7\u05d9\u05d7\u05e8\u05d6\u05de\u05d4\u05e3\u05d9\u05e6\u05e8\u05d4",
+     "\u05d3\u05e2\u05e8\u05d5\u05d2\u05e1NightWatch\u05d9\u05d7\u05e8\u05d6\u05de\u05d4\u05e3\u05d9\u05e6\u05e8\u05d4\u2022",
+     "\u05d8\u05e1\u05d5\u05d2\u05d5\u05d0\u05d3\u05e2\u05e8\u05d5\u05d2\u05e1\u2022"
+    ]
+   },
+   "rects": {
+    "gt_count": 11,
+    "out_count": 5,
+    "canonical_gt_count": 10,
+    "canonical_out_count": 5,
+    "matched": 5,
+    "unmatched_gt": 5,
+    "unmatched_out": 0,
+    "mean_center_delta": 5.174994032586255e-06,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 1,
+    "geometry_mismatch_samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0,
+       1
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       0.0,
+       0.0,
+       720.0,
+       539.99998793006
+      ],
+      "out_bbox": [
+       0.0,
+       0.0,
+       720.0,
+       540.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": 0.0,
+      "dheight": 1.2069939998582413e-05,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 1.2069939998582413e-05
+      },
+      "center_dx": 0.0,
+      "center_dy": 6.0349699992912065e-06,
+      "max_abs_delta": 1.2069939998582413e-05,
+      "visible_coverage": {
+       "status": "different",
+       "mismatch_area_pt2": 1406.600078920003,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [
+        [
+         29.499999992,
+         474.499979992,
+         30.500000016,
+         475.499980016
+        ],
+        [
+         29.499999992,
+         475.499980016,
+         30.500000016,
+         503.699980984
+        ],
+        [
+         29.499999992,
+         503.699980984,
+         30.500000016,
+         504.699981008
+        ],
+        [
+         30.500000016,
+         474.499979992,
+         359.50001098399997,
+         475.499980016
+        ],
+        [
+         30.500000016,
+         503.699980984,
+         359.50001098399997,
+         504.699981008
+        ]
+       ],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0,
+       1
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       0.0,
+       0.0,
+       720.0,
+       539.99998793006
+      ],
+      "out_bbox": [
+       0.0,
+       0.0,
+       720.0,
+       540.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": 0.0,
+      "dheight": 1.2069939998582413e-05,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 1.2069939998582413e-05
+      },
+      "center_dx": 0.0,
+      "center_dy": 6.0349699992912065e-06,
+      "max_abs_delta": 1.2069939998582413e-05,
+      "visible_coverage": {
+       "status": "different",
+       "mismatch_area_pt2": 1406.600078920003,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [
+        [
+         29.499999992,
+         474.499979992,
+         30.500000016,
+         475.499980016
+        ],
+        [
+         29.499999992,
+         475.499980016,
+         30.500000016,
+         503.699980984
+        ],
+        [
+         29.499999992,
+         503.699980984,
+         30.500000016,
+         504.699981008
+        ],
+        [
+         30.500000016,
+         474.499979992,
+         359.50001098399997,
+         475.499980016
+        ],
+        [
+         30.500000016,
+         503.699980984,
+         359.50001098399997,
+         504.699981008
+        ]
+       ],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       2
+      ],
+      "out_indices": [
+       1
+      ],
+      "gt_bbox": [
+       30.0,
+       25.0,
+       340.00000992,
+       225.00000640000002
+      ],
+      "out_bbox": [
+       30.0,
+       25.0,
+       340.0,
+       225.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": -9.920000024976616e-06,
+      "dheight": -6.400000017947605e-06,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": -9.920000024976616e-06,
+       "bottom": -6.400000017947605e-06
+      },
+      "center_dx": -4.960000012488308e-06,
+      "center_dy": -3.2000000089738023e-06,
+      "max_abs_delta": 9.920000024976616e-06
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       3
+      ],
+      "out_indices": [
+       2
+      ],
+      "gt_bbox": [
+       380.0,
+       25.0,
+       690.00000992,
+       225.00000640000002
+      ],
+      "out_bbox": [
+       380.0,
+       25.0,
+       690.0,
+       225.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": -9.920000024976616e-06,
+      "dheight": -6.400000017947605e-06,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": -9.920000024976616e-06,
+       "bottom": -6.400000017947605e-06
+      },
+      "center_dx": -4.960000069331727e-06,
+      "center_dy": -3.2000000089738023e-06,
+      "max_abs_delta": 9.920000024976616e-06
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       4
+      ],
+      "out_indices": [
+       3
+      ],
+      "gt_bbox": [
+       30.0,
+       250.0,
+       340.00000992,
+       450.0000064
+      ],
+      "out_bbox": [
+       30.0,
+       250.0,
+       340.0,
+       450.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": -9.920000024976616e-06,
+      "dheight": -6.400000017947605e-06,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": -9.920000024976616e-06,
+       "bottom": -6.400000017947605e-06
+      },
+      "center_dx": -4.960000012488308e-06,
+      "center_dy": -3.2000000373955118e-06,
+      "max_abs_delta": 9.920000024976616e-06
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       5
+      ],
+      "out_indices": [
+       4
+      ],
+      "gt_bbox": [
+       380.0,
+       250.0,
+       690.00000992,
+       450.0000064
+      ],
+      "out_bbox": [
+       380.0,
+       250.0,
+       690.0,
+       450.0
+      ],
+      "dx": 0.0,
+      "dy": 0.0,
+      "dwidth": -9.920000024976616e-06,
+      "dheight": -6.400000017947605e-06,
+      "edges": {
+       "left": 0.0,
+       "top": 0.0,
+       "right": -9.920000024976616e-06,
+       "bottom": -6.400000017947605e-06
+      },
+      "center_dx": -4.960000069331727e-06,
+      "center_dy": -3.2000000373955118e-06,
+      "max_abs_delta": 9.920000024976616e-06
+     }
+    ],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 7.936000019981294e-06,
+     "worst": -9.920000024976616e-06
+    },
+    "height": {
+     "mean_abs": 7.533988014074566e-06,
+     "worst": 1.2069939998582413e-05
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 7.936000019981294e-06,
+      "worst": -9.920000024976616e-06
+     },
+     "bottom": {
+      "mean_abs": 7.533988014074566e-06,
+      "worst": 1.2069939998582413e-05
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}
