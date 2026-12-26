@@ -535,6 +535,10 @@ mod indented_line_break_tests;
 #[path = "pptx_placeholder_geometry_tests.rs"]
 mod placeholder_geometry_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_right_to_left_tests.rs"]
+mod right_to_left_tests;
+
 #[path = "pptx_placeholder_style_tests.rs"]
 mod placeholder_style_tests;
 
