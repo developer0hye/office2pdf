@@ -1008,9 +1008,12 @@ fn floating_picture_in_header_table_obeys_paragraph_vertical_anchor() {
     }
 }
 
+/// Word counts the offset of a picture anchored to a paragraph in a cell from the top of that
+/// paragraph, above its space before: with 12pt of it, Word for Mac 16.118 moves the title 12pt
+/// further below the picture (issue #3022).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn paragraph_anchored_header_picture_tracks_paragraph_spacing() {
+fn paragraph_anchored_header_picture_stands_above_the_space_before_its_paragraph() {
     let data: &[u8] = include_bytes!("../../../../tests/fixtures/docx/libreoffice/tdf105688.docx");
     let (document, _warnings) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
 
@@ -1076,15 +1079,10 @@ fn paragraph_anchored_header_picture_tracks_paragraph_spacing() {
     title_paragraph.style.space_before = Some(12.0);
 
     let after: (f64, f64) = first_title_and_picture_y(&spaced_document);
-    let text_shift: f64 = after.0 - before.0;
-    let image_shift: f64 = after.1 - before.1;
+    let added_pt: f64 = (after.0 - after.1) - (before.0 - before.1);
     assert!(
-        text_shift > 1.0,
-        "the paragraph spacing should move its title, got {text_shift:.2}pt"
-    );
-    assert!(
-        (image_shift - text_shift).abs() < 0.5,
-        "the paragraph-anchored image should follow its title by the same amount, text moved {text_shift:.2}pt and image moved {image_shift:.2}pt"
+        (added_pt - 12.0).abs() < 0.5,
+        "12pt of space before should part the title from its picture by as much, got {added_pt:.2}pt"
     );
 }
 

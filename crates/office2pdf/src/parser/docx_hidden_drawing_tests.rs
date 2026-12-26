@@ -320,7 +320,7 @@ fn hidden_floating_drawings_in_a_header_are_dropped() {
             .paragraphs
             .iter()
             .flat_map(|paragraph| &paragraph.elements)
-            .all(|element| !matches!(element, HFInline::Image(_))),
+            .all(|element| story_picture(element).is_none()),
         "no header picture is laid out in the story's lines"
     );
 

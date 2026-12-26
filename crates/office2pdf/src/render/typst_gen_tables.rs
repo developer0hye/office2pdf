@@ -3664,7 +3664,7 @@ fn generate_cell_content(
                 Block::FloatingImage(_) | Block::Paragraph(_) | Block::Caption(_)
             )
         {
-            generate_cell_floating_images(out, &pending_floating_images, ctx, 0.0);
+            generate_cell_floating_images(out, &pending_floating_images, ctx);
             pending_floating_images.clear();
         }
         if i > 0 {
@@ -3678,12 +3678,7 @@ fn generate_cell_content(
                     &with_collapsed_space_before(blocks, i, &caption.paragraph, ctx);
                 let paragraph: CellParagraphCtx<'_> =
                     cell_paragraph_context(ctx, blocks, i, para, stacks_multiple_blocks);
-                generate_cell_floating_images(
-                    out,
-                    &pending_floating_images,
-                    ctx,
-                    cell_paragraph_anchor_offset_pt(para, &paragraph),
-                );
+                generate_cell_floating_images(out, &pending_floating_images, ctx);
                 pending_floating_images.clear();
                 generate_cell_paragraph(out, para, &paragraph, ctx)?;
             }
@@ -3691,12 +3686,7 @@ fn generate_cell_content(
                 let para: &Paragraph = &with_collapsed_space_before(blocks, i, para, ctx);
                 let paragraph: CellParagraphCtx<'_> =
                     cell_paragraph_context(ctx, blocks, i, para, stacks_multiple_blocks);
-                generate_cell_floating_images(
-                    out,
-                    &pending_floating_images,
-                    ctx,
-                    cell_paragraph_anchor_offset_pt(para, &paragraph),
-                );
+                generate_cell_floating_images(out, &pending_floating_images, ctx);
                 pending_floating_images.clear();
                 generate_cell_paragraph(out, para, &paragraph, ctx)?;
             }
@@ -3769,7 +3759,7 @@ fn generate_cell_content(
         }
     }
     if !pending_floating_images.is_empty() {
-        generate_cell_floating_images(out, &pending_floating_images, ctx, 0.0);
+        generate_cell_floating_images(out, &pending_floating_images, ctx);
     }
     Ok(())
 }
@@ -3845,65 +3835,22 @@ fn cell_paragraph_context<'a>(
                 )
             })
             .flatten(),
-        paragraph_anchor_metric_runs: paragraph
-            .runs
-            .is_empty()
-            .then(|| empty_cell_paragraph_sibling_metric_runs(blocks, index))
-            .flatten(),
         breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
         available_measure_pt: ctx.available_measure_pt,
         sheet_cell_box: ctx.sheet_cell_box,
     }
 }
 
-fn generate_cell_floating_images(
-    out: &mut String,
-    images: &[&FloatingImage],
-    ctx: &mut GenCtx,
-    paragraph_anchor_offset_pt: f64,
-) {
+/// Write the pictures anchored to the next paragraph of a cell, each in a box of no size
+/// that touches neither the alignment nor the measure of its text. Word counts their offset
+/// from the top of the paragraph, above its `w:spacing w:before` (measured in Word for Mac
+/// 16.118, issue #3022).
+fn generate_cell_floating_images(out: &mut String, images: &[&FloatingImage], ctx: &mut GenCtx) {
     for image in images {
-        // Keep the placement box beside its anchor paragraph so it cannot
-        // affect the paragraph's alignment or line measure. The offset
-        // compensates for Typst's cell line-box origin so DrawingML's
-        // paragraph-relative anchor uses Word's origin (#1994).
         out.push_str("#box(width: 0pt, height: 0pt)[\n");
-        super::generate_floating_image_with_vertical_offset(
-            out,
-            image,
-            ctx,
-            image.offset_y + paragraph_anchor_offset_pt,
-        );
+        generate_floating_image(out, image, ctx);
         out.push_str("]\n");
     }
-}
-
-fn cell_paragraph_anchor_offset_pt(paragraph: &Paragraph, cell: &CellParagraphCtx<'_>) -> f64 {
-    // The image is emitted before its paragraph to leave text alignment and
-    // line measure untouched, so carry the paragraph's own leading space to
-    // the same anchor point (#1994).
-    let space_before_pt: f64 = paragraph.style.space_before.unwrap_or(0.0);
-    let runs: &[Run] = if paragraph.runs.is_empty() {
-        cell.paragraph_anchor_metric_runs
-            .or(cell.paragraph_mark_metric_runs.as_deref())
-            .unwrap_or_default()
-    } else {
-        &paragraph.runs
-    };
-    word_cell_line_box(
-        runs,
-        &paragraph.style,
-        cell.line_grid_pitch,
-        cell.row_east_asian,
-        cell.vertical_align,
-        cell.seats_text_on_descender,
-        cell.sheet_row_line.as_ref(),
-        cell.sheet_seat,
-        cell.sheet_print_scale,
-    )
-    .map_or(space_before_pt, |line_box| {
-        space_before_pt - (line_box.bottom_em * line_box.font_size_pt)
-    })
 }
 
 /// The cell-level facts a paragraph's emission needs beyond its own IR.
@@ -3944,10 +3891,6 @@ struct CellParagraphCtx<'a> {
     /// Runs standing in for the paragraph mark's own font when the paragraph
     /// has none of its own — see [`cell_paragraph_mark_metric_runs`].
     paragraph_mark_metric_runs: Option<Cow<'a, [Run]>>,
-    /// Sibling line metrics used for paragraph-relative floating-image
-    /// anchors. A blank paragraph's own mark can size its strut differently,
-    /// but must not move an established image anchor (#1994, #2034).
-    paragraph_anchor_metric_runs: Option<&'a [Run]>,
     /// Whether the enclosing page is a Word flow page, whose Hangul lines
     /// break only at eojeol boundaries (issue #626). False for a slide or a
     /// sheet, which keep the engine's syllable breaking.
@@ -3993,8 +3936,8 @@ fn cell_block_has_flow_extent(block: &Block) -> bool {
 ///    cell also needs it to hold a line (issue #1700).
 /// 3. **A following sibling paragraph**, when the mark has no resolved
 ///    formatting. Header/footer story tables preserve their existing sibling
-///    preference ahead of the mark because paragraph-relative artwork is
-///    positioned from that line box (issue #1994).
+///    preference ahead of the mark because the height of a blank line moves
+///    the paragraph-relative artwork below it (issue #1994).
 ///
 /// `None` when neither answers — a blank cell in a slide or a worksheet, whose
 /// mark the parser resolves no formatting for, so nothing here invents a line
@@ -4044,14 +3987,6 @@ fn following_cell_paragraph_metric_runs(blocks: &[Block], index: usize) -> Optio
         .iter()
         .filter_map(cell_paragraph_block_runs)
         .find(|runs| !runs.is_empty())
-}
-
-/// The sibling metric source used to preserve existing paragraph-relative
-/// floating-image anchors; unlike a blank-line strut, the anchor stays aligned
-/// with the neighboring cell text when the paragraph mark has its own size.
-fn empty_cell_paragraph_sibling_metric_runs(blocks: &[Block], index: usize) -> Option<&[Run]> {
-    preceding_cell_paragraph_metric_runs(blocks, index)
-        .or_else(|| following_cell_paragraph_metric_runs(blocks, index))
 }
 
 fn cell_paragraph_block_runs(block: &Block) -> Option<&[Run]> {
@@ -4183,8 +4118,8 @@ fn generate_cell_paragraph(
     // paragraph mark a full blank line (issue #625). Its metric runs were
     // resolved upstream: body blanks prefer a preceding sibling, then the
     // mark's formatting, then a following sibling; header/footer stories can
-    // retain sibling-first resolution to preserve floating-image anchors
-    // (issue #1994). Hold the line with a zero-width strut, the same shape the
+    // retain sibling-first resolution, which keeps the pictures below such a
+    // line in place (issue #1994). Hold the line with a zero-width strut, the same shape the
     // spill wrapper uses, at the cell's fixed line box instead of a flat 12pt.
     //
     // The line-height calculation still follows the source format: Word uses

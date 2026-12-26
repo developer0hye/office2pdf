@@ -271,7 +271,7 @@ fn inline_picture_count(story: &HeaderFooter) -> usize {
         .paragraphs
         .iter()
         .flat_map(|paragraph| &paragraph.elements)
-        .filter(|element| matches!(element, HFInline::Image(_)))
+        .filter(|element| story_picture(element).is_some())
         .count()
 }
 

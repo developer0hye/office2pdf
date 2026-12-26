@@ -81,12 +81,6 @@ const SHEET_ADVANCE_GRID_PT: f64 = 1.0;
 /// two-line merged title in issue #1497 isolates.
 pub(super) const SHEET_PDF_POSITION_GRID_PT: f64 = 72.0 / 300.0;
 
-/// Native Word-style table placement resolves a compressed paragraph's first
-/// and last exterior seats on a one-point edge quantum. The half-point used by
-/// a bottom anchor is derived from the same quantum, not from a fixture-sized
-/// translation (issue #1479).
-const WORD_COMPRESSED_LINE_EDGE_PT: f64 = 1.0;
-
 /// A bottom-aligned expanded Latin line in a Word table keeps one quarter
 /// point of its extra line space between baselines instead of exposing it
 /// below the last baseline. The #1219 LibreOffice trace isolates this quantum
@@ -254,17 +248,20 @@ fn word_inline_numbering_runs(para: &Paragraph, line_grid_pitch: Option<f64>) ->
         return None;
     }
     let body_size_pt: f64 = paragraph_font_size_pt(body);
-    let (_, body_bottom_em) = word_line_box_em(body, &para.style, line_grid_pitch)?;
+    let (body_top_em, body_bottom_em) = word_line_box_em(body, &para.style, line_grid_pitch)?;
     let body_bottom_pt: f64 = body_bottom_em * body_size_pt;
     if !body_bottom_pt.is_finite() || body_bottom_pt < 0.0 {
         return None;
     }
     let mut natural_style: ParagraphStyle = para.style.clone();
     natural_style.line_spacing = Some(LineSpacing::Proportional(1.0));
+    let (natural_body_top_em, _) = word_line_box_em(body, &natural_style, None)?;
+    // What a multiple below single takes off the ascent of the body.
+    let taken_off_pt: f64 = ((natural_body_top_em - body_top_em) * body_size_pt).max(0.0);
     let mut runs: Vec<Run> = para.runs.clone();
-    // Word seats the larger label by its own ascent, but its descent and the
-    // proportional surplus come from the body. Scaling both by marker size
-    // inflated every later item; fixed run edges survive tab splitting/wrapping.
+    // Word seats the larger label by its own ascent, but its descent and what a
+    // spacing multiple adds or takes off come from the body. Scaling both by marker
+    // size inflated every later item; fixed run edges survive tab splitting/wrapping.
     for marker in &mut runs[..prefix_len] {
         let marker_size_pt: f64 = paragraph_font_size_pt(std::slice::from_ref(marker));
         if !marker_size_pt.is_finite() || marker_size_pt <= 0.0 {
@@ -273,7 +270,7 @@ fn word_inline_numbering_runs(para: &Paragraph, line_grid_pitch: Option<f64>) ->
         let (marker_top_em, _) =
             word_line_box_em(std::slice::from_ref(marker), &natural_style, None)?;
         marker.style.line_box = Some(LineBox {
-            ascent_em: marker_top_em,
+            ascent_em: marker_top_em - taken_off_pt / marker_size_pt,
             descent_em: body_bottom_pt / marker_size_pt,
         });
     }
@@ -377,10 +374,10 @@ pub(super) fn generate_paragraph(
     } else {
         indent
     };
-    let page_top_gap: Option<(f64, f64)> = style
+    let page_top_gap: Option<(f64, super::BodyTop)> = style
         .space_before
         .filter(|gap| style.keeps_space_before_at_page_top && *gap > 0.0)
-        .zip(ctx.active_body_top_pt);
+        .zip(ctx.active_body_top);
     // The page-top gap goes inside the outermost block, so that block is
     // written even without an indent.
     let has_outer_spacing_block: bool = outer_indent.is_some() || page_top_gap.is_some();
@@ -426,12 +423,8 @@ pub(super) fn generate_paragraph(
                 space_before_pt,
             );
             // The least this paragraph advances the flow: its before-gap and
-            // one line, which a multiple below single makes shorter.
-            let line_multiple: f64 = match style.line_spacing {
-                Some(LineSpacing::Proportional(multiple)) => multiple.clamp(0.0, 1.0),
-                _ => 1.0,
-            };
-            (open, first_line_pt * line_multiple + space_before_pt)
+            // one line.
+            (open, first_line_pt + space_before_pt)
         });
     if let Some((_, advance_pt)) = float_wrap {
         super::float_wrap::advance_past_floats(&mut ctx.body_floats, advance_pt);
@@ -469,8 +462,8 @@ pub(super) fn generate_paragraph(
         }
         write_empty_paragraph_unbreakable(out, is_empty_paragraph);
         out.push_str(")[\n");
-        if let Some((label, (gap, body_top_pt))) = page_top_gap_label.zip(page_top_gap) {
-            write_page_top_gap(out, &label, gap, body_top_pt);
+        if let Some((label, (gap, body_top))) = page_top_gap_label.zip(page_top_gap) {
+            write_page_top_gap(out, &label, gap, body_top);
         }
         if let Some(open) = float_wrap.as_deref().filter(|_| wraps_in_outer_block) {
             out.push_str(open);
@@ -1053,10 +1046,34 @@ pub(super) fn word_line_box_em(
     if metric_em <= 0.0 {
         return None;
     }
-    let pitch_em: f64 = metric_em + leading_em;
-    let top_em: f64 = ascender_em + east_asian_ascent_excess_em(runs, metric_em);
+    let share: f64 = tight_line_share(style, line_grid_pitch);
+    let pitch_em: f64 = (metric_em + leading_em) * share;
+    let top_em: f64 = (ascender_em + east_asian_ascent_excess_em(runs, metric_em)) * share;
     let extra_em: f64 = least_line_extra_em(style, pitch_em, paragraph_font_size_pt(runs));
     Some((top_em + extra_em, pitch_em - top_em))
+}
+
+/// The share of a natural line that a spacing multiple below 1 leaves of it; 1 for any
+/// other rule.
+///
+/// Word takes the same share of what the line has above its baseline and of what it has
+/// below, so the text moves up in its line and may reach out of its top. Word for Mac
+/// 16.118 did so for Arial, Times New Roman, Calibri and Malgun Gothic with multiples from
+/// 0.95 to 0.5, in the text and in cells of every alignment (issues #2374, #2375).
+///
+/// TODO(#2972): on a document grid Word does not go below whole grid lines. There a line
+/// keeps at least the height of its font.
+fn tight_line_share(style: &ParagraphStyle, line_grid_pitch: Option<f64>) -> f64 {
+    match style.line_spacing {
+        Some(LineSpacing::Proportional(factor))
+            if factor > 0.0
+                && factor < 1.0
+                && line_grid_pitch.is_none_or(|pitch_pt| pitch_pt <= 0.0) =>
+        {
+            factor
+        }
+        _ => 1.0,
+    }
 }
 
 /// What a `w:lineRule="atLeast"` adds to a line that is `line_em` high without it, in em
@@ -2872,10 +2889,9 @@ pub(super) struct CellLineBox {
     pub top_em: f64,
     pub bottom_em: f64,
     /// The gap between successive boxes. It carries the surplus removed from
-    /// below a descender-seated spreadsheet line (issue #618), the remainder
-    /// below a compressed Word line's first baseline (issue #1460), or the
-    /// difference between Excel's measured wrapped-line pitch and the face's
-    /// hhea box (issue #1163). Moving those quantities into leading preserves
+    /// below a descender-seated spreadsheet line (issue #618) or the difference
+    /// between Excel's measured wrapped-line pitch and the face's hhea box
+    /// (issue #1163). Moving those quantities into leading preserves
     /// multi-line advance without lengthening the final line's exterior box.
     pub leading_pt: f64,
     pub font_size_pt: f64,
@@ -2892,15 +2908,13 @@ pub(super) struct CellLineBox {
 /// Line-box settings for a **Word or sheet** table cell: a fixed box spanning
 /// the font's full single-spacing (hhea) line — 1.3 times it for an East Asian
 /// row — seated at the same constant ascent the body path uses. In the default
-/// uncompressed emission the box carries the whole line advance below the
+/// emission the box carries the whole line advance below the
 /// ascent with zero leading, so a single-line cell occupies the full line
 /// height Word gives it rather than only the tighter metric box (which left
 /// auto-height rows too short, issue #396). An exact height replaces the box of
 /// a Word cell whatever the font ([`word_exact_line_box_pt`]); spreadsheet cells
-/// keep their own seating rules. A Word line compressed by a multiple
-/// below the face's metric box instead seats its first baseline halfway
-/// through the compressed advance, scales the exterior descent, and carries
-/// the remaining inter-line distance as leading (issue #1460). When
+/// keep their own seating rules. A multiple below 1 takes its share of both
+/// sides of a Word line ([`tight_line_share`]). When
 /// `seats_text_on_descender` is set (bottom-aligned
 /// spreadsheet cells in fixed-height rows), the box instead ends at the
 /// font's descender and the removed sub-baseline surplus moves into leading,
@@ -2916,8 +2930,7 @@ pub(super) struct CellLineBox {
 ///
 /// When `sheet_row_line` is `Some`, a tight-row centered cell or horizontal
 /// bottom merge uses the row's shared metrics (#839). Unmerged top/bottom cells
-/// keep their own seats (#1721). Spreadsheet cells are excluded from Word's
-/// compressed-line redistribution.
+/// keep their own seats (#1721).
 ///
 /// When `sheet_seat` is `Some` — a spreadsheet cell in a fixed row track,
 /// gated by `generate_table_cell` — the box is redistributed around the
@@ -3094,21 +3107,14 @@ pub(super) fn word_cell_line_box(
     } else {
         0.0
     };
-    // Word centres a proportionally compressed table-cell line on its
-    // baseline. Keeping the face's full hhea ascent above the baseline and
-    // subtracting the whole compression from the descent moved large poster
-    // text down even though its baseline advance already matched the native
-    // export (issue #1460). Keep the advance unchanged and redistribute only
-    // its two edges. A spreadsheet has separately measured line seats below;
-    // `sheet_print_scale` is its reliable marker even when the sheet is
-    // unscaled and this particular cell is top-aligned.
-    let centres_compressed_word_line: bool =
-        sheet_print_scale.is_none() && advance_em + f64::EPSILON < metric_em;
-    let top_em: f64 = if centres_compressed_word_line {
-        advance_em / 2.0
+    // A multiple below 1 takes the same share of what stands above the baseline as of the
+    // whole line; see `tight_line_share`. A sheet cell has line seats of its own below.
+    let share: f64 = if sheet_print_scale.is_none() {
+        tight_line_share(style, None)
     } else {
-        ascender_em + excess_em + least_line_extra_em
+        1.0
     };
+    let top_em: f64 = (ascender_em + excess_em) * share + least_line_extra_em;
     // Excel rests a bottom-aligned cell's last line on its descender: the
     // descent bottom sits on the row's bottom inset edge with all slack above.
     // The symmetric box carries the East Asian 0.15-line surplus below the
@@ -3130,56 +3136,8 @@ pub(super) fn word_cell_line_box(
             descender_em,
             ((advance_em - top_em - descender_em) * font_size).max(0.0),
         )
-    } else if centres_compressed_word_line {
-        // The first baseline is centred in the compressed advance, but Word
-        // does not give the last line the whole lower half as exterior space.
-        // It scales the face's descent by the same ratio as the line and puts
-        // the remainder between baselines. This keeps a wrapped line's pitch
-        // unchanged while preventing that inter-line space from lengthening
-        // the paragraph after its final line (issue #1460).
-        let compression: f64 = advance_em / metric_em;
-        let bottom_em: f64 = descender_em * compression;
-        (
-            bottom_em,
-            ((advance_em - top_em - bottom_em) * font_size).max(0.0),
-        )
     } else {
         (advance_em - top_em, 0.0)
-    };
-    // #1460 established the compressed pitch and its metric-proportional last
-    // descent. Fresh native-PDF traces at 300 DPI then exposed the smaller
-    // anchor-specific seat that whole-page thumbnails missed (#1479). Typst
-    // shares a centre-aligned block's added first edge across the slack above
-    // and below it, so reproducing the native one-point baseline shift takes
-    // two edge quanta above, one less below, and one less in leading. A bottom
-    // anchor instead transfers half a quantum above and leaves the other half
-    // as inter-line leading. Both keep the declared baseline pitch.
-    // Top/default is already seated from its top edge, so it keeps #1460's
-    // answer.
-    //
-    // Cap the quantum at the available descent for very small text. This
-    // preserves a non-negative exterior edge without changing the 1pt native
-    // rule at ordinary document sizes.
-    let (top_em, bottom_em, leading_pt): (f64, f64, f64) = if centres_compressed_word_line {
-        let edge_pt: f64 = WORD_COMPRESSED_LINE_EDGE_PT.min(bottom_em * font_size);
-        match vertical_align.unwrap_or(CellVerticalAlign::Top) {
-            CellVerticalAlign::Top => (top_em, bottom_em, leading_pt),
-            CellVerticalAlign::Center => {
-                let edge_pt: f64 = edge_pt.min(leading_pt.max(0.0));
-                (
-                    top_em + 2.0 * edge_pt / font_size,
-                    bottom_em - edge_pt / font_size,
-                    leading_pt - edge_pt,
-                )
-            }
-            CellVerticalAlign::Bottom => (
-                top_em + edge_pt / (2.0 * font_size),
-                bottom_em - edge_pt / font_size,
-                leading_pt + edge_pt / 2.0,
-            ),
-        }
-    } else {
-        (top_em, bottom_em, leading_pt)
     };
     // An expanded Latin auto line in a bottom-aligned Word cell has the same
     // baseline advance as the hhea pitch times `w:line / 240`, but its final
@@ -3354,10 +3312,13 @@ pub(super) fn word_line_leading_pt(
     // leading, which knows nothing of the East Asian line — 15.4pt against
     // Word's 19.9pt on the technical brief (issue #575). An exact rule states
     // the advance outright and is handled by fixed text-edge geometry in
-    // `word_line_box_em`, so it adds no `par(leading:)` here.
+    // `word_line_box_em`, so it adds no `par(leading:)` here. That function also
+    // takes the share of a multiple below 1 off the whole line.
     let proportion: f64 = match style.line_spacing {
         None | Some(LineSpacing::AtLeast(_)) => 1.0,
-        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => factor,
+        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => {
+            factor / tight_line_share(style, line_grid_pitch)
+        }
         Some(_) => return None,
     };
     let family: &str = word_paragraph_metric_family(runs, style)?;
@@ -3448,11 +3409,11 @@ fn write_block_spacing_params(
 /// at the body top. Typst lays a tag out with the next frame, so the label
 /// lands at the block's top whether or not the space is there, and the
 /// layout settles. Elsewhere on a page the block's own `above` stands.
-fn write_page_top_gap(out: &mut String, label: &str, gap: f64, body_top_pt: f64) {
+fn write_page_top_gap(out: &mut String, label: &str, gap: f64, body_top: super::BodyTop) {
     let _ = writeln!(
         out,
-        "#context if locate(<{label}>).position().y <= {}pt {{ v({}pt) }}",
-        format_f64(body_top_pt + 0.01),
+        "#context if locate(<{label}>).position().y <= {} {{ v({}pt) }}",
+        body_top.limit_expression(),
         format_f64(gap)
     );
 }
@@ -5007,14 +4968,25 @@ pub(super) fn generate_run_with_context(
         return write_inline_text_box(out, inline_box, 0.0, None, ctx);
     }
     if let Some(content) = run.footnote.as_deref() {
-        out.push_str("#footnote[");
+        let (open, close) = note_markup(run);
+        out.push_str(open);
         generate_runs_with_context(out, content, EojeolWrap::Syllable, ctx)?;
-        out.push(']');
+        out.push_str(close);
         return Ok(());
     }
 
     generate_run_at(out, run, keeps_opening_space);
     Ok(())
+}
+
+/// What stands before and after the content of the note that `run` holds. An invisible
+/// mark takes no place in its line, while the note is still set and counted.
+fn note_markup(run: &Run) -> (&'static str, &'static str) {
+    if run.style.color_alpha == Some(0.0) {
+        ("#{show footnote: none; [#footnote[", "]]}")
+    } else {
+        ("#footnote[", "]")
+    }
 }
 
 fn run_needs_generation_context(run: &Run) -> bool {
@@ -6509,7 +6481,7 @@ fn generate_run_at_with_metrics(
 /// baseline. A taller box keeps its bottom on the baseline inside a clipping
 /// box of that height, so the line keeps its stated height and only the part
 /// inside the line is painted, as in Word (issue #2228).
-fn write_inline_text_box(
+pub(super) fn write_inline_text_box(
     out: &mut String,
     inline_box: &InlineTextBox,
     inline_drawing_spacing_pt: f64,
@@ -6750,11 +6722,12 @@ fn generate_run_seated_with_metrics(
         // The note's runs carry the style its `w:pStyle` and `w:rPr` resolved
         // to, so they emit through the ordinary run path rather than as a bare
         // string that would take the engine's own footnote styling (#580).
-        out.push_str("#footnote[");
+        let (open, close) = note_markup(run);
+        out.push_str(open);
         // The note's own line box is the engine's, not the referring
         // paragraph's, so a frame here has no edges to restore.
         generate_runs(out, content, EojeolWrap::Syllable);
-        out.push(']');
+        out.push_str(close);
         return;
     }
 

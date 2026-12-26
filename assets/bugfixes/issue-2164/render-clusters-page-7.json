@@ -1,0 +1,39 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 201.8304,
+      "bbox_pt": {
+        "height": 60.96,
+        "width": 200.16,
+        "x": 72.0,
+        "y": 35.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a coloured picture: the picture has Word's place and size within 0.1pt, and its last row or column of pixels is rounded the other way. Sub-material (#1874)."
+      },
+      "id": "p7-7db399d6bc94",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 7,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 1,
+    "duplicate": 0,
+    "total": 1,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -43,7 +43,7 @@ use self::lists::{
 };
 use self::media::{
     DrawingTextBoxPlacement, extract_drawing_image, extract_drawing_text_box_blocks,
-    extract_shape_image, extract_vml_shape_text_box,
+    extract_shape_image, extract_vml_shape_text_box, inline_picture_box,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -1283,6 +1283,7 @@ fn convert_labelled_paragraph_blocks(
         },
     );
     if ctx.paragraph_marks.is_withholding() {
+        count_hidden_list_paragraph(para, style_map, ctx);
         return;
     }
     let Some(info) = list_level_of(para, style_map, ctx) else {
@@ -1307,6 +1308,26 @@ fn convert_labelled_paragraph_blocks(
         &ctx.theme_fonts,
     )));
     label_paragraph(paragraph, &info, number, ctx.numbering.numberings());
+}
+
+/// Whether nothing of a paragraph shows, not even its line, although the document needs
+/// it. [`super::docx_hidden_text`] leaves a `w:vanish` in the mark of only such a one.
+fn is_hidden(para: &docx_rs::Paragraph) -> bool {
+    para.property.run_property.vanish.is_some()
+}
+
+/// Give a hidden paragraph its place in its list, where Word skips its number.
+fn count_hidden_list_paragraph(
+    para: &docx_rs::Paragraph,
+    style_map: &StyleMap,
+    ctx: &DocxConversionContext,
+) {
+    if is_hidden(para)
+        && para.property.section_property.is_none()
+        && let Some(info) = list_level_of(para, style_map, ctx)
+    {
+        ctx.numbering.count_hidden(&info);
+    }
 }
 
 /// Convert one docx-rs paragraph into its ordered plain blocks and list paragraph.
@@ -1337,6 +1358,7 @@ fn convert_paragraph_element(
     // grouping at any element, so the items after the origin would start a
     // second list (issue #1710).
     if ctx.paragraph_marks.is_withholding() {
+        count_hidden_list_paragraph(para, style_map, ctx);
         return if blocks.is_empty() {
             Vec::new()
         } else {
@@ -1698,15 +1720,9 @@ fn extract_run_children_media(
                 {
                     Some(Block::Image(image)) if pictures_ride_runs => {
                         match (image.width, image.height) {
-                            (Some(width), Some(height)) => inline_pictures.push(InlineTextBox {
-                                content: vec![Block::Image(image)],
-                                width,
-                                height,
-                                padding: Insets::default(),
-                                vertical_align: TextBoxVerticalAlign::Top,
-                                stroke: None,
-                                fill: None,
-                            }),
+                            (Some(width), Some(height)) => {
+                                inline_pictures.push(inline_picture_box(image, width, height));
+                            }
                             _ => inline_images.push(Block::Image(image)),
                         }
                     }
@@ -2057,14 +2073,18 @@ fn note_run(
         tracing::debug!("note with its own mark in the run; printing the mark only");
         return None;
     }
-    Some(footnote_run(&content, style_map))
+    Some(footnote_run(run, &content, style_map))
 }
 
-/// The run that carries a note's content to the renderer.
-fn footnote_run(content: &NoteContent, style_map: &StyleMap) -> Run {
+/// The run that carries a note's content to the renderer, for the reference in `run`. The
+/// mark of a hidden one is invisible.
+fn footnote_run(run: &docx_rs::Run, content: &NoteContent, style_map: &StyleMap) -> Run {
     Run {
         text: String::new(),
-        style: TextStyle::default(),
+        style: TextStyle {
+            color_alpha: run.run_property.vanish.is_some().then_some(0.0),
+            ..TextStyle::default()
+        },
         href: None,
         footnote: Some(resolve_note_runs(content, style_map)),
         inline_box: None,
@@ -2159,8 +2179,10 @@ fn convert_paragraph_blocks(
     };
     // A paragraph mark a tracked deletion or move removed is not in the final
     // document, so this paragraph has no break of its own: it merges into the
-    // paragraph after it (issue #1710).
-    let mark_is_removed: bool = ctx.paragraph_marks.next_mark_is_removed(style_id);
+    // paragraph after it (issue #1710). So does a hidden paragraph, which has at most a
+    // note to give to that one.
+    let is_hidden: bool = is_hidden(para);
+    let mark_is_removed: bool = ctx.paragraph_marks.next_mark_is_removed(style_id) || is_hidden;
     let run_scan: ParagraphRunScan<'_> = ctx.run_scan.next_paragraph(style_id);
 
     // A removed mark leaves its paragraph the properties of the one it merges into.
@@ -2234,7 +2256,7 @@ fn convert_paragraph_blocks(
 
         if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
             if let Some(content) = ctx.notes.consume_next() {
-                runs.push(footnote_run(&content, style_map));
+                runs.push(footnote_run(run, &content, style_map));
             }
             continue;
         }
@@ -2886,16 +2908,12 @@ fn is_empty_lifted_frame(
 /// Keep an empty framed paragraph's line in the box Word 2013 and later keep
 /// for its frame at the top margin ([`top_margin_frame_box`]), returning the
 /// box when this paragraph opens it. The frame's first paragraph with a line
-/// opens the box, and its later lines join it. A paragraph whose mark is
-/// hidden or that ends its section adds no line: Word's export of
-/// docxide-pdf's `empty-margin-frame-hidden-marks` keeps no box, and that of
+/// opens the box, and its later lines join it. A paragraph that ends its
+/// section adds no line: Word's export of docxide-pdf's
 /// `empty-margin-frame-15-one-empty` keeps one line for an empty paragraph
 /// and the section mark after it (issue #2231).
 ///
 /// `open_box` is the body index the frame of the box opened last starts at.
-///
-/// FIXME(docx-rs reads no `w:val` on `w:vanish`): a paragraph mark stating
-/// `w:vanish w:val="0"` counts as hidden.
 fn keep_line_in_top_margin_frame_box(
     elements: &mut [TaggedElement],
     open_box: &mut Option<usize>,
@@ -2907,7 +2925,7 @@ fn keep_line_in_top_margin_frame_box(
     let Some(frame_property) = frames[index].as_ref() else {
         return Vec::new();
     };
-    if para.property.section_property.is_some() || para.property.run_property.vanish.is_some() {
+    if para.property.section_property.is_some() {
         return Vec::new();
     }
     let Some(mut frame) = top_margin_frame_box(frame_property) else {

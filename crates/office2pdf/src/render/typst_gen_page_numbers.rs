@@ -4,7 +4,7 @@
 
 use std::fmt::Write;
 
-use super::{ImageAsset, format_f64};
+use super::{BodyTop, ImageAsset, format_f64};
 use crate::ir::{Document, FlowPage, Page, PageNumberFormat, PageParity, PageSize};
 
 /// The label of the `#metadata` that records where a section restarts its page
@@ -215,7 +215,7 @@ pub(super) fn write_break_to_parity(
     }
 }
 
-/// Restart the page numbers at `number`. `continuous_top_pt` is the top of the
+/// Restart the page numbers at `number`. `continuous_top` is the top of the
 /// body where the section can start in the middle of a page.
 ///
 /// The page after such a start has the next number. `alternating` is the phase
@@ -228,18 +228,21 @@ pub(super) fn write_break_to_parity(
 pub(super) fn write_page_number_restart(
     out: &mut String,
     number: u32,
-    continuous_top_pt: Option<f64>,
+    continuous_top: Option<BodyTop>,
     alternating: Option<NumberPhase>,
 ) {
-    let top: Option<String> =
-        continuous_top_pt.map(|top_pt| format!("{}pt", format_f64(top_pt + 0.01)));
+    let top: Option<String> = continuous_top.map(BodyTop::limit_expression);
     // The record stands before the update, so that the counter at its place
     // still has the number the page had.
-    let _ = writeln!(
-        out,
+    let record: String = format!(
         "#metadata(({number}, {})) <{RESTART_LABEL}>",
         top.as_deref().unwrap_or("none")
     );
+    if continuous_top.is_some_and(|top| top.first_page.is_some()) {
+        let _ = writeln!(out, "#context [{record}]");
+    } else {
+        let _ = writeln!(out, "{record}");
+    }
     match (top, alternating) {
         (Some(top), Some(NumberPhase::OddPlaces(odd_places))) => {
             let fits: &str = if PageParity::of(number) == odd_places {

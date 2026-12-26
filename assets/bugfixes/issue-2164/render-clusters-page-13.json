@@ -1,0 +1,71 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 153.9072,
+      "bbox_pt": {
+        "height": 60.96,
+        "width": 100.32,
+        "x": 422.88,
+        "y": 35.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a coloured picture: the picture has Word's place and size within 0.1pt, and its last row or column of pixels is rounded the other way. Sub-material (#1874)."
+      },
+      "id": "p13-40844ddd8abc",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 87.0912,
+      "bbox_pt": {
+        "height": 50.88,
+        "width": 80.64,
+        "x": 257.28,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a coloured picture: the picture has Word's place and size within 0.1pt, and its last row or column of pixels is rounded the other way. Sub-material (#1874)."
+      },
+      "id": "p13-5cbcf05792e1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 40.8,
+        "width": 80.16,
+        "x": 72.0,
+        "y": 55.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The edge of a coloured picture: the picture has Word's place and size within 0.1pt, and its last row or column of pixels is rounded the other way. Sub-material (#1874)."
+      },
+      "id": "p13-64ec0f6359f9",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 13,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 3,
+    "duplicate": 0,
+    "total": 3,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

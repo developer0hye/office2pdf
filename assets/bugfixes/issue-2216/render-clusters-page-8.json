@@ -1,0 +1,87 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 81.6,
+        "y": 39.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.4pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p8-ced3683a0aa6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 95.52,
+        "y": 39.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.4pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p8-ca135a5cf725",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 111.36,
+        "y": 39.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.4pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p8-a67d98ec5316",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 73.44,
+        "y": 38.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Same words, face and place as in Word, within 0.4pt. The rest is the antialiasing of the glyph edges. Sub-material (#1874)."
+      },
+      "id": "p8-ae65cf75e4cc",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 8,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 4,
+    "duplicate": 0,
+    "total": 4,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

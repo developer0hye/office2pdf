@@ -73,10 +73,7 @@ fn docx_damaged_png_header_and_footer_pictures_keep_their_extents() {
             .paragraphs
             .iter()
             .flat_map(|paragraph| &paragraph.elements)
-            .find_map(|element| match element {
-                HFInline::Image(image) => Some(image),
-                _ => None,
-            })
+            .find_map(story_picture)
             .expect("damaged story picture must keep its layout space");
         assert_eq!((image.width, image.height), (Some(120.0), Some(60.0)));
         assert!(image::load_from_memory(&image.data).is_ok());

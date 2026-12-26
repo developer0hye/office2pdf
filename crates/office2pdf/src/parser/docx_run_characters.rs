@@ -202,7 +202,7 @@ fn text_follows_on_line(rest: &str, word: &str) -> bool {
 }
 
 /// Whether the qualified `name` is `local_name` with the prefix `word`.
-fn is_word(name: &[u8], word: &str, local_name: &[u8]) -> bool {
+pub(super) fn is_word(name: &[u8], word: &str, local_name: &[u8]) -> bool {
     name.strip_prefix(word.as_bytes()) == Some(local_name)
 }
 

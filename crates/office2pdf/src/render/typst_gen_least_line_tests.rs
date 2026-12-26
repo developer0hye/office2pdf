@@ -1,6 +1,7 @@
 //! Lines under a `w:lineRule="atLeast"` (issue #2285). Word for Mac 16.118 gives each line
 //! the larger of its natural height and the stated one, and puts what the rule adds above
-//! the baseline, so the space below the baseline does not change.
+//! the baseline, so the space below the baseline does not change. The last test is about a
+//! spacing multiple below single on a line with a large list label (issue #2374).
 
 use super::*;
 use crate::ir::LineSpacing;
@@ -188,4 +189,38 @@ fn list_items_are_at_least_as_high_as_stated() {
             &format!("under {least}pt"),
         );
     }
+}
+
+/// A list label larger than its text raises the line by its own ascent. A spacing multiple
+/// below single takes from that line what it takes from a line of the text alone: with a
+/// 24pt label beside 10pt text, Word's line is 24.6pt high at `w:line="240"` and 20.8pt at
+/// 160, and a line of the text 11.5pt and 7.7pt.
+#[test]
+fn a_tight_multiple_shortens_a_line_with_a_large_label_by_the_share_of_its_text() {
+    let pitches = |multiple: f64| -> (f64, f64) {
+        let line = |runs: Vec<Run>, has_label: bool| {
+            let mut line = paragraph(runs, None);
+            line.style.line_spacing = Some(LineSpacing::Proportional(multiple));
+            line.style.has_inline_list_number = has_label;
+            Block::Paragraph(line)
+        };
+        let blocks = vec![
+            line(vec![run("One", 10.0)], false),
+            line(vec![run("Two", 10.0)], false),
+            line(vec![run("1.\t", 24.0), run("Three", 10.0)], true),
+        ];
+        let [one, two, three] = baselines(blocks, ["One", "Two", "Three"]);
+        (two - one, three - two)
+    };
+    let (single, single_labelled) = pitches(1.0);
+    let (tight, tight_labelled) = pitches(160.0 / 240.0);
+    assert!(
+        single - tight > 3.0,
+        "text lines {single:.2} and {tight:.2}pt"
+    );
+    assert!(
+        ((single_labelled - tight_labelled) - (single - tight)).abs() < 0.05,
+        "labelled lines {single_labelled:.2} and {tight_labelled:.2}pt, \
+         text lines {single:.2} and {tight:.2}pt"
+    );
 }
