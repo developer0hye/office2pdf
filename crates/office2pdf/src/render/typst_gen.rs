@@ -9579,11 +9579,19 @@ fn generate_fixed_text_paragraph(
         );
         return Ok(());
     }
-    let inset: Insets = fixed_text_paragraph_inset(style);
+    // A stack of lines places its first line itself, from the paragraph's left indent.
+    let uses_line_stack: bool =
+        !no_wrap && powerpoint_hard_breaks_use_line_stack(&para.runs, style, available_width_pt);
+    let mut inset: Insets = fixed_text_paragraph_inset(style);
+    if uses_line_stack {
+        inset.left = style.indent_left.unwrap_or(0.0).max(0.0);
+    }
     let has_inset: bool = inset.left > 0.0 || inset.right > 0.0;
-    let hanging_indent_pt: Option<f64> = fixed_text_paragraph_hanging_indent_pt(style);
-    let first_line_indent_pt: Option<f64> =
-        style.indent_first_line.filter(|value| value.abs() > 0.0001);
+    let hanging_indent_pt: Option<f64> =
+        fixed_text_paragraph_hanging_indent_pt(style).filter(|_| !uses_line_stack);
+    let first_line_indent_pt: Option<f64> = style
+        .indent_first_line
+        .filter(|value| value.abs() > 0.0001 && !uses_line_stack);
     // PowerPoint's own line, which supersedes the `size * 0.65` leading this
     // path used to guess with (issue #513).
     let line_height_settings: Option<String> = powerpoint_line_height_settings(&para.runs, style);

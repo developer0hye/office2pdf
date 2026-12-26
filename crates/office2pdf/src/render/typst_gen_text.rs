@@ -4122,6 +4122,11 @@ pub(super) fn generate_runs_with_tabs(
 /// Unmeasured containers and segments too close to the wrapping boundary keep
 /// their existing, internally consistent Typst line boxes.
 ///
+/// These boxes make a block, which Typst drops from an explicit `par`. A caller that
+/// writes the indent of the first line as a `par` must leave that out where
+/// [`powerpoint_hard_breaks_use_line_stack`] holds, and start the block at the
+/// paragraph's left indent; the first line then moves from there (issue #2973).
+///
 /// `reserves_trailing_letter_space` says whether the caller places a line by
 /// the width PowerPoint measured, letter-space after the last glyph included;
 /// every decline above then routes through [`generate_powerpoint_inline_runs`],
@@ -4187,13 +4192,19 @@ pub(super) fn generate_powerpoint_runs_with_tabs(
         Some(Alignment::Right) => "top + right",
         _ => "top + left",
     };
-    for (line, source) in lines.iter().zip(&line_sources) {
+    let first_line_shift_pt: f64 = first_line_shift_at_anchor_pt(style);
+    for (index, (line, source)) in lines.iter().zip(&line_sources).enumerate() {
         let line_size_pt: f64 = line.max_font_size_pt();
         let (top_pt, bottom_pt) = line_metrics.line_box_pt(line_size_pt);
         let line_height_pt: f64 = top_pt + bottom_pt;
+        let shift: String = if index == 0 && first_line_shift_pt.abs() > 0.0001 {
+            format!("dx: {}pt, ", format_f64(first_line_shift_pt))
+        } else {
+            String::new()
+        };
         let _ = writeln!(
             out,
-            "  box(width: {width}pt, height: {height}pt)[#place({anchor}, dy: {top}pt)[#text(top-edge: \"baseline\", bottom-edge: \"baseline\")[{source}]]],",
+            "  box(width: {width}pt, height: {height}pt)[#place({anchor}, {shift}dy: {top}pt)[#text(top-edge: \"baseline\", bottom-edge: \"baseline\")[{source}]]],",
             width = format_f64(measure_pt),
             height = format_f64(line_height_pt),
             top = format_f64(top_pt),
@@ -4201,6 +4212,25 @@ pub(super) fn generate_powerpoint_runs_with_tabs(
         );
     }
     out.push(')');
+}
+
+/// How far the anchor of the first line stands from that of the other lines. The indent
+/// moves the left edge of the line, so its middle moves by half as much and its right edge
+/// not at all.
+fn first_line_shift_at_anchor_pt(style: &ParagraphStyle) -> f64 {
+    let indent_pt: f64 = powerpoint_first_line_indent_pt(style);
+    match style.alignment {
+        Some(Alignment::Center) => indent_pt / 2.0,
+        Some(Alignment::Right) => 0.0,
+        _ => indent_pt,
+    }
+}
+
+/// The indent of the first line from the paragraph's left indent. PowerPoint does not let
+/// the line start left of the text box (issue #2973).
+fn powerpoint_first_line_indent_pt(style: &ParagraphStyle) -> f64 {
+    let indent_left_pt: f64 = style.indent_left.unwrap_or(0.0).max(0.0);
+    style.indent_first_line.unwrap_or(0.0).max(-indent_left_pt)
 }
 
 pub(super) fn powerpoint_hard_breaks_use_line_stack(
@@ -4220,14 +4250,13 @@ fn powerpoint_hard_break_stack_settings(
     style: &ParagraphStyle,
     available_measure_pt: Option<f64>,
 ) -> Option<(f64, PowerPointHardBreakLineMetrics)> {
-    let measure_pt: f64 = available_measure_pt
-        .map(|measure| {
-            measure
-                - style.indent_left.unwrap_or(0.0)
-                - style.indent_right.unwrap_or(0.0)
-                - style.indent_first_line.unwrap_or(0.0).max(0.0)
-        })
-        .filter(|measure| *measure > 0.0)?;
+    let measure_pt: f64 = available_measure_pt.map(|measure| {
+        measure - style.indent_left.unwrap_or(0.0) - style.indent_right.unwrap_or(0.0)
+    })?;
+    let shortest_line_pt: f64 = measure_pt - powerpoint_first_line_indent_pt(style).max(0.0);
+    if shortest_line_pt <= 0.0 {
+        return None;
+    }
     let line_metrics = if style.line_spacing.is_none() {
         PowerPointHardBreakLineMetrics::PerLine(PowerPointRunLineMetrics::for_paragraph(
             runs, style,
@@ -4238,7 +4267,7 @@ fn powerpoint_hard_break_stack_settings(
     };
     if !lines
         .iter()
-        .all(|line| powerpoint_hard_break_line_fits(line, measure_pt))
+        .all(|line| powerpoint_hard_break_line_fits(line, shortest_line_pt))
     {
         return None;
     }

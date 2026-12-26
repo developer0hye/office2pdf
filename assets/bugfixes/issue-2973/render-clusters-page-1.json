@@ -1,0 +1,919 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 76.032,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 238.56,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-3c1f7d8d68a4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 76.032,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 589.92,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-0846b664e3d3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 76.032,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 163.68,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-7e9c15f8418b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 15.36,
+        "x": 472.8,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-58fb98c14257",
+      "region": "right"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 506.88,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-0f759d2a032f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 66.5856,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 128.64,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-0f7d43753273",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 63.5904,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 580.8,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-fa765d642a89",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 9.6,
+        "x": 546.72,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-a3cdf7ee32fe",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.16,
+        "x": 290.88,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-31e0b7c26748",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 270.72,
+        "y": 207.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-eec443d6c8d4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 582.72,
+        "y": 207.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-c15c4ac4e708",
+      "region": "right"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 548.64,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-271740fc0a94",
+      "region": "right"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 96.96,
+        "y": 363.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-5ace72e1a1f7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 320.16,
+        "y": 207.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-fe4fac6611bb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 318.72,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-5971490cb195",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 550.56,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-c442601617c6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 188.64,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-f103985ad00b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 520.8,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-396b20b36ae4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 421.44,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-266b5d8cf129",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 84.48,
+        "y": 366.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-d798232e9428",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 56.64,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-afa51e605749",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 557.28,
+        "y": 280.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-097997a05b5c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 87.36,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-98892220b51f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 623.04,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-27e7677c9911",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 550.56,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-44f0c35b38d9",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 188.64,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-fc8ff09ecca5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 520.8,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-17696bf18157",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 118.08,
+        "y": 280.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-80fd4418832f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 456.96,
+        "y": 68.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-2d3047e4bb1d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 225.12,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-9b7d288b8896",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 587.04,
+        "y": 368.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-228a7ba5d290",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 441.12,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-34db6284268f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 671.52,
+        "y": 211.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-87d0f0fcedfa",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 65.76,
+        "y": 69.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-b93c3175fcc3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 90.72,
+        "y": 69.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-6f107624049c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 155.04,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-34522a1cb260",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 496.8,
+        "y": 69.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-0ac7c262d908",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 178.08,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-973745ba1f28",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 421.92,
+        "y": 282.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-b1b2ad626a74",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 300.48,
+        "y": 211.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-05bc2a6ba56b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 84.48,
+        "y": 363.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-acfd00289842",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 557.28,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-7f6104dbe64b",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 56.64,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-523a0f2a6311",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 179.04,
+        "y": 134.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-37ab9a2a3f90",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 421.44,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-99116c96adb6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 177.6,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-6a4131ca3f50",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 154.56,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-7877384eb7f0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 671.04,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-63a082610652",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 586.56,
+        "y": 363.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-2d215e1c30d1",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 117.6,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-15bc622f1b95",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 456.48,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-bae0bbb66c6d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 90.24,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-6d9effe12396",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 300.0,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-9643b651f7be",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 65.28,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-d5c57ebbfa57",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 496.32,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-9c88f2dbbaf3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.64,
+        "x": 440.64,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of glyphs. Both PDFs start each line within 0.07pt of each other across and set its baseline within 0.71pt; the two programs antialias the same outlines at different subpixel positions."
+      },
+      "id": "p1-2b454b78bfef",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 56,
+    "duplicate": 0,
+    "total": 56,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

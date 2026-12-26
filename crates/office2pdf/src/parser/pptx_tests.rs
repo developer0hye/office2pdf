@@ -523,6 +523,10 @@ mod preset_shape_tests;
 #[path = "pptx_connector_tests.rs"]
 mod connector_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_indented_line_break_tests.rs"]
+mod indented_line_break_tests;
+
 #[path = "pptx_placeholder_geometry_tests.rs"]
 mod placeholder_geometry_tests;
 
