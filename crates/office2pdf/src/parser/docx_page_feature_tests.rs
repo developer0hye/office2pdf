@@ -2655,8 +2655,7 @@ fn a_continuous_sections_later_pages_leave_its_first_story_out_of_the_margin() {
 /// section closes with `second_section` and holds `continued` lines. The
 /// cover stories, and any `rIdOwnCover` the second section states, carry
 /// their names as text. The body declares Times New Roman, which resolves
-/// through Liberation Serif or Tinos where the native face is absent: an
-/// exact line keeps its height only for a declared face whose metrics resolve.
+/// through Liberation Serif or Tinos where the native face is absent.
 fn continuous_title_page_package(
     lines: usize,
     continued: &[&str],
