@@ -6,8 +6,8 @@
 //! already, as the first of a section on a new page or right after a page break. In a text
 //! box, header or footer it does nothing.
 
-use super::paragraph_cursor::{ParagraphCursor, ScannedParagraph, scan_body_paragraphs};
-use super::paragraph_flag::{ParagraphFlagStyles, on_off_value};
+use super::paragraph_cursor::ParagraphCursor;
+use super::paragraph_flag::scan_paragraph_flag;
 
 pub(in super::super) struct PageBreakBeforeContext {
     values: ParagraphCursor<bool>,
@@ -18,7 +18,7 @@ impl PageBreakBeforeContext {
         Self {
             values: ParagraphCursor::new(
                 "w:pageBreakBefore",
-                xml.map(|xml| Self::scan(xml, styles_xml))
+                xml.map(|xml| scan_paragraph_flag(xml, styles_xml, b"pageBreakBefore"))
                     .unwrap_or_default(),
             ),
         }
@@ -30,23 +30,5 @@ impl PageBreakBeforeContext {
         self.values
             .next(style_id)
             .map(|(_, starts_page)| *starts_page)
-    }
-
-    fn scan(xml: &str, styles_xml: Option<&str>) -> Vec<ScannedParagraph<bool>> {
-        const PROPERTY: &[u8] = b"pageBreakBefore";
-        let styles: ParagraphFlagStyles = styles_xml
-            .map(|styles_xml| ParagraphFlagStyles::scan(styles_xml, PROPERTY))
-            .unwrap_or_default();
-        scan_body_paragraphs(xml, |reader, element, own: &mut Option<bool>| {
-            if element.local_name().as_ref() == PROPERTY {
-                *own = Some(on_off_value(reader, element));
-            }
-        })
-        .into_iter()
-        .map(|paragraph| ScannedParagraph {
-            value: styles.resolve(paragraph.style_id.as_deref(), paragraph.value),
-            style_id: paragraph.style_id,
-        })
-        .collect()
     }
 }

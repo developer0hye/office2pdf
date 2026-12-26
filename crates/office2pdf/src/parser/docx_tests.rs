@@ -1572,6 +1572,8 @@ fn build_docx_with_styles_xml(document_xml: &str, styles_xml: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
+#[path = "docx_bidi_tests.rs"]
+mod bidi_tests;
 #[path = "docx_chart_metadata_tests.rs"]
 mod chart_metadata_tests;
 #[path = "docx_clearing_break_tests.rs"]

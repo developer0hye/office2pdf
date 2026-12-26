@@ -349,7 +349,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 .as_deref()
                 .map(scan_page_numbering)
                 .unwrap_or_default();
-            let bidi = BidiContext::from_xml(doc_xml.as_deref());
+            let bidi = BidiContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref());
             let small_caps = SmallCapsContext::from_xml(doc_xml.as_deref());
             let metafile_images = build_document_metafile_image_map(&mut archive);
             let ctx = DocxConversionContext {
@@ -429,7 +429,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 table_headers: TableHeaderContext::from_xml(None),
                 table_styles: TableStyleContext::from_xml(None, None),
                 vml_text_boxes: VmlTextBoxContext::from_xml(None),
-                bidi: BidiContext::from_xml(None),
+                bidi: BidiContext::from_xml(None, None),
                 small_caps: SmallCapsContext::from_xml(None),
                 run_scan: RunScanContext::from_xml(None),
                 paragraph_shading: ParagraphShadingContext::from_xml(None),

@@ -48,11 +48,11 @@ pub(in super::super) fn attribute_value(
 /// Subtrees a paragraph scan walks past: those whose `w:p` never reaches
 /// paragraph conversion, plus `w:pPrChange` and `w:rPrChange`, whose `w:pPr`
 /// and `w:rPr` state the properties a revision replaced rather than the
-/// paragraph's current ones.
+/// paragraph's current ones, and `w:sectPr`, whose properties are a section's.
 pub(in super::super) fn is_skipped_subtree(local_name: &[u8]) -> bool {
     matches!(
         local_name,
-        b"Fallback" | b"pict" | b"object" | b"pPrChange" | b"rPrChange"
+        b"Fallback" | b"pict" | b"object" | b"pPrChange" | b"rPrChange" | b"sectPr"
     )
 }
 
