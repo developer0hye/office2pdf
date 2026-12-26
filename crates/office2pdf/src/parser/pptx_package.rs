@@ -54,7 +54,10 @@ pub(super) fn resolve_layout_master_paths<R: Read + std::io::Seek>(
     (layout_path, master_path)
 }
 
-/// Read a file from the ZIP archive as a UTF-8 string.
+/// Read a file from the ZIP archive as a UTF-8 string, without its byte order mark.
+///
+/// The XML reader skips the mark but does not count it in its positions, and several scans
+/// cut the text at these positions (issue #2985).
 pub(super) fn read_zip_entry<R: Read + std::io::Seek>(
     archive: &mut ZipArchive<R>,
     path: &str,
@@ -65,6 +68,9 @@ pub(super) fn read_zip_entry<R: Read + std::io::Seek>(
     let mut content = String::new();
     file.read_to_string(&mut content)
         .map_err(|error| crate::parser::parse_err(format!("Failed to read {path}: {error}")))?;
+    if content.starts_with('\u{FEFF}') {
+        content.remove(0);
+    }
     Ok(content)
 }
 

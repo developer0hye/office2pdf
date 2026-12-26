@@ -1,0 +1,439 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 424.32,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-714f9b929207",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 43.2,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-0c0da94fd3e0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 557.76,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-eb7d4c09949c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 227.04,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-97bf3b16c470",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 458.4,
+        "y": 161.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-576cdd0c71a1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 257.76,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-47858eb1278c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 81.6,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-134f770607f5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 140.64,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-95a11272db64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 160.32,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-94a6803f3d74",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 101.28,
+        "y": 161.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-300ae4edce27",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 77.28,
+        "y": 161.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-5033e98eea0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 317.76,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-ad6deaade0af",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 449.28,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-23b20b07056c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 409.92,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-c862fb4ab680",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 215.52,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-3ebdd5171d0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 180.96,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-98f40f1c6b4b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 110.88,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-dab1fb87c64a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 67.68,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-3732181127a9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 41.76,
+        "y": 163.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-453f3b09d2b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 294.72,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-449cb45a3722",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 150.72,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-2b15861a4099",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 77.28,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-1fa77357c552",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 458.4,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-4c5b1b181d5b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 160.32,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-2093c686b251",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 101.28,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-4b356f80c509",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.04,
+        "x": 30.72,
+        "y": 264.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges only: the letters stand at the same place, and differ by antialiasing in the raster of the two exporters."
+      },
+      "id": "p1-a5968cc096b2",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 26,
+    "duplicate": 0,
+    "total": 26,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
