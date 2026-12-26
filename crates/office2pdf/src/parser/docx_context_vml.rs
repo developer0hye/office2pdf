@@ -169,11 +169,15 @@ impl VmlTextBoxContext {
     }
 }
 
+/// One entry for every `v:shape` that the converter reaches, in the order it reaches
+/// them, with the text box that the shape holds, if any.
 fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut buffer: Vec<u8> = Vec::new();
     let mut result: Vec<VmlTextBoxInfo> = Vec::new();
     let mut in_body: bool = false;
+    // For every open paragraph and run outside a shape, whether it is a run.
+    let mut open_runs: Vec<bool> = Vec::new();
     let mut pict_depth: usize = 0;
     let mut shape_depth: usize = 0;
     let mut in_text_box_content: bool = false;
@@ -188,7 +192,19 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
             Ok(quick_xml::events::Event::Start(ref element)) => match element.local_name().as_ref()
             {
                 b"body" => in_body = true,
-                b"pict" if in_body => {
+                name @ (b"p" | b"r") if shape_depth == 0 => open_runs.push(name == b"r"),
+                // No shape in a deletion is converted, nor one in the `mc:Fallback` of a
+                // run, where Word puts the VML copy of a DrawingML text box. docx-rs
+                // reads a fallback between runs like any other content.
+                name @ (b"Fallback" | b"del" | b"moveFrom")
+                    if shape_depth == 0
+                        && (name != b"Fallback" || open_runs.last() == Some(&true)) =>
+                {
+                    if reader.read_to_end(element.name()).is_err() {
+                        break;
+                    }
+                }
+                b"pict" | b"object" if in_body => {
                     if pict_depth == 0 {
                         current_picture_shapes.clear();
                         current_picture_wrap = None;
@@ -215,6 +231,9 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
             {
                 b"tab" if in_paragraph => current_paragraph_text.push('\t'),
                 b"br" if in_paragraph => current_paragraph_text.push('\n'),
+                b"shape" if pict_depth > 0 && shape_depth == 0 => {
+                    current_picture_shapes.push(VmlTextBoxInfo::default());
+                }
                 b"wrap" if pict_depth > 0 => {
                     current_picture_wrap = extract_vml_wrap_mode_from_element(element);
                 }
@@ -231,6 +250,9 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
                     current_shape_paragraphs.push(std::mem::take(&mut current_paragraph_text));
                     in_paragraph = false;
                 }
+                b"p" | b"r" if shape_depth == 0 => {
+                    open_runs.pop();
+                }
                 b"txbxContent" if in_text_box_content => in_text_box_content = false,
                 b"shape" if shape_depth > 0 => {
                     shape_depth -= 1;
@@ -244,7 +266,7 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
                         current_paragraph_text.clear();
                     }
                 }
-                b"pict" if pict_depth > 0 => {
+                b"pict" | b"object" if pict_depth > 0 => {
                     pict_depth -= 1;
                     if pict_depth == 0 {
                         for mut text_box in current_picture_shapes.drain(..) {
