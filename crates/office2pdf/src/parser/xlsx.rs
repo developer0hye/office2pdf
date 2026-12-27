@@ -29,6 +29,8 @@ mod indent;
 mod line_end_spaces;
 #[path = "xlsx_margin_state.rs"]
 mod margin_state;
+#[path = "xlsx_number_format_codes.rs"]
+mod number_format_codes;
 #[path = "xlsx_paper_state.rs"]
 mod paper_state;
 #[path = "xlsx_print_headings.rs"]
@@ -1215,10 +1217,11 @@ impl XlsxParser {
     ) -> Result<(Vec<Document>, Vec<ConvertWarning>), ConvertError> {
         shared_strings::validate_shared_string_lengths(data)?;
         let cursor = Cursor::new(data);
-        let book = umya_spreadsheet::reader::xlsx::read_reader(cursor, true).map_err(|e| {
+        let mut book = umya_spreadsheet::reader::xlsx::read_reader(cursor, true).map_err(|e| {
             crate::parser::parse_err(format!("Failed to parse XLSX (umya-spreadsheet): {e}"))
         })?;
         validate_xlsx_cell_bounds(&book)?;
+        number_format_codes::restore_format_codes(&mut book, data);
 
         let metadata = extract_xlsx_metadata(&book);
         let cond_fmt_hints = cond_fmt_raw::extract_cond_fmt_hints(data);
@@ -1689,10 +1692,11 @@ impl Parser for XlsxParser {
     ) -> Result<(Document, Vec<ConvertWarning>), ConvertError> {
         shared_strings::validate_shared_string_lengths(data)?;
         let cursor = Cursor::new(data);
-        let book = umya_spreadsheet::reader::xlsx::read_reader(cursor, true).map_err(|e| {
+        let mut book = umya_spreadsheet::reader::xlsx::read_reader(cursor, true).map_err(|e| {
             crate::parser::parse_err(format!("Failed to parse XLSX (umya-spreadsheet): {e}"))
         })?;
         validate_xlsx_cell_bounds(&book)?;
+        number_format_codes::restore_format_codes(&mut book, data);
 
         // Extract metadata from umya-spreadsheet properties
         let metadata = extract_xlsx_metadata(&book);

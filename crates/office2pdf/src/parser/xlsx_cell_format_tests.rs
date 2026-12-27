@@ -2567,10 +2567,11 @@ fn test_builtin_two_decimal_percent_resolves_through_its_own_xf() {
     assert_eq!(cell_text(&tp.table.rows[0].cells[0]), "50.00%");
 }
 
-/// A cell that really does point at the Normal style keeps taking its veto,
-/// so the fix cannot be "ignore applyNumberFormat".
+/// The veto of the Normal style has no effect on a cell that points at it
+/// either: Excel for Mac 16.118 prints the `numFmtId` of the cell's own entry
+/// (issue #2556).
 #[test]
-fn test_a_cell_pointing_at_the_normal_style_still_takes_its_veto() {
+fn test_a_cell_pointing_at_the_normal_style_keeps_its_own_format() {
     let styles = STYLES_WITH_APPLY_NUMBER_FORMAT_OFF.replace(
         r#"<xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="1" applyFont="1"/>"#,
         r#"<xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/>"#,
@@ -2579,7 +2580,7 @@ fn test_a_cell_pointing_at_the_normal_style_still_takes_its_veto() {
     let (doc, _warnings) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
     let tp = get_sheet_page(&doc, 0);
 
-    assert_eq!(cell_text(&tp.table.rows[0].cells[0]), "0.25");
+    assert_eq!(cell_text(&tp.table.rows[0].cells[0]), "25%");
 }
 
 /// Excel composes a merged range's outline from the cells on each edge — the

@@ -13,6 +13,8 @@ struct Rows<'a> {
     cells: &'a [(&'a str, &'a str)],
     column_width: f64,
     workbook_properties: &'a str,
+    /// The attribute that says whether the entries apply their number format.
+    applies: &'a str,
 }
 
 impl<'a> Rows<'a> {
@@ -21,6 +23,7 @@ impl<'a> Rows<'a> {
             cells,
             column_width: 60.0,
             workbook_properties: "",
+            applies: r#"applyNumberFormat="1""#,
         }
     }
 
@@ -38,7 +41,8 @@ impl<'a> Rows<'a> {
             let id: usize = 164 + index;
             formats += &format!(r#"<numFmt numFmtId="{id}" formatCode="{}"/>"#, escape(code));
             xfs += &format!(
-                r#"<xf numFmtId="{id}" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>"#
+                r#"<xf numFmtId="{id}" fontId="0" fillId="0" borderId="0" xfId="0" {}/>"#,
+                self.applies
             );
             rows += &format!(
                 r#"<row r="{row}"><c r="A{row}" s="{style}"{content}</c></row>"#,
@@ -421,5 +425,17 @@ fn booleans_and_errors_that_are_too_wide_turn_into_hashes() {
     rows.column_width = 3.0;
     for text in rows.texts() {
         assert!(text.bytes().all(|byte| byte == b'#'), "{text:?}");
+    }
+}
+
+/// Issue #2556: Excel prints a cell under its own number format whatever the
+/// entry says about applying it.
+#[test]
+fn a_format_that_is_not_applied_prints() {
+    for applies in [r#"applyNumberFormat="0""#, r#"applyNumberFormat="1""#, ""] {
+        let cells = [("0", "><v>1.1</v>"), ("0.0%", "><v>0.5</v>")];
+        let mut rows = Rows::new(&cells);
+        rows.applies = applies;
+        assert_eq!(rows.texts(), ["1", "50.0%"], "{applies:?}");
     }
 }
