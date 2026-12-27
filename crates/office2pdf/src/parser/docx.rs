@@ -570,6 +570,7 @@ impl Parser for DocxParser {
         // show, such as a `first` one without `w:titlePg` (issue #2224).
         let mut linked_stories = LinkedStories::default();
         let even_pages_differ: bool = setting_is_on(data, &[b"settings", b"evenAndOddHeaders"]);
+        let gutter_at_top: bool = setting_is_on(data, &[b"settings", b"gutterAtTop"]);
         let mut section_layout_index: usize = 0;
         // The body index at which the frame of the last top-margin frame box
         // opened starts, so the frame's later lines join that box.
@@ -806,6 +807,7 @@ impl Parser for DocxParser {
                             .get(section_layout_index)
                             .copied()
                             .flatten(),
+                        gutter_at_top,
                     },
                     header_footer_styles,
                     &mut warnings,
@@ -855,6 +857,7 @@ impl Parser for DocxParser {
                     .get(section_layout_index)
                     .copied()
                     .flatten(),
+                gutter_at_top,
             },
             header_footer_styles,
             &mut warnings,

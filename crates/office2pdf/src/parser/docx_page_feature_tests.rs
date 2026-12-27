@@ -639,6 +639,41 @@ fn test_default_document_is_portrait() {
     );
 }
 
+/// Issue #2302: the text starts behind the room for the binding.
+#[test]
+fn a_binding_gutter_adds_to_the_margin_of_its_side() {
+    let mut package = Cursor::new(Vec::new());
+    docx_rs::Docx::new()
+        .page_margin(
+            docx_rs::PageMargin::new()
+                .top(1440)
+                .bottom(1440)
+                .left(800)
+                .right(1200)
+                .gutter(460),
+        )
+        .add_paragraph(docx_rs::Paragraph::new().add_run(docx_rs::Run::new().add_text("Text")))
+        .build()
+        .pack(&mut package)
+        .unwrap();
+    let at_the_left = package.into_inner();
+    let at_the_top = rewrite_docx_part(&at_the_left, "word/settings.xml", |xml| {
+        assert!(xml.contains("</w:settings>"));
+        xml.replace("</w:settings>", "<w:gutterAtTop/></w:settings>")
+    });
+
+    let margins = |data: &[u8]| {
+        let (document, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+        let Page::Flow(page) = &document.pages[0] else {
+            panic!("a DOCX body is a flow page");
+        };
+        let margins = &page.margins;
+        [margins.top, margins.right, margins.bottom, margins.left]
+    };
+    assert_eq!(margins(&at_the_left), [72.0, 60.0, 72.0, 63.0]);
+    assert_eq!(margins(&at_the_top), [95.0, 60.0, 72.0, 40.0]);
+}
+
 #[test]
 fn test_landscape_with_orient_attribute() {
     let mut docx = docx_rs::Docx::new()

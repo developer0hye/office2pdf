@@ -421,6 +421,8 @@ pub(super) struct SectionOverrides {
     pub(super) page_borders: Option<crate::ir::PageBorders>,
     pub(super) line_numbering: Option<crate::ir::LineNumbering>,
     pub(super) vertical_alignment: Option<crate::ir::PageVerticalAlignment>,
+    /// Whether the binding gutter lies above the text (`w:gutterAtTop`).
+    pub(super) gutter_at_top: bool,
 }
 
 /// A section's page numbering with what its `w:type` asks of the first number.
@@ -486,7 +488,7 @@ pub(super) fn build_flow_page_from_section(
     styles: HeaderFooterStyleContext<'_>,
     warnings: &mut Vec<ConvertWarning>,
 ) -> (FlowPage, LinkedStories) {
-    let (size, margins) = extract_page_setup(section_prop);
+    let (size, margins) = extract_page_setup(section_prop, overrides.gutter_at_top);
     let doc_default_style: Option<&ResolvedStyle> = styles.style_map.get(DOC_DEFAULT_STYLE_ID);
     let mut content = group_into_lists(elements, numberings);
     resolve_body_floating_table_positions(&mut content, &size, &margins);
@@ -2915,9 +2917,12 @@ fn extract_hf_run_elements(
 }
 
 /// Extract page size and margins from DOCX section properties.
-fn extract_page_setup(section_prop: &docx_rs::SectionProperty) -> (PageSize, Margins) {
+fn extract_page_setup(
+    section_prop: &docx_rs::SectionProperty,
+    gutter_at_top: bool,
+) -> (PageSize, Margins) {
     let size = extract_page_size(&section_prop.page_size);
-    let margins = extract_margins(&section_prop.page_margin);
+    let margins = extract_margins(&section_prop.page_margin, gutter_at_top);
     (size, margins)
 }
 
@@ -2954,11 +2959,22 @@ pub(super) fn extract_page_size(page_size: &docx_rs::PageSize) -> PageSize {
 ///
 /// A negative `w:top` or `w:bottom` states a margin of its absolute value that
 /// no header or footer moves ([`HeaderFooter::body_keeps_margin`]).
-fn extract_margins(page_margin: &docx_rs::PageMargin) -> Margins {
+///
+/// The gutter is the room for the binding. It adds to the left margin, or to the top one.
+///
+/// TODO(#3062): with `w:mirrorMargins` it lies on the right of even pages, whose side
+/// margins are exchanged too, and with `w:rtlGutter` on the right of all.
+fn extract_margins(page_margin: &docx_rs::PageMargin, gutter_at_top: bool) -> Margins {
+    let gutter: f64 = twips_to_pt(page_margin.gutter);
+    let (gutter_top, gutter_left) = if gutter_at_top {
+        (gutter, 0.0)
+    } else {
+        (0.0, gutter)
+    };
     Margins {
-        top: twips_to_pt(page_margin.top).abs(),
+        top: twips_to_pt(page_margin.top).abs() + gutter_top,
         bottom: twips_to_pt(page_margin.bottom).abs(),
-        left: twips_to_pt(page_margin.left),
+        left: twips_to_pt(page_margin.left) + gutter_left,
         right: twips_to_pt(page_margin.right),
     }
 }
