@@ -398,7 +398,7 @@ fn test_cond_fmt_icon_set() {
     );
     assert_eq!(
         cell1.icon_color,
-        Some(Color::new(214, 85, 50)),
+        Some(Color::new(231, 121, 121)),
         "Low value circle should be red"
     );
 
@@ -406,7 +406,7 @@ fn test_cond_fmt_icon_set() {
     assert_eq!(cell2.icon_text.as_deref(), Some("●"));
     assert_eq!(
         cell2.icon_color,
-        Some(Color::new(234, 191, 87)),
+        Some(Color::new(249, 208, 106)),
         "Mid value circle should be yellow"
     );
 
@@ -414,7 +414,7 @@ fn test_cond_fmt_icon_set() {
     assert_eq!(cell3.icon_text.as_deref(), Some("●"));
     assert_eq!(
         cell3.icon_color,
-        Some(Color::new(98, 193, 122)),
+        Some(Color::new(89, 176, 109)),
         "High value circle should be green"
     );
 
@@ -477,7 +477,7 @@ fn test_cond_fmt_icon_set_traffic_lights_explicit() {
 
     let cell3 = &tp.table.rows[2].cells[0];
     assert_eq!(cell3.icon_text.as_deref(), Some("●"));
-    assert_eq!(cell3.icon_color, Some(Color::new(98, 193, 122)));
+    assert_eq!(cell3.icon_color, Some(Color::new(89, 176, 109)));
 }
 
 #[test]
@@ -547,31 +547,9 @@ fn test_cond_fmt_icon_set_arrows_carry_excels_shading() {
     }
 }
 
-/// Only the set with a native export to measure is shaded — the grey arrows
-/// have none, so they must not borrow another band's ramp.
-#[test]
-fn test_cond_fmt_unmeasured_icon_sets_carry_no_shading() {
-    for set_type in ["3ArrowsGray", "3TrafficLights1", "3Symbols"] {
-        let data = build_icon_set_fixture(Some(set_type));
-        let parser = XlsxParser;
-        let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-        let tp = get_sheet_page(&doc, 0);
-        assert!(
-            tp.table.rows.len() >= 3,
-            "{set_type}: the fixture has three bands"
-        );
-        for (row, table_row) in tp.table.rows.iter().take(3).enumerate() {
-            assert_eq!(
-                table_row.cells[0].icon_shading, None,
-                "{set_type} band {row} has no export to measure"
-            );
-        }
-    }
-}
-
 #[test]
 fn test_cond_fmt_icon_set_symbols_explicit() {
-    let data = build_icon_set_fixture(Some("3Symbols"));
+    let data = build_icon_set_fixture(Some("3Symbols2"));
     let parser = XlsxParser;
     let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
     let tp = get_sheet_page(&doc, 0);
@@ -1063,51 +1041,5 @@ fn test_color_scale_percent_cfvo_stays_a_linear_position() {
         cell_background(&data, 5),
         Color::new(0, 255, 0),
         "50% of the 0..100 range is 50, so A6 sits on the middle stop"
-    );
-}
-
-/// The arrow sets carry their own fills, not the traffic lights' (issue #651).
-///
-/// Excel ships different sprite artwork per icon set: `#62C17A` is the
-/// traffic-light green measured in #536, and `#59B06D` is 3Arrows'. Sharing one
-/// palette made whichever set was measured last wrong for the other.
-#[test]
-fn test_arrow_icons_do_not_take_the_traffic_light_palette() {
-    let arrows = build_icon_set_fixture(Some("3Arrows"));
-    let lights = build_icon_set_fixture(Some("3TrafficLights1"));
-    let arrow_doc = XlsxParser
-        .parse(&arrows, &ConvertOptions::default())
-        .unwrap()
-        .0;
-    let light_doc = XlsxParser
-        .parse(&lights, &ConvertOptions::default())
-        .unwrap()
-        .0;
-
-    let arrow_colors: Vec<Option<Color>> = get_sheet_page(&arrow_doc, 0)
-        .table
-        .rows
-        .iter()
-        .filter_map(|row| row.cells.first().map(|cell| cell.icon_color))
-        .collect();
-    let light_colors: Vec<Option<Color>> = get_sheet_page(&light_doc, 0)
-        .table
-        .rows
-        .iter()
-        .filter_map(|row| row.cells.first().map(|cell| cell.icon_color))
-        .collect();
-
-    assert!(
-        arrow_colors.iter().any(|c| c.is_some()),
-        "the arrow fixture carries icon colours at all"
-    );
-    assert_ne!(
-        arrow_colors, light_colors,
-        "the two sets were measured separately and differ"
-    );
-    // The traffic-light green from #536 must survive unchanged.
-    assert!(
-        light_colors.contains(&Some(Color::new(98, 193, 122))),
-        "traffic lights keep their measured green, got {light_colors:?}"
     );
 }

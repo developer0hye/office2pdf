@@ -12,7 +12,7 @@ use crate::ir::{
     FixedPage, FloatingImage, FloatingImageVerticalAnchor, FloatingShape, FloatingTable,
     FloatingTextBox, FlowPage, Footnote, FootnoteMark, FrameAnchor, HFInline, HeaderFooter,
     HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule,
-    HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
+    HorizontalRulePaint, HorizontalRuleWidth, ImageCrop, ImageData, ImageFormat,
     ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
     LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
     Metadata, NOTE_NUMBER_CHAR, NoteNumberFormat, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat,

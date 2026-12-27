@@ -178,6 +178,36 @@ pub(super) fn first_table(data: &[u8]) -> Table {
         format!("{:?}", table(&chunks[0]).rows),
         "a streamed sheet reads its rules like any other"
     );
+    let (parts, _) = XlsxParser
+        .parse_streaming(data, &options, 1)
+        .expect("the package streams row by row");
+    let painted = |rows: &[TableRow]| -> Vec<String> {
+        rows.iter()
+            .flat_map(|row| &row.cells)
+            .map(|cell| {
+                format!(
+                    "{} {:?} {:?} {:?} {:?} {:?}",
+                    cell_text(cell),
+                    cell.background,
+                    cell.data_bar,
+                    cell.sparkline,
+                    cell.icon_text,
+                    cell.icon_shading
+                )
+            })
+            .collect()
+    };
+    // The rows of the other sheets come after those of the first one.
+    let rows: Vec<TableRow> = parts
+        .iter()
+        .flat_map(|part| table(part).rows)
+        .take(whole.rows.len())
+        .collect();
+    assert_eq!(
+        painted(&whole.rows),
+        painted(&rows),
+        "a rule sees the cells of all parts"
+    );
     whole
 }
 

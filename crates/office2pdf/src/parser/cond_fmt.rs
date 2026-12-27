@@ -18,12 +18,16 @@ use crate::parser::xlsx_formula::{self, EvalContext, Value};
 
 #[path = "cond_fmt_bars.rs"]
 mod bars;
+#[path = "cond_fmt_icons.rs"]
+mod icons;
 #[path = "cond_fmt_match.rs"]
 mod matching;
 #[path = "cond_fmt_rules.rs"]
 mod rules;
 
 use bars::BarPainter;
+pub(crate) use icons::value_inset as icon_value_inset;
+use icons::{Icon, icons_of_set};
 use matching::{SheetCells, Test};
 use rules::{CondFmtRule, DifferentialFormat, PatternFill, RawColor, Threshold};
 pub(crate) use rules::{SheetCondFmts, read_cond_fmts};
@@ -311,8 +315,11 @@ enum Painter<'r> {
         hides_value: bool,
     },
     IconSet {
-        thresholds: Vec<f64>,
-        icons: Vec<IconBand>,
+        /// Each with whether a number has to lie above it.
+        thresholds: Vec<(f64, bool)>,
+        /// `None` leaves the cells of a threshold without an icon.
+        icons: Vec<Option<Icon>>,
+        hides_value: bool,
     },
 }
 
@@ -355,10 +362,14 @@ impl<'r> Painter<'r> {
                 bars: BarPainter::of(rule, &thresholds, theme)?,
                 hides_value: rule.hides_value,
             }),
-            _ => Some(Self::IconSet {
-                icons: icon_set_glyphs(&rule.icon_set, thresholds.len()),
-                thresholds,
-            }),
+            _ => {
+                let is_open = rule.thresholds.iter().map(|threshold| threshold.is_open);
+                Some(Self::IconSet {
+                    icons: icons_of_rule(rule),
+                    thresholds: thresholds.into_iter().zip(is_open).collect(),
+                    hides_value: rule.hides_value,
+                })
+            }
         }
     }
 
@@ -382,18 +393,40 @@ impl<'r> Painter<'r> {
                 hides_value: *hides_value,
                 ..CondFmtOverride::default()
             }),
-            Self::IconSet { thresholds, icons } => {
-                let band: usize = evaluate_icon_index(number, thresholds, icons.len());
-                let (glyph, color, shading) = icons.get(band)?;
+            Self::IconSet {
+                thresholds,
+                icons,
+                hides_value,
+            } => {
+                let icon: Option<Icon> = *icons.get(icon_index(number, thresholds))?;
                 Some(CondFmtOverride {
-                    icon_text: Some((*glyph).to_string()),
-                    icon_color: *color,
-                    icon_shading: *shading,
+                    icon_text: icon.map(|icon| icon.glyph.to_string()),
+                    icon_color: icon.and_then(|icon| icon.color),
+                    icon_shading: icon.and_then(|icon| icon.shading),
+                    hides_value: *hides_value,
                     ..CondFmtOverride::default()
                 })
             }
         }
     }
+}
+
+/// The icons of a rule, the one for the lowest numbers first.
+fn icons_of_rule(rule: &CondFmtRule) -> Vec<Option<Icon>> {
+    if !rule.custom_icons.is_empty() {
+        let icon = |(set, index): &(String, usize)| {
+            (set != "NoIcons").then(|| icons_of_set(set, 0).get(*index).copied())?
+        };
+        return rule.custom_icons.iter().map(icon).collect();
+    }
+    let mut icons: Vec<Option<Icon>> = icons_of_set(&rule.icon_set, rule.thresholds.len())
+        .into_iter()
+        .map(Some)
+        .collect();
+    if rule.is_reversed {
+        icons.reverse();
+    }
+    icons
 }
 
 /// The value a `<cfvo>` stands for among the sorted `numbers` of its range,
@@ -548,267 +581,6 @@ fn dxf_fill_color(fill: &PatternFill, theme: Option<&Theme>) -> Option<Option<Co
     }
 }
 
-/// Excel's icon band colors (sampled from Excel's own PDF output).
-const ICON_RED: Color = Color {
-    r: 214,
-    g: 85,
-    b: 50,
-};
-const ICON_YELLOW: Color = Color {
-    r: 234,
-    g: 191,
-    b: 87,
-};
-/// Sampled from Excel's own export of the audited workbook: the traffic-light
-/// green reads `#62C17A`, not the desaturated teal recorded before (#536).
-const ICON_GREEN: Color = Color {
-    r: 98,
-    g: 193,
-    b: 122,
-};
-/// The arrow sets' own fills, which are not the traffic lights'.
-///
-/// Excel draws each arrow as a sprite filled with a ramp under a dark outline,
-/// so one flat colour can only stand in for that ramp. Measured from the Excel
-/// export of `10_kpi_tracker_en`: extract the sprites, drop the near-white
-/// background, then keep only ink pixels whose four neighbours are also ink —
-/// that peels the outline ring, which a plain dominant-colour sample returns
-/// instead of the fill. The mean of what remains is the colour whose flat area
-/// matches the gradient's (issue #651).
-///
-/// | band | interior mean |
-/// | --- | --- |
-/// | down | `#E77979` |
-/// | right | `#F9D06A` |
-/// | up | `#59B06D` |
-///
-/// Since #1134 the `3Arrows` bands carry the ramp itself in the shading below,
-/// and these stay beside it as the stand-in the renderer falls back to for a
-/// glyph it cannot draw as a ramped shape. Scoped to `3Arrows`, the only set
-/// measured. `4Arrows` and `5Arrows` keep the shared palette until there is an
-/// export to measure them on.
-const ARROW_ICON_RED: Color = Color {
-    r: 231,
-    g: 121,
-    b: 121,
-};
-const ARROW_ICON_YELLOW: Color = Color {
-    r: 249,
-    g: 208,
-    b: 106,
-};
-const ARROW_ICON_GREEN: Color = Color {
-    r: 89,
-    g: 176,
-    b: 109,
-};
-
-/// The same three sprites read as what they are — a ramp under an outline —
-/// rather than averaged into one colour.
-///
-/// Every interior pixel of a sprite is a function of `x + y`: the up arrow's
-/// `#75C68B` recurs at (4,3) and (3,4), its `#70C487` at (5,3) and (4,4), and
-/// so on down all three bitmaps. The ramp therefore runs along the box's
-/// diagonal, and since the sprite's pixel is square to within 0.03% that
-/// diagonal is 45 degrees. A least-squares fit per channel over the interior
-/// pixels — those whose four neighbours are ink and none of them the outline,
-/// so no antialiased rim pixel drags it dark — holds to under 0.75 of a level
-/// on every band, which is what makes two stops the whole model.
-///
-/// The stops below are that fit evaluated at the ends of our own icon box.
-/// A sprite pixel's centre sits at `t = (x + y + 1) / 23` along the box
-/// diagonal, so `t = 0` is `x + y = -1` and `t = 1` is `x + y = 22`; the ink
-/// itself only spans `x + y` of 5 to 16, well inside the fitted range, so the
-/// ends are a parameterisation and not a claim about unpainted corners.
-///
-/// | band | outline | interior at the ends |
-/// | --- | --- | --- |
-/// | down | `#90271B` | `#FCD1D2` → `#F0393C` |
-/// | right | `#D87103` | `#FEFCF3` → `#FEC500` |
-/// | up | `#255E1B` | `#9FD8AE` → `#28A54A` |
-///
-/// The outline is flat across each sprite and is nothing like a darkening of
-/// the interior: `darken(30%)` of the amber band gave `#AE924A`, an olive,
-/// where Excel draws `#D87103` (issue #1134). Scoped to `3Arrows` with the
-/// fills above, for the same reason they are.
-const ARROW_ICON_RED_SHADING: IconShading = IconShading {
-    fill_start: Color {
-        r: 252,
-        g: 209,
-        b: 210,
-    },
-    fill_end: Color {
-        r: 240,
-        g: 57,
-        b: 60,
-    },
-    outline: Color {
-        r: 144,
-        g: 39,
-        b: 27,
-    },
-};
-const ARROW_ICON_YELLOW_SHADING: IconShading = IconShading {
-    fill_start: Color {
-        r: 254,
-        g: 252,
-        b: 243,
-    },
-    fill_end: Color {
-        r: 254,
-        g: 197,
-        b: 0,
-    },
-    outline: Color {
-        r: 216,
-        g: 113,
-        b: 3,
-    },
-};
-const ARROW_ICON_GREEN_SHADING: IconShading = IconShading {
-    fill_start: Color {
-        r: 159,
-        g: 216,
-        b: 174,
-    },
-    fill_end: Color {
-        r: 40,
-        g: 165,
-        b: 74,
-    },
-    outline: Color {
-        r: 37,
-        g: 94,
-        b: 27,
-    },
-};
-
-const ICON_GRAY: Color = Color {
-    r: 128,
-    g: 128,
-    b: 128,
-};
-const ICON_BLACK: Color = Color { r: 0, g: 0, b: 0 };
-
-// The arrow and circle bands are recorded as these shared codepoints so the
-// renderer can recognize them and draw Excel's own shapes — filled arrows
-// (issue #377), filled discs (issue #536) — instead of a character. The sets
-// that stay characters, flags and symbols and stars, use solid glyphs that
-// keep text presentation and take the icon fill color, which the heavy "black
-// arrow" codepoints do not: those resolve to color emoji.
-use crate::ir::{
-    ICON_ARROW_DOWN as ARROW_DOWN, ICON_ARROW_DOWN_RIGHT as ARROW_DOWN_RIGHT,
-    ICON_ARROW_RIGHT as ARROW_RIGHT, ICON_ARROW_UP as ARROW_UP,
-    ICON_ARROW_UP_RIGHT as ARROW_UP_RIGHT, ICON_CIRCLE as CIRCLE,
-};
-
-/// One band of an icon set: the glyph the parser records, the flat colour it
-/// carries, and Excel's sprite paint for the bands read off a native export.
-type IconBand = (&'static str, Option<Color>, Option<IconShading>);
-
-/// A band the renderer fills with one flat colour.
-fn flat_band(glyph: &'static str, color: Color) -> IconBand {
-    (glyph, Some(color), None)
-}
-
-/// A band whose sprite was measured. The flat colour stays beside the shading
-/// as the stand-in any path that cannot ramp falls back to.
-fn shaded_band(glyph: &'static str, color: Color, shading: IconShading) -> IconBand {
-    (glyph, Some(color), Some(shading))
-}
-
-/// A band of an unknown set type, which carries no colour of its own.
-fn uncolored_band(glyph: &'static str) -> IconBand {
-    (glyph, None, None)
-}
-
-/// Map an OOXML iconSet type to per-band [`IconBand`]s, low band first.
-/// An absent attribute means the spec default 3TrafficLights1. Unknown set
-/// types fall back to colored arrows of the requested band count.
-fn icon_set_glyphs(set_type: &str, band_count: usize) -> Vec<IconBand> {
-    let effective_type: &str = if set_type.is_empty() {
-        "3TrafficLights1"
-    } else {
-        set_type
-    };
-    match effective_type {
-        "3TrafficLights1" | "3TrafficLights2" | "3Signs" => vec![
-            flat_band(CIRCLE, ICON_RED),
-            flat_band(CIRCLE, ICON_YELLOW),
-            flat_band(CIRCLE, ICON_GREEN),
-        ],
-        "4TrafficLights" => vec![
-            flat_band(CIRCLE, ICON_BLACK),
-            flat_band(CIRCLE, ICON_RED),
-            flat_band(CIRCLE, ICON_YELLOW),
-            flat_band(CIRCLE, ICON_GREEN),
-        ],
-        "3Symbols" | "3Symbols2" => vec![
-            flat_band("✗", ICON_RED),
-            flat_band("!", ICON_YELLOW),
-            flat_band("✓", ICON_GREEN),
-        ],
-        "3Flags" => vec![
-            flat_band("⚑", ICON_RED),
-            flat_band("⚑", ICON_YELLOW),
-            flat_band("⚑", ICON_GREEN),
-        ],
-        "3Arrows" => vec![
-            shaded_band(ARROW_DOWN, ARROW_ICON_RED, ARROW_ICON_RED_SHADING),
-            shaded_band(ARROW_RIGHT, ARROW_ICON_YELLOW, ARROW_ICON_YELLOW_SHADING),
-            shaded_band(ARROW_UP, ARROW_ICON_GREEN, ARROW_ICON_GREEN_SHADING),
-        ],
-        "3ArrowsGray" => vec![
-            flat_band(ARROW_DOWN, ICON_GRAY),
-            flat_band(ARROW_RIGHT, ICON_GRAY),
-            flat_band(ARROW_UP, ICON_GRAY),
-        ],
-        "4Arrows" => vec![
-            flat_band(ARROW_DOWN, ICON_RED),
-            flat_band(ARROW_DOWN_RIGHT, ICON_YELLOW),
-            flat_band(ARROW_UP_RIGHT, ICON_YELLOW),
-            flat_band(ARROW_UP, ICON_GREEN),
-        ],
-        "4ArrowsGray" => vec![
-            flat_band(ARROW_DOWN, ICON_GRAY),
-            flat_band(ARROW_DOWN_RIGHT, ICON_GRAY),
-            flat_band(ARROW_UP_RIGHT, ICON_GRAY),
-            flat_band(ARROW_UP, ICON_GRAY),
-        ],
-        "5Arrows" => vec![
-            flat_band(ARROW_DOWN, ICON_RED),
-            flat_band(ARROW_DOWN_RIGHT, ICON_YELLOW),
-            flat_band(ARROW_RIGHT, ICON_YELLOW),
-            flat_band(ARROW_UP_RIGHT, ICON_YELLOW),
-            flat_band(ARROW_UP, ICON_GREEN),
-        ],
-        "5ArrowsGray" => vec![
-            flat_band(ARROW_DOWN, ICON_GRAY),
-            flat_band(ARROW_DOWN_RIGHT, ICON_GRAY),
-            flat_band(ARROW_RIGHT, ICON_GRAY),
-            flat_band(ARROW_UP_RIGHT, ICON_GRAY),
-            flat_band(ARROW_UP, ICON_GRAY),
-        ],
-        _ => {
-            if band_count >= 5 {
-                vec![
-                    uncolored_band(ARROW_DOWN),
-                    uncolored_band(ARROW_DOWN_RIGHT),
-                    uncolored_band(ARROW_RIGHT),
-                    uncolored_band(ARROW_UP_RIGHT),
-                    uncolored_band(ARROW_UP),
-                ]
-            } else {
-                vec![
-                    uncolored_band(ARROW_DOWN),
-                    uncolored_band(ARROW_RIGHT),
-                    uncolored_band(ARROW_UP),
-                ]
-            }
-        }
-    }
-}
-
 /// The `pct`-th percentile (0-100) of `values` using linear interpolation
 /// between closest ranks — Excel's `PERCENTILE.INC` convention.
 fn percentile(values: &[f64], pct: f64) -> f64 {
@@ -827,17 +599,12 @@ fn percentile(values: &[f64], pct: f64) -> f64 {
     sorted[lower] * (1.0 - weight) + sorted[upper] * weight
 }
 
-fn evaluate_icon_index(val: f64, thresholds: &[f64], num_icons: usize) -> usize {
-    if num_icons == 0 {
-        return 0;
-    }
-    // Iterate thresholds from highest to lowest
-    for i in (1..thresholds.len()).rev() {
-        if val >= thresholds[i] {
-            return (i).min(num_icons - 1);
-        }
-    }
-    0
+/// The icon of a number: the last one whose threshold it reaches.
+fn icon_index(number: f64, thresholds: &[(f64, bool)]) -> usize {
+    thresholds
+        .iter()
+        .rposition(|(threshold, is_open)| number > *threshold || (number == *threshold && !is_open))
+        .unwrap_or(0)
 }
 
 #[cfg(test)]

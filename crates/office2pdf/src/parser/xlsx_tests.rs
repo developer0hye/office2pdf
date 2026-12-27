@@ -1705,6 +1705,8 @@ mod page_feature_tests;
 mod cond_fmt_bar_tests;
 #[path = "xlsx_cond_fmt_format_tests.rs"]
 mod cond_fmt_format_tests;
+#[path = "xlsx_cond_fmt_icon_tests.rs"]
+mod cond_fmt_icon_tests;
 #[path = "xlsx_cond_fmt_rule_tests.rs"]
 mod cond_fmt_rule_tests;
 #[path = "xlsx_condfmt_tests.rs"]

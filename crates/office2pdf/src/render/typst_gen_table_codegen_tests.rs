@@ -1189,7 +1189,7 @@ fn a_spill_clip_box_stops_at_the_cell_edge_its_anchor_faces() {
     let cases: [(Option<Alignment>, Insets, &str, f64); 4] = [
         // A symmetric synthetic pair, which is what exercises the rule: the
         // real sheet box is 3pt left against 2pt right (issue #1157), and the
-        // asymmetric case is the icon-set one below.
+        // far from symmetric case is the one below.
         (None, xlsx_test_padding(3.0), "left", 197.0),
         (Some(Alignment::Left), xlsx_test_padding(3.0), "left", 197.0),
         (
@@ -1204,8 +1204,8 @@ fn a_spill_clip_box_stops_at_the_cell_edge_its_anchor_faces() {
             "center",
             200.0,
         ),
-        // An icon-set cell reserves the icon's advance on the left, so its
-        // centre is 9.6pt right of the cell's (issue #652).
+        // A far from symmetric pair: with 12.6pt on the left and 3pt on the
+        // right, the centre of the text is 4.8pt right of the cell's.
     ];
     let icon_set_case: (Option<Alignment>, Insets, &str, f64) = (
         Some(Alignment::Center),

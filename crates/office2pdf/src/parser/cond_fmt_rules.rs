@@ -50,6 +50,10 @@ pub(super) struct CondFmtRule {
     /// Whether a bar or an icon stands in the cell without its value.
     pub(super) hides_value: bool,
     pub(super) icon_set: String,
+    /// Whether the highest numbers take the first icon of the set.
+    pub(super) is_reversed: bool,
+    /// The set and the place of each icon, for a rule that picks its own.
+    pub(super) custom_icons: Vec<(String, usize)>,
 }
 
 /// A `<cfvo>`: what a colour, a bar end or an icon starts at.
@@ -57,6 +61,8 @@ pub(super) struct CondFmtRule {
 pub(super) struct Threshold {
     pub(super) kind: String,
     pub(super) value: String,
+    /// Whether an icon starts above the value and not at it.
+    pub(super) is_open: bool,
 }
 
 /// A `CT_Color` as written, resolved against the theme of the workbook.
@@ -288,10 +294,7 @@ fn read_rules(worksheet_xml: &str, formats: &[DifferentialFormat]) -> Vec<CondFm
                     if !is_extension {
                         rule.bar = None;
                     }
-                    // TODO(#2753): the icons of the extension are not drawn.
-                    if !(is_extension && rule.kind == "iconSet") {
-                        block.push(rule);
-                    }
+                    block.push(rule);
                 }
                 b"sqref" => {
                     if let Some(sqref) = element_text(&mut reader, &element) {
@@ -391,6 +394,7 @@ fn read_rule_element(element: &BytesStart<'_>, rule: &mut CondFmtRule) {
         b"cfvo" => rule.thresholds.push(Threshold {
             kind: get_attr_str(element, b"type").unwrap_or_default(),
             value: get_attr_str(element, b"val").unwrap_or_default(),
+            is_open: get_attr_str(element, b"gte").is_some_and(|value| !is_true(&value)),
         }),
         b"color" => rule.colors.push(RawColor::read(element)),
         b"dataBar" => {
@@ -402,7 +406,16 @@ fn read_rule_element(element: &BytesStart<'_>, rule: &mut CondFmtRule) {
         }
         b"iconSet" => {
             rule.icon_set = get_attr_str(element, b"iconSet").unwrap_or_default();
+            rule.is_reversed =
+                get_attr_str(element, b"reverse").is_some_and(|value| is_true(&value));
+            rule.hides_value = hides_value(element);
         }
+        b"cfIcon" => rule.custom_icons.push((
+            get_attr_str(element, b"iconSet").unwrap_or_default(),
+            get_attr_str(element, b"iconId")
+                .and_then(|value| value.parse().ok())
+                .unwrap_or(0),
+        )),
         _ => {
             if let Some(bar) = &mut rule.bar {
                 bar.read_color(element);

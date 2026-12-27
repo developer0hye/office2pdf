@@ -363,6 +363,13 @@ pub(super) fn extract_cell_borders(
     })
 }
 
+/// Whether a cell centres its text across the empty cells beside it.
+pub(super) fn centers_across_cells(cell: &umya_spreadsheet::Cell) -> bool {
+    cell.get_style().get_alignment().is_some_and(|alignment| {
+        *alignment.get_horizontal() == umya_spreadsheet::HorizontalAlignmentValues::CenterContinuous
+    })
+}
+
 /// Extract explicit cell alignment into IR values: (horizontal, vertical).
 /// Excel's "general" horizontal default maps to None (renderer default).
 pub(super) fn extract_cell_alignment(

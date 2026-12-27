@@ -5,7 +5,8 @@ use std::rc::Rc;
 
 use crate::ir::{Block, Paragraph, ParagraphStyle, Run, TableRow};
 use crate::parser::cond_fmt::{
-    SheetCondFmts, border_with_rules, build_cond_fmt_overrides, with_number_format,
+    SheetCondFmts, border_with_rules, build_cond_fmt_overrides, icon_value_inset,
+    with_number_format,
 };
 use crate::parser::number_format::{Fit, Formatted, NumberFormats};
 
@@ -14,8 +15,8 @@ use super::cell_text::{
     holds_text, section_color,
 };
 use super::xlsx_style::{
-    apply_rich_run_font, extract_cell_alignment, extract_cell_background, extract_cell_borders,
-    extract_cell_text_style, extract_style_background, resolve_style_color,
+    apply_rich_run_font, centers_across_cells, extract_cell_alignment, extract_cell_background,
+    extract_cell_borders, extract_cell_text_style, extract_style_background, resolve_style_color,
 };
 use crate::ir::{
     BorderSide, CellBorder, Color, Insets, SheetLineExtent, StyleSheet, TableCell, TextStyle,
@@ -2690,24 +2691,6 @@ pub(super) fn bottom_aligned_descent_floor_pt(normal_font: Option<&NormalFont>) 
     }
 }
 
-/// Horizontal space an icon-set icon takes before its cell's value.
-///
-/// Excel reserves the icon's advance and then aligns the value in what is left
-/// to its right; the icon itself is drawn out of layout here, so without this
-/// a centred value centres in the whole cell and lands left of Excel's (#652).
-///
-/// Fitted, not derived. `10_kpi_tracker_en` is the only workbook in the corpus
-/// with icon sets *and* a ground-truth Excel export to measure against: every
-/// value in its icon column sat 4.79-5.01pt left of Excel's, and this reserve
-/// closes that to within 0.4pt.
-///
-/// Its icons are `3Arrows`. Other tracked fixtures carry `3TrafficLights1`,
-/// `3Flags`, `3Symbols`, `4Rating`, `5ArrowsGray` and more, none of which has
-/// a ground truth here, so none was used to derive or check this. A set whose
-/// icons are a different width will want a different advance — the honest
-/// shape of this is per-icon-set, once there is something to measure it on.
-const ICON_SET_VALUE_RESERVE_PT: f64 = 9.6;
-
 /// Cell insets for spreadsheet tables. Excel's native single-line track is
 /// asymmetric around bottom-aligned text: 1pt above and 1.5pt below. Typst's
 /// default 5pt vertical inset overflowed auto-height rows (issue #396), while
@@ -3425,6 +3408,15 @@ pub(super) fn build_rows_for_range(
                         inline_box: None,
                     })
                     .collect()
+            } else if seated.pieces.is_empty() && icon_text.is_some() {
+                // The line of an icon without its number.
+                vec![Run {
+                    text: String::new(),
+                    style: text_style.clone(),
+                    href: None,
+                    footnote: None,
+                    inline_box: None,
+                }]
             } else {
                 seated
                     .pieces
@@ -3449,10 +3441,20 @@ pub(super) fn build_rows_for_range(
                     .filter(|is_rtl| *is_rtl)
                     .map(|_| crate::ir::Alignment::Right)
             });
-            let own_alignment = cell_alignment.or_else(|| {
-                umya_cell.and_then(|cell| general_alignment(cell, &ctx.number_formats))
-            });
-            let paragraph_alignment = seated.alignment.or(own_alignment);
+            let hides_its_number: bool = icon_text.is_some() && seated.pieces.is_empty();
+            let own_alignment = if hides_its_number {
+                // An icon that hides its number stays at the left like text,
+                // also where the cell centres across its neighbours.
+                cell_alignment.filter(|_| !umya_cell.is_some_and(centers_across_cells))
+            } else {
+                cell_alignment.or_else(|| {
+                    umya_cell.and_then(|cell| general_alignment(cell, &ctx.number_formats))
+                })
+            };
+            let paragraph_alignment = seated
+                .alignment
+                .filter(|_| !hides_its_number)
+                .or(own_alignment);
 
             if matches!(
                 paragraph_alignment,
@@ -3556,16 +3558,18 @@ pub(super) fn build_rows_for_range(
                     .find_map(|stripes| stripes.fill_at(col_idx, row_idx))
             });
 
-            // An icon is drawn out of layout at the cell's left edge, so
-            // it consumes no width and a centred value centres in the
-            // whole cell. Excel reserves the icon's advance first and
-            // aligns the value in what remains to its right, which is
-            // where the extra left inset comes from (issue #652).
+            // An icon is drawn out of layout at the cell's left edge, so the
+            // room it takes from the value is an inset (issue #652).
             let padding: Option<Insets> = {
                 let aligned: Insets = aligned_cell_padding(cell_padding, paragraph_alignment);
                 let base: Insets = match icon_text {
                     Some(_) => Insets {
-                        left: aligned.left + ICON_SET_VALUE_RESERVE_PT,
+                        left: aligned.left
+                            + icon_value_inset(
+                                text_style.font_size.unwrap_or(11.0),
+                                paragraph_alignment == Some(crate::ir::Alignment::Center),
+                                cell_wraps_text(umya_cell),
+                            ),
                         ..aligned
                     },
                     None => aligned,
