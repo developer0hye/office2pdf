@@ -1720,6 +1720,7 @@ fn test_footnote_text_resolves_its_paragraph_style_and_run_properties() {
         .flat_map(|paragraph| paragraph.runs.iter())
         .filter_map(|run| run.footnote.as_ref())
         .flatten()
+        .filter(|run| run.text != NOTE_NUMBER_CHAR.to_string())
         .collect();
 
     assert!(!note_runs.is_empty(), "the brief carries footnotes");

@@ -1738,9 +1738,10 @@ pub struct Run {
     pub style: TextStyle,
     /// Optional hyperlink. When present, the run is rendered as a clickable link.
     pub href: Option<LinkTarget>,
-    /// Optional footnote/endnote content. When present, a footnote marker is emitted and
-    /// the content is rendered at the bottom of the page. A `style` with a `color_alpha`
-    /// of 0.0 leaves the marker out, not the content.
+    /// Optional footnote/endnote content, rendered at the bottom of the page. The number of
+    /// the note stands in the place of the run, whose `text` is empty, in its `style`; a
+    /// `color_alpha` of 0.0 leaves the number out, not the content. The content has the
+    /// number again wherever its text has the character U+0013.
     pub footnote: Option<Vec<Run>>,
     /// A DrawingML text box, diagram or picture anchored inline at this run
     /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because
@@ -1777,6 +1778,10 @@ pub(crate) const PAGE_NUMBER_FIELD_CHAR: char = '\u{11}';
 /// As [`PAGE_NUMBER_FIELD_CHAR`], for a `NUMPAGES` field's result: the
 /// document's page count.
 pub(crate) const TOTAL_PAGES_FIELD_CHAR: char = '\u{12}';
+
+/// In-text marker for the number of a note in the text of its own content: the renderer
+/// prints it in the style of the run (issue #2137).
+pub(crate) const NOTE_NUMBER_CHAR: char = '\u{13}';
 
 /// In-text marker for a check box of a legacy form field that is not checked: the
 /// renderer draws a square in its place, as large as the text of its run (issue

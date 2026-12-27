@@ -20,7 +20,7 @@ fn document(body: &str) -> Vec<u8> {
         let notes: String = (1..=4)
             .map(|id| {
                 format!(
-                    r#"<w:{kind}note w:id="{id}"><w:p><w:r><w:t>{kind}{id}</w:t></w:r></w:p></w:{kind}note>"#
+                    r#"<w:{kind}note w:id="{id}"><w:p><w:r><w:{kind}noteRef/><w:t>{kind}{id}</w:t></w:r></w:p></w:{kind}note>"#
                 )
             })
             .collect();
@@ -62,8 +62,8 @@ fn document(body: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
-/// The text of the paragraphs in `blocks`, each note in brackets and each
-/// equation as `(equation)` at its place.
+/// The text of the paragraphs in `blocks`, each note without its number in brackets and
+/// each equation as `(equation)` at its place.
 fn text_of(blocks: &[Block]) -> String {
     let paragraph_text = |paragraph: &Paragraph| -> String {
         paragraph
@@ -72,7 +72,7 @@ fn text_of(blocks: &[Block]) -> String {
             .map(|run| match &run.footnote {
                 Some(note) => {
                     let note: String = note.iter().map(|run| run.text.as_str()).collect();
-                    format!("[{note}]")
+                    format!("[{}]", note.replace(NOTE_NUMBER_CHAR, ""))
                 }
                 None if run.inline_box.is_some() => "(equation)".to_string(),
                 None => run.text.clone(),

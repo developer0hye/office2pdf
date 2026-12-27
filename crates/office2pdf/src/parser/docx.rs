@@ -2091,6 +2091,7 @@ fn linked_runs<'a>(
 fn note_run(
     run: &docx_rs::Run,
     note: ScannedNoteReference,
+    resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
 ) -> Option<Run> {
@@ -2099,18 +2100,31 @@ fn note_run(
         tracing::debug!("note with its own mark in the run; printing the mark only");
         return None;
     }
-    Some(footnote_run(run, &content, style_map))
+    Some(footnote_run(run, &content, resolved_style, style_map, ctx))
 }
 
-/// The run that carries a note's content to the renderer, for the reference in `run`. The
-/// mark of a hidden one is invisible.
-fn footnote_run(run: &docx_rs::Run, content: &NoteContent, style_map: &StyleMap) -> Run {
+/// The run that carries a note's content to the renderer, for the reference in `run`. Its
+/// number has the format of `run`, as in Word (issue #2137). That of a hidden one is
+/// invisible.
+fn footnote_run(
+    run: &docx_rs::Run,
+    content: &NoteContent,
+    resolved_style: Option<&ResolvedStyle>,
+    style_map: &StyleMap,
+    ctx: &DocxConversionContext,
+) -> Run {
+    let mut style: TextStyle = resolve_run_style(
+        &run.run_property,
+        resolved_style,
+        style_map,
+        &ctx.theme_fonts,
+    );
+    if run.run_property.vanish.is_some() {
+        style.color_alpha = Some(0.0);
+    }
     Run {
         text: String::new(),
-        style: TextStyle {
-            color_alpha: run.run_property.vanish.is_some().then_some(0.0),
-            ..TextStyle::default()
-        },
+        style,
         href: None,
         footnote: Some(resolve_note_runs(content, style_map)),
         inline_box: None,
@@ -2292,7 +2306,7 @@ fn convert_paragraph_blocks(
 
         if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
             if let Some(content) = ctx.notes.consume_next() {
-                runs.push(footnote_run(run, &content, style_map));
+                runs.push(footnote_run(run, &content, resolved_style, style_map, ctx));
             }
             continue;
         }
@@ -2381,7 +2395,7 @@ fn convert_paragraph_blocks(
                     stretch_block_start = out.len();
                 }
                 RunLayoutPart::Note(note) => {
-                    runs.extend(note_run(run, note, style_map, ctx));
+                    runs.extend(note_run(run, note, resolved_style, style_map, ctx));
                 }
                 RunLayoutPart::Content(run_segment) => {
                     let anchor_run = AnchorRun {

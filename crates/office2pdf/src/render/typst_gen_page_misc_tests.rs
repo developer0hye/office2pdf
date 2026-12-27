@@ -687,7 +687,7 @@ fn test_footnote_generates_typst_footnote() {
     })])]);
 
     let output = generate_typst(&doc).unwrap();
-    assert!(output.source.contains("#footnote[This is a footnote.]"));
+    assert!(output.source.contains("#footnote[#[This is a footnote.]"));
 }
 
 #[test]
@@ -707,8 +707,18 @@ fn test_footnote_with_special_chars() {
     assert!(
         output
             .source
-            .contains(r"#footnote[Note with \#special \*chars\*]")
+            .contains(r"#footnote[#[Note with \#special \*chars\*]")
     );
+}
+
+#[test]
+fn a_document_without_notes_has_no_rules_for_their_marks() {
+    let doc = make_doc(vec![make_flow_page(vec![make_paragraph(
+        "Not a #footnote[1]",
+    )])]);
+
+    let output = generate_typst(&doc).unwrap();
+    assert!(!output.source.contains("footnote.entry"));
 }
 
 #[test]

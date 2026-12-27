@@ -249,7 +249,8 @@ const UNEQUAL_COLUMNS_BODY: &str = r#"(top, height, opens, offset, note-width, w
       let entries = notes.map(note => 0.5em.to-absolute() + measure(width: note-width, {
         set text(size: 0.85em)
         set par(leading: 0.5em)
-        [#h(1em)#super[1]#h(0.05em)#note]
+        show <o2p-note-number>: [1]
+        note
       }).height)
       1em.to-absolute() + 0.5pt + entries.sum()
     }

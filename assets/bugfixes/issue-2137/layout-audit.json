@@ -1,0 +1,276 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 28,
+    "out": 28,
+    "matched": 28,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 17,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 1.187230965517239,
+    "worst_dy": 4.64409999999998,
+    "worst_dy_signed": -4.64409999999998,
+    "worst_line": "Theheadinggivesitssizeandcolortoitsmarkonly."
+   },
+   "dx0": {
+    "mean_abs": 0.015761951724136945,
+    "worst": 0.08441999999999439
+   },
+   "width": {
+    "mean_abs_pct": 0.2748751924151484,
+    "worst_pct": 1.1904761904761687
+   },
+   "instances": {
+    "compared": 29,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 15,
+    "fine_shifts": [
+     {
+      "label": "6 [1/2]",
+      "gt_x": 186.95999999999998,
+      "gt_y": 173.03996999999998,
+      "out_x": 186.95752,
+      "out_y": 173.61182,
+      "dx": -0.002479999999991378,
+      "dy": 0.571850000000012,
+      "width_pct": 0.5747126436784438
+     },
+     {
+      "label": "7",
+      "gt_x": 211.44,
+      "gt_y": 191.75996999999998,
+      "out_x": 211.4336,
+      "out_y": 192.26074,
+      "dx": -0.006399999999985084,
+      "dy": 0.500770000000017,
+      "width_pct": 0.5747126436784438
+     },
+     {
+      "label": "8 [1/3]",
+      "gt_x": 164.4,
+      "gt_y": 210.23997,
+      "out_x": 164.32373,
+      "out_y": 210.90967,
+      "dx": -0.07626999999999384,
+      "dy": 0.669700000000006,
+      "width_pct": 0.5747126436784438
+     },
+     {
+      "label": "1 [2/2]",
+      "gt_x": 72.0,
+      "gt_y": 680.1599699999999,
+      "out_x": 72.0,
+      "out_y": 675.61587,
+      "dx": 0.0,
+      "dy": -4.544099999999958,
+      "width_pct": 0.3086419753087941
+     },
+     {
+      "label": "Theheadinggivesitssizeandcolortoitsmarkonly.",
+      "gt_x": 78.37843199999999,
+      "gt_y": 683.75997,
+      "out_x": 78.3949903,
+      "out_y": 679.11587,
+      "dx": 0.016558300000014015,
+      "dy": -4.64409999999998,
+      "width_pct": -0.0431554756162596
+     },
+     {
+      "label": "2 [2/2]",
+      "gt_x": 72.0,
+      "gt_y": 691.6799699999999,
+      "out_x": 72.0,
+      "out_y": 688.27896,
+      "dx": 0.0,
+      "dy": -3.4010099999999284,
+      "width_pct": 0.3086419753087941
+     },
+     {
+      "label": "AraisedmarkinthestyleofWord.",
+      "gt_x": 78.37843199999999,
+      "gt_y": 695.27997,
+      "out_x": 78.3949903,
+      "out_y": 691.77896,
+      "dx": 0.016558300000014015,
+      "dy": -3.501010000000065,
+      "width_pct": -0.027010372958856742
+     },
+     {
+      "label": "3Amarkonthelineofitstext.",
+      "gt_x": 72.0,
+      "gt_y": 706.79997,
+      "out_x": 72.0,
+      "out_y": 704.442,
+      "dx": 0.0,
+      "dy": -2.357970000000023,
+      "width_pct": 0.00860520615067649
+     },
+     {
+      "label": "4 [2/2]",
+      "gt_x": 72.0,
+      "gt_y": 716.63997,
+      "out_x": 72.0,
+      "out_y": 714.7477,
+      "dx": 0.0,
+      "dy": -1.8922699999999395,
+      "width_pct": 1.1904761904761687
+     },
+     {
+      "label": "Aboldbluemark.",
+      "gt_x": 79.57836,
+      "gt_y": 721.19997,
+      "out_x": 79.5072983,
+      "out_y": 719.2477,
+      "dx": -0.07106170000000134,
+      "dy": -1.9522699999999986,
+      "width_pct": -0.05118352819255291
+     },
+     {
+      "label": "5Aloweredmark.",
+      "gt_x": 72.0,
+      "gt_y": 733.19997,
+      "out_x": 72.0,
+      "out_y": 731.91079,
+      "dx": 0.0,
+      "dy": -1.2891799999999876,
+      "width_pct": -0.03190563493758829
+     },
+     {
+      "label": "Thisnotehasnomark.",
+      "gt_x": 72.0,
+      "gt_y": 756.23997,
+      "out_x": 72.0,
+      "out_y": 757.23696,
+      "dx": 0.0,
+      "dy": 0.9969899999999825,
+      "width_pct": -0.05667340131149059
+     },
+     {
+      "label": "8 [2/3]",
+      "gt_x": 72.0,
+      "gt_y": 764.1599699999999,
+      "out_x": 72.0,
+      "out_y": 766.4,
+      "dx": 0.0,
+      "dy": 2.240030000000047,
+      "width_pct": 0.3086419753087941
+     },
+     {
+      "label": "8 [3/3]",
+      "gt_x": 236.88,
+      "gt_y": 764.1599699999999,
+      "out_x": 236.8064,
+      "out_y": 766.4,
+      "dx": -0.073599999999999,
+      "dy": 2.240030000000047,
+      "width_pct": 0.3086419753080041
+     },
+     {
+      "label": "Thisnotehasitsmarkatbothends",
+      "gt_x": 78.37843199999999,
+      "gt_y": 767.75997,
+      "out_x": 78.3949903,
+      "out_y": 769.9,
+      "dx": 0.016558300000014015,
+      "dy": 2.1400300000000243,
+      "width_pct": -0.06806589671030078
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 27,
+    "worst_delta": 4.653799999999933
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 1,
+    "out_count": 1,
+    "canonical_gt_count": 1,
+    "canonical_out_count": 1,
+    "matched": 0,
+    "unmatched_gt": 1,
+    "unmatched_out": 1,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}

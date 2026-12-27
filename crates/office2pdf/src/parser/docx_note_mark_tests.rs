@@ -1,0 +1,285 @@
+//! The marks of notes, at the reference and in the note, as Word 16.118 for Mac prints them.
+
+use super::*;
+use crate::render::pdf::{PlacedTextRun, compiled_text_runs};
+
+const NAMESPACE: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main""#;
+
+const STYLES: &str = r#"<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
+<w:style w:type="paragraph" w:styleId="Large"><w:name w:val="Large"/><w:rPr><w:b/><w:color w:val="1F3864"/><w:sz w:val="32"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="FootnoteText"><w:name w:val="footnote text"/><w:rPr><w:sz w:val="20"/></w:rPr></w:style>
+<w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>"#;
+
+/// The format in which Word writes the marks.
+const REFERENCE: &str = r#"<w:rStyle w:val="FootnoteReference"/>"#;
+
+/// The number in the text of a note.
+const NUMBER: &str = "<w:footnoteRef/>";
+
+/// A document of `body` whose notes 1, 2 and so on have the runs `notes`.
+fn document(body: &str, notes: &[String]) -> Vec<u8> {
+    let notes: String = notes
+        .iter()
+        .enumerate()
+        .map(|(index, runs)| {
+            let paragraph: String = paragraph(r#"<w:pStyle w:val="FootnoteText"/>"#, runs);
+            format!(
+                r#"<w:footnote w:id="{}">{paragraph}</w:footnote>"#,
+                index + 1
+            )
+        })
+        .collect();
+    build_docx_with_notes_xml(
+        &format!("<w:document {NAMESPACE}><w:body>{body}<w:sectPr/></w:body></w:document>"),
+        &format!("<w:styles {NAMESPACE}>{STYLES}</w:styles>"),
+        &format!("<w:footnotes {NAMESPACE}>{notes}</w:footnotes>"),
+    )
+}
+
+fn paragraph(properties: &str, runs: &str) -> String {
+    format!("<w:p><w:pPr>{properties}</w:pPr>{runs}</w:p>")
+}
+
+fn run(format: &str, content: &str) -> String {
+    format!("<w:r><w:rPr>{format}</w:rPr>{content}</w:r>")
+}
+
+fn text(content: &str) -> String {
+    text_in("", content)
+}
+
+fn text_in(format: &str, content: &str) -> String {
+    run(
+        format,
+        &format!(r#"<w:t xml:space="preserve">{content}</w:t>"#),
+    )
+}
+
+fn reference_in(format: &str, id: usize) -> String {
+    run(format, &format!(r#"<w:footnoteReference w:id="{id}"/>"#))
+}
+
+fn reference(id: usize) -> String {
+    reference_in(REFERENCE, id)
+}
+
+/// The text of the first page in lines, which stand at the same height.
+fn placed_lines(data: &[u8]) -> Vec<Vec<PlacedTextRun>> {
+    let (document, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let source: String = crate::render::typst_gen::generate_typst(&document)
+        .unwrap()
+        .source;
+    let mut lines: Vec<Vec<PlacedTextRun>> = Vec::new();
+    for run in compiled_text_runs(&source, 0).unwrap() {
+        match lines.last_mut() {
+            Some(line)
+                if (line[0].baseline_pt - run.baseline_pt).abs() < 9.0
+                    && line[line.len() - 1].left_pt < run.left_pt =>
+            {
+                line.push(run);
+            }
+            _ => lines.push(vec![run]),
+        }
+    }
+    lines
+}
+
+fn line_texts(data: &[u8]) -> Vec<String> {
+    placed_lines(data)
+        .iter()
+        .map(|line| line.iter().map(|run| run.text.as_str()).collect())
+        .collect()
+}
+
+/// What shows of each character of a line, from the start of the line.
+fn look(line: &[PlacedTextRun]) -> Vec<String> {
+    line.iter()
+        .flat_map(|run| {
+            run.text
+                .chars()
+                .zip(&run.glyph_x_offsets_pt)
+                .map(move |(character, _)| {
+                    format!(
+                        "{character} {} {} {:.2} {:?} {:.2}",
+                        run.family,
+                        run.font_weight,
+                        run.font_size_pt,
+                        run.fill_rgba,
+                        run.baseline_pt - line[0].baseline_pt
+                    )
+                })
+        })
+        .collect()
+}
+
+/// Word prints both marks of a note as text of the runs that hold them (issue #2137).
+#[test]
+fn the_number_of_a_note_looks_like_text_in_the_format_of_its_run() {
+    let script = |value: &str| format!(r#"<w:vertAlign w:val="{value}"/>"#);
+    let red_times: String = format!(
+        r#"<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:color w:val="C00000"/><w:sz w:val="28"/>{}"#,
+        script("superscript")
+    );
+    let on_baseline: String = REFERENCE.to_string() + &script("baseline");
+    for format in [
+        REFERENCE,
+        "",
+        &red_times,
+        &script("subscript"),
+        &on_baseline,
+        r#"<w:rStyle w:val="FootnoteReference"/><w:i/><w:sz w:val="16"/>"#,
+    ] {
+        for style in ["Normal", "Large"] {
+            let style: String = format!(r#"<w:pStyle w:val="{style}"/>"#);
+            let with_note: Vec<u8> = document(
+                &paragraph(&style, &(text("a") + &reference_in(format, 1) + &text("b"))),
+                &[text("a") + &run(format, NUMBER) + &text("b")],
+            );
+            let with_text: Vec<u8> = document(
+                &paragraph(
+                    &style,
+                    &(text("a") + &text_in(format, "1") + &text("b") + &reference(1)),
+                ),
+                &[text("a") + &text_in(format, "1") + &text("b")],
+            );
+            let (marked, written) = (placed_lines(&with_note), placed_lines(&with_text));
+            assert_eq!(marked.len(), 2, "{format}");
+            for place in 0..2 {
+                assert_eq!(
+                    look(&marked[place]),
+                    look(&written[place])[..3],
+                    "{format} {style}"
+                );
+            }
+        }
+    }
+}
+
+/// Word prints the number of a note where the note has its `w:footnoteRef`, however often
+/// that is, and the blanks beside it (issue #2137).
+#[test]
+fn a_note_has_its_number_where_its_text_says() {
+    let number: String = run(REFERENCE, NUMBER);
+    let notes: [String; 5] = [
+        number.clone() + &text(" at the start"),
+        text("in ") + &number + &text(" the middle"),
+        number.clone() + &text(" and ") + &number,
+        text("nowhere"),
+        run(
+            "",
+            &format!(r#"{NUMBER}<w:t xml:space="preserve"> in a run</w:t>"#),
+        ),
+    ];
+    let body: String = (1..=5)
+        .map(|id| paragraph("", &(text("Line") + &reference(id))))
+        .collect();
+    let lines: Vec<Vec<PlacedTextRun>> = placed_lines(&document(&body, &notes));
+    let texts: Vec<String> = lines
+        .iter()
+        .map(|line| line.iter().map(|run| run.text.as_str()).collect())
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            "Line1",
+            "Line2",
+            "Line3",
+            "Line4",
+            "Line5",
+            "1 at the start",
+            "in 2 the middle",
+            "3 and 3",
+            "nowhere",
+            "5 in a run",
+        ]
+    );
+    for line in &lines[5..] {
+        assert!(
+            (line[0].left_pt - lines[0][0].left_pt).abs() < 0.01,
+            "a note starts where the text of the page does: {line:?}"
+        );
+    }
+}
+
+/// Word prints the blanks beside a reference (issue #2137).
+#[test]
+fn a_reference_keeps_the_spaces_beside_it() {
+    let body: String = paragraph(
+        "",
+        &(text("a ") + &reference(1) + &text(" b ") + &reference(2) + &reference(3) + &text("c")),
+    );
+    let notes: [String; 3] = std::array::from_fn(|_| run(REFERENCE, NUMBER) + &text("n"));
+    assert_eq!(
+        line_texts(&document(&body, &notes)),
+        ["a 1 b 23c", "1n", "2n", "3n"]
+    );
+}
+
+/// The links of `pdf`, each as the left edges of its rectangle and of its target, and the
+/// distances of both from the bottom of the page.
+fn links(pdf: &[u8]) -> Vec<[f64; 4]> {
+    let pdf: String = pdf.iter().map(|&byte| char::from(byte)).collect();
+    let numbers = |text: &str| -> Vec<f64> {
+        text.split(|ch: char| !(ch.is_ascii_digit() || ch == '.'))
+            .filter_map(|number| number.parse().ok())
+            .collect()
+    };
+    let up_to = |text: &str, end: char| -> String { text[..text.find(end).unwrap()].to_string() };
+    pdf.split("/Subtype/Link/Rect[")
+        .skip(1)
+        .map(|link| {
+            let place: Vec<f64> = numbers(&up_to(link, ']'));
+            let (_, target) = link.split_once("/Dest ").expect("a place of the document");
+            let object: String = format!("\n{} 0 obj", up_to(target, ' '));
+            let (_, target) = pdf.split_once(&object).expect("the target of the link");
+            let (_, target) = target.split_once("/XYZ").expect("a point");
+            let target: Vec<f64> = numbers(&up_to(target, ']'));
+            [place[0], target[0], place[3], target[1]]
+        })
+        .collect()
+}
+
+/// A click on the number at a reference shows its note, and a click on that of the note
+/// goes back, in a PDF with tags and in one without.
+#[test]
+fn the_two_marks_of_a_note_lead_to_each_other() {
+    let body: String = (1..=2)
+        .map(|id| paragraph("", &(text("Line") + &reference(id))))
+        .collect();
+    let notes: [String; 2] = std::array::from_fn(|_| run(REFERENCE, NUMBER) + &text(" n"));
+    let data: Vec<u8> = document(&body, &notes);
+    for tagged in [false, true] {
+        let options = ConvertOptions {
+            tagged,
+            ..Default::default()
+        };
+        let pdf: Vec<u8> = crate::convert_bytes(&data, crate::Format::Docx, &options)
+            .unwrap()
+            .pdf;
+        let links: Vec<[f64; 4]> = links(&pdf);
+        let [first, second, first_note, second_note] = links.as_slice() else {
+            panic!("a link at each mark, got {links:?}");
+        };
+        for (reference, note) in [(first, first_note), (second, second_note)] {
+            for ([from_x, to_x, from_y, to_y], other) in [(reference, note), (note, reference)] {
+                assert!((to_x - other[0]).abs() < 0.1, "{links:?}");
+                assert!((to_y - other[2]).abs() < 8.0, "{links:?}");
+                assert!((from_x - to_x).abs() > 5.0 && (from_y - to_y).abs() > 100.0);
+            }
+        }
+        let count = |name: &str| {
+            pdf.windows(name.len())
+                .filter(|part| *part == name.as_bytes())
+                .count()
+        };
+        let expected: usize = if tagged { 1 } else { 0 };
+        assert_eq!(count("/S/Note"), 2 * expected);
+        assert_eq!(
+            count("/S/Lbl"),
+            4 * expected,
+            "each mark is the label of its link"
+        );
+        assert_eq!(count("/Contents(Footnote 2)"), expected);
+    }
+}

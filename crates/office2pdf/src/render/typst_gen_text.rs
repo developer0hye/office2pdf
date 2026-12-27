@@ -41,6 +41,10 @@ pub(crate) use small_capitals::runs_as_drawn;
 pub(super) use small_capitals::with_powerpoint_capitals;
 use small_capitals::{SmallCapitals, all_capitals};
 
+#[path = "typst_gen_notes.rs"]
+mod notes;
+pub(super) use notes::{source_has_notes, write_note_preamble};
+
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
@@ -4928,25 +4932,26 @@ pub(super) fn generate_run_with_context(
         return write_inline_text_box(out, inline_box, 0.0, None, ctx);
     }
     if let Some(content) = run.footnote.as_deref() {
-        let (open, close) = note_markup(run);
-        out.push_str(open);
-        generate_runs_with_context(out, content, EojeolWrap::Syllable, ctx)?;
-        out.push_str(close);
-        return Ok(());
+        return write_note_reference(out, run, content, place, None, ctx);
     }
 
     generate_run_at(out, run, place);
     Ok(())
 }
 
-/// What stands before and after the content of the note that `run` holds. An invisible
-/// mark takes no place in its line, while the note is still set and counted.
-fn note_markup(run: &Run) -> (&'static str, &'static str) {
-    if run.style.color_alpha == Some(0.0) {
-        ("#{show footnote: none; [#footnote[", "]]}")
-    } else {
-        ("#footnote[", "]")
-    }
+/// Write `run`, which references the note of `content`.
+fn write_note_reference(
+    out: &mut String,
+    run: &Run,
+    content: &[Run],
+    place: RunPlace,
+    run_line_metrics: Option<RunLineMetrics<'_>>,
+    ctx: &mut super::GenCtx,
+) -> Result<(), ConvertError> {
+    let mut note = String::new();
+    generate_runs_with_context(&mut note, content, EojeolWrap::Syllable, ctx)?;
+    notes::write_reference(out, run, &note, place, run_line_metrics);
+    Ok(())
 }
 
 fn run_needs_generation_context(run: &Run) -> bool {
@@ -4986,8 +4991,8 @@ fn generate_runs_with_metrics_in_context(
                     inline_box_line.exact_ascent_pt,
                     ctx,
                 )?;
-            } else if run.footnote.is_some() {
-                generate_run_with_context(out, run, place, ctx)?;
+            } else if let Some(content) = run.footnote.as_deref() {
+                write_note_reference(out, run, content, place, run_line_metrics, ctx)?;
             } else {
                 generate_run_at_with_metrics(out, run, place, run_line_metrics);
             }
@@ -6859,15 +6864,29 @@ fn generate_run_seated_with_metrics(
         // The note's runs carry the style its `w:pStyle` and `w:rPr` resolved
         // to, so they emit through the ordinary run path rather than as a bare
         // string that would take the engine's own footnote styling (#580).
-        let (open, close) = note_markup(run);
-        out.push_str(open);
         // The note's own line box is the engine's, not the referring
         // paragraph's, so a frame here has no edges to restore.
-        generate_runs(out, content, EojeolWrap::Syllable);
-        out.push_str(close);
+        let mut note = String::new();
+        generate_runs(&mut note, content, EojeolWrap::Syllable);
+        notes::write_reference(out, run, &note, place, run_line_metrics);
         return;
     }
 
+    let start: usize = out.len();
+    write_text_run(out, run, place, seat_bottom_pt, run_line_metrics);
+    if run.text.contains(NOTE_NUMBER_CHAR) {
+        notes::write_number_in_note(out, start);
+    }
+}
+
+/// [`generate_run_seated_with_metrics`] for a run of text.
+fn write_text_run(
+    out: &mut String,
+    run: &Run,
+    place: RunPlace,
+    seat_bottom_pt: Option<f64>,
+    run_line_metrics: Option<RunLineMetrics<'_>>,
+) {
     let drawn_symbols: Option<Run> = run_with_drawable_symbols(run);
     let run: &Run = drawn_symbols.as_ref().unwrap_or(run);
 

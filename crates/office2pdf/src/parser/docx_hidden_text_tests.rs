@@ -839,7 +839,7 @@ fn the_fixture_shows_none_of_its_hidden_words() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn a_hidden_note_mark_is_not_on_the_page() {
-    let notes: &str = r#"<w:footnote w:id="2"><w:p><w:r><w:t>first</w:t></w:r></w:p></w:footnote><w:footnote w:id="3"><w:p><w:r><w:t>second</w:t></w:r></w:p></w:footnote>"#;
+    let notes: &str = r#"<w:footnote w:id="2"><w:p><w:r><w:footnoteRef/><w:t>first</w:t></w:r></w:p></w:footnote><w:footnote w:id="3"><w:p><w:r><w:footnoteRef/><w:t>second</w:t></w:r></w:p></w:footnote>"#;
     let body: String = paragraph(
         "",
         &[

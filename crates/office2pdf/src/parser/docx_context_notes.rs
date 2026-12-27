@@ -14,7 +14,9 @@ use super::super::text::{
 use super::super::{ImageMap, extract_run_text};
 use super::picture::source_rectangle;
 use crate::error::ConvertWarning;
-use crate::ir::{DrawingDescription, ImageCrop, ImageData, InlineTextBox, TextStyle};
+use crate::ir::{
+    DrawingDescription, ImageCrop, ImageData, InlineTextBox, NOTE_NUMBER_CHAR, TextStyle,
+};
 use crate::parser::docx_small_capitals;
 use crate::parser::drawing_description::read_property;
 use crate::parser::units::{emu_to_pt, half_points_to_pt, twips_to_pt};
@@ -416,6 +418,7 @@ fn parse_notes_xml(
                     }
                     b"t" => in_text = true,
                     b"br" | b"cr" => run.text.push('\n'),
+                    b"footnoteRef" | b"endnoteRef" => run.text.push(NOTE_NUMBER_CHAR),
                     _ => {}
                 }
             }
@@ -470,7 +473,7 @@ fn parse_notes_xml(
     map
 }
 
-/// Record a note without the blanks around its text.
+/// Record a note without the blanks behind its text.
 ///
 /// A note without any text is recorded too: Word prints its number at the
 /// reference and in the note area, and the notes behind it count on (issue
@@ -478,9 +481,6 @@ fn parse_notes_xml(
 fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: NoteContent) {
     if let Some(last) = content.runs.last_mut() {
         last.text = last.text.trim_end().to_string();
-    }
-    if let Some(first) = content.runs.first_mut() {
-        first.text = first.text.trim_start().to_string();
     }
     content
         .runs

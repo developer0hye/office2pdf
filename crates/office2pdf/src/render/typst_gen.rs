@@ -15,12 +15,12 @@ use crate::ir::{
     HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent,
     ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin,
     LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation, Metadata,
-    PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph,
-    ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo,
-    Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR,
-    TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel, TableCell, TableOfContents,
-    TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle,
-    VerticalTextAlign, WrapMode,
+    NOTE_NUMBER_CHAR, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning,
+    PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment,
+    PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo,
+    TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
+    TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
+    TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
@@ -899,6 +899,9 @@ fn generate_pages(
         page_numbers::write_document_end(&mut out);
     }
     let mut helpers = String::new();
+    if text::source_has_notes(&out[preamble_end..]) {
+        text::write_note_preamble(&mut helpers);
+    }
     descriptions::write_described_function(&mut helpers, &ctx);
     out.insert_str(preamble_end, &helpers);
     if ctx.sets_equations || ctx.sets_word_tabs || ctx.sets_unequal_columns {
