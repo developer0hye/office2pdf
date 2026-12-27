@@ -1,4 +1,7 @@
-use super::contexts::DocxConversionContext;
+use super::contexts::{
+    DocxConversionContext, DrawingMetadata, InlineGroupExtent, WpgPicture, WpgShapeInfo,
+};
+use super::inline_picture::seat_inline_picture;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
     FrameAnchor, HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets,
@@ -21,12 +24,79 @@ pub(super) fn inline_picture_box(image: ImageData, width: f64, height: f64) -> I
     }
 }
 
+/// The box a drawing group takes on its line, with `content` at its places in it: the extent
+/// of the group and what it paints around that. Word does not scale a group whose own size is
+/// another, and draws what stands over the edge (measured in Word for Mac 16.118, issue
+/// #3037).
+pub(super) fn inline_group_box(extent: InlineGroupExtent, content: Vec<Block>) -> InlineTextBox {
+    let InlineGroupExtent {
+        width,
+        height,
+        effect,
+    } = extent;
+    InlineTextBox {
+        content,
+        width: width + effect.left + effect.right,
+        height: height + effect.top + effect.bottom,
+        padding: effect,
+        vertical_align: TextBoxVerticalAlign::Top,
+        stroke: None,
+        fill: None,
+    }
+}
+
+/// A picture of a drawing group at its place there. A text box turns about its centre, as the
+/// picture does, and stands in the same anchor as the group's shapes, so the children keep
+/// their order.
+pub(super) fn group_picture_frame(
+    picture: &WpgPicture,
+    child: &WpgShapeInfo,
+    images: &ImageMap,
+) -> Option<FloatingTextBox> {
+    let asset = images.get(&picture.image_id)?;
+    let image = ImageData {
+        rotation_deg: None,
+        flip_h: picture.flip_h,
+        flip_v: picture.flip_v,
+        data: asset.data.clone(),
+        format: asset.format,
+        width: Some(child.width),
+        height: Some(child.height),
+        crop: picture.crop,
+        stroke: None,
+        alignment: None,
+        stroke_outline: None,
+        clip_shape: None,
+        fill_rect: None,
+        shadow: None,
+        paragraph_spacing: None,
+        paragraph_indent: None,
+    };
+    Some(FloatingTextBox {
+        content: vec![Block::Image(image)],
+        wrap_mode: child.wrap_mode,
+        width: child.width,
+        height: child.height,
+        fill: None,
+        stroke: None,
+        shape_rotation_deg: child.rotation_deg,
+        padding: Insets::default(),
+        vertical_align: TextBoxVerticalAlign::Top,
+        vertical_anchor: crate::ir::FrameAnchor::Text,
+        vertical_position_align: None,
+        horizontal_align: None,
+        horizontal_anchor: crate::ir::FrameAnchor::Text,
+        offset_x: child.offset_x,
+        offset_y: child.offset_y,
+    })
+}
+
 pub(super) fn extract_drawing_image(
     drawing: &docx_rs::Drawing,
     images: &ImageMap,
     wrap_mode: WrapMode,
     canvas_image_offset: Option<(f64, f64)>,
-    crop: Option<crate::ir::ImageCrop>,
+    metadata: &DrawingMetadata,
 ) -> Option<Block> {
     let pic = match &drawing.data {
         Some(docx_rs::DrawingData::Pic(pic)) => pic,
@@ -46,7 +116,7 @@ pub(super) fn extract_drawing_image(
         None
     };
 
-    let image_data = ImageData {
+    let mut image_data = ImageData {
         rotation_deg: (pic.rot != 0).then_some(f64::from(pic.rot)),
         flip_h: false,
         flip_v: false,
@@ -54,7 +124,7 @@ pub(super) fn extract_drawing_image(
         format: asset.format,
         width,
         height,
-        crop,
+        crop: metadata.crop,
         stroke: None,
         alignment: None,
         stroke_outline: None,
@@ -113,6 +183,9 @@ pub(super) fn extract_drawing_image(
             offset_y,
         }))
     } else {
+        if let Some(inline) = &metadata.inline {
+            seat_inline_picture(&mut image_data, inline);
+        }
         Some(Block::Image(image_data))
     }
 }

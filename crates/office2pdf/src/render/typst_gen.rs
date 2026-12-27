@@ -55,6 +55,8 @@ mod diagrams;
 mod fmt;
 #[path = "typst_gen_gradient.rs"]
 mod gradient;
+#[path = "typst_gen_line_pictures.rs"]
+mod line_pictures;
 #[path = "typst_gen_lists.rs"]
 mod lists;
 #[path = "typst_gen_shadow_outline.rs"]
@@ -7090,6 +7092,14 @@ fn generate_hf_line(
             &tab_styles,
             style.tab_stops.as_deref(),
             default_tab_width_pt,
+            segment_runs
+                .last()
+                .is_some_and(|runs| runs.iter().all(is_empty_run))
+                && segments.last().map(|last| last.len()) == segment_runs.last().map(Vec::len)
+                && matches!(
+                    style.alignment,
+                    None | Some(Alignment::Left | Alignment::Justify)
+                ),
             |out, index| generate_hf_elements(out, segments[index], picture_line, ctx),
             text::generate_run,
         );
@@ -7243,6 +7253,10 @@ fn is_hf_line_break(element: &HFInline) -> bool {
 /// A `<w:tab/>`: the parser gives each one a run of its own.
 fn is_hf_tab(element: &HFInline) -> bool {
     matches!(element, HFInline::Run(run) if run.text == "\t")
+}
+
+fn is_empty_run(run: &Run) -> bool {
+    run.text.is_empty() && run.inline_box.is_none() && run.footnote.is_none()
 }
 
 /// Write elements of one line. `picture_line` seats its pictures where the story is
@@ -8142,7 +8156,7 @@ fn generate_block_inner(
                 generate_image(out, img, ctx);
                 out.push(']');
             } else {
-                generate_image(out, img, ctx);
+                line_pictures::generate_line_picture(out, img, ctx);
             }
             if align_str.is_some() {
                 out.push(']');
@@ -8188,7 +8202,7 @@ fn generate_block_inner(
                     out.push(' ');
                 }
                 out.push_str("#box[");
-                generate_image(out, image, ctx);
+                line_pictures::generate_line_picture(out, image, ctx);
                 out.pop();
                 out.push(']');
             }

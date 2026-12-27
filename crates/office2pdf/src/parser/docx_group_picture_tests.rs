@@ -1,0 +1,358 @@
+//! A drawing group in the body draws its pictures at their places, and one on a line takes
+//! the room of its extent and its effect extent there (issue #3037). Every place was read
+//! from an export of Word 16.118 for Mac.
+use super::inline_picture_tests::{
+    LEFT_PT, Page, TEXT_DESCENT_PT, emu, is_near, paragraph, text, transform,
+};
+
+const GROUP: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup";
+const SHAPE: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
+
+type Point = (f64, f64);
+
+/// `a:xfrm` of a group of this size whose children count from `child_offset` in an extent
+/// of `child_size`.
+fn group_transform(offset: Point, size: Point, child_offset: Point, child_size: Point) -> String {
+    format!(
+        r#"<wpg:grpSpPr><a:xfrm><a:off x="{}" y="{}"/><a:ext cx="{}" cy="{}"/><a:chOff x="{}" y="{}"/><a:chExt cx="{}" cy="{}"/></a:xfrm></wpg:grpSpPr>"#,
+        emu(offset.0),
+        emu(offset.1),
+        emu(size.0),
+        emu(size.1),
+        emu(child_offset.0),
+        emu(child_offset.1),
+        emu(child_size.0),
+        emu(child_size.1),
+    )
+}
+
+fn group(transform: &str, children: &str) -> String {
+    format!(r#"<wpg:wgp xmlns:wpg="{GROUP}"><wpg:cNvGrpSpPr/>{transform}{children}</wpg:wgp>"#)
+}
+
+/// A group of `size` whose children count in points.
+fn plain_group(size: Point, children: &str) -> String {
+    group(
+        &group_transform((0.0, 0.0), size, (0.0, 0.0), size),
+        children,
+    )
+}
+
+fn inner_group(transform: &str, children: &str) -> String {
+    format!(
+        r#"<wpg:grpSp><wpg:cNvPr id="8" name="Group"/><wpg:cNvGrpSpPr/>{transform}{children}</wpg:grpSp>"#
+    )
+}
+
+fn picture_with(properties: &str, crop: &str) -> String {
+    format!(
+        r#"<pic:pic><pic:nvPicPr><pic:cNvPr id="5" name="Picture"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImage1"/>{crop}<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>{properties}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>"#
+    )
+}
+
+/// `a:xfrm` with `attributes` of a child of `size` at `offset`.
+fn placed(offset: Point, size: Point, attributes: &str) -> String {
+    transform(size, attributes).replace(
+        r#"<a:off x="0" y="0"/>"#,
+        &format!(r#"<a:off x="{}" y="{}"/>"#, emu(offset.0), emu(offset.1)),
+    )
+}
+
+fn picture(offset: Point, size: Point, attributes: &str) -> String {
+    picture_with(&placed(offset, size, attributes), "")
+}
+
+fn shape(offset: Point, size: Point, content: &str) -> String {
+    let content: String = if content.is_empty() {
+        String::new()
+    } else {
+        format!("<wps:txbx><w:txbxContent>{content}</w:txbxContent></wps:txbx>")
+    };
+    format!(
+        r#"<wps:wsp xmlns:wps="{SHAPE}"><wps:cNvPr id="6" name="Shape"/><wps:cNvSpPr/><wps:spPr>{}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="D0D0D0"/></a:solidFill></wps:spPr>{content}<wps:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/></wps:wsp>"#,
+        placed(offset, size, "")
+    )
+}
+
+fn inline(size: Point, effect: [f64; 4], group: &str) -> String {
+    let [left, top, right, bottom] = effect.map(emu);
+    format!(
+        r#"<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{}" cy="{}"/><wp:effectExtent l="{left}" t="{top}" r="{right}" b="{bottom}"/><wp:docPr id="2" name="Drawing"/><a:graphic><a:graphicData uri="{GROUP}">{group}</a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"#,
+        emu(size.0),
+        emu(size.1)
+    )
+}
+
+fn anchored(offset: Point, size: Point, wrap: &str, group: &str) -> String {
+    format!(
+        r#"<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column"><wp:posOffset>{}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>{}</wp:posOffset></wp:positionV><wp:extent cx="{}" cy="{}"/><wp:effectExtent l="0" t="0" r="0" b="0"/>{wrap}<wp:docPr id="2" name="Drawing"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="{GROUP}">{group}</a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#,
+        emu(offset.0),
+        emu(offset.1),
+        emu(size.0),
+        emu(size.1)
+    )
+}
+
+/// The corners of the pictures from the top left clockwise, from `(left, top)`.
+fn corners(page: &Page, (left, top): Point) -> Vec<[Point; 4]> {
+    page.pictures
+        .iter()
+        .map(|picture| picture.corners.map(|(x, y)| (x - left, y - top)))
+        .collect()
+}
+
+fn are_near(found: &[[Point; 4]], expected: &[[Point; 4]]) -> bool {
+    found.len() == expected.len()
+        && found
+            .iter()
+            .flatten()
+            .zip(expected.iter().flatten())
+            .all(|(found, expected)| is_near(found.0, expected.0) && is_near(found.1, expected.1))
+}
+
+fn upright((left, top): Point, (right, bottom): Point) -> [Point; 4] {
+    [(left, top), (right, top), (right, bottom), (left, bottom)]
+}
+
+struct Case {
+    name: &'static str,
+    extent: Point,
+    effect: [f64; 4],
+    group: String,
+    room: Point,
+    /// The corners of the pictures in Word, from the left end of the drawing and the
+    /// baseline.
+    pictures: Vec<[Point; 4]>,
+}
+
+#[rustfmt::skip]
+fn cases() -> Vec<Case> {
+    const TURNED: &str = r#"rot="5400000""#;
+    const SLANTED: &str = r#"rot="1800000""#;
+    let case = |name, extent, group, room, pictures| Case { name, extent, effect: [0.0; 4], group, room, pictures };
+    let origin: Point = (0.0, 0.0);
+    let small: Point = (40.0, 20.0);
+    let wide: Point = (100.0, 60.0);
+    let back = shape(origin, wide, "");
+    vec![
+        case("pictures and shapes", (160.0, 60.0), plain_group((160.0, 60.0), &format!("{}{}{}{}",
+                shape(origin, (160.0, 60.0), ""), picture((5.0, 5.0), (60.0, 30.0), ""), picture((110.0, 10.0), (40.0, 40.0), ""), shape((70.0, 20.0), (30.0, 20.0), &paragraph("", &text("in"))))),
+            (160.0, 60.0), vec![upright((5.0, -54.9), (65.0, -24.9)), upright((110.0, -49.9), (150.0, -9.9))]),
+        case("an extent narrower than the group", (80.0, 60.0), plain_group((160.0, 60.0), &picture((10.0, 10.0), (80.0, 40.0), "")),
+            (80.0, 60.0), vec![upright((10.0, -49.9), (90.0, -9.9))]),
+        case("an extent larger than the group", (100.0, 100.0), plain_group((50.0, 25.0), &picture((10.0, 10.0), (20.0, 10.0), "")),
+            (100.0, 100.0), vec![upright((10.0, -89.8), (30.0, -79.8))]),
+        case("child coordinates of its own", (120.0, 60.0), group(&group_transform(origin, (120.0, 60.0), (100.0, 100.0), (60.0, 20.0)), &picture((110.0, 105.0), (40.0, 10.0), "")),
+            (120.0, 60.0), vec![upright((20.0, -45.0), (100.0, -15.0))]),
+        case("a nested group", (160.0, 60.0), plain_group((160.0, 60.0), &format!("{}{}", shape(origin, (160.0, 60.0), ""),
+                inner_group(&group_transform((80.0, 10.0), (60.0, 40.0), (5.0, 5.0), (30.0, 40.0)), &format!("{}{}", shape((5.0, 5.0), (30.0, 40.0), ""), picture((10.0, 15.0), (20.0, 20.0), ""))))),
+            (160.0, 60.0), vec![upright((90.0, -39.9), (130.0, -19.9))]),
+        Case { effect: [5.0, 10.0, 15.0, 20.0], ..case("an effect extent", (80.0, 40.0), plain_group((80.0, 40.0), &picture((10.0, 10.0), small, "")),
+            (100.0, 70.0), vec![upright((15.0, -49.8), (55.0, -29.8))]) },
+        case("a quarter turn", wide, plain_group(wide, &format!("{back}{}", picture((20.0, 20.0), small, TURNED))),
+            wide, vec![[(50.0, -49.9), (50.0, -9.9), (30.0, -9.9), (30.0, -49.9)]]),
+        case("a mirrored picture turned by 30 degrees", wide, plain_group(wide, &format!("{back}{}", picture((20.0, 20.0), small, &format!(r#"{SLANTED} flipH="1""#)))),
+            wide, vec![[(62.3, -28.5), (27.7, -48.5), (17.7, -31.2), (52.3, -11.2)]]),
+        case("a cropped picture", wide, plain_group(wide, &format!("{back}{}", picture_with(&placed((20.0, 20.0), small, ""), r#"<a:srcRect l="50000"/>"#))),
+            wide, vec![upright((20.0, -39.9), (60.0, -19.9))]),
+        case("a quarter turn in a stretched group", (120.0, 40.0), group(&group_transform(origin, (120.0, 40.0), origin, (60.0, 40.0)), &picture((10.0, 10.0), small, TURNED)),
+            (120.0, 40.0), vec![[(80.0, -39.8), (80.0, 0.2), (40.0, 0.2), (40.0, -39.8)]]),
+        case("a turn by 30 degrees in a stretched group", (120.0, 40.0), group(&group_transform(origin, (120.0, 40.0), origin, (60.0, 40.0)), &picture((10.0, 10.0), small, SLANTED)),
+            (120.0, 40.0), vec![[(30.4, -48.5), (99.6, -8.5), (89.6, 8.8), (20.4, -31.2)]]),
+        case("a picture without a transform", (120.0, 60.0), plain_group((120.0, 60.0), &format!("{}{}", shape(origin, (120.0, 60.0), ""), picture_with("", ""))),
+            (120.0, 60.0), Vec::new()),
+        case("pictures over the edges", (80.0, 40.0), plain_group((80.0, 40.0), &format!("{}{}", picture((60.0, -10.0), small, ""), picture((-20.0, 30.0), small, ""))),
+            (80.0, 40.0), vec![upright((60.0, -49.8), (100.0, -29.8)), upright((-20.0, -9.8), (20.0, 10.2))]),
+    ]
+}
+
+#[test]
+fn a_group_on_a_line_of_text_takes_its_extent_and_draws_its_pictures() {
+    let mut differences: Vec<String> = Vec::new();
+    for case in cases() {
+        let drawing: String = inline(case.extent, case.effect, &case.group);
+        let page = Page::of(&format!(
+            "{}{}",
+            paragraph("", &text("Above")),
+            paragraph("", &format!("{drawing}{}", text("Beside"))),
+        ));
+        let (_, above) = page.text("Above");
+        let (left, baseline) = page.text("Beside");
+        let room: Point = (left - LEFT_PT, baseline - above - TEXT_DESCENT_PT);
+        if !is_near(room.0, case.room.0) || !is_near(room.1, case.room.1) {
+            differences.push(format!(
+                "{}: room {room:.1?}, in Word {:?}",
+                case.name, case.room
+            ));
+        }
+        let found = corners(&page, (LEFT_PT, baseline));
+        if !are_near(&found, &case.pictures) {
+            differences.push(format!(
+                "{}: {found:.1?}, in Word {:?}",
+                case.name, case.pictures
+            ));
+        }
+        // Word draws what stands over the edge of the group.
+        if page.pictures.iter().any(|picture| picture.clip.is_some()) {
+            differences.push(format!("{}: cut off", case.name));
+        }
+    }
+    assert!(differences.is_empty(), "{differences:#?}");
+}
+
+#[test]
+fn groups_alone_on_a_line_stand_side_by_side() {
+    let first: String = inline(
+        (60.0, 30.0),
+        [0.0; 4],
+        &plain_group((60.0, 30.0), &picture((0.0, 0.0), (60.0, 30.0), "")),
+    );
+    let second: String = inline(
+        (40.0, 50.0),
+        [0.0; 4],
+        &plain_group((40.0, 50.0), &picture((0.0, 0.0), (40.0, 50.0), "")),
+    );
+    // A picture beside a group stands on the line of the group.
+    let alone: String = first.replace(
+        GROUP,
+        "http://schemas.openxmlformats.org/drawingml/2006/picture",
+    );
+    let graphic_start: usize = alone.find("<wpg:wgp").unwrap();
+    let graphic_end: usize = alone.find("</a:graphicData>").unwrap();
+    let alone: String = format!(
+        "{}{}{}",
+        &alone[..graphic_start],
+        picture((0.0, 0.0), (60.0, 30.0), ""),
+        &alone[graphic_end..]
+    );
+    for left_drawing in [&first, &alone] {
+        for (jc, start) in [("left", 0.0), ("center", (451.3 - 100.0) / 2.0)] {
+            let page = Page::of(&format!(
+                r#"{}<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="{jc}"/></w:pPr>{left_drawing}{second}</w:p>{}"#,
+                paragraph("", &text("Above")),
+                paragraph("", &text("Below")),
+            ));
+            let bottom: f64 = page.text("Above").1 + TEXT_DESCENT_PT + 50.0;
+            let below: f64 = page.text("Below").1;
+            assert!(is_near(below - bottom, 9.3), "{jc}: {}", below - bottom);
+            let found = corners(&page, (LEFT_PT + start, bottom));
+            let expected = [
+                upright((0.0, -30.0), (60.0, 0.0)),
+                upright((60.0, -50.0), (100.0, 0.0)),
+            ];
+            assert!(are_near(&found, &expected), "{jc}: {found:.1?}");
+        }
+    }
+}
+
+/// Word keeps an exact line at its height and draws the whole group over the line above it.
+/// It adds what a multiple gives the text of a line below the group.
+#[test]
+fn a_group_is_not_cut_off_by_an_exact_line() {
+    let size: Point = (100.0, 60.0);
+    let drawing: String = inline(
+        size,
+        [0.0; 4],
+        &plain_group(size, &picture((5.0, 5.0), (60.0, 30.0), "")),
+    );
+    for (spacing, line_above, next_line) in [
+        (r#"w:line="400" w:lineRule="exact""#, 16.0, 13.2),
+        (r#"w:line="480" w:lineRule="auto""#, 60.0, 23.1),
+    ] {
+        let beside: String = text("Beside");
+        for text_beside in [beside.as_str(), ""] {
+            let page = Page::of(&format!(
+                "{}{}{}",
+                paragraph("", &text("Above")),
+                paragraph(spacing, &format!("{drawing}{text_beside}")),
+                paragraph("", &text("Below")),
+            ));
+            let line_top: f64 = page.text("Above").1 + TEXT_DESCENT_PT;
+            let baseline: f64 = line_top + line_above;
+            let case: String = format!("{spacing} with {text_beside:?}");
+            // Without text on it, a line at a multiple ends below the drawing.
+            let next: f64 = if text_beside.is_empty() && line_above == 60.0 {
+                next_line - TEXT_DESCENT_PT
+            } else {
+                next_line
+            };
+            let below: f64 = page.text("Below").1 - baseline;
+            assert!(is_near(below, next), "{case}: {below}, in Word {next}");
+            let found = corners(&page, (LEFT_PT, baseline));
+            assert!(
+                are_near(&found, &[upright((5.0, -55.0), (65.0, -25.0))]),
+                "{case}: {found:.1?}"
+            );
+            assert_eq!(page.pictures[0].clip, None, "{case}");
+        }
+    }
+}
+
+#[test]
+fn an_anchored_group_draws_its_pictures_from_the_anchor() {
+    let size: Point = (160.0, 60.0);
+    let children: String = format!(
+        "{}{}{}",
+        shape((0.0, 0.0), size, ""),
+        picture((5.0, 5.0), (60.0, 30.0), ""),
+        picture((110.0, 10.0), (40.0, 40.0), r#"rot="1800000""#),
+    );
+    for wrap in ["<wp:wrapNone/>", r#"<wp:wrapSquare wrapText="bothSides"/>"#] {
+        let page = Page::of(&format!(
+            "{}{}",
+            paragraph("", &text("Above")),
+            paragraph(
+                "",
+                &format!(
+                    "{}{}",
+                    anchored((50.0, 10.0), size, wrap, &plain_group(size, &children)),
+                    text("Anchor")
+                )
+            ),
+        ));
+        let line_top: f64 = page.text("Above").1 + TEXT_DESCENT_PT;
+        assert!(
+            is_near(page.text("Anchor").1, line_top + 9.3),
+            "an anchored group takes no room on the line"
+        );
+        let found = corners(&page, (LEFT_PT + 50.0, line_top + 10.0));
+        let expected = [
+            upright((5.0, 5.0), (65.0, 35.0)),
+            [(122.7, 2.7), (157.3, 22.7), (137.3, 57.3), (102.7, 37.3)],
+        ];
+        assert!(are_near(&found, &expected), "{wrap}: {found:.1?}");
+    }
+}
+
+#[test]
+fn a_group_in_a_cell_takes_its_room() {
+    let size: Point = (100.0, 60.0);
+    let drawing: String = inline(
+        size,
+        [0.0; 4],
+        &plain_group(size, &picture((5.0, 5.0), (60.0, 30.0), "")),
+    );
+    let page = Page::of(&format!(
+        r#"{}<w:tbl><w:tblPr><w:tblW w:w="6000" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="3000"/><w:gridCol w:w="3000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/></w:tcPr>{}</w:tc><w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/></w:tcPr>{}</w:tc></w:tr></w:tbl>{}"#,
+        paragraph("", &text("Above")),
+        paragraph("", &drawing),
+        paragraph("", &format!("{}{drawing}", text("Beside"))),
+        paragraph("", &text("Below")),
+    ));
+    let (_, above) = page.text("Above");
+    let (beside, baseline) = page.text("Beside");
+    assert!(
+        is_near(baseline, above + TEXT_DESCENT_PT + 60.0),
+        "{baseline}"
+    );
+    let found = corners(&page, (LEFT_PT, baseline));
+    let [alone, with_text] = found.as_slice() else {
+        panic!("{found:.1?}");
+    };
+    // The text of a cell stands 5.4pt from its edge unless the table states a margin.
+    let left: f64 = alone[0].0 - 5.0;
+    assert!(is_near(alone[0].1, -55.0), "{alone:.1?}");
+    assert!((0.0..=5.9).contains(&left), "{left}");
+    assert!(is_near(with_text[0].1, -55.0), "{with_text:.1?}");
+    assert!(with_text[0].0 + LEFT_PT > beside + 5.0, "{with_text:.1?}");
+}

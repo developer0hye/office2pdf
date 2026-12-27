@@ -38,13 +38,15 @@ use self::contexts::{
     scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
 };
 use self::font_table::{FontTable, parse_font_table};
+use self::inline_picture::turned_extents_stay_upright;
 use self::lists::{
     ListNumber, NumInfo, NumberingContext, NumberingMap, StyleSuppliedIndents, TaggedElement,
     build_numbering_map, group_into_lists, label_paragraph,
 };
 use self::media::{
     DrawingTextBoxPlacement, extract_drawing_image, extract_drawing_text_box_blocks,
-    extract_shape_image, extract_vml_shape_text_box, inline_picture_box,
+    extract_shape_image, extract_vml_shape_text_box, group_picture_frame, inline_group_box,
+    inline_picture_box,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -86,6 +88,8 @@ mod contexts;
 mod font_table;
 #[path = "docx_image_assets.rs"]
 mod image_assets;
+#[path = "docx_inline_picture.rs"]
+mod inline_picture;
 #[path = "docx_lists.rs"]
 mod lists;
 #[path = "docx_media.rs"]
@@ -334,7 +338,10 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 TableStyleContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref());
             let vml_text_boxes = VmlTextBoxContext::from_xml(doc_xml.as_deref());
             let mut chart_ctx = build_chart_context_from_xml(doc_xml.as_deref(), &mut archive);
-            let picture_crops = PictureCropContext::from_xml(doc_xml.as_deref());
+            let picture_crops = PictureCropContext::from_xml(doc_xml.as_deref())
+                .with_upright_turned_extents(turned_extents_stay_upright(
+                    declared_compatibility_mode(data),
+                ));
             let anchored_charts = chart_ctx.take_anchored(&picture_crops);
             let column_layouts = doc_xml
                 .as_deref()
@@ -1140,6 +1147,10 @@ fn setting_attribute(
 fn declared_compatibility_mode(data: &[u8]) -> Option<u32> {
     let mut archive = crate::parser::open_zip(data).ok()?;
     let settings_xml: String = read_zip_text(&mut archive, "word/settings.xml")?;
+    compatibility_mode_of_settings(&settings_xml)
+}
+
+fn compatibility_mode_of_settings(settings_xml: &str) -> Option<u32> {
     settings_xml
         .split("<w:compatSetting")
         .skip(1)
@@ -1621,9 +1632,14 @@ fn split_content_at_inline_pictures(part: RunLayoutPart) -> Vec<RunLayoutPart> {
 
 /// For each stretch of the paragraph between page and column breaks, whether
 /// it holds text an inline picture would share a line with: any character,
-/// including a space, or a tab or line break.
-fn line_text_by_layout_fragment(para: &docx_rs::Paragraph) -> Vec<bool> {
+/// including a space, or a tab or line break. A drawing group on the line
+/// counts as text, as its pictures stand on the line as well.
+fn line_text_by_layout_fragment(
+    para: &docx_rs::Paragraph,
+    drawing_shapes: &DrawingShapeContext,
+) -> Vec<bool> {
     let mut fragments: Vec<bool> = vec![false];
+    let mut drawings: usize = 0;
     for (run, _) in linked_runs(&para.children, &HyperlinkMap::new()) {
         for child in &run.children {
             let is_line_text: bool = match child {
@@ -1634,6 +1650,10 @@ fn line_text_by_layout_fragment(para: &docx_rs::Paragraph) -> Vec<bool> {
                     false
                 }
                 docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => true,
+                docx_rs::RunChild::Drawing(_) => {
+                    drawings += 1;
+                    drawing_shapes.is_inline_group(drawings - 1)
+                }
                 _ => false,
             };
             if is_line_text {
@@ -1718,7 +1738,6 @@ fn extract_run_children_media(
             let canvas_image_offset: Option<(f64, f64)> =
                 ctx.drawing_shapes.consume_canvas_image_offset();
             let metadata = ctx.picture_crops.next_drawing(false);
-            let crop = metadata.crop;
             let wrap_mode: WrapMode = ctx.wraps.consume_next();
             let group_size_pt: Option<(f64, f64)> = wpg_drawing.as_ref().map(|group| group.size_pt);
             let emitted: [usize; 4] = [
@@ -1750,15 +1769,21 @@ fn extract_run_children_media(
             } else if let Some(wpg_drawing) = wpg_drawing {
                 // docx-rs represents only one child from a WPG group. Use the
                 // complete raw-XML group instead to avoid dropping its siblings.
-                text_box_blocks.extend(convert_wpg_drawing_blocks(
-                    wpg_drawing,
-                    images,
-                    hyperlinks,
-                    style_map,
-                    ctx,
-                ));
+                let inline_extent = wpg_drawing.inline_extent;
+                let group: Vec<Block> =
+                    convert_wpg_drawing_blocks(wpg_drawing, images, hyperlinks, style_map, ctx);
+                match inline_extent {
+                    Some(extent) => inline_text_boxes.push(inline_group_box(extent, group)),
+                    None => text_box_blocks.extend(group),
+                }
             } else {
-                match extract_drawing_image(drawing, images, wrap_mode, canvas_image_offset, crop) {
+                match extract_drawing_image(
+                    drawing,
+                    images,
+                    wrap_mode,
+                    canvas_image_offset,
+                    &metadata,
+                ) {
                     Some(Block::Image(image)) if pictures_ride_runs => {
                         match (image.width, image.height) {
                             (Some(width), Some(height)) => {
@@ -1834,6 +1859,10 @@ fn convert_wpg_drawing_blocks(
 ) -> Vec<Block> {
     let mut result: Vec<Block> = Vec::new();
     for child in drawing.children {
+        if let Some(picture) = &child.picture {
+            result.extend(group_picture_frame(picture, &child, images).map(Block::FloatingTextBox));
+            continue;
+        }
         let shape_fill: Option<Color> = child.shape.as_ref().and_then(|shape| shape.shape.fill);
         if let Some(shape) = child.shape {
             result.push(Block::FloatingShape(shape));
@@ -2293,7 +2322,8 @@ fn convert_paragraph_blocks(
     // #2227). Pictures with no text beside them keep the picture-block path,
     // which carries the paragraph's alignment, spacing and indents (issues
     // #499, #2201).
-    let mut line_text_fragments: Vec<bool> = line_text_by_layout_fragment(para);
+    let mut line_text_fragments: Vec<bool> =
+        line_text_by_layout_fragment(para, &ctx.drawing_shapes);
     line_text_fragments[0] |= !runs.is_empty();
     let mut layout_fragment: usize = 0;
     let mut inline_images: Vec<Block> = Vec::new();
@@ -2340,13 +2370,7 @@ fn convert_paragraph_blocks(
                 break_part @ (RunLayoutPart::PageBreak | RunLayoutPart::ColumnBreak) => {
                     // Flush queued inline media even when no text run
                     // precedes the break; images are run children too.
-                    push_inline_images(
-                        out,
-                        &mut inline_images,
-                        para,
-                        resolved_style,
-                        flow.contextual_spacing,
-                    );
+                    push_inline_images(out, &mut inline_images, para, resolved_style, flow);
                     if !runs.is_empty() {
                         clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
                         push_paragraph_from_runs(
@@ -2448,13 +2472,7 @@ fn convert_paragraph_blocks(
                         });
                         if !runs.is_empty() {
                             clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
-                            push_inline_images(
-                                out,
-                                &mut inline_images,
-                                para,
-                                resolved_style,
-                                flow.contextual_spacing,
-                            );
+                            push_inline_images(out, &mut inline_images, para, resolved_style, flow);
                             push_paragraph_from_runs(
                                 out,
                                 para,
@@ -2467,13 +2485,7 @@ fn convert_paragraph_blocks(
                             emitted_paragraph = true;
                             emitted_content_paragraph = true;
                         } else if !inline_images.is_empty() {
-                            push_inline_images(
-                                out,
-                                &mut inline_images,
-                                para,
-                                resolved_style,
-                                flow.contextual_spacing,
-                            );
+                            push_inline_images(out, &mut inline_images, para, resolved_style, flow);
                         }
                         out.extend(media.text_box_blocks);
                     }
@@ -2499,13 +2511,9 @@ fn convert_paragraph_blocks(
                     // whatever text its own `w:r` carried, so it joins the runs
                     // rather than becoming a flow block (issue #1690).
                     for inline_box in media.inline_text_boxes {
-                        let is_cached_drawing: bool = inline_box
-                            .content
-                            .iter()
-                            .any(|block| matches!(block, Block::DrawingGroup(_)));
-                        // The cached drawing paints no host-run glyphs, but
-                        // its resolved font still sizes automatic spacing.
-                        let style: TextStyle = if is_cached_drawing {
+                        // A drawing paints no host-run glyphs, but the
+                        // resolved font still sizes automatic spacing.
+                        let style: TextStyle = if inline_box.is_drawing() {
                             resolve_run_style(
                                 &run_segment.run_property,
                                 resolved_style,
@@ -2543,13 +2551,7 @@ fn convert_paragraph_blocks(
         }
     }
 
-    push_inline_images(
-        out,
-        &mut inline_images,
-        para,
-        resolved_style,
-        flow.contextual_spacing,
-    );
+    push_inline_images(out, &mut inline_images, para, resolved_style, flow);
 
     if emitted_layout_break
         && runs.is_empty()
@@ -3301,7 +3303,7 @@ fn push_inline_images(
     inline_images: &mut Vec<Block>,
     para: &docx_rs::Paragraph,
     resolved_style: Option<&ResolvedStyle>,
-    contextual_spacing: ParagraphContextualSpacing<'_>,
+    flow: ParagraphFlow<'_>,
 ) {
     if inline_images.is_empty() {
         return;
@@ -3312,8 +3314,7 @@ fn push_inline_images(
         None,
         resolved_style,
     );
-    let spacing: Option<ImageParagraphSpacing> =
-        paragraph_image_spacing(&style, contextual_spacing);
+    let spacing: Option<ImageParagraphSpacing> = paragraph_image_spacing(&style, flow);
     let indent: Option<ImageParagraphIndent> = paragraph_image_indent(&style);
     let mut grouped: Vec<ImageData> = Vec::new();
 
@@ -3361,16 +3362,22 @@ fn paragraph_alignment(para: &docx_rs::Paragraph) -> Option<Alignment> {
 /// The `w:spacing` a picture paragraph contributes to the flow.
 ///
 /// Read from the same style merge a text paragraph uses, so spacing
-/// inherited from `styles.xml` counts as well as direct formatting.
+/// inherited from `styles.xml` counts as well as direct formatting, and a gap
+/// that nothing states falls back to the same one (issue #2109).
 fn paragraph_image_spacing(
     style: &ParagraphStyle,
-    contextual_spacing: ParagraphContextualSpacing<'_>,
+    flow: ParagraphFlow<'_>,
 ) -> Option<ImageParagraphSpacing> {
+    let unstated_after: f64 =
+        word_compatible_paragraph_space_after_pt(flow.paragraph_property_defaults_are_declared);
     let mut spacing = ImageParagraphSpacing {
         before: style.space_before,
-        after: style.space_after,
+        after: style
+            .space_after
+            .or_else(|| (unstated_after > 0.0).then_some(unstated_after)),
     };
-    contextual_spacing.apply(&mut spacing.before, &mut spacing.after);
+    flow.contextual_spacing
+        .apply(&mut spacing.before, &mut spacing.after);
     (spacing != ImageParagraphSpacing::default()).then_some(spacing)
 }
 

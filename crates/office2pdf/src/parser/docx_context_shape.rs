@@ -8,8 +8,8 @@
 //! lost entirely (issue #176).
 //!
 //! This module scans the raw `word/document.xml` in document order for those
-//! geometry-only shapes, WordprocessingGroup (`wpg`) shape children, and
-//! canvas picture offsets. Cursors keep that metadata aligned with the main
+//! geometry-only shapes, WordprocessingGroup (`wpg`) shape and picture children,
+//! and canvas picture offsets. Cursors keep that metadata aligned with the main
 //! docx-rs drawing walk.
 
 use crate::parser::xml_util::OOXML_XML_VERSION;
@@ -21,7 +21,8 @@ use quick_xml::events::{BytesStart, Event};
 
 use crate::ir::{
     ArrowHead, BorderLineStyle, BorderSide, Color, FloatingShape, FrameAnchor, GradientFill,
-    Insets, LineCap, LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign, WrapMode,
+    ImageCrop, Insets, LineCap, LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign,
+    WrapMode,
 };
 use crate::parser::drawingml::{
     ParsedColor, SchemeColors, is_color_element, line_cap, mirror_outline, mirrored_angle,
@@ -32,12 +33,15 @@ use crate::parser::pptx::geometry_guides::ShapeExtent;
 use crate::parser::pptx::{self, ThemeLineStyle, drawingml_line_join};
 use crate::parser::units::emu_to_pt;
 
+use super::super::inline_picture::lies_on_its_side;
 use super::super::parse_docx_shape_gradient;
 use super::paragraph_cursor::hides_its_drawings;
+use super::picture::source_rectangle;
 
 #[derive(Debug, Clone)]
 pub(in super::super) struct WpgShapeInfo {
     pub(in super::super) shape: Option<FloatingShape>,
+    pub(in super::super) picture: Option<WpgPicture>,
     pub(in super::super) content: Vec<docx_rs::DocumentChild>,
     pub(in super::super) width: f64,
     pub(in super::super) height: f64,
@@ -50,11 +54,31 @@ pub(in super::super) struct WpgShapeInfo {
     pub(in super::super) wrap_mode: WrapMode,
 }
 
+/// The `pic:pic` of a group.
+#[derive(Debug, Clone, Default)]
+pub(in super::super) struct WpgPicture {
+    /// The relationship of its `a:blip`.
+    pub(in super::super) image_id: String,
+    pub(in super::super) crop: Option<ImageCrop>,
+    pub(in super::super) flip_h: bool,
+    pub(in super::super) flip_v: bool,
+}
+
+/// The size that a `wp:inline` states for its group, in points.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub(in super::super) struct InlineGroupExtent {
+    pub(in super::super) width: f64,
+    pub(in super::super) height: f64,
+    pub(in super::super) effect: Insets,
+}
+
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct WpgDrawingInfo {
     /// The width and the height of the group on the page, from `wp:extent`.
     pub(in super::super) size_pt: (f64, f64),
     pub(in super::super) children: Vec<WpgShapeInfo>,
+    /// `None` for a group in a `wp:anchor`.
+    pub(in super::super) inline_extent: Option<InlineGroupExtent>,
 }
 
 /// Default stroke width (pt) when a shape's `<a:ln w="0">` requests the
@@ -150,6 +174,15 @@ impl DrawingShapeContext {
         let index: usize = self.wpg_cursor.get();
         self.wpg_cursor.set(index + 1);
         self.wpg_drawings.get(index).cloned().flatten()
+    }
+
+    /// Whether the drawing `ahead` places after the next one is a group in a
+    /// `wp:inline`.
+    pub(in super::super) fn is_inline_group(&self, ahead: usize) -> bool {
+        self.wpg_drawings
+            .get(self.wpg_cursor.get() + ahead)
+            .and_then(Option::as_ref)
+            .is_some_and(|drawing| drawing.inline_extent.is_some())
     }
 
     /// Return the selected picture's offset inside a WordprocessingCanvas.
@@ -1000,6 +1033,7 @@ impl GroupTransformBuilder {
 #[derive(Default)]
 struct WpgChildBuilder {
     shape: ShapeBuilder,
+    picture: Option<WpgPicture>,
     parent_transform: AffineTransform,
     offset_x: f64,
     offset_y: f64,
@@ -1030,6 +1064,7 @@ struct WpgDrawingBuilder {
     group_transform_depth: usize,
     child: Option<WpgChildBuilder>,
     children: Vec<WpgShapeInfo>,
+    inline_extent: Option<InlineGroupExtent>,
 }
 
 impl WpgDrawingBuilder {
@@ -1049,13 +1084,69 @@ impl WpgDrawingBuilder {
             group_transform_depth: 0,
             child: None,
             children: Vec::new(),
+            inline_extent: None,
         }
+    }
+
+    fn start_child(&mut self, child: WpgChildBuilder, theme_line_styles: &[ThemeLineStyle]) {
+        self.finish_child(theme_line_styles);
+        self.child = Some(WpgChildBuilder {
+            parent_transform: self.group_transforms.last().copied().unwrap_or_default(),
+            ..child
+        });
+    }
+
+    /// Keep a picture at its place in the group. Word maps the picture's centre as every
+    /// other point, but stretches a picture that lies on its side along its own turned
+    /// sides (measured in Word for Mac 16.118, issue #3037). It draws no picture that has
+    /// no size of its own.
+    ///
+    /// TODO(turned and mirrored groups): `a:xfrm/@rot`, `@flipH` and `@flipV` of the group
+    /// itself reach neither its pictures nor its shapes.
+    fn finish_picture(&mut self, child: WpgChildBuilder, picture: WpgPicture) {
+        if child.extent_x <= 0.0 || child.extent_y <= 0.0 {
+            return;
+        }
+        let rotation_deg: Option<f64> = child.shape.rotation_deg;
+        let transform: AffineTransform = child.parent_transform;
+        let (mut scale_x, mut scale_y) = (transform.scale_x.abs(), transform.scale_y.abs());
+        if rotation_deg.is_some_and(lies_on_its_side) {
+            std::mem::swap(&mut scale_x, &mut scale_y);
+        }
+        let width: f64 = child.extent_x * scale_x / EMU_PER_POINT;
+        let height: f64 = child.extent_y * scale_y / EMU_PER_POINT;
+        let (centre_x, centre_y) = transform.point(
+            child.offset_x + child.extent_x / 2.0,
+            child.offset_y + child.extent_y / 2.0,
+        );
+        self.children.push(WpgShapeInfo {
+            shape: None,
+            picture: Some(WpgPicture {
+                flip_h: child.shape.flip_h,
+                flip_v: child.shape.flip_v,
+                ..picture
+            }),
+            content: Vec::new(),
+            width,
+            height,
+            rotation_deg,
+            padding: Insets::default(),
+            vertical_align: TextBoxVerticalAlign::Top,
+            text_color: None,
+            offset_x: self.anchor_offset_x + centre_x / EMU_PER_POINT - width / 2.0,
+            offset_y: self.anchor_offset_y + centre_y / EMU_PER_POINT - height / 2.0,
+            wrap_mode: WrapMode::None,
+        });
     }
 
     fn finish_child(&mut self, theme_line_styles: &[ThemeLineStyle]) {
         let Some(mut child) = self.child.take() else {
             return;
         };
+        if let Some(picture) = child.picture.take() {
+            self.finish_picture(child, picture);
+            return;
+        }
         let rotation_deg: Option<f64> = child.shape.rotation_deg;
         let (local_x, local_y) = child.parent_transform.point(child.offset_x, child.offset_y);
         let width_emu: f64 = child.extent_x * child.parent_transform.scale_x.abs();
@@ -1079,6 +1170,7 @@ impl WpgDrawingBuilder {
         if shape.is_some() || !child.content.is_empty() {
             self.children.push(WpgShapeInfo {
                 shape,
+                picture: None,
                 content: child.content,
                 width,
                 height,
@@ -1227,6 +1319,7 @@ fn scan_wpg_drawings_with_theme(
                         records[drawing.record_index] = Some(WpgDrawingInfo {
                             size_pt: drawing.size_pt,
                             children: drawing.children,
+                            inline_extent: drawing.inline_extent,
                         });
                     }
                 }
@@ -1333,6 +1426,7 @@ fn handle_wpg_start(
     theme_line_styles: &[ThemeLineStyle],
 ) {
     match element.local_name().as_ref() {
+        b"inline" => drawing.inline_extent = Some(InlineGroupExtent::default()),
         b"positionH" => drawing.position_axis = PositionAxis::Horizontal,
         b"positionV" => drawing.position_axis = PositionAxis::Vertical,
         b"posOffset" => drawing.in_position_offset = true,
@@ -1353,13 +1447,16 @@ fn handle_wpg_start(
             drawing.group_transform_builder = Some(GroupTransformBuilder::default());
         }
         b"wsp" if drawing.is_wpg => {
-            drawing.finish_child(theme_line_styles);
-            let mut child = WpgChildBuilder {
-                parent_transform: drawing.group_transforms.last().copied().unwrap_or_default(),
+            let mut child = WpgChildBuilder::default();
+            child.shape.has_wsp = true;
+            drawing.start_child(child, theme_line_styles);
+        }
+        b"pic" if drawing.is_wpg => {
+            let child = WpgChildBuilder {
+                picture: Some(WpgPicture::default()),
                 ..WpgChildBuilder::default()
             };
-            child.shape.has_wsp = true;
-            drawing.child = Some(child);
+            drawing.start_child(child, theme_line_styles);
         }
         b"spPr" if drawing.child.is_some() => {
             if let Some(child) = drawing.child.as_mut() {
@@ -1465,7 +1562,21 @@ fn handle_wpg_geometry_element(drawing: &mut WpgDrawingBuilder, element: &BytesS
             emu_attr_to_pt(element, b"cx").unwrap_or_default(),
             emu_attr_to_pt(element, b"cy").unwrap_or_default(),
         );
-        return;
+    }
+    if let Some(inline) = drawing.inline_extent.as_mut() {
+        let length = |name: &[u8]| numeric_attr(element, name).unwrap_or_default() / EMU_PER_POINT;
+        match local_name {
+            b"extent" => (inline.width, inline.height) = (length(b"cx"), length(b"cy")),
+            b"effectExtent" => {
+                inline.effect = Insets {
+                    left: length(b"l").max(0.0),
+                    top: length(b"t").max(0.0),
+                    right: length(b"r").max(0.0),
+                    bottom: length(b"b").max(0.0),
+                };
+            }
+            _ => {}
+        }
     }
     if drawing.group_transform_depth > 0 {
         if let Some(group) = drawing.group_transform_builder.as_mut() {
@@ -1495,6 +1606,16 @@ fn handle_wpg_geometry_element(drawing: &mut WpgDrawingBuilder, element: &BytesS
     let Some(child) = drawing.child.as_mut() else {
         return;
     };
+    if child.shape_properties_depth == 0
+        && let Some(picture) = child.picture.as_mut()
+    {
+        match local_name {
+            b"blip" => picture.image_id = attribute_value(element, b"embed").unwrap_or_default(),
+            b"srcRect" => picture.crop = source_rectangle(element),
+            _ => {}
+        }
+        return;
+    }
     if child.shape_transform_depth > 0 {
         match local_name {
             b"off" => {
@@ -1586,7 +1707,7 @@ fn handle_wpg_end(
                 child.font_reference_depth -= 1;
             }
         }
-        b"wsp" => drawing.finish_child(theme_line_styles),
+        b"wsp" | b"pic" => drawing.finish_child(theme_line_styles),
         b"grpSpPr" if drawing.group_properties_depth > 0 => {
             drawing.group_properties_depth -= 1;
         }

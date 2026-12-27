@@ -52,7 +52,9 @@ pub(super) use bidi::{BidiContext, BidiStyles, scan_story_bidi_paragraphs};
 pub(super) use chart::{AnchoredCharts, ChartContext, build_chart_context_from_xml};
 pub(super) use columns::{extract_column_layout_from_section_property, scan_column_layouts};
 pub(super) use contextual_spacing::{ContextualSpacingContext, ParagraphContextualSpacing};
-pub(super) use docx_context_shape::{DrawingShapeContext, WpgDrawingInfo};
+pub(super) use docx_context_shape::{
+    DrawingShapeContext, InlineGroupExtent, WpgDrawingInfo, WpgPicture, WpgShapeInfo,
+};
 pub(super) use drawing::{DrawingTextBoxContext, DrawingTextBoxInfo};
 pub(super) use fields::{
     FieldContent, FieldContext, PageFieldScan, seq_identifier, toc_caption_identifier,

@@ -4,6 +4,7 @@ use quick_xml::NsReader;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::ResolveResult;
 
+use super::super::inline_picture::{InlinePicture, PictureTransform};
 use crate::ir::{FrameAlign, FrameAnchor, ImageCrop, Insets, WrapMode};
 use crate::parser::xml_util::OOXML_XML_VERSION;
 
@@ -36,6 +37,10 @@ pub(in super::super) struct DrawingMetadata {
     size_pt: Option<(f64, f64)>,
     /// The number of the drawing, if a chart is all that its anchor holds.
     pub(in super::super) chart: Option<usize>,
+    /// What a `wp:inline` drawing states of its one picture; `None` for a
+    /// `wp:anchor` and for a drawing group or canvas. docx-rs keeps the size
+    /// of the transform, not the extent, and rounds the rotation to degrees.
+    pub(in super::super) inline: Option<InlinePicture>,
 }
 
 /// A `wp:anchor`'s position and text wrap, as its own children state them.
@@ -128,6 +133,16 @@ impl PictureCropContext {
         })
     }
 
+    /// See [`InlinePicture::turned_extent_stays_upright`].
+    pub(in super::super) fn with_upright_turned_extents(mut self, stay_upright: bool) -> Self {
+        for drawing in &mut self.drawings {
+            if let Some(inline) = &mut drawing.metadata.inline {
+                inline.turned_extent_stays_upright = stay_upright;
+            }
+        }
+        self
+    }
+
     /// Header text-box children use a separate conversion path;
     /// skip their nested drawing entries when the ordinary path does not visit them.
     pub(in super::super) fn next_drawing(&self, skip_nested: bool) -> DrawingMetadata {
@@ -151,10 +166,8 @@ fn namespace(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Vec<u8> {
     }
 }
 
-pub(super) fn source_rectangle(
-    reader: &NsReader<&[u8]>,
-    element: &BytesStart<'_>,
-) -> Option<ImageCrop> {
+/// The crop of an `a:srcRect`; `None` when it cuts nothing off.
+pub(super) fn source_rectangle(element: &BytesStart<'_>) -> Option<ImageCrop> {
     let mut crop: ImageCrop = ImageCrop::default();
     for attribute in element.attributes().flatten() {
         // Source-rectangle attributes are unqualified; alien namespaced
@@ -162,7 +175,8 @@ pub(super) fn source_rectangle(
         if attribute.key.prefix().is_some() {
             continue;
         }
-        let Ok(value) = attribute.decoded_and_normalized_value(OOXML_XML_VERSION, reader.decoder())
+        let Ok(value) =
+            attribute.decoded_and_normalized_value(OOXML_XML_VERSION, element.decoder())
         else {
             continue;
         };
@@ -236,14 +250,17 @@ fn relationship_id(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Option
         })
 }
 
+/// An unqualified attribute in EMU, in points; zero where it is missing.
+fn length_pt(reader: &NsReader<&[u8]>, element: &BytesStart<'_>, name: &[u8]) -> f64 {
+    attribute_value(reader, element, name)
+        .and_then(|value| value.parse::<f64>().ok())
+        .filter(|emu| emu.is_finite())
+        .map_or(0.0, |emu| emu / 12_700.0)
+}
+
 /// What a `wp:anchor` start tag states: `behindDoc` and the wrap distances.
 fn anchor_start(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> AnchorPlacement {
-    let distance_pt = |name: &[u8]| -> f64 {
-        attribute_value(reader, element, name)
-            .and_then(|value| value.parse::<f64>().ok())
-            .filter(|emu| emu.is_finite())
-            .map_or(0.0, |emu| emu / 12_700.0)
-    };
+    let distance_pt = |name: &[u8]| -> f64 { length_pt(reader, element, name) };
     AnchorPlacement {
         behind_doc: attribute_value(reader, element, b"behindDoc")
             .is_some_and(|value| matches!(value.as_str(), "1" | "true")),
@@ -342,6 +359,15 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
             skipped_depth = Some(path.len() + 1);
         }
         if skipped_depth.is_none() && !skip {
+            if let Some((index, _)) = open_drawings.last() {
+                scan_inline_picture(
+                    &reader,
+                    &element,
+                    (uri.as_slice(), local.as_slice()),
+                    &path,
+                    &mut drawings[*index].metadata.inline,
+                );
+            }
             if uri == WORD && local == b"drawing" {
                 let index: usize = drawings.len();
                 drawings.push(ScannedDrawing {
@@ -361,7 +387,7 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                 && path[path.len() - 2].1 == b"pic"
                 && let Some((index, _)) = open_drawings.last()
             {
-                drawings[*index].metadata.crop = source_rectangle(&reader, &element);
+                drawings[*index].metadata.crop = source_rectangle(&element);
             } else if uri == WORD_DRAWING
                 && local == b"docPr"
                 && path.len() >= 2
@@ -403,6 +429,73 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
         }
     }
     drawings
+}
+
+/// Read what one element inside a `w:drawing` states of a `wp:inline` with one
+/// picture onto `inline`.
+fn scan_inline_picture(
+    reader: &NsReader<&[u8]>,
+    element: &BytesStart<'_>,
+    (uri, local): (&[u8], &[u8]),
+    path: &[(Vec<u8>, Vec<u8>)],
+    inline: &mut Option<InlinePicture>,
+) {
+    let ancestor = |offset: usize| -> (&[u8], &[u8]) {
+        path.len()
+            .checked_sub(offset)
+            .and_then(|index| path.get(index))
+            .map_or((&[], &[]), |(uri, local)| (uri, local))
+    };
+    let length = |name: &[u8]| -> f64 { length_pt(reader, element, name) };
+    if (uri, local) == (WORD_DRAWING, b"inline") && ancestor(1) == (WORD, b"drawing") {
+        *inline = Some(InlinePicture::default());
+        return;
+    }
+    let Some(picture) = inline.as_mut() else {
+        return;
+    };
+    if uri == WORD_DRAWING && ancestor(1) == (WORD_DRAWING, b"inline") {
+        match local {
+            b"extent" => picture.extent_pt = (length(b"cx"), length(b"cy")),
+            b"effectExtent" => {
+                picture.effect_extent = Insets {
+                    left: length(b"l").max(0.0),
+                    top: length(b"t").max(0.0),
+                    right: length(b"r").max(0.0),
+                    bottom: length(b"b").max(0.0),
+                };
+            }
+            _ => {}
+        }
+    } else if (uri, local) == (PICTURE, b"pic") {
+        // The picture of a group or a canvas has its own place there.
+        if ancestor(1) != (DRAWING, b"graphicData") {
+            *inline = None;
+        }
+    } else if (uri, local) == (DRAWING, b"xfrm")
+        && ancestor(1) == (PICTURE, b"spPr")
+        && ancestor(2) == (PICTURE, b"pic")
+    {
+        let is_true = |name: &[u8]| -> bool {
+            attribute_value(reader, element, name)
+                .is_some_and(|value| matches!(value.as_str(), "1" | "true"))
+        };
+        picture.transform = Some(PictureTransform {
+            size_pt: (0.0, 0.0),
+            rotation_deg: attribute_value(reader, element, b"rot")
+                .and_then(|value| value.parse::<f64>().ok())
+                .filter(|angle| angle.is_finite())
+                .map_or(0.0, |angle| (angle / 60_000.0).rem_euclid(360.0)),
+            flip_h: is_true(b"flipH"),
+            flip_v: is_true(b"flipV"),
+        });
+    } else if (uri, local) == (DRAWING, b"ext")
+        && ancestor(1) == (DRAWING, b"xfrm")
+        && ancestor(2) == (PICTURE, b"spPr")
+        && let Some(transform) = picture.transform.as_mut()
+    {
+        transform.size_pt = (length(b"cx"), length(b"cy"));
+    }
 }
 
 /// Read one `wp:anchor` element, or one of its position and wrap children,

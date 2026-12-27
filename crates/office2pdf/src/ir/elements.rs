@@ -1414,6 +1414,9 @@ pub struct FloatingTextBox {
 /// #1690, #1889). An inline cached diagram, and an inline picture that shares
 /// its paragraph with text, ride the line in the same box (issue #2227), as does
 /// every inline picture of a stated size in a header or footer (issue #2164).
+/// So does an inline drawing group: the content of its box is the group's
+/// children, [`Block::FloatingShape`] and [`Block::FloatingTextBox`], at their
+/// places in the group (issue #3037).
 ///
 /// A box that holds one [`Block::MathEquation`] and nothing else is the
 /// equation itself: it is set in the line without a box, so its size is not
@@ -1422,12 +1425,14 @@ pub struct FloatingTextBox {
 pub struct InlineTextBox {
     /// The box's own flow, including paragraphs, tables, and pictures.
     pub content: Vec<Block>,
-    /// On-page width in points, from `wp:extent`.
+    /// On-page width in points, from `wp:extent`. A drawing group and a turned
+    /// picture add their `wp:effectExtent` to it.
     pub width: f64,
-    /// On-page height in points, from `wp:extent`.
+    /// On-page height in points, from `wp:extent`, as the width.
     pub height: f64,
     /// Distance from the box's edges to its text: the insets of `wps:bodyPr`
-    /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline.
+    /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline. For a
+    /// drawing group, its `wp:effectExtent`.
     pub padding: Insets,
     /// Where the text stands in the box when it does not fill it, from the
     /// `anchor` of `wps:bodyPr`.
@@ -1436,6 +1441,28 @@ pub struct InlineTextBox {
     pub stroke: Option<BorderSide>,
     /// Background fill from the shape's `a:solidFill`.
     pub fill: Option<Color>,
+}
+
+impl InlineTextBox {
+    /// Whether the box is a drawing on its line, a cached diagram or a drawing
+    /// group, and not a text box or a picture.
+    pub(crate) fn is_drawing(&self) -> bool {
+        self.is_drawing_group()
+            || self
+                .content
+                .iter()
+                .any(|block| matches!(block, Block::DrawingGroup(_)))
+    }
+
+    /// Whether the box is a DOCX drawing group. It holds nothing but the
+    /// group's children, while the text of a text box ends with a paragraph.
+    pub(crate) fn is_drawing_group(&self) -> bool {
+        !self.content.is_empty()
+            && self
+                .content
+                .iter()
+                .all(|block| matches!(block, Block::FloatingShape(_) | Block::FloatingTextBox(_)))
+    }
 }
 
 /// A floating geometric shape (rectangle, line/arrow, ellipse, …) positioned
@@ -2182,15 +2209,20 @@ pub struct ImageData {
     /// own `a:xfrm/@rot`, composed with the angle of any rotated ancestor
     /// `<p:grpSp>` in PPTX. `None` means upright (issues #682, #895, #1366).
     pub rotation_deg: Option<f64>,
-    /// Mirror a fixed PPTX picture left-to-right across its frame's vertical
-    /// axis. PPTX stores this as `a:xfrm/@flipH`; the frame is flipped after
-    /// source crop and geometry clipping, before its rotation (issue #1017).
+    /// Mirror the picture left-to-right across its frame's vertical axis, for
+    /// fixed PPTX pictures, inline DOCX pictures and the pictures of DOCX drawing
+    /// groups. DrawingML stores this as `a:xfrm/@flipH`; the frame is flipped after
+    /// source crop and geometry clipping, before its rotation (issues #1017, #3038).
     pub flip_h: bool,
-    /// Mirror a fixed PPTX picture top-to-bottom across its frame's horizontal
-    /// axis (`a:xfrm/@flipV`; issue #1017).
+    /// Mirror the picture top-to-bottom across its frame's horizontal axis
+    /// (`a:xfrm/@flipV`; issues #1017, #3038).
     pub flip_v: bool,
     pub format: ImageFormat,
+    /// Width of the picture's frame in points. For [`Block::Image`] and
+    /// [`Block::InlineImages`] it is the room on the line, which stays upright
+    /// when `rotation_deg` turns the picture in it (issue #3039).
     pub width: Option<f64>,
+    /// Height of the picture's frame in points, as the width.
     pub height: Option<f64>,
     pub crop: Option<ImageCrop>,
     /// Optional border stroke around the image.
@@ -2203,6 +2235,9 @@ pub struct ImageData {
     /// Clip geometry from the picture's `<a:prstGeom>` (crop to shape).
     pub clip_shape: Option<ImageClipShape>,
     /// Stretch the cropped source into this rectangle before shape clipping.
+    /// For [`Block::Image`] and [`Block::InlineImages`] it is where the picture
+    /// lies in its room before it is turned and mirrored about its own centre;
+    /// it is cut off above and below the room, not beside it (issue #3038).
     pub fill_rect: Option<ImageFillRect>,
     /// Outer shadow effect (`a:effectLst/a:outerShdw` on `p:pic`).
     pub shadow: Option<Shadow>,

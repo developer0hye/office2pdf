@@ -145,6 +145,11 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
         .map(crate::parser::pptx::parse_theme_line_styles)
         .unwrap_or_default();
     let styles_xml: Option<String> = read_zip_text(archive, "word/styles.xml");
+    let turned_extents_stay_upright: bool = super::inline_picture::turned_extents_stay_upright(
+        read_zip_text(archive, "word/settings.xml")
+            .as_deref()
+            .and_then(super::compatibility_mode_of_settings),
+    );
     let bidi_styles = BidiStyles::scan(styles_xml.as_deref());
     let mut assets = HeaderFooterAssets::default();
 
@@ -164,6 +169,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             story_xml: &xml,
             styles_xml: styles_xml.as_deref(),
             theme_xml: theme_xml.as_deref(),
+            turned_extents_stay_upright,
         };
         if let Some(converted) = convert_docx_header_with_context(
             &header,
@@ -197,6 +203,7 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             story_xml: &xml,
             styles_xml: styles_xml.as_deref(),
             theme_xml: theme_xml.as_deref(),
+            turned_extents_stay_upright,
         };
         if let Some(converted) = convert_docx_footer_with_context(
             &footer,
@@ -899,6 +906,8 @@ struct StoryParts<'a> {
     story_xml: &'a str,
     styles_xml: Option<&'a str>,
     theme_xml: Option<&'a str>,
+    /// See [`super::inline_picture::turned_extents_stay_upright`].
+    turned_extents_stay_upright: bool,
 }
 
 impl StoryParts<'_> {
@@ -907,7 +916,8 @@ impl StoryParts<'_> {
         let tables: String = docx_story_scans::story_tables(self.story_xml);
         DocxConversionContext {
             // The paragraphs of the story take their pictures from this scan as well.
-            picture_crops: PictureCropContext::from_xml(Some(self.story_xml)),
+            picture_crops: PictureCropContext::from_xml(Some(self.story_xml))
+                .with_upright_turned_extents(self.turned_extents_stay_upright),
             ..self.context(&tables, styles)
         }
     }
@@ -929,7 +939,7 @@ impl StoryParts<'_> {
         scanned_xml: &str,
         styles: HeaderFooterStyleContext<'_>,
     ) -> DocxConversionContext {
-        DocxConversionContext::for_header_footer_story(
+        let mut context = DocxConversionContext::for_header_footer_story(
             scanned_xml,
             self.styles_xml,
             styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
@@ -937,7 +947,11 @@ impl StoryParts<'_> {
             styles.theme_fonts.clone(),
             self.theme_xml,
             styles.numbering.for_new_story(),
-        )
+        );
+        context.picture_crops = context
+            .picture_crops
+            .with_upright_turned_extents(self.turned_extents_stay_upright);
+        context
     }
 }
 
@@ -1724,7 +1738,7 @@ fn convert_hf_paragraph(
                         continue;
                     }
                     let Some(block) =
-                        extract_drawing_image(drawing, images, WrapMode::None, None, metadata.crop)
+                        extract_drawing_image(drawing, images, WrapMode::None, None, &metadata)
                     else {
                         continue;
                     };

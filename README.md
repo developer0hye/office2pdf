@@ -297,9 +297,14 @@ line, in run order, with its bottom edge on the baseline; in the IR it rides
 `Run::inline_box`. In the body and in table cells, pictures with no text beside
 them remain `Image` or `InlineImages` blocks; in a header or footer paragraph
 outside a table every inline picture of a stated size rides a run.
+An inline picture is scaled evenly into its extent, which is its room on the line,
+and is turned and mirrored in it. An inline DOCX drawing group rides a run in the
+same way, with its shapes and pictures at their places in the group. A rotation or
+flip of the group itself is not applied, and an inline group in a header or footer
+paragraph outside a table is not drawn.
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
-Published library builds can omit DOCX picture rotation.
+Published library builds can omit the rotation of anchored DOCX pictures.
 
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
 bounds, including split rows and continuation fragments of merged cells.
