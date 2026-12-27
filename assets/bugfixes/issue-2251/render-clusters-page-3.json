@@ -1,0 +1,55 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 399.5136,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 208.32,
+        "x": 314.88,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p3-03fa724cd441",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 299.7504,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 207.84,
+        "x": 315.36,
+        "y": 81.6
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p3-fcd456da6bc9",
+      "region": "top-right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 3,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 2,
+    "duplicate": 0,
+    "total": 2,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

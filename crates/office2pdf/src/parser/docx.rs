@@ -2261,8 +2261,11 @@ fn convert_paragraph_blocks(
     let mut emitted_content_paragraph: bool = false;
     // Marks the finished paragraph as a caption that a `TOC \a` list collects (issue #576).
     let caption_identifier: Option<String> = caption_identifier(para);
-    // Word's horizontal lines, which docx-rs drops from the runs (issue #2251).
+    // Word's horizontal lines, which docx-rs drops from the runs (issue #2251), in the
+    // stretch of the paragraph since its last page or column break. The blocks of that
+    // stretch start at `stretch_block_start`.
     let mut horizontal_rules: Vec<HorizontalRule> = Vec::new();
+    let mut stretch_block_start: usize = out.len();
     // A header or footer table's `PAGE` field spans runs (issue #2338).
     let mut page_fields: PageFieldScan = ctx.fields.page_field_scan();
 
@@ -2272,7 +2275,15 @@ fn convert_paragraph_blocks(
         // Taken once per docx-rs run, before the run is split, so a
         // note reference still keeps the paragraph's runs in step.
         let scanned: RunScan<'_> = run_scan.next_run(run);
-        horizontal_rules.extend_from_slice(scanned.horizontal_rules);
+        let rules_after_break = |layout_breaks: usize| {
+            scanned
+                .horizontal_rules
+                .iter()
+                .filter(move |scanned| scanned.layout_breaks_before == layout_breaks)
+                .map(|scanned| scanned.rule)
+        };
+        let mut run_layout_breaks: usize = 0;
+        horizontal_rules.extend(rules_after_break(run_layout_breaks));
         // The run's line breaks in order; its split parts keep that
         // order.
         let mut line_break_clears = scanned.line_break_clears.iter().copied();
@@ -2297,7 +2308,9 @@ fn convert_paragraph_blocks(
                     // Flush queued inline media even when no text run
                     // precedes the break; images are run children too.
                     push_inline_images(out, &mut inline_images, para, resolved_style, flow);
-                    if !runs.is_empty() {
+                    let ends_on_rule_line: bool =
+                        is_rule_line(&horizontal_rules, &runs, &out[stretch_block_start..]);
+                    if !runs.is_empty() || ends_on_rule_line {
                         clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
                         push_paragraph_from_runs(
                             out,
@@ -2308,6 +2321,9 @@ fn convert_paragraph_blocks(
                             &mut runs,
                             caption_identifier.as_deref(),
                         );
+                        if ends_on_rule_line && let Some(rule_line) = out.last_mut() {
+                            attach_horizontal_rule(rule_line, &horizontal_rules);
+                        }
                         emitted_paragraph = true;
                         emitted_content_paragraph = true;
                     } else if !emitted_content_paragraph
@@ -2357,6 +2373,10 @@ fn convert_paragraph_blocks(
                     });
                     emitted_layout_break = true;
                     layout_fragment += 1;
+                    run_layout_breaks += 1;
+                    horizontal_rules.clear();
+                    horizontal_rules.extend(rules_after_break(run_layout_breaks));
+                    stretch_block_start = out.len();
                 }
                 RunLayoutPart::Note(note) => {
                     runs.extend(note_run(run, note, style_map, ctx));
@@ -2479,8 +2499,13 @@ fn convert_paragraph_blocks(
 
     push_inline_images(out, &mut inline_images, para, resolved_style, flow);
 
+    // A rule alone behind the last break is a line there, and the paragraph's mark ends it.
+    let ends_on_rule_line: bool =
+        is_rule_line(&horizontal_rules, &runs, &out[stretch_block_start..]);
+
     if emitted_layout_break
         && runs.is_empty()
+        && !ends_on_rule_line
         && !emitted_content_paragraph
         && !emitted_media_blocks
         && paragraph_has_visible_background(para, resolved_style, flow)
@@ -2516,20 +2541,22 @@ fn convert_paragraph_blocks(
     let mark_moves_with_break: bool = place.is_in_page_flow
         && !mark_is_removed
         && runs.is_empty()
+        && !ends_on_rule_line
         && match out[paragraph_block_start..].last() {
             Some(Block::PageBreak) => ctx.page_breaks_move_the_mark,
             Some(Block::ColumnBreak) => ctx.column_breaks_move_the_mark.get(),
             _ => false,
         };
     let is_layout_break_carrier: bool =
-        emitted_layout_break && runs.is_empty() && !mark_moves_with_break;
+        emitted_layout_break && runs.is_empty() && !ends_on_rule_line && !mark_moves_with_break;
 
     if !is_layout_break_carrier
         && (!runs.is_empty()
             || !emitted_media_blocks
+            || ends_on_rule_line
             || (emitted_floating_anchor && !emitted_paragraph))
     {
-        if !runs.is_empty() {
+        if !runs.is_empty() || ends_on_rule_line {
             clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
         }
         // Keep paragraph marks for floating drawing anchors. The drawing itself
@@ -2585,12 +2612,20 @@ fn move_gap_below_to_mark(fragments: &mut [Block]) {
     }
 }
 
-/// Give a paragraph whose only content is a horizontal rule that rule, which
-/// is drawn on the paragraph's line (issue #2251).
+/// Whether the stretch of a paragraph since its last page or column break, or since its
+/// start, holds nothing but one horizontal rule: `runs` and `blocks` are the text and the
+/// blocks of that stretch. The rule is a line of its own there, on its side of the break,
+/// also in the `w:r` of the break itself (Word for Mac 16.118, issue #2251).
+fn is_rule_line(horizontal_rules: &[HorizontalRule], runs: &[Run], blocks: &[Block]) -> bool {
+    horizontal_rules.len() == 1 && runs.is_empty() && blocks.is_empty()
+}
+
+/// Give a paragraph, or a stretch of one ([`is_rule_line`]), whose only content is a
+/// horizontal rule that rule, which is drawn on the paragraph's line (issue #2251).
 ///
-/// TODO(rule beside text): Word gives a rule a line of its own inside a
-/// paragraph that also holds text or another rule. That line is not laid out,
-/// so such a paragraph draws no rule rather than one over its text.
+/// TODO(rule beside text): Word gives a rule a line of its own beside text or
+/// another rule that no page or column break parts it from. That line is not
+/// laid out, so such a rule is not drawn rather than drawn over the text.
 ///
 /// Header and footer stories convert through their own path, which gives
 /// their rules to their paragraphs itself (`attach_story_horizontal_rule`).
@@ -2636,8 +2671,9 @@ fn clear_paragraph_fragment_border(blocks: &mut [Block], fragment_index: usize) 
 }
 
 /// Keep paragraph-wide spacing and first-line indentation on the paragraph's
-/// first text fragment. A hard layout break does not begin a new paragraph,
-/// so its continuation must not repeat those edges or its first-line indent.
+/// first line of text or rule. A hard layout break does not begin a new
+/// paragraph, so its continuation must not repeat those edges or its
+/// first-line indent.
 fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
     let fragments: Vec<usize> = blocks[start..]
         .iter()
@@ -2650,8 +2686,8 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
         .iter()
         .copied()
         .filter(|index| match &blocks[*index] {
-            Block::Paragraph(paragraph) => !paragraph.runs.is_empty(),
-            Block::Caption(caption) => !caption.paragraph.runs.is_empty(),
+            Block::Paragraph(paragraph) => has_line_content(paragraph),
+            Block::Caption(caption) => has_line_content(&caption.paragraph),
             _ => false,
         })
         .collect();
@@ -2667,17 +2703,18 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
             is_empty_paragraph_block(block)
                 || matches!(block, Block::PageBreak | Block::ColumnBreak)
         });
+    // Word for Mac 16.118 starts the line of a rule that opens its page or column at the
+    // top, shaded or not: the next line stands as if the paragraph had no space before it.
+    let opens_on_rule_line: bool =
+        starts_after_layout_break && is_empty_paragraph_block(&blocks[first_content]);
 
     for index in fragments {
-        let (style, has_content): (&mut ParagraphStyle, bool) = match &mut blocks[index] {
-            Block::Paragraph(paragraph) => (&mut paragraph.style, !paragraph.runs.is_empty()),
-            Block::Caption(caption) => (
-                &mut caption.paragraph.style,
-                !caption.paragraph.runs.is_empty(),
-            ),
+        let style: &mut ParagraphStyle = match &mut blocks[index] {
+            Block::Paragraph(paragraph) => &mut paragraph.style,
+            Block::Caption(caption) => &mut caption.paragraph.style,
             _ => unreachable!("fragment indices only include paragraphs and captions"),
         };
-        if !has_content {
+        if !content_fragments.contains(&index) {
             style.space_before = None;
             style.space_after = None;
             move_hanging_line_to_frame(style);
@@ -2688,6 +2725,9 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
         if index != first_content {
             style.space_before = None;
             move_hanging_line_to_frame(style);
+        } else if opens_on_rule_line {
+            style.space_before = None;
+            style.decoration_before_spacing = None;
         }
         if index != last_content {
             style.space_after = None;
@@ -2700,6 +2740,12 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
 fn move_hanging_line_to_frame(style: &mut ParagraphStyle) {
     let first_line: f64 = style.indent_first_line.take().unwrap_or(0.0);
     style.frame_hanging = (-first_line).max(0.0);
+}
+
+/// Whether a fragment of a split paragraph is a line of its text or of a rule, and not the
+/// shading or the mark that an empty one leaves.
+fn has_line_content(paragraph: &Paragraph) -> bool {
+    !paragraph.runs.is_empty() || paragraph.style.horizontal_rule.is_some()
 }
 
 fn is_empty_paragraph_block(block: &Block) -> bool {

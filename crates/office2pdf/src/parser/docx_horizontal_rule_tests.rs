@@ -175,6 +175,166 @@ fn a_rule_beside_text_leaves_the_paragraph_its_text() {
     assert_eq!(rule_of(paragraphs[0]), None);
 }
 
+/// The body's paragraphs and breaks in order: a page or column break as `<page>` or
+/// `<column>`, and a paragraph as its text followed by its rule's width in percent.
+fn outline(blocks: &[Block]) -> Vec<String> {
+    blocks
+        .iter()
+        .map(|block| match block {
+            Block::PageBreak => "<page>".to_string(),
+            Block::ColumnBreak => "<column>".to_string(),
+            Block::Paragraph(paragraph) => match rule_of(paragraph).map(|rule| rule.width) {
+                Some(HorizontalRuleWidth::Fraction(width)) => {
+                    format!("{}rule {}", text_of(paragraph), width * 100.0)
+                }
+                Some(width) => panic!("a rule of a stated width: {width:?}"),
+                None => text_of(paragraph),
+            },
+            _ => panic!("neither a paragraph nor a break: {block:?}"),
+        })
+        .collect()
+}
+
+/// The `w:pict` of a rule of `percent` of the text width.
+fn percent_rule(percent: u32) -> String {
+    format!(
+        r#"<w:pict><v:rect style="width:0;height:1.5pt" o:hrpct="{}" o:hr="t" stroked="f"/></w:pict>"#,
+        percent * 10
+    )
+}
+
+const PAGE_BREAK: &str = r#"<w:br w:type="page"/>"#;
+const COLUMN_BREAK: &str = r#"<w:br w:type="column"/>"#;
+const SHADING: &str = r#"<w:shd w:val="clear" w:color="auto" w:fill="DDDDDD"/>"#;
+
+/// A page or column break splits its paragraph into the lines before and after it. A rule
+/// alone on its side of the break is the line there, whether or not it shares the break's
+/// `w:r`: Word for Mac 16.118 draws it on that page or column and starts the next paragraph
+/// one line lower (issue #2251). A side with text keeps its text and draws no rule
+/// (`TODO(rule beside text)`).
+#[test]
+fn a_rule_alone_on_its_side_of_a_break_is_the_line_there() {
+    let half: String = percent_rule(50);
+    let full: String = percent_rule(100);
+    let (half, full): (&str, &str) = (&half, &full);
+    let (page, column): (&str, &str) = (PAGE_BREAK, COLUMN_BREAK);
+    let (before, after): (&str, &str) = ("<w:t>Before</w:t>", "<w:t>After</w:t>");
+    // (what the paragraph holds, the lines and breaks it becomes)
+    let cases: [(&[&str], &[&str]); 10] = [
+        (&[page, full], &["<page>", "rule 100"]),
+        (&[full, page], &["rule 100", "<page>"]),
+        (&[column, full], &["<column>", "rule 100"]),
+        (&[full, column], &["rule 100", "<column>"]),
+        (&[half, page, full], &["rule 50", "<page>", "rule 100"]),
+        (
+            &[page, half, column, full],
+            &["<page>", "rule 50", "<column>", "rule 100"],
+        ),
+        (&[page, half, page], &["<page>", "rule 50", "<page>"]),
+        (&[before, page, half], &["Before", "<page>", "rule 50"]),
+        (&[half, page, after], &["rule 50", "<page>", "After"]),
+        (
+            &[before, half, page, full, after],
+            &["Before", "<page>", "After"],
+        ),
+    ];
+    for (parts, expected) in cases {
+        let one_run: String = format!("<w:r>{}</w:r>", parts.concat());
+        let run_each: String = parts
+            .iter()
+            .map(|part| format!("<w:r>{part}</w:r>"))
+            .collect();
+        for runs in [run_each, one_run] {
+            let blocks = parse_body(&format!("<w:p>{runs}</w:p>"));
+            assert_eq!(outline(&blocks), expected, "{runs}");
+        }
+    }
+}
+
+/// The line of a rule is one of its paragraph's lines: the first line, of a rule or of text,
+/// has the space before the paragraph and its first-line indent, and the last one the space
+/// after it.
+#[test]
+fn a_rule_line_beside_a_break_takes_its_share_of_the_paragraphs_spacing() {
+    let paragraph = |runs: &str| {
+        parse_body(&format!(
+            r#"<w:p><w:pPr><w:spacing w:before="240" w:after="120"/><w:ind w:firstLine="400"/></w:pPr><w:r>{runs}</w:r></w:p>"#
+        ))
+    };
+    let rule: String = percent_rule(100);
+    for runs in [
+        format!("<w:t>Before</w:t>{PAGE_BREAK}{rule}"),
+        format!("{rule}{PAGE_BREAK}<w:t>After</w:t>"),
+        format!("{rule}{COLUMN_BREAK}{rule}"),
+    ] {
+        let blocks = paragraph(&runs);
+        let styles: Vec<(Option<f64>, Option<f64>, Option<f64>)> = paragraphs(&blocks)
+            .iter()
+            .map(|line| {
+                (
+                    line.style.space_before,
+                    line.style.space_after,
+                    line.style.indent_first_line,
+                )
+            })
+            .collect();
+        assert_eq!(
+            styles,
+            [(Some(12.0), None, Some(20.0)), (None, Some(6.0), None)],
+            "{runs}"
+        );
+    }
+}
+
+/// A rule that opens its page or column stands at the top: the space before its paragraph is
+/// dropped there, so the next line is one line and the space after the rule lower. Word for
+/// Mac 16.118 does so for a break and for `w:pageBreakBefore`, with shading or without.
+#[test]
+fn a_rule_line_that_opens_its_page_has_no_space_before() {
+    let rule: String = percent_rule(100);
+    let column_rule: String = format!("{COLUMN_BREAK}{rule}");
+    let page_rule: String = format!("{PAGE_BREAK}{rule}");
+    for (property, runs) in [
+        ("", &page_rule),
+        ("", &column_rule),
+        ("<w:pageBreakBefore/>", &rule),
+    ] {
+        for shading in ["", SHADING] {
+            let blocks = parse_body(&format!(
+                r#"{}<w:p><w:pPr>{property}{shading}<w:spacing w:before="480" w:after="240"/></w:pPr><w:r>{runs}</w:r></w:p>"#,
+                text_paragraph("Above")
+            ));
+            let lines = paragraphs(&blocks);
+            let style: &ParagraphStyle = &lines.last().expect("the line of the rule").style;
+            assert!(style.horizontal_rule.is_some(), "{blocks:#?}");
+            assert_eq!(
+                (style.space_before, style.space_after),
+                (None, Some(12.0)),
+                "{property}{shading}{runs}"
+            );
+        }
+    }
+}
+
+/// A shaded paragraph that opens with a break has a shaded empty line before it. Behind the
+/// break the line of the rule is the paragraph's last one, with no empty line beside it.
+#[test]
+fn a_shaded_break_paragraph_ends_on_the_line_of_its_rule() {
+    let rule: String = percent_rule(100);
+    for (layout_break, name) in [(PAGE_BREAK, "<page>"), (COLUMN_BREAK, "<column>")] {
+        let blocks = parse_body(&format!(
+            "<w:p><w:pPr>{SHADING}</w:pPr><w:r>{layout_break}{rule}</w:r></w:p>"
+        ));
+        assert_eq!(outline(&blocks), ["", name, "rule 100"]);
+        assert!(
+            paragraphs(&blocks)
+                .iter()
+                .all(|line| line.style.background.is_some()),
+            "{blocks:#?}"
+        );
+    }
+}
+
 const VML_NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
     xmlns:v="urn:schemas-microsoft-com:vml"
     xmlns:o="urn:schemas-microsoft-com:office:office""#;
