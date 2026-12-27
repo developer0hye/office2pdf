@@ -159,6 +159,16 @@ struct GenCtx {
     /// Whether tabs of a Word paragraph were written, which needs
     /// [`text::write_word_tabs_preamble`].
     sets_word_tabs: bool,
+    /// Whether columns that differ in width were written, which needs
+    /// [`unequal_columns::write_unequal_columns_preamble`].
+    sets_unequal_columns: bool,
+    /// The columns of different widths being written, if any.
+    unequal_columns: Option<UnequalColumns>,
+    /// Whether the section before ended in such columns, which hold the space after its
+    /// last paragraph.
+    follows_unequal_columns: bool,
+    /// The space after the last paragraph of the section before.
+    previous_section_after_pt: f64,
     /// Which flow section is being written, so a `<w:titlePg/>` header can
     /// label its own section's first page (issue #846).
     flow_section_index: usize,
@@ -386,6 +396,10 @@ impl GenCtx {
         Self {
             sets_equations: false,
             sets_word_tabs: false,
+            sets_unequal_columns: false,
+            unequal_columns: None,
+            follows_unequal_columns: false,
+            previous_section_after_pt: 0.0,
             flow_section_index: 0,
             flow_run_title_page_members: Vec::new(),
             page_parts_in_force: PageParts::default(),
@@ -866,13 +880,16 @@ fn generate_pages(
     if numbers_restart {
         page_numbers::write_document_end(&mut out);
     }
-    if ctx.sets_equations || ctx.sets_word_tabs {
+    if ctx.sets_equations || ctx.sets_word_tabs || ctx.sets_unequal_columns {
         let pages: String = out.split_off(preamble_end);
         if ctx.sets_equations {
             text::write_equation_preamble(&mut out);
         }
         if ctx.sets_word_tabs {
             text::write_word_tabs_preamble(&mut out);
+        }
+        if ctx.sets_unequal_columns {
+            unequal_columns::write_unequal_columns_preamble(&mut out);
         }
         out.push_str(&pages);
     }
@@ -913,15 +930,18 @@ fn generate_page_sequence(
             Page::Flow(flow) | Page::FlowContinuous(flow) => {
                 ctx.flow_run_title_page_members =
                     title_page_run_members(&doc.pages, index, ctx.flow_section_index);
-                ctx.previous_flow_ends_at_layout_break = index
+                let previous_content: &[Block] = index
                     .checked_sub(1)
-                    .and_then(|previous| doc.pages.get(previous))
-                    .is_some_and(|previous| match previous {
+                    .and_then(|previous| match doc.pages.get(previous)? {
                         Page::Flow(previous) | Page::FlowContinuous(previous) => {
-                            previous.content.last().is_some_and(is_layout_break)
+                            Some(previous.content.as_slice())
                         }
-                        _ => false,
-                    });
+                        _ => None,
+                    })
+                    .unwrap_or_default();
+                ctx.previous_flow_ends_at_layout_break =
+                    previous_content.last().is_some_and(is_layout_break);
+                ctx.previous_section_after_pt = unequal_columns::closing_space_pt(previous_content);
                 text::with_line_ends_of_word(|| {
                     generate_flow_page(
                         out,
@@ -999,6 +1019,12 @@ fn generate_flow_page(
         section_content.pop_if(|block| matches!(block, Block::PageBreak));
     }
     let mut section_mark_space: Option<(usize, f64)> = None;
+    if std::mem::take(&mut ctx.follows_unequal_columns) && begins_continuously {
+        unequal_columns::collapse_opening_space(
+            &mut section_content,
+            ctx.previous_section_after_pt,
+        );
+    }
     if begins_continuously {
         suppress_typst_spacing_at_continuous_section_start(&mut section_content);
         section_mark_space = take_section_mark_space(&mut section_content);
@@ -1417,6 +1443,14 @@ fn generate_flow_page_columns(
     options: FlowColumnRenderOptions,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
+    let are_unequal: bool = unequal_columns::are_unequal(cols, ctx.available_measure_pt);
+    let cols: &ColumnLayout = &ColumnLayout {
+        spacing: unequal_columns::column_gaps_pt(cols, cols.num_columns as usize)
+            .first()
+            .copied()
+            .unwrap_or(cols.spacing),
+        ..cols.clone()
+    };
     let has_leading_page_break: bool =
         ctx.at_document_start && starts_with_page_break_before_content(content);
     let segments: Vec<(usize, &[Block])> = split_at_page_breaks(content);
@@ -1438,6 +1472,15 @@ fn generate_flow_page_columns(
         let mut layout_break_space_before: Option<(usize, f64)> = None;
         if index == 0 {
             layout_break_space_before = options.section_mark_space;
+            if are_unequal && layout_break_space_before.is_none() {
+                let space_above_pt: f64 = if options.begins_continuously {
+                    ctx.previous_section_after_pt
+                } else {
+                    0.0
+                };
+                layout_break_space_before =
+                    unequal_columns::take_opening_space(&mut page_content, space_above_pt);
+            }
         } else {
             let has_content_before_page_break: bool = segments[..index]
                 .iter()
@@ -1485,6 +1528,25 @@ fn generate_flow_page_columns(
             ends_with_page_break: segment_end < content.len(),
             balance_at_section_end: options.balance_final_segment && index == last_segment_index,
         };
+        if are_unequal {
+            let page_margins: Margins = ctx.active_page_margins.unwrap_or(page.margins);
+            let page_width_pt: f64 = ctx.active_page_size.unwrap_or(*size).width;
+            unequal_columns::write_unequal_columns(
+                out,
+                &page_content,
+                cols,
+                ColumnPlacement {
+                    continues_page: options.begins_continuously && index == 0,
+                    offset_pt: page.margins.left - page_margins.left,
+                    page_text_width_pt: page_width_pt - page_margins.left - page_margins.right,
+                },
+                layout_break_space_before,
+                page_boundaries,
+                ctx,
+            )?;
+            ctx.follows_unequal_columns = index == last_segment_index;
+            continue;
+        }
         let suppress_section_boundary_spacing: bool = options.begins_continuously
             && index == 0
             && !segment.is_empty()
@@ -1588,11 +1650,6 @@ fn paragraph_border_neighbors_match(
         .is_some_and(|(previous, next)| paragraph_borders_match(previous, next))
 }
 
-/// Generate one page's worth of a multi-column section.
-///
-/// Equal columns use `#columns(n, gutter: Xpt)[content]`.
-/// Unequal columns use `#grid(columns: (W1pt, W2pt, ...), gutter: Xpt)` with
-/// content split by `ColumnBreak` blocks into separate grid cells.
 #[derive(Clone, Copy, Debug, Default)]
 struct PageSegmentBoundaries {
     joins_previous_at_page_boundary: bool,
@@ -1601,6 +1658,8 @@ struct PageSegmentBoundaries {
     balance_at_section_end: bool,
 }
 
+/// Generate one page's worth of a section with equal columns:
+/// `#columns(n, gutter: Xpt)[content]`.
 fn generate_column_section_page(
     out: &mut String,
     content: &[Block],
@@ -1610,143 +1669,39 @@ fn generate_column_section_page(
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     let text_width_pt: Option<f64> = ctx.available_measure_pt;
-    if let Some(ref widths) = cols.column_widths {
-        // Unequal columns: use grid with explicit column widths.
-        // Split content at ColumnBreak boundaries.
-        let _ = write!(out, "#grid(columns: (");
-        for (i, w) in widths.iter().enumerate() {
-            if i > 0 {
-                out.push_str(", ");
-            }
-            let _ = write!(out, "{}pt", format_f64(*w));
-        }
-        let _ = write!(out, "), gutter: {}pt", format_f64(cols.spacing));
-        out.push_str(")\n");
-        // Split content by ColumnBreak into grid cells
-        let segments = split_at_column_breaks(content);
-        let layout_space_location: Option<(usize, usize)> = layout_break_space_before
-            .map(|(block_index, _)| column_segment_location(content, block_index));
-        for (segment_index, segment) in segments.iter().enumerate() {
-            out.push('[');
-            let mut cell_content: Vec<Block> =
-                segment.iter().map(|block| (*block).clone()).collect();
-            if segment_index > 0
-                && let Some(first_block) = cell_content.first_mut()
-            {
-                let has_content_before_column_break: bool = segments[..segment_index]
-                    .iter()
-                    .flatten()
-                    .any(|block| block_has_paragraph_content(block));
-                emit_layout_break_space_before(out, first_block, has_content_before_column_break);
-            }
-            let previous_column_block: Option<&Block> = segments[..segment_index]
-                .iter()
-                .rev()
-                .flat_map(|previous_segment| previous_segment.iter().rev())
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let next_column_block: Option<&Block> = segments[segment_index + 1..]
-                .iter()
-                .flat_map(|next_segment| next_segment.iter())
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let first_column_block: Option<&Block> = segment
-                .iter()
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let last_column_block: Option<&Block> = segment
-                .iter()
-                .rev()
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let joins_previous_at_boundary: bool = if segment_index == 0 {
-                page_boundaries.joins_previous_at_page_boundary
-            } else {
-                paragraph_border_neighbors_match(previous_column_block, first_column_block)
-            };
-            let joins_next_at_boundary: bool = if segment_index + 1 == segments.len() {
-                page_boundaries.joins_next_at_page_boundary
-            } else {
-                paragraph_border_neighbors_match(last_column_block, next_column_block)
-            };
-            let first_block_index: Option<usize> = cell_content
-                .iter()
-                .position(|block| !is_layout_break(block));
-            let last_block_index: Option<usize> = cell_content
-                .iter()
-                .rposition(|block| !is_layout_break(block));
-            for (block_index, original_block) in cell_content.iter().enumerate() {
-                if block_index > 0 {
-                    out.push('\n');
-                }
-                if layout_space_location == Some((segment_index, block_index))
-                    && let Some((_, space_before)) = layout_break_space_before
-                {
-                    write_explicit_vertical_space(out, space_before);
-                }
-                let mut block: Block = original_block.clone();
-                let joins_previous_across_page: bool = joins_previous_at_boundary
-                    && first_block_index == Some(block_index)
-                    && paragraph_border_group_bounds(&cell_content, block_index)
-                        .is_some_and(|(group_start, _)| group_start == block_index);
-                let joins_next_across_page: bool = joins_next_at_boundary
-                    && last_block_index == Some(block_index)
-                    && paragraph_border_group_bounds(&cell_content, block_index)
-                        .is_some_and(|(_, group_end)| group_end == block_index + 1);
-                let joins_previous: bool =
-                    previous_non_layout_block_index(&cell_content, block_index).is_some_and(
-                        |previous_index| {
-                            paragraph_borders_match(&cell_content[previous_index], original_block)
-                        },
-                    ) || joins_previous_across_page;
-                let joins_next: bool = next_non_layout_block_index(&cell_content, block_index)
-                    .is_some_and(|next_index| {
-                        paragraph_borders_match(original_block, &cell_content[next_index])
-                    })
-                    || joins_next_across_page;
-                suppress_joined_paragraph_border_edges(&mut block, joins_previous, joins_next);
-                ctx.available_measure_pt = widths.get(segment_index).copied().or(text_width_pt);
-                generate_block(out, &block, ctx)?;
-            }
-            out.push(']');
-        }
-        out.push('\n');
+    if page_boundaries.balance_at_section_end
+        && !content
+            .iter()
+            .any(|block| matches!(block, Block::ColumnBreak))
+        && let Some(content_width) = ctx.available_measure_pt
+    {
+        generate_balanced_flow_columns(
+            out,
+            content,
+            cols,
+            content_width,
+            layout_break_space_before,
+            page_boundaries,
+            ctx,
+        )?;
     } else {
-        if page_boundaries.balance_at_section_end
-            && !content
-                .iter()
-                .any(|block| matches!(block, Block::ColumnBreak))
-            && let Some(content_width) = ctx.available_measure_pt
-        {
-            generate_balanced_flow_columns(
-                out,
-                content,
-                cols,
-                content_width,
-                layout_break_space_before,
-                page_boundaries,
-                ctx,
-            )?;
-        } else {
-            // Equal columns: use Typst columns()
-            ctx.available_measure_pt = text_width_pt.map(|width| equal_column_width(cols, width));
-            let _ = writeln!(
-                out,
-                "#columns({}, gutter: {}pt)[",
-                cols.num_columns,
-                format_f64(cols.spacing)
-            );
-            generate_blocks_with_layout_space_before(
-                out,
-                content,
-                ctx,
-                layout_break_space_before,
-                page_boundaries.joins_previous_at_page_boundary,
-                page_boundaries.joins_next_at_page_boundary,
-                page_boundaries.ends_with_page_break,
-            )?;
-            out.push_str("\n]\n");
-        }
+        ctx.available_measure_pt = text_width_pt.map(|width| equal_column_width(cols, width));
+        let _ = writeln!(
+            out,
+            "#columns({}, gutter: {}pt)[",
+            cols.num_columns,
+            format_f64(cols.spacing)
+        );
+        generate_blocks_with_layout_space_before(
+            out,
+            content,
+            ctx,
+            layout_break_space_before,
+            page_boundaries.joins_previous_at_page_boundary,
+            page_boundaries.joins_next_at_page_boundary,
+            page_boundaries.ends_with_page_break,
+        )?;
+        out.push_str("\n]\n");
     }
     ctx.available_measure_pt = text_width_pt;
     Ok(())
@@ -1828,19 +1783,6 @@ fn split_at_page_breaks(content: &[Block]) -> Vec<(usize, &[Block])> {
         }
     }
     segments.push((start, &content[start..]));
-    segments
-}
-
-/// Split content blocks at ColumnBreak boundaries into segments.
-fn split_at_column_breaks(content: &[Block]) -> Vec<Vec<&Block>> {
-    let mut segments: Vec<Vec<&Block>> = vec![vec![]];
-    for block in content {
-        if matches!(block, Block::ColumnBreak) {
-            segments.push(vec![]);
-        } else if let Some(last) = segments.last_mut() {
-            last.push(block);
-        }
-    }
     segments
 }
 
@@ -7425,8 +7367,10 @@ fn generate_blocks_with_layout_space_before(
         if !matches!(blocks[index], Block::TextFrame(_)) {
             ctx.frame_box_carry_text_bottom_pt = None;
         }
-        let follows_column_break: bool =
-            index > 0 && matches!(blocks[index - 1], Block::ColumnBreak);
+        // The function that fills columns of several widths leaves the gap itself.
+        let follows_column_break: bool = index > 0
+            && matches!(blocks[index - 1], Block::ColumnBreak)
+            && ctx.unequal_columns.is_none();
         let follows_source_paragraph_page_break: bool = index > 0
             && matches!(blocks[index - 1], Block::PageBreak)
             && block_starts_after_layout_break(&blocks[index]);
@@ -7731,20 +7675,6 @@ fn take_block_space_before(
 
 fn write_explicit_vertical_space(out: &mut String, space_before: f64) {
     let _ = writeln!(out, "#v({}pt, weak: false)", format_f64(space_before));
-}
-
-fn column_segment_location(content: &[Block], block_index: usize) -> (usize, usize) {
-    let mut segment_index: usize = 0;
-    let mut block_in_segment_index: usize = 0;
-    for block in &content[..block_index] {
-        if matches!(block, Block::ColumnBreak) {
-            segment_index += 1;
-            block_in_segment_index = 0;
-        } else {
-            block_in_segment_index += 1;
-        }
-    }
-    (segment_index, block_in_segment_index)
 }
 
 fn suppress_block_space_before(block: &mut Block) {
@@ -8083,7 +8013,10 @@ fn generate_block_inner(
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     match block {
-        Block::Paragraph(para) => generate_paragraph(out, para, ctx),
+        Block::Paragraph(para) => {
+            unequal_columns::write_paragraph_continuation(out, para, ctx)?;
+            generate_paragraph(out, para, ctx)
+        }
         Block::TableOfContents(contents) => {
             generate_table_of_contents(out, contents, ctx);
             Ok(())
@@ -8264,10 +8197,7 @@ fn generate_block_inner(
             generate_chart(out, chart);
             Ok(())
         }
-        Block::ColumnBreak => {
-            out.push_str("#colbreak()\n");
-            Ok(())
-        }
+        Block::ColumnBreak => unequal_columns::write_column_break(out, ctx),
     }
 }
 
@@ -9906,3 +9836,7 @@ mod section_alignment;
 
 #[path = "typst_gen_float_wrap.rs"]
 mod float_wrap;
+
+#[path = "typst_gen_unequal_columns.rs"]
+mod unequal_columns;
+use unequal_columns::{ColumnPlacement, UnequalColumns};

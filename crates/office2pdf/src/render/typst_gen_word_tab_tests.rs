@@ -505,6 +505,7 @@ fn tabs_in_columns_end_at_the_column() {
             num_columns: 2,
             spacing: 20.0,
             column_widths: None,
+            column_gaps: None,
             has_separator: false,
         });
         let number: Placed = probe.find("12");

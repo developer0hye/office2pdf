@@ -401,6 +401,12 @@ custom line-number styles and paragraph suppression are not supported. Multi-col
 number placement follows Typst's outside-margin behavior. Custom `FlowPage` values
 use `line_numbering: None` to disable numbering.
 
+DOCX section columns of different widths (`w:equalWidth="0"`) hold text that flows from
+column to column and page to page, as in Word. A list item, a table row or a paragraph
+with tabs moves to the next column as a whole, and footnotes stand below the columns at
+full width (#1874). Custom `ColumnLayout` values use `column_gaps: None` for gaps of one
+width.
+
 DOCX and PPTX default language tags set the PDF language and text-layout language.
 Per-run languages and DOCX East Asian/complex-script language tags are not yet used.
 

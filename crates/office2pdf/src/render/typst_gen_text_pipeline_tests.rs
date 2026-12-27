@@ -91,6 +91,7 @@ fn test_generate_flow_page_with_equal_columns() {
             num_columns: 2,
             spacing: 36.0,
             column_widths: None,
+            column_gaps: None,
             has_separator: false,
         }),
         line_grid_pitch: None,
@@ -127,6 +128,7 @@ fn test_generate_flow_page_with_three_columns() {
             num_columns: 3,
             spacing: 18.0,
             column_widths: None,
+            column_gaps: None,
             has_separator: false,
         }),
         line_grid_pitch: None,
@@ -141,38 +143,6 @@ fn test_generate_flow_page_with_three_columns() {
     assert!(
         result.contains("#columns(3, gutter: 18pt)"),
         "Should contain columns(3, ...). Got: {result}"
-    );
-}
-
-#[test]
-fn test_generate_flow_page_with_unequal_columns() {
-    let doc = make_doc(vec![Page::Flow(FlowPage {
-        first_header: None,
-        even_pages: None,
-        first_footer: None,
-        size: PageSize::default(),
-        margins: Margins::default(),
-        content: vec![make_paragraph("Unequal col text")],
-        header: None,
-        footer: None,
-        columns: Some(ColumnLayout {
-            num_columns: 2,
-            spacing: 36.0,
-            column_widths: Some(vec![300.0, 150.0]),
-            has_separator: false,
-        }),
-        line_grid_pitch: None,
-        line_grid_snaps_lines: false,
-        line_grid_snaps_cell_lines: false,
-        page_numbering: None,
-        page_borders: None,
-        line_numbering: None,
-        vertical_alignment: None,
-    })]);
-    let result = generate_typst(&doc).unwrap().source;
-    assert!(
-        result.contains("#grid(columns: (300pt, 150pt)"),
-        "Unequal columns should use grid(). Got: {result}"
     );
 }
 
@@ -195,6 +165,7 @@ fn test_generate_column_break() {
             num_columns: 2,
             spacing: 36.0,
             column_widths: None,
+            column_gaps: None,
             has_separator: false,
         }),
         line_grid_pitch: None,
@@ -435,21 +406,6 @@ fn test_generate_shape_shadow_all_kinds() {
             "Codegen should not panic for shape kind {kind:?} with shadow"
         );
     }
-}
-
-#[test]
-fn test_column_break_with_empty_content() {
-    let segments = split_at_column_breaks(&[]);
-    assert_eq!(segments.len(), 1);
-    assert!(segments[0].is_empty());
-}
-
-#[test]
-fn test_column_break_only_breaks() {
-    let blocks = vec![Block::ColumnBreak, Block::ColumnBreak];
-    let segments = split_at_column_breaks(&blocks);
-    assert_eq!(segments.len(), 3);
-    assert!(segments.iter().all(|segment| segment.is_empty()));
 }
 
 // --- US-315: text escaping for Typst-significant characters ---
@@ -4335,6 +4291,7 @@ const EQUAL_TWO_COLUMNS: ColumnLayout = ColumnLayout {
     num_columns: 2,
     spacing: 36.0,
     column_widths: None,
+    column_gaps: None,
     has_separator: false,
 };
 
@@ -4351,6 +4308,7 @@ fn continuous_column_section_source(has_separator: bool) -> String {
         num_columns: 2,
         spacing: 12.0,
         column_widths: None,
+        column_gaps: None,
         has_separator,
     });
     let following_section: Page = match make_flow_page(vec![make_paragraph("Following section")]) {
@@ -4590,43 +4548,12 @@ fn test_empty_paragraph_after_column_break_does_not_keep_its_before_spacing() {
 
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
-fn test_space_before_survives_unequal_column_break() {
-    let unequal = ColumnLayout {
-        num_columns: 2,
-        spacing: 36.0,
-        column_widths: Some(vec![300.0, 150.0]),
-        has_separator: false,
-    };
-    let mut continuation = make_paragraph("After unequal column break");
-    let Block::Paragraph(paragraph) = &mut continuation else {
-        unreachable!();
-    };
-    paragraph.style.space_before = Some(21.0);
-    let (source, _) = column_section_layout(
-        vec![
-            make_paragraph("Before unequal column break"),
-            Block::ColumnBreak,
-            continuation,
-        ],
-        Some(unequal),
-    );
-
-    let column_break_cell = source
-        .find("After unequal column break")
-        .expect("second grid cell emitted");
-    let gap = source[..column_break_cell]
-        .rfind("#v(21pt, weak: false)")
-        .expect("the gap must be explicit in the new grid cell");
-    assert!(gap < column_break_cell, "{source}");
-}
-
-#[test]
-#[cfg(not(target_arch = "wasm32"))]
 fn test_page_break_inside_unequal_columns_breaks_the_page() {
     let unequal = ColumnLayout {
         num_columns: 2,
         spacing: 36.0,
         column_widths: Some(vec![300.0, 150.0]),
+        column_gaps: None,
         has_separator: false,
     };
     // A column break moves to the next column and a page break to the next
@@ -4650,7 +4577,7 @@ fn test_page_break_inside_unequal_columns_breaks_the_page() {
         "the page break is the only thing that moves the page: {source}"
     );
     assert_eq!(
-        source.matches("#grid(columns: (300pt, 150pt)").count(),
+        source.matches("(300pt, 150pt, ), (36pt, )").count(),
         2,
         "the declared column widths apply again after the break: {source}"
     );

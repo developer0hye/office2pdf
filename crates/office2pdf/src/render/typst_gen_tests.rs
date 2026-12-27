@@ -551,6 +551,7 @@ fn continuous_section_columns_do_not_add_typst_block_spacing() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -827,6 +828,7 @@ fn continuous_section_columns_start_without_typst_block_spacing() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -902,6 +904,7 @@ fn continuous_section_balancing_keeps_paragraphs_in_one_column() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -989,6 +992,7 @@ fn continuous_section_uses_its_horizontal_margins_on_the_current_page() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 

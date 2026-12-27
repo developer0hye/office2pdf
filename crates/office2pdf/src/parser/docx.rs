@@ -61,7 +61,7 @@ use self::styles::{
     get_paragraph_style_id, merge_paragraph_style, merge_text_style, paragraph_style_frames,
     resolve_doc_default_text_style,
 };
-use self::tables::{convert_table, convert_table_in_text_box};
+use self::tables::{ColumnsAtTable, convert_table, convert_table_in_text_box};
 #[cfg(test)]
 use self::text::{
     RunFontFamilies, extract_pair_kerning, extract_tab_stops, resolve_highlight_color,
@@ -385,6 +385,8 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 )
                 .with_gaps_that_add_up(paragraph_gaps_add_up(data)),
                 page_breaks_move_the_mark: page_breaks_move_the_mark(data),
+                column_breaks_move_the_mark: std::cell::Cell::new(false),
+                columns_at_table: std::cell::Cell::new(None),
                 page_breaks_before: PageBreakBeforeContext::from_xml(
                     doc_xml.as_deref(),
                     styles_xml.as_deref(),
@@ -444,6 +446,8 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 word_wraps: WordWrapContext::from_xml(None),
                 contextual_spacing: ContextualSpacingContext::from_xml(None, None),
                 page_breaks_move_the_mark: false,
+                column_breaks_move_the_mark: std::cell::Cell::new(false),
+                columns_at_table: std::cell::Cell::new(None),
                 page_breaks_before: PageBreakBeforeContext::from_xml(None, None),
                 paragraph_marks: ParagraphMarkContext::from_xml(None),
                 fields: FieldContext::default(),
@@ -631,6 +635,18 @@ impl Parser for DocxParser {
             {
                 elements.push(TaggedElement::Plain(vec![block]));
             }
+            let columns: Option<&ColumnLayout> = column_layouts
+                .get(section_layout_index)
+                .and_then(Option::as_ref);
+            // TODO(#1874): the mark takes that line in columns of equal width as well, where
+            // it is still dropped.
+            ctx.column_breaks_move_the_mark
+                .set(columns.is_some_and(ColumnLayout::columns_differ));
+            ctx.columns_at_table.set(
+                columns
+                    .filter(|_| matches!(child, docx_rs::DocumentChild::Table(_)))
+                    .and_then(|columns| ColumnsAtTable::after(columns, &elements)),
+            );
             let mut dropped_mark_after: Option<f64> = None;
             let section_starts_continuously: bool = section_start > 0
                 && next_section_starts_continuously(
@@ -2562,14 +2578,18 @@ fn convert_paragraph_blocks(
     // page or column break is a break carrier: Word uses it only to force the
     // break, so it must not add a line box on the new page. An empty paragraph
     // with no break is a deliberate blank line and is still kept. So is the mark
-    // that a compatibility setting moves to the page the break starts.
-    let mark_moves_to_new_page: bool = ctx.page_breaks_move_the_mark
-        && place.is_in_page_flow
+    // that a compatibility setting moves to the page the break starts, and the
+    // one after a column break.
+    let mark_moves_with_break: bool = place.is_in_page_flow
         && !mark_is_removed
         && runs.is_empty()
-        && matches!(out[paragraph_block_start..].last(), Some(Block::PageBreak));
+        && match out[paragraph_block_start..].last() {
+            Some(Block::PageBreak) => ctx.page_breaks_move_the_mark,
+            Some(Block::ColumnBreak) => ctx.column_breaks_move_the_mark.get(),
+            _ => false,
+        };
     let is_layout_break_carrier: bool =
-        emitted_layout_break && runs.is_empty() && !mark_moves_to_new_page;
+        emitted_layout_break && runs.is_empty() && !mark_moves_with_break;
 
     if !is_layout_break_carrier
         && (!runs.is_empty()
@@ -2603,8 +2623,14 @@ fn convert_paragraph_blocks(
     }
 
     normalize_split_paragraph_styles(out, paragraph_block_start);
-    if mark_moves_to_new_page {
-        move_gap_below_to_mark(&mut out[paragraph_block_start..]);
+    if mark_moves_with_break {
+        match &mut out[paragraph_block_start..] {
+            // The break takes a line of its own before it.
+            [Block::ColumnBreak, Block::Paragraph(mark)] => {
+                mark.style.starts_after_layout_break = true;
+            }
+            fragments => move_gap_below_to_mark(fragments),
+        }
     }
 }
 

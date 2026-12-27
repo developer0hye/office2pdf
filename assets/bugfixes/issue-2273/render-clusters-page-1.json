@@ -1,0 +1,3991 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 60.0,
+        "width": 0.96,
+        "x": 414.72,
+        "y": 142.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two rules between the columns and the right edge of the table. Our rules are 1pt wide and end at 231.6pt, Word's are 0.72pt wide and end at 232.1pt, both from 125.1pt. The table's right border stands at 415.0pt, Word's at 414.5pt."
+      },
+      "id": "p1-1c577dcb1f53",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 55.7568,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.96,
+        "x": 444.0,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-5e059a25663f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 106.08,
+        "width": 0.48,
+        "x": 423.36,
+        "y": 125.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two rules between the columns and the right edge of the table. Our rules are 1pt wide and end at 231.6pt, Word's are 0.72pt wide and end at 232.1pt, both from 125.1pt. The table's right border stands at 415.0pt, Word's at 414.5pt."
+      },
+      "id": "p1-b84c97f1ca2f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 106.08,
+        "width": 0.48,
+        "x": 170.4,
+        "y": 125.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two rules between the columns and the right edge of the table. Our rules are 1pt wide and end at 231.6pt, Word's are 0.72pt wide and end at 232.1pt, both from 125.1pt. The table's right border stands at 415.0pt, Word's at 414.5pt."
+      },
+      "id": "p1-b31bca017d75",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 447.36,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-2bd8ba011899",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 193.44,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f0ff40cc0fce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 251.52,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a8d76a755897",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 251.52,
+        "y": 285.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d382f116e32f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 494.88,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-978c91099181",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 323.52,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e89f710198ff",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 329.28,
+        "y": 192.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9f6cd8fc36c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 180.96,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-4f011e70e9d6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 105.6,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-c3f8cd286193",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 329.76,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f58a45694eb0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 238.08,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b60ef9557b85",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 302.4,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0c1023a1881d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 432.0,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b268159da5de",
+      "region": "right"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 291.36,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1432d05dbf21",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 458.4,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-cf0820cccd43",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 338.88,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a807bd8f57c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 188.64,
+        "y": 194.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-8ae26396a760",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 492.0,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-63edf198bc54",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 294.72,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d911c9ac86cf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 316.32,
+        "y": 168.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b76c519ceb82",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 342.24,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-20874758990c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 143.04,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-830c66c1ed9a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.0,
+        "x": 443.52,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6722335d910c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 338.4,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-80ad880d0d1c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 394.56,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-48ba78383e41",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 366.24,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-410bfd7d2d1c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 271.2,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-472f0436206b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 359.04,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1e5f890b5327",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 211.2,
+        "y": 372.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f22b06cf356b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 486.72,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f5f5e2f018fc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 449.28,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6fd3a09b7e8e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 238.08,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0466c689f718",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 287.52,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e140e50996ce",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 208.32,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e723cae3b3fe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 279.36,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-c0973ef1423a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 413.76,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-8763cb3740fc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 363.84,
+        "y": 273.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7aae26afc6bf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 408.0,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-c8a6d08be835",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 72.48,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e88335f9d91d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 307.2,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-dad706f54550",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 214.08,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-298eef2e9d8a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 328.32,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-91d4689b6d49",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 83.52,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-23c23697aba0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 334.56,
+        "y": 348.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7b86689d58f1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 482.88,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-30859adaf77c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 114.72,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-3fbd5210bb44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 126.72,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0f71b83ddb85",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 120.96,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e9356e134ada",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 355.2,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-4d5200e14df4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 233.76,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e5ea4eccef75",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 382.56,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0c0f64874d18",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 255.36,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-057d225d9b7f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 411.84,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-26f891bc85eb",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 274.08,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-eebe333d7150",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 418.08,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-96ea6e9fe565",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 156.96,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-874b4f70f79b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 374.88,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9010e2128915",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 9.6,
+        "x": 299.52,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-81d1f2406910",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 112.8,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b524c25d96f1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 98.4,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d3d93c979967",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 228.0,
+        "y": 371.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-c7fc73e0b7ff",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 216.96,
+        "y": 194.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-03f33881d578",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 472.32,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-50616aeb85a4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 475.68,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f754aa3df1bd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 276.96,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9142623479a8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 151.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-8dc28c38fdc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 329.76,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b893b8743768",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.76,
+        "y": 151.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b2c4ae16edb3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 197.28,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-deeaaa995355",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 152.64,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e3bf73941857",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 456.48,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e0dc68a0a8dc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 319.2,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-cf8cd50a2551",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 219.36,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-58f3930825cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 102.72,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-325c0d450bac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 318.72,
+        "y": 194.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1c69f41e23ce",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-603934c0e58d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 213.6,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f010784ad99b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 450.72,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-360459b372e4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 264.48,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7e4d93389b56",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 278.4,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-11c5b6d5406f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 315.36,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a8d31d5ad6c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 300.0,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f4970a479668",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 363.36,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-77c95f18218b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-827e3b1255ad",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 192.0,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6a909e1f5b51",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 486.72,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-559a2e518d76",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 187.68,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1311f4527698",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 326.4,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-af57d566cfe0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 377.28,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-412cab88045b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 486.24,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e2cb2ffbc062",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 345.6,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e7d67792bbdf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 319.68,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1239e38f81cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 130.08,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9739fca2d60d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 173.28,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-623a96d64f0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 98.88,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1afb6f8214bc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 102.24,
+        "y": 151.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-08f63cefbfd2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 129.6,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6b82f900b9ae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 152.16,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ac9417105596",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 259.68,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-41382ce2c9fa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 382.08,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-155c93b4e28a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 183.84,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-34f7ebadcd7e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 274.08,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-10ae51dd7081",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 287.04,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-dcf38b48d59d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 294.24,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-357f30d7f128",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 125.28,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-22f368bb19f5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 322.56,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f4ea27ce11e5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 246.24,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-aae7ed71eaed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 189.12,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-51b87c19fd8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 365.28,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-2b1ad3c35abe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 103.2,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-769125cd8fc2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 103.2,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-14e30c2d4ba2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 273.12,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-063a5fec5418",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 180.96,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7181e6d8ef9b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 92.64,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-2a0445931b51",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 328.32,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-08477277a858",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 193.92,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b7f80af4a9ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 133.92,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-54607dffa810",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 343.68,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-61891b893800",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 254.4,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-11e50feaa63c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 377.76,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a8f35f03b3b4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 418.56,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d702622e4801",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d562d81d3f69",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 324.96,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b96b91658790",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 317.28,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-646a39011176",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 393.12,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-dc4b836f5b0f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 135.36,
+        "y": 371.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a149dc2b05d1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 505.44,
+        "y": 285.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-fa0c5a47e03f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 79.68,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0d6155dd3557",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 495.84,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-70ed8b184113",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 205.92,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-eb066e38ff21",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 172.8,
+        "y": 285.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0242a8db192b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 219.36,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9b265a0bbb4c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 195.84,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0066bbe5c12e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 203.04,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a249c48e5953",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 474.72,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7349c086c8bb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 309.12,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f1a644d1cbf4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 220.32,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-5b23b682fd1c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 285.12,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-53d495fe800a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 120.0,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ae493fa12ce4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 282.72,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-69b22bdd01e7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 141.12,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-2d09b1bb8a41",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 91.68,
+        "y": 138.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-fd3a3bea1615",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 96.96,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ab9a0c7c7a7c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 480.0,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b6ed1a8411e5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 354.24,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-5c0f04620a30",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 111.36,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a410d91a0ecf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 458.88,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-bae4f2529f03",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 254.4,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-39a581e7e5f3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 286.56,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-3e6a0672bcfb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 388.8,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-be22fb655a63",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 156.96,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7801153d7476",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 358.08,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-df6031cc3f30",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 335.52,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-86b7399b09aa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 474.24,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-cca613393315",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 181.44,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f122f2eb1afb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 426.24,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e094710a0762",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 303.36,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0d637d9fbefc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 167.52,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-aa5fce4ea9e1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 409.44,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-67484d6619b1",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 139.2,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-89653348df42",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 151.68,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-05dad543a67a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 196.8,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-8815940c14a1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 270.24,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-5186d2938164",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 360.48,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-27a30d4c53aa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 158.4,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-cab1b2ef0d87",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 122.88,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-62acd7931b47",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 186.72,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ae38030b38a1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ee9272ad2dce",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 192.96,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-92831f4449dd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 130.08,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7d275412e7b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 303.36,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-72e086b90ce3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-dd8dcefb56d9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 352.8,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-74db8ad2bc12",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 210.72,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b0c712c477bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 80.64,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1523022d77ef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 321.12,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-38d799f03eab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 372.96,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a2210be6d4dc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 131.04,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-bbe5d9d02b24",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 134.4,
+        "y": 151.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-166d24b2a5c9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 238.56,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ede6882599be",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 336.96,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-cf5cfc463e04",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 420.48,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-e479e5e62c33",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 181.44,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-bbdd61362cb2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 241.44,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-dec32182bc11",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 202.56,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-8811e52858b3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 176.64,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-be69b88b634f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 381.6,
+        "y": 285.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6142ca610068",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 157.92,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1e19d9c61f6e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 119.52,
+        "y": 151.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-308b44cd6da9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 147.36,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b6d533fde52b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 179.04,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a7e336e8b9c0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 443.04,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-32b931fef056",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 439.2,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-01752782669c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 365.76,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-de58ebd81003",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 153.6,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-bcabb4a11da7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 249.12,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9dd00e8da71d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 456.96,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b52f93856aab",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 390.24,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9eead78938d2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 429.12,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-353577115018",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 187.2,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-98853546114a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 330.72,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f5ed3e702d68",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 467.52,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-85c20024efa8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 393.6,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a98c4cbf3422",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 383.04,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-c31764fd584d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 323.52,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-f2662308db1f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 459.36,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-cbf9f902872a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 478.08,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-36b0e2416aaa",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 513.6,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-7c72fedde0c1",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 414.72,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ee0aff81f6cc",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 398.88,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b9514904a8c5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 279.84,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-c4a3ea8a7529",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 397.44,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-5d999d9731ea",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 494.4,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9e50b81c94e0",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 265.92,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-4c981e1592cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 135.36,
+        "y": 264.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-86205e4f9636",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 246.24,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-b8ad3ca9209e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 374.88,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-ac9fabc9ce3f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 304.32,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a5d58aca2de6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 315.36,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-1b0e78d7d473",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 388.8,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-36cd11d6691e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 97.92,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6d26bb9ec608",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 263.52,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-9c4c53fe01e2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 310.08,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d12468d299f6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 210.24,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-97e4fbf33416",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 387.36,
+        "y": 285.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-4305a60bd0bf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 398.4,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-03018d152a2b",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 457.92,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-a50f9573bf92",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 311.52,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-6d0ca311c0c0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 433.92,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-5a19c3cd975b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 423.36,
+        "y": 299.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d6dfff7ed9dd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 332.16,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-525970200016",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 240.48,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-959720bfc6a1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 465.12,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-0d6dfb7569da",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 338.88,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-84bb6ce2c8cc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 315.84,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-de74c3320a00",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 281.76,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-661bb024819f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 505.92,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-eb62e1dc0318",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 246.72,
+        "y": 297.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-585d06c2d033",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 146.4,
+        "y": 262.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-75cf0c8b38ef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 207.84,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-41beaa7b7429",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 176.16,
+        "y": 276.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-de0d40a5d82f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 304.8,
+        "y": 192.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-d90177c22916",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 211.68,
+        "y": 192.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-222a92fa1f09",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 272.16,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of lines that match Word one for one: all 34 matched text objects keep their words and line ends, none is missing, extra or wrapped differently. The mean vertical distance is 0.28pt. The largest is -0.58pt, on 'clerk, who stamps it, writes the', in the section below the table: the table's last bottom border of 0.48pt takes no height of its own in our output, so what follows stands that much higher."
+      },
+      "id": "p1-307d4949dc59",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 248,
+    "duplicate": 0,
+    "total": 248,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

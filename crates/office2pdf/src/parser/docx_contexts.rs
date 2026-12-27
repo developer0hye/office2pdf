@@ -83,6 +83,7 @@ pub(super) use word_wrap::{WordWrapContext, scan_style_word_wrap};
 pub(super) use wrap::{WrapContext, build_wrap_context_from_xml};
 
 use super::lists::NumberingContext;
+use super::tables::ColumnsAtTable;
 use super::text::ThemeFonts;
 
 /// Bundled conversion contexts threaded through the recursive DOCX call tree.
@@ -116,6 +117,11 @@ pub(super) struct DocxConversionContext {
     /// Whether the paragraph mark after a page break is a line of the page the break starts
     /// (`w:splitPgBreakAndParaMark`, issue #2907).
     pub(super) page_breaks_move_the_mark: bool,
+    /// Whether the paragraph mark after a column break is a line of the column the break
+    /// starts, in the section being converted (issue #2273).
+    pub(super) column_breaks_move_the_mark: std::cell::Cell<bool>,
+    /// The columns around the next table of the body, taken when it is converted.
+    pub(super) columns_at_table: std::cell::Cell<Option<ColumnsAtTable>>,
     /// Which paragraph marks a tracked deletion or move removed from the final
     /// document, so those paragraphs merge into the next one (issue #1710).
     pub(super) paragraph_marks: ParagraphMarkContext,
@@ -165,6 +171,8 @@ impl DocxConversionContext {
             page_breaks_before: PageBreakBeforeContext::from_xml(story_xml, styles_xml),
             // A header or footer starts no page.
             page_breaks_move_the_mark: false,
+            column_breaks_move_the_mark: std::cell::Cell::new(false),
+            columns_at_table: std::cell::Cell::new(None),
             paragraph_marks: ParagraphMarkContext::from_xml(story_xml),
             fields: FieldContext::for_header_footer_story(),
             default_paragraph_style_is_defined,

@@ -93,8 +93,29 @@ pub struct ColumnLayout {
     pub spacing: f64,
     /// Optional per-column widths in points. When `None`, columns are equal width.
     pub column_widths: Option<Vec<f64>>,
+    /// The width in points of the gap after each column but the last. When
+    /// `None`, every gap is as wide as `spacing`.
+    pub column_gaps: Option<Vec<f64>>,
     /// Whether Word's `<w:cols w:sep="true"/>` requests rules between columns.
     pub has_separator: bool,
+}
+
+impl ColumnLayout {
+    /// How far apart the widths of columns that are meant to be equal can be, in points:
+    /// documents state them rounded.
+    pub(crate) const WIDTH_TOLERANCE_PT: f64 = 1.0;
+
+    /// Whether the columns or the gaps between them have widths of their own.
+    pub(crate) fn columns_differ(&self) -> bool {
+        [&self.column_widths, &self.column_gaps]
+            .into_iter()
+            .flatten()
+            .any(|values| {
+                values
+                    .iter()
+                    .any(|value| (value - values[0]).abs() >= Self::WIDTH_TOLERANCE_PT)
+            })
+    }
 }
 
 /// A flowing-content page (DOCX).

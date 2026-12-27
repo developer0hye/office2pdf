@@ -11,6 +11,8 @@ pub(in super::super) struct TableHeaderInfo {
     /// docx-rs reads the table position's other attributes but not these two
     /// (issue #2229).
     pub(in super::super) vertical_from_text_twips: (Option<f64>, Option<f64>),
+    /// Whether `w:tblLayout` keeps the stated widths, which docx-rs drops as well.
+    pub(in super::super) has_fixed_layout: bool,
 }
 
 pub(in super::super) struct TableHeaderContext {
@@ -52,6 +54,7 @@ struct TableHeaderScanState {
     is_visual_rtl: bool,
     cant_split_rows: Vec<bool>,
     vertical_from_text_twips: (Option<f64>, Option<f64>),
+    has_fixed_layout: bool,
 }
 
 #[cfg(test)]
@@ -86,6 +89,7 @@ fn scan_table_headers_impl(xml: &str) -> Vec<TableHeaderInfo> {
                         is_visual_rtl: false,
                         cant_split_rows: Vec::new(),
                         vertical_from_text_twips: (None, None),
+                        has_fixed_layout: false,
                     });
                 }
                 b"tblPr" => {
@@ -123,6 +127,13 @@ fn scan_table_headers_impl(xml: &str) -> Vec<TableHeaderInfo> {
                         && on_off_element_is_enabled(element)
                     {
                         state.is_visual_rtl = true;
+                    }
+                }
+                b"tblLayout" => {
+                    if let Some(state) = stack.last_mut()
+                        && state.in_table_properties
+                    {
+                        state.has_fixed_layout = is_fixed_layout(element);
                     }
                 }
                 b"tblpPr" => {
@@ -170,6 +181,13 @@ fn scan_table_headers_impl(xml: &str) -> Vec<TableHeaderInfo> {
                         state.is_visual_rtl = true;
                     }
                 }
+                b"tblLayout" => {
+                    if let Some(state) = stack.last_mut()
+                        && state.in_table_properties
+                    {
+                        state.has_fixed_layout = is_fixed_layout(element);
+                    }
+                }
                 b"tblpPr" => {
                     if let Some(state) = stack.last_mut()
                         && state.in_table_properties
@@ -197,6 +215,7 @@ fn scan_table_headers_impl(xml: &str) -> Vec<TableHeaderInfo> {
                         headers[state.table_index].cant_split_rows = state.cant_split_rows;
                         headers[state.table_index].vertical_from_text_twips =
                             state.vertical_from_text_twips;
+                        headers[state.table_index].has_fixed_layout = state.has_fixed_layout;
                     }
                 }
                 _ => {}
@@ -243,6 +262,12 @@ fn vertical_from_text_twips(
             .filter(|twips| twips.is_finite());
     }
     distances
+}
+
+fn is_fixed_layout(element: &quick_xml::events::BytesStart<'_>) -> bool {
+    element.attributes().flatten().any(|attribute| {
+        attribute.key.local_name().as_ref() == b"type" && attribute.value.as_ref() == b"fixed"
+    })
 }
 
 fn on_off_element_is_enabled(element: &quick_xml::events::BytesStart<'_>) -> bool {
