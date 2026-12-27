@@ -6054,8 +6054,8 @@ fn fitted_budget_title_rests_its_rounded_descent_on_the_native_row_boundary() {
 /// (#1773). The month headers hold text that ends in a space, which Excel
 /// counts in the width it places them by, right-aligned (#1774) as well as in
 /// the centred `JAN ` and `% INC ` (#1761). `YEAR` and those headers are
-/// Cambria Bold, whose substitutes round to different whole-point widths, so
-/// they are checked only when Cambria itself shapes them.
+/// Cambria Bold, whose substitutes round to different whole-point widths and
+/// have other line boxes, so they are checked only where Cambria is installed.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn fitted_budget_placed_cells_start_at_native_edges_in_every_format_section() {
@@ -6085,6 +6085,9 @@ fn fitted_budget_placed_cells_start_at_native_edges_in_every_format_section() {
         ("JAN", "Cambria", 699.66, 424.32),
         ("% INC", "Cambria", 695.76, 499.98),
     ] {
+        if !crate::test_support::has_own_face(face) {
+            continue;
+        }
         let matches: Vec<_> = runs
             .iter()
             .filter(|run| {
@@ -6101,9 +6104,7 @@ fn fitted_budget_placed_cells_start_at_native_edges_in_every_format_section() {
             continue;
         }
         if matches[0].family != face {
-            if face == "Trebuchet MS" {
-                differences.push(format!("{text}: shaped with {}", matches[0].family));
-            }
+            differences.push(format!("{text}: shaped with {}", matches[0].family));
             continue;
         }
         if (matches[0].left_pt - native_left_pt).abs() > 0.01 {
