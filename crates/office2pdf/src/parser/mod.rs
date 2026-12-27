@@ -19,6 +19,7 @@ mod docx_sequence_fields;
 mod docx_small_capitals;
 mod docx_story_parts;
 mod docx_story_scans;
+mod docx_strict_forms;
 mod docx_toggles;
 mod docx_vml_pictures;
 mod drawing_description;
