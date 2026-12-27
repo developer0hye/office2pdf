@@ -860,7 +860,7 @@ pub(super) fn generate_fixed_text_list(out: &mut String, list: &List) {
             paragraph,
             &level_style,
             &marker_text,
-            fixed_text_list_alignment(style.alignment),
+            fixed_text_list_alignment(style),
             None,
             None,
         );
@@ -877,10 +877,13 @@ pub(super) fn generate_fixed_text_list(out: &mut String, list: &List) {
     out.push('\n');
 }
 
-fn fixed_text_list_alignment(alignment: Option<Alignment>) -> Option<&'static str> {
-    match alignment {
+/// The alignment that an item states, where it is not the one its lines have anyway.
+fn fixed_text_list_alignment(style: &ParagraphStyle) -> Option<&'static str> {
+    match slide_paragraph_alignment(style) {
         Some(Alignment::Center) => Some("center"),
         Some(Alignment::Right) => Some("right"),
+        Some(Alignment::Left) if runs_right_to_left(style) => Some("left"),
+        Some(Alignment::Justify) if runs_right_to_left(style) => Some("right"),
         _ => None,
     }
 }
@@ -897,7 +900,11 @@ fn write_fixed_text_list_item(
     let inset: Insets = fixed_text_paragraph_inset(&paragraph.style);
     let has_inset: bool = inset.left > 0.0 || inset.right > 0.0;
     let hanging_indent_pt: Option<f64> = fixed_text_paragraph_hanging_indent_pt(&paragraph.style);
-    let use_marker_grid: bool = list_style.kind == ListKind::Ordered && hanging_indent_pt.is_some();
+    // The grid holds the marker at the left edge of the box. In a right-to-left paragraph
+    // PowerPoint keeps it beside the text at the right, which `algn="l"` takes to the left.
+    let use_marker_grid: bool = list_style.kind == ListKind::Ordered
+        && hanging_indent_pt.is_some()
+        && !runs_right_to_left(&paragraph.style);
 
     out.push_str("#block(width: ");
     if let Some(width_pt) = available_width_pt {
@@ -1048,19 +1055,45 @@ fn trim_fixed_text_list_body_runs(runs: &[Run]) -> Vec<Run> {
 }
 
 /// Seat the first line at its own origin; a hanging-indent wrapper moves every
-/// continuation line back to the paragraph's declared left margin.
+/// continuation line back to the paragraph's declared margin.
 pub(super) fn fixed_text_paragraph_inset(style: &ParagraphStyle) -> Insets {
-    let left_inset: f64 = if fixed_text_paragraph_hanging_indent_pt(style).is_some() {
+    let start_pt: f64 = if fixed_text_paragraph_hanging_indent_pt(style).is_some() {
         fixed_text_paragraph_first_line_origin_pt(style)
     } else {
         style.indent_left.unwrap_or(0.0).max(0.0)
     };
+    fixed_text_inset_from_start(style, start_pt)
+}
+
+/// The inset of a slide paragraph whose lines start `start_pt` from the edge of the box.
+///
+/// `a:pPr marL` names the left side, but PowerPoint for Mac 16.118 counts it from the edge
+/// where the paragraph starts: with `rtl="1"` from the right one. `marR` has no effect
+/// there (issue #2991).
+pub(super) fn fixed_text_inset_from_start(style: &ParagraphStyle, start_pt: f64) -> Insets {
+    let (left, right) = if runs_right_to_left(style) {
+        (0.0, start_pt)
+    } else {
+        (start_pt, style.indent_right.unwrap_or(0.0).max(0.0))
+    };
     Insets {
         top: 0.0,
-        right: style.indent_right.unwrap_or(0.0).max(0.0),
+        right,
         bottom: 0.0,
-        left: left_inset,
+        left,
     }
+}
+
+/// The side a slide paragraph stands at. PowerPoint puts one without `algn` at the left even
+/// if it runs from right to left, where Typst starts its lines at the right.
+pub(super) fn slide_paragraph_alignment(style: &ParagraphStyle) -> Option<Alignment> {
+    style
+        .alignment
+        .or(runs_right_to_left(style).then_some(Alignment::Left))
+}
+
+pub(super) fn runs_right_to_left(style: &ParagraphStyle) -> bool {
+    matches!(style.direction, Some(TextDirection::Rtl))
 }
 
 fn write_fixed_text_list_item_paragraph(
@@ -1096,8 +1129,7 @@ fn write_fixed_text_list_item_paragraph(
         out.push_str("#par[");
     }
 
-    let runs_right_to_left: bool = matches!(style.direction, Some(TextDirection::Rtl));
-    let write_runs = if starts_with_marker && runs_right_to_left {
+    let write_runs = if starts_with_marker && runs_right_to_left(style) {
         generate_right_to_left_item_runs_with_tabs
     } else {
         generate_runs_with_tabs
@@ -1469,7 +1501,7 @@ fn write_fixed_text_list_line_settings(out: &mut String, style: &ParagraphStyle,
         out.push_str("  #set par(justify: true)\n");
         write_east_asian_justification_limits(out, runs);
     }
-    if matches!(style.direction, Some(TextDirection::Rtl)) {
+    if runs_right_to_left(style) {
         out.push_str("  #set text(dir: rtl)\n");
     }
 }

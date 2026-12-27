@@ -549,6 +549,10 @@ mod left_to_right_tests;
 #[path = "pptx_right_to_left_tests.rs"]
 mod right_to_left_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_right_to_left_indent_tests.rs"]
+mod right_to_left_indent_tests;
+
 #[path = "pptx_placeholder_style_tests.rs"]
 mod placeholder_style_tests;
 

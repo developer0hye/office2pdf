@@ -4206,9 +4206,10 @@ fn generate_powerpoint_runs_on_paragraph_grid(
     // so each line re-anchors by the paragraph's own: a centred table cell
     // stayed centred in the reference while the first stack build flushed it
     // to the left edge.
-    let anchor: &str = match style.alignment {
+    let anchor: &str = match slide_paragraph_alignment(style) {
         Some(Alignment::Center) => "top + center",
         Some(Alignment::Right) => "top + right",
+        Some(Alignment::Justify) if runs_right_to_left(style) => "top + right",
         _ => "top + left",
     };
     let first_line_shift_pt: f64 = first_line_shift_at_anchor_pt(style);
@@ -4234,14 +4235,16 @@ fn generate_powerpoint_runs_on_paragraph_grid(
 }
 
 /// How far the anchor of the first line stands from that of the other lines. The indent
-/// moves the left edge of the line, so its middle moves by half as much and its right edge
-/// not at all.
+/// moves the edge where the line starts, so its middle moves by half as much and its other
+/// edge not at all.
 fn first_line_shift_at_anchor_pt(style: &ParagraphStyle) -> f64 {
     let indent_pt: f64 = powerpoint_first_line_indent_pt(style);
-    match style.alignment {
-        Some(Alignment::Center) => indent_pt / 2.0,
-        Some(Alignment::Right) => 0.0,
-        _ => indent_pt,
+    match (slide_paragraph_alignment(style), runs_right_to_left(style)) {
+        (Some(Alignment::Center), false) => indent_pt / 2.0,
+        (Some(Alignment::Center), true) => -indent_pt / 2.0,
+        (Some(Alignment::Right), false) | (Some(Alignment::Left), true) => 0.0,
+        (_, false) => indent_pt,
+        (_, true) => -indent_pt,
     }
 }
 
@@ -4270,7 +4273,9 @@ fn powerpoint_hard_break_stack_settings(
     available_measure_pt: Option<f64>,
 ) -> Option<(f64, PowerPointHardBreakLineMetrics)> {
     let measure_pt: f64 = available_measure_pt.map(|measure| {
-        measure - style.indent_left.unwrap_or(0.0) - style.indent_right.unwrap_or(0.0)
+        let inset: Insets =
+            fixed_text_inset_from_start(style, style.indent_left.unwrap_or(0.0).max(0.0));
+        measure - inset.left - inset.right
     })?;
     let shortest_line_pt: f64 = measure_pt - powerpoint_first_line_indent_pt(style).max(0.0);
     if shortest_line_pt <= 0.0 {

@@ -29,9 +29,10 @@ use self::diagrams::{
 use self::fmt::*;
 use self::lists::{
     ListEojeolWrap, can_render_fixed_text_list_inline, common_text_style,
-    fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset, generate_fixed_text_list,
-    generate_list, generate_slide_list, with_added_paragraph_gaps, write_common_text_settings,
-    write_fixed_text_default_par_settings,
+    fixed_text_inset_from_start, fixed_text_paragraph_hanging_indent_pt,
+    fixed_text_paragraph_inset, generate_fixed_text_list, generate_list, generate_slide_list,
+    runs_right_to_left, slide_paragraph_alignment, with_added_paragraph_gaps,
+    write_common_text_settings, write_fixed_text_default_par_settings,
 };
 use self::shapes::{
     clamp_ring_corner_radius, generate_shape, shadow_alpha, shadow_outline_outset,
@@ -9593,10 +9594,11 @@ fn generate_fixed_text_paragraph(
     // A stack of lines places its first line itself, from the paragraph's left indent.
     let uses_line_stack: bool =
         !no_wrap && powerpoint_hard_breaks_use_line_stack(&para.runs, style, available_width_pt);
-    let mut inset: Insets = fixed_text_paragraph_inset(style);
-    if uses_line_stack {
-        inset.left = style.indent_left.unwrap_or(0.0).max(0.0);
-    }
+    let inset: Insets = if uses_line_stack {
+        fixed_text_inset_from_start(style, style.indent_left.unwrap_or(0.0).max(0.0))
+    } else {
+        fixed_text_paragraph_inset(style)
+    };
     let has_inset: bool = inset.left > 0.0 || inset.right > 0.0;
     let hanging_indent_pt: Option<f64> =
         fixed_text_paragraph_hanging_indent_pt(style).filter(|_| !uses_line_stack);
@@ -9659,21 +9661,17 @@ fn generate_fixed_text_paragraph(
         snap.write_open(out);
     }
 
-    let alignment = style.alignment;
-    let use_align = matches!(
-        alignment,
-        Some(Alignment::Center) | Some(Alignment::Right) | Some(Alignment::Left)
-    );
-
     // Use #block(width: 100%)[#set align(...); content] to ensure alignment
     // works reliably inside #context + measure() vertical centering.
-    if use_align {
-        let align_str = match alignment {
-            Some(Alignment::Left) => "left",
-            Some(Alignment::Center) => "center",
-            Some(Alignment::Right) => "right",
-            _ => "left",
-        };
+    let align_str: Option<&str> = match slide_paragraph_alignment(style) {
+        Some(Alignment::Left) => Some("left"),
+        Some(Alignment::Center) => Some("center"),
+        Some(Alignment::Right) => Some("right"),
+        // The last line ends where the paragraph starts.
+        Some(Alignment::Justify) if runs_right_to_left(style) => Some("right"),
+        _ => None,
+    };
+    if let Some(align_str) = align_str {
         let _ = writeln!(out, "#block(width: 100%)[#set align({align_str})");
     }
 
@@ -9749,7 +9747,7 @@ fn generate_fixed_text_paragraph(
         out.push(']');
     }
 
-    if use_align {
+    if align_str.is_some() {
         out.push(']');
     }
 

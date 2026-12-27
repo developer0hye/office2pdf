@@ -74,7 +74,7 @@ pub(in crate::render::typst_gen) fn generate_slide_list(
                 paragraph,
                 &level_style,
                 &marker,
-                fixed_text_list_alignment(paragraph.style.alignment),
+                fixed_text_list_alignment(&paragraph.style),
                 available_width_pt,
                 line_settings(paragraph).as_deref(),
             );

@@ -4177,11 +4177,18 @@ fn generate_cell_paragraph(
 ) -> Result<(), ConvertError> {
     let style: &ParagraphStyle = &para.style;
     let metric_runs: &[Run] = runs_after_inline_list_number(para);
-    let alignment = style.alignment;
+    let alignment = if cell.uses_powerpoint_line_box {
+        slide_paragraph_alignment(style)
+    } else {
+        style.alignment
+    };
     let align_str: Option<&str> = match alignment {
         Some(Alignment::Left) => Some("left"),
         Some(Alignment::Center) => Some("center"),
         Some(Alignment::Right) => Some("right"),
+        Some(Alignment::Justify) if cell.uses_powerpoint_line_box && runs_right_to_left(style) => {
+            Some("right")
+        }
         _ => None,
     };
     let line_height_settings: Option<String> = if cell.uses_powerpoint_line_box {
@@ -4326,7 +4333,14 @@ fn generate_cell_paragraph(
     // clamped to zero here, or the text would paint into the next cell
     // (issue #2233).
     let indent: Option<(f64, f64)> = paragraph_indent_pt(style)
-        .map(|(left, right)| (left.max(0.0), right.max(0.0)))
+        .map(|(left, right)| {
+            if cell.uses_powerpoint_line_box {
+                let inset: Insets = fixed_text_inset_from_start(style, left.max(0.0));
+                (inset.left, inset.right)
+            } else {
+                (left.max(0.0), right.max(0.0))
+            }
+        })
         .filter(|(left, right)| *left > 0.0 || *right > 0.0);
     // Keep the signed first-line offset separate from the cell inset so only
     // the first visual line moves while wrapped lines retain the inset origin.
