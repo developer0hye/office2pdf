@@ -643,6 +643,7 @@ impl<'a> PptxTableParser<'a> {
                 style: paragraph_style,
                 runs: paragraph_runs,
             },
+            level: self.paragraph_level,
             list_marker: resolved_list_marker,
             paragraph_mark_font_size_pt: self.paragraph_end_run_style.font_size,
         });

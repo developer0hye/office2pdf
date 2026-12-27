@@ -1423,8 +1423,10 @@ pub(super) fn group_pptx_text_blocks(entries: Vec<PptxParagraphEntry>) -> Vec<Bl
 
     let mut blocks: Vec<Block> = Vec::new();
     let mut pending_list: Option<PendingPptxList> = None;
+    let mut numbers = PptxParagraphNumbers::default();
 
     for entry in entries {
+        let number: Option<u32> = numbers.next(&entry);
         match entry.list_marker {
             Some(list_marker) => {
                 if pending_list
@@ -1437,7 +1439,7 @@ pub(super) fn group_pptx_text_blocks(entries: Vec<PptxParagraphEntry>) -> Vec<Bl
                 let paragraph: Paragraph = entry.paragraph;
                 pending_list
                     .get_or_insert_with(|| PendingPptxList::new(&list_marker))
-                    .push(paragraph, list_marker);
+                    .push(paragraph, list_marker, number);
             }
             None => {
                 if let Some(list) = pending_list.take() {

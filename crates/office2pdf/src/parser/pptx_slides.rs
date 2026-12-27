@@ -3559,6 +3559,7 @@ impl<'a> SlideXmlParser<'a> {
                 }
                 self.paragraphs.push(PptxParagraphEntry {
                     paragraph,
+                    level: self.para_level,
                     list_marker: resolved_list_marker,
                     paragraph_mark_font_size_pt: self.para_end_run_style.font_size,
                 });
