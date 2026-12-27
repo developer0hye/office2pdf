@@ -6,9 +6,11 @@ use std::io::{Read, Seek};
 use super::super::extract_run_text;
 #[cfg(test)]
 use super::super::text::parse_theme_fonts;
-use super::super::text::{RunFontFamilies, ThemeFonts, parse_vertical_align};
+use super::super::text::{
+    RunFontFamilies, ThemeFonts, parse_vertical_align, resolve_highlight_color,
+};
 use crate::ir::TextStyle;
-use crate::parser::units::half_points_to_pt;
+use crate::parser::units::{half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util::{event_text, parse_hex_color};
 
 // ── Footnote / Endnote support ──────────────────────────────────────────
@@ -55,6 +57,10 @@ impl NoteReference {
 pub(in super::super) struct NoteRun {
     pub(in super::super) text: String,
     pub(in super::super) explicit: TextStyle,
+    /// The character style the run names (`w:rStyle`).
+    pub(in super::super) character_style_id: Option<String>,
+    /// `w:vertAlign w:val="baseline"`, against a style that raises or lowers the text.
+    pub(in super::super) is_set_on_baseline: bool,
 }
 
 /// A note's content: the paragraph style it names, and its runs.
@@ -162,8 +168,8 @@ pub(in super::super) fn read_zip_text(
 /// against the 8pt Calibri the document asks for (issue #580).
 ///
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
-/// properties the cascade needs — weight, slant, size, colour, family, and
-/// script — and leaves the rest to the style the note names.
+/// properties the cascade needs — weight, slant, lines, highlight, capitals, spacing, size,
+/// colour, family, and script — and leaves the rest to the styles the note and the run name.
 fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteContent> {
     let mut map: HashMap<usize, NoteContent> = HashMap::new();
     let mut reader = quick_xml::Reader::from_str(xml);
@@ -172,6 +178,8 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
     let mut run: NoteRun = NoteRun::default();
     let mut in_text = false;
     let mut in_run_property = false;
+    // The `w:rPr` in a `w:rPrChange` is the format before a tracked change.
+    let mut in_former_format = false;
 
     let attribute_value =
         |element: &quick_xml::events::BytesStart, name: &[u8]| -> Option<String> {
@@ -222,13 +230,42 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                     }
                     // A `w:rPr` before it is that of the paragraph mark.
                     b"r" => run = NoteRun::default(),
-                    b"rPr" => in_run_property = true,
+                    b"rPrChange" => in_former_format = true,
+                    b"rPr" => in_run_property = !in_former_format,
+                    b"rStyle" if in_run_property => {
+                        run.character_style_id = attribute_value(element, b"val");
+                    }
                     b"b" if in_run_property => run.explicit.bold = Some(toggle_on(element)),
                     b"i" if in_run_property => run.explicit.italic = Some(toggle_on(element)),
-                    b"vertAlign" if in_run_property => {
-                        run.explicit.vertical_align = attribute_value(element, b"val")
+                    b"u" if in_run_property => {
+                        run.explicit.underline = attribute_value(element, b"val")
+                            .filter(|value| value != "none")
+                            .map(|_| true);
+                    }
+                    b"strike" | b"dstrike" if in_run_property => {
+                        run.explicit.strikethrough = Some(toggle_on(element));
+                    }
+                    b"highlight" if in_run_property => {
+                        run.explicit.highlight = attribute_value(element, b"val")
                             .as_deref()
-                            .and_then(parse_vertical_align);
+                            .and_then(resolve_highlight_color);
+                    }
+                    b"caps" if in_run_property => {
+                        run.explicit.all_caps = Some(toggle_on(element));
+                    }
+                    b"smallCaps" if in_run_property => {
+                        run.explicit.small_caps = Some(toggle_on(element));
+                    }
+                    b"spacing" if in_run_property => {
+                        run.explicit.letter_spacing = attribute_value(element, b"val")
+                            .and_then(|value| value.parse::<f64>().ok())
+                            .map(twips_to_pt);
+                    }
+                    b"vertAlign" if in_run_property => {
+                        let value: Option<String> = attribute_value(element, b"val");
+                        run.explicit.vertical_align =
+                            value.as_deref().and_then(parse_vertical_align);
+                        run.is_set_on_baseline = value.as_deref() == Some("baseline");
                     }
                     b"sz" if in_run_property => {
                         run.explicit.font_size = attribute_value(element, b"val")
@@ -267,6 +304,7 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
             Ok(quick_xml::events::Event::End(ref element)) => match element.local_name().as_ref() {
                 b"t" => in_text = false,
                 b"rPr" => in_run_property = false,
+                b"rPrChange" => in_former_format = false,
                 b"r" => {
                     let finished = std::mem::take(&mut run);
                     if !finished.text.is_empty() {
@@ -373,6 +411,17 @@ mod tests {
             .map(|run| run.explicit.vertical_align)
             .collect();
         assert_eq!(scripts, [None, Some(VerticalTextAlign::Superscript)]);
+    }
+
+    /// Word prints the format after a tracked change of it.
+    #[test]
+    fn a_note_run_does_not_take_the_format_before_a_tracked_change() {
+        let notes = parse_notes_xml(
+            r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:r><w:rPr><w:u w:val="single"/><w:rPrChange w:id="1" w:author="A"><w:rPr><w:b/><w:u w:val="none"/></w:rPr></w:rPrChange></w:rPr><w:t>x</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
+            &parse_theme_fonts("<a:theme/>", None),
+        );
+        let format: &TextStyle = &notes[&2].runs[0].explicit;
+        assert_eq!((format.underline, format.bold), (Some(true), None));
     }
 
     #[test]

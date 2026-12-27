@@ -1939,7 +1939,8 @@ fn field_instructions(para: &docx_rs::Paragraph) -> Vec<String> {
 /// arrive carrying only their own `w:rPr`. Word resolves them through the same
 /// cascade as the body: the note's `w:pStyle` — `FootnoteText` and friends —
 /// supplies the size, colour, and family the runs leave unstated, and falls
-/// back to the document defaults when the note names no style (issue #580).
+/// back to the document defaults when the note names no style (issue #580). A
+/// character style stands between the two (issue #3044).
 fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
     let note_style = content
         .style_id
@@ -1950,12 +1951,25 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
     content
         .runs
         .iter()
-        .map(|note_run| Run {
-            text: note_run.text.clone(),
-            style: merge_text_style(&note_run.explicit, note_style),
-            href: None,
-            footnote: None,
-            inline_box: None,
+        .map(|note_run| {
+            let mut stated: TextStyle = note_run
+                .character_style_id
+                .as_deref()
+                .and_then(|id| style_map.get(id))
+                .map(|character_style| character_style.text.clone())
+                .unwrap_or_default();
+            stated.merge_from(&note_run.explicit);
+            let mut style: TextStyle = merge_text_style(&stated, note_style);
+            if note_run.is_set_on_baseline {
+                style.vertical_align = None;
+            }
+            Run {
+                text: note_run.text.clone(),
+                style,
+                href: None,
+                footnote: None,
+                inline_box: None,
+            }
         })
         .collect()
 }

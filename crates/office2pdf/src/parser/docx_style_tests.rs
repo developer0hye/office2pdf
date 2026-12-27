@@ -1796,6 +1796,50 @@ fn test_footnote_run_properties_override_the_notes_style() {
 }
 
 #[test]
+fn a_footnote_run_has_the_format_of_its_character_style_and_its_lines() {
+    let document_xml = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:footnoteReference w:id="2"/></w:r></w:p></w:body></w:document>"#;
+    let footnotes_xml = r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:footnote w:id="2"><w:p><w:pPr><w:pStyle w:val="Note"/></w:pPr>
+        <w:r><w:rPr><w:rStyle w:val="Title"/></w:rPr><w:t>Harbour rules</w:t></w:r>
+        <w:r><w:rPr><w:rStyle w:val="Title"/><w:i w:val="0"/><w:vertAlign w:val="baseline"/><w:u w:val="single"/></w:rPr><w:t>, page 4</w:t></w:r>
+        <w:r><w:rPr><w:strike/><w:highlight w:val="yellow"/><w:caps/><w:spacing w:val="20"/></w:rPr><w:t>, 1998</w:t></w:r>
+    </w:p></w:footnote></w:footnotes>"#;
+    let styles_xml = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+        <w:style w:type="paragraph" w:styleId="Note"><w:name w:val="Note"/><w:rPr><w:sz w:val="16"/></w:rPr></w:style>
+        <w:style w:type="character" w:styleId="Title"><w:name w:val="Title Cited"/><w:rPr><w:i/><w:color w:val="804000"/><w:vertAlign w:val="superscript"/></w:rPr></w:style>
+    </w:styles>"#;
+    let data = build_docx_with_notes_xml(document_xml, styles_xml, footnotes_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let Page::Flow(flow) = &doc.pages[0] else {
+        panic!("expected flow page");
+    };
+    let note: &Vec<Run> = flow
+        .content
+        .iter()
+        .find_map(|block| match block {
+            Block::Paragraph(paragraph) => {
+                paragraph.runs.iter().find_map(|run| run.footnote.as_ref())
+            }
+            _ => None,
+        })
+        .expect("a footnote");
+    let [title, page, year] = note.as_slice() else {
+        panic!("three runs, got {note:?}");
+    };
+
+    let brown = Some(Color::new(0x80, 0x40, 0));
+    assert_eq!((title.style.italic, title.style.color), (Some(true), brown));
+    assert!(title.style.vertical_align.is_some());
+    assert_eq!((page.style.italic, page.style.color), (Some(false), brown));
+    assert_eq!(page.style.underline, Some(true));
+    assert_eq!(page.style.vertical_align, None);
+    assert_eq!(year.style.strikethrough, Some(true));
+    assert_eq!(year.style.highlight, Some(Color::new(255, 255, 0)));
+    assert_eq!(year.style.all_caps, Some(true));
+    assert_eq!(year.style.letter_spacing, Some(1.0));
+    assert!(note.iter().all(|run| run.style.font_size == Some(8.0)));
+}
+
+#[test]
 fn test_section_page_numbering_restarts_and_picks_its_numerals() {
     // A front matter that restarts at `i` states both the restart and the
     // format in w:pgNumType. office2pdf read neither and warned that it was
