@@ -5,6 +5,7 @@ pub(crate) mod chart_style;
 pub(crate) mod cond_fmt;
 pub mod docx;
 mod docx_alt_chunk;
+mod docx_auto_spacing;
 mod docx_contents_links;
 mod docx_form_fields;
 mod docx_hidden_text;

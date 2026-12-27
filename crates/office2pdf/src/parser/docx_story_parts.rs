@@ -10,6 +10,7 @@ use std::io::{Cursor, Read};
 
 use zip::ZipArchive;
 
+use super::docx_auto_spacing::AutoSpacing;
 use super::docx_hidden_text::{self, HiddenText};
 use super::docx_math::Equations;
 use super::{
@@ -22,8 +23,8 @@ use crate::error::ConvertError;
 /// [`docx_run_characters`] as text, the numbers of [`docx_sequence_fields`], without the
 /// text of [`docx_hidden_text`], with the shapes of [`docx_vml_pictures`], the contents
 /// entries of [`docx_contents_links`] without their link style, the pictures without the
-/// extensions of [`docx_picture_extensions`], the page setup of [`docx_page_setup`] and a
-/// mark for each of its equations.
+/// extensions of [`docx_picture_extensions`], the page setup of [`docx_page_setup`], the
+/// margins of [`AutoSpacing`] and a mark for each of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -35,7 +36,9 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         .filter(|name| holds_story_text(name))
         .collect();
     let styles: String = read_part(&mut archive, "word/styles.xml").unwrap_or_default();
+    let settings: String = read_part(&mut archive, "word/settings.xml").unwrap_or_default();
     let hidden_text = HiddenText::new(&styles);
+    let auto_spacing = AutoSpacing::new(&styles, &settings);
     let link_styles: Vec<String> = docx_contents_links::link_style_ids(&styles);
     let numbering: &str = "word/numbering.xml";
     if let Some(rewritten) =
@@ -79,6 +82,10 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
             rewritten = docx_page_setup::with_word_defaults(rewritten.as_deref().unwrap_or(&xml))
                 .or(rewritten);
         }
+        // After the hidden text goes, because the margins depend on the neighbours.
+        rewritten = auto_spacing
+            .state_in(rewritten.as_deref().unwrap_or(&xml))
+            .or(rewritten);
         let marked: Option<String> = equations.mark_part(rewritten.as_deref().unwrap_or(&xml));
         if let Some(rewritten) = marked.or(rewritten) {
             parts.insert(name, rewritten.into_bytes());
@@ -87,7 +94,7 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
     if parts.is_empty() {
         return Ok((Cow::Borrowed(data), equations));
     }
-    equations.set_default_alignment(read_part(&mut archive, "word/settings.xml").as_deref());
+    equations.set_default_alignment(Some(&settings));
     tracing::debug!(
         format = "DOCX",
         equations = equations.len(),
