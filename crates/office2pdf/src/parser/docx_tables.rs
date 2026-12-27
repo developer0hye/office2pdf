@@ -2,6 +2,7 @@ use super::cell_decimal_tabs::write_implied_decimal_tabs;
 use super::contexts::{
     DocxConversionContext, ResolvedTableStyle, TableCellPlace, apply_table_text_style,
 };
+use super::shading::shading_color_from_json;
 use super::{
     Alignment, Block, BorderLineStyle, BorderSide, CellBorder, CellVerticalAlign, Color,
     HyperlinkMap, ImageMap, Insets, LineCap, LineJoin, MAX_TABLE_DEPTH, StyleMap, Table, TableCell,
@@ -482,7 +483,7 @@ fn extract_raw_rows(
                 .as_ref()
                 .and_then(|j| j.get("shading"))
                 .filter(|value| !value.is_null());
-            let background = shading.and_then(extract_cell_shading);
+            let background = shading.and_then(shading_color_from_json);
             let has_explicit_background = shading.is_some();
             let vertical_align = prop_json
                 .as_ref()
@@ -1644,15 +1645,4 @@ fn extract_cell_borders(borders_json: &serde_json::Value) -> Option<CellBorder> 
         left,
         right,
     })
-}
-
-fn extract_cell_shading(shading_json: &serde_json::Value) -> Option<Color> {
-    if shading_json.is_null() {
-        return None;
-    }
-    let fill = shading_json.get("fill").and_then(|v| v.as_str())?;
-    if fill == "auto" || fill.is_empty() {
-        return None;
-    }
-    parse_hex_color(fill)
 }

@@ -72,10 +72,12 @@ use self::text::{
     extract_paragraph_style, extract_run_style, extract_run_style_id, extract_run_text,
     extract_run_text_reading_fields, extract_tab_stop_overrides, insert_east_asian_auto_space,
     is_column_break, is_page_break, is_set_on_baseline, pair_kerning_from_half_points,
-    parse_hex_color, parse_theme_fonts, resolve_hyperlink_url, take_clearing_break_markers,
-    word_built_in_doc_defaults,
+    parse_hex_color, parse_theme_fonts, resolve_hyperlink_url, states_automatic_color,
+    take_clearing_break_markers, word_built_in_doc_defaults,
 };
 
+#[path = "docx_automatic_colors.rs"]
+mod automatic_colors;
 #[path = "docx_cell_decimal_tabs.rs"]
 mod cell_decimal_tabs;
 #[path = "docx_contexts.rs"]
@@ -90,6 +92,8 @@ mod lists;
 mod media;
 #[path = "docx_sections.rs"]
 mod sections;
+#[path = "docx_shading.rs"]
+mod shading;
 #[path = "docx_smartart.rs"]
 mod smartart;
 #[path = "docx_styles.rs"]
@@ -933,6 +937,7 @@ impl Parser for DocxParser {
         if paragraph_gaps_add_up(data) {
             super::docx_paragraph_gaps::add_up_paragraph_gaps(&mut pages);
         }
+        automatic_colors::resolve_automatic_colors(&mut pages);
 
         Ok((
             Document {
@@ -1222,8 +1227,8 @@ fn convert_body_table_block(
 /// outrank `w:rPrDefault`. Word formats the label this way whatever the
 /// item's runs state (issue #2337).
 ///
-/// The mark's underline, vertical position and small capitals stay off the
-/// label, as LibreOffice's `IsIgnoredCharFormatForNumbering` and
+/// The mark's underline, shading, vertical position and small capitals stay off
+/// the label, as LibreOffice's `IsIgnoredCharFormatForNumbering` and
 /// `checkApplyParagraphMarkFormatToNumbering` record for Word.
 fn numbering_label_style(
     para: &docx_rs::Paragraph,
@@ -1241,6 +1246,7 @@ fn numbering_label_style(
         theme_fonts,
     );
     style.underline = None;
+    style.shading = None;
     style.vertical_align = None;
     style.baseline_shift = None;
     style.small_caps = None;
@@ -1488,6 +1494,9 @@ fn resolve_run_style(
     let mut merged: TextStyle = merge_text_style(&explicit_style, resolved_style);
     if is_set_on_baseline(run_property) {
         merged.vertical_align = None;
+    }
+    if states_automatic_color(run_property) {
+        merged.color = None;
     }
     merged
 }
@@ -1809,6 +1818,7 @@ fn convert_wpg_drawing_blocks(
 ) -> Vec<Block> {
     let mut result: Vec<Block> = Vec::new();
     for child in drawing.children {
+        let shape_fill: Option<Color> = child.shape.as_ref().and_then(|shape| shape.shape.fill);
         if let Some(shape) = child.shape {
             result.push(Block::FloatingShape(shape));
         }
@@ -1840,6 +1850,8 @@ fn convert_wpg_drawing_blocks(
         if let Some(text_color) = child.text_color {
             apply_default_text_color(&mut content, text_color);
         }
+        // The shape is a block of its own, which the pass over the pages cannot tell from others.
+        automatic_colors::resolve_automatic_colors_in(&mut content, shape_fill);
         if !content.is_empty() {
             result.push(Block::FloatingTextBox(FloatingTextBox {
                 content,
@@ -1985,6 +1997,9 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
             let mut style: TextStyle = merge_text_style(&stated, note_style);
             if note_run.is_set_on_baseline {
                 style.vertical_align = None;
+            }
+            if note_run.states_automatic_color {
+                style.color = None;
             }
             Run {
                 text: note_run.text.clone(),

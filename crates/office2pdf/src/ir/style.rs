@@ -512,6 +512,9 @@ pub struct TextStyle {
     pub color_alpha: Option<f64>,
     /// Text highlight background color.
     pub highlight: Option<Color>,
+    /// The fill behind the text of a DOCX run (`w:rPr/w:shd`), which a `highlight` covers.
+    /// The two are apart because only a shading counts for the automatic text color.
+    pub shading: Option<Color>,
     /// Superscript or subscript vertical alignment.
     pub vertical_align: Option<VerticalTextAlign>,
     /// Font-relative baseline displacement without automatic glyph scaling.
@@ -552,6 +555,11 @@ pub struct TextStyle {
 }
 
 impl TextStyle {
+    /// The color of the box behind the text.
+    pub(crate) fn text_background(&self) -> Option<Color> {
+        self.highlight.or(self.shading)
+    }
+
     /// Merge fields from `other` into `self`. For each field, if `other` has
     /// `Some(value)`, it overwrites `self`'s value. Fields that are `None` in
     /// `other` are left unchanged.
@@ -589,6 +597,9 @@ impl TextStyle {
         }
         if other.highlight.is_some() {
             self.highlight = other.highlight;
+        }
+        if other.shading.is_some() {
+            self.shading = other.shading;
         }
         if other.vertical_align.is_some() {
             self.vertical_align = other.vertical_align;

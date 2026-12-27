@@ -41,7 +41,7 @@ pub(super) fn table(cells: &[&str]) -> String {
 
 /// A run with a text box at [`BOX`], outlined, without insets, whose text is
 /// `content` and stands at the `anchor` of its height.
-fn text_box(content: &str, anchor: &str) -> String {
+pub(super) fn text_box(content: &str, anchor: &str) -> String {
     let (x, y, width, height) = BOX;
     let [x, y, width, height] = [x, y, width, height].map(|points| points * EMU_PER_PT);
     format!(

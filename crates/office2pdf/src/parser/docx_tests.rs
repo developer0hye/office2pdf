@@ -1313,6 +1313,8 @@ fn build_docx_bytes_with_stylesheet(
     cursor.into_inner()
 }
 
+#[path = "docx_shading_tests.rs"]
+mod shading_tests;
 #[path = "docx_style_tests.rs"]
 mod style_tests;
 

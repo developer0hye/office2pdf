@@ -7,6 +7,7 @@ mod regions;
 pub(in super::super) use regions::TableCellPlace;
 use regions::{BandSizes, RegionOutline, TableRegion};
 
+use super::super::shading::shading_color;
 use super::super::tables::{BorderSideSpec, TableBorderSpec};
 use super::super::{Block, Color, TextStyle, parse_hex_color};
 use crate::ir::{Alignment, BorderLineStyle, BorderSide, CellBorder, Insets, LineCap, LineJoin};
@@ -702,9 +703,12 @@ fn apply_style_element(
     }
     match element.local_name().as_ref() {
         b"shd" if in_cell_properties => {
-            target.background = attribute_value(element, b"fill")
-                .filter(|value| value != "auto")
-                .and_then(|value| parse_hex_color(&value));
+            let attribute = |name: &[u8]| attribute_value(element, name);
+            target.background = shading_color(
+                attribute(b"val").as_deref(),
+                attribute(b"color").as_deref(),
+                attribute(b"fill").as_deref(),
+            );
         }
         b"color" if in_run_properties => {
             target.text_color = attribute_value(element, b"val")

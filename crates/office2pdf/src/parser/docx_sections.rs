@@ -12,6 +12,7 @@ use crate::ir::{
     TextStyle, WrapMode,
 };
 
+use super::automatic_colors::{resolve_automatic_colors_in, resolve_in_story_paragraph};
 use super::contexts::{
     AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, PictureCropContext,
     doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
@@ -2090,6 +2091,11 @@ impl HfAnchorBox {
         }
     }
 
+    /// The one color that the shape is filled with.
+    fn fill(&self) -> Option<Color> {
+        self.shape.as_ref().and_then(|shape| shape.fill)
+    }
+
     /// The frame of this drawing's text, whose column the box's own padding
     /// narrows and shifts.
     fn to_text_frame(&self, anchor_paragraph_index: usize) -> HeaderFooterFrame {
@@ -2245,6 +2251,7 @@ fn convert_hf_anchored_text_boxes<'a>(
                 if !hf_paragraph_carries_text(&converted) {
                     continue;
                 }
+                resolve_in_story_paragraph(&mut converted, anchor.fill());
                 converted.frame = Some(frame.clone());
                 framed.push(converted);
             }
@@ -2264,13 +2271,14 @@ fn convert_hf_text_box(
     let conversion_context: DocxConversionContext =
         parts.text_box_context(anchor.text_box_content.clone(), styles);
     let hyperlinks: HashMap<String, String> = HashMap::new();
-    let content: Vec<Block> = convert_text_box_content(
+    let mut content: Vec<Block> = convert_text_box_content(
         text_box,
         images,
         &hyperlinks,
         styles.style_map,
         &conversion_context,
     );
+    resolve_automatic_colors_in(&mut content, anchor.fill());
     tracing::debug!(
         blocks = content.len(),
         "parsed DOCX header/footer text box with a table"

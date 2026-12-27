@@ -4754,8 +4754,8 @@ fn tab_strut_runs(tab_styles: &[&TextStyle]) -> Vec<Run> {
 ///
 /// A leader is the tab character's own ink, so Word sets it in the face,
 /// size and colour of the run holding the tab rather than the engine's
-/// default face (issue #2244). The run's underline, strike and highlight are
-/// left off: they mark the tab's whole span, not each repeated leader mark.
+/// default face (issue #2244). The run's underline, strike, highlight and
+/// shading are left off: they mark the tab's whole span, not each repeated leader mark.
 fn tab_leader_runs(
     tab_stops: Option<&[TabStop]>,
     tab_style: Option<&TextStyle>,
@@ -4764,6 +4764,7 @@ fn tab_leader_runs(
         underline: None,
         strikethrough: None,
         highlight: None,
+        shading: None,
         ..tab_style.cloned().unwrap_or_default()
     };
     let mut leaders: Vec<(TabLeader, Run)> = Vec::new();
@@ -7028,12 +7029,12 @@ fn check_box(run: &Run, is_checked: bool) -> String {
         "])]#box(width: {}pt, height: 0pt)[",
         format_f64(place_pt)
     );
-    if let Some(highlight) = &run.style.highlight {
+    if let Some(background) = &run.style.text_background() {
         let _ = write!(
             markup,
             "#place(top + left, dy: -{}pt, rect(width: {place}pt, height: {place}pt, fill: {}))",
             format_f64(ascent_pt),
-            rgb(highlight),
+            rgb(background),
             place = format_f64(place_pt),
         );
     }
@@ -7446,7 +7447,7 @@ fn collect_formatting_wrappers(
     if let Some(destination) = run.href.as_ref().and_then(link_destination) {
         wrappers.push(format!("#link({destination})["));
     }
-    if let Some(ref highlight) = style.highlight {
+    if let Some(ref background) = style.text_background() {
         let edges: Option<(f64, f64)> = DRAWINGML_HIGHLIGHT
             .with(std::cell::Cell::get)
             .then(|| {
@@ -7468,19 +7469,19 @@ fn collect_formatting_wrappers(
         if let Some((top, bottom)) = script.and_then(|script| script.highlight_edges_pt(edges)) {
             wrappers.push(format!(
                 "#highlight(fill: {}, top-edge: {}pt, bottom-edge: -{}pt)[",
-                rgb(highlight),
+                rgb(background),
                 format_f64(top),
                 format_f64(bottom)
             ));
         } else if let Some((top, bottom)) = edges {
             wrappers.push(format!(
                 "#highlight(fill: {}, top-edge: {}em, bottom-edge: -{}em)[",
-                rgb(highlight),
+                rgb(background),
                 format_f64(top),
                 format_f64(bottom)
             ));
         } else {
-            wrappers.push(format!("#highlight(fill: {})[", rgb(highlight)));
+            wrappers.push(format!("#highlight(fill: {})[", rgb(background)));
         }
     }
     if matches!(style.strikethrough, Some(true)) {

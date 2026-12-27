@@ -9,6 +9,7 @@ use super::{
     ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
     extract_doc_default_text_style_with_theme, extract_paragraph_style, extract_run_style,
     extract_tab_stop_overrides, is_set_on_baseline, pair_kerning_from_half_points,
+    states_automatic_color,
 };
 
 /// The `w:kern` thresholds a document states outside its runs, read from the
@@ -768,6 +769,9 @@ fn merge_style_definition(
     resolved.text.merge_from(&own_text);
     if is_set_on_baseline(&style.run_property) {
         resolved.text.vertical_align = None;
+    }
+    if states_automatic_color(&style.run_property) {
+        resolved.text.color = None;
     }
 
     if style.style_type != docx_rs::StyleType::Paragraph {
