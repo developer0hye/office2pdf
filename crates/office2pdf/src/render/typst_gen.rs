@@ -10,32 +10,34 @@ use crate::ir::{
     BorderSide, BreakClear, CHECKED_BOX_CHAR, CellBorder, CellVerticalAlign, Chart, ChartGrouping,
     ChartType, Color, ColumnLayout, Document, EMPTY_BOX_CHAR, FixedElement, FixedElementKind,
     FixedPage, FloatingImage, FloatingImageVerticalAnchor, FloatingShape, FloatingTable,
-    FloatingTextBox, FlowPage, FrameAnchor, GradientFill, HFInline, HeaderFooter,
-    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule,
-    HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
-    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
-    LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
-    Metadata, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap,
-    Paragraph, ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment,
-    PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo,
-    TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
-    TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
-    TextFrame, TextStyle, VerticalTextAlign, WrapMode,
+    FloatingTextBox, FlowPage, FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame,
+    HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule, HorizontalRulePaint,
+    HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent,
+    ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin,
+    LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation, Metadata,
+    PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph,
+    ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo,
+    Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR,
+    TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel, TableCell, TableOfContents,
+    TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle,
+    VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
     generate_chart, generate_chart_in, generate_sheet_chart_in, generate_smartart,
 };
 use self::fmt::*;
+use self::gradient::write_gradient_fill;
 use self::lists::{
     ListEojeolWrap, can_render_fixed_text_list_inline, common_text_style,
-    fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset, generate_fixed_text_list,
-    generate_list, generate_list_with_spacing_model, write_common_text_settings,
-    write_fixed_text_default_par_settings,
+    fixed_text_inset_from_start, fixed_text_paragraph_hanging_indent_pt,
+    fixed_text_paragraph_inset, generate_fixed_text_list, generate_list, generate_slide_list,
+    runs_right_to_left, slide_paragraph_alignment, with_added_paragraph_gaps,
+    write_common_text_settings, write_fixed_text_default_par_settings,
 };
 use self::shapes::{
     clamp_ring_corner_radius, generate_shape, shadow_alpha, shadow_outline_outset,
-    shadow_silhouette_corner_radius, write_fill_color, write_gradient_fill, write_shape_stroke,
+    shadow_silhouette_corner_radius, write_fill_color, write_shape_stroke,
     write_text_box_shape_background,
 };
 use self::story_lines::{
@@ -51,6 +53,8 @@ use super::font_context::FontSearchContext;
 mod diagrams;
 #[path = "typst_gen_fmt.rs"]
 mod fmt;
+#[path = "typst_gen_gradient.rs"]
+mod gradient;
 #[path = "typst_gen_lists.rs"]
 mod lists;
 #[path = "typst_gen_shadow_outline.rs"]
@@ -303,9 +307,9 @@ struct GenCtx {
     /// `None` outside a sheet table cell.
     sheet_cell_box: Option<SheetCellBox>,
     /// Whether the table being generated is a slide's, and so paces its cell
-    /// text on PowerPoint's line box rather than Word's hhea one. Plain slide
-    /// table lines use 1.2em; explicit proportional lines use the table's
-    /// measured descent-gap rule (issue #1914).
+    /// text on PowerPoint's line box rather than Word's hhea one. Its lines have the
+    /// boxes of the slide's text boxes, and the cell leaves out the surplus of its
+    /// last one ([`powerpoint_cell_end_surplus_pt`](self::text::powerpoint_cell_end_surplus_pt)).
     ///
     /// A slide's own text boxes already route through
     /// [`powerpoint_line_height_settings`], but a `<a:tbl>` reaches the shared
@@ -1839,6 +1843,7 @@ fn generate_fixed_page(
     let size = resolve_page_size(&page.size, options);
     ctx.breaks_hangul_at_eojeol = false;
     ctx.available_measure_pt = None;
+    ctx.default_tab_width_pt = SLIDE_DEFAULT_TAB_WIDTH_PT;
     // Slides use zero margins — all positioning is absolute
     if let Some(ref gradient) = page.background_gradient {
         let _ = write!(
@@ -2583,14 +2588,17 @@ fn generate_fixed_element(
                 let dir_rad = shadow.direction.to_radians();
                 let dx = shadow.distance * dir_rad.cos();
                 let dy = shadow.distance * dir_rad.sin();
-                if shadow.blur_radius > 0.0 {
+                let silhouette: ShapeKind = shapes::image_silhouette(img);
+                if shadow.blur_radius > 0.0 || !matches!(silhouette, ShapeKind::Rectangle) {
                     // SVG filters are rasterised by Typst at four samples per
                     // output point, giving pictures the same continuous
-                    // Gaussian ramp as geometric shapes (issue #1309).
+                    // Gaussian ramp as geometric shapes (issue #1309). A cut
+                    // picture takes the asset without a blur too, as only a
+                    // rectangle can be written as a `#rect` below (issue #3067).
                     shapes::write_blurred_shadow_asset(
                         out,
                         ctx,
-                        &ShapeKind::Rectangle,
+                        &silhouette,
                         (elem.width, elem.height),
                         &img.stroke,
                         shadow,
@@ -3068,7 +3076,10 @@ fn generate_fixed_text_box(
             );
         }
         write_powerpoint_relative_baseline_scope_open(out);
-        for (index, block) in text_box.content.iter().enumerate() {
+        for (index, block) in with_added_paragraph_gaps(&text_box.content)
+            .iter()
+            .enumerate()
+        {
             if index > 0 {
                 out.push('\n');
             }
@@ -5065,10 +5076,7 @@ fn generate_page_anchored_hf_elements(
                         is_footer,
                     );
                     if is_footer {
-                        // Word's table ends below its last border, and the
-                        // drawn one ends above it.
-                        let border_pt: f64 = tables::word_story_table_outer_border_pt(table);
-                        ("bottom", -(distance_pt + border_pt))
+                        ("bottom", -distance_pt)
                     } else {
                         ("top", distance_pt)
                     }
@@ -7859,8 +7867,9 @@ fn write_page_format_state(out: &mut String) {
     // paragraph gets Typst's first-fit breaker instead, which never squeezes to
     // seat a token (`justified_lines_use_first_fit_breaker`, issues #1130,
     // #2020, #2063). So does a mode 15 paragraph whose squeezed lines
-    // `SqueezedLines` writes itself (issue #2063), and a justified list item
-    // (issue #2336).
+    // `SqueezedLines` writes itself (issue #2063), a justified list item
+    // (issue #2336), and the paragraphs of a slide's text boxes and table cells
+    // (issue #3012).
     //
     // Set for the document, next to the overhang rule above, so every
     // justified paragraph is covered whether it comes through the body, a
@@ -8228,7 +8237,6 @@ fn generate_block_inner(
                     breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
                     line_box_em,
                     available_measure_pt: ctx.available_measure_pt,
-                    baseline_snap: None,
                     // A Word list hangs into the margin like its paragraphs.
                     hangs_into_margin: ctx.breaks_hangul_at_eojeol,
                 },
@@ -9550,23 +9558,6 @@ fn fixed_text_box_alignment_name(alignment: Option<Alignment>) -> Option<&'stati
     }
 }
 
-fn common_powerpoint_list_baseline_snap(
-    list: &List,
-    mode: PowerPointBaselineMode,
-) -> Option<PowerPointBaselineSnap> {
-    let root_level: u32 = list.items.first()?.level;
-    let mut snaps = list.items.iter().map(|item| {
-        let [paragraph] = item.content.as_slice() else {
-            return None;
-        };
-        (item.level == root_level)
-            .then(|| mode.for_paragraph(&paragraph.runs, &paragraph.style))
-            .flatten()
-    });
-    let first: PowerPointBaselineSnap = snaps.next()??;
-    snaps.all(|snap| snap == Some(first)).then_some(first)
-}
-
 fn generate_fixed_text_box_block(
     out: &mut String,
     block: &Block,
@@ -9576,36 +9567,12 @@ fn generate_fixed_text_box_block(
     baseline_mode: PowerPointBaselineMode,
 ) -> Result<(), ConvertError> {
     match block {
-        Block::List(list) if can_render_fixed_text_list_inline(list) => {
-            generate_fixed_text_list(out, list, true, available_width_pt, true, baseline_mode)
+        Block::List(list) => {
+            generate_slide_list(out, list, available_width_pt, Some(baseline_mode));
+            Ok(())
         }
         Block::Paragraph(para) => {
             generate_fixed_text_paragraph(out, para, available_width_pt, no_wrap, baseline_mode)
-        }
-        // A slide's bullet list paces on PowerPoint's line, not Word's. Routing
-        // it through `generate_block` gave it the font's hhea pitch, which is up
-        // to 4% short per line and accumulates down the list (issue #513).
-        Block::List(list) => {
-            let settings: Option<String> = list
-                .items
-                .first()
-                .and_then(|item| item.content.first())
-                .and_then(|paragraph| {
-                    powerpoint_line_height_settings(&paragraph.runs, &paragraph.style)
-                });
-            // A slide's own breaking; PowerPoint splits Korean mid-word.
-            let baseline_snap = common_powerpoint_list_baseline_snap(list, baseline_mode);
-            generate_list_with_spacing_model(
-                out,
-                list,
-                settings.as_deref(),
-                true,
-                ListEojeolWrap {
-                    baseline_snap,
-                    ..ListEojeolWrap::default()
-                },
-                ctx,
-            )
         }
         _ => generate_block(out, block, ctx),
     }
@@ -9632,10 +9599,11 @@ fn generate_fixed_text_paragraph(
     // A stack of lines places its first line itself, from the paragraph's left indent.
     let uses_line_stack: bool =
         !no_wrap && powerpoint_hard_breaks_use_line_stack(&para.runs, style, available_width_pt);
-    let mut inset: Insets = fixed_text_paragraph_inset(style);
-    if uses_line_stack {
-        inset.left = style.indent_left.unwrap_or(0.0).max(0.0);
-    }
+    let inset: Insets = if uses_line_stack {
+        fixed_text_inset_from_start(style, style.indent_left.unwrap_or(0.0).max(0.0))
+    } else {
+        fixed_text_paragraph_inset(style)
+    };
     let has_inset: bool = inset.left > 0.0 || inset.right > 0.0;
     let hanging_indent_pt: Option<f64> =
         fixed_text_paragraph_hanging_indent_pt(style).filter(|_| !uses_line_stack);
@@ -9669,6 +9637,7 @@ fn generate_fixed_text_paragraph(
             let _ = write!(out, ", width: 100%, inset: {}", format_insets(&inset));
         }
         out.push_str(")[\n");
+        write_slide_line_break_settings(out, style);
         match line_height_settings {
             // The line box carries the whole advance and pins leading to zero,
             // so the leading `write_par_settings` derives from the same spacing
@@ -9681,13 +9650,13 @@ fn generate_fixed_text_paragraph(
                         ..style.clone()
                     },
                     &para.runs,
-                    false,
+                    true,
                 );
                 write_common_text_settings(out, &para.runs, "  ");
                 out.push_str(settings);
             }
             None => {
-                write_par_settings(out, style, &para.runs, false);
+                write_par_settings(out, style, &para.runs, true);
                 write_common_text_settings(out, &para.runs, "  ");
                 write_fixed_text_default_par_settings(out, style, &para.runs, "  ");
             }
@@ -9698,21 +9667,19 @@ fn generate_fixed_text_paragraph(
         snap.write_open(out);
     }
 
-    let alignment = style.alignment;
-    let use_align = matches!(
-        alignment,
-        Some(Alignment::Center) | Some(Alignment::Right) | Some(Alignment::Left)
-    );
-
     // Use #block(width: 100%)[#set align(...); content] to ensure alignment
     // works reliably inside #context + measure() vertical centering.
-    if use_align {
-        let align_str = match alignment {
-            Some(Alignment::Left) => "left",
-            Some(Alignment::Center) => "center",
-            Some(Alignment::Right) => "right",
-            _ => "left",
-        };
+    let align_str: Option<&str> = match slide_paragraph_alignment(style) {
+        Some(Alignment::Left) => Some("left"),
+        Some(Alignment::Center) => Some("center"),
+        Some(Alignment::Right) => Some("right"),
+        // Without the whole width the lines would be only as wide as the longest one. The last
+        // line stays where the paragraph starts.
+        Some(Alignment::Justify) if runs_right_to_left(style) => Some("right"),
+        Some(Alignment::Justify) => Some("left"),
+        None => None,
+    };
+    if let Some(align_str) = align_str {
         let _ = writeln!(out, "#block(width: 100%)[#set align({align_str})");
     }
 
@@ -9748,7 +9715,7 @@ fn generate_fixed_text_paragraph(
                 out,
                 &para.runs,
                 tab_stops,
-                paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+                paragraph_default_tab_width_pt(style, SLIDE_DEFAULT_TAB_WIDTH_PT),
             );
         });
     } else {
@@ -9760,7 +9727,7 @@ fn generate_fixed_text_paragraph(
             &para.runs,
             style,
             tab_stops,
-            paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+            paragraph_default_tab_width_pt(style, SLIDE_DEFAULT_TAB_WIDTH_PT),
             // PowerPoint splits Korean mid-word, so a slide's text box already
             // sits on the engine default.
             // TODO(#626): the text of a Word cached diagram lands here too and keeps
@@ -9788,7 +9755,7 @@ fn generate_fixed_text_paragraph(
         out.push(']');
     }
 
-    if use_align {
+    if align_str.is_some() {
         out.push(']');
     }
 

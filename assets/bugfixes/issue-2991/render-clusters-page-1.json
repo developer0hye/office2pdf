@@ -1,0 +1,2103 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 387.9936,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 49.92,
+        "x": 509.28,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0a777c1978fa",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 365.184,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 49.92,
+        "x": 509.28,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-29e8eea3c3a0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 315.4176,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 47.04,
+        "x": 440.16,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-8a5fe21a36c1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 295.3728,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 47.52,
+        "x": 89.76,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-97132e0785c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 286.1568,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 40.8,
+        "x": 566.88,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-ec42d95e1eb9",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 207.36,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 32.16,
+        "x": 192.48,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4f76d5d4a0bc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 204.1344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 32.16,
+        "x": 235.68,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0c8d8c2e849e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 201.6,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 32.64,
+        "x": 541.92,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-10a9c9888599",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 192.384,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 32.64,
+        "x": 585.6,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-db274bcf793f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 182.7072,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 26.4,
+        "x": 562.56,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-67e5cbaa269d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 181.7856,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 22.56,
+        "x": 427.2,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-8e72cd4e63e8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 179.0208,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 24.0,
+        "x": 623.52,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-c587f144dfa2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 158.7456,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 25.92,
+        "x": 636.48,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-18f3f9f23665",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 157.3632,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 25.92,
+        "x": 636.48,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0e70862859c7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 155.2896,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 19.2,
+        "x": 405.12,
+        "y": 126.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-670d996c5416",
+      "region": "top"
+    },
+    {
+      "area_pt2": 152.9856,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 21.6,
+        "x": 450.24,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bc35f855d727",
+      "region": "top"
+    },
+    {
+      "area_pt2": 137.088,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 21.12,
+        "x": 150.72,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-c0842e667067",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 136.8576,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 20.16,
+        "x": 486.72,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-679542d77a48",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 134.3232,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 19.68,
+        "x": 292.8,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bcbbe73354b8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 127.1808,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 17.76,
+        "x": 483.84,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a393f05205c5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 113.8176,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 15.36,
+        "x": 605.28,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-b8bfbfbf693b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 14.88,
+        "x": 506.88,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-82ece52dc8d5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 96.5376,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 16.8,
+        "x": 613.92,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a8f8d9ace31d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 90.3168,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 14.88,
+        "x": 527.04,
+        "y": 42.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-3a887a2ad6c6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 89.3952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 13.44,
+        "x": 589.44,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-57b8a29a6154",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 89.3952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.0,
+        "x": 471.36,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-f47d274d199e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 87.552,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.96,
+        "x": 426.24,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-f9e864cd4006",
+      "region": "top"
+    },
+    {
+      "area_pt2": 87.0912,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 15.36,
+        "x": 177.12,
+        "y": 84.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a24e8b33c613",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 80.64,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 10.56,
+        "x": 620.64,
+        "y": 492.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-5817be87471f",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 80.1792,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.96,
+        "x": 76.32,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-3496a4b6626b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 79.0272,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.48,
+        "x": 651.36,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-efd95e887a95",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 75.3408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 475.68,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-85add3cdd32d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 71.424,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.96,
+        "x": 623.04,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-3346381391f6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 59.2128,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 12.48,
+        "x": 273.12,
+        "y": 84.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-26395e225ca1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 665.76,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0ebaf37d5897",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 56.6784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 342.24,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-fd2a58e3af41",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 55.7568,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 411.84,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-3c4fb79fceae",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 55.296,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 9.6,
+        "x": 63.84,
+        "y": 83.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-d5338b29f950",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 562.56,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-856af3dbdb08",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.52,
+        "x": 629.76,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4d15da02923b",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.52,
+        "x": 389.76,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-f246150dea23",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 631.68,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-c93622eeb9f5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 606.24,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-f049499d32ca",
+      "region": "right"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 174.24,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-ccfadd664239",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 8.16,
+        "x": 403.2,
+        "y": 492.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-e86cb86d3e85",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 615.36,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-885693972975",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 384.48,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-2846ff57b994",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 200.64,
+        "y": 479.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-c347a46f07c8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 191.04,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-650723045885",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 3.84,
+        "x": 394.08,
+        "y": 127.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-ec9a78b2616d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 639.36,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-abbe545e58d6",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 419.52,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-91e9a930e3aa",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 6.72,
+        "x": 373.44,
+        "y": 492.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-ff6105e714d1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 604.32,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a413f1318c89",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 139.2,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-363f2970df68",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 430.56,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-ae8f03e9b889",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 444.96,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4496849da7a5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 427.68,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-44dd7220fbe7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 6.72,
+        "x": 593.28,
+        "y": 492.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a57bdffeb65e",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 353.76,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a4eaf493cdb9",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 416.64,
+        "y": 41.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0c2b699f527f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 208.32,
+        "y": 479.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-399b49bb931c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.6,
+        "x": 127.68,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-d994648b466a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 628.8,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-1e8db105230d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 619.68,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-7d2ad6ad2a62",
+      "region": "right"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 494.4,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-7b848c03e099",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 144.48,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-cc6d9fdd27b4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 4.8,
+        "x": 612.0,
+        "y": 492.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-82ce00b511b8",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 361.92,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-d1b3a2181085",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 453.12,
+        "y": 171.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bcf22592e8bb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 5.76,
+        "x": 400.8,
+        "y": 492.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-c59cb3b5fecb",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 4.8,
+        "x": 392.16,
+        "y": 492.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bec1c6f6deaf",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.64,
+        "x": 654.72,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-568a1f4f156f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 500.64,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-60a3520e0b77",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 454.56,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-fa5af35273fe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 130.08,
+        "y": 432.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-fe87f805eb60",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 4.32,
+        "x": 588.96,
+        "y": 492.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-5fa04e0fb892",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 560.16,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-1df61d62b8c8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 185.28,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4086eee7dff4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 606.24,
+        "y": 60.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-1778f53afd09",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 637.44,
+        "y": 354.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-aba83abcd947",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 557.76,
+        "y": 152.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-36b127324b52",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 247.2,
+        "y": 348.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-594f63bbbe2a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 256.32,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-3ff8ef3daf20",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 480.48,
+        "y": 153.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bef938bd286a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 526.56,
+        "y": 153.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-47096e290308",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 569.28,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-8d4dd24c03de",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 210.24,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-797b1914ee6c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.32,
+        "x": 172.32,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-173fd7660820",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.32,
+        "x": 268.32,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-28e3777cca46",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 202.08,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4d256089a1c2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 56.64,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-f010bfc7ead8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 5.28,
+        "x": 406.56,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-693092c0cfc9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.32,
+        "x": 522.24,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4a93ba24ea4f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 401.76,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-840e6cd88dd5",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 641.76,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-e751bd0950e5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 4.32,
+        "x": 368.64,
+        "y": 493.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-58a02253bd87",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 646.56,
+        "y": 67.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-17a825ff9641",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 287.52,
+        "y": 354.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4af9ca059f32",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 575.52,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-6687b6d5a500",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 418.56,
+        "y": 173.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-013f738d125c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 192.0,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bb86b9f22c63",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 581.76,
+        "y": 495.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-60d2d082f221",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 488.64,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-5b176f94500b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 256.32,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-52c8b7dae9a3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 480.48,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-a8bfaf9d9fb3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 420.0,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-2389561f4cb3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 192.96,
+        "y": 432.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-b2436badad51",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 138.24,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-3f53d1ac0aa1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 286.08,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-23b3d0a98097",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 618.24,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-e95e824c48ec",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 560.16,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-f96e15aa48dd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 185.28,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-1df05933e45e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 6.24,
+        "x": 392.16,
+        "y": 168.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4a47598d0d7c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 107.04,
+        "y": 437.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-4164fa505565",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 210.72,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-b606a8c4e420",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 569.76,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-8cc06400fd83",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 586.08,
+        "y": 353.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-985da37495a5",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 527.04,
+        "y": 148.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0a6614a33edc",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 225.6,
+        "y": 86.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-06ec551b369e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 401.76,
+        "y": 174.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-22fc31eb8804",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 438.72,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-2c87d03df3d5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 506.4,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-c38fb0df9e0a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 595.2,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-7cf729283778",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 577.92,
+        "y": 67.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-cae923a69c2b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 236.16,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-cf0dde0eef11",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 218.88,
+        "y": 354.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-69c15c9d3573",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 597.12,
+        "y": 348.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-943cc07ba7d3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 594.72,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-0b32ca6e04a2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 235.68,
+        "y": 353.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same text on the side and at the indent where PowerPoint has it. In lines that end with a space before a wrap, PowerPoint counts that space on some lines and not on others, which moves three lines by 2.3 to 4.7pt; the other differences are edge pixels of glyphs."
+      },
+      "id": "p1-bb7185ca49a1",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 130,
+    "duplicate": 0,
+    "total": 130,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1,5 +1,6 @@
 use std::fmt::Write;
 
+use super::gradient::{GradientSpread, write_gradient_fill, write_spread_gradient_fill};
 use super::shadow_outline::{CornerReach, OffsetCorner, arc_beziers, offset_ring};
 use super::*;
 use crate::ir::{Subpath, TopBevel};
@@ -1193,7 +1194,7 @@ fn write_translucent_shape_stroke(
 }
 
 /// An opacity from 0.0 to 1.0 as the 0-255 alpha Typst's `rgb` takes.
-fn opacity_byte(opacity: f64) -> u8 {
+pub(super) fn opacity_byte(opacity: f64) -> u8 {
     (opacity.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
@@ -1204,6 +1205,29 @@ fn opacity_byte(opacity: f64) -> u8 {
 /// dashes too (issue #678).
 pub(super) fn write_image_border_stroke(out: &mut String, stroke: &BorderSide) {
     out.push_str(&drawingml_stroke_value(stroke));
+}
+
+/// What a picture casts its shadow from: the outline it is cut to, mirrored as the picture is.
+pub(super) fn image_silhouette(image: &ImageData) -> ShapeKind {
+    use crate::ir::ImageOutlineGeometry;
+    let mut kind: ShapeKind = match image
+        .stroke_outline
+        .as_ref()
+        .map(|outline| &outline.geometry)
+    {
+        None | Some(ImageOutlineGeometry::Rectangle) => ShapeKind::Rectangle,
+        Some(ImageOutlineGeometry::Ellipse) => ShapeKind::Ellipse,
+        Some(ImageOutlineGeometry::RoundedRectangle { radius_fraction }) => {
+            ShapeKind::RoundedRectangle {
+                radius_fraction: *radius_fraction,
+            }
+        }
+        Some(ImageOutlineGeometry::Path { subpaths }) => ShapeKind::Path {
+            subpaths: subpaths.clone(),
+        },
+    };
+    crate::parser::drawingml::mirror_outline(&mut kind, image.flip_h, image.flip_v);
+    kind
 }
 
 /// Paint only the picture frame, after masking and inside its flip/rotation.
@@ -1289,13 +1313,34 @@ fn write_subpath_curve(
     height: f64,
     subpaths: &[Subpath],
 ) {
+    // A gradient runs over the box of the shape, also where a path takes a part of it, as
+    // the front of a cube does.
+    let box_of_gradient: bool = shape.pattern_fill.is_none()
+        && shape
+            .gradient_fill
+            .as_ref()
+            .is_some_and(|gradient| gradient.stops.len() > 1)
+        && lie_in_a_part_of_the_box(subpaths);
+    if box_of_gradient {
+        let _ = write!(
+            out,
+            "#block(width: {}pt, height: {}pt)[",
+            format_f64(width),
+            format_f64(height)
+        );
+    }
     out.push_str("#curve(fill-rule: \"even-odd\"");
     if let Some(pattern) = &shape.pattern_fill {
         out.push_str(", fill: ");
         write_pattern_fill(out, pattern);
     } else if let Some(gradient) = &shape.gradient_fill {
         out.push_str(", fill: ");
-        write_gradient_fill(out, gradient, shape.opacity);
+        let spread = if box_of_gradient {
+            GradientSpread::Parent
+        } else {
+            GradientSpread::Outline
+        };
+        write_spread_gradient_fill(out, gradient, shape.opacity, spread);
     } else if let Some(fill) = &shape.fill {
         write_fill_color(out, fill, shape.opacity);
     }
@@ -1303,7 +1348,33 @@ fn write_subpath_curve(
     for subpath in subpaths {
         write_curve_subpath(out, width, height, subpath);
     }
-    out.push_str(")\n");
+    out.push(')');
+    if box_of_gradient {
+        out.push(']');
+    }
+    out.push('\n');
+}
+
+/// Whether all points lie in the box of the shape, and leave a side of it free.
+fn lie_in_a_part_of_the_box(subpaths: &[Subpath]) -> bool {
+    const TOLERANCE: f64 = 1e-6;
+    let coordinates = |axis: fn(&(f64, f64)) -> f64| -> (f64, f64) {
+        subpaths
+            .iter()
+            .flat_map(|subpath| &subpath.vertices)
+            .map(axis)
+            .fold((f64::MAX, f64::MIN), |(low, high), value| {
+                (low.min(value), high.max(value))
+            })
+    };
+    let spans = [coordinates(|point| point.0), coordinates(|point| point.1)];
+    let is_inside: bool = spans
+        .iter()
+        .all(|(low, high)| *low >= -TOLERANCE && *high <= 1.0 + TOLERANCE);
+    let is_whole: bool = spans
+        .iter()
+        .all(|(low, high)| *low <= TOLERANCE && *high >= 1.0 - TOLERANCE);
+    is_inside && !is_whole
 }
 
 /// One subpath as `curve.move` / `curve.line` …, closed with `curve.close`
@@ -1349,60 +1420,6 @@ fn write_polygon(
     }
     write_translucent_shape_stroke(out, &shape.stroke, shape.stroke_opacity);
     out.push_str(")\n");
-}
-
-/// Write a Typst `gradient.linear(...)` expression.
-///
-/// Stops are sorted by position before rendering because Typst requires
-/// gradient stop offsets to be in monotonic (non-decreasing) order.
-/// The first stop is clamped to 0% and the last to 100% as Typst requires.
-///
-/// `opacity` scales every stop alike, the way a shape's fill opacity masks its
-/// whole resolved gradient (issue #2159).
-pub(super) fn write_gradient_fill(out: &mut String, gradient: &GradientFill, opacity: Option<f64>) {
-    let paint = |color: &Color| -> String {
-        match opacity {
-            Some(opacity) => rgb_with_alpha(color, opacity_byte(opacity)),
-            None => rgb(color),
-        }
-    };
-    // Typst requires at least 2 stops for gradient.linear().
-    // Fall back to solid fill if fewer than 2 stops.
-    if gradient.stops.len() < 2 {
-        if let Some(stop) = gradient.stops.first() {
-            out.push_str(&paint(&stop.color));
-        }
-        return;
-    }
-    let mut sorted_stops = gradient.stops.clone();
-    sorted_stops.sort_by(|a, b| {
-        a.position
-            .partial_cmp(&b.position)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-    // Typst requires first stop at 0% and last stop at 100%.
-    if let Some(first) = sorted_stops.first_mut() {
-        first.position = 0.0;
-    }
-    if let Some(last) = sorted_stops.last_mut() {
-        last.position = 1.0;
-    }
-    out.push_str("gradient.linear(");
-    for (i, stop) in sorted_stops.iter().enumerate() {
-        if i > 0 {
-            out.push_str(", ");
-        }
-        let pos_pct = (stop.position * 100.0).round() as i64;
-        let _ = write!(out, "({}, {}%)", paint(&stop.color), pos_pct);
-    }
-    if gradient.angle.abs() > 0.001 {
-        let _ = write!(out, ", angle: {}deg", format_f64(gradient.angle));
-    }
-    // typst 0.14 ignored the Oklab default in PDF and blended every gradient in
-    // sRGB; typst 0.15 honours it, moving a red-to-green midpoint from
-    // (127,128,0) to (208,168,0). Pinning sRGB keeps fills from recolouring.
-    out.push_str(", space: rgb");
-    out.push(')');
 }
 
 /// Write a Typst tiling that approximates a DrawingML preset-pattern fill.
@@ -1816,29 +1833,26 @@ fn write_zigzag_motif(out: &mut String, color: &Color, tile_size: f64) {
 
 // ── Polyline & arrowhead rendering ──────────────────────────────────
 
-/// Render a multi-segment polyline as consecutive `#line()` calls,
-/// each wrapped in `#place(top + left)` so they overlay at the same origin.
+/// Render a multi-segment polyline as one `#curve()` in a `#place(top + left)`, so that
+/// its corners are joined and a dash pattern runs on over them.
 fn write_polyline(
     out: &mut String,
     stroke: &Option<BorderSide>,
     opacity: Option<f64>,
     points: &[(f64, f64)],
 ) {
-    for segment in points.windows(2) {
-        let (x1, y1) = segment[0];
-        let (x2, y2) = segment[1];
-        out.push_str("#place(top + left)[#line(");
+    out.push_str("#place(top + left)[#curve(fill: none");
+    write_translucent_shape_stroke(out, stroke, opacity);
+    for (index, (x, y)) in points.iter().enumerate() {
+        let verb: &str = if index == 0 { "move" } else { "line" };
         let _ = write!(
             out,
-            "start: ({}pt, {}pt), end: ({}pt, {}pt)",
-            format_f64(x1),
-            format_f64(y1),
-            format_f64(x2),
-            format_f64(y2),
+            ", curve.{verb}(({}pt, {}pt))",
+            format_f64(*x),
+            format_f64(*y),
         );
-        write_translucent_shape_stroke(out, stroke, opacity);
-        out.push_str(")]\n");
     }
+    out.push_str(")]\n");
 }
 
 /// Draw a triangle arrowhead at `tip`, pointing in the direction from `from` → `tip`.

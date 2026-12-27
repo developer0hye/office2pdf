@@ -1,0 +1,103 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 1199.9232,
+      "bbox_pt": {
+        "height": 89.28,
+        "width": 13.44,
+        "x": 326.4,
+        "y": 30.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same run of colours. PowerPoint's export stops the gradient a few steps before the last colour (85 1C 81 in the last whole column, where the stated colour is 80 00 80); ours reaches 81 02 80."
+      },
+      "id": "p1-83678a2a58dc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 685.6704,
+      "bbox_pt": {
+        "height": 89.28,
+        "width": 7.68,
+        "x": 661.92,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same run of colours. PowerPoint's export stops the gradient a few steps before the last colour (85 1C 81 in the last whole column, where the stated colour is 80 00 80); ours reaches 81 02 80."
+      },
+      "id": "p1-4dfdc7a93999",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 471.3984,
+      "bbox_pt": {
+        "height": 89.28,
+        "width": 5.28,
+        "x": 320.16,
+        "y": 30.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same run of colours. PowerPoint's export stops the gradient a few steps before the last colour (85 1C 81 in the last whole column, where the stated colour is 80 00 80); ours reaches 81 02 80."
+      },
+      "id": "p1-64abf121a306",
+      "region": "top"
+    },
+    {
+      "area_pt2": 257.1264,
+      "bbox_pt": {
+        "height": 89.28,
+        "width": 2.88,
+        "x": 658.08,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same run of colours. PowerPoint's export stops the gradient a few steps before the last colour (85 1C 81 in the last whole column, where the stated colour is 80 00 80); ours reaches 81 02 80."
+      },
+      "id": "p1-6068bee79369",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 89.28,
+        "width": 0.48,
+        "x": 653.76,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same run of colours. PowerPoint's export stops the gradient a few steps before the last colour (85 1C 81 in the last whole column, where the stated colour is 80 00 80); ours reaches 81 02 80."
+      },
+      "id": "p1-1e7f8d3ae6fb",
+      "region": "bottom-right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 5,
+    "duplicate": 0,
+    "total": 5,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

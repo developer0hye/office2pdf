@@ -1,0 +1,615 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 86.4,
+      "bbox_pt": {
+        "height": 52.32,
+        "width": 76.32,
+        "x": 183.84,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-4efb6e922df6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 86.4,
+      "bbox_pt": {
+        "height": 52.32,
+        "width": 76.32,
+        "x": 447.84,
+        "y": 7.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-41efac3f8aa0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 52.32,
+        "width": 76.32,
+        "x": 360.0,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-b5d0e7f98404",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 52.32,
+        "width": 76.32,
+        "x": 271.68,
+        "y": 7.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-bae72e18e267",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.4432,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 18.24,
+        "x": 564.48,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-7b195c77254c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 52.32,
+        "width": 55.68,
+        "x": 7.68,
+        "y": 360.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-ac3f3d0c3fbe",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 13.92,
+        "x": 548.16,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-bb82fe4b8f31",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 12.96,
+        "x": 267.84,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-c1318c3776d7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 12.96,
+        "x": 3.84,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-4061b59f1a6e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 76.32,
+        "x": 360.0,
+        "y": 7.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-1112e64fdf82",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 12.48,
+        "x": 444.0,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-2d5a484746c5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 12.48,
+        "x": 180.0,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-8e7b4a287ddd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 14.88,
+        "x": 117.12,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-a82fba5612d4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 13.44,
+        "x": 26.4,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-9b5234fb3993",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 12.0,
+        "x": 192.96,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-ac6732b94757",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 12.0,
+        "x": 359.52,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-83a0e7f768d9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 12.0,
+        "x": 95.52,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-1ac4066d24eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 75.36,
+        "x": 448.32,
+        "y": 411.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-8d569b18f59a",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 74.88,
+        "x": 96.0,
+        "y": 411.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-4e1ce5ce97b3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 74.88,
+        "x": 536.64,
+        "y": 411.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-4f25cdf7ab3c",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 10.08,
+        "x": 464.16,
+        "y": 509.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-038450e7f262",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 531.84,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-ab5d7ab74408",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.12,
+        "x": 108.0,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-2ef5a90df8d1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.68,
+        "x": 657.6,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-8de1857ba4f3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 387.84,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-ad4cd0e47537",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 11.52,
+        "x": 27.84,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-cf83d07d8229",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.6,
+        "x": 40.32,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-436b9e68c1f9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 51.36,
+        "width": 0.48,
+        "x": 612.0,
+        "y": 360.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-db71d223b920",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 51.36,
+        "width": 0.48,
+        "x": 535.68,
+        "y": 360.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-75817491fdde",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 50.88,
+        "width": 0.48,
+        "x": 523.68,
+        "y": 360.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-bbdfd1b82e3d",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 50.88,
+        "width": 0.48,
+        "x": 447.84,
+        "y": 360.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-5be5576f6868",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 373.92,
+        "y": 333.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-cce296262071",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 4.8,
+        "x": 390.72,
+        "y": 333.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p1-05203562dea4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 42.24,
+        "width": 0.48,
+        "x": 171.84,
+        "y": 370.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-e57f1f82ffb6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 41.76,
+        "width": 0.48,
+        "x": 348.0,
+        "y": 18.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-a8f73f957199",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 41.76,
+        "width": 0.48,
+        "x": 84.0,
+        "y": 370.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-ba7ad4fcd6ec",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 41.76,
+        "width": 0.48,
+        "x": 435.84,
+        "y": 18.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same outline and fill as in PowerPoint. The edge of a fill without a line covers its last pixel row or column in part where PowerPoint's covers none of it (below 0.5pt), and the rule of an accent callout ends up to 0.4pt further out in PowerPoint."
+      },
+      "id": "p1-be3002b4b130",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 37,
+    "duplicate": 0,
+    "total": 37,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1,5 +1,7 @@
 use super::cell_decimal_tabs::write_implied_decimal_tabs;
-use super::contexts::{DocxConversionContext, ResolvedTableStyle, apply_table_text_style};
+use super::contexts::{
+    DocxConversionContext, ResolvedTableStyle, TableCellPlace, apply_table_text_style,
+};
 use super::{
     Alignment, Block, BorderLineStyle, BorderSide, CellBorder, CellVerticalAlign, Color,
     HyperlinkMap, ImageMap, Insets, LineCap, LineJoin, MAX_TABLE_DEPTH, StyleMap, Table, TableCell,
@@ -265,6 +267,7 @@ fn convert_table_with_context(
         default_cell_padding,
         table_style.as_ref(),
         source_table_column_count(table),
+        header_info.repeat_rows,
     );
     // The scan and docx-rs see the same `w:tr` elements in the same order. A
     // count mismatch means one of them skipped a row, so no flag can be
@@ -291,8 +294,19 @@ fn convert_table_with_context(
         .map(extract_table_border_spec)
         .unwrap_or_default();
     if let Some(table_style) = table_style.as_ref() {
-        apply_conditional_table_style(&mut raw_rows, table_style, &direct_table_borders);
+        // The sides are swapped again with the cells of a right-to-left table.
+        let mut direct_borders: TableBorderSpec = direct_table_borders.clone();
+        if header_info.is_visual_rtl {
+            std::mem::swap(&mut direct_borders.left, &mut direct_borders.right);
+        }
+        apply_conditional_table_style(
+            &mut raw_rows,
+            table_style,
+            &direct_borders,
+            header_info.repeat_rows,
+        );
     }
+    take_bottom_borders_of_merged_cells(&mut raw_rows);
 
     let mut column_widths: Vec<f64> = if table.grid.is_empty() {
         derive_column_widths_from_cells(&raw_rows).unwrap_or_default()
@@ -313,7 +327,9 @@ fn convert_table_with_context(
     }
 
     let mut rows = resolve_vmerge_and_build_rows(&raw_rows);
-    apply_table_level_borders(&mut rows, &raw_rows, &direct_table_borders);
+    if table_style.is_none() {
+        apply_table_level_borders(&mut rows, &raw_rows, &direct_table_borders);
+    }
 
     Table {
         rows,
@@ -380,6 +396,7 @@ fn extract_raw_rows(
     default_cell_padding: Option<Insets>,
     table_style: Option<&ResolvedTableStyle>,
     column_count: usize,
+    heading_rows: usize,
 ) -> Vec<RawRow> {
     let mut raw_rows: Vec<RawRow> = Vec::new();
 
@@ -428,13 +445,16 @@ fn extract_raw_rows(
             let preferred_width = extract_table_cell_width(prop_json.as_ref());
 
             let table_space_after: Option<f64> = table_style.and_then(|style| {
-                style.paragraph_space_after(
-                    row_index,
-                    table.rows.len(),
-                    col_index,
-                    grid_span as usize,
+                style.paragraph_space_after(TableCellPlace {
+                    row: row_index,
+                    row_count: table.rows.len(),
+                    heading_rows,
+                    column: col_index,
+                    column_span: grid_span as usize,
                     column_count,
-                )
+                    cell: cells.len(),
+                    cell_count: row.cells.len(),
+                })
             });
             let mut content = extract_cell_content(
                 cell,
@@ -505,12 +525,14 @@ fn extract_raw_rows(
                 Some(minimum_height.map_or(picture_floor, |floor| floor.max(picture_floor)));
         }
 
-        align_top_oriented_cells_to_row_vertical_margins(&mut cells, default_cell_padding);
-
+        // Word adds both margins to a least height, and the lower one to an exact height
+        // (measured in Word for Mac 16.118, issue #3079).
+        let (above_pt, below_pt) =
+            share_the_widest_vertical_margins(&mut cells, default_cell_padding);
         raw_rows.push(RawRow {
             cells,
-            height,
-            minimum_height,
+            height: height.map(|height| height + below_pt),
+            minimum_height: minimum_height.map(|floor| floor + above_pt + below_pt),
             cant_split: false,
         });
     }
@@ -584,57 +606,58 @@ fn run_in_cell_floating_picture_height(run: &docx_rs::Run) -> Option<f64> {
         .reduce(f64::max)
 }
 
-fn align_top_oriented_cells_to_row_vertical_margins(
+/// Give every cell of a row the widest upper and the widest lower margin of its cells,
+/// as Word does whatever the alignment of the cells is, and return the two in points.
+/// A margin of the table counts only through a cell that states none for that side
+/// (measured in Word for Mac 16.118, issue #3079). The margins that a region of a table
+/// style states are applied later, and are neither shared nor counted in the row height.
+fn share_the_widest_vertical_margins(
     cells: &mut [RawCell],
     default_cell_padding: Option<Insets>,
-) {
-    let Some(default_cell_padding) = default_cell_padding else {
-        return;
-    };
-
-    let top_oriented =
-        |cell: &&RawCell| matches!(cell.vertical_align, None | Some(CellVerticalAlign::Top));
-    let max_top = cells
+) -> (f64, f64) {
+    let (above_pt, below_pt) = cells
         .iter()
-        .filter(top_oriented)
-        .map(|cell| cell.padding.unwrap_or(default_cell_padding).top)
-        .fold(default_cell_padding.top, f64::max);
-    let max_bottom = cells
-        .iter()
-        .filter(top_oriented)
-        .map(|cell| cell.padding.unwrap_or(default_cell_padding).bottom)
-        .fold(default_cell_padding.bottom, f64::max);
-
-    for cell in cells
-        .iter_mut()
-        .filter(|cell| matches!(cell.vertical_align, None | Some(CellVerticalAlign::Top)))
-    {
-        let mut effective_padding = cell.padding.unwrap_or(default_cell_padding);
-        if effective_padding.top != max_top || effective_padding.bottom != max_bottom {
-            effective_padding.top = max_top;
-            effective_padding.bottom = max_bottom;
-            cell.padding = Some(effective_padding);
+        .filter_map(|cell| cell.padding.or(default_cell_padding))
+        .fold((0.0, 0.0), |(above, below): (f64, f64), margins| {
+            (above.max(margins.top), below.max(margins.bottom))
+        });
+    for cell in cells {
+        let Some(margins) = cell.padding.or(default_cell_padding) else {
+            continue;
+        };
+        if margins.top != above_pt || margins.bottom != below_pt {
+            cell.padding = Some(Insets {
+                top: above_pt,
+                bottom: below_pt,
+                ..margins
+            });
         }
     }
+    (above_pt, below_pt)
 }
 
 fn apply_conditional_table_style(
     raw_rows: &mut [RawRow],
     table_style: &ResolvedTableStyle,
     direct_borders: &TableBorderSpec,
+    heading_rows: usize,
 ) {
     let row_count = raw_rows.len();
     let column_count = raw_table_column_count(raw_rows);
     for (row_index, row) in raw_rows.iter_mut().enumerate() {
-        for cell in &mut row.cells {
-            let style = table_style.cell_style(
-                row_index,
+        let cell_count: usize = row.cells.len();
+        for (cell_index, cell) in row.cells.iter_mut().enumerate() {
+            let place = TableCellPlace {
+                row: row_index,
                 row_count,
-                cell.col_index,
-                cell.col_span as usize,
+                heading_rows,
+                column: cell.col_index,
+                column_span: cell.col_span as usize,
                 column_count,
-                direct_borders,
-            );
+                cell: cell_index,
+                cell_count,
+            };
+            let style = table_style.cell_style(place, direct_borders);
             if !cell.has_explicit_background {
                 cell.background = style.background;
             }
@@ -642,12 +665,53 @@ fn apply_conditional_table_style(
             // while an unstated side can still inherit the table style.
             cell.border = merge_cell_border_with_direct(&style.border, &cell.border_spec);
             // A conditional region's `w:tcMar` applies only where that region
-            // is active. Direct per-cell margins were resolved before this
-            // pass and keep precedence.
+            // is active. Margins that the cell states itself, or took from its
+            // row, were resolved before this pass and keep precedence.
             if cell.padding.is_none() {
                 cell.padding = style.padding;
             }
             apply_table_text_style(&mut cell.content, &style);
+        }
+    }
+}
+
+/// Give each vertically merged cell the lower side of the last cell that it covers.
+///
+/// Word 16.118 for Mac draws the outline of a merged cell from the cells of the rows that it
+/// covers, and ignores a lower side of any but the last one.
+// TODO(#3073): the left and right sides of such a cell can change from row to row, which
+// the IR cannot say. They are those of its first row.
+fn take_bottom_borders_of_merged_cells(raw_rows: &mut [RawRow]) {
+    for row_index in 0..raw_rows.len() {
+        for cell_index in 0..raw_rows[row_index].cells.len() {
+            let cell: &RawCell = &raw_rows[row_index].cells[cell_index];
+            if cell.vmerge.as_deref() != Some("restart") {
+                continue;
+            }
+            let column: usize = cell.col_index;
+            let last_row: usize =
+                row_index + count_vmerge_span(raw_rows, row_index, column) as usize - 1;
+            if last_row == row_index {
+                continue;
+            }
+            let Some(last_cell) = raw_rows[last_row]
+                .cells
+                .iter()
+                .find(|cell| cell.col_index == column)
+            else {
+                continue;
+            };
+            let bottom: Option<BorderSide> = last_cell
+                .border
+                .as_ref()
+                .and_then(|border| border.bottom.clone());
+            let bottom_spec: BorderSideSpec = last_cell.border_spec.bottom.clone();
+            let cell: &mut RawCell = &mut raw_rows[row_index].cells[cell_index];
+            let CellBorder {
+                top, left, right, ..
+            } = cell.border.take().unwrap_or_default();
+            cell.border = cell_border_from_sides(top, bottom, left, right);
+            cell.border_spec.bottom = bottom_spec;
         }
     }
 }
@@ -1290,9 +1354,10 @@ fn extend_with_cell_sdt_content(
     }
 }
 
-/// Resolve each cell edge in precedence order: explicit `w:tcBorders`
-/// (including `nil`), a stated direct `w:tblBorders` side, then the table-style
-/// border. Use outer sides at the table boundary and insideH/insideV elsewhere.
+/// Resolve each cell edge of a table without a style: explicit `w:tcBorders`
+/// (including `nil`), then a stated direct `w:tblBorders` side. Use outer sides at
+/// the table boundary and insideH/insideV elsewhere. With a style, its regions come
+/// in between ([`ResolvedTableStyle::cell_style`]).
 /// Typst's default grid is not painted, so preserve resolved borders in the IR.
 fn apply_table_level_borders(
     rows: &mut [TableRow],

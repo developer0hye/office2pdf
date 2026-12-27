@@ -40,6 +40,19 @@ fn build_test_pptx_with_smartart(
     data_rid: &str,
     data_xml: &str,
 ) -> Vec<u8> {
+    let slide_size = (slide_cx_emu, slide_cy_emu);
+    build_test_pptx_with_diagram_parts(slide_size, slide_xml, data_rid, data_xml, "", &[])
+}
+
+/// A deck with one diagram, further relationships of its slide, and further parts.
+fn build_test_pptx_with_diagram_parts(
+    (slide_cx_emu, slide_cy_emu): (i64, i64),
+    slide_xml: &str,
+    data_rid: &str,
+    data_xml: &str,
+    slide_relationships: &str,
+    parts: &[(&str, &[u8])],
+) -> Vec<u8> {
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
     let opts = zip::write::SimpleFileOptions::default();
 
@@ -72,7 +85,7 @@ fn build_test_pptx_with_smartart(
     zip.write_all(slide_xml.as_bytes()).unwrap();
 
     let slide_rels = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="{data_rid}" Type="http://schemas.microsoft.com/office/2007/relationships/diagramData" Target="../diagrams/data1.xml"/></Relationships>"#
+        r#"<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="{data_rid}" Type="http://schemas.microsoft.com/office/2007/relationships/diagramData" Target="../diagrams/data1.xml"/>{slide_relationships}</Relationships>"#
     );
     zip.start_file("ppt/slides/_rels/slide1.xml.rels", opts)
         .unwrap();
@@ -80,6 +93,11 @@ fn build_test_pptx_with_smartart(
 
     zip.start_file("ppt/diagrams/data1.xml", opts).unwrap();
     zip.write_all(data_xml.as_bytes()).unwrap();
+
+    for (name, content) in parts {
+        zip.start_file(*name, opts).unwrap();
+        zip.write_all(content).unwrap();
+    }
 
     zip.finish().unwrap().into_inner()
 }
@@ -180,6 +198,63 @@ fn test_slide_without_smartart_no_smartart_elements() {
     assert_eq!(smartart_count, 0);
 }
 
+/// Issue #3063: a shape of a diagram that is filled with a picture refers to a black fill of the
+/// theme as well. The picture is drawn, and without it nothing is.
+#[test]
+fn a_diagram_shape_with_a_picture_fill_does_not_take_the_black_of_its_style() {
+    const DRAWING: &str = r#"<dsp:drawing xmlns:dsp="http://schemas.microsoft.com/office/drawing/2008/diagram" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><dsp:spTree><dsp:sp><dsp:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1270000" cy="1270000"/></a:xfrm><a:prstGeom prst="ellipse"><a:avLst/></a:prstGeom><a:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></a:blipFill></dsp:spPr><dsp:style><a:lnRef idx="0"><a:scrgbClr r="0" g="0" b="0"/></a:lnRef><a:fillRef idx="1"><a:scrgbClr r="0" g="0" b="0"/></a:fillRef></dsp:style></dsp:sp></dsp:spTree></dsp:drawing>"#;
+    const DRAWING_RELS: &str = r#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.png"/></Relationships>"#;
+    let frame = make_smartart_graphic_frame(127_000, 254_000, 1_270_000, 1_270_000, "rId5");
+    let slide = make_slide_xml(&[frame]);
+    let data = make_smartart_data_xml(&["Node"]).replace(
+        "</dgm:dataModel>",
+        r#"<dgm:extLst><a:ext xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" uri="{C62137D5-CB1D-491B-B009-E17868A290BF}"><dsp:dataModelExt xmlns:dsp="http://schemas.microsoft.com/office/drawing/2008/diagram" relId="rId6"/></a:ext></dgm:extLst></dgm:dataModel>"#,
+    );
+    assert!(data.contains("dataModelExt"));
+    let relationship = r#"<Relationship Id="rId6" Type="http://schemas.microsoft.com/office/2007/relationships/diagramDrawing" Target="../diagrams/drawing1.xml"/>"#;
+    let mut picture = Cursor::new(Vec::new());
+    image::DynamicImage::new_rgb8(4, 4)
+        .write_to(&mut picture, image::ImageFormat::Png)
+        .unwrap();
+    let picture: Vec<u8> = picture.into_inner();
+    let drawing: [(&str, &[u8]); 2] = [
+        ("ppt/diagrams/drawing1.xml", DRAWING.as_bytes()),
+        (
+            "ppt/diagrams/_rels/drawing1.xml.rels",
+            DRAWING_RELS.as_bytes(),
+        ),
+    ];
+    let elements = |parts: &[(&str, &[u8])]| -> Vec<FixedElement> {
+        let size = (9_144_000, 6_858_000);
+        let deck =
+            build_test_pptx_with_diagram_parts(size, &slide, "rId5", &data, relationship, parts);
+        let (document, _) = PptxParser
+            .parse(&deck, &ConvertOptions::default())
+            .expect("the deck is readable");
+        first_fixed_page(&document).elements.clone()
+    };
+    let is_filled = |element: &FixedElement| match &element.kind {
+        FixedElementKind::Shape(shape) => shape.fill.is_some(),
+        FixedElementKind::TextBox(text_box) => text_box.fill.is_some(),
+        _ => false,
+    };
+
+    let with_picture = elements(&[drawing[0], drawing[1], ("ppt/media/image1.png", &picture)]);
+    let images: Vec<&FixedElement> = with_picture
+        .iter()
+        .filter(|element| matches!(element.kind, FixedElementKind::Image(_)))
+        .collect();
+    assert_eq!(images.len(), 1, "{with_picture:?}");
+    assert_eq!((images[0].x, images[0].y), (10.0, 20.0));
+    assert!(!with_picture.iter().any(is_filled), "{with_picture:?}");
+
+    let without_picture = elements(&drawing);
+    assert!(
+        !without_picture.iter().any(is_filled),
+        "{without_picture:?}"
+    );
+}
+
 #[test]
 fn smartart_drawing_cache_preserves_text_body_list_and_run_styles() {
     let drawing_xml = r#"
@@ -240,8 +315,14 @@ fn smartart_drawing_cache_preserves_text_body_list_and_run_styles() {
         minor_font: Some("Calibri".to_string()),
         ..ThemeData::default()
     };
-    let elements =
-        slides::parse_smartart_drawing(drawing_xml, &theme, &default_color_map(), 10.0, 20.0);
+    let elements = slides::parse_smartart_drawing(
+        drawing_xml,
+        &SlideImageMap::new(),
+        &theme,
+        &default_color_map(),
+        10.0,
+        20.0,
+    );
     let text_box = elements
         .iter()
         .find_map(|element| match &element.kind {

@@ -383,6 +383,77 @@ fn parse_sys_color_uses_last_clr() {
     assert_eq!(parsed.color, Some(Color::new(0, 0, 0)));
 }
 
+/// Issue #3063. The values are those that PowerPoint for Mac 16.118 paints.
+#[test]
+fn a_color_stated_by_name_or_share_or_hue_is_read() {
+    let (colors, aliases) = scheme_with(&[], &[]);
+    for (xml, expected) in [
+        (r#"<a:prstClr val="white"/>"#, (255, 255, 255)),
+        (r#"<a:prstClr val="cornflowerBlue"/>"#, (100, 149, 237)),
+        (r#"<a:prstClr val="yellowGreen"/>"#, (154, 205, 50)),
+        (r#"<a:prstClr val="dkSlateGray"/>"#, (47, 79, 79)),
+        (r#"<a:prstClr val="darkSlateGrey"/>"#, (47, 79, 79)),
+        (r#"<a:prstClr val="ltGoldenrodYellow"/>"#, (250, 250, 210)),
+        (r#"<a:prstClr val="medAquamarine"/>"#, (102, 205, 170)),
+        (r#"<a:prstClr val="mediumAquamarine"/>"#, (102, 205, 170)),
+        (
+            r#"<a:prstClr val="steelBlue"><a:shade val="50000"/></a:prstClr>"#,
+            (49, 94, 131),
+        ),
+        (
+            r#"<a:scrgbClr r="5000" g="10000" b="75000"/>"#,
+            (63, 89, 225),
+        ),
+        (r#"<a:scrgbClr r="5%" g="10%" b="75%"/>"#, (63, 89, 225)),
+        (
+            r#"<a:hslClr hue="2400000" sat="80000" lum="70000"/>"#,
+            (240, 199, 117),
+        ),
+        (
+            r#"<a:hslClr hue="7200000" sat="50%" lum="50%"/>"#,
+            (64, 191, 64),
+        ),
+    ] {
+        let (r, g, b) = expected;
+        assert_eq!(
+            parse_first_color(xml, &colors, &aliases).color,
+            Some(Color::new(r, g, b)),
+            "{xml}"
+        );
+    }
+    for xml in [
+        r#"<a:prstClr val="noSuchColor"/>"#,
+        r#"<a:prstClr/>"#,
+        r#"<a:scrgbClr r="5000" g="10000"/>"#,
+        r#"<a:hslClr hue="0" sat="x" lum="50000"/>"#,
+    ] {
+        assert_eq!(
+            parse_first_color(xml, &colors, &aliases).color,
+            None,
+            "{xml}"
+        );
+    }
+}
+
+/// The search needs the table in order.
+#[test]
+fn every_preset_color_is_found_by_its_name() {
+    let names: Vec<&str> = preset_colors::PRESET_COLORS
+        .iter()
+        .map(|(name, _)| *name)
+        .collect();
+    assert_eq!(names.len(), 140);
+    assert!(names.is_sorted());
+    for (name, rgb) in preset_colors::PRESET_COLORS {
+        let color = preset_color(name).expect(name);
+        assert_eq!(
+            u32::from_be_bytes([0, color.r, color.g, color.b]),
+            *rgb,
+            "{name}"
+        );
+    }
+}
+
 #[test]
 fn theme_color_scheme_parses_non_empty_color_elements() {
     let theme_xml = r#"<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">

@@ -330,6 +330,32 @@ fn test_text_box_run_fill_alpha() {
     assert_eq!(run.style.color_alpha, Some(0.5));
 }
 
+/// Issue #3063: white text on a dark box is black where the name is not read.
+#[test]
+fn a_run_takes_a_color_stated_by_name() {
+    let runs_xml = r#"<a:r><a:rPr sz="800"><a:solidFill><a:prstClr val="white"/></a:solidFill></a:rPr><a:t>White</a:t></a:r><a:r><a:rPr sz="800"><a:solidFill><a:prstClr val="medBlue"><a:alpha val="50000"/></a:prstClr></a:solidFill></a:rPr><a:t>Blue</a:t></a:r>"#;
+    let shape = make_formatted_text_box(0, 0, 1_000_000, 500_000, runs_xml);
+    let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[make_slide_xml(&[shape])]);
+    let (doc, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    let page = first_fixed_page(&doc);
+    let Block::Paragraph(paragraph) = &text_box_blocks(&page.elements[0])[0] else {
+        panic!("Expected Paragraph");
+    };
+    let colors: Vec<_> = paragraph
+        .runs
+        .iter()
+        .map(|run| (run.style.color, run.style.color_alpha))
+        .collect();
+    assert_eq!(
+        colors,
+        [
+            (Some(Color::white()), None),
+            (Some(Color::new(0, 0, 0xCD)), Some(0.5))
+        ]
+    );
+}
+
 /// Triangulation for [`test_text_box_run_fill_alpha`]: a different alpha on a
 /// different colour, declared through a scheme colour rather than `srgbClr`.
 #[test]

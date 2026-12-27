@@ -31,6 +31,7 @@ use super::theme::{
     ColorMapData, PptxMasterTextStyles, ThemeData, parse_color_from_empty, parse_color_from_start,
 };
 use crate::ir::Color;
+use crate::parser::drawingml::is_color_element;
 use crate::parser::xml_util::{get_attr_i64, get_attr_str};
 
 /// Resolved placeholder position and size, in EMU, with the rotation the
@@ -74,17 +75,17 @@ struct LayerPlaceholder {
     /// in the shape's normalized box. Inheriting the fill without the path it
     /// was drawn for painted a template's curved panel as its bounding
     /// rectangle (issue #1029).
-    shape_geometry: Vec<crate::ir::Subpath>,
+    shape_geometry: Vec<super::custom_geometry::GeometryPath>,
     /// `<a:prstGeom prst>` on the placeholder's `<p:spPr>`. A preset band
     /// (e.g. `roundRect`) inherits along the same chain as a custom path.
     prst_geom: Option<String>,
 }
 
 /// The shape geometry a slide placeholder inherits from its layout or master
-/// copy: flattened `<a:custGeom>` subpaths, or a preset name, or both empty
+/// copy: the paths of its `<a:custGeom>`, or a preset name, or both empty
 /// when neither layer stated one.
 pub(super) struct PlaceholderShapeGeometry<'a> {
-    pub(super) subpaths: &'a [crate::ir::Subpath],
+    pub(super) paths: &'a [super::custom_geometry::GeometryPath],
     pub(super) preset: Option<&'a str>,
 }
 
@@ -92,7 +93,7 @@ impl PlaceholderShapeGeometry<'_> {
     fn of(entry: &LayerPlaceholder) -> Option<PlaceholderShapeGeometry<'_>> {
         (!entry.shape_geometry.is_empty() || entry.prst_geom.is_some()).then_some(
             PlaceholderShapeGeometry {
-                subpaths: &entry.shape_geometry,
+                paths: &entry.shape_geometry,
                 preset: entry.prst_geom.as_deref(),
             },
         )
@@ -334,7 +335,7 @@ fn scan_layer_placeholders(
         in_solid_fill: bool,
         fill: Option<PlaceholderFill>,
         explicit_no_fill: bool,
-        shape_geometry: Vec<crate::ir::Subpath>,
+        shape_geometry: Vec<super::custom_geometry::GeometryPath>,
         prst_geom: Option<String>,
         text_defaults: Option<PptxTextBodyStyleDefaults>,
         body_props: PptxBodyProps,
@@ -446,15 +447,15 @@ fn scan_layer_placeholders(
                         current.as_ref().and_then(|state| state.cx).unwrap_or(0) as f64,
                         current.as_ref().and_then(|state| state.cy).unwrap_or(0) as f64,
                     );
-                    let subpaths: Vec<crate::ir::Subpath> =
-                        super::custom_geometry::parse_custom_geometry(&mut reader, extent);
+                    let geometry =
+                        super::custom_geometry::parse_painted_custom_geometry(&mut reader, extent);
                     if let Some(state) = current.as_mut() {
-                        state.shape_geometry = subpaths;
+                        state.shape_geometry = geometry.paths;
                     }
                 } else if current
                     .as_ref()
                     .is_some_and(|state| state.in_solid_fill && state.fill.is_none())
-                    && matches!(e.local_name().as_ref(), b"srgbClr" | b"schemeClr")
+                    && is_color_element(e.local_name().as_ref())
                 {
                     // A colour with children, e.g. `<a:schemeClr><a:alpha/></a:schemeClr>`.
                     let parsed = parse_color_from_start(&mut reader, e, theme, color_map);
@@ -474,7 +475,7 @@ fn scan_layer_placeholders(
                 if current
                     .as_ref()
                     .is_some_and(|state| state.in_solid_fill && state.fill.is_none())
-                    && matches!(e.local_name().as_ref(), b"srgbClr" | b"schemeClr")
+                    && is_color_element(e.local_name().as_ref())
                 {
                     let parsed = parse_color_from_empty(e, theme, color_map);
                     if let Some(state) = current.as_mut()

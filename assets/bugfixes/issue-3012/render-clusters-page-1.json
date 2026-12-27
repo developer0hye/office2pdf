@@ -1,0 +1,1959 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 12.0,
+        "x": 318.24,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2e7805d71f91",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 58.08,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-de2ac904bcd4",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 475.2,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a0d4515ba55e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 58.08,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-d429987062da",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 291.36,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a6995944fe9e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 681.6,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-68c9d93cd5a7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 52.0704,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 133.44,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-d5139248de27",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 65.76,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-5d7d4a1c24d2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 425.28,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-3587364fb2fe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 240.96,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-b144d05f1b04",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 272.64,
+        "y": 247.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-aecb8f59ef8d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 46.3104,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 624.0,
+        "y": 22.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-b236518ee94b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 46.3104,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 622.56,
+        "y": 342.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-125743a3debc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 102.24,
+        "y": 326.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-4ee35d4bee94",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 187.2,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-1d7ead8bcab6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 552.96,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-1e76f9d54650",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 665.28,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-52b6ca71955d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 663.84,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-3d3f789f6cb7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 145.44,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-47befb9ee390",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 585.6,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-d6af01598b7b",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 145.44,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-1dbbef79fa05",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 502.56,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-0ae81ed703b6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 79.2,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-66c5b9b98950",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 79.2,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-d06918cc1731",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 519.84,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a3ce4754a3b5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 681.6,
+        "y": 22.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c5049b03a272",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 681.6,
+        "y": 342.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-80e6f43bd29a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 520.32,
+        "y": 98.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-df3b22fa3089",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 331.68,
+        "y": 247.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a8dce4b1eae0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 2.88,
+        "x": 664.8,
+        "y": 19.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-60ec21805932",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 2.88,
+        "x": 664.8,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a905aaacc7ff",
+      "region": "right"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 2.88,
+        "x": 314.88,
+        "y": 244.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-4fd4977b83c5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 213.12,
+        "y": 247.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-8ca82efd5cdc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 543.84,
+        "y": 98.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-42280e45fa45",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 209.28,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c14cf4bcd4ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 209.28,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-1d8d4e1833d7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 498.24,
+        "y": 447.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-ac00117f447d",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 629.28,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-efef4bab8f41",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 239.52,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-8a1797f2a5dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 178.08,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-910bfb7b60dd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 98.88,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-5fad02c91c00",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 101.76,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-323e8dc78727",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 139.2,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-7379cd921cfc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 229.44,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-22571c5c5116",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 649.44,
+        "y": 447.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-171780794c4f",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 274.08,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-61fed953bc8b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 436.8,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-08abf067ae04",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 592.8,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-7b1381f7c2d7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 282.72,
+        "y": 60.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-e5d2450a5615",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 194.88,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-eb320e7d6222",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 522.24,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-721769e58246",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 636.48,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-05800d434465",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 480.0,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c185c7bd4bc4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 512.16,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c04cff47770e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 82.08,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-ba2d2c8f2f56",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 658.56,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-8fe16ebf8b36",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 35.04,
+        "y": 393.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-843e166812fc",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 319.2,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-d5d30b3807b1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 35.04,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-f13bfd1f2c56",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 299.04,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2e60bb03aaed",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 2.4,
+        "x": 245.76,
+        "y": 19.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-46ae11d61bdc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 160.8,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-3ff15d6d46eb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 2.4,
+        "x": 257.28,
+        "y": 19.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-4dbf27da5917",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 258.24,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-27cee0e86c5f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 56.16,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-7e571a4c1958",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 88.32,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2babae9c38b1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 64.32,
+        "y": 354.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-215583639a4b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 412.8,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-ecacf4821530",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 221.76,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-ead50078e76f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 178.08,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-41565ec170b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 262.08,
+        "y": 22.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-204960f11d62",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 672.96,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-4ffd48325882",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 299.04,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-1b146eca5049",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 472.8,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-eb327df6178e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 194.88,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-5aa562825e03",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 649.44,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-64afa1f92962",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 115.2,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-0e58572c4cae",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 115.2,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-89eb12e42244",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 101.76,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-08b79306a2ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 629.28,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a35c41086140",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 498.24,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-0d244c6262ca",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 436.8,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-fbbfeedb36b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 209.28,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-e0e742721573",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 98.88,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-b6e8be85d361",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 209.28,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a4f6766271f8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 178.08,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2c69bc748043",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 239.52,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-e18340776249",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 139.2,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c36b29331088",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 496.8,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-fb905cdfffa0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 125.76,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-b5ff7e7f3c3b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 67.2,
+        "y": 67.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-1ed1ea8e1376",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.56,
+        "x": 235.2,
+        "y": 247.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c74df1e97e77",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 39.36,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-85e955202a6d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 522.72,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-f0eafe23ca09",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 82.56,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-8e2ee9e1207f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 35.52,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a3f727a053ec",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 480.48,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-0e914131c75b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 319.68,
+        "y": 63.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2bc0d33e1786",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 35.52,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-f0e04ca1059c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 5.28,
+        "x": 38.88,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-0313679628fc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 628.32,
+        "y": 37.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2a46c897d867",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 265.92,
+        "y": 348.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-5434bdac17cb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 593.28,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-78eb932ad987",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 636.96,
+        "y": 40.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c89f3d8580f2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 229.92,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-576d7bb9f6e0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 274.56,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-e1ed37ccadf8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 51.84,
+        "y": 353.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-19b04e981177",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 588.0,
+        "y": 43.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a9a9fa5db78b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 327.84,
+        "y": 248.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-3a53c34e8947",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 146.88,
+        "y": 43.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-c3536cdc445d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 51.84,
+        "y": 66.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-2e8a83e270e6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 327.84,
+        "y": 67.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-27f5d41d9a8b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 453.6,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-f0560b09c1bf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 605.76,
+        "y": 445.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-fc3bb07b68e7",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 165.6,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-cccadd8313d3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 165.6,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-fbb2ff67fc2f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 274.08,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-6f2bf1fa0dc2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 682.08,
+        "y": 104.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-a4951dcc70ae",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 73.92,
+        "y": 43.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-f048da23a799",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.32,
+        "x": 563.04,
+        "y": 342.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-d9fec6b53899",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 11.52,
+        "x": 199.68,
+        "y": 350.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words on the same lines, stretched to the same edge; edge pixels of glyphs whose place differs by at most 0.2pt."
+      },
+      "id": "p1-4a06fec014e4",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 121,
+    "duplicate": 0,
+    "total": 121,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

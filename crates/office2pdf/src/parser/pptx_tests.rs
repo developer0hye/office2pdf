@@ -525,6 +525,9 @@ mod metadata_tests;
 #[path = "pptx_preset_shape_tests.rs"]
 mod preset_shape_tests;
 
+#[path = "pptx_preset_outline_tests.rs"]
+mod preset_outline_tests;
+
 #[path = "pptx_connector_tests.rs"]
 mod connector_tests;
 
@@ -532,12 +535,38 @@ mod connector_tests;
 #[path = "pptx_indented_line_break_tests.rs"]
 mod indented_line_break_tests;
 
+#[path = "pptx_number_continuation_tests.rs"]
+mod number_continuation_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_outline_spacing_tests.rs"]
+mod outline_spacing_tests;
+
 #[path = "pptx_placeholder_geometry_tests.rs"]
 mod placeholder_geometry_tests;
+
+#[path = "pptx_left_to_right_tests.rs"]
+mod left_to_right_tests;
 
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "pptx_right_to_left_tests.rs"]
 mod right_to_left_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_right_to_left_indent_tests.rs"]
+mod right_to_left_indent_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_default_tab_tests.rs"]
+mod default_tab_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_justified_text_tests.rs"]
+mod justified_text_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_table_cell_list_tests.rs"]
+mod table_cell_list_tests;
 
 #[path = "pptx_placeholder_style_tests.rs"]
 mod placeholder_style_tests;

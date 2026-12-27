@@ -2274,7 +2274,7 @@ pub(in crate::parser) fn parse_docx_shape_gradient(
         match element.local_name().as_ref() {
             // `a:gs@pos` is in thousandths of a percent.
             b"gs" => pending_position = attribute_f64(element, b"pos").map(|pos| pos / 100_000.0),
-            b"srgbClr" | b"schemeClr" | b"sysClr" => {
+            name if crate::parser::drawingml::is_color_element(name) => {
                 // `<a:schemeClr val="accent3"><a:lumMod/><a:lumOff/></a:schemeClr>`
                 // is how the invoice states both of its stops, so the nested
                 // transforms are the colour, not decoration on it.
@@ -2454,6 +2454,11 @@ fn scan_hf_anchors(
                 // A group's children state fills for parts of its extent.
                 b"wgp" => in_group = true,
                 b"spPr" if !in_text_box && !in_group => in_shape_properties = true,
+                // Office keeps the paints of a line or a fill that is turned off in here
+                // (`a14:hiddenLine`, `a14:hiddenFill`).
+                b"extLst" if in_shape_properties => {
+                    let _ = reader.read_to_end(element.name());
+                }
                 b"prstGeom" => {
                     let preset: Option<String> = attribute_text(element, b"prst");
                     if matches!(preset.as_deref(), Some("line" | "straightConnector1"))
@@ -2501,7 +2506,9 @@ fn scan_hf_anchors(
                         anchor.fill.paint = HfPaint::Painted(None);
                     }
                 }
-                b"srgbClr" | b"schemeClr" | b"sysClr" if color_target.is_some() => {
+                name if crate::parser::drawingml::is_color_element(name)
+                    && color_target.is_some() =>
+                {
                     let scheme = crate::parser::drawingml::SchemeColors {
                         colors: theme_colors,
                         aliases: &empty_color_aliases,
@@ -2653,10 +2660,8 @@ fn scan_hf_anchors(
                 }
             }
             Ok(Event::Empty(ref element))
-                if matches!(
-                    element.local_name().as_ref(),
-                    b"srgbClr" | b"schemeClr" | b"sysClr"
-                ) && color_target.is_some() =>
+                if crate::parser::drawingml::is_color_element(element.local_name().as_ref())
+                    && color_target.is_some() =>
             {
                 let scheme = crate::parser::drawingml::SchemeColors {
                     colors: theme_colors,
@@ -3204,6 +3209,10 @@ mod anchor_tests {
 
     const NO_FILL: &str = r#"<a:xfrm><a:off x="0" y="0"/></a:xfrm>
         <a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/>"#;
+    /// What Office writes behind `<a:ln><a:noFill/></a:ln>` to keep the paint of the line.
+    const HIDDEN_LINE: &str = r#"<a:extLst><a:ext uri="{91240B29-F687-4F45-9708-019B960494DF}">
+        <a14:hiddenLine xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" w="6350">
+        <a:solidFill><a:prstClr val="black"/></a:solidFill></a14:hiddenLine></a:ext></a:extLst>"#;
     const ACCENT_LINE_REFERENCE: &str = r#"<wps:style><a:lnRef idx="2">
         <a:schemeClr val="accent5"/></a:lnRef><a:fillRef idx="0"><a:schemeClr val="accent3"/>
         </a:fillRef></wps:style>"#;
@@ -3286,6 +3295,13 @@ mod anchor_tests {
             ),
             ("<a:blipFill><a:stretch/></a:blipFill>", &theme_fill, None),
             ("<a:grpFill/>", &theme_fill, None),
+            // The paint of a line that is turned off, here stated by name (issue #3063).
+            (&format!("<a:noFill/>{HIDDEN_LINE}"), &theme_fill, None),
+            (
+                &format!(r#"<a:solidFill><a:srgbClr val="FFFF00"/></a:solidFill>{HIDDEN_LINE}"#),
+                &theme_fill,
+                Some((yellow, None)),
+            ),
         ] {
             let properties = format!("{geometry}{fill}<a:ln><a:noFill/></a:ln>");
             let shape = text_box_shape(&properties, style, "<w:p/>");

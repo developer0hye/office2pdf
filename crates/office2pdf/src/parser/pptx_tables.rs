@@ -71,7 +71,7 @@ struct PptxTableParser<'a> {
     /// An absent mark takes no inherited face onto the line (issue #1645).
     paragraph_declares_end_para_rpr: bool,
     paragraph_bullet_definition: PptxBulletDefinition,
-    is_in_line_spacing: bool,
+    open_spacing: Option<ParagraphSpacing>,
     runs: Vec<Run>,
 
     // ── Run-level state ─────────────────────────────────────────────
@@ -102,6 +102,25 @@ struct PptxTableParser<'a> {
     border_line_color: Option<Color>,
     border_line_dash_style: BorderLineStyle,
     current_border_dir: BorderDir,
+}
+
+/// The spacing of a paragraph that a value stands for.
+#[derive(Clone, Copy)]
+enum ParagraphSpacing {
+    Line,
+    Before,
+    After,
+}
+
+impl ParagraphSpacing {
+    fn of_element(local_name: &[u8]) -> Option<Self> {
+        match local_name {
+            b"lnSpc" => Some(Self::Line),
+            b"spcBef" => Some(Self::Before),
+            b"spcAft" => Some(Self::After),
+            _ => None,
+        }
+    }
 }
 
 impl<'a> PptxTableParser<'a> {
@@ -155,7 +174,7 @@ impl<'a> PptxTableParser<'a> {
             paragraph_end_run_style: TextStyle::default(),
             paragraph_declares_end_para_rpr: false,
             paragraph_bullet_definition: PptxBulletDefinition::default(),
-            is_in_line_spacing: false,
+            open_spacing: None,
             runs: Vec::new(),
 
             is_in_run: false,
@@ -224,14 +243,11 @@ impl<'a> PptxTableParser<'a> {
             b"pPr" if self.is_in_paragraph && !self.is_in_run => {
                 self.handle_paragraph_properties(e);
             }
-            b"lnSpc" if self.is_in_paragraph && !self.is_in_run => {
-                self.is_in_line_spacing = true;
+            b"lnSpc" | b"spcBef" | b"spcAft" if self.is_in_paragraph && !self.is_in_run => {
+                self.open_spacing = ParagraphSpacing::of_element(local.as_ref());
             }
-            b"spcPct" if self.is_in_line_spacing => {
-                extract_pptx_line_spacing_pct(e, &mut self.paragraph_style);
-            }
-            b"spcPts" if self.is_in_line_spacing => {
-                extract_pptx_line_spacing_pts(e, &mut self.paragraph_style);
+            b"spcPct" | b"spcPts" if self.open_spacing.is_some() => {
+                self.read_spacing(e);
             }
             name if self.is_in_paragraph && !self.is_in_run => {
                 if !self.dispatch_bullet_element(name, e) {
@@ -281,9 +297,7 @@ impl<'a> PptxTableParser<'a> {
                 self.cell_background_alpha = None;
                 self.cell_fill_suppressed = true;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr"
-                if self.solid_fill_context != SolidFillCtx::None =>
-            {
+            name if is_color_element(name) && self.solid_fill_context != SolidFillCtx::None => {
                 self.apply_color_start(reader, e);
             }
             _ => {}
@@ -304,9 +318,7 @@ impl<'a> PptxTableParser<'a> {
                     self.column_widths.push(emu_to_pt(width));
                 }
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr"
-                if self.solid_fill_context != SolidFillCtx::None =>
-            {
+            name if is_color_element(name) && self.solid_fill_context != SolidFillCtx::None => {
                 self.apply_color_empty(e);
             }
             b"prstDash" if self.is_in_border_line => {
@@ -344,14 +356,11 @@ impl<'a> PptxTableParser<'a> {
             b"pPr" if self.is_in_paragraph && !self.is_in_run => {
                 self.handle_paragraph_properties(e);
             }
-            b"lnSpc" if self.is_in_paragraph && !self.is_in_run => {
-                self.is_in_line_spacing = true;
+            b"lnSpc" | b"spcBef" | b"spcAft" if self.is_in_paragraph && !self.is_in_run => {
+                self.open_spacing = ParagraphSpacing::of_element(local.as_ref());
             }
-            b"spcPct" if self.is_in_line_spacing => {
-                extract_pptx_line_spacing_pct(e, &mut self.paragraph_style);
-            }
-            b"spcPts" if self.is_in_line_spacing => {
-                extract_pptx_line_spacing_pts(e, &mut self.paragraph_style);
+            b"spcPct" | b"spcPts" if self.open_spacing.is_some() => {
+                self.read_spacing(e);
             }
             name if self.is_in_paragraph && !self.is_in_run => {
                 if !self.dispatch_bullet_element(name, e) {
@@ -450,8 +459,8 @@ impl<'a> PptxTableParser<'a> {
                 self.is_in_paragraph_default_run_properties = false;
                 self.paragraph_end_run_style = self.paragraph_default_run_style.clone();
             }
-            b"lnSpc" if self.is_in_line_spacing => {
-                self.is_in_line_spacing = false;
+            b"lnSpc" | b"spcBef" | b"spcAft" if self.open_spacing.is_some() => {
+                self.open_spacing = None;
             }
             b"solidFill" if self.solid_fill_context != SolidFillCtx::None => {
                 self.solid_fill_context = SolidFillCtx::None;
@@ -527,6 +536,7 @@ impl<'a> PptxTableParser<'a> {
     }
 
     fn finish_cell(&mut self) {
+        self.drop_outer_spacing();
         let (col_span, row_span): (u32, u32) = if self.is_horizontal_merge {
             (0, 1)
         } else if self.is_vertical_merge {
@@ -605,7 +615,7 @@ impl<'a> PptxTableParser<'a> {
         self.paragraph_bullet_definition = self
             .text_body_style_defaults
             .bullet_for_level(self.paragraph_level);
-        self.is_in_line_spacing = false;
+        self.open_spacing = None;
         self.runs.clear();
         self.first_run_marker_style_override = None;
     }
@@ -623,6 +633,44 @@ impl<'a> PptxTableParser<'a> {
             .text_body_style_defaults
             .bullet_for_level(self.paragraph_level);
         extract_paragraph_props(e, &mut self.paragraph_style);
+    }
+
+    /// Reads the points or the percentage of the open `a:lnSpc`, `a:spcBef` or `a:spcAft`.
+    fn read_spacing(&mut self, e: &BytesStart) {
+        let is_percent: bool = e.local_name().as_ref() == b"spcPct";
+        let style: &mut ParagraphStyle = &mut self.paragraph_style;
+        let (points, percent) = match self.open_spacing {
+            Some(ParagraphSpacing::Line) if is_percent => {
+                return extract_pptx_line_spacing_pct(e, style);
+            }
+            Some(ParagraphSpacing::Line) => return extract_pptx_line_spacing_pts(e, style),
+            Some(ParagraphSpacing::Before) => {
+                (&mut style.space_before, &mut style.space_before_percent)
+            }
+            Some(ParagraphSpacing::After) => {
+                (&mut style.space_after, &mut style.space_after_percent)
+            }
+            None => return,
+        };
+        if is_percent {
+            extract_pptx_space_percent(e, percent);
+            *points = None;
+        } else {
+            extract_pptx_space_points(e, points);
+            *percent = None;
+        }
+    }
+
+    /// PowerPoint leaves no space above the first and below the last paragraph of a cell.
+    fn drop_outer_spacing(&mut self) {
+        if let Some(first) = self.cell_text_entries.first_mut() {
+            first.paragraph.style.space_before = None;
+            first.paragraph.style.space_before_percent = None;
+        }
+        if let Some(last) = self.cell_text_entries.last_mut() {
+            last.paragraph.style.space_after = None;
+            last.paragraph.style.space_after_percent = None;
+        }
     }
 
     fn finish_paragraph(&mut self) {
@@ -647,6 +695,7 @@ impl<'a> PptxTableParser<'a> {
                 style: paragraph_style,
                 runs: paragraph_runs,
             },
+            level: self.paragraph_level,
             list_marker: resolved_list_marker,
             paragraph_mark_font_size_pt: self.paragraph_end_run_style.font_size,
         });
@@ -794,9 +843,7 @@ impl<'a> PptxTableParser<'a> {
             b"solidFill" if self.is_in_paragraph_default_run_properties => {
                 self.solid_fill_context = SolidFillCtx::ParagraphDefaultFill;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr"
-                if self.solid_fill_context != SolidFillCtx::None =>
-            {
+            name if is_color_element(name) && self.solid_fill_context != SolidFillCtx::None => {
                 self.apply_color_start(reader, e);
             }
             b"t" if self.is_in_run => {

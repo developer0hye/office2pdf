@@ -359,6 +359,36 @@ fn the_paints_of_a_shape_win_over_those_of_its_style() {
     assert!(borderless.shape.stroke.is_none());
 }
 
+/// Issue #3063.
+#[test]
+fn a_shape_takes_paints_stated_by_name() {
+    let shape = themed_rectangle(
+        r#"<a:solidFill><a:prstClr val="ltYellow"/></a:solidFill><a:ln w="12700"><a:solidFill><a:prstClr val="red"><a:alpha val="60000"/></a:prstClr></a:solidFill></a:ln>"#,
+        "",
+    )
+    .expect("a painted shape");
+    assert_eq!(shape.shape.fill, Some(Color::new(0xFF, 0xFF, 0xE0)));
+    assert_eq!(
+        shape.shape.stroke.expect("an outline").color,
+        Color::new(0xFF, 0, 0)
+    );
+    assert_eq!(shape.shape.stroke_opacity, Some(0.6));
+}
+
+/// Word draws no outline for a width alone.
+#[test]
+fn an_outline_needs_a_paint() {
+    let fill = r#"<a:solidFill><a:srgbClr val="8FC1E8"/></a:solidFill>"#;
+    let unpainted = themed_rectangle(&format!(r#"{fill}<a:ln w="25400"/>"#), "").expect("a fill");
+    assert!(unpainted.shape.stroke.is_none());
+    let dashed = themed_rectangle(
+        &format!(r#"{fill}<a:ln w="25400"><a:prstDash val="dash"/></a:ln>"#),
+        "",
+    )
+    .expect("a fill");
+    assert!(dashed.shape.stroke.is_none());
+}
+
 #[test]
 fn the_color_of_a_shadow_does_not_fill_a_shape() {
     let shape = themed_rectangle(
@@ -622,6 +652,36 @@ fn wpg_custom_geometry_preserves_normalized_subpaths() {
     assert_eq!(
         subpaths[0].vertices,
         vec![(1.0, 0.0), (0.0, 0.4), (0.0, 1.0), (1.0, 1.0)]
+    );
+}
+
+/// Issue #3063: the shadow of Office's own styles is black by its name, and so may be the paint
+/// that Office keeps for a line that is turned off.
+#[test]
+fn the_color_of_a_shadow_does_not_fill_a_shape_of_a_group() {
+    let drawing = r#"<w:drawing><wp:anchor>
+<wp:positionH><wp:posOffset>0</wp:posOffset></wp:positionH>
+<wp:positionV><wp:posOffset>0</wp:posOffset></wp:positionV>
+<a:graphic><a:graphicData><wpg:wgp><wps:wsp>
+<wps:spPr>
+<a:xfrm><a:off x="0" y="0"/><a:ext cx="1270000" cy="635000"/></a:xfrm>
+<a:prstGeom prst="rect"/>
+<a:ln w="12700"><a:solidFill><a:prstClr val="navy"/></a:solidFill></a:ln>
+<a:effectLst><a:outerShdw blurRad="40000"><a:prstClr val="black"><a:alpha val="40000"/></a:prstClr></a:outerShdw></a:effectLst>
+<a:extLst><a:ext uri="{91240B29-F687-4F45-9708-019B960494DF}"><a14:hiddenLine w="6350"><a:solidFill><a:prstClr val="black"/></a:solidFill></a14:hiddenLine></a:ext></a:extLst>
+</wps:spPr>
+</wps:wsp></wpg:wgp></a:graphicData></a:graphic>
+</wp:anchor></w:drawing>"#;
+    let records = scan_wpg_drawings(&body(drawing), None);
+    let shape = &records[0].as_ref().expect("WPG drawing").children[0]
+        .shape
+        .as_ref()
+        .expect("WPG shape")
+        .shape;
+    assert_eq!(shape.fill, None);
+    assert_eq!(
+        shape.stroke.as_ref().expect("an outline").color,
+        Color::new(0, 0, 0x80)
     );
 }
 

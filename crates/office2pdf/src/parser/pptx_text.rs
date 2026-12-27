@@ -625,13 +625,13 @@ pub(super) fn parse_pptx_list_style(
                     b"solidFill" if state.active_run_target.is_some() => {
                         state.is_in_run_fill = true;
                     }
-                    b"srgbClr" | b"schemeClr" | b"sysClr" if state.is_in_run_fill => {
+                    name if is_color_element(name) && state.is_in_run_fill => {
                         state.handle_run_color_start(reader, e, theme, color_map);
                     }
                     b"latin" | b"ea" | b"cs" if state.active_run_target.is_some() => {
                         state.handle_typeface(e, theme);
                     }
-                    b"srgbClr" | b"schemeClr" | b"sysClr" if state.is_in_bullet_fill => {
+                    name if is_color_element(name) && state.is_in_bullet_fill => {
                         state.handle_bullet_color_start(reader, e, theme, color_map);
                     }
                     _ => {
@@ -678,13 +678,13 @@ pub(super) fn parse_pptx_list_style(
                     b"defRPr" if state.active_paragraph_target.is_some() => {
                         state.handle_default_run_props_empty(e);
                     }
-                    b"srgbClr" | b"schemeClr" | b"sysClr" if state.is_in_run_fill => {
+                    name if is_color_element(name) && state.is_in_run_fill => {
                         state.handle_run_color_empty(e, theme, color_map);
                     }
                     b"latin" | b"ea" | b"cs" if state.active_run_target.is_some() => {
                         state.handle_typeface(e, theme);
                     }
-                    b"srgbClr" | b"schemeClr" | b"sysClr" if state.is_in_bullet_fill => {
+                    name if is_color_element(name) && state.is_in_bullet_fill => {
                         state.handle_bullet_color_empty(e, theme, color_map);
                     }
                     _ => {
@@ -719,10 +719,12 @@ pub(super) fn extract_paragraph_props(
             _ => None,
         };
     }
-    if let Some(val) = get_attr_str(e, b"rtl")
-        && (val == "1" || val == "true")
-    {
-        style.direction = Some(TextDirection::Rtl);
+    // `rtl="0"` counts as well: it takes back what a list style or the master states.
+    if let Some(val) = get_attr_str(e, b"rtl") {
+        style.direction = Some(match val.as_str() {
+            "1" | "true" => TextDirection::Rtl,
+            _ => TextDirection::Ltr,
+        });
     }
     if let Some(value) = get_attr_i64(e, b"marL") {
         style.indent_left = Some(emu_to_pt(value));
@@ -1043,7 +1045,8 @@ pub(super) fn extract_pptx_table_cell_props(
         });
     }
 
-    let mut cell_padding = (*padding).unwrap_or_default();
+    // A side that the cell does not state keeps its default, not 0 (issue #3072).
+    let mut cell_padding = (*padding).unwrap_or_else(super::default_pptx_table_cell_padding);
     let mut has_padding = false;
     if let Some(value) = get_attr_i64(e, b"marL") {
         cell_padding.left = emu_to_pt(value);
@@ -1421,8 +1424,10 @@ pub(super) fn group_pptx_text_blocks(entries: Vec<PptxParagraphEntry>) -> Vec<Bl
 
     let mut blocks: Vec<Block> = Vec::new();
     let mut pending_list: Option<PendingPptxList> = None;
+    let mut numbers = PptxParagraphNumbers::default();
 
     for entry in entries {
+        let number: Option<u32> = numbers.next(&entry);
         match entry.list_marker {
             Some(list_marker) => {
                 if pending_list
@@ -1435,7 +1440,7 @@ pub(super) fn group_pptx_text_blocks(entries: Vec<PptxParagraphEntry>) -> Vec<Bl
                 let paragraph: Paragraph = entry.paragraph;
                 pending_list
                     .get_or_insert_with(|| PendingPptxList::new(&list_marker))
-                    .push(paragraph, list_marker);
+                    .push(paragraph, list_marker, number);
             }
             None => {
                 if let Some(list) = pending_list.take() {

@@ -1,7 +1,7 @@
 use super::*;
 use crate::ir::{
-    ChartSeries, ColumnLayout, GradientStop, HeaderFooterParagraph, ImageData, ListItem, ListKind,
-    ListLevelStyle, Metadata, SmartArtNode, StyleSheet,
+    ChartSeries, ColumnLayout, GradientFill, GradientStop, HeaderFooterParagraph, ImageData,
+    ListItem, ListKind, ListLevelStyle, Metadata, SmartArtNode, StyleSheet,
 };
 use crate::render::typst_gen::shapes::{SHADOW_BLUR_EXTENT_SIGMA, shadow_blur_sigma};
 use std::collections::BTreeMap;

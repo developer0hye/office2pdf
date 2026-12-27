@@ -1,0 +1,1559 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 78.1056,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 12.0,
+        "x": 510.72,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-f0913e9042cc",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 569.76,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-c1f11aadbab9",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 631.2,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-8b533edf9f87",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 510.72,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-0ae8480323f9",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 63.8208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 398.88,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-73ba8d86c076",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 527.52,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-d4452a0f0ae2",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 488.64,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-b5758e8bd109",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 62.208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 426.72,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-ba0f8b5db5f0",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 61.9776,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 453.12,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-bec00c552e0c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 470.4,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-751fe96fedfe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 441.6,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-720184c50383",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 462.24,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-9247c430f5f6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 640.32,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-2223e68acc1c",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 59.904,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 458.4,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-0975ad34a054",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 58.9824,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.48,
+        "x": 537.12,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-fde117943a41",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 438.24,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-ca4da0cdf48c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 536.16,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-c6fb595ee803",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 504.96,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-89d522fbd35f",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 55.7568,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 563.52,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-74906f697b5b",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 406.08,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-7b545ef50273",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 255.84,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-2ace3ecd4107",
+      "region": "center"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 572.16,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-4c29798a55ad",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.16,
+        "x": 513.6,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-24d60f59af01",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 417.6,
+        "y": 499.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-0085fbcce274",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.16,
+        "x": 446.88,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-9d0a8d6db3cc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 595.68,
+        "y": 507.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-0b0f23c93542",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.2,
+        "x": 648.48,
+        "y": 499.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-28700107a9ba",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 120.0,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-a6d7eef2fb9c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 506.4,
+        "y": 473.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-5577922fb4a5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 180.0,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-62f079a0503b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 519.36,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-47650dd68c55",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 325.92,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-41d89a8a4439",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.2,
+        "x": 444.96,
+        "y": 499.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-5ed1a57549bf",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 242.4,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-cd456bb38123",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 380.64,
+        "y": 498.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-38baaa47ea11",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 8.16,
+        "x": 429.12,
+        "y": 446.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-afb72fdf3e4a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 420.96,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-a0a8f3cc2e8c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.04,
+        "x": 380.64,
+        "y": 505.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-f09a9292a5f0",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.96,
+        "x": 483.84,
+        "y": 385.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-1a7648073bc4",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 89.76,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-6d3c431acb65",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 110.88,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-26dd05558810",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 127.68,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-540cf2016a8a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 182.88,
+        "y": 344.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-7816d013e6c8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 163.68,
+        "y": 321.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-7971f228b847",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 120.96,
+        "y": 344.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-28291c817e04",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 94.08,
+        "y": 344.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-8a71bb9aa783",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 466.08,
+        "y": 473.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-1f1c4f8ddfd4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 475.68,
+        "y": 473.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-ca3ad49c9cc8",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 178.08,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-386ab7ce0423",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 149.76,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-3d3e7deb2259",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 198.72,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-c6545075ccf2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 94.08,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-d6f3e1e3e2e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 66.24,
+        "y": 320.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-0207b60a9f4d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 214.08,
+        "y": 343.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-819499098232",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 398.88,
+        "y": 446.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-9a2f5d3c5d30",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 421.92,
+        "y": 417.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-f160d36ebc93",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.2,
+        "x": 287.04,
+        "y": 124.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-8af2e450d8c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 89.76,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-2ba3d19ad223",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 433.44,
+        "y": 425.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-223430c2856b",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 207.36,
+        "y": 320.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-f2585139054a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 489.12,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-b1656921f2e3",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 95.04,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-880bfcb65415",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 119.52,
+        "y": 298.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-644901ce130d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 199.2,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-0801aaea2981",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 158.88,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-c244df068790",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 119.04,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-bd661c7987af",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 71.52,
+        "y": 298.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-2cfc5a67c0be",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 9.6,
+        "x": 380.16,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-7e8107cb41d8",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 59.52,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-02e50ba92b92",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 85.92,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-236e8deda113",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 128.64,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-74ae733e6078",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 404.64,
+        "y": 391.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-63bf90ce28e4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 233.76,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-a479b0c9842d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 198.72,
+        "y": 175.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-307479eeb701",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 451.2,
+        "y": 473.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-e952992ad106",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 464.16,
+        "y": 455.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-de3c1d493f13",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 528.0,
+        "y": 507.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-ddaefe0bbd53",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 128.16,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-ef2855cad00d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 121.44,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-102d1b077893",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 164.16,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-e44d1bf84cd7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 412.32,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-e6dcf25221e6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 412.32,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-551141d6bc8a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 183.36,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-e88d58af8c69",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 492.48,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-010e74e9d21a",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 492.48,
+        "y": 507.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-ef7bcf798ce2",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 411.36,
+        "y": 454.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-e7e5e87b4828",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 464.16,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-07f045d895fd",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 411.84,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-65d4f85cde15",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.04,
+        "x": 48.96,
+        "y": 288.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-586b6e515361",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 470.88,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-5769400c55e8",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 199.2,
+        "y": 292.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-1390368d87a2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 119.04,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-012deba951a7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 95.04,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-d7ec6ee4a081",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 528.0,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-85fd1e177014",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 134.88,
+        "y": 343.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-214a9d3d1f93",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 235.68,
+        "y": 342.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines and markers stand where PowerPoint puts them, within 0.2pt in the three upper-anchored boxes and within 1pt in the box that is anchored at the bottom. What is left is that offset and the antialiasing of the glyphs."
+      },
+      "id": "p1-c414118b1ae6",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 96,
+    "duplicate": 0,
+    "total": 96,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

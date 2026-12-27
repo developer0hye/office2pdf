@@ -1298,40 +1298,40 @@ fn nested_slide_items_keep_their_paragraph_gaps_across_level_changes() {
         &[0, 1, 0, 1, 1, 0, 1],
     );
 
-    let expected = [26.4, 30.4, 26.4, 26.4, 30.4, 26.4];
-    for (index, (actual, expected)) in pitches.iter().zip(expected).enumerate() {
+    // One 20.4pt PowerPoint line plus the gap of the paragraph above.
+    assert_baselines_follow(&pitches, &[26.4, 30.4, 26.4, 26.4, 30.4, 26.4]);
+}
+
+/// Baselines are rounded to whole points, so the distances are compared from the first line.
+#[cfg(not(target_arch = "wasm32"))]
+fn assert_baselines_follow(pitches: &[f64], expected: &[f64]) {
+    assert_eq!(pitches.len(), expected.len());
+    let mut offset: f64 = 0.0;
+    let mut expected_offset: f64 = 0.0;
+    for (pitch, expected_pitch) in pitches.iter().zip(expected) {
+        offset += pitch;
+        expected_offset += expected_pitch;
         assert!(
-            (actual - expected).abs() < 0.05,
-            "boundary {index} must be one 20.4pt PowerPoint line plus the previous paragraph's gap: expected {expected}pt, got {actual}pt; all pitches {pitches:?}"
+            (offset - expected_offset).abs() <= 1.0,
+            "pitches {pitches:?}, expected about {expected:?}"
         );
     }
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn a_nested_slide_never_hoists_spacing_from_only_its_adjacent_root_items() {
-    // `list(spacing:)` applies after every root item, including one whose last
-    // paragraph is a nested child. Seeing the first root-to-root 6pt boundary
-    // must not hoist 6pt across the later child-to-root 10pt boundary.
+fn gaps_of_an_outline_do_not_spread_to_the_items_without_one() {
     let pitches = nested_slide_item_pitches(
         &[6.0, 6.0, 10.0, 0.0, 0.0, 0.0, 0.0],
         &[0, 0, 1, 0, 1, 0, 1],
     );
-    let expected = [26.4, 26.4, 30.4, 20.4, 20.4, 20.4];
-    for (index, (actual, expected)) in pitches.iter().zip(expected).enumerate() {
-        assert!(
-            (actual - expected).abs() < 0.05,
-            "boundary {index} must use the preceding document paragraph's gap: expected {expected}pt, got {actual}pt; all pitches {pitches:?}"
-        );
-    }
+    assert_baselines_follow(&pitches, &[26.4, 26.4, 30.4, 20.4, 20.4, 20.4]);
 }
 
 #[test]
 fn slide_list_items_keep_their_own_gaps_when_they_differ() {
-    // `list(spacing:)` carries one value for the whole level, so a list whose
-    // items declare different `a:spcAft` could not use it and got *no* spacing
-    // at all. 04_training_deck_ko's outline alternates 6pt and 10pt and lost
-    // every one, drifting up to 18.8pt by the last bullet (issue #524).
+    // 04_training_deck_ko's outline alternates an `a:spcAft` of 6pt and 10pt
+    // (issue #524).
     let source = slide_bullet_list_source(&[6.0, 10.0, 6.0, 0.0]);
 
     assert!(
@@ -1342,12 +1342,8 @@ fn slide_list_items_keep_their_own_gaps_when_they_differ() {
 
 #[test]
 fn a_slide_list_with_one_shared_gap_separates_its_items_by_it() {
-    // Triangulation for the per-item fallback: a list whose items CAN share
-    // one value takes the shared path, and must still be separated by the gap
-    // there. This test used to accept the wrapper's `below: 8pt` as proof the
-    // gap was "carried once" — but that block encloses the whole list, so it
-    // is the list's outer bottom edge and puts nothing between two bullets
-    // (issue #928).
+    // The `below: 8pt` of the block around the list is its outer bottom edge
+    // and puts nothing between two bullets (issue #928).
     let source = slide_bullet_list_source(&[8.0, 8.0, 8.0]);
 
     assert!(

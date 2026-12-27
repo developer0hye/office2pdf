@@ -1154,6 +1154,86 @@ fn a_bordered_picture_casts_its_shadow_from_the_stroked_frame() {
     );
 }
 
+/// A picture that is cut to an outline casts the shadow of that outline, not of its frame
+/// (issue #3067). It is mirrored as the picture is.
+#[test]
+fn a_cut_picture_casts_the_shadow_of_its_outline() {
+    use crate::ir::{ImageOutlineGeometry, ImageStrokeOutline, Shadow, Subpath};
+
+    let source = |blur_radius: f64, flip_h: bool| -> TypstOutput {
+        let image = ImageData {
+            rotation_deg: None,
+            flip_h,
+            flip_v: false,
+            data: MINIMAL_PNG.to_vec(),
+            format: ImageFormat::Png,
+            width: Some(200.0),
+            height: Some(120.0),
+            crop: None,
+            stroke: None,
+            alignment: None,
+            stroke_outline: Some(ImageStrokeOutline {
+                geometry: ImageOutlineGeometry::Path {
+                    subpaths: vec![Subpath {
+                        vertices: vec![(0.0, 0.0), (0.75, 0.0), (0.0, 1.0)],
+                        closed: true,
+                    }],
+                },
+                opacity: None,
+            }),
+            clip_shape: None,
+            fill_rect: None,
+            shadow: Some(Shadow {
+                blur_radius,
+                distance: 4.0,
+                direction: 0.0,
+                color: Color { r: 0, g: 0, b: 0 },
+                opacity: 0.4,
+            }),
+            paragraph_spacing: None,
+            paragraph_indent: None,
+        };
+        let element = FixedElement {
+            x: 100.0,
+            y: 50.0,
+            width: 200.0,
+            height: 120.0,
+            kind: FixedElementKind::Image(image),
+        };
+        generate_typst(&make_doc(vec![make_fixed_page(
+            960.0,
+            540.0,
+            vec![element],
+        )]))
+        .unwrap()
+    };
+    let shadow = |blur_radius: f64, flip_h: bool| -> String {
+        let output = source(blur_radius, flip_h);
+        assert!(
+            !output.source.contains("rect(width: 200pt"),
+            "{}",
+            output.source
+        );
+        let svg: &[u8] = output
+            .images
+            .iter()
+            .find(|asset| asset.path.ends_with(".svg"))
+            .map(|asset| asset.data.as_slice())
+            .expect("the shadow is a picture of its own");
+        String::from_utf8(svg.to_vec()).unwrap()
+    };
+
+    // Without a blur the asset has no margin.
+    let svg: String = shadow(0.0, false);
+    assert!(svg.contains("M 0 0 L 150 0 L 0 120 Z"), "{svg}");
+    let mirrored: String = shadow(0.0, true);
+    assert!(
+        mirrored.contains("M 200 0 L 50 0 L 200 120 Z"),
+        "{mirrored}"
+    );
+    assert!(shadow(6.0, false).contains("feGaussianBlur"));
+}
+
 /// The stroked silhouette turns its corners the way the border's join does, so
 /// a picture's crisp duplicate carries the same arc a shape's does — an outline
 /// half-width under DrawingML's round default (issue #1138). This path emits

@@ -20,6 +20,7 @@ use crate::ir::{
     TableCell, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextStyle, TopBevel,
 };
 use crate::parser::Parser;
+use crate::parser::drawingml::is_color_element;
 use crate::parser::smartart;
 use crate::parser::units::emu_to_pt;
 
@@ -31,7 +32,7 @@ use self::package::{
 use self::package::{resolve_relative_path, scan_chart_refs};
 use self::shapes::{
     parse_arrow_head, parse_group_shape, parse_src_rect, pptx_dash_to_border_style,
-    preset_text_rect_insets, prst_to_shape_kind,
+    prst_to_shape_kind,
 };
 use self::slides::{PresentationResources, SlideParseContext, parse_single_slide};
 use self::tables::{parse_pptx_table, scale_pptx_table_columns_to_frame};
@@ -59,8 +60,6 @@ pub(super) fn parse_cached_drawing_part<R: Read + std::io::Seek>(
     slides::parse_cached_drawing(&xml, &theme, &default_color_map(), &images)
 }
 
-#[path = "pptx_cached_presets.rs"]
-mod cached_presets;
 #[path = "pptx_compatibility.rs"]
 mod compatibility;
 #[path = "pptx_custom_geometry.rs"]
@@ -75,6 +74,8 @@ mod links;
 mod package;
 #[path = "pptx_placeholders.rs"]
 mod placeholders;
+#[path = "pptx_preset_geometry.rs"]
+mod preset_geometry;
 #[path = "pptx_shapes.rs"]
 mod shapes;
 #[path = "pptx_slides.rs"]
@@ -157,6 +158,8 @@ enum SolidFillCtx {
 #[derive(Debug, Clone)]
 struct PptxParagraphEntry {
     paragraph: Paragraph,
+    /// The `lvl` of the paragraph, which a paragraph without a marker has too.
+    level: u32,
     list_marker: Option<PptxListMarker>,
     /// Size of the invisible paragraph mark after inheritance. Visible runs
     /// determine percentage paragraph spacing when present; this is the
@@ -290,6 +293,44 @@ impl PptxListMarker {
     }
 }
 
+/// The numbers of the numbered paragraphs of a text body.
+///
+/// A paragraph goes on from the last one on its level with the same `a:buAutoNum`, whatever
+/// stands on deeper levels between them. Any other paragraph on that level or a shallower one,
+/// an empty one included, ends the sequence. An empty paragraph with the same `a:buAutoNum`
+/// neither counts nor ends it. Measured in PowerPoint for Mac 16.118 (issue #2986).
+#[derive(Default)]
+struct PptxParagraphNumbers(BTreeMap<u32, (PptxAutoNumbering, u32)>);
+
+impl PptxParagraphNumbers {
+    /// The number the next paragraph prints.
+    fn next(&mut self, entry: &PptxParagraphEntry) -> Option<u32> {
+        let level: u32 = entry.level;
+        self.0.retain(|used_level, _| *used_level <= level);
+        let Some(PptxListMarker::Ordered { auto_numbering, .. }) = &entry.list_marker else {
+            self.0.remove(&level);
+            return None;
+        };
+        let last: Option<u32> = self
+            .0
+            .remove(&level)
+            .filter(|(last_numbering, _)| last_numbering == auto_numbering)
+            .map(|(_, number)| number);
+        if pptx_paragraph_is_blank_list_item(&entry.paragraph) {
+            if let Some(last) = last {
+                self.0.insert(level, (auto_numbering.clone(), last));
+            }
+            return None;
+        }
+        let number: u32 = last.map_or_else(
+            || auto_numbering.start_at.unwrap_or(1),
+            |last| last.saturating_add(1),
+        );
+        self.0.insert(level, (auto_numbering.clone(), number));
+        Some(number)
+    }
+}
+
 #[derive(Debug, Clone)]
 struct PendingPptxList {
     kind: ListKind,
@@ -297,6 +338,8 @@ struct PendingPptxList {
     level_styles: BTreeMap<u32, ListLevelStyle>,
     last_level: u32,
     last_explicit_start_at: Option<u32>,
+    /// The number the renderer would give the last item of each level by counting.
+    counted: BTreeMap<u32, u32>,
 }
 
 impl PendingPptxList {
@@ -307,6 +350,7 @@ impl PendingPptxList {
             level_styles: BTreeMap::new(),
             last_level: 0,
             last_explicit_start_at: None,
+            counted: BTreeMap::new(),
         }
     }
 
@@ -346,7 +390,8 @@ impl PendingPptxList {
         })
     }
 
-    fn push(&mut self, paragraph: Paragraph, marker: PptxListMarker) {
+    /// `number` is the one the paragraph prints, if it is numbered and not empty.
+    fn push(&mut self, paragraph: Paragraph, marker: PptxListMarker, number: Option<u32>) {
         let level: u32 = marker.level();
         let start_at: Option<u32> = marker.start_at();
         let numbering_pattern: Option<NumberingPattern> = marker.numbering_pattern().cloned();
@@ -363,14 +408,17 @@ impl PendingPptxList {
                     marker_style,
                 });
         }
+        let start_at_of_item: Option<u32> = number.filter(|&number| {
+            self.counted
+                .retain(|counted_level, _| *counted_level <= level);
+            let counted: u32 = self.counted.get(&level).map_or(1, |last| last + 1);
+            self.counted.insert(level, number);
+            number != counted
+        });
         self.items.push(ListItem {
             content: vec![paragraph],
             level,
-            start_at: if self.items.is_empty() {
-                start_at
-            } else {
-                None
-            },
+            start_at: start_at_of_item,
         });
         self.last_level = level;
         self.last_explicit_start_at = start_at;

@@ -1,0 +1,1431 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 63.8208,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 520.32,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-f616c01fc372",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 63.36,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 524.64,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-83e60bb9ab16",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 122.88,
+        "y": 135.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-efdaeb377b3d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 276.0,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-8522c8a8b355",
+      "region": "top"
+    },
+    {
+      "area_pt2": 61.9776,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 73.92,
+        "y": 135.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-45bf23c64a34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 312.0,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-17624d67e0b4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 435.36,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5545aaf0fdff",
+      "region": "top"
+    },
+    {
+      "area_pt2": 60.8256,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 580.8,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-1828d8c1b08e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 341.28,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-03cfe66a7cf6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.904,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 328.8,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-8a9cded74605",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.0608,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 503.52,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-b7ec9b295580",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 99.84,
+        "y": 135.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-69b101970c90",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 560.16,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-59da01856674",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 298.56,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-656a1b0dd21a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 591.36,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-9c2d1b34ab33",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 567.36,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d13f80f3a760",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 55.296,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 477.6,
+        "y": 102.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d4ee47ecbf2e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 52.992,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.6,
+        "x": 107.52,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-9d6587f4dc1f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.5312,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 156.0,
+        "y": 50.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-86977d8114bf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 529.44,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d7fd0a525926",
+      "region": "right"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 125.28,
+        "y": 109.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5ffca5555eb9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.52,
+        "x": 555.36,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-df711f7f91f8",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 96.96,
+        "y": 109.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d72eb139b6a2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 360.48,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-26fc8e1589ad",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 147.36,
+        "y": 50.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d30a276aeb6e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 398.88,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d253073923d1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.7712,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 140.64,
+        "y": 109.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-7b549981ac04",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 85.44,
+        "y": 109.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-ba0ea0eb5029",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 10.08,
+        "x": 505.44,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-004e6df5e143",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 7.68,
+        "x": 444.0,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-97dd8641ce44",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 322.56,
+        "y": 100.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-b9eda05610c7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 91.68,
+        "y": 72.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-4d3bc606323a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 114.24,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-fea048ab881d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 289.44,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-e67b84ed9458",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 296.16,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-38eebaaa232a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 583.2,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5479231d1791",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 7.68,
+        "x": 616.32,
+        "y": 65.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-eb50e19ad461",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 409.44,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-c66e3c0fd936",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 589.92,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-efd42d402732",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 278.88,
+        "y": 54.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d4fb06f77358",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 516.0,
+        "y": 53.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-6c0fa9301794",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 558.72,
+        "y": 53.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5506e0cec11a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 579.36,
+        "y": 73.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-f4af24ac6264",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 66.24,
+        "y": 55.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-2b1ecdc948bf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 322.56,
+        "y": 205.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-9eaeed83e5f5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 506.88,
+        "y": 73.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-116f2789e904",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 514.08,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5c6efcfdb942",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.68,
+        "x": 426.72,
+        "y": 121.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-3a45540e3a5c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.68,
+        "x": 477.6,
+        "y": 65.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5f5fba2b9920",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 340.8,
+        "y": 50.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-5e64d79b5ccb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.6,
+        "x": 398.4,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-51f096e1c33c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 305.28,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-ebaa1e4e1ed6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 129.6,
+        "y": 72.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-4b72d2e95383",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 675.36,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d3536f847747",
+      "region": "right"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 10.08,
+        "x": 495.84,
+        "y": 45.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-fab1af7b00cd",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 601.44,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-b6ca7e0fea9e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 10.08,
+        "x": 276.0,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-3839eaedead8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.2,
+        "x": 358.56,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-99f8c04b7ef9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 418.08,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-d99516a74279",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 166.56,
+        "y": 50.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-8a400fb21859",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.32,
+        "x": 366.72,
+        "y": 120.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-89cea97d90e0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 516.0,
+        "y": 48.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-31cc3c209552",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 579.36,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-f2bb7ca38059",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 558.72,
+        "y": 48.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-b14226c6c574",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 66.24,
+        "y": 50.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-04a415ccafd3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.72,
+        "x": 638.88,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-3f2f9c2a1f7d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 322.56,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-47bca8bdde88",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 506.4,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-645246a29176",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 9.6,
+        "x": 257.28,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-2ab1a2b5a9df",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 9.6,
+        "x": 495.36,
+        "y": 102.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-41741d5b20b2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 644.64,
+        "y": 219.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-286cca988cd2",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.12,
+        "x": 496.32,
+        "y": 65.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-b1a69174bb5d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 7.2,
+        "x": 111.36,
+        "y": 47.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-c8accb5cbceb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.68,
+        "x": 507.36,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-490e4d4a2f9d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 516.48,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-e1013b3ca5a3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 495.36,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-fa3947e9727b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 533.76,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-72daa9b2704b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 375.84,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-230a39270d55",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 375.84,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-8156df6560b3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 6.24,
+        "x": 662.4,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-7334165a5c36",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 533.76,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-54153b0d9cc9",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 516.48,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-23710875afd5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 495.36,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-cf01b0932560",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 8.16,
+        "x": 538.08,
+        "y": 85.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-a0fa5fa9b786",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 629.76,
+        "y": 51.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-308f5c687aef",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 426.24,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-7a694afdd054",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 497.76,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-79304a06066e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 8.16,
+        "x": 313.44,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same markers and words, broken at the same places; the baselines differ by up to 0.96pt, which is the size of PowerPoint's own rounding of line positions."
+      },
+      "id": "p1-697fe480ba4a",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 88,
+    "duplicate": 0,
+    "total": 88,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

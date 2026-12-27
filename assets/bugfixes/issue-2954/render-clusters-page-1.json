@@ -1,0 +1,119 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 48.96,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words at the same tab stops as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.12pt."
+      },
+      "id": "p1-d2c9bde57f62",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 6.24,
+        "x": 122.88,
+        "y": 34.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words at the same tab stops as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.12pt."
+      },
+      "id": "p1-d5b4b213882d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 6.24,
+        "x": 161.76,
+        "y": 34.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words at the same tab stops as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.12pt."
+      },
+      "id": "p1-ba13b76c59ee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.56,
+        "x": 419.52,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words at the same tab stops as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.12pt."
+      },
+      "id": "p1-e2867c2a899f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 6.72,
+        "x": 65.76,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words at the same tab stops as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.12pt."
+      },
+      "id": "p1-14b3dddf1f91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 452.16,
+        "y": 87.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words at the same tab stops as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.12pt."
+      },
+      "id": "p1-d70621189def",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 6,
+    "duplicate": 0,
+    "total": 6,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

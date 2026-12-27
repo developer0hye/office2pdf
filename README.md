@@ -475,7 +475,8 @@ and custom-path geometry, line opacity, and picture flips/rotation.
 PPTX shapes also paint `<a:alpha>` on their outlines and on solid or gradient
 fills, including colours supplied by `<p:style>` fill and line references.
 A shape casts its outer shadow from what it paints, each fill and outline at
-its own alpha, so an unfilled shape's shadow is a ring under its outline.
+its own alpha, so an unfilled shape's shadow is a ring under its outline. A
+picture that is cut to a shape casts the shadow of that shape.
 An embedded (OLE) object on a slide prints its preview picture, filling the
 object's frame and turned and mirrored with it; a hidden object prints nothing.
 A preview kept only in the slide's VML drawing is not drawn. A warning reports it,
@@ -492,7 +493,7 @@ DOCX body SmartArt imports saved drawing caches as vector shapes and searchable
 text, inline or anchored in Word flow. The IR represents them as `DrawingGroup`
 blocks; inline frames reserve their effect extents. Picture fills apply source
 crops and signed stretch rectangles before shape clipping. Unavailable linked caches
-and unsupported per-path painting produce warnings.
+and presets that the standard does not name produce warnings.
 Header and footer diagrams are not yet imported.
 
 ## Unattended issue runner

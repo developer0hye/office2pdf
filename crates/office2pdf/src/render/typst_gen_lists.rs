@@ -2,6 +2,10 @@ use super::*;
 use crate::ir::{ListMarkerSuffix, NumberingPattern};
 use crate::numbering::format_roman_counter as roman_marker;
 
+#[path = "typst_gen_slide_lists.rs"]
+mod slide;
+pub(super) use self::slide::{generate_slide_list, with_added_paragraph_gaps};
+
 const PPTX_BLANK_LIST_ITEM_SENTINEL: &str = "\u{E000}\u{E001}";
 
 fn is_pptx_blank_list_item(paragraph: &Paragraph) -> bool {
@@ -33,7 +37,6 @@ struct ListOpenOptions {
     indent: Option<ListIndentGeometry>,
     spacing_pt: Option<f64>,
     start_at: Option<u32>,
-    baseline_snap: Option<PowerPointBaselineSnap>,
 }
 
 fn list_style_for_level<'a>(list: &'a List, level: u32) -> EffectiveListStyle<'a> {
@@ -75,7 +78,6 @@ fn write_list_open(
         indent,
         spacing_pt,
         start_at,
-        baseline_snap,
     } = options;
     let (func, _) = list_funcs(style.kind);
     let _ = write!(out, "{prefix}{func}(");
@@ -102,7 +104,6 @@ fn write_list_open(
         if marker_style.as_ref().is_some_and(has_text_properties)
             || !numbered_marker_styles.is_empty()
             || indent.is_some()
-            || baseline_snap.is_some()
         {
             write_ordered_list_numbering_function(
                 out,
@@ -110,7 +111,6 @@ fn write_list_open(
                 marker_style.as_ref(),
                 &numbered_marker_styles,
                 indent,
-                baseline_snap,
             );
             out.push_str(", ");
         } else if let Some(numbering_pattern) = style.numbering_pattern {
@@ -139,18 +139,12 @@ fn write_list_open(
         let marker_style =
             merge_marker_style(fallback_marker_style, explicit_marker_style.as_ref());
         out.push_str("marker: [");
-        if let Some(snap) = baseline_snap {
-            snap.write_marker_open(out);
-        }
         if let Some(indent) = indent {
             write_marker_box_open(out, indent.marker_width_pt);
         }
         write_unordered_list_marker_content(out, &marker_text, marker_style.as_ref());
         if indent.is_some() {
             out.push_str("])");
-        }
-        if baseline_snap.is_some() {
-            out.push(']');
         }
         out.push_str("], ");
     }
@@ -167,12 +161,8 @@ fn write_ordered_list_numbering_function(
     marker_style: Option<&TextStyle>,
     numbered_marker_styles: &[(u32, Option<TextStyle>)],
     indent: Option<ListIndentGeometry>,
-    baseline_snap: Option<PowerPointBaselineSnap>,
 ) {
     out.push_str("numbering: (..nums) => [");
-    if let Some(snap) = baseline_snap {
-        snap.write_marker_open(out);
-    }
     if let Some(indent) = indent {
         write_marker_box_open(out, indent.marker_width_pt);
     }
@@ -191,9 +181,6 @@ fn write_ordered_list_numbering_function(
     }
     if indent.is_some() {
         out.push_str("])");
-    }
-    if baseline_snap.is_some() {
-        out.push(']');
     }
     out.push(']');
 }
@@ -490,8 +477,8 @@ fn common_list_level_spacing(
 ) -> Option<f64> {
     // A nested group is a real document boundary. Filtering the items first
     // paired root items on opposite sides of that group, so an accidental
-    // match could hoist a synthetic gap and suppress every real per-item gap
-    // in the outline (issue #659).
+    // match could hoist a gap that no real boundary of the level asks for
+    // (issue #659).
     let mut boundaries = items
         .windows(2)
         .filter(|pair| pair[0].level == level && pair[1].level == level)
@@ -562,21 +549,6 @@ pub(super) fn generate_list(
     out: &mut String,
     list: &List,
     line_height_settings: Option<&str>,
-    eojeol_wrap: ListEojeolWrap,
-    ctx: &mut super::GenCtx,
-) -> Result<(), ConvertError> {
-    generate_list_with_spacing_model(out, list, line_height_settings, false, eojeol_wrap, ctx)
-}
-
-/// `per_item_gaps` selects PowerPoint's paragraph spacing model over Word's:
-/// a slide item's `a:spcAft` belongs to that item and does not collapse
-/// against its neighbour's `a:spcBef`, so items declaring different gaps each
-/// keep their own (issue #524).
-pub(super) fn generate_list_with_spacing_model(
-    out: &mut String,
-    list: &List,
-    line_height_settings: Option<&str>,
-    per_item_gaps: bool,
     mut eojeol_wrap: ListEojeolWrap,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
@@ -592,11 +564,10 @@ pub(super) fn generate_list_with_spacing_model(
             .and_then(|paragraph| {
                 powerpoint_line_height_settings(&paragraph.runs, &paragraph.style)
             });
-        return generate_list_with_spacing_model(
+        return generate_list(
             out,
             &normalized,
             normalized_line_settings.as_deref(),
-            per_item_gaps,
             eojeol_wrap,
             ctx,
         );
@@ -608,33 +579,24 @@ pub(super) fn generate_list_with_spacing_model(
     // again when a continuation becomes a separate block. Unspecified font
     // families retain the generic list spacing model.
     let spacing_spans_full_line: bool = wrapper_spans_full_line
-        || (!per_item_gaps
-            && list
-                .items
-                .iter()
-                .flat_map(|item| &item.content)
-                .all(|paragraph| {
-                    paragraph_uses_full_line_box(paragraph)
-                        && super::text::word_paragraph_metric_family(
-                            &paragraph.runs,
-                            &paragraph.style,
-                        )
+        || list
+            .items
+            .iter()
+            .flat_map(|item| &item.content)
+            .all(|paragraph| {
+                paragraph_uses_full_line_box(paragraph)
+                    && super::text::word_paragraph_metric_family(&paragraph.runs, &paragraph.style)
                         .is_some()
-                }));
+            });
     let root_level: u32 = list_root_level(list);
     let style = list_style_for_level(list, root_level);
     let labels = level_label_styles(&list.items, root_level, style.kind);
     let indent = common_list_level_indent(&list.items, root_level, eojeol_wrap.hangs_into_margin);
-    // Typst applies one root `spacing:` after every complete root item. In a
-    // PowerPoint outline that item can end in a nested child, whose own
-    // a:spcAft is the real boundary gap. Even one adjacent root pair is not
-    // enough evidence to hoist a value across those different boundaries.
     let has_nested_items = list.items.iter().any(|item| item.level > root_level);
     // A Word level transition is a paragraph boundary, even when Typst wraps
     // the child level in a separate list. Carry each collapsed gap across
     // those containers instead of inferring it from same-level neighbours.
-    let word_boundary_gaps: bool = !per_item_gaps
-        && has_nested_items
+    let word_boundary_gaps: bool = has_nested_items
         && list
             .items
             .iter()
@@ -651,8 +613,6 @@ pub(super) fn generate_list_with_spacing_model(
             });
     let spacing_pt = if word_boundary_gaps {
         Some(0.0)
-    } else if per_item_gaps && has_nested_items {
-        None
     } else {
         common_list_level_spacing(&list.items, root_level, spacing_spans_full_line)
     };
@@ -693,15 +653,6 @@ pub(super) fn generate_list_with_spacing_model(
                 .or_else(|| eojeol_wrap.line_box_em.filter(|_| wrapper_spans_full_line))
         })
         .flatten();
-    // Typst lays out markers separately from their item bodies. Keep one
-    // scope for this flat slide list so each marker follows its own body's
-    // first physical line after wrapping has been decided.
-    let adjusts_lines = eojeol_wrap
-        .baseline_snap
-        .is_some_and(PowerPointBaselineSnap::adjusts_physical_lines);
-    if adjusts_lines {
-        out.push_str("#context { metadata(\"office2pdf-pptx-list-start\") + [\n");
-    }
     write_list_open(
         out,
         "#",
@@ -711,7 +662,6 @@ pub(super) fn generate_list_with_spacing_model(
             indent,
             spacing_pt,
             start_at,
-            baseline_snap: eojeol_wrap.baseline_snap,
         },
     );
     generate_list_items(
@@ -720,8 +670,6 @@ pub(super) fn generate_list_with_spacing_model(
         &list.items,
         root_level,
         wrapper_spans_full_line,
-        spacing_pt.is_some() || !per_item_gaps,
-        per_item_gaps,
         word_boundary_gaps,
         None,
         &eojeol_wrap,
@@ -729,9 +677,6 @@ pub(super) fn generate_list_with_spacing_model(
         ctx,
     )?;
     out.push_str(")\n");
-    if adjusts_lines {
-        out.push_str("] + metadata(\"office2pdf-pptx-list-end\") }\n");
-    }
     if needs_wrapper {
         out.push_str("]\n");
     }
@@ -864,159 +809,81 @@ fn line_spacing_eq(left: LineSpacing, right: LineSpacing) -> bool {
     }
 }
 
-pub(super) fn generate_fixed_text_list(
-    out: &mut String,
-    list: &List,
-    include_item_spacing: bool,
-    available_width_pt: Option<f64>,
-    uses_powerpoint_line: bool,
-    baseline_mode: PowerPointBaselineMode,
-) -> Result<(), ConvertError> {
+/// A list of a table cell whose items share one paragraph style.
+pub(super) fn generate_fixed_text_list(out: &mut String, list: &List) {
     let paragraph: &Paragraph = &list.items[0].content[0];
     let style: &ParagraphStyle = &paragraph.style;
-    let root_level: u32 = list_root_level(list);
-    let effective_style: EffectiveListStyle<'_> = list_style_for_level(list, root_level);
+    let level_style: EffectiveListStyle<'_> = list_style_for_level(list, list_root_level(list));
+    let font_size_pt: f64 = fixed_text_list_font_size_pt(list);
     let has_para_style: bool = needs_block_wrapper(style);
-    let line_gap_pt: Option<f64> = fixed_text_list_line_gap_pt(style, list);
 
     if has_para_style {
         out.push_str("#block(");
         write_block_params(out, style);
         out.push_str(")[\n");
-        write_fixed_text_list_par_settings(out, style, &paragraph.runs, line_gap_pt);
+        write_fixed_text_list_par_settings(
+            out,
+            style,
+            &paragraph.runs,
+            fixed_text_list_line_gap_pt(style, font_size_pt),
+        );
     }
-    // Item advances and paragraph gaps are emitted explicitly below. Typst's
-    // default paragraph spacing otherwise sits between the metadata-wrapped
-    // item blocks as an unrequested extra line (issue #1913).
-    out.push_str("#context { set par(spacing: 0pt); [\n");
-
-    let align_str: Option<&str> = fixed_text_list_alignment(style.alignment);
-    let mut current_number: u32 = list
-        .items
-        .first()
-        .and_then(|item| item.start_at)
-        .unwrap_or(1);
-    // The line advance and the paragraph gap are separate quantities and both
-    // land between items: the first is what `#set par(leading:)` puts between
-    // the wrapped lines of one item, the second is PowerPoint's spcAft+spcBef
-    // (issue #928). The advance has to be emitted rather than left to the item
-    // blocks' own spacing, which is Typst's 1.2em of the *ambient* size and has
-    // nothing to do with the list's leading (issue #934).
-    // A slide's list paces on PowerPoint's line box, the same model its text
-    // boxes and table cells already use, rather than on Typst's cap-height box
-    // plus 0.65em (issue #934).
-    let powerpoint_line: Option<(String, f64)> = uses_powerpoint_line
-        .then(|| fixed_text_list_powerpoint_line(list))
-        .flatten();
-    // On the PowerPoint path the item's own block already stands one full line
-    // box tall, so the boundary carries only what the paragraphs declare on top
-    // of it. Adding the advance there as well counted the line twice — 67.6pt
-    // against a reference's 38.8pt on the `AGENDA` list of #841.
-    let leading_pt: f64 = match powerpoint_line {
-        Some(_) => 0.0,
-        None => fixed_text_list_leading_pt(style, list),
-    };
-    let paragraph_gap_pt: f64 = fixed_text_list_paragraph_gap_pt(list).unwrap_or(0.0);
-    let item_gap_pt: f64 = leading_pt + paragraph_gap_pt;
-    let active_gap: Option<f64> =
-        Some(item_gap_pt).filter(|gap| *gap > 0.0 && include_item_spacing);
-    let use_stack: bool = available_width_pt.is_none();
-
-    if use_stack {
-        out.push_str("#stack(dir: ttb");
-        if let Some(gap) = active_gap {
-            let _ = write!(out, ", spacing: {}pt", format_f64(gap));
-        }
-        out.push_str(",\n");
+    // The line advance and the paragraph gap are separate quantities and both land between
+    // the items: the first is what `#set par(leading:)` puts between the wrapped lines of
+    // one item, the second is spcAft+spcBef (issue #928). The advance has to be emitted
+    // rather than left to the item blocks' own spacing, which is Typst's 1.2em of the
+    // *ambient* size and has nothing to do with the list's leading (issue #934).
+    let item_gap_pt: f64 = fixed_text_list_leading_pt(style, font_size_pt)
+        + fixed_text_list_paragraph_gap_pt(list).unwrap_or(0.0);
+    out.push_str("#context { set par(spacing: 0pt); [\n#stack(dir: ttb");
+    if item_gap_pt > 0.0 {
+        let _ = write!(out, ", spacing: {}pt", format_f64(item_gap_pt));
     }
+    out.push_str(",\n");
 
+    let mut current_number: u32 = 1;
     for (index, item) in list.items.iter().enumerate() {
         if index > 0 {
-            if use_stack {
-                out.push_str(",\n");
-            } else {
-                out.push('\n');
-                if include_item_spacing {
-                    // Emitted apart so each stays legible as the quantity it
-                    // is: the line advance, then whatever spacing this
-                    // boundary's own paragraphs declare on top of it.
-                    if leading_pt > 0.0 {
-                        let _ = writeln!(out, "#v({}pt)", format_f64(leading_pt));
-                    }
-                    let boundary_gap_pt: f64 =
-                        fixed_text_list_boundary_gap_pt(&list.items[index - 1], item);
-                    if boundary_gap_pt > 0.0 {
-                        let _ = writeln!(out, "#v({}pt)", format_f64(boundary_gap_pt));
-                    }
-                }
-            }
-            if let Some(start_at) = item.start_at {
-                current_number = start_at;
-            }
+            out.push_str(",\n");
         }
-
-        let item_paragraph: &Paragraph = &item.content[0];
-        let suppress_marker: bool = is_pptx_blank_list_item(item_paragraph);
+        current_number = item.start_at.unwrap_or(current_number);
+        let paragraph: &Paragraph = &item.content[0];
+        let suppress_marker: bool = is_pptx_blank_list_item(paragraph);
         let marker_text: String = if suppress_marker {
             String::new()
         } else {
-            fixed_text_list_marker(
-                list.kind,
-                &effective_style,
-                current_number,
-                &item_paragraph.runs,
-            )
+            fixed_text_list_marker(list.kind, &level_style, current_number, &paragraph.runs)
         };
-
-        if use_stack {
-            out.push('[');
-        }
-        let baseline_snap: Option<PowerPointBaselineSnap> = baseline_mode
-            .for_paragraph(&item_paragraph.runs, &item_paragraph.style)
-            .filter(|_| !suppress_marker);
-        if let Some(snap) = baseline_snap {
-            snap.write_open(out);
-        }
+        out.push('[');
         write_fixed_text_list_item(
             out,
-            item_paragraph,
-            &effective_style,
+            paragraph,
+            &level_style,
             &marker_text,
-            align_str,
-            available_width_pt,
-            powerpoint_line
-                .as_ref()
-                .map(|(settings, _)| settings.as_str()),
+            fixed_text_list_alignment(style),
+            None,
+            None,
         );
-        if baseline_snap.is_some() {
-            out.push(']');
-        }
-        if use_stack {
-            out.push(']');
-        } else {
-            out.push('\n');
-        }
-
+        out.push(']');
         if list.kind == ListKind::Ordered && !suppress_marker {
             current_number += 1;
         }
     }
 
-    if use_stack {
-        out.push_str("\n)");
-    }
-    out.push_str("] }\n");
+    out.push_str("\n)] }\n");
     if has_para_style {
         out.push_str("\n]");
     }
     out.push('\n');
-    Ok(())
 }
 
-fn fixed_text_list_alignment(alignment: Option<Alignment>) -> Option<&'static str> {
-    match alignment {
+/// The alignment that an item states, where it is not the one its lines have anyway.
+fn fixed_text_list_alignment(style: &ParagraphStyle) -> Option<&'static str> {
+    match slide_paragraph_alignment(style) {
         Some(Alignment::Center) => Some("center"),
         Some(Alignment::Right) => Some("right"),
+        Some(Alignment::Left) if runs_right_to_left(style) => Some("left"),
+        Some(Alignment::Justify) if runs_right_to_left(style) => Some("right"),
         _ => None,
     }
 }
@@ -1033,7 +900,11 @@ fn write_fixed_text_list_item(
     let inset: Insets = fixed_text_paragraph_inset(&paragraph.style);
     let has_inset: bool = inset.left > 0.0 || inset.right > 0.0;
     let hanging_indent_pt: Option<f64> = fixed_text_paragraph_hanging_indent_pt(&paragraph.style);
-    let use_marker_grid: bool = list_style.kind == ListKind::Ordered && hanging_indent_pt.is_some();
+    // The grid holds the marker at the left edge of the box. In a right-to-left paragraph
+    // PowerPoint keeps it beside the text at the right, which `algn="l"` takes to the left.
+    let use_marker_grid: bool = list_style.kind == ListKind::Ordered
+        && hanging_indent_pt.is_some()
+        && !runs_right_to_left(&paragraph.style);
 
     out.push_str("#block(width: ");
     if let Some(width_pt) = available_width_pt {
@@ -1184,19 +1055,45 @@ fn trim_fixed_text_list_body_runs(runs: &[Run]) -> Vec<Run> {
 }
 
 /// Seat the first line at its own origin; a hanging-indent wrapper moves every
-/// continuation line back to the paragraph's declared left margin.
+/// continuation line back to the paragraph's declared margin.
 pub(super) fn fixed_text_paragraph_inset(style: &ParagraphStyle) -> Insets {
-    let left_inset: f64 = if fixed_text_paragraph_hanging_indent_pt(style).is_some() {
+    let start_pt: f64 = if fixed_text_paragraph_hanging_indent_pt(style).is_some() {
         fixed_text_paragraph_first_line_origin_pt(style)
     } else {
         style.indent_left.unwrap_or(0.0).max(0.0)
     };
+    fixed_text_inset_from_start(style, start_pt)
+}
+
+/// The inset of a slide paragraph whose lines start `start_pt` from the edge of the box.
+///
+/// `a:pPr marL` names the left side, but PowerPoint for Mac 16.118 counts it from the edge
+/// where the paragraph starts: with `rtl="1"` from the right one. `marR` has no effect
+/// there (issue #2991).
+pub(super) fn fixed_text_inset_from_start(style: &ParagraphStyle, start_pt: f64) -> Insets {
+    let (left, right) = if runs_right_to_left(style) {
+        (0.0, start_pt)
+    } else {
+        (start_pt, style.indent_right.unwrap_or(0.0).max(0.0))
+    };
     Insets {
         top: 0.0,
-        right: style.indent_right.unwrap_or(0.0).max(0.0),
+        right,
         bottom: 0.0,
-        left: left_inset,
+        left,
     }
+}
+
+/// The side a slide paragraph stands at. PowerPoint puts one without `algn` at the left even
+/// if it runs from right to left, where Typst starts its lines at the right.
+pub(super) fn slide_paragraph_alignment(style: &ParagraphStyle) -> Option<Alignment> {
+    style
+        .alignment
+        .or(runs_right_to_left(style).then_some(Alignment::Left))
+}
+
+pub(super) fn runs_right_to_left(style: &ParagraphStyle) -> bool {
+    matches!(style.direction, Some(TextDirection::Rtl))
 }
 
 fn write_fixed_text_list_item_paragraph(
@@ -1232,8 +1129,7 @@ fn write_fixed_text_list_item_paragraph(
         out.push_str("#par[");
     }
 
-    let runs_right_to_left: bool = matches!(style.direction, Some(TextDirection::Rtl));
-    let write_runs = if starts_with_marker && runs_right_to_left {
+    let write_runs = if starts_with_marker && runs_right_to_left(style) {
         generate_right_to_left_item_runs_with_tabs
     } else {
         generate_runs_with_tabs
@@ -1244,7 +1140,7 @@ fn write_fixed_text_list_item_paragraph(
             out,
             runs,
             tab_stops.as_deref(),
-            paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+            paragraph_default_tab_width_pt(style, SLIDE_DEFAULT_TAB_WIDTH_PT),
             EojeolWrap::Syllable,
         );
     });
@@ -1512,8 +1408,7 @@ fn merge_marker_style(
     has_text_properties(&merged).then_some(merged)
 }
 
-fn fixed_text_list_line_gap_pt(style: &ParagraphStyle, list: &List) -> Option<f64> {
-    let font_size_pt: f64 = fixed_text_list_font_size_pt(list);
+fn fixed_text_list_line_gap_pt(style: &ParagraphStyle, font_size_pt: f64) -> Option<f64> {
     match style.line_spacing {
         Some(LineSpacing::Proportional(factor)) if factor > 1.0 => {
             Some((font_size_pt * (factor - 1.0)).max(0.0))
@@ -1533,11 +1428,10 @@ fn fixed_text_list_line_gap_pt(style: &ParagraphStyle, list: &List) -> Option<f6
 /// whatever `write_par_settings` emits, or — when it emits nothing — Typst's
 /// own 0.65em default. All three have to be reproduced here, because the gap
 /// between two items is emitted rather than inherited (issue #934).
-fn fixed_text_list_leading_pt(style: &ParagraphStyle, list: &List) -> f64 {
-    if let Some(gap) = fixed_text_list_line_gap_pt(style, list).filter(|gap| *gap > 0.0) {
+fn fixed_text_list_leading_pt(style: &ParagraphStyle, font_size_pt: f64) -> f64 {
+    if let Some(gap) = fixed_text_list_line_gap_pt(style, font_size_pt).filter(|gap| *gap > 0.0) {
         return gap;
     }
-    let font_size_pt: f64 = fixed_text_list_font_size_pt(list);
     match style.line_spacing {
         // `write_par_settings` scales Typst's default by the declared factor.
         Some(LineSpacing::Proportional(factor)) if factor > 0.0 => {
@@ -1551,29 +1445,6 @@ fn fixed_text_list_leading_pt(style: &ParagraphStyle, list: &List) -> f64 {
 /// Typst's own `par(leading:)` default, in em.
 pub(super) const TYPST_DEFAULT_LEADING_EM: f64 = 0.65;
 
-/// A slide list's PowerPoint line box: the `#set text(top-edge:/bottom-edge:)`
-/// settings that give each item the same line PowerPoint gives a text box's
-/// paragraphs, and the advance in points that box works out to.
-///
-/// The two travel together because the gap between items is emitted rather
-/// than inherited, and it has to be the same quantity the box states
-/// (issue #934).
-fn fixed_text_list_powerpoint_line(list: &List) -> Option<(String, f64)> {
-    let paragraph: &Paragraph = list.items.first()?.content.first()?;
-    let settings: String = powerpoint_line_height_settings(&paragraph.runs, &paragraph.style)?;
-    // `powerpoint_line_height_settings` resizes its edges by the declared
-    // `a:lnSpc`: percentages scale the plain line, while absolute spacing
-    // replaces it with the point advance. The value paired with those settings
-    // must follow the same rule.
-    let plain_advance_pt: f64 = powerpoint_line_box_pt(&paragraph.runs)?;
-    let advance_pt: f64 = match paragraph.style.line_spacing {
-        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => plain_advance_pt * factor,
-        Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) if points > 0.0 => points,
-        _ => plain_advance_pt,
-    };
-    Some((settings, advance_pt))
-}
-
 /// What PowerPoint puts between two items on top of the line advance: the
 /// `a:spcAft` of the one above plus the `a:spcBef` of the one below. The two
 /// are ADDED — PowerPoint does not collapse them to the larger the way CSS
@@ -1582,34 +1453,6 @@ fn fixed_text_list_powerpoint_line(list: &List) -> Option<(String, f64)> {
 /// Both values used to reach only the block wrapped around the whole list, so
 /// a list whose every paragraph declared them got them once, at its outer
 /// edges, and nothing between its items (issue #928).
-///
-/// One gap is emitted for the whole level, so a list whose boundaries disagree
-/// returns `None` and keeps the unspaced advance rather than picking one of
-/// them; `fixed_text_list_boundary_gap_pt` states each boundary's own.
-/// The `a:spcAft` of the item above plus the `a:spcBef` of the one below —
-/// what that one boundary asks for, whatever its neighbours ask for.
-///
-/// The shared value above is what a `#stack`'s uniform `spacing:` can carry;
-/// the emitted path states each boundary separately, so a list whose items
-/// disagree keeps every one of them instead of falling back to none
-/// (issue #934).
-fn fixed_text_list_boundary_gap_pt(
-    above: &crate::ir::ListItem,
-    below: &crate::ir::ListItem,
-) -> f64 {
-    let after: f64 = above
-        .content
-        .last()
-        .and_then(|paragraph| paragraph.style.space_after)
-        .unwrap_or(0.0);
-    let before: f64 = below
-        .content
-        .first()
-        .and_then(|paragraph| paragraph.style.space_before)
-        .unwrap_or(0.0);
-    (after + before).max(0.0)
-}
-
 fn fixed_text_list_paragraph_gap_pt(list: &List) -> Option<f64> {
     let boundary_gap = |above: &crate::ir::ListItem, below: &crate::ir::ListItem| -> Option<f64> {
         let after: f64 = above.content.last()?.style.space_after.unwrap_or(0.0);
@@ -1650,10 +1493,13 @@ fn write_fixed_text_list_par_settings(
         return;
     }
     if matches!(style.alignment, Some(Alignment::Justify)) {
-        out.push_str("  #set par(justify: true)\n");
-        write_east_asian_justification_limits(out, runs);
+        write_justification_settings(out, runs, false);
     }
-    if matches!(style.direction, Some(TextDirection::Rtl)) {
+    write_text_direction_setting(out, style);
+}
+
+fn write_text_direction_setting(out: &mut String, style: &ParagraphStyle) {
+    if runs_right_to_left(style) {
         out.push_str("  #set text(dir: rtl)\n");
     }
 }
@@ -1815,41 +1661,19 @@ fn renderable_unordered_marker(
     (text, style)
 }
 
-/// Carry a Word boundary's collapsed gap or a PowerPoint item's own gap.
-///
-/// `common_list_level_spacing` only returns a value when *every* boundary at
-/// the level agrees, so a list whose items declare different gaps got none at
-/// all — 04_training_deck_ko's outline alternates 6pt and 10pt `a:spcAft` and
-/// lost every one of them, which cost up to 18.8pt by the last bullet
-/// (issue #524). Emitting the gap inside the item that owns it also survives
+/// Carry a Word boundary's collapsed gap. Written inside the item above, it survives
 /// nesting, where a shared `spacing:` cannot reach.
-fn write_list_item_trailing_gap(
-    out: &mut String,
-    item: &crate::ir::ListItem,
-    has_uniform_spacing: bool,
-    wrapper_spans_full_line: bool,
-    word_boundary_gap: Option<f64>,
-) {
-    if has_uniform_spacing && word_boundary_gap.is_none() {
-        return;
+fn write_list_item_trailing_gap(out: &mut String, word_boundary_gap: Option<f64>) {
+    if let Some(gap) = word_boundary_gap.filter(|gap| *gap > 0.0001) {
+        let _ = write!(out, "#v({}pt)", format_f64(gap));
     }
-    // PowerPoint's boxless path carries line height through shared spacing.
-    // Word's explicit boundary gap also survives unavailable font metrics.
-    if !wrapper_spans_full_line && word_boundary_gap.is_none() {
-        return;
-    }
-    let gap: f64 = word_boundary_gap.unwrap_or_else(|| paragraph_space_after(item));
-    if gap <= 0.0001 {
-        return;
-    }
-    let _ = write!(out, "#v({}pt)", format_f64(gap));
 }
 
 /// Emits one of an item's paragraphs.
 ///
 /// Each paragraph decides its own Hangul breaking from its own style — its
 /// effective `w:wordWrap` and its indents — but against the *list's* fixed
-/// line box: whatever [`generate_list_with_spacing_model`] put in force on the
+/// line box: whatever [`generate_list`] put in force on the
 /// wrapper is what a framed eojeol has to restore inside itself (issue #626).
 ///
 /// `tab_origin`, a Typst length expression, is where the paragraph's first
@@ -1942,8 +1766,6 @@ pub(super) struct ListEojeolWrap {
     /// The width one line of the list has, in points, before the item's own
     /// indents.
     pub(super) available_measure_pt: Option<f64>,
-    /// PowerPoint's raw and layout baseline seats for absolute slide snapping.
-    pub(super) baseline_snap: Option<PowerPointBaselineSnap>,
     /// Whether a marker or body may start left of the list's origin, as a
     /// Word body list hanging into the margin does (issue #2233).
     pub(super) hangs_into_margin: bool,
@@ -2106,8 +1928,6 @@ fn generate_list_items(
     items: &[crate::ir::ListItem],
     base_level: u32,
     wrapper_spans_full_line: bool,
-    has_uniform_spacing: bool,
-    per_item_gaps: bool,
     word_boundary_gaps: bool,
     following_item: Option<&crate::ir::ListItem>,
     eojeol_wrap: &ListEojeolWrap,
@@ -2159,9 +1979,6 @@ fn generate_list_items(
             let _ = write!(out, "({start_at})");
         }
         out.push('[');
-        if let Some(snap) = eojeol_wrap.baseline_snap {
-            snap.write_open(out);
-        }
         let mut paragraphs = item.content.iter();
         if let Some(paragraph) = paragraphs.next() {
             let justified = write_list_paragraph_justification_open(out, paragraph);
@@ -2224,9 +2041,6 @@ fn generate_list_items(
                 out.push(']');
             }
         }
-        if eojeol_wrap.baseline_snap.is_some() {
-            out.push(']');
-        }
 
         if item.level == base_level {
             let nested_start = i + 1;
@@ -2253,22 +2067,9 @@ fn generate_list_items(
                         // A second child subtree must remain a block; placing
                         // its list inline after the first adds a parent strut.
                         Some(0.0)
-                    } else if word_boundary_gaps {
-                        word_boundary_gap
                     } else {
-                        (per_item_gaps && wrapper_spans_full_line)
-                            .then(|| paragraph_space_after(item))
-                            .filter(|gap| *gap > 0.0001)
+                        word_boundary_gap
                     };
-                    if child_start == nested_start && nested_gap.is_none() {
-                        write_list_item_trailing_gap(
-                            out,
-                            item,
-                            has_uniform_spacing,
-                            wrapper_spans_full_line,
-                            word_boundary_gap,
-                        );
-                    }
                     let nested_style = list_style_for_level(list, child_level);
                     let nested_labels = level_label_styles(
                         &items[child_start..child_end],
@@ -2297,14 +2098,8 @@ fn generate_list_items(
                         }
                         child
                     });
-                    // PowerPoint's a:spcAft belongs to the item that declares it.
-                    // A shared nested `spacing:` cannot carry the last child's
-                    // gap across the return to its parent level, so retain every
-                    // child gap on that path (issue #659).
                     let spacing_pt = if word_boundary_gaps {
                         Some(0.0)
-                    } else if per_item_gaps {
-                        None
                     } else {
                         common_list_level_spacing(
                             &items[child_start..child_end],
@@ -2330,7 +2125,6 @@ fn generate_list_items(
                             indent,
                             spacing_pt,
                             start_at: nested_start_at,
-                            baseline_snap: None,
                         },
                     );
                     generate_list_items(
@@ -2339,8 +2133,6 @@ fn generate_list_items(
                         &items[child_start..child_end],
                         child_level,
                         wrapper_spans_full_line,
-                        spacing_pt.is_some() || !per_item_gaps,
-                        per_item_gaps,
                         word_boundary_gaps,
                         items.get(child_end).or(following_item),
                         eojeol_wrap,
@@ -2355,23 +2147,11 @@ fn generate_list_items(
                 }
                 i = nested_end;
             } else {
-                write_list_item_trailing_gap(
-                    out,
-                    item,
-                    has_uniform_spacing,
-                    wrapper_spans_full_line,
-                    word_boundary_gap,
-                );
+                write_list_item_trailing_gap(out, word_boundary_gap);
                 i += 1;
             }
         } else {
-            write_list_item_trailing_gap(
-                out,
-                item,
-                has_uniform_spacing,
-                wrapper_spans_full_line,
-                word_boundary_gap,
-            );
+            write_list_item_trailing_gap(out, word_boundary_gap);
             i += 1;
         }
 

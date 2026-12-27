@@ -1651,20 +1651,19 @@ fn structure_korean_golden_mock_marks_take_the_theme_minor_latin_font() {
 // sequence of scaled copies.
 // ---------------------------------------------------------------------------
 
-fn svg_polygon_points(svg: &str) -> Vec<(f64, f64)> {
-    let marker = "<polygon points=\"";
-    let rest: &str = &svg[svg.find(marker).expect("a polygon source") + marker.len()..];
-    let points: &str = &rest[..rest.find('"').expect("a closed points attribute")];
-    points
+/// The corners of the outline in a shadow asset: `M x y L x y ... Z`.
+fn svg_outline_points(svg: &str) -> Vec<(f64, f64)> {
+    let marker = "<path d=\"";
+    let rest: &str = &svg[svg.find(marker).expect("an outline source") + marker.len()..];
+    let data: &str = &rest[..rest.find('"').expect("a closed path attribute")];
+    let numbers: Vec<f64> = data
         .split_whitespace()
-        .map(|pair| {
-            let (x, y) = pair.split_once(',').expect("an SVG coordinate pair");
-            (
-                x.parse::<f64>().expect("an x coordinate"),
-                y.parse::<f64>().expect("a y coordinate"),
-            )
-        })
-        .collect()
+        .filter(|part| !matches!(*part, "M" | "L" | "Z"))
+        .map(|part| part.parse().expect("a coordinate"))
+        .collect();
+    let (points, rest) = numbers.as_chunks::<2>();
+    assert!(rest.is_empty(), "coordinates come in pairs: {data}");
+    points.iter().map(|[x, y]| (*x, *y)).collect()
 }
 
 fn svg_number_attr(svg: &str, name: &str) -> f64 {
@@ -1696,7 +1695,7 @@ fn polygon_shadow_uses_its_exact_outline_as_the_gaussian_source() {
     );
     let polygon_shadows: Vec<&&str> = shadows
         .iter()
-        .filter(|svg| svg.contains("<polygon points=\""))
+        .filter(|svg| svg.contains("<path d=\""))
         .collect();
     assert_eq!(polygon_shadows.len(), 5, "five polygons beside one rect");
     assert!(
@@ -1709,7 +1708,7 @@ fn polygon_shadow_uses_its_exact_outline_as_the_gaussian_source() {
 
     let triangle: Vec<(f64, f64)> = polygon_shadows
         .iter()
-        .map(|svg| svg_polygon_points(svg))
+        .map(|svg| svg_outline_points(svg))
         .find(|points| {
             let (low, high): (f64, f64) = points
                 .iter()

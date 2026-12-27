@@ -1,10 +1,14 @@
+use super::custom_geometry::{GeometryPath, GeometryTextRect, PathFill};
+use super::geometry_guides::ShapeExtent;
 use super::hidden_objects::Layer;
 use super::package::{
     load_chart_data, load_slide_images, load_smartart_data, parse_rels_xml, rels_path_for,
     resolve_layout_master_paths, resolve_relative_path, scan_chart_refs,
 };
 use super::placeholders::PlaceholderGeometryMap;
+use super::preset_geometry::{is_preset, preset_geometry};
 use super::*;
+use crate::parser::drawingml::{mirror_outline, mirrored_angle};
 use crate::parser::xml_util::OOXML_XML_VERSION;
 
 // ── Slide inheritance chain ─────────────────────────────────────────────
@@ -113,6 +117,7 @@ fn parse_layer_elements<R: Read + std::io::Seek>(
         default_text_size_pt,
         background,
         links,
+        group_scale: GroupScale::default(),
     };
     // Skip placeholder shapes in master/layout layers.
     parse_slide_xml_inner(layer.xml, &ctx, true, None).unwrap_or_default()
@@ -139,10 +144,11 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
         // Prefer the pre-rendered drawing cache (the real shapes PowerPoint
         // laid out); fall back to a structured node list when absent.
         let drawing_elems: Vec<FixedElement> =
-            load_smartart_drawing_xml(slide_path, archive, &sa_ref.data_rid)
-                .map(|xml| {
+            load_smartart_drawing(slide_path, archive, &sa_ref.data_rid)
+                .map(|(xml, images)| {
                     parse_smartart_drawing(
                         &xml,
+                        &images,
                         theme,
                         color_map,
                         emu_to_pt(sa_ref.x),
@@ -169,12 +175,13 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
 
 /// Resolve the SmartArt drawing cache (`diagrams/drawingN.xml`) for a
 /// diagram: slide rels(data_rid) → data XML → dataModelExt relId → slide
-/// rels(drawing_rid) → drawing XML.
-fn load_smartart_drawing_xml<R: Read + std::io::Seek>(
+/// rels(drawing_rid) → drawing XML. Its pictures come along: they are in the
+/// drawing's own rels.
+fn load_smartart_drawing<R: Read + std::io::Seek>(
     slide_path: &str,
     archive: &mut ZipArchive<R>,
     data_rid: &str,
-) -> Option<String> {
+) -> Option<(String, SlideImageMap)> {
     let rels_xml: String = read_zip_entry(archive, &rels_path_for(slide_path)).ok()?;
     let rels: HashMap<String, String> = parse_rels_xml(&rels_xml);
     let slide_dir: &str = slide_path
@@ -197,7 +204,8 @@ fn load_smartart_drawing_xml<R: Read + std::io::Seek>(
         Some(stripped) => stripped.to_string(),
         None => resolve_relative_path(slide_dir, drawing_target),
     };
-    read_zip_entry(archive, &drawing_path).ok()
+    let drawing_xml: String = read_zip_entry(archive, &drawing_path).ok()?;
+    Some((drawing_xml, load_slide_images(&drawing_path, archive)))
 }
 
 fn extract_data_model_ext_rel_id(data_xml: &str) -> Option<String> {
@@ -226,14 +234,13 @@ fn extract_data_model_ext_rel_id(data_xml: &str) -> Option<String> {
 /// directly to the frame origin.
 pub(super) fn parse_smartart_drawing(
     drawing_xml: &str,
+    images: &SlideImageMap,
     theme: &ThemeData,
     color_map: &ColorMapData,
     frame_x_pt: f64,
     frame_y_pt: f64,
 ) -> Vec<FixedElement> {
-    let images: SlideImageMap = SlideImageMap::new();
-    let Ok((mut elements, _warnings)) =
-        parse_cached_drawing(drawing_xml, theme, color_map, &images)
+    let Ok((mut elements, _warnings)) = parse_cached_drawing(drawing_xml, theme, color_map, images)
     else {
         return Vec::new();
     };
@@ -250,9 +257,7 @@ pub(super) fn parse_cached_drawing(
     color_map: &ColorMapData,
     images: &SlideImageMap,
 ) -> Result<(Vec<FixedElement>, Vec<ConvertWarning>), ConvertError> {
-    let selected_xml = super::compatibility::select_alternate_content(drawing_xml)?;
-    let (drawing_xml, mut preset_warnings) =
-        super::cached_presets::expand_cached_presets(&selected_xml)?;
+    let drawing_xml = super::compatibility::select_alternate_content(drawing_xml)?;
     let table_styles: table_styles::TableStyleMap = table_styles::TableStyleMap::new();
     let inherited_text_body_defaults: PptxTextBodyStyleDefaults =
         PptxTextBodyStyleDefaults::default();
@@ -272,10 +277,10 @@ pub(super) fn parse_cached_drawing(
         default_text_size_pt: None,
         background: &background,
         links: None,
+        group_scale: GroupScale::default(),
     };
     let parsed: ParsedSlidePart = parse_slide_xml_inner(&drawing_xml, &ctx, false, None)?;
-    preset_warnings.extend(parsed.warnings);
-    Ok((parsed.elements, preset_warnings))
+    Ok((parsed.elements, parsed.warnings))
 }
 
 fn apply_cached_text_transform(
@@ -387,7 +392,7 @@ fn collect_chart_elements<R: Read + std::io::Seek>(
 
 /// Resolved slide background: an optional solid color and gradient, plus an
 /// optional picture fill given as (owning layer part path, image rel id).
-struct ResolvedBackground {
+pub(super) struct ResolvedBackground {
     color: Option<Color>,
     gradient: Option<GradientFill>,
     image: Option<(String, String)>,
@@ -589,6 +594,7 @@ pub(super) fn parse_single_slide<R: Read + std::io::Seek>(
         default_text_size_pt,
         background: &background,
         links: Some(&slide_links),
+        group_scale: GroupScale::default(),
     };
     let slide_part: ParsedSlidePart =
         parse_slide_xml_with_links(&chain.slide_xml, &slide_ctx, Some(&placeholder_geometry))?;
@@ -781,6 +787,7 @@ struct PictureState {
     y: i64,
     cx: i64,
     cy: i64,
+    group_scale: GroupScale,
     has_placeholder: bool,
     ph_type: Option<String>,
     ph_idx: Option<String>,
@@ -803,6 +810,8 @@ struct PictureState {
     shadow: Option<Shadow>,
     /// First `<a:gd>` adjust value inside the picture's prstGeom avLst.
     prst_adj: Option<f64>,
+    /// The names and formulas of all of them.
+    adjustments: Vec<(String, String)>,
     in_prst_geom: bool,
     svg_blip_embed: Option<String>,
     /// Office 2021 live-feed pictures (PowerPoint Cameo) use cover sizing,
@@ -892,6 +901,7 @@ struct ShapeState {
     y: i64,
     cx: i64,
     cy: i64,
+    group_scale: GroupScale,
     has_placeholder: bool,
     ph_type: Option<String>,
     ph_idx: Option<String>,
@@ -914,14 +924,17 @@ struct ShapeState {
     has_direct_effect_lst: bool,
     in_sp_pr: bool,
     prst_geom: Option<String>,
-    /// Subpaths flattened from `<a:custGeom>`, each normalized to the shape
+    /// The paths of `<a:custGeom>`, each normalized to the shape
     /// box. Empty when the geometry yielded nothing usable, in which case the
     /// rectangle fallback stands (issues #855, #866).
-    custom_geometry: Vec<crate::ir::Subpath>,
+    custom_geometry: Vec<GeometryPath>,
     /// `<a:custGeom><a:rect>` text bounds, normalized to the shape box.
-    custom_text_rect: Option<super::custom_geometry::GeometryTextRect>,
+    custom_text_rect: Option<GeometryTextRect>,
     fill: Option<Color>,
     gradient_fill: Option<GradientFill>,
+    /// `a:gradFill/@rotWithShape="0"`: the flips of the shape leave its gradient alone.
+    // TODO(#3071): PowerPoint keeps such a gradient upright on a turned shape too.
+    gradient_ignores_flips: bool,
     pattern_fill: Option<PatternFill>,
     /// Relationship id from an ordinary shape's `<a:blipFill>`. DrawingML
     /// permits a bitmap to paint a `<p:sp>` just as it permits solid,
@@ -935,6 +948,8 @@ struct ShapeState {
     blip_crop: Option<ImageCrop>,
     blip_fill_rect: Option<crate::ir::ImageFillRect>,
     in_blip_fill: bool,
+    /// The shape states a picture as its fill, whether the picture can be read or not.
+    has_picture_fill: bool,
     in_xfrm: bool,
     in_text_xfrm: bool,
     cached_text_transform: Option<CachedTextTransform>,
@@ -957,6 +972,8 @@ struct ShapeState {
     tail_end: ArrowHead,
     /// Preset adjustment values from `<a:avLst><a:gd>`, in document order.
     adj_values: Vec<f64>,
+    /// The names and formulas of the same `<a:gd>` elements.
+    adjustments: Vec<(String, String)>,
     /// Fallback line color from `<p:style><a:lnRef>` scheme reference.
     style_ln_color: Option<Color>,
     /// `<a:alpha>` on that reference colour. It paints only with the line
@@ -996,6 +1013,7 @@ impl Default for ShapeState {
             y: 0,
             cx: 0,
             cy: 0,
+            group_scale: GroupScale::default(),
             has_placeholder: false,
             ph_type: None,
             ph_idx: None,
@@ -1015,6 +1033,7 @@ impl Default for ShapeState {
             custom_text_rect: None,
             fill: None,
             gradient_fill: None,
+            gradient_ignores_flips: false,
             pattern_fill: None,
             blip_embed: None,
             blip_alpha: None,
@@ -1022,6 +1041,7 @@ impl Default for ShapeState {
             blip_crop: None,
             blip_fill_rect: None,
             in_blip_fill: false,
+            has_picture_fill: false,
             in_xfrm: false,
             in_text_xfrm: false,
             cached_text_transform: None,
@@ -1035,6 +1055,7 @@ impl Default for ShapeState {
             head_end: ArrowHead::None,
             tail_end: ArrowHead::None,
             adj_values: Vec::new(),
+            adjustments: Vec::new(),
             style_ln_color: None,
             style_ln_alpha: None,
             style_ln_idx: None,
@@ -1075,6 +1096,13 @@ fn finalize_shape(
     let images: &SlideImageMap = context.images;
     let background: &ResolvedBackground = context.background;
     let warning_context: &str = context.warning_context;
+    if let Some(preset) = unknown_preset(shape) {
+        warnings.push(ConvertWarning::PartialElement {
+            format: "PPTX".into(),
+            element: format!("preset shape {preset} in {warning_context}"),
+            detail: "the standard has no preset of this name; drawn as a rectangle".into(),
+        });
+    }
     let referenced_line_style: Option<&ThemeLineStyle> = shape
         .style_ln_idx
         .and_then(|idx| theme_line_styles.get(idx - 1));
@@ -1108,7 +1136,7 @@ fn finalize_shape(
         background.color
     } else if shape.fill.is_some() {
         shape.fill
-    } else if shape.explicit_no_fill {
+    } else if shape.explicit_no_fill || shape.has_picture_fill {
         None
     } else {
         shape.style_fill_color
@@ -1116,7 +1144,12 @@ fn finalize_shape(
     let effective_gradient_fill: Option<GradientFill> = if shape.use_bg_fill {
         background.gradient.clone()
     } else {
-        shape.gradient_fill.clone()
+        shape.gradient_fill.clone().map(|mut gradient| {
+            if !shape.gradient_ignores_flips {
+                gradient.angle = mirrored_angle(gradient.angle, shape.flip_h, shape.flip_v);
+            }
+            gradient
+        })
     };
     let effective_pattern_fill: Option<PatternFill> = if shape.use_bg_fill {
         None
@@ -1184,7 +1217,8 @@ fn finalize_shape(
             blip_alpha: shape.blip_alpha,
             blip_grayscale: shape.blip_grayscale,
             prst_geom: shape.prst_geom.clone(),
-            custom_geometry: shape.custom_geometry.clone(),
+            custom_geometry: clip_outline(&shape.custom_geometry),
+            adjustments: shape.adjustments.clone(),
             crop: shape.blip_crop,
             fill_rect: shape.blip_fill_rect,
             rotation_deg: shape.rotation_deg,
@@ -1210,7 +1244,7 @@ fn finalize_shape(
         .iter()
         .any(|entry| !entry.paragraph.runs.is_empty());
 
-    let mut elements = if has_text {
+    if has_text {
         apply_pptx_saved_normal_autofit(paragraphs, &text_box);
         let blocks: Vec<Block> = group_pptx_text_blocks(std::mem::take(paragraphs));
         // Use explicit line color, falling back to style-based color from
@@ -1235,112 +1269,72 @@ fn finalize_shape(
             || effective_ln_alpha.is_some_and(|alpha| alpha < 1.0);
         let shape_width = emu_to_pt(shape.cx);
         let shape_height = emu_to_pt(shape.cy);
-        let has_geometry_text_rect = shape.custom_text_rect.is_some()
-            || shape.prst_geom.as_deref().is_some_and(|geom| {
-                preset_text_rect_insets(geom, shape_width, shape_height, &shape.adj_values)
-                    .is_some()
-            });
-        let text_shape_kind: Option<ShapeKind> = shape
-            .prst_geom
-            .as_deref()
-            .and_then(|geom| {
-                if let Some(kind) = custom_geometry_kind(shape) {
-                    return Some(kind);
-                }
-                let kind: ShapeKind = prst_to_shape_kind(
-                    geom,
-                    shape_width,
-                    shape_height,
-                    shape.flip_h,
-                    shape.flip_v,
-                    shape.head_end,
-                    shape.tail_end,
-                    &shape.adj_values,
-                );
-                match kind {
-                    ShapeKind::Rectangle if !needs_shape_background && !has_geometry_text_rect => {
-                        None
-                    }
-                    other => Some(other),
-                }
-            })
-            .or_else(|| picture_fill.is_some().then_some(ShapeKind::Rectangle));
+        let text_rect: Option<GeometryTextRect> = geometry_text_rect(shape);
+        let outlines: Vec<PaintedOutline> = shape_outlines(shape);
+        let has_background: bool = match outlines.as_slice() {
+            [] => picture_fill.is_some(),
+            [
+                PaintedOutline {
+                    kind: ShapeKind::Rectangle,
+                    ..
+                },
+            ] => needs_shape_background || text_rect.is_some(),
+            _ => true,
+        };
         let mut elements: Vec<FixedElement> = Vec::new();
-        if let Some(kind) = text_shape_kind {
+        if has_background {
             // Shape background element (picture, or vector fill + geometry).
             if let Some(picture) = picture_fill.take() {
                 elements.push(picture);
             } else {
-                elements.push(FixedElement {
-                    x: emu_to_pt(shape.x),
-                    y: emu_to_pt(shape.y),
-                    width: emu_to_pt(shape.cx),
-                    height: emu_to_pt(shape.cy),
-                    kind: FixedElementKind::Shape(Shape {
-                        kind,
-                        fill: effective_fill,
-                        gradient_fill: effective_gradient_fill.clone(),
-                        pattern_fill: effective_pattern_fill.clone(),
-                        stroke: stroke.clone(),
-                        rotation_deg: shape.rotation_deg,
-                        opacity: effective_opacity,
-                        stroke_opacity: effective_ln_alpha,
-                        shadow: shape.shadow.take(),
-                        top_bevel: shape.top_bevel.take(),
-                    }),
-                });
+                let paint = Shape {
+                    kind: ShapeKind::Rectangle,
+                    fill: effective_fill,
+                    gradient_fill: effective_gradient_fill.clone(),
+                    pattern_fill: effective_pattern_fill.clone(),
+                    stroke: stroke.clone(),
+                    rotation_deg: shape.rotation_deg,
+                    opacity: effective_opacity,
+                    stroke_opacity: effective_ln_alpha,
+                    shadow: shape.shadow.take(),
+                    top_bevel: shape.top_bevel.take(),
+                };
+                elements.extend(outline_elements(shape, outlines, paint));
             }
             // Transparent text overlay (no fill, no stroke). DrawingML
             // anchors shape text inside the preset geometry's text rectangle,
             // in addition to the bodyPr margins (issues #286 and #676).
             let shape_x = emu_to_pt(shape.x);
             let shape_y = emu_to_pt(shape.y);
-            let geometry_text_rect = shape.prst_geom.as_deref().and_then(|geom| {
-                let rotation_deg = shape.rotation_deg.unwrap_or(0.0).rem_euclid(360.0);
-                // A transparent overlay cannot represent an independently
-                // oriented geometry rectangle. Limit this exact model to
-                // transforms that preserve its axes; other rotations retain
-                // the previous full-box safety fallback.
-                let preserves_axes =
-                    rotation_deg.abs() < 1e-9 || (rotation_deg - 180.0).abs() < 1e-9;
-                if !preserves_axes {
-                    return None;
-                }
-                let insets = shape
-                    .custom_text_rect
-                    .map(|rect| Insets {
-                        left: rect.left * shape_width,
-                        top: rect.top * shape_height,
-                        right: (1.0 - rect.right) * shape_width,
-                        bottom: (1.0 - rect.bottom) * shape_height,
-                    })
-                    .or_else(|| {
-                        preset_text_rect_insets(geom, shape_width, shape_height, &shape.adj_values)
-                    });
-                insets.map(|insets| {
-                    let rect_width = (shape_width - insets.left - insets.right).max(0.0);
-                    let rect_height = (shape_height - insets.top - insets.bottom).max(0.0);
-                    let rect_center_x = shape_x + insets.left + rect_width / 2.0;
-                    let rect_center_y = shape_y + insets.top + rect_height / 2.0;
-                    let shape_center_x = shape_x + shape_width / 2.0;
-                    let shape_center_y = shape_y + shape_height / 2.0;
-                    // The text body's reading direction is independent from
-                    // a:xfrm (issue #992), but the preset text rectangle is
-                    // part of the geometry and its center follows that
-                    // transform (issue #676).
-                    let rotation = rotation_deg.to_radians();
-                    let (sin, cos) = rotation.sin_cos();
-                    let dx = rect_center_x - shape_center_x;
-                    let dy = rect_center_y - shape_center_y;
-                    let rotated_center_x = shape_center_x + dx * cos - dy * sin;
-                    let rotated_center_y = shape_center_y + dx * sin + dy * cos;
-                    (
-                        rotated_center_x - rect_width / 2.0,
-                        rotated_center_y - rect_height / 2.0,
-                        rect_width,
-                        rect_height,
-                    )
-                })
+            let rotation_deg = shape.rotation_deg.unwrap_or(0.0).rem_euclid(360.0);
+            // The frame of vertical text does not turn with the shape, so it cannot take a
+            // rectangle that does, unless the turn keeps its axes.
+            let turns_with_shape = text_box.text_rotation_deg.is_none()
+                || rotation_deg.abs() < 1e-9
+                || (rotation_deg - 180.0).abs() < 1e-9;
+            let geometry_text_rect = text_rect.filter(|_| turns_with_shape).map(|rect| {
+                let rect_width = (rect.right - rect.left) * shape_width;
+                let rect_height = (rect.bottom - rect.top) * shape_height;
+                let rect_center_x = shape_x + rect.left * shape_width + rect_width / 2.0;
+                let rect_center_y = shape_y + rect.top * shape_height + rect_height / 2.0;
+                let shape_center_x = shape_x + shape_width / 2.0;
+                let shape_center_y = shape_y + shape_height / 2.0;
+                // The text body's reading direction is independent from
+                // a:xfrm (issue #992), but the preset text rectangle is
+                // part of the geometry and its center follows that
+                // transform (issue #676).
+                let rotation = rotation_deg.to_radians();
+                let (sin, cos) = rotation.sin_cos();
+                let dx = rect_center_x - shape_center_x;
+                let dy = rect_center_y - shape_center_y;
+                let rotated_center_x = shape_center_x + dx * cos - dy * sin;
+                let rotated_center_y = shape_center_y + dx * sin + dy * cos;
+                (
+                    rotated_center_x - rect_width / 2.0,
+                    rotated_center_y - rect_height / 2.0,
+                    rect_width,
+                    rect_height,
+                )
             });
             let (overlay_x, overlay_y, overlay_width, overlay_height) =
                 geometry_text_rect.unwrap_or((shape_x, shape_y, shape_width, shape_height));
@@ -1405,76 +1399,258 @@ fn finalize_shape(
         elements
     } else if let Some(picture) = picture_fill {
         vec![picture]
-    } else if let Some(ref geom) = shape.prst_geom {
-        let width: f64 = emu_to_pt(shape.cx);
-        let height: f64 = emu_to_pt(shape.cy);
-        let kind: ShapeKind = custom_geometry_kind(shape).unwrap_or_else(|| {
-            prst_to_shape_kind(
-                geom,
-                width,
-                height,
-                shape.flip_h,
-                shape.flip_v,
-                shape.head_end,
-                shape.tail_end,
-                &shape.adj_values,
-            )
-        });
+    } else {
         // Use explicit line color, falling back to style-based color from
         // <p:style><a:lnRef> - unless <a:ln><a:noFill/> disabled the line.
-        vec![FixedElement {
+        let paint = Shape {
+            kind: ShapeKind::Rectangle,
+            fill: effective_fill,
+            gradient_fill: effective_gradient_fill,
+            pattern_fill: effective_pattern_fill,
+            stroke,
+            rotation_deg: shape.rotation_deg,
+            opacity: effective_opacity,
+            stroke_opacity: effective_ln_alpha,
+            shadow: shape.shadow.take(),
+            top_bevel: shape.top_bevel.take(),
+        };
+        outline_elements(shape, shape_outlines(shape), paint)
+    }
+}
+
+/// The paths of a shape's `<a:custGeom>`, or of a preset that [`prst_to_shape_kind`] does not
+/// draw. Empty for the presets it draws, and for a geometry without a usable path, which
+/// leaves the shape its box (issue #855). The flips of the shape are not in the paths yet.
+fn geometry_paths(shape: &ShapeState) -> Vec<GeometryPath> {
+    if !shape.custom_geometry.is_empty() {
+        return shape.custom_geometry.clone();
+    }
+    match shape.prst_geom.as_deref() {
+        // The box of a "rect" and of a preset without a name in the standard.
+        Some(preset)
+            if preset != "rect"
+                && matches!(preset_shape_kind(shape, preset), ShapeKind::Rectangle) =>
+        {
+            preset_geometry(
+                preset,
+                &shape.adjustments,
+                shape.group_scale.extent(shape.cx, shape.cy),
+            )
+            .map(|geometry| geometry.paths)
+            .unwrap_or_default()
+        }
+        _ => Vec::new(),
+    }
+}
+
+/// The preset of a shape that is drawn as its box because nothing describes the preset.
+fn unknown_preset(shape: &ShapeState) -> Option<&str> {
+    let preset: &str = shape.prst_geom.as_deref()?;
+    let is_unknown: bool = shape.custom_geometry.is_empty()
+        && matches!(preset_shape_kind(shape, preset), ShapeKind::Rectangle)
+        && !is_preset(preset);
+    is_unknown.then_some(preset)
+}
+
+fn preset_shape_kind(shape: &ShapeState, preset: &str) -> ShapeKind {
+    prst_to_shape_kind(
+        preset,
+        emu_to_pt(shape.cx),
+        emu_to_pt(shape.cy),
+        shape.flip_h,
+        shape.flip_v,
+        shape.head_end,
+        shape.tail_end,
+        &shape.adj_values,
+    )
+}
+
+/// Where the text of a shape stands, as its custom geometry or its preset says and mirrored
+/// with it. `None` where that is the whole box, and where a cached diagram states the place.
+fn geometry_text_rect(shape: &ShapeState) -> Option<GeometryTextRect> {
+    if shape.cached_text_transform.is_some() {
+        return None;
+    }
+    let extent: ShapeExtent = shape.group_scale.extent(shape.cx, shape.cy);
+    let mut rect: GeometryTextRect = shape.custom_text_rect.or_else(|| {
+        let preset: &str = shape.prst_geom.as_deref().filter(|name| *name != "rect")?;
+        preset_geometry(preset, &shape.adjustments, extent)?.text_rect
+    })?;
+    if shape.flip_h {
+        (rect.left, rect.right) = (1.0 - rect.right, 1.0 - rect.left);
+    }
+    if shape.flip_v {
+        (rect.top, rect.bottom) = (1.0 - rect.bottom, 1.0 - rect.top);
+    }
+    (rect != GeometryTextRect::WHOLE_BOX).then_some(rect)
+}
+
+/// What the paths cut out of a picture.
+fn clip_outline(paths: &[GeometryPath]) -> Vec<crate::ir::Subpath> {
+    paths
+        .iter()
+        .filter(|path| path.fill != PathFill::None)
+        .flat_map(|path| path.subpaths.iter().cloned())
+        .collect()
+}
+
+/// An outline of a shape, and which of the shape's paints it takes.
+struct PaintedOutline {
+    kind: ShapeKind,
+    fill: PathFill,
+    is_stroked: bool,
+}
+
+/// The outlines of a shape, from the back to the front. Empty for a shape without a geometry.
+///
+/// The subpaths of one path ride in one [`ShapeKind::Path`], filled under the even-odd rule,
+/// so an inner boundary carves a hole (issue #870). Concatenating them into a single ring
+/// instead welded each outline's end to the next one's start (issue #866).
+fn shape_outlines(shape: &ShapeState) -> Vec<PaintedOutline> {
+    let Some(preset) = shape.prst_geom.as_deref() else {
+        return Vec::new();
+    };
+    let paths: Vec<GeometryPath> = geometry_paths(shape);
+    if paths.is_empty() {
+        let mut kind: ShapeKind = preset_shape_kind(shape, preset);
+        mirror_outline(&mut kind, shape.flip_h, shape.flip_v);
+        return vec![PaintedOutline {
+            kind,
+            fill: PathFill::Normal,
+            is_stroked: true,
+        }];
+    }
+    // PowerPoint draws the lines of a shape over all its fills.
+    let (lines, fills): (Vec<GeometryPath>, Vec<GeometryPath>) = paths
+        .into_iter()
+        .partition(|path| path.fill == PathFill::None);
+    fills
+        .into_iter()
+        .chain(lines)
+        .map(|path| {
+            // DrawingML applies `flipH`/`flipV` about the shape box's centre (issue #1418).
+            let mut kind = ShapeKind::Path {
+                subpaths: path.subpaths,
+            };
+            mirror_outline(&mut kind, shape.flip_h, shape.flip_v);
+            if preset.starts_with("curvedConnector") || preset.starts_with("bentConnector") {
+                kind = connector_kind(shape, kind);
+            }
+            PaintedOutline {
+                kind,
+                fill: path.fill,
+                is_stroked: path.is_stroked,
+            }
+        })
+        .collect()
+}
+
+/// A connector as a line with ends, which a path does not have.
+fn connector_kind(shape: &ShapeState, path: ShapeKind) -> ShapeKind {
+    let ShapeKind::Path { subpaths } = path else {
+        return path;
+    };
+    ShapeKind::Polyline {
+        points: subpaths
+            .into_iter()
+            .flat_map(|subpath| subpath.vertices)
+            .map(|(x, y)| (x * emu_to_pt(shape.cx), y * emu_to_pt(shape.cy)))
+            .collect(),
+        head_end: shape.head_end,
+        tail_end: shape.tail_end,
+    }
+}
+
+/// One element per outline that paints something. `paint` is what the whole shape has.
+fn outline_elements(
+    shape: &ShapeState,
+    outlines: Vec<PaintedOutline>,
+    mut paint: Shape,
+) -> Vec<FixedElement> {
+    let is_single: bool = outlines.len() == 1;
+    // TODO(one element, one shadow): the shadow of a shape with several filled paths, such as
+    // a cube, is that of its first one.
+    let mut shadow: Option<Shadow> = paint.shadow.take();
+    let mut top_bevel: Option<TopBevel> = paint.top_bevel.take();
+    let mut elements: Vec<FixedElement> = Vec::new();
+    for outline in outlines {
+        let mut painted: Shape = paint.clone();
+        painted.kind = outline.kind;
+        match outline.fill {
+            PathFill::None => {
+                painted.fill = None;
+                painted.gradient_fill = None;
+                painted.pattern_fill = None;
+            }
+            shade => shade_shape_fill(&mut painted, shade),
+        }
+        if !outline.is_stroked {
+            painted.stroke = None;
+        }
+        let paints_something: bool = painted.fill.is_some()
+            || painted.gradient_fill.is_some()
+            || painted.pattern_fill.is_some()
+            || painted
+                .stroke
+                .as_ref()
+                .is_some_and(|stroke| stroke.style != BorderLineStyle::None);
+        if !(paints_something || is_single) {
+            continue;
+        }
+        painted.shadow = shadow.take();
+        painted.top_bevel = top_bevel.take();
+        elements.push(FixedElement {
             x: emu_to_pt(shape.x),
             y: emu_to_pt(shape.y),
-            width,
-            height,
-            kind: FixedElementKind::Shape(Shape {
-                kind,
-                fill: effective_fill,
-                gradient_fill: effective_gradient_fill,
-                pattern_fill: effective_pattern_fill,
-                stroke,
-                rotation_deg: shape.rotation_deg,
-                opacity: effective_opacity,
-                stroke_opacity: effective_ln_alpha,
-                shadow: shape.shadow.take(),
-                top_bevel: shape.top_bevel.take(),
-            }),
-        }]
-    } else {
-        Vec::new()
-    };
-    if shape.prst_geom.as_deref() == Some("bracePair") && shape.custom_geometry.is_empty() {
-        super::shapes::separate_brace_pair_fill(&mut elements);
+            width: emu_to_pt(shape.cx),
+            height: emu_to_pt(shape.cy),
+            kind: FixedElementKind::Shape(painted),
+        });
     }
     elements
 }
 
-/// The path a shape's `<a:custGeom>` flattened to, or `None` when the geometry
-/// yielded nothing usable and the rectangle fallback stands (issue #855).
-///
-/// Every subpath rides in one [`ShapeKind::Path`], filled under the even-odd
-/// rule: a geometry is one path however many subpaths it holds, so an inner
-/// boundary carves a hole (issue #870). Concatenating them into a single ring
-/// instead welded each outline's end to the next one's start (issue #866).
-fn custom_geometry_kind(shape: &ShapeState) -> Option<ShapeKind> {
-    (!shape.custom_geometry.is_empty()).then(|| {
-        let mut subpaths = shape.custom_geometry.clone();
-        // DrawingML applies `flipH`/`flipV` about the shape box's centre. A
-        // custom path is already normalized to that box, so mirroring each
-        // normalized axis completes the shape transform (issue #1418).
-        for vertex in subpaths
-            .iter_mut()
-            .flat_map(|subpath| &mut subpath.vertices)
-        {
-            if shape.flip_h {
-                vertex.0 = 1.0 - vertex.0;
-            }
-            if shape.flip_v {
-                vertex.1 = 1.0 - vertex.1;
-            }
-        }
-        ShapeKind::Path { subpaths }
-    })
+/// Make the fill of a shape lighter or darker, as the sides of a cube are: PowerPoint 16.118
+/// for Mac lays white or black over it with an alpha of 102 or 50 in 255 (measured on two
+/// colours in each of the four shades).
+fn shade_shape_fill(shape: &mut Shape, shade: PathFill) {
+    const STRONG: f64 = 102.0 / 255.0;
+    const WEAK: f64 = 50.0 / 255.0;
+    let share: f64 = match shade {
+        PathFill::Normal | PathFill::None => return,
+        PathFill::Lighten => STRONG,
+        PathFill::LightenLess => WEAK,
+        PathFill::Darken => -STRONG,
+        PathFill::DarkenLess => -WEAK,
+    };
+    let shaded = |color: Color| -> Color {
+        let channel = |value: u8| -> u8 {
+            let value: f64 = f64::from(value);
+            let target: f64 = if share > 0.0 { 255.0 } else { 0.0 };
+            (value + (target - value) * share.abs()).round() as u8
+        };
+        Color::new(channel(color.r), channel(color.g), channel(color.b))
+    };
+    shape.fill = shape.fill.map(shaded);
+    for stop in shape
+        .gradient_fill
+        .iter_mut()
+        .flat_map(|gradient| &mut gradient.stops)
+    {
+        stop.color = shaded(stop.color);
+    }
+    if let Some(pattern) = &mut shape.pattern_fill {
+        pattern.foreground = shaded(pattern.foreground);
+        pattern.background = shaded(pattern.background);
+    }
+}
+
+/// The `name` and `fmla` of an `<a:gd>`.
+fn named_formula(element: &quick_xml::events::BytesStart) -> Option<(String, String)> {
+    Some((
+        get_attr_str(element, b"name")?,
+        get_attr_str(element, b"fmla")?,
+    ))
 }
 
 /// Finalize a picture element when `</p:pic>` is reached.
@@ -1497,11 +1673,14 @@ fn finalize_picture(
         join: pic.ln_join.unwrap_or_default(),
         cap: pic.ln_cap.unwrap_or_default(),
     });
-    let stroke_outline: Option<crate::ir::ImageStrokeOutline> = stroke.as_ref().map(|_| {
+    let outline: Vec<crate::ir::Subpath> = picture_outline(pic);
+    // The shadow of a picture follows the same outline as its line.
+    let has_outline_paint: bool = stroke.is_some() || pic.shadow.is_some();
+    let stroke_outline: Option<crate::ir::ImageStrokeOutline> = has_outline_paint.then(|| {
         use crate::ir::{ImageOutlineGeometry, ImageStrokeOutline};
-        let geometry: ImageOutlineGeometry = if !pic.custom_geometry.is_empty() {
+        let geometry: ImageOutlineGeometry = if !outline.is_empty() {
             ImageOutlineGeometry::Path {
-                subpaths: pic.custom_geometry.clone(),
+                subpaths: outline.clone(),
             }
         } else {
             match picture_clip_shape(pic.prst_geom.as_deref(), pic.prst_adj) {
@@ -1547,7 +1726,7 @@ fn finalize_picture(
             // else, so the crops it cannot draw are clipped out here instead:
             // baked into the alpha mask for a raster, wrapped in a
             // `<clipPath>` for an SVG (issue #897).
-            let (data, format) = if !pic.custom_geometry.is_empty() {
+            let (data, format) = if !outline.is_empty() {
                 // A custom geometry has no corner-radius equivalent at all
                 // (issue #872). An SVG has no raster to mask, so it takes the
                 // same path as a `<clipPath>` instead (issue #897).
@@ -1556,10 +1735,10 @@ fn finalize_picture(
                 // so the clip written here has to live in the cropped frame's
                 // coordinates or it lands on the pre-crop artwork (#1018).
                 let clipped: Option<(Vec<u8>, ImageFormat)> = if format == ImageFormat::Svg {
-                    clip_svg_to_path(&data, &pic.custom_geometry, pic.crop, pic.fill_rect)
+                    clip_svg_to_path(&data, &outline, pic.crop, pic.fill_rect)
                         .map(|svg| (svg, ImageFormat::Svg))
                 } else {
-                    apply_path_mask(&data, &pic.custom_geometry, pic.crop, pic.fill_rect)
+                    apply_path_mask(&data, &outline, pic.crop, pic.fill_rect)
                 };
                 match clipped {
                     Some(masked) => {
@@ -1609,8 +1788,25 @@ fn finalize_picture(
     (element, picture_warnings)
 }
 
+/// The outline a picture is cut to, where a rounded or elliptical frame does not describe it:
+/// that of its custom geometry or of its preset. Empty for a rectangle.
+fn picture_outline(pic: &PictureState) -> Vec<crate::ir::Subpath> {
+    if !pic.custom_geometry.is_empty() {
+        return pic.custom_geometry.clone();
+    }
+    pic.prst_geom
+        .as_deref()
+        .filter(|preset| *preset != "rect" && picture_clip_shape(Some(preset), None).is_none())
+        .and_then(|preset| {
+            let extent: ShapeExtent = pic.group_scale.extent(pic.cx, pic.cy);
+            preset_geometry(preset, &pic.adjustments, extent)
+        })
+        .map(|geometry| clip_outline(&geometry.paths))
+        .unwrap_or_default()
+}
+
 /// Map a picture's preset geometry to a renderable clip shape
-/// (PowerPoint "crop to shape"); unsupported geometries clip nothing.
+/// (PowerPoint "crop to shape"), or `None` for the presets [`picture_outline`] cuts out.
 fn picture_clip_shape(
     prst: Option<&str>,
     adjust: Option<f64>,
@@ -2055,10 +2251,35 @@ pub(super) struct SlideParseContext<'a> {
     /// falls back to when its own chain declares none (issue #675).
     pub(super) default_text_size_pt: Option<f64>,
     /// Resolved slide fill for shapes that set `useBgFill="1"`.
-    background: &'a ResolvedBackground,
+    pub(super) background: &'a ResolvedBackground,
     /// Click actions of the part being parsed, as shown on the page it prints
     /// on. `None` where no link can be resolved (embedded drawings).
     pub(super) links: Option<&'a super::links::PartLinks<'a>>,
+    /// What the groups around the shapes make of their sizes.
+    pub(super) group_scale: GroupScale,
+}
+
+/// How much larger the groups around a shape draw it than its own `a:ext` says.
+///
+/// PowerPoint 16.118 for Mac works out the guides of a geometry for the size that is drawn:
+/// the head of an arrow is as long as the drawn arrow is high (issue #3067).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct GroupScale {
+    pub(super) x: f64,
+    pub(super) y: f64,
+}
+
+impl Default for GroupScale {
+    fn default() -> Self {
+        Self { x: 1.0, y: 1.0 }
+    }
+}
+
+impl GroupScale {
+    /// The drawn size of a shape, for the guides of its geometry.
+    fn extent(self, cx: i64, cy: i64) -> ShapeExtent {
+        ShapeExtent::new(cx as f64 * self.x, cy as f64 * self.y)
+    }
 }
 
 /// Bundles the 20+ mutable state variables of the slide XML event loop
@@ -2301,6 +2522,7 @@ impl<'a> SlideXmlParser<'a> {
                 self.in_shape = true;
                 self.shape.reset();
                 self.shape.depth = 1;
+                self.shape.group_scale = self.ctx.group_scale;
                 self.shape.use_bg_fill = e.local_name().as_ref() == b"sp"
                     && get_attr_str(e, b"useBgFill")
                         .is_some_and(|value| value == "1" || value == "true");
@@ -2343,10 +2565,7 @@ impl<'a> SlideXmlParser<'a> {
                 // guide formula measures against is already known.
                 self.pic.custom_geometry = super::custom_geometry::parse_custom_geometry(
                     reader,
-                    super::geometry_guides::ShapeExtent::new(
-                        self.pic.cx as f64,
-                        self.pic.cy as f64,
-                    ),
+                    self.ctx.group_scale.extent(self.pic.cx, self.pic.cy),
                 );
             }
             b"effectLst" if self.in_pic && self.pic.in_sp_pr => {
@@ -2360,6 +2579,7 @@ impl<'a> SlideXmlParser<'a> {
                 {
                     self.pic.prst_adj = Some(value / 100_000.0);
                 }
+                self.pic.adjustments.extend(named_formula(e));
             }
             b"prstGeom" if self.shape.in_sp_pr => {
                 if let Some(prst) = get_attr_str(e, b"prst") {
@@ -2371,14 +2591,11 @@ impl<'a> SlideXmlParser<'a> {
             // a rectangle, so its fill renders as it did before
             // (issues #855, #866, #870).
             b"custGeom" if self.shape.in_sp_pr && self.shape.prst_geom.is_none() => {
-                let geometry = super::custom_geometry::parse_custom_geometry_with_text_rect(
+                let geometry = super::custom_geometry::parse_painted_custom_geometry(
                     reader,
-                    super::geometry_guides::ShapeExtent::new(
-                        self.shape.cx as f64,
-                        self.shape.cy as f64,
-                    ),
+                    self.ctx.group_scale.extent(self.shape.cx, self.shape.cy),
                 );
-                self.shape.custom_geometry = geometry.subpaths;
+                self.shape.custom_geometry = geometry.paths;
                 self.shape.custom_text_rect = geometry.text_rect;
                 self.shape.prst_geom = Some("rect".to_string());
             }
@@ -2392,6 +2609,8 @@ impl<'a> SlideXmlParser<'a> {
                 self.solid_fill_ctx = SolidFillCtx::ShapeFill;
             }
             b"gradFill" if self.shape.in_sp_pr && !self.shape.in_ln && !self.in_rpr => {
+                self.shape.gradient_ignores_flips = get_attr_str(e, b"rotWithShape")
+                    .is_some_and(|value| value == "0" || value == "false");
                 self.shape.gradient_fill =
                     parse_shape_gradient_fill(reader, self.ctx.theme, self.ctx.color_map);
                 if let Some(ref gradient_fill) = self.shape.gradient_fill
@@ -2742,6 +2961,7 @@ impl<'a> SlideXmlParser<'a> {
         match local.as_ref() {
             b"blipFill" if self.shape.in_sp_pr && !self.shape.in_ln => {
                 self.shape.in_blip_fill = true;
+                self.shape.has_picture_fill = true;
             }
             b"srcRect" if self.shape.in_blip_fill => {
                 self.shape.blip_crop = parse_src_rect(e);
@@ -2760,7 +2980,7 @@ impl<'a> SlideXmlParser<'a> {
             b"grayscl" if self.shape.in_blip_fill => {
                 self.shape.blip_grayscale = true;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.solid_fill_ctx != SolidFillCtx::None => {
+            name if is_color_element(name) && self.solid_fill_ctx != SolidFillCtx::None => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 apply_solid_fill_color(
                     self.solid_fill_ctx,
@@ -2776,17 +2996,17 @@ impl<'a> SlideXmlParser<'a> {
             // Style-matrix ref colors (`<a:lnRef>`/`<a:fillRef>`/`<a:fontRef>`)
             // can carry shade/tint transforms, which arrive as Start events;
             // the Empty-event arms below would miss them.
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_ln_ref => {
+            name if is_color_element(name) && self.in_style_ln_ref => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_ln_color = parsed.color;
                 self.shape.style_ln_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_fill_ref => {
+            name if is_color_element(name) && self.in_style_fill_ref => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_fill_color = parsed.color;
                 self.shape.style_fill_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_font_ref => {
+            name if is_color_element(name) && self.in_style_font_ref => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_font_color = parsed.color;
             }
@@ -2837,6 +3057,7 @@ impl<'a> SlideXmlParser<'a> {
             b"pic" if !self.in_shape && !self.in_pic => {
                 self.in_pic = true;
                 self.pic.reset();
+                self.pic.group_scale = self.ctx.group_scale;
                 if self.in_graphic_frame {
                     self.pic.fill_graphic_frame(&self.gf);
                     self.gf.lacks_ole_preview = false;
@@ -3044,6 +3265,7 @@ impl<'a> SlideXmlParser<'a> {
                 {
                     self.pic.prst_adj = Some(value / 100_000.0);
                 }
+                self.pic.adjustments.extend(named_formula(e));
             }
             // `<a:effectLst/>` carries no effect, but stating it is how a
             // shape switches its theme effect off, so it still counts as the
@@ -3090,6 +3312,7 @@ impl<'a> SlideXmlParser<'a> {
                 {
                     self.shape.adj_values.push(val);
                 }
+                self.shape.adjustments.extend(named_formula(e));
             }
             // `<a:noFill/>` inside `<p:spPr>` (not inside `<a:ln>`) explicitly disables fill.
             b"noFill" if self.shape.in_sp_pr && !self.shape.in_ln => {
@@ -3134,25 +3357,25 @@ impl<'a> SlideXmlParser<'a> {
                     _ => None,
                 };
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_font_ref => {
+            name if is_color_element(name) && self.in_style_font_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_font_color = parsed.color;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_fill_ref => {
+            name if is_color_element(name) && self.in_style_fill_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_fill_color = parsed.color;
                 self.shape.style_fill_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_ln_ref => {
+            name if is_color_element(name) && self.in_style_ln_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_ln_color = parsed.color;
                 self.shape.style_ln_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_effect_ref => {
+            name if is_color_element(name) && self.in_style_effect_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_effect_color = parsed.color;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.solid_fill_ctx != SolidFillCtx::None => {
+            name if is_color_element(name) && self.solid_fill_ctx != SolidFillCtx::None => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 apply_solid_fill_color(
                     self.solid_fill_ctx,
@@ -3455,7 +3678,7 @@ impl<'a> SlideXmlParser<'a> {
                             self.shape.ph_idx.as_deref(),
                         )
                     {
-                        self.shape.custom_geometry = inherited.subpaths.to_vec();
+                        self.shape.custom_geometry = inherited.paths.to_vec();
                         // Mirror the slide-side custGeom convention: a preset
                         // name when the layer stated one, otherwise the
                         // rectangle fallback that guards a degenerate path.
@@ -3553,6 +3776,7 @@ impl<'a> SlideXmlParser<'a> {
                 }
                 self.paragraphs.push(PptxParagraphEntry {
                     paragraph,
+                    level: self.para_level,
                     list_marker: resolved_list_marker,
                     paragraph_mark_font_size_pt: self.para_end_run_style.font_size,
                 });
@@ -3682,7 +3906,7 @@ impl<'a> SlideXmlParser<'a> {
                         self.pic.ph_idx.as_deref(),
                     )
                 {
-                    self.pic.custom_geometry = inherited.subpaths.to_vec();
+                    self.pic.custom_geometry = clip_outline(inherited.paths);
                     self.pic.prst_geom = Some(inherited.preset.unwrap_or("rect").to_string());
                 }
                 let (element, picture_warnings) =

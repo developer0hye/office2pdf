@@ -500,14 +500,12 @@ fn test_polyline_segments_use_place_overlay() {
         }],
     )]);
     let output = generate_typst(&doc).unwrap();
-    // Each polyline segment must use #place overlay for correct positioning.
-    let segment_count = output.source.matches("#place(top + left)[#line(").count();
-    assert!(
-        segment_count >= 3,
-        "Expected 3 polyline segments with #place overlay, found {}: {}",
-        segment_count,
-        output.source,
+    // The segments are one curve, whose corners are joined, in a #place overlay.
+    assert_eq!(
+        output.source.matches("#place(top + left)[#curve(").count(),
+        1
     );
+    assert_eq!(output.source.matches("curve.line(").count(), 3);
     // Arrowhead must also use #place overlay.
     assert!(
         output.source.contains("#place(top + left)[#polygon("),
@@ -557,22 +555,26 @@ fn test_rotated_polyline_pre_rotates_points_without_typst_rotate_wrapper() {
         "Rotated polylines should emit transformed points directly: {}",
         output.source,
     );
-    assert!(
-        output.source.contains("start: (-20.000000000000014pt, 20.000000000000014pt), end: (-19.999999999999993pt, 120.00000000000001pt)")
-            || output
-                .source
-                .contains("start: (-20pt, 20pt), end: (-20pt, 120pt)"),
-        "Expected rotated first segment coordinates, got: {}",
-        output.source,
-    );
-    assert!(
-        output.source.contains("start: (-19.999999999999993pt, 120.00000000000001pt), end: (140pt, 119.99999999999999pt)")
-            || output
-                .source
-                .contains("start: (-20pt, 120pt), end: (140pt, 120pt)"),
-        "Expected rotated second segment coordinates, got: {}",
-        output.source,
-    );
+    let points: Vec<f64> = output
+        .source
+        .split_once("#curve(")
+        .expect("the line is one curve")
+        .1
+        .split(['(', ',', ')'])
+        .filter_map(|part| part.trim().strip_suffix("pt")?.parse().ok())
+        .collect();
+    for (point, expected) in points.chunks(2).zip([
+        (-20.0, 20.0),
+        (-20.0, 120.0),
+        (140.0, 120.0),
+        (140.0, 140.0),
+    ]) {
+        assert!(
+            (point[0] - expected.0).abs() < 1e-9 && (point[1] - expected.1).abs() < 1e-9,
+            "{points:?}"
+        );
+    }
+    assert!(points.len() >= 8, "{points:?}");
 }
 
 #[test]

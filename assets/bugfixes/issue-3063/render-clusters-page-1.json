@@ -1,0 +1,231 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 144.0,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 300.0,
+        "x": 39.84,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same edge in the same colour; it is one device pixel wider or narrower, as PowerPoint puts edges on another fraction of a pixel."
+      },
+      "id": "p1-15f489c820b1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 379.2,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-b909bec9f9c1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 439.68,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-d12aa4a2417c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 60.0,
+        "width": 0.48,
+        "x": 39.84,
+        "y": 300.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same edge in the same colour; it is one device pixel wider or narrower, as PowerPoint puts edges on another fraction of a pixel."
+      },
+      "id": "p1-0821e566c538",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 466.08,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-560c3dc81788",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 483.84,
+        "y": 414.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-ea602e7f8177",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 101.76,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-6b76b0032c9a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 412.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-f2adbb01fd7f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 514.08,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-99b3ae5c60ec",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 154.08,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-fb782c1ba49b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 557.28,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-95eaca94137e",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 75.84,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-3316655f6925",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 406.08,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same letters in the same colour; only the grey edge pixels differ, from a baseline at most 0.1pt away and from the glyph rasterisation."
+      },
+      "id": "p1-df1e1edf8fee",
+      "region": "bottom"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 13,
+    "duplicate": 0,
+    "total": 13,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

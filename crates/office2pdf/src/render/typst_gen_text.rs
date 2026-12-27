@@ -36,6 +36,9 @@ pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
 /// `w:defaultTabStop`.
 pub(super) const EAST_ASIAN_DEFAULT_TAB_WIDTH_PT: f64 = 40.0;
+/// The interval of a slide whose `a:pPr` and list styles state no `defTabSz`: 914,400 EMU
+/// in PowerPoint (issue #2954).
+pub(super) const SLIDE_DEFAULT_TAB_WIDTH_PT: f64 = 72.0;
 const PPTX_SOFT_LINE_BREAK_CHAR: char = '\u{000B}';
 /// In-text marker the PPTX parser places between a Hangul syllable and
 /// following terminal punctuation (issue #438); never emitted literally.
@@ -168,7 +171,7 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
   let pair-delta = measure(left + " " + right).width - measure(left).width - natural - measure(right).width
   [#" "; #h(target - natural + pair-delta, weak: true)]
 }}
-#let o2p-pptx-snap-baseline(raw-seat, layout-seat, body, nonfinal-seat: none, round-position: true, round-lines: false, size-seats: none, origin: 0pt, marker: false) = context {{
+#let o2p-pptx-snap-baseline(raw-seat, layout-seat, body, nonfinal-seat: none, round-position: true, round-lines: false, size-seats: none, origin: 0pt) = context {{
   let top = here().position().y
   let target = if round-position {{ origin + calc.round((top - origin + raw-seat) / 1pt) * 1pt }} else {{ top + layout-seat }}
   let paint = move(dy: target - (top + layout-seat), body)
@@ -176,8 +179,7 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
     let nonfinal = if nonfinal-seat == none {{ raw-seat }} else {{ nonfinal-seat }}
     let delta = (origin + calc.round((top - origin + nonfinal) / 1pt) * 1pt - target) / 1pt
     let grid = if round-lines {{ ((top - origin + raw-seat) / 1pt, (target - origin) / 1pt, (top - origin + nonfinal) / 1pt) }} else {{ none }}
-    let kind = if marker {{ "office2pdf-pptx-list-marker" }} else {{ "office2pdf-pptx-paragraph-mark" }}
-    metadata((kind, delta, grid, size-seats)) + paint + metadata("office2pdf-pptx-paragraph-end")
+    metadata(("office2pdf-pptx-paragraph-mark", delta, grid, size-seats)) + paint + metadata("office2pdf-pptx-paragraph-end")
   }}
 }}"#
     );
@@ -1593,41 +1595,29 @@ pub(super) fn powerpoint_line_height_settings(
     ))
 }
 
-/// PowerPoint table rows grow by the expanded paragraph ascent plus the
-/// plain line's below-baseline gap, with a 1.2em floor. Its horizontal rules
-/// sit on row boundaries and do not consume that line box. Native probes of
-/// Calibri and Arial table cells across 105–125% spacing establish this row
-/// model; slide text boxes retain their separate 1.2em-scaled line.
-pub(super) fn powerpoint_table_line_height_settings(
-    runs: &[Run],
-    style: &ParagraphStyle,
-) -> Option<String> {
-    let line_box: Option<(f64, f64)> = match style.line_spacing {
-        Some(LineSpacing::Proportional(factor)) if powerpoint_whole_percent(factor) > 1.0 => {
-            let families: Vec<&str> = powerpoint_line_families(runs, style);
-            let (_, plain_bottom_em) =
-                crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
-            let font_size_pt: f64 = paragraph_font_size_pt(runs);
-            let percent: f64 = powerpoint_whole_percent(factor);
-            let advance_em: f64 = (POWERPOINT_EXPANDED_PERCENTAGE_ASCENT_EM * percent
-                + plain_bottom_em)
-                .max(crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR);
-            let advance_pt: f64 = advance_em * font_size_pt;
-            let ascent_pt: f64 =
-                (POWERPOINT_EXPANDED_PERCENTAGE_ASCENT_EM * percent * font_size_pt)
-                    .round()
-                    .clamp(0.0, advance_pt);
-            Some((
-                ascent_pt / font_size_pt,
-                (advance_pt - ascent_pt) / font_size_pt,
-            ))
-        }
-        _ => powerpoint_paragraph_line_box_em(runs, style),
+/// The points that a slide's table cell leaves out of the box of its last line, where
+/// `style` spaces that line out.
+///
+/// PowerPoint keeps below it only what a plain line has below its baseline, and at least
+/// 1.2em for the line. The lines above it, of the same or another paragraph, have their
+/// full boxes. Measured in PowerPoint for Mac 16.118 at 120, 130, 150 and 200% (issue
+/// #2987), and in single lines of Calibri and Arial at 105-125% (issue #1914).
+pub(super) fn powerpoint_cell_end_surplus_pt(runs: &[Run], style: &ParagraphStyle) -> f64 {
+    let Some((_, percent)) = powerpoint_paragraph_line_model(runs, style) else {
+        return 0.0;
     };
-    let (ascent_em, descent_em) = line_box?;
-    Some(powerpoint_line_height_settings_for_box(
-        runs, ascent_em, descent_em,
-    ))
+    let percent: f64 = powerpoint_whole_percent(percent);
+    let families: Vec<&str> = powerpoint_line_families(runs, style);
+    let Some((_, plain_bottom_em)) =
+        crate::render::pdf::powerpoint_line_box_em_for_families(&families)
+            .filter(|_| percent > 1.0)
+    else {
+        return 0.0;
+    };
+    let plain_advance_em: f64 = crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR;
+    let kept_em: f64 = (POWERPOINT_EXPANDED_PERCENTAGE_ASCENT_EM * percent + plain_bottom_em)
+        .max(plain_advance_em);
+    (plain_advance_em * percent - kept_em).max(0.0) * paragraph_font_size_pt(runs)
 }
 
 fn powerpoint_line_height_settings_for_box(
@@ -1680,11 +1670,9 @@ pub(super) fn write_powerpoint_relative_baseline_scope_open(out: &mut String) {
 }
 
 /// Top-anchored slide text rounds paragraph positions within the story;
-/// centered/bottom text keeps its existing layout seats. Floating Word
-/// text boxes share the generator but must not inherit the slide paint pass.
+/// centered/bottom text keeps its existing layout seats.
 #[derive(Clone, Copy)]
 pub(super) enum PowerPointBaselineMode {
-    Disabled,
     Top,
     Relative,
 }
@@ -1696,7 +1684,6 @@ impl PowerPointBaselineMode {
         style: &ParagraphStyle,
     ) -> Option<PowerPointBaselineSnap> {
         match self {
-            Self::Disabled => None,
             Self::Top => powerpoint_baseline_snap(runs, style),
             Self::Relative => {
                 let mut snap = powerpoint_baseline_snap(runs, style)?;
@@ -1733,18 +1720,6 @@ pub(super) struct PowerPointBaselineSnap {
 
 impl PowerPointBaselineSnap {
     pub(super) fn write_open(self, out: &mut String) {
-        self.write_scope_open(out, false);
-    }
-
-    pub(super) fn write_marker_open(self, out: &mut String) {
-        self.write_scope_open(out, true);
-    }
-
-    pub(super) fn adjusts_physical_lines(self) -> bool {
-        self.round_lines || self.nonfinal_seat_pt.is_some()
-    }
-
-    fn write_scope_open(self, out: &mut String, marker: bool) {
         let _ = write!(
             out,
             "#o2p-pptx-snap-baseline({}pt, {}pt",
@@ -1774,9 +1749,6 @@ impl PowerPointBaselineSnap {
                 format_f64(self.raw_seat_pt),
                 format_f64(nonfinal),
             );
-        }
-        if marker {
-            out.push_str(", marker: true");
         }
         out.push_str(")[");
     }
@@ -2357,7 +2329,7 @@ fn word_natural_line_em(runs: &[Run], word_pitch_em: f64) -> f64 {
 
 /// The font size Word resolves a paragraph's line box against: the largest
 /// size among its runs, falling back to the Word default when unset.
-fn paragraph_font_size_pt(runs: &[Run]) -> f64 {
+pub(super) fn paragraph_font_size_pt(runs: &[Run]) -> f64 {
     largest_font_size_pt(runs.iter().filter_map(|run| run.style.font_size))
 }
 
@@ -3961,7 +3933,8 @@ fn write_paragraph_double_border_overlays(
 }
 
 /// Write the settings of a paragraph's lines. `fills_lines` states that its justified
-/// lines take the words that fit, as [`SqueezedLines`] asks for.
+/// lines take the words that fit, as [`SqueezedLines`] asks for and as PowerPoint breaks them
+/// (issue #3012).
 pub(super) fn write_par_settings(
     out: &mut String,
     style: &ParagraphStyle,
@@ -4008,6 +3981,13 @@ pub(super) fn write_justification_settings(out: &mut String, runs: &[Run], first
         out.push_str("  #set par(linebreaks: \"simple\")\n");
     }
     write_east_asian_justification_limits(out, runs);
+}
+
+/// PowerPoint stretches the lines of a justified paragraph that end in a line break, too.
+pub(super) fn write_slide_line_break_settings(out: &mut String, style: &ParagraphStyle) {
+    if matches!(style.alignment, Some(Alignment::Justify)) {
+        out.push_str("  #set linebreak(justify: true)\n");
+    }
 }
 
 /// State the ceiling Word puts on every expandable gap of a justified line
@@ -4225,9 +4205,10 @@ fn generate_powerpoint_runs_on_paragraph_grid(
     // so each line re-anchors by the paragraph's own: a centred table cell
     // stayed centred in the reference while the first stack build flushed it
     // to the left edge.
-    let anchor: &str = match style.alignment {
+    let anchor: &str = match slide_paragraph_alignment(style) {
         Some(Alignment::Center) => "top + center",
         Some(Alignment::Right) => "top + right",
+        Some(Alignment::Justify) if runs_right_to_left(style) => "top + right",
         _ => "top + left",
     };
     let first_line_shift_pt: f64 = first_line_shift_at_anchor_pt(style);
@@ -4253,14 +4234,16 @@ fn generate_powerpoint_runs_on_paragraph_grid(
 }
 
 /// How far the anchor of the first line stands from that of the other lines. The indent
-/// moves the left edge of the line, so its middle moves by half as much and its right edge
-/// not at all.
+/// moves the edge where the line starts, so its middle moves by half as much and its other
+/// edge not at all.
 fn first_line_shift_at_anchor_pt(style: &ParagraphStyle) -> f64 {
     let indent_pt: f64 = powerpoint_first_line_indent_pt(style);
-    match style.alignment {
-        Some(Alignment::Center) => indent_pt / 2.0,
-        Some(Alignment::Right) => 0.0,
-        _ => indent_pt,
+    match (slide_paragraph_alignment(style), runs_right_to_left(style)) {
+        (Some(Alignment::Center), false) => indent_pt / 2.0,
+        (Some(Alignment::Center), true) => -indent_pt / 2.0,
+        (Some(Alignment::Right), false) | (Some(Alignment::Left), true) => 0.0,
+        (_, false) => indent_pt,
+        (_, true) => -indent_pt,
     }
 }
 
@@ -4288,8 +4271,14 @@ fn powerpoint_hard_break_stack_settings(
     style: &ParagraphStyle,
     available_measure_pt: Option<f64>,
 ) -> Option<(f64, PowerPointHardBreakLineMetrics)> {
+    // The lines of a stack stand by themselves and are not stretched.
+    if matches!(style.alignment, Some(Alignment::Justify)) {
+        return None;
+    }
     let measure_pt: f64 = available_measure_pt.map(|measure| {
-        measure - style.indent_left.unwrap_or(0.0) - style.indent_right.unwrap_or(0.0)
+        let inset: Insets =
+            fixed_text_inset_from_start(style, style.indent_left.unwrap_or(0.0).max(0.0));
+        measure - inset.left - inset.right
     })?;
     let shortest_line_pt: f64 = measure_pt - powerpoint_first_line_indent_pt(style).max(0.0);
     if shortest_line_pt <= 0.0 {

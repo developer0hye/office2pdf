@@ -660,6 +660,30 @@ fn an_arc_may_be_elliptical() {
     assert!(close_to(last, (0.2, 0.4)), "got {last:?}");
 }
 
+/// A bracket whose corners are adjusted to nothing has arcs of no height. They still carry the
+/// pen across, so the bracket has its two short sides (issue #3067).
+#[test]
+fn an_arc_without_a_height_goes_across() {
+    let subpaths = parse_subpaths(
+        r#"<a:custGeom><a:pathLst><a:path w="100" h="100">
+            <a:moveTo><a:pt x="0" y="0"/></a:moveTo>
+            <a:arcTo wR="100" hR="0" stAng="16200000" swAng="5400000"/>
+            <a:lnTo><a:pt x="100" y="100"/></a:lnTo>
+            <a:arcTo wR="100" hR="0" stAng="0" swAng="5400000"/>
+        </a:path></a:pathLst></a:custGeom>"#,
+    );
+
+    let vertices: &Vec<(f64, f64)> = &subpaths[0].vertices;
+    for corner in [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0)] {
+        assert!(
+            vertices.iter().any(|vertex| close_to(*vertex, corner)),
+            "{corner:?} is missing in {vertices:?}"
+        );
+    }
+    let last: (f64, f64) = *vertices.last().expect("the arc ends somewhere");
+    assert!(close_to(last, (0.0, 1.0)), "got {last:?}");
+}
+
 /// A full turn is sampled as densely as four Bezier quarters, so a circle
 /// drawn as one arc and one drawn as four curves print the same.
 #[test]

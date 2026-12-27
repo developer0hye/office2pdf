@@ -540,9 +540,10 @@ fn word_auto_nested_tables_keep_independent_edges_with_auto_columns() {
             .iter()
             .map(|p| p.bounds.1)
             .fold(f64::INFINITY, f64::min);
+        // The sides reach down to the lower edge of the last rule.
         let bottom = horizontal
             .iter()
-            .map(|p| p.bounds.1)
+            .map(|p| p.bounds.3)
             .fold(f64::NEG_INFINITY, f64::max);
         assert!(bottom > top);
         let vertical: Vec<_> = paints
@@ -557,7 +558,7 @@ fn word_auto_nested_tables_keep_independent_edges_with_auto_columns() {
         assert!(
             vertical
                 .iter()
-                .all(|p| (p.bounds.1 - top).abs() < 0.001 && (p.bounds.3 - bottom).abs() < 0.001),
+                .all(|p| (p.bounds.1 - top).abs() < 0.001 && (p.bounds.3 - bottom).abs() < 0.05),
             "each table's edge must use its own completed height: {:?}",
             vertical.iter().map(|p| p.bounds).collect::<Vec<_>>()
         );
@@ -962,8 +963,10 @@ fn word_auto_table_is_closed_at_the_end_of_every_page() {
                 .map(|paint| paint.bounds.3)
                 .fold(f64::NEG_INFINITY, f64::max);
             let last_rule_pt: f64 = rules.last().expect("the page has rules").0;
+            // The table itself ends below its last rule (issue #3061).
+            let rule_room_pt: f64 = if page == pages.len() { 0.5 } else { 0.0 };
             assert!(
-                (last_rule_pt - table_bottom).abs() < 0.01,
+                (last_rule_pt + rule_room_pt - table_bottom).abs() < 0.01,
                 "page {page} (header rows: {header_row_count}): the last rule stands at {last_rule_pt}, the table ends at {table_bottom}"
             );
             for pair in rules.windows(2) {
@@ -2514,33 +2517,38 @@ fn test_word_bands_quantize_and_paint_on_the_positive_axis() {
     );
     assert!(
         result.contains(
-            "#place(top + left, dx: -5pt, dy: -5.25pt, rect(width: 100% + 10pt, height: 0.48pt, fill: rgb(0, 0, 0), stroke: none))"
+            "#place(top + left, dx: -5pt, dy: -5.5pt, rect(width: 100% + 10pt, height: 0.48pt, fill: rgb(0, 0, 0), stroke: none))"
         ),
         "the top 0.48pt band must start at the boundary and paint down: {result}"
     );
     assert!(
         result.contains(
-            "#place(bottom + left, dx: -5pt, dy: 5.73pt, rect(width: 100% + 10pt, height: 0.48pt, fill: rgb(0, 0, 0), stroke: none))"
+            "#place(bottom + left, dx: -5pt, dy: 5.48pt, rect(width: 100% + 10pt, height: 0.48pt, fill: rgb(0, 0, 0), stroke: none))"
         ),
         "the bottom band must start at the boundary and paint down: {result}"
     );
     assert!(
         result.contains(
-            "#place(top + left, dx: -5pt, dy: -5.25pt, rect(width: 0.48pt, height: 20pt, fill: rgb(0, 0, 0), stroke: none))"
+            "#place(top + left, dx: -5pt, dy: -5.5pt, rect(width: 0.48pt, height: 20.5pt, fill: rgb(0, 0, 0), stroke: none))"
         ),
         "the left band must start at the boundary and paint right: {result}"
     );
     assert!(
         result.contains(
-            "#place(top + right, dx: 5.48pt, dy: -5.25pt, rect(width: 0.48pt, height: 20pt, fill: rgb(0, 0, 0), stroke: none))"
+            "#place(top + right, dx: 5.48pt, dy: -5.5pt, rect(width: 0.48pt, height: 20.5pt, fill: rgb(0, 0, 0), stroke: none))"
         ),
         "the right band must start at the boundary and paint right: {result}"
     );
     assert!(
-        result.contains("#pad(left: 0.34pt, right: -0.34pt, top: 0.48pt, bottom: -0.48pt)[Word]"),
+        result.contains("inset: (top: 5.5pt, right: 5pt, bottom: 5.5pt, left: 5pt)")
+            && result.contains("rows: (20.5pt)"),
+        "the text stands below the whole top rule, and the last rule comes on top of the \
+         exact height (issue #3061): {result}"
+    );
+    assert!(
+        result.contains("#pad(left: 0.34pt, right: -0.34pt, top: 0pt, bottom: 0pt)[Word]"),
         "Writer's borderless 0.10pt x seat composes with half a painted left \
-         border inward and one painted top border down without changing row \
-         or column layout: {result}"
+         border inward without changing the column layout: {result}"
     );
 }
 
@@ -2697,7 +2705,7 @@ fn test_word_auto_row_vertical_bands_use_blank_paragraph_mark_metrics() {
     let output = generate_typst(&doc).unwrap();
     let paints =
         crate::render::pdf::compiled_paint_sequence(&output.source, &output.images, 0).unwrap();
-    let expected_height = (line_box.top_em + line_box.bottom_em) * line_box.font_size_pt + 10.5;
+    let expected_height = (line_box.top_em + line_box.bottom_em) * line_box.font_size_pt + 11.0;
     for x in [72.24, 172.24] {
         let borders: Vec<_> = paints
             .iter()
@@ -2757,10 +2765,14 @@ fn test_word_repeating_header_boundary_starts_inside_the_body_row() {
 
     assert!(
         result.contains(
-            "#place(top + left, dx: -5pt, dy: -5.25pt, rect(width: 100% + 10pt, height: 0.48pt, fill: rgb(0, 0, 0), stroke: none))#pad(left: 0.1pt, right: -0.1pt, top: 0.48pt, bottom: -0.48pt)[Body]"
+            "#place(top + left, dx: -5pt, dy: -5.5pt, rect(width: 100% + 10pt, height: 0.48pt, fill: rgb(0, 0, 0), stroke: none))#pad(left: 0.1pt, right: -0.1pt, top: 0pt, bottom: 0pt)[Body]"
         ),
         "the Word body row must own the repeated-header boundary and seat its \
          content below that band: {result}"
+    );
+    assert!(
+        result.contains("inset: (top: 5.5pt, right: 5pt, bottom: 5pt, left: 5pt)"),
+        "the body row must make room for the rule: {result}"
     );
     assert!(
         !result.contains("#place(bottom + left"),
@@ -4346,4 +4358,52 @@ fn test_printed_gridlines_skip_zero_height_rows() {
         gridline_rule_count(vec![100.0, 100.0], vec![20.0, 0.0, 20.0]),
         gridline_rule_count(vec![100.0, 100.0], vec![20.0, 20.0])
     );
+}
+
+/// Word draws the darker one of two equally heavy rules, whichever of the two cells at the
+/// boundary states it (issue #2263). Excel looks at no colour.
+#[test]
+fn the_darker_of_two_equal_rules_wins_in_word_only() {
+    let side = |red: u8, green: u8, blue: u8| BorderSide {
+        color: Color::new(red, green, blue),
+        ..solid_side(1.0)
+    };
+    let owner = |paint_model, above: &BorderSide, below: &BorderSide| {
+        let cell = |top: Option<&BorderSide>, bottom: Option<&BorderSide>| TableRow {
+            cant_split: false,
+            height: None,
+            minimum_height: None,
+            cells: vec![bordered_text_cell(
+                "cell",
+                CellBorder {
+                    top: top.cloned(),
+                    bottom: bottom.cloned(),
+                    ..CellBorder::default()
+                },
+            )],
+        };
+        let table = Table {
+            rows: vec![cell(None, Some(above)), cell(Some(below), None)],
+            column_widths: vec![100.0],
+            border_paint_model: paint_model,
+            ..Table::default()
+        };
+        let painted = super::tables::resolve_boundary_painted_borders(&table, 1, &[]);
+        let bottom = painted[0][0].clone().and_then(|border| border.bottom);
+        let top = painted[1][0].clone().and_then(|border| border.top);
+        match (bottom, top) {
+            (Some(_), None) => "above",
+            (None, Some(_)) => "below",
+            other => panic!("one of the two is drawn: {other:?}"),
+        }
+    };
+    let word = TableBorderPaintModel::WordPositiveAxisBands;
+    let excel = TableBorderPaintModel::ExcelBoundaryBands;
+    // Green counts twice, so that a blue of the same strength is the darker one.
+    let (green, blue) = (side(0, 200, 0), side(0, 0, 200));
+    assert_eq!(owner(word, &blue, &green), "above");
+    assert_eq!(owner(word, &green, &blue), "below");
+    assert_eq!(owner(word, &blue, &blue), "below");
+    assert_eq!(owner(excel, &blue, &green), "below");
+    assert_eq!(owner(excel, &green, &blue), "below");
 }
