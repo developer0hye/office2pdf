@@ -4359,3 +4359,51 @@ fn test_printed_gridlines_skip_zero_height_rows() {
         gridline_rule_count(vec![100.0, 100.0], vec![20.0, 20.0])
     );
 }
+
+/// Word draws the darker one of two equally heavy rules, whichever of the two cells at the
+/// boundary states it (issue #2263). Excel looks at no colour.
+#[test]
+fn the_darker_of_two_equal_rules_wins_in_word_only() {
+    let side = |red: u8, green: u8, blue: u8| BorderSide {
+        color: Color::new(red, green, blue),
+        ..solid_side(1.0)
+    };
+    let owner = |paint_model, above: &BorderSide, below: &BorderSide| {
+        let cell = |top: Option<&BorderSide>, bottom: Option<&BorderSide>| TableRow {
+            cant_split: false,
+            height: None,
+            minimum_height: None,
+            cells: vec![bordered_text_cell(
+                "cell",
+                CellBorder {
+                    top: top.cloned(),
+                    bottom: bottom.cloned(),
+                    ..CellBorder::default()
+                },
+            )],
+        };
+        let table = Table {
+            rows: vec![cell(None, Some(above)), cell(Some(below), None)],
+            column_widths: vec![100.0],
+            border_paint_model: paint_model,
+            ..Table::default()
+        };
+        let painted = super::tables::resolve_boundary_painted_borders(&table, 1, &[]);
+        let bottom = painted[0][0].clone().and_then(|border| border.bottom);
+        let top = painted[1][0].clone().and_then(|border| border.top);
+        match (bottom, top) {
+            (Some(_), None) => "above",
+            (None, Some(_)) => "below",
+            other => panic!("one of the two is drawn: {other:?}"),
+        }
+    };
+    let word = TableBorderPaintModel::WordPositiveAxisBands;
+    let excel = TableBorderPaintModel::ExcelBoundaryBands;
+    // Green counts twice, so that a blue of the same strength is the darker one.
+    let (green, blue) = (side(0, 200, 0), side(0, 0, 200));
+    assert_eq!(owner(word, &blue, &green), "above");
+    assert_eq!(owner(word, &green, &blue), "below");
+    assert_eq!(owner(word, &blue, &blue), "below");
+    assert_eq!(owner(excel, &blue, &green), "below");
+    assert_eq!(owner(excel, &green, &blue), "below");
+}

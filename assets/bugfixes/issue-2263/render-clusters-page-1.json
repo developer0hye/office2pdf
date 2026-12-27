@@ -1,0 +1,1463 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 75.36,
+        "width": 0.96,
+        "x": 467.04,
+        "y": 287.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-490624c4dba3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 50.2272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 84.96,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-bb446daad728",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.52,
+        "x": 397.44,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-1a75a555b0ae",
+      "region": "right"
+    },
+    {
+      "area_pt2": 46.3104,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 89.76,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-ff6840b8c424",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 285.6,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-9ef04741cb4b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.56,
+        "x": 332.16,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-2882b3c95402",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 77.76,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-ae8cae7ece32",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 242.4,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-5159544ab13b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 248.16,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-ac47ff3ceb06",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 247.68,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-c1efbc3ed239",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 397.44,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-056c950aaf05",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 172.32,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-003b7be942a2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 88.32,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-4f6a024ceed4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 204.48,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d8747f83c0a5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 139.68,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-71a10b99c2fd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 192.96,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-c7a48edb1148",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 271.2,
+        "y": 291.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-6785d2dffd71",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 175.68,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-115151da3393",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 414.72,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-0731d43835dd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 229.44,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-6b87c5a15505",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 197.76,
+        "y": 372.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-252ecd11ca59",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 397.44,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-eb6fe96cf2ae",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 193.44,
+        "y": 291.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-300167f90941",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 403.2,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d8c237607977",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 287.52,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-abb41505062f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 328.32,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-520e6e06c826",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 258.24,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-aea5d1b3d9fa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 252.96,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-444fefeed061",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 305.28,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-77bbb3444832",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 195.84,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-c5490371cfd1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 131.04,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-2ea34e4ee98c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 155.52,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-f6a5ffcab7ce",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 253.92,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-9c3fffb3b0ac",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 141.12,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-ef30b517a3b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 172.8,
+        "y": 96.48
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-e688e05a3e5f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 337.92,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-cd4782c93037",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 322.56,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d592a25654f1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-c550eecbf84c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 233.76,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d2f1b44a396f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 247.68,
+        "y": 96.48
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-fdeb741b0395",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 309.6,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-25234994ae54",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 359.04,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-4e01d32183bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 345.12,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-64b4769f88ff",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 322.08,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-72589e60bc6e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-adb786680372",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 343.2,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-b0190702b72b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 268.32,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-d1bbf60c7d65",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 353.28,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-b9244ceeea85",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 187.2,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-a5c6dc3fa5c0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 331.68,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d3e978c2ad62",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 311.52,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d6e6011e0935",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 204.96,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-2dad2c21b1d3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 9.12,
+        "x": 104.16,
+        "y": 83.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-ac36dcec71a1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 116.64,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-1286df12ee46",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 109.44,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-f6e006c40ae4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 296.16,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-07f8f2872659",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 260.16,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-c35e88c24662",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 100.8,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-9e8928193967",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 92.64,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d8de1fd7f78e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 248.16,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-18d3068645b4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 114.24,
+        "y": 457.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-7d7e96670094",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 198.72,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-ff4f8c04c78b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 72.0,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-cd4879865958",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 158.4,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-7b0873494c0a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 72.0,
+        "y": 81.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-23592664f158",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 129.12,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-2375b4d4bb1b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 182.88,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-d7a7049ef7c0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 170.88,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-243741ea084a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 84.0,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-bd691cf6d136",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 238.08,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-82acee69e207",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 79.2,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-746665e1c50d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 105.12,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-7105f41a5d47",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 125.76,
+        "y": 478.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-af511d69199b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 161.28,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-388626934ab4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 179.52,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-ce808777b799",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 417.6,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-5200755af2c3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 276.48,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-006368af8f09",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 322.08,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-718a69a744e5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 169.92,
+        "y": 178.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-dd36a8ef796e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 158.88,
+        "y": 83.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-483c428e7e2e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 397.44,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-eaaa28444f2c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 219.84,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-8eb92cc5ea5d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 106.56,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-1ade1ac09f70",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 351.36,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3074",
+        "kind": "issue",
+        "note": "Read the crop: the fills are those of Word. The text of the heading row states no colour; Word draws it white on the dark fills, and we draw it black."
+      },
+      "id": "p1-deca3f9b5a42",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 211.68,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-1c8ff8427645",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 278.88,
+        "y": 373.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-969d1e33601c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 264.96,
+        "y": 275.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-5f5a6418ea79",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 304.8,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-6d2a403be879",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 111.36,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-9740f249f755",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 260.16,
+        "y": 291.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words, fills and rules in the same colors and places as in Word, within 0.2pt; the edges of glyphs and the pixels where two rules meet differ."
+      },
+      "id": "p1-6d9f9fa05fad",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 90,
+    "duplicate": 0,
+    "total": 90,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

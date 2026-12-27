@@ -1,5 +1,11 @@
 use std::cell::Cell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+
+#[path = "docx_context_table_regions.rs"]
+mod regions;
+
+pub(in super::super) use regions::TableCellPlace;
+use regions::{BandSizes, RegionOutline, TableRegion};
 
 use super::super::tables::{BorderSideSpec, TableBorderSpec};
 use super::super::{Block, Color, TextStyle, parse_hex_color};
@@ -53,25 +59,63 @@ const NORMAL_TABLE_CELL_MARGINS: Insets = Insets {
     left: 5.4,
 };
 
+/// The rules that a region, or the whole table, states.
 #[derive(Debug, Clone, Default)]
 struct RegionBorders {
-    top: Option<BorderSide>,
-    bottom: Option<BorderSide>,
-    left: Option<BorderSide>,
-    right: Option<BorderSide>,
-    inside_h: Option<BorderSide>,
-    inside_v: Option<BorderSide>,
+    top: BorderSideSpec,
+    bottom: BorderSideSpec,
+    left: BorderSideSpec,
+    right: BorderSideSpec,
+    inside_h: BorderSideSpec,
+    inside_v: BorderSideSpec,
+}
+
+/// What the regions over a cell state for its sides.
+#[derive(Debug, Clone, Default)]
+struct CellSides {
+    top: BorderSideSpec,
+    bottom: BorderSideSpec,
+    left: BorderSideSpec,
+    right: BorderSideSpec,
+}
+
+fn overlay_side(below: BorderSideSpec, above: BorderSideSpec) -> BorderSideSpec {
+    if above.is_stated() { above } else { below }
 }
 
 impl RegionBorders {
     fn overlay(self, other: Self) -> Self {
         Self {
-            top: other.top.or(self.top),
-            bottom: other.bottom.or(self.bottom),
-            left: other.left.or(self.left),
-            right: other.right.or(self.right),
-            inside_h: other.inside_h.or(self.inside_h),
-            inside_v: other.inside_v.or(self.inside_v),
+            top: overlay_side(self.top, other.top),
+            bottom: overlay_side(self.bottom, other.bottom),
+            left: overlay_side(self.left, other.left),
+            right: overlay_side(self.right, other.right),
+            inside_h: overlay_side(self.inside_h, other.inside_h),
+            inside_v: overlay_side(self.inside_v, other.inside_v),
+        }
+    }
+
+    /// The sides of a cell whose place in the region is `outline`.
+    fn sides_of(&self, outline: RegionOutline) -> CellSides {
+        let side = |is_outer: bool, outer: &BorderSideSpec, inside: &BorderSideSpec| {
+            if is_outer { outer } else { inside }.clone()
+        };
+        CellSides {
+            top: side(outline.top, &self.top, &self.inside_h),
+            bottom: side(outline.bottom, &self.bottom, &self.inside_h),
+            left: side(outline.left, &self.left, &self.inside_v),
+            right: side(outline.right, &self.right, &self.inside_v),
+        }
+    }
+}
+
+impl CellSides {
+    fn overlay(self, other: Self) -> Self {
+        Self {
+            top: overlay_side(self.top, other.top),
+            bottom: overlay_side(self.bottom, other.bottom),
+            left: overlay_side(self.left, other.left),
+            right: overlay_side(self.right, other.right),
         }
     }
 }
@@ -113,17 +157,39 @@ impl TableRegionStyle {
 #[derive(Debug, Clone, Default)]
 struct TableStyleDefinition {
     name: Option<String>,
+    based_on: Option<String>,
     base: TableRegionStyle,
-    first_row: TableRegionStyle,
-    last_row: TableRegionStyle,
-    first_column: TableRegionStyle,
-    last_column: TableRegionStyle,
-    band1_horizontal: TableRegionStyle,
-    band2_horizontal: TableRegionStyle,
-    band1_vertical: TableRegionStyle,
-    band2_vertical: TableRegionStyle,
+    /// The regions for which the style states a property.
+    regions: HashMap<TableRegion, TableRegionStyle>,
+    row_band_size: Option<usize>,
+    column_band_size: Option<usize>,
 }
 
+impl TableStyleDefinition {
+    /// The definition of a style based on `self` that states `other` itself.
+    fn overlay(mut self, other: Self) -> Self {
+        for (region, style) in other.regions {
+            let below: TableRegionStyle = self.regions.remove(&region).unwrap_or_default();
+            self.regions.insert(region, below.overlay(style));
+        }
+        Self {
+            name: other.name,
+            based_on: other.based_on,
+            base: self.base.overlay(other.base),
+            regions: self.regions,
+            row_band_size: other.row_band_size.or(self.row_band_size),
+            column_band_size: other.column_band_size.or(self.column_band_size),
+        }
+    }
+
+    fn is_normal_table(&self) -> bool {
+        self.name
+            .as_deref()
+            .is_some_and(|name| name.eq_ignore_ascii_case(NORMAL_TABLE_STYLE_NAME))
+    }
+}
+
+/// Which regions `w:tblLook` turns on.
 #[derive(Debug, Clone, Copy)]
 struct TableLook {
     first_row: bool,
@@ -135,14 +201,39 @@ struct TableLook {
 }
 
 impl Default for TableLook {
+    /// The look of a table that states none, measured in Word 16.118 for Mac: `04A0`.
     fn default() -> Self {
+        Self::from_bits(0x04A0)
+    }
+}
+
+impl TableLook {
+    fn from_bits(bits: u32) -> Self {
         Self {
-            first_row: false,
-            last_row: false,
-            first_column: false,
-            last_column: false,
-            horizontal_banding: true,
-            vertical_banding: true,
+            first_row: bits & 0x0020 != 0,
+            last_row: bits & 0x0040 != 0,
+            first_column: bits & 0x0080 != 0,
+            last_column: bits & 0x0100 != 0,
+            horizontal_banding: bits & 0x0200 == 0,
+            vertical_banding: bits & 0x0400 == 0,
+        }
+    }
+
+    /// Word 2007 writes only the bits of `w:val`, later versions also an attribute for each,
+    /// which wins. Without `w:val` Word 16.118 takes an attribute that is left out for on.
+    fn from_element(element: &quick_xml::events::BytesStart<'_>) -> Self {
+        let bits: Option<u32> = attribute_value(element, b"val")
+            .and_then(|value| u32::from_str_radix(value.trim(), 16).ok());
+        let of_bits = Self::from_bits(bits.unwrap_or(0x07E0));
+        let attribute =
+            |name: &[u8], of_bits: bool| boolean_attribute(element, name).unwrap_or(of_bits);
+        Self {
+            first_row: attribute(b"firstRow", of_bits.first_row),
+            last_row: attribute(b"lastRow", of_bits.last_row),
+            first_column: attribute(b"firstColumn", of_bits.first_column),
+            last_column: attribute(b"lastColumn", of_bits.last_column),
+            horizontal_banding: !attribute(b"noHBand", !of_bits.horizontal_banding),
+            vertical_banding: !attribute(b"noVBand", !of_bits.vertical_banding),
         }
     }
 }
@@ -227,11 +318,7 @@ fn resolve_table_style_cell_margins(
     definition: &TableStyleDefinition,
     inherited: Insets,
 ) -> Insets {
-    if definition
-        .name
-        .as_deref()
-        .is_some_and(|name| name.eq_ignore_ascii_case(NORMAL_TABLE_STYLE_NAME))
-    {
+    if definition.is_normal_table() {
         return definition
             .base
             .cell_margins
@@ -247,119 +334,51 @@ impl ResolvedTableStyle {
         self.default_cell_padding
     }
 
-    pub(in super::super) fn paragraph_space_after(
-        &self,
-        row_index: usize,
-        row_count: usize,
-        column_index: usize,
-        column_span: usize,
-        column_count: usize,
-    ) -> Option<f64> {
-        self.resolved_cell_region(
-            row_index,
-            row_count,
-            column_index,
-            column_span,
-            column_count,
-        )
-        .space_after
+    pub(in super::super) fn paragraph_space_after(&self, place: TableCellPlace) -> Option<f64> {
+        self.resolve_regions(place).0.space_after
     }
 
+    /// What the style gives the cell at `place`. The rules of a region outrank those of the
+    /// table itself (`direct_borders`), and these outrank those of the style.
+    ///
+    /// A stated `w:val="none"` or `nil` draws nothing and takes away what lies below it
+    /// (issue #931).
     pub(in super::super) fn cell_style(
         &self,
-        row_index: usize,
-        row_count: usize,
-        column_index: usize,
-        column_span: usize,
-        column_count: usize,
+        place: TableCellPlace,
         direct_borders: &TableBorderSpec,
     ) -> ResolvedTableCellStyle {
-        let region: TableRegionStyle = self.resolved_cell_region(
-            row_index,
-            row_count,
-            column_index,
-            column_span,
-            column_count,
-        );
-        // Resolve the cell's border sides. The base region draws the table
-        // grid (outer edges on boundary cells, insideH/insideV on interior
-        // edges); an active special region's explicit sides then override
-        // the matching edges of its own cells (e.g. the firstRow bottom
-        // border lands on the header row's bottom edge).
-        //
-        // The table's own `w:tblBorders` sits between the two: it is direct
-        // formatting, so it outranks the style's grid on every side it states
-        // — including a `w:val="none"`, which means "draw nothing" rather than
-        // "say nothing" and so must survive as a suppression (issue #931).
-        let base = &self.definition.base.borders;
-        let grid = |at_boundary: bool, outer: &Option<BorderSide>, inside: &Option<BorderSide>| {
-            if at_boundary {
-                outer.clone()
-            } else {
-                inside.clone()
-            }
+        let (region, sides) = self.resolve_regions(place);
+        let base: &RegionBorders = &self.definition.base.borders;
+        let of_table = |direct: &BorderSideSpec, of_style: &BorderSideSpec| {
+            overlay_side(of_style.clone(), direct.clone())
         };
-        let at_top = row_index == 0;
-        let at_bottom = row_index + 1 == row_count;
-        let at_left = column_index == 0;
-        let at_right = column_index + column_span >= column_count;
-        let direct = |stated: &BorderSideSpec, from_style: Option<BorderSide>| {
-            if stated.is_stated() {
-                stated.drawn()
-            } else {
-                from_style
-            }
+        let [is_top, is_bottom] = [place.row == 0, place.is_in_last_row()];
+        let [is_left, is_right] = [place.is_in_first_column(), place.is_in_last_column()];
+        let table_sides: CellSides = RegionBorders {
+            top: of_table(&direct_borders.top, &base.top),
+            bottom: of_table(&direct_borders.bottom, &base.bottom),
+            left: of_table(&direct_borders.left, &base.left),
+            right: of_table(&direct_borders.right, &base.right),
+            inside_h: of_table(&direct_borders.inside_h, &base.inside_h),
+            inside_v: of_table(&direct_borders.inside_v, &base.inside_v),
+        }
+        .sides_of(RegionOutline {
+            top: is_top,
+            bottom: is_bottom,
+            left: is_left,
+            right: is_right,
+        });
+        let sides: CellSides = table_sides.overlay(sides);
+        let border = CellBorder {
+            top: sides.top.drawn(),
+            bottom: sides.bottom.drawn(),
+            left: sides.left.drawn(),
+            right: sides.right.drawn(),
         };
-        let mut top = direct(
-            direct_borders.horizontal(at_top, &direct_borders.top),
-            grid(at_top, &base.top, &base.inside_h),
-        );
-        let mut bottom = direct(
-            direct_borders.horizontal(at_bottom, &direct_borders.bottom),
-            grid(at_bottom, &base.bottom, &base.inside_h),
-        );
-        let mut left = direct(
-            direct_borders.vertical(at_left, &direct_borders.left),
-            grid(at_left, &base.left, &base.inside_v),
-        );
-        let mut right = direct(
-            direct_borders.vertical(at_right, &direct_borders.right),
-            grid(at_right, &base.right, &base.inside_v),
-        );
-
-        let mut override_edges = |borders: &RegionBorders| {
-            if let Some(side) = &borders.top {
-                top = Some(side.clone());
-            }
-            if let Some(side) = &borders.bottom {
-                bottom = Some(side.clone());
-            }
-            if let Some(side) = &borders.left {
-                left = Some(side.clone());
-            }
-            if let Some(side) = &borders.right {
-                right = Some(side.clone());
-            }
-        };
-        if self.look.first_column && column_index == 0 {
-            override_edges(&self.definition.first_column.borders);
-        }
-        if self.look.last_column && column_index + column_span == column_count {
-            override_edges(&self.definition.last_column.borders);
-        }
-        if self.look.first_row && row_index == 0 {
-            override_edges(&self.definition.first_row.borders);
-        }
-        if self.look.last_row && row_index + 1 == row_count {
-            override_edges(&self.definition.last_row.borders);
-        }
-        let border = (top.is_some() || bottom.is_some() || left.is_some() || right.is_some())
-            .then_some(CellBorder {
-                top,
-                bottom,
-                left,
-                right,
-            });
+        let has_border: bool = [&border.top, &border.bottom, &border.left, &border.right]
+            .into_iter()
+            .any(Option::is_some);
 
         ResolvedTableCellStyle {
             background: region.background,
@@ -370,48 +389,29 @@ impl ResolvedTableStyle {
             padding: (region.cell_margins != self.definition.base.cell_margins)
                 .then(|| region.cell_margins.complete())
                 .flatten(),
-            border,
+            border: has_border.then_some(border),
         }
     }
 
-    fn resolved_cell_region(
-        &self,
-        row_index: usize,
-        row_count: usize,
-        column_index: usize,
-        column_span: usize,
-        column_count: usize,
-    ) -> TableRegionStyle {
-        let mut region = self.definition.base.clone();
-        if self.look.horizontal_banding {
-            let band_index = row_index.saturating_sub(usize::from(self.look.first_row));
-            region = region.overlay(if band_index.is_multiple_of(2) {
-                self.definition.band1_horizontal.clone()
-            } else {
-                self.definition.band2_horizontal.clone()
-            });
+    /// The properties that the style and its regions over `place` add up to, and the rules
+    /// that these regions state.
+    fn resolve_regions(&self, place: TableCellPlace) -> (TableRegionStyle, CellSides) {
+        let definition: &TableStyleDefinition = &self.definition;
+        let bands = BandSizes {
+            rows: definition.row_band_size.unwrap_or(0),
+            cells: definition.column_band_size.unwrap_or(0),
+        };
+        let covering = place.regions(self.look, bands, |region| {
+            definition.regions.contains_key(&region)
+        });
+        let mut style: TableRegionStyle = definition.base.clone();
+        let mut sides = CellSides::default();
+        for (region, outline) in covering {
+            let region: &TableRegionStyle = &definition.regions[&region];
+            style = style.overlay(region.clone());
+            sides = sides.overlay(region.borders.sides_of(outline));
         }
-        if self.look.vertical_banding {
-            let band_index = column_index.saturating_sub(usize::from(self.look.first_column));
-            region = region.overlay(if band_index.is_multiple_of(2) {
-                self.definition.band1_vertical.clone()
-            } else {
-                self.definition.band2_vertical.clone()
-            });
-        }
-        if self.look.first_row && row_index == 0 {
-            region = region.overlay(self.definition.first_row.clone());
-        }
-        if self.look.last_row && row_index + 1 == row_count {
-            region = region.overlay(self.definition.last_row.clone());
-        }
-        if self.look.first_column && column_index == 0 {
-            region = region.overlay(self.definition.first_column.clone());
-        }
-        if self.look.last_column && column_index + column_span == column_count {
-            region = region.overlay(self.definition.last_column.clone());
-        }
-        region
+        (style, sides)
     }
 }
 
@@ -447,44 +447,22 @@ fn apply_text_style(block: &mut Block, region: &ResolvedTableCellStyle) {
     }
 }
 
+/// The part of a table style that the scanner is in.
 #[derive(Debug, Clone, Copy)]
-enum TableStyleRegion {
-    Base,
-    FirstRow,
-    LastRow,
-    FirstColumn,
-    LastColumn,
-    Band1Horizontal,
-    Band2Horizontal,
-    Band1Vertical,
-    Band2Vertical,
+enum StylePart {
+    WholeTable,
+    Region(TableRegion),
     Unsupported,
 }
 
-fn region_mut(
-    definition: &mut TableStyleDefinition,
-    region: TableStyleRegion,
-) -> Option<&mut TableRegionStyle> {
-    match region {
-        TableStyleRegion::Base => Some(&mut definition.base),
-        TableStyleRegion::FirstRow => Some(&mut definition.first_row),
-        TableStyleRegion::LastRow => Some(&mut definition.last_row),
-        TableStyleRegion::FirstColumn => Some(&mut definition.first_column),
-        TableStyleRegion::LastColumn => Some(&mut definition.last_column),
-        TableStyleRegion::Band1Horizontal => Some(&mut definition.band1_horizontal),
-        TableStyleRegion::Band2Horizontal => Some(&mut definition.band2_horizontal),
-        TableStyleRegion::Band1Vertical => Some(&mut definition.band1_vertical),
-        TableStyleRegion::Band2Vertical => Some(&mut definition.band2_vertical),
-        TableStyleRegion::Unsupported => None,
-    }
-}
-
 /// Parse one border side element (`<w:top w:val w:sz w:color/>`).
-/// Widths are eighths of a point; nil/none sides are skipped.
-fn parse_border_side(element: &quick_xml::events::BytesStart<'_>) -> Option<BorderSide> {
+/// Widths are eighths of a point.
+fn parse_border_side(element: &quick_xml::events::BytesStart<'_>) -> BorderSideSpec {
     let val = attribute_value(element, b"val").unwrap_or_default();
-    if val == "nil" || val == "none" || val.is_empty() {
-        return None;
+    match val.as_str() {
+        "nil" | "none" => return BorderSideSpec::Suppressed,
+        "" => return BorderSideSpec::Unstated,
+        _ => {}
     }
     let width: f64 = attribute_value(element, b"sz")
         .and_then(|value| value.parse::<f64>().ok())
@@ -502,7 +480,7 @@ fn parse_border_side(element: &quick_xml::events::BytesStart<'_>) -> Option<Bord
         "double" | "doubleWave" => BorderLineStyle::Double,
         _ => BorderLineStyle::Solid,
     };
-    Some(BorderSide {
+    BorderSideSpec::Stated(BorderSide {
         width,
         color,
         style,
@@ -524,7 +502,7 @@ fn scan_table_styles(xml: &str) -> ScannedTableStyles {
     let mut default_style_id: Option<String> = None;
     let mut current_style_id: Option<String> = None;
     let mut current_definition = TableStyleDefinition::default();
-    let mut current_region = TableStyleRegion::Base;
+    let mut current_part = StylePart::WholeTable;
     let mut in_cell_properties = false;
     let mut in_run_properties = false;
     let mut in_paragraph_properties = false;
@@ -541,13 +519,13 @@ fn scan_table_styles(xml: &str) -> ScannedTableStyles {
                             default_style_id.clone_from(&current_style_id);
                         }
                         current_definition = TableStyleDefinition::default();
-                        current_region = TableStyleRegion::Base;
+                        current_part = StylePart::WholeTable;
                     }
                     b"tblStylePr" if current_style_id.is_some() => {
-                        current_region = attribute_value(element, b"type")
+                        current_part = attribute_value(element, b"type")
                             .as_deref()
-                            .map(parse_region)
-                            .unwrap_or(TableStyleRegion::Unsupported);
+                            .and_then(TableRegion::parse)
+                            .map_or(StylePart::Unsupported, StylePart::Region);
                     }
                     b"tcPr" if current_style_id.is_some() => in_cell_properties = true,
                     b"rPr" if current_style_id.is_some() => in_run_properties = true,
@@ -558,13 +536,10 @@ fn scan_table_styles(xml: &str) -> ScannedTableStyles {
                     }
                     _ => {}
                 }
-                if current_style_id.is_some() && element.local_name().as_ref() == b"name" {
-                    current_definition.name = attribute_value(element, b"val");
-                }
                 apply_style_element(
                     element,
                     &mut current_definition,
-                    current_region,
+                    current_part,
                     StyleElementScope {
                         in_cell_properties,
                         in_run_properties,
@@ -575,13 +550,10 @@ fn scan_table_styles(xml: &str) -> ScannedTableStyles {
                 );
             }
             Ok(quick_xml::events::Event::Empty(ref element)) => {
-                if current_style_id.is_some() && element.local_name().as_ref() == b"name" {
-                    current_definition.name = attribute_value(element, b"val");
-                }
                 apply_style_element(
                     element,
                     &mut current_definition,
-                    current_region,
+                    current_part,
                     StyleElementScope {
                         in_cell_properties,
                         in_run_properties,
@@ -597,7 +569,7 @@ fn scan_table_styles(xml: &str) -> ScannedTableStyles {
                 b"pPr" => in_paragraph_properties = false,
                 b"tblBorders" | b"tcBorders" => in_borders = false,
                 b"tblCellMar" | b"tcMar" => in_cell_margins = false,
-                b"tblStylePr" => current_region = TableStyleRegion::Base,
+                b"tblStylePr" => current_part = StylePart::WholeTable,
                 b"style" => {
                     if let Some(style_id) = current_style_id.take() {
                         styles.insert(style_id, current_definition.clone());
@@ -611,9 +583,39 @@ fn scan_table_styles(xml: &str) -> ScannedTableStyles {
         buffer.clear();
     }
 
+    inherit_from_base_styles(&mut styles);
     ScannedTableStyles {
         styles,
         default_style_id,
+    }
+}
+
+/// Add to each style what the styles it is based on state.
+fn inherit_from_base_styles(styles: &mut HashMap<String, TableStyleDefinition>) {
+    let stated: HashMap<String, TableStyleDefinition> = styles.clone();
+    for definition in styles.values_mut() {
+        let mut bases: Vec<TableStyleDefinition> = Vec::new();
+        let mut seen: HashSet<&str> = HashSet::new();
+        let mut next: Option<&str> = definition.based_on.as_deref();
+        while let Some(id) = next
+            && seen.insert(id)
+            && let Some(base) = stated.get(id)
+        {
+            let mut inherited: TableStyleDefinition = base.clone();
+            if inherited.is_normal_table() {
+                // `resolve_table_style_cell_margins` has the rule for its margins.
+                inherited.base.cell_margins = PartialInsets::default();
+            }
+            bases.push(inherited);
+            next = base.based_on.as_deref();
+        }
+        let own: TableStyleDefinition = std::mem::take(definition);
+        *definition = bases
+            .into_iter()
+            .rev()
+            .reduce(TableStyleDefinition::overlay)
+            .unwrap_or_default()
+            .overlay(own);
     }
 }
 
@@ -632,7 +634,7 @@ struct StyleElementScope {
 fn apply_style_element(
     element: &quick_xml::events::BytesStart<'_>,
     definition: &mut TableStyleDefinition,
-    region: TableStyleRegion,
+    part: StylePart,
     scope: StyleElementScope,
 ) {
     let StyleElementScope {
@@ -642,11 +644,33 @@ fn apply_style_element(
         in_borders,
         in_cell_margins,
     } = scope;
-    let Some(target) = region_mut(definition, region) else {
-        return;
+    let target: &mut TableRegionStyle = match part {
+        StylePart::WholeTable => {
+            let value = || attribute_value(element, b"val");
+            match element.local_name().as_ref() {
+                b"name" => definition.name = value(),
+                b"basedOn" => definition.based_on = value(),
+                b"tblStyleRowBandSize" => {
+                    definition.row_band_size = value().and_then(|size| size.parse().ok());
+                }
+                b"tblStyleColBandSize" => {
+                    definition.column_band_size = value().and_then(|size| size.parse().ok());
+                }
+                _ => {}
+            }
+            &mut definition.base
+        }
+        StylePart::Region(region) => {
+            // A region that states no property is none, so its empty containers do not count.
+            if is_property_container(element.local_name().as_ref()) {
+                return;
+            }
+            definition.regions.entry(region).or_default()
+        }
+        StylePart::Unsupported => return,
     };
     if in_borders {
-        let side_slot: Option<&mut Option<BorderSide>> = match element.local_name().as_ref() {
+        let side_slot: Option<&mut BorderSideSpec> = match element.local_name().as_ref() {
             b"top" => Some(&mut target.borders.top),
             b"bottom" => Some(&mut target.borders.bottom),
             b"left" | b"start" => Some(&mut target.borders.left),
@@ -708,18 +732,21 @@ fn apply_style_element(
     }
 }
 
-fn parse_region(value: &str) -> TableStyleRegion {
-    match value {
-        "firstRow" => TableStyleRegion::FirstRow,
-        "lastRow" => TableStyleRegion::LastRow,
-        "firstCol" => TableStyleRegion::FirstColumn,
-        "lastCol" => TableStyleRegion::LastColumn,
-        "band1Horz" => TableStyleRegion::Band1Horizontal,
-        "band2Horz" => TableStyleRegion::Band2Horizontal,
-        "band1Vert" => TableStyleRegion::Band1Vertical,
-        "band2Vert" => TableStyleRegion::Band2Vertical,
-        _ => TableStyleRegion::Unsupported,
-    }
+/// Whether an element of `w:tblStylePr` only holds properties.
+fn is_property_container(name: &[u8]) -> bool {
+    matches!(
+        name,
+        b"tblStylePr"
+            | b"pPr"
+            | b"rPr"
+            | b"tblPr"
+            | b"trPr"
+            | b"tcPr"
+            | b"tblBorders"
+            | b"tcBorders"
+            | b"tblCellMar"
+            | b"tcMar"
+    )
 }
 
 fn scan_table_style_applications(xml: &str) -> Vec<TableStyleApplication> {
@@ -785,18 +812,7 @@ fn apply_table_application_element(
     let application = &mut applications[state.application_index];
     match element.local_name().as_ref() {
         b"tblStyle" => application.style_id = attribute_value(element, b"val"),
-        b"tblLook" => {
-            application.look.first_row = boolean_attribute(element, b"firstRow").unwrap_or(false);
-            application.look.last_row = boolean_attribute(element, b"lastRow").unwrap_or(false);
-            application.look.first_column =
-                boolean_attribute(element, b"firstColumn").unwrap_or(false);
-            application.look.last_column =
-                boolean_attribute(element, b"lastColumn").unwrap_or(false);
-            application.look.horizontal_banding =
-                !boolean_attribute(element, b"noHBand").unwrap_or(false);
-            application.look.vertical_banding =
-                !boolean_attribute(element, b"noVBand").unwrap_or(false);
-        }
+        b"tblLook" => application.look = TableLook::from_element(element),
         _ => {}
     }
 }
@@ -823,6 +839,20 @@ fn on_off_element_is_enabled(element: &quick_xml::events::BytesStart<'_>) -> boo
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A place in a table of three rows and three columns.
+    fn place(row: usize, column: usize) -> TableCellPlace {
+        TableCellPlace {
+            row,
+            row_count: 3,
+            heading_rows: 0,
+            column,
+            column_span: 1,
+            column_count: 3,
+            cell: column,
+            cell_count: 3,
+        }
+    }
 
     const STYLES_XML: &str = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
       <w:style w:type="table" w:styleId="DarkGrid">
@@ -861,7 +891,7 @@ mod tests {
         let resolved = context.consume_next().expect("style application");
 
         // Interior cell: white grid on all sides from tblBorders.
-        let interior = resolved.cell_style(1, 3, 1, 1, 3, &TableBorderSpec::default());
+        let interior = resolved.cell_style(place(1, 1), &TableBorderSpec::default());
         let border = interior.border.expect("interior cell gets style borders");
         for side in [&border.top, &border.bottom, &border.left, &border.right] {
             let side = side.as_ref().expect("all sides bordered");
@@ -870,7 +900,7 @@ mod tests {
         }
 
         // First-row cell: red double bottom border from the region override.
-        let header = resolved.cell_style(0, 3, 1, 1, 3, &TableBorderSpec::default());
+        let header = resolved.cell_style(place(0, 1), &TableBorderSpec::default());
         let border = header.border.expect("header cell gets style borders");
         let bottom = border.bottom.as_ref().expect("bottom side");
         assert_eq!(bottom.color, Color::new(0xFF, 0, 0));
@@ -883,7 +913,7 @@ mod tests {
         assert_eq!(header.background, Some(Color::new(0, 0, 0)));
 
         // Boundary edges use the outer borders (still white here).
-        let top_left = resolved.cell_style(1, 3, 0, 1, 3, &TableBorderSpec::default());
+        let top_left = resolved.cell_style(place(1, 0), &TableBorderSpec::default());
         let border = top_left.border.expect("boundary cell borders");
         assert!(border.left.is_some());
     }
@@ -906,20 +936,20 @@ mod tests {
         };
 
         // An interior cell keeps nothing at all.
-        let interior = resolved.cell_style(1, 3, 1, 1, 3, &all_none);
+        let interior = resolved.cell_style(place(1, 1), &all_none);
         assert!(
             interior.border.is_none(),
             "a suppressed grid draws no side: {:?}",
             interior.border
         );
         // A boundary cell likewise — the outer sides are suppressed too.
-        let corner = resolved.cell_style(2, 3, 0, 1, 3, &all_none);
+        let corner = resolved.cell_style(place(2, 0), &all_none);
         assert!(corner.border.is_none(), "{:?}", corner.border);
 
         // The conditional region still rules its own edge: `firstRow` states a
         // red double bottom border, which direct table-level formatting does
         // not reach.
-        let header = resolved.cell_style(0, 3, 1, 1, 3, &all_none);
+        let header = resolved.cell_style(place(0, 1), &all_none);
         let border = header.border.expect("the firstRow region survives");
         let bottom = border.bottom.as_ref().expect("its bottom side");
         assert_eq!(bottom.color, Color::new(0xFF, 0, 0));
@@ -945,7 +975,7 @@ mod tests {
             }),
             ..TableBorderSpec::default()
         };
-        let interior = resolved.cell_style(1, 3, 1, 1, 3, &only_inside_h);
+        let interior = resolved.cell_style(place(1, 1), &only_inside_h);
         let border = interior.border.expect("borders resolved");
         let top = border.top.as_ref().expect("insideH reaches the top edge");
         assert_eq!(

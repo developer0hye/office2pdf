@@ -112,6 +112,8 @@ fn first_table(doc: &Document) -> &crate::ir::Table {
 
 #[path = "docx_negative_margin_tests.rs"]
 mod negative_margin_tests;
+#[path = "docx_table_region_tests.rs"]
+mod table_region_tests;
 #[path = "docx_table_tests.rs"]
 mod table_tests;
 

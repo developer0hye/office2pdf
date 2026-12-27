@@ -2058,11 +2058,11 @@ fn print_heading_frame_side() -> BorderSide {
     }
 }
 
-/// Total order for Excel's shared-boundary conflict rule (issue #619 review,
-/// remediation 1). Derived `PartialOrd` compares the fields lexicographically
+/// Total order for the shared-boundary conflict rules of Excel and Word. Derived `PartialOrd` compares the fields lexicographically
 /// in declaration order.
 ///
-/// Heaviness is a style precedence, not the stored stroke width: Excel paints
+/// In Excel (issue #619 review, remediation 1) heaviness is a style precedence, not the
+/// stored stroke width: Excel paints
 /// a double rule on top of every single band — including thick — even though
 /// each of a double's two strokes is stored at the thin 1pt weight (Excel's
 /// double-on-top conflict behaviour). Below double, the total painted band
@@ -2072,6 +2072,9 @@ fn print_heading_frame_side() -> BorderSide {
 /// top/left slot keeps the boundary — which never consults colour, so
 /// ownership is colour-stable: declarations differing only in colour resolve
 /// the same way regardless of which side declares which colour.
+///
+/// In Word 16.118 for Mac the darker one of two equally heavy rules is drawn, whichever
+/// cell or part of a table style states it (measured for issue #2263).
 #[derive(Clone, Copy, PartialEq, PartialOrd)]
 struct BoundaryConflictRank {
     /// Excel's double-on-top rule: any double outranks any single band.
@@ -2080,14 +2083,29 @@ struct BoundaryConflictRank {
     band_width: f64,
     /// Solid beats patterned at equal band width.
     is_solid: bool,
+    /// 0 for the rules of a workbook.
+    darkness: u16,
 }
 
 /// Rank one declared side for shared-boundary conflict resolution.
-fn boundary_conflict_rank(side: &BorderSide) -> BoundaryConflictRank {
+fn boundary_conflict_rank(
+    side: &BorderSide,
+    paint_model: TableBorderPaintModel,
+) -> BoundaryConflictRank {
+    let darkness: u16 = match paint_model {
+        TableBorderPaintModel::WordPositiveAxisBands => {
+            // The brightness by which ECMA-376 settles conflicts of cell borders.
+            let brightness: u16 =
+                u16::from(side.color.r) + u16::from(side.color.b) + 2 * u16::from(side.color.g);
+            4 * u16::from(u8::MAX) - brightness
+        }
+        TableBorderPaintModel::ExcelBoundaryBands | TableBorderPaintModel::CenteredStroke => 0,
+    };
     BoundaryConflictRank {
         is_double: side.style == BorderLineStyle::Double,
         band_width: side.width,
         is_solid: side.style == BorderLineStyle::Solid,
+        darkness,
     }
 }
 
@@ -2185,6 +2203,7 @@ pub(super) fn resolve_boundary_painted_borders(
     use std::collections::{HashMap, HashSet};
 
     let placements: Vec<CellPlacement> = table_cell_placements(&table.rows, num_cols);
+    let rank_of = |side: &BorderSide| boundary_conflict_rank(side, table.border_paint_model);
     let cell_of = |placement: &CellPlacement| -> &TableCell {
         &table.rows[placement.row_index].cells[placement.cell_index]
     };
@@ -2289,8 +2308,8 @@ pub(super) fn resolve_boundary_painted_borders(
                 top_sides
                     .get(&(bottom_boundary, col))
                     .is_some_and(|neighbour| {
-                        let neighbour_rank = boundary_conflict_rank(neighbour);
-                        let own_rank = boundary_conflict_rank(side);
+                        let neighbour_rank = rank_of(neighbour);
+                        let own_rank = rank_of(side);
                         if bottom_is_repeating_header_boundary {
                             neighbour_rank > own_rank
                         } else {
@@ -2307,8 +2326,8 @@ pub(super) fn resolve_boundary_painted_borders(
                     .clone()
                     .filter_map(|col| top_sides.get(&(bottom_boundary, col)))
                     .max_by(|a, b| {
-                        boundary_conflict_rank(a)
-                            .partial_cmp(&boundary_conflict_rank(b))
+                        rank_of(a)
+                            .partial_cmp(&rank_of(b))
                             .unwrap_or(std::cmp::Ordering::Equal)
                     })
                     .cloned()
@@ -2321,8 +2340,8 @@ pub(super) fn resolve_boundary_painted_borders(
                 bottom_sides
                     .get(&(placement.row_index, col))
                     .is_some_and(|neighbour| {
-                        let neighbour_rank = boundary_conflict_rank(neighbour);
-                        let own_rank = boundary_conflict_rank(side);
+                        let neighbour_rank = rank_of(neighbour);
+                        let own_rank = rank_of(side);
                         if applies_excel_repeating_header_ownership
                             && repeating_header_boundaries.contains(&placement.row_index)
                         {
@@ -2341,9 +2360,7 @@ pub(super) fn resolve_boundary_painted_borders(
             && row_tracks.clone().all(|row| {
                 left_sides
                     .get(&(placement.first_col + placement.col_span, row))
-                    .is_some_and(|neighbour| {
-                        boundary_conflict_rank(neighbour) >= boundary_conflict_rank(side)
-                    })
+                    .is_some_and(|neighbour| rank_of(neighbour) >= rank_of(side))
             })
         {
             resolved.right = None;
@@ -2352,9 +2369,7 @@ pub(super) fn resolve_boundary_painted_borders(
             && row_tracks.clone().all(|row| {
                 right_sides
                     .get(&(placement.first_col, row))
-                    .is_some_and(|neighbour| {
-                        boundary_conflict_rank(neighbour) > boundary_conflict_rank(side)
-                    })
+                    .is_some_and(|neighbour| rank_of(neighbour) > rank_of(side))
             })
         {
             resolved.left = None;
@@ -2509,16 +2524,13 @@ pub(super) fn resolve_boundary_painted_borders(
     // prints this frame is unmeasured; the frame is gated on
     // prints_headings alone until a GT probe answers it).
     if table.prints_headings {
-        let frame_rank: BoundaryConflictRank = boundary_conflict_rank(&print_heading_frame_side());
+        let frame_rank: BoundaryConflictRank = rank_of(&print_heading_frame_side());
         // A strictly heavier declared band keeps its boundary (GT for a
         // heavy cell border meeting the frame is unmeasured; erring toward
         // the author's declaration); equal-rank sides — the heading gray
         // rules — yield to the frame, as GT clips them to its interior.
         let force_frame = |slot: &mut Option<BorderSide>| {
-            if !slot
-                .as_ref()
-                .is_some_and(|side| boundary_conflict_rank(side) > frame_rank)
-            {
+            if !slot.as_ref().is_some_and(|side| rank_of(side) > frame_rank) {
                 *slot = Some(print_heading_frame_side());
             }
         };
@@ -3053,9 +3065,10 @@ fn write_word_page_end_rules(
             }
             let first_slot: usize = boundary * num_cols + placement.first_col;
             for slot in &mut rules[first_slot..first_slot + placement.col_span] {
-                if slot.is_none_or(|current| {
-                    boundary_conflict_rank(side) > boundary_conflict_rank(current)
-                }) {
+                let rank_of = |side: &BorderSide| {
+                    boundary_conflict_rank(side, TableBorderPaintModel::WordPositiveAxisBands)
+                };
+                if slot.is_none_or(|current| rank_of(side) > rank_of(current)) {
                     *slot = Some(side);
                 }
             }
