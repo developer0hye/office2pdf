@@ -19,6 +19,8 @@ mod empty_columns;
 mod fit_to_page;
 #[path = "xlsx_indent.rs"]
 mod indent;
+#[path = "xlsx_line_end_spaces.rs"]
+mod line_end_spaces;
 #[path = "xlsx_margin_state.rs"]
 mod margin_state;
 #[path = "xlsx_paper_state.rs"]

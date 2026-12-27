@@ -57,10 +57,21 @@ pub(in super::super) struct ScannedRun {
     /// an entry.
     line_break_clears: Vec<Option<BreakClear>>,
     /// The VML horizontal rules the run's own `w:pict` holds (issue #2251).
-    horizontal_rules: Vec<HorizontalRule>,
+    horizontal_rules: Vec<ScannedHorizontalRule>,
+    /// The page and column breaks of the run.
+    layout_break_count: usize,
     note_references: Vec<ScannedNoteReference>,
     /// The tabs, breaks and symbols of the run.
     mark_count: usize,
+}
+
+/// A horizontal rule of a run.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(in super::super) struct ScannedHorizontalRule {
+    pub(in super::super) rule: HorizontalRule,
+    /// How many of the run's page and column breaks precede it, which tells the page or
+    /// column that it is on.
+    pub(in super::super) layout_breaks_before: usize,
 }
 
 /// A note reference of a run.
@@ -80,7 +91,7 @@ pub(in super::super) struct RunScan<'a> {
     /// One entry per `w:br` line break of the run, in order, or none at all when
     /// the scan cannot vouch for them.
     pub(in super::super) line_break_clears: &'a [Option<BreakClear>],
-    pub(in super::super) horizontal_rules: &'a [HorizontalRule],
+    pub(in super::super) horizontal_rules: &'a [ScannedHorizontalRule],
     /// The run's note references in order, or `None` where the scan cannot
     /// vouch for the run.
     pub(in super::super) note_references: Option<&'a [ScannedNoteReference]>,
@@ -243,7 +254,11 @@ impl RunScanContext {
                     && let Some((paragraph, run)) = pict_run
                     && let Some(rule) = horizontal_rule(&reader, &element)
                 {
-                    paragraphs[paragraph].value[run].horizontal_rules.push(rule);
+                    let run: &mut ScannedRun = &mut paragraphs[paragraph].value[run];
+                    run.horizontal_rules.push(ScannedHorizontalRule {
+                        rule,
+                        layout_breaks_before: run.layout_break_count,
+                    });
                 }
                 skipped_depth += usize::from(!is_empty && is_skipped_subtree(name.as_ref()));
                 continue;
@@ -316,17 +331,18 @@ impl RunScanContext {
                     }
                 }
                 b"br" => {
-                    if let Some((paragraph, run)) = current_run(&open_paragraphs, &open_runs)
-                        && !matches!(
+                    if let Some((paragraph, run)) = current_run(&open_paragraphs, &open_runs) {
+                        let run: &mut ScannedRun = &mut paragraphs[paragraph].value[run];
+                        if matches!(
                             attribute_value(&reader, &element, b"type").as_deref(),
                             Some("page" | "column")
-                        )
-                    {
-                        paragraphs[paragraph].value[run]
-                            .line_break_clears
-                            .push(parse_break_clear(
+                        ) {
+                            run.layout_break_count += 1;
+                        } else {
+                            run.line_break_clears.push(parse_break_clear(
                                 attribute_value(&reader, &element, b"clear").as_deref(),
                             ));
+                        }
                     }
                 }
                 b"footnoteReference" | b"endnoteReference" => {
@@ -450,6 +466,7 @@ mod tests {
             ligatures,
             line_break_clears: Vec::new(),
             horizontal_rules: Vec::new(),
+            layout_break_count: 0,
             note_references: Vec::new(),
             mark_count: 0,
         }
@@ -457,7 +474,13 @@ mod tests {
 
     fn rule_run(horizontal_rules: Vec<HorizontalRule>) -> ScannedRun {
         ScannedRun {
-            horizontal_rules,
+            horizontal_rules: horizontal_rules
+                .into_iter()
+                .map(|rule| ScannedHorizontalRule {
+                    rule,
+                    layout_breaks_before: 0,
+                })
+                .collect(),
             ..ScannedRun::default()
         }
     }
@@ -533,6 +556,31 @@ mod tests {
                 ],
             ]
         );
+    }
+
+    /// A rule in the run of a page or column break counts the breaks before it. A line
+    /// break starts no page, and a break of another run is not one of this run's.
+    #[test]
+    fn counts_the_page_and_column_breaks_of_its_run_before_a_rule() {
+        let rule = r#"<w:pict><v:rect style="width:0;height:1.5pt" o:hr="t"/></w:pict>"#;
+        let xml = format!(
+            r#"<w:document xmlns:w="urn:w" xmlns:v="urn:v" xmlns:o="urn:o"><w:body><w:p>
+                <w:r>{rule}<w:br w:type="page"/><w:br/>{rule}<w:br w:type="column"/>{rule}</w:r>
+                <w:r>{rule}</w:r>
+            </w:p></w:body></w:document>"#
+        );
+
+        let breaks_before: Vec<Vec<usize>> = scanned(&xml)
+            .remove(0)
+            .into_iter()
+            .map(|run| {
+                run.horizontal_rules
+                    .iter()
+                    .map(|rule| rule.layout_breaks_before)
+                    .collect()
+            })
+            .collect();
+        assert_eq!(breaks_before, [vec![0, 1, 2], vec![0]]);
     }
 
     #[test]

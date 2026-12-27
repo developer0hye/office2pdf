@@ -268,6 +268,18 @@ pub enum HFInline {
     PositionedTab(PositionedTab),
 }
 
+impl HFInline {
+    /// Whether Word counts the element in the height of a line that holds text
+    /// ([`Run::counts_in_line_height`]).
+    pub(crate) fn counts_in_line_height(&self) -> bool {
+        match self {
+            Self::Run(run) => run.counts_in_line_height(),
+            Self::PositionedTab(_) => false,
+            Self::Image(_) | Self::PageNumber(_) | Self::TotalPages(_) => true,
+        }
+    }
+}
+
 /// Block-level content elements.
 #[derive(Debug, Clone)]
 pub enum Block {
@@ -1736,6 +1748,25 @@ pub struct Run {
     pub inline_box: Option<Box<InlineTextBox>>,
 }
 
+impl Run {
+    /// Whether Word counts the run in the height of a line that holds text
+    /// ([`text_counts_in_line_height`]).
+    pub(crate) fn counts_in_line_height(&self) -> bool {
+        self.inline_box.is_some()
+            || self.footnote.is_some()
+            || text_counts_in_line_height(&self.text)
+    }
+}
+
+/// Whether Word counts text of its run's size in the height of a line that holds other
+/// text. It leaves out tabs, line breaks and spaces, but not a no-break space (issue
+/// #2328).
+pub(crate) fn text_counts_in_line_height(text: &str) -> bool {
+    const NO_BREAK_SPACE: char = '\u{a0}';
+    text.chars()
+        .any(|character| !character.is_whitespace() || character == NO_BREAK_SPACE)
+}
+
 /// In-text marker for a `PAGE` field's result in [`Run::text`]: the renderer
 /// draws the number of the page the run lands on in its place, in the run's
 /// style. A header or footer table cell holds ordinary runs rather than
@@ -1992,6 +2023,8 @@ pub struct TableCell {
     pub col_span: u32,
     pub row_span: u32,
     pub border: Option<CellBorder>,
+    /// The rules between the corners of a Word table cell. They take no room.
+    pub diagonals: Option<Box<CellDiagonals>>,
     pub background: Option<Color>,
     /// Opacity declared by the cell background color, from transparent `0.0`
     /// through opaque `1.0`. `None` keeps the legacy opaque paint.
@@ -2062,6 +2095,7 @@ impl Default for TableCell {
             col_span: 1,
             row_span: 1,
             border: None,
+            diagonals: None,
             background: None,
             background_alpha: None,
             data_bar: None,
@@ -2087,6 +2121,20 @@ pub struct CellBorder {
     pub bottom: Option<BorderSide>,
     pub left: Option<BorderSide>,
     pub right: Option<BorderSide>,
+}
+
+/// The rules between the corners of a Word table cell (`w:tl2br` and `w:tr2bl`).
+///
+/// They run in the room that the rules around the cell leave, over its text. A row that
+/// continues on the next page has them in each of its parts.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct CellDiagonals {
+    /// From the upper left to the lower right corner.
+    pub falling: Option<BorderSide>,
+    /// From the upper right to the lower left corner.
+    pub rising: Option<BorderSide>,
+    /// The distance of the upper corners from the rule above the row, in points.
+    pub top_inset_pt: f64,
 }
 
 /// Border line style (dash pattern).

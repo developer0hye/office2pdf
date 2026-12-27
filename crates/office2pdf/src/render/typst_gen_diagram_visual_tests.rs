@@ -6978,15 +6978,21 @@ fn an_excel_worksheet_chart_seats_its_category_and_bottom_legend_bands() {
     let source = framed_chart_source(&chart, EXCEL_GIFT_CHART_FRAME.0, EXCEL_GIFT_CHART_FRAME.1);
 
     let category_top = placed_box_holding(&source, "May").dy;
-    let legend_top = legend_entry_y(&source, "Birthday Budget");
 
     assert!(
         (category_top - 257.536).abs() <= 0.02,
         "category-label band top {category_top}pt, native-derived 257.536pt; got:\n{source}"
     );
+
+    // Excel 16.118.1 puts this 9pt Segoe UI legend 360.144pt down the page,
+    // sheet point 439.200 (#1748). The crate holds that face's metrics.
+    chart.text_font_family = Some("Segoe UI".to_string());
+    let source = framed_chart_source(&chart, EXCEL_GIFT_CHART_FRAME.0, EXCEL_GIFT_CHART_FRAME.1);
+    let legend_baseline =
+        EXCEL_GIFT_CHART_SPACE_FRAME_TOP + legend_entry_baseline(&source, "Birthday Budget");
     assert!(
-        (legend_top - 289.685).abs() <= 0.02,
-        "bottom-legend band top {legend_top}pt, native-derived 289.685pt; got:\n{source}"
+        (legend_baseline - 439.200).abs() <= 0.4,
+        "bottom-legend baseline at sheet point {legend_baseline}, native 439.200; got:\n{source}"
     );
 }
 
@@ -7017,26 +7023,84 @@ fn excel_worksheet_band_seats_follow_the_native_size_probes() {
         );
     }
 
-    let legend_tops = [
+    // A legend face nobody can measure has no line box to seat the row by, so
+    // it keeps the cadence of the #1240 size probes.
+    let unmeasured_legend_tops = [
         (7.0, 292.0852),
         (9.0, 289.6852),
         (11.0, 287.2852),
         (14.0, 284.1852),
         (18.0, 280.3852),
     ];
-    for (size_pt, expected_top) in legend_tops {
-        let mut chart = combo_budget_chart();
-        chart.text_font_family = Some("Calibri".to_string());
-        chart.category_axis_text_style.size_pt = Some(9.0);
-        chart.legend_text_style.size_pt = Some(size_pt);
-        chart.value_axis_text_style.size_pt = Some(9.0);
-        let source =
-            framed_chart_source(&chart, EXCEL_GIFT_CHART_FRAME.0, EXCEL_GIFT_CHART_FRAME.1);
+    for (size_pt, expected_top) in unmeasured_legend_tops {
+        let source = bottom_legend_source("Face Nobody Installs", size_pt, EXCEL_GIFT_CHART_FRAME);
         let actual_top = legend_entry_y(&source, "Birthday Budget");
         assert!(
             (actual_top - expected_top).abs() <= 0.001,
             "{size_pt}pt legend top {actual_top}pt, expected {expected_top}pt"
         );
+    }
+}
+
+/// The combo chart with a bottom legend of one face and size in one frame.
+fn bottom_legend_source(face: &str, size_pt: f64, frame: (f64, f64)) -> String {
+    let mut chart = combo_budget_chart();
+    chart.text_font_family = Some(face.to_string());
+    chart.category_axis_text_style.size_pt = Some(9.0);
+    chart.legend_text_style.size_pt = Some(size_pt);
+    chart.value_axis_text_style.size_pt = Some(9.0);
+    framed_chart_source(&chart, frame.0, frame.1)
+}
+
+/// How far native Excel seats a bottom-legend baseline above the frame's
+/// bottom edge, for the two faces whose metrics the crate holds. Every row is
+/// one chart of the #1748 matrix, whose frames all sit on different heights of
+/// the page.
+#[test]
+fn a_worksheet_bottom_legend_keeps_the_native_distance_from_the_frame_bottom() {
+    let native: [(&str, &[(f64, f64)]); 2] = [
+        (
+            "Segoe UI",
+            &[
+                (6.0, 11.960),
+                (7.0, 11.340),
+                (8.0, 11.560),
+                (9.0, 11.900),
+                (10.0, 12.120),
+                (11.0, 12.460),
+                (12.0, 12.920),
+                (14.0, 13.500),
+                (16.0, 14.200),
+                (18.0, 14.780),
+            ],
+        ),
+        (
+            "Calibri",
+            &[
+                (6.0, 11.000),
+                (7.0, 11.340),
+                (8.0, 11.560),
+                (9.0, 11.660),
+                (10.0, 11.880),
+                (11.0, 13.180),
+                (12.0, 13.400),
+                (14.0, 13.740),
+                (16.0, 14.200),
+                (18.0, 14.780),
+            ],
+        ),
+    ];
+    let frame: (f64, f64) = (255.0, 125.0);
+    for (face, rows) in native {
+        for &(size_pt, native_from_bottom) in rows {
+            let source = bottom_legend_source(face, size_pt, frame);
+            let from_bottom: f64 = frame.1 - legend_entry_baseline(&source, "Birthday Budget");
+            assert!(
+                (from_bottom - native_from_bottom).abs() <= 0.4,
+                "{face} {size_pt}pt: baseline {from_bottom}pt above the frame bottom, native \
+                 {native_from_bottom}pt"
+            );
+        }
     }
 }
 
@@ -7492,6 +7556,21 @@ fn legend_entry_y(source: &str, label: &str) -> f64 {
         .expect("the entry is placed")
 }
 
+/// The baseline a legend entry's label is placed on: the entry's `dy` plus
+/// the `top-edge` its text declares.
+fn legend_entry_baseline(source: &str, label: &str) -> f64 {
+    let marker: String = format!("[{label}]])");
+    let index: usize = source.find(&marker).expect("the entry is drawn");
+    let line_start: usize = source[..index].rfind('\n').map_or(0, |at| at + 1);
+    let top_edge: f64 = source[line_start..index]
+        .split("top-edge: ")
+        .nth(1)
+        .and_then(|rest| rest.split("pt").next())
+        .and_then(|value| value.trim().parse::<f64>().ok())
+        .expect("the label declares its top-edge");
+    legend_entry_y(source, label) + top_edge
+}
+
 fn horizontal_value_axis_label_y(source: &str, label: &str) -> f64 {
     let marker: String = format!(")[{label}]]])");
     let line = source
@@ -7866,6 +7945,179 @@ fn gift_budget_compiled_six_point_legend_keys_match_native_bounds() {
         );
         assert!(((actual.3 - actual.1) - (bottom - top)).abs() < 0.01);
     }
+}
+
+/// The public workbook with only the legend's `a:defRPr/@sz` changed, against
+/// native Excel for Mac 16.118.1 exports of the same packages, in points of
+/// the page (#1748).
+///
+/// Excel centres the filled keys and the line series' sample on one row that
+/// is not the label's: a key ends 0.72pt below a 6pt baseline but above a 9pt
+/// or 18pt one.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn gift_budget_compiled_bottom_legend_seats_labels_and_keys_like_native() {
+    // (legend size, native label baseline, native key centre, native key height)
+    let native: [(u32, f64, f64, f64); 6] = [
+        (600, 359.947, 359.189, 2.945),
+        (700, 360.538, 358.649, 3.436),
+        (900, 360.144, 357.570, 4.417),
+        (1200, 359.357, 355.950, 5.889),
+        (1400, 358.766, 354.870, 6.871),
+        (1800, 357.586, 352.709, 8.836),
+    ];
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1603_gift_budget.xlsx");
+    for (size, native_baseline, native_centre, native_height) in native {
+        // The 9pt row is the unchanged workbook.
+        let package: Vec<u8> = if size == 900 {
+            data.to_vec()
+        } else {
+            repackaged_with_part(data, "xl/charts/chart1.xml", |xml| {
+                let legend_start: usize = xml.find("<c:legend>").expect("the chart has a legend");
+                let legend_end: usize = xml.find("</c:legend>").expect("the legend closes");
+                let legend: &str = &xml[legend_start..legend_end];
+                assert_eq!(legend.matches("sz=\"900\"").count(), 1);
+                format!(
+                    "{}{}{}",
+                    &xml[..legend_start],
+                    legend.replacen("sz=\"900\"", &format!("sz=\"{size}\""), 1),
+                    &xml[legend_end..]
+                )
+            })
+        };
+        let (doc, _) = crate::parser::Parser::parse(
+            &crate::parser::xlsx::XlsxParser,
+            &package,
+            &crate::config::ConvertOptions::default(),
+        )
+        .expect("the controlled package parses");
+        let output = generate_typst(&doc).unwrap();
+        let pages =
+            crate::render::pdf::compiled_page_paint_sequences(&output.source, &output.images)
+                .expect("the controlled package compiles");
+        let keys: Vec<(f64, f64, f64, f64)> = pages[1]
+            .iter()
+            .filter(|paint| {
+                let (left, top, right, bottom) = paint.bounds;
+                paint.rectangle_fill.is_some()
+                    && (right - left - 15.744).abs() < 0.01
+                    && top > 340.0
+                    && bottom < 365.0
+            })
+            .map(|paint| paint.bounds)
+            .collect();
+        assert_eq!(keys.len(), 3, "{size}: three filled keys");
+        for (_, top, _, bottom) in keys {
+            let centre: f64 = (top + bottom) / 2.0;
+            assert!(
+                (centre - native_centre).abs() < 0.05,
+                "{size}: native key centre {native_centre}, got {centre}"
+            );
+            assert!(
+                ((bottom - top) - native_height).abs() < 0.01,
+                "{size}: native key height {native_height}, got {}",
+                bottom - top
+            );
+        }
+        // The overlaid line series' sample stroke shares the keys' row centre.
+        let samples: Vec<f64> = pages[1]
+            .iter()
+            .filter(|paint| {
+                let (left, top, right, bottom) = paint.bounds;
+                paint.stroke.is_some()
+                    && (right - left - 15.744).abs() < 0.01
+                    && top > 340.0
+                    && bottom < 365.0
+            })
+            .map(|paint| (paint.bounds.1 + paint.bounds.3) / 2.0)
+            .collect();
+        assert_eq!(samples.len(), 1, "{size}: one line-series sample");
+        assert!(
+            (samples[0] - native_centre).abs() < 0.05,
+            "{size}: native sample line {native_centre}, got {}",
+            samples[0]
+        );
+
+        let runs =
+            crate::render::pdf::compiled_text_runs_with_images(&output.source, &output.images, 1)
+                .expect("the controlled package compiles");
+        let labels: Vec<_> = runs
+            .iter()
+            .filter(|run| run.text.contains("Budget") || run.text.contains("Spent"))
+            .collect();
+        assert_eq!(labels.len(), 4, "{size}: four legend labels");
+        for label in labels {
+            assert!(
+                (label.baseline_pt - native_baseline).abs() < 0.33,
+                "{size}: {} native baseline {native_baseline}, got {}",
+                label.text,
+                label.baseline_pt
+            );
+        }
+    }
+}
+
+/// The public workbook printed unscaled, so its chart crosses two pages.
+/// Native Excel writes the axis and legend text on the page that shows it and
+/// the last three months on the next one; the clip alone left all of it in
+/// the text of both (#1736).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_unfitted_gift_chart_writes_each_page_only_the_text_it_shows() {
+    let package: Vec<u8> = repackaged_with_part(
+        include_bytes!("../../../../tests/fixtures/xlsx/issue_1603_gift_budget.xlsx"),
+        "xl/worksheets/sheet2.xml",
+        |xml| {
+            assert_eq!(xml.matches("fitToPage=\"true\"").count(), 1);
+            xml.replacen("fitToPage=\"true\"", "fitToPage=\"false\"", 1)
+        },
+    );
+    let (doc, _) = crate::parser::Parser::parse(
+        &crate::parser::xlsx::XlsxParser,
+        &package,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the controlled package parses");
+    let output = generate_typst(&doc).unwrap();
+    let chart_text = |page: usize| -> Vec<String> {
+        const LEGEND: [&str; 4] = [
+            "Birthday Budget",
+            "Holiday Budget",
+            "Other Gift Budget",
+            "Amount Spent",
+        ];
+        const MONTHS: [&str; 12] = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        ];
+        crate::render::pdf::compiled_text_runs_with_images(&output.source, &output.images, page)
+            .expect("the controlled package compiles")
+            .into_iter()
+            .map(|run| run.text)
+            .filter(|text| {
+                text == "$200" || LEGEND.contains(&text.as_str()) || MONTHS.contains(&text.as_str())
+            })
+            .collect()
+    };
+    assert_eq!(
+        chart_text(1),
+        [
+            "$200",
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Birthday Budget",
+            "Holiday Budget",
+            "Other Gift Budget",
+            "Amount Spent",
+        ]
+    );
+    assert_eq!(chart_text(2), ["Oct", "Nov", "Dec"]);
 }
 
 /// The data-table fallback prints each value through the format its series

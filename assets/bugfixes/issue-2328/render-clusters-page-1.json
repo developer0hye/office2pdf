@@ -1,0 +1,1207 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 168.96,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-92fc84909a9a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.6,
+        "x": 80.16,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-7130fefe29fd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.6,
+        "x": 209.28,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-d2b708cdf7cf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.12,
+        "x": 350.88,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-5d7a038b33d0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.12,
+        "x": 90.24,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-64f9ef4b63e7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 10.08,
+        "x": 416.16,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-a34c1392e793",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.48,
+        "x": 164.64,
+        "y": 68.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-8fcdfd9ea1b4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.6,
+        "x": 500.64,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-adaa4794ffcc",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 88.8,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-8e26e71aced1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 172.8,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-240a3350bb06",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 478.56,
+        "y": 68.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-bcf1b8ddd20e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 320.64,
+        "y": 69.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-f7dba74a9829",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 152.64,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-0c8e2877fe45",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 72.48,
+        "y": 154.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-2938bb47b508",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 106.08,
+        "y": 179.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-97ac2579c2d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.64,
+        "x": 80.16,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-1c1e6ef6f8fd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 120.48,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-71fbc6f9a1bf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-e49229968c6d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 180.0,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-223345655bb2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 99.84,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-d03fe81b68b9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 106.56,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-8c1d9b988390",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 132.0,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-6838ceb2fd3c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 79.2,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-7e95f6ce3a21",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 132.48,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-0ccd44439b1b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 83.04,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-6f25f319fb59",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 181.44,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-8bd0642b5077",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 81.12,
+        "y": 179.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-392f6a8450ce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 151.68,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-2ee78670816c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 296.64,
+        "y": 68.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-fee976dcc73c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 105.6,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-482f1042f9af",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 10.08,
+        "x": 241.92,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-9cf14f5ce81a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 133.44,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-6d5d7e409023",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.48,
+        "y": 143.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-0189ee821123",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 80.64,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-68dbfece811e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 165.12,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-d95024436189",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 192.0,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-5b2ea1c43182",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 174.24,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-b6f8700745de",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 215.52,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-5bd9b59a0b39",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 204.96,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-111cf2fbfae9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-f57c037e1935",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 461.28,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-1dea2a952afa",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 264.0,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-2628a7b3dfbb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 286.56,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-9740cfde234c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 90.24,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-202aad903568",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 387.36,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-0ecbd20611fe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.96,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-d7fa6786d26d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 338.4,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-bd4a48156342",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 444.48,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-0869785ac825",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 138.24,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-6ed1f0c7fecb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-34b20dc49bfd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 179.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-f03a610e2686",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 197.76,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-93bc079c55d6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 367.2,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-4056141f571e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 191.52,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-0dfdbd50fa63",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 147.84,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-126ad256d0e4",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 147.36,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-bfb7c1134277",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 147.84,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-8d18efab697c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 517.92,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-b767e01316b6",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 112.32,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-7b5da5b67355",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 451.68,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-35f2c3a66366",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 180.0,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-a348d6d9f897",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 492.96,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-d9dce332299f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 439.2,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-1923c7df9d65",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 487.68,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-3c64cfdc0227",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 228.96,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-62dda0e09204",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 453.6,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-4cffc6ffe85e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 10.08,
+        "x": 146.88,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-80919c7456c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 446.4,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-484d51da2091",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 402.24,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-b3cb1f84979f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 468.48,
+        "y": 68.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-eb02f36e2cf0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 473.28,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-44de8f961830",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 184.8,
+        "y": 774.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-1a267ffd4195",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 132.0,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-5b73c9aea8ef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 204.48,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 14 lines have Word's words and wraps. The baselines are at most 0.17pt from Word's (the first line of the footer, 18pt high, is the farthest) and the widths differ by at most 0.2%. Word's export rounds each line to 0.24pt, ours does not, so the edges of the letters differ by a part of a pixel. Before the change the lines of the header stood up to 12.1pt too high, those of the footer up to 5.1pt too high, and the body 3.7pt to 3.9pt too low."
+      },
+      "id": "p1-47df72497daf",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 74,
+    "duplicate": 0,
+    "total": 74,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

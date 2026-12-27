@@ -1,3 +1,5 @@
+mod excel_centred_lines;
+mod excel_chart_window_text;
 mod excel_fill_paint;
 mod excel_glyph_pacing;
 mod excel_paper_map;
@@ -8,6 +10,7 @@ pub mod pdf;
 mod powerpoint_line_paint;
 mod sheet_blank_pages;
 pub mod typst_gen;
+mod word_cell_diagonals;
 mod word_justified_gap_phases;
 mod word_table_border_paint;
 pub(crate) mod word_text_layer;

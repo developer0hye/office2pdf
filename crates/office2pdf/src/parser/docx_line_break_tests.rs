@@ -173,8 +173,16 @@ fn an_empty_line_after_a_break_keeps_its_height() {
     let line_pt: f64 = at(&two, "b") - at(&two, "a");
     let apart = footer(&(run("a") + BREAK + BREAK + &run("b")));
     assert!((at(&apart, "b") - at(&apart, "a") - 2.0 * line_pt).abs() < 0.1);
-    // A footer ends at a fixed place, so the empty line lifts the others.
-    let last = footer(&(run("a") + BREAK + &run("b") + BREAK));
+    // A footer ends at a fixed place, so the empty line lifts the others. No break ends
+    // it, so it is as high as the paragraph mark, which has the font of the text here
+    // (issue #2328).
+    const MARK: &str =
+        r#"<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr>"#;
+    let content: String = run("a") + BREAK + &run("b") + BREAK;
+    let last = placed_text(
+        "<w:p/>",
+        &format!("<w:p><w:pPr>{NO_SPACE}{MARK}</w:pPr>{content}</w:p>"),
+    );
     assert!(
         (at(&two, "b") - at(&last, "b") - line_pt).abs() < 0.1,
         "{two:?} {last:?}"

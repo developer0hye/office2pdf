@@ -1788,18 +1788,29 @@ fn convert_hf_paragraph(
     }
 
     // Word gives an empty paragraph a line of its own, sized from the
-    // paragraph mark, and the header's height counts it (issue #2056). The
-    // mark resolves through the run cascade, as a body paragraph's does
+    // paragraph mark, and the header's height counts it (issue #2056). So does the
+    // last line of any other where it holds nothing but tabs or spaces (issue
+    // #2328). The mark resolves through the run cascade, as a body paragraph's does
     // (issue #1700).
-    if elements.is_empty() {
+    let is_line_break =
+        |element: &HFInline| matches!(element, HFInline::Run(run) if run.text == "\n");
+    let has_open_last_line: bool = elements
+        .iter()
+        .rev()
+        .take_while(|element| !is_line_break(element))
+        .all(|element| !element.counts_in_line_height());
+    if has_open_last_line {
         style.paragraph_mark_text_style = Some(Box::new(resolve_run_style(
             &paragraph.property.run_property,
             resolved_style,
             styles.style_map,
             styles.theme_fonts,
         )));
-        // TODO(#2062): Word gives every empty story paragraph that line; only
-        // one that anchors a drawing is drawn as one so far.
+    }
+    // TODO(empty lines of flowed stories): Word gives every empty story paragraph
+    // that line. Stories drawn as line boxes draw it; the other forms draw only
+    // one that anchors a drawing (issue #2062).
+    if elements.is_empty() {
         style.holds_anchored_drawing = overlays.len() > overlays_before;
     }
 

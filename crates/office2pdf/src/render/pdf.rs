@@ -671,9 +671,13 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     super::powerpoint_line_paint::adjust_paragraph_marks(&mut pages);
     super::excel_fill_paint::adjust_cell_fills(&mut pages);
     super::word_table_border_paint::paint_auto_cell_edges(&mut pages);
+    super::word_cell_diagonals::paint_cell_diagonals(&mut pages);
     super::excel_glyph_pacing::pace_sheet_glyphs_on_whole_points(&mut pages);
     super::word_justified_gap_phases::spread_justified_gaps_as_word_does(&mut pages);
     super::word_text_layer::write_text_as_word_does(&mut pages);
+    // Before the blank pages go: a page-column that hides all the text of a
+    // chart may have nothing else on it.
+    super::excel_chart_window_text::drop_text_outside_chart_windows(&mut pages);
     // It only removes pages, and only those codegen marked.
     super::sheet_blank_pages::drop_blank_sheet_pages(&mut pages);
     // Last: the other passes work in the page's own coordinates.
@@ -803,6 +807,9 @@ pub(crate) struct PlacedTextRun {
     pub ink_end_pt: f64,
     /// The run's solid paint as 8-bit RGBA; `None` for a gradient or tiling.
     pub fill_rgba: Option<[u8; 4]>,
+    /// Page-space left and right edges of the run's glyph ink, or `None` for
+    /// a run without ink, such as a space. Meaningful only for an unturned run.
+    pub ink_x_extent_pt: Option<(f64, f64)>,
 }
 
 /// Every text run the compiled document places on `page_index`, in layout order.
@@ -902,6 +909,7 @@ fn compiled_text_runs_with_line_seating(
                         typst::visualize::Paint::Solid(color) => Some(color.to_vec4_u8()),
                         _ => None,
                     },
+                    ink_x_extent_pt: page_ink_x_extent_pt(text, at),
                 }),
                 _ => {}
             }
@@ -920,6 +928,13 @@ fn compiled_text_runs_with_line_seating(
             .iter()
             .map(|glyph| glyph.x_advance.at(text.size).to_pt())
             .sum()
+    }
+
+    fn page_ink_x_extent_pt(text: &typst::text::TextItem, at: Transform) -> Option<(f64, f64)> {
+        let ink = text.bbox();
+        let (left, right): (f64, f64) = (ink.min.x.to_pt(), ink.max.x.to_pt());
+        let on_page = |x: f64| at.tx.to_pt() + at.sx.get() * x;
+        (left <= right).then(|| (on_page(left), on_page(right)))
     }
 
     // The same font set the conversion pipeline compiles with, so a probe sees

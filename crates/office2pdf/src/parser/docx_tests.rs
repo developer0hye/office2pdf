@@ -110,6 +110,8 @@ fn first_table(doc: &Document) -> &crate::ir::Table {
     panic!("No Table block found");
 }
 
+#[path = "docx_cell_diagonal_tests.rs"]
+mod cell_diagonal_tests;
 #[path = "docx_negative_margin_tests.rs"]
 mod negative_margin_tests;
 #[path = "docx_table_region_tests.rs"]
@@ -1693,6 +1695,9 @@ mod story_field_tests;
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_story_inline_picture_tests.rs"]
 mod story_inline_picture_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_story_line_size_tests.rs"]
+mod story_line_size_tests;
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_story_numbering_tests.rs"]
 mod story_numbering_tests;

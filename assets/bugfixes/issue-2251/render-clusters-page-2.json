@@ -1,0 +1,119 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 399.5136,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 208.32,
+        "x": 314.88,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p2-7bdcb342bcb6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 299.7504,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 207.84,
+        "x": 315.36,
+        "y": 81.6
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p2-0caf896d104b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 299.7504,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 207.84,
+        "x": 315.36,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p2-94d7352d8069",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 200.9088,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 104.64,
+        "x": 123.36,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p2-aa567cbdd444",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 200.6784,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 208.32,
+        "x": 314.88,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p2-e434b2de0e0e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 151.6032,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 104.64,
+        "x": 123.36,
+        "y": 81.6
+      },
+      "disposition": {
+        "issue": "#2251",
+        "kind": "issue",
+        "note": "Every rule stands on Word's page and in Word's column, at Word's width, and the text around it matches Word's within 0.03pt vertically. The rule itself is 2.70pt lower than Word for Mac 16.118 draws it (its outline spans y 81.83 to 83.67 at a page top, Word's 79.12 to 80.97), and it is a black outline where Word for Mac fills a grey gradient. The black outline is the one in the public Word reference PDFs that the renderer follows. A paragraph that holds only a rule, with no break, has the same differences before this change; they stay with the rule drawing of this issue."
+      },
+      "id": "p2-61664384cf81",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 6,
+    "duplicate": 0,
+    "total": 6,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

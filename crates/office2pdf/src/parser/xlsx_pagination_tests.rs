@@ -21,6 +21,7 @@ fn cell(text: &str) -> TableCell {
         col_span: 1,
         row_span: 1,
         border: None,
+        diagonals: None,
         background: None,
         background_alpha: None,
         data_bar: None,

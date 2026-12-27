@@ -1263,3 +1263,114 @@ fn a_frame_holding_what_a_placed_frame_cannot_stays_whole_in_the_flow() {
         );
     }
 }
+
+/// `content` in a block-level content control.
+#[cfg(not(target_arch = "wasm32"))]
+fn content_control(content: &str) -> String {
+    format!(
+        r#"<w:sdt><w:sdtPr><w:id w:val="1"/></w:sdtPr><w:sdtContent>{content}</w:sdtContent></w:sdt>"#
+    )
+}
+
+/// A block-level content control (`w:sdt`) only marks its content up, so the frames in it
+/// are laid out as if it were absent, whether one control holds a whole group of paragraphs
+/// with an equal frame, a part of it, or body text as well. Word for Mac 16.118 exports a
+/// document with these shapes line by line like the same document without the controls
+/// (issue #2231).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn frames_in_a_content_control_are_laid_out_as_without_it() {
+    let fixed: String = page_frame("notBeside", "page", 2000, 1200, r#"w:w="3000""#);
+    let framed = |text: &str| paragraph(&fixed, text);
+    let framed_table: String = format!(
+        r#"<w:tbl><w:tblPr><w:tblW w:w="2000" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="2000" w:type="dxa"/></w:tcPr>{}</w:tc></w:tr></w:tbl>"#,
+        framed("Framed cell")
+    );
+    let offset: String = offset_frame(600, 800, r#"w:hRule="exact" w:hAnchor="page" w:x="2000""#);
+    let empty: String = empty_framed(TOP_MARGIN_FRAME, "");
+    let body = |text: &str| paragraph("", text);
+    let control = |parts: &[String]| content_control(&parts.concat());
+    // (case, the body without controls, the same body with them).
+    let cases: [(&str, String, String); 8] = [
+        (
+            "a group in one control",
+            [framed("One"), framed("Two"), body("Body")].concat(),
+            [control(&[framed("One"), framed("Two")]), body("Body")].concat(),
+        ),
+        (
+            "a group across the edges of a control",
+            [framed("One"), framed("Two"), framed("Three"), body("Body")].concat(),
+            [
+                framed("One"),
+                control(&[framed("Two")]),
+                framed("Three"),
+                body("Body"),
+            ]
+            .concat(),
+        ),
+        (
+            "a group in two controls",
+            [framed("One"), framed("Two"), body("Body")].concat(),
+            [
+                control(&[framed("One")]),
+                control(&[framed("Two")]),
+                body("Body"),
+            ]
+            .concat(),
+        ),
+        (
+            "a control inside a control",
+            [framed("One"), framed("Two"), body("Body")].concat(),
+            [
+                control(&[framed("One"), control(&[framed("Two")])]),
+                body("Body"),
+            ]
+            .concat(),
+        ),
+        (
+            "body text in the control of the group",
+            [framed("One"), framed("Two"), body("In"), body("Behind")].concat(),
+            [
+                control(&[framed("One"), framed("Two"), body("In")]),
+                body("Behind"),
+            ]
+            .concat(),
+        ),
+        (
+            "a table",
+            [framed_table.clone(), body("Body")].concat(),
+            [control(std::slice::from_ref(&framed_table)), body("Body")].concat(),
+        ),
+        (
+            "a frame below its anchor line",
+            [body("Anchor"), paragraph(&offset, "One"), body("Body")].concat(),
+            [
+                body("Anchor"),
+                control(&[paragraph(&offset, "One")]),
+                body("Body"),
+            ]
+            .concat(),
+        ),
+        (
+            "an empty frame at the top margin",
+            [empty.clone(), empty.clone(), full_width_table("Table")].concat(),
+            [
+                control(std::slice::from_ref(&empty)),
+                empty.clone(),
+                control(&[full_width_table("Table")]),
+            ]
+            .concat(),
+        ),
+    ];
+    for (case, bare, controlled) in cases {
+        let bare = page_runs(&compat_frame_docx(&bare, 15), 0);
+        let runs = page_runs(&compat_frame_docx(&controlled, 15), 0);
+        assert_eq!(runs.len(), bare.len(), "{case}: {runs:?}");
+        for (run, bare_run) in runs.iter().zip(&bare) {
+            assert_eq!(run.text, bare_run.text, "{case}");
+            let at = format!("{case}: {:?}", run.text);
+            assert_close(run.left_pt, bare_run.left_pt, &at);
+            assert_close(run.baseline_pt, bare_run.baseline_pt, &at);
+        }
+    }
+}

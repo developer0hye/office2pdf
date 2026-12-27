@@ -1,0 +1,1475 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 12,
+    "out": 12,
+    "matched": 11,
+    "missing": 1,
+    "extra": 1,
+    "deviant": 0,
+    "missing_text": [
+     "_x000D_Sensitivity:Internal"
+    ],
+    "extra_text": [
+     "_x000D_#Sensitivity:Internal"
+    ]
+   },
+   "baseline": {
+    "mean_abs_dy": 0.0,
+    "worst_dy": 0.0,
+    "worst_dy_signed": 0.0,
+    "worst_line": "ABOUTTHETEMPLATE"
+   },
+   "dx0": {
+    "mean_abs": 0.0038172727272725833,
+    "worst": -0.04198999999999842
+   },
+   "width": {
+    "mean_abs_pct": 0.1597191086554677,
+    "worst_pct": 0.46618833659747405
+   },
+   "instances": {
+    "compared": 11,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 0,
+    "fine_shifts": []
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 10,
+    "worst_delta": 0.0
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 2,
+    "out_count": 15,
+    "canonical_gt_count": 2,
+    "canonical_out_count": 2,
+    "matched": 2,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.5,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 2,
+    "raw_geometry_mismatch_samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       50.0,
+       54.0,
+       474.0,
+       145.0
+      ],
+      "out_bbox": [
+       51.0,
+       55.0,
+       474.0,
+       145.0
+      ],
+      "dx": 1.0,
+      "dy": 1.0,
+      "dwidth": -1.0,
+      "dheight": -1.0,
+      "edges": {
+       "left": 1.0,
+       "top": 1.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.5,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "equivalent",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       1
+      ],
+      "out_indices": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "gt_bbox": [
+       50.0,
+       144.0,
+       474.0,
+       418.0
+      ],
+      "out_bbox": [
+       51.0,
+       144.0,
+       474.0,
+       418.0
+      ],
+      "dx": 1.0,
+      "dy": 0.0,
+      "dwidth": -1.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.0,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "coverage_equivalent_count": 2,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       50.0,
+       54.0,
+       474.0,
+       145.0
+      ],
+      "out_bbox": [
+       51.0,
+       55.0,
+       474.0,
+       145.0
+      ],
+      "dx": 1.0,
+      "dy": 1.0,
+      "dwidth": -1.0,
+      "dheight": -1.0,
+      "edges": {
+       "left": 1.0,
+       "top": 1.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.5,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "equivalent",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       1
+      ],
+      "out_indices": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "gt_bbox": [
+       50.0,
+       144.0,
+       474.0,
+       418.0
+      ],
+      "out_bbox": [
+       51.0,
+       144.0,
+       474.0,
+       418.0
+      ],
+      "dx": 1.0,
+      "dy": 0.0,
+      "dwidth": -1.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.0,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "x": {
+     "mean_abs": 1.0,
+     "worst": 1.0
+    },
+    "y": {
+     "mean_abs": 0.5,
+     "worst": 1.0
+    },
+    "width": {
+     "mean_abs": 1.0,
+     "worst": -1.0
+    },
+    "height": {
+     "mean_abs": 0.5,
+     "worst": -1.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 1.0,
+      "worst": 1.0
+     },
+     "top": {
+      "mean_abs": 0.5,
+      "worst": 1.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  },
+  {
+   "lines": {
+    "gt": 34,
+    "out": 34,
+    "matched": 33,
+    "missing": 1,
+    "extra": 1,
+    "deviant": 11,
+    "missing_text": [
+     "_x000D_Sensitivity:Internal"
+    ],
+    "extra_text": [
+     "_x000D_#Sensitivity:Internal"
+    ]
+   },
+   "baseline": {
+    "mean_abs_dy": 0.06176828000000043,
+    "worst_dy": 0.5908800000000554,
+    "worst_dy_signed": 0.5908800000000554,
+    "worst_line": "$140"
+   },
+   "dx0": {
+    "mean_abs": 0.02876109999999528,
+    "worst": -0.7842000000000553
+   },
+   "width": {
+    "mean_abs_pct": 0.5641679461599346,
+    "worst_pct": 3.3874754517725805
+   },
+   "instances": {
+    "compared": 100,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 5,
+    "fine_shifts": [
+     {
+      "label": "$160",
+      "gt_x": 351.4874,
+      "gt_y": 195.60005999999998,
+      "out_x": 351.4874,
+      "out_y": 196.15088,
+      "dx": 0.0,
+      "dy": 0.5508200000000159,
+      "width_pct": -2.2576890352438665
+     },
+     {
+      "label": "$140",
+      "gt_x": 351.4874,
+      "gt_y": 220.55999999999995,
+      "out_x": 351.4874,
+      "out_y": 221.15088,
+      "dx": 0.0,
+      "dy": 0.5908800000000554,
+      "width_pct": -2.2576890352438665
+     },
+     {
+      "label": "$40",
+      "gt_x": 356.3374,
+      "gt_y": 344.64,
+      "out_x": 356.33897,
+      "out_y": 345.15089,
+      "dx": 0.0015700000000151704,
+      "dy": 0.5108900000000176,
+      "width_pct": -2.0118771395865855
+     },
+     {
+      "label": "budgeted",
+      "gt_x": 584.0,
+      "gt_y": 530.0,
+      "out_x": 583.2158,
+      "out_y": 530.0,
+      "dx": -0.7842000000000553,
+      "dy": 0.0,
+      "width_pct": 0.9891020725230774
+     },
+     {
+      "label": "spent",
+      "gt_x": 675.0,
+      "gt_y": 530.0,
+      "out_x": 674.36038,
+      "out_y": 530.0,
+      "dx": -0.6396200000000363,
+      "dy": 0.0,
+      "width_pct": 0.7099292741328219
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 32,
+    "worst_delta": 0.5908800000000554
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 26,
+    "out_count": 76,
+    "canonical_gt_count": 13,
+    "canonical_out_count": 29,
+    "matched": 13,
+    "unmatched_gt": 0,
+    "unmatched_out": 16,
+    "mean_center_delta": 0.008341807692300581,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 2,
+    "geometry_mismatch_count": 1,
+    "geometry_mismatch_samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       14
+      ],
+      "out_indices": [
+       40
+      ],
+      "gt_bbox": [
+       344.9874,
+       132.01260000000002,
+       1360.965,
+       439.9858
+      ],
+      "out_bbox": [
+       344.9874,
+       132.01258,
+       1360.9653899999998,
+       439.98583
+      ],
+      "dx": 0.0,
+      "dy": -2.0000000006348273e-05,
+      "dwidth": 0.00038999999992483936,
+      "dheight": 5.000000004429239e-05,
+      "edges": {
+       "left": 0.0,
+       "top": -2.0000000006348273e-05,
+       "right": 0.00038999999992483936,
+       "bottom": 3.000000003794412e-05
+      },
+      "center_dx": 0.00019499999996241968,
+      "center_dy": 5.000000044219632e-06,
+      "max_abs_delta": 0.00038999999992483936,
+      "visible_coverage": {
+       "status": "different",
+       "mismatch_area_pt2": 4818.0130452819585,
+       "unmodeled_area_pt2": 51338.2831197475,
+       "unmodeled_samples": [
+        [
+         404.0,
+         329.07391,
+         418.0,
+         341.63149606
+        ],
+        [
+         404.0,
+         341.63149606,
+         418.0,
+         342.36850394
+        ],
+        [
+         404.0,
+         342.36850394,
+         418.0,
+         351.0
+        ],
+        [
+         404.0,
+         351.0,
+         418.0,
+         356.0
+        ],
+        [
+         404.0,
+         356.0,
+         418.0,
+         363.0
+        ]
+       ],
+       "mismatch_samples": [
+        [
+         380.1163,
+         142.64407606,
+         404.0,
+         143.38108394000002
+        ],
+        [
+         380.1163,
+         167.63149606,
+         404.0,
+         168.36850394
+        ],
+        [
+         380.1163,
+         192.63149606,
+         404.0,
+         193.36850394
+        ],
+        [
+         380.1163,
+         216.63149606,
+         404.0,
+         217.36850394
+        ],
+        [
+         380.1163,
+         241.63149606,
+         404.0,
+         242.36850394
+        ]
+       ],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       17
+      ],
+      "out_indices": [
+       56
+      ],
+      "gt_bbox": [
+       889.0,
+       329.00004,
+       922.0,
+       391.1924
+      ],
+      "out_bbox": [
+       889.0,
+       329.14778,
+       922.0,
+       391.192837
+      ],
+      "dx": 0.0,
+      "dy": 0.14773999999999887,
+      "dwidth": 0.0,
+      "dheight": -0.14730300000002217,
+      "edges": {
+       "left": 0.0,
+       "top": 0.14773999999999887,
+       "right": 0.0,
+       "bottom": 0.000436999999976706
+      },
+      "center_dx": 0.0,
+      "center_dy": 0.07408850000001621,
+      "max_abs_delta": 0.14773999999999887,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       23
+      ],
+      "out_indices": [
+       73
+      ],
+      "gt_bbox": [
+       861.751,
+       422.3674,
+       880.951,
+       427.7539
+      ],
+      "out_bbox": [
+       861.73538,
+       422.3669,
+       880.93538,
+       427.7537167
+      ],
+      "dx": -0.015620000000012624,
+      "dy": -0.0004999999999881766,
+      "dwidth": 0.0,
+      "dheight": 0.00031669999998484855,
+      "edges": {
+       "left": -0.015620000000012624,
+       "top": -0.0004999999999881766,
+       "right": -0.015620000000012624,
+       "bottom": -0.00018330000000332802
+      },
+      "center_dx": -0.015620000000012624,
+      "center_dy": -0.0003416499999957523,
+      "max_abs_delta": 0.015620000000012624,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       22
+      ],
+      "out_indices": [
+       72
+      ],
+      "gt_bbox": [
+       762.4462,
+       422.3674,
+       781.6462,
+       427.7539
+      ],
+      "out_bbox": [
+       762.4342,
+       422.3669,
+       781.6342000000001,
+       427.7537167
+      ],
+      "dx": -0.011999999999943611,
+      "dy": -0.0004999999999881766,
+      "dwidth": 0.0,
+      "dheight": 0.00031669999998484855,
+      "edges": {
+       "left": -0.011999999999943611,
+       "top": -0.0004999999999881766,
+       "right": -0.011999999999943611,
+       "bottom": -0.00018330000000332802
+      },
+      "center_dx": -0.011999999999943611,
+      "center_dy": -0.0003416499999957523,
+      "max_abs_delta": 0.011999999999943611,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       21
+      ],
+      "out_indices": [
+       71
+      ],
+      "gt_bbox": [
+       660.5513,
+       422.3674,
+       679.7513,
+       427.7539
+      ],
+      "out_bbox": [
+       660.54476,
+       422.3669,
+       679.74476,
+       427.7537167
+      ],
+      "dx": -0.006539999999972679,
+      "dy": -0.0004999999999881766,
+      "dwidth": 0.0,
+      "dheight": 0.00031669999998484855,
+      "edges": {
+       "left": -0.006539999999972679,
+       "top": -0.0004999999999881766,
+       "right": -0.006539999999972679,
+       "bottom": -0.00018330000000332802
+      },
+      "center_dx": -0.006539999999972679,
+      "center_dy": -0.0003416499999957523,
+      "max_abs_delta": 0.006539999999972679,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       14
+      ],
+      "out_indices": [
+       40
+      ],
+      "gt_bbox": [
+       344.9874,
+       132.01260000000002,
+       1360.965,
+       439.9858
+      ],
+      "out_bbox": [
+       344.9874,
+       132.01258,
+       1360.9653899999998,
+       439.98583
+      ],
+      "dx": 0.0,
+      "dy": -2.0000000006348273e-05,
+      "dwidth": 0.00038999999992483936,
+      "dheight": 5.000000004429239e-05,
+      "edges": {
+       "left": 0.0,
+       "top": -2.0000000006348273e-05,
+       "right": 0.00038999999992483936,
+       "bottom": 3.000000003794412e-05
+      },
+      "center_dx": 0.00019499999996241968,
+      "center_dy": 5.000000044219632e-06,
+      "max_abs_delta": 0.00038999999992483936,
+      "visible_coverage": {
+       "status": "different",
+       "mismatch_area_pt2": 4818.0130452819585,
+       "unmodeled_area_pt2": 51338.2831197475,
+       "unmodeled_samples": [
+        [
+         404.0,
+         329.07391,
+         418.0,
+         341.63149606
+        ],
+        [
+         404.0,
+         341.63149606,
+         418.0,
+         342.36850394
+        ],
+        [
+         404.0,
+         342.36850394,
+         418.0,
+         351.0
+        ],
+        [
+         404.0,
+         351.0,
+         418.0,
+         356.0
+        ],
+        [
+         404.0,
+         356.0,
+         418.0,
+         363.0
+        ]
+       ],
+       "mismatch_samples": [
+        [
+         380.1163,
+         142.64407606,
+         404.0,
+         143.38108394000002
+        ],
+        [
+         380.1163,
+         167.63149606,
+         404.0,
+         168.36850394
+        ],
+        [
+         380.1163,
+         192.63149606,
+         404.0,
+         193.36850394
+        ],
+        [
+         380.1163,
+         216.63149606,
+         404.0,
+         217.36850394
+        ],
+        [
+         380.1163,
+         241.63149606,
+         404.0,
+         242.36850394
+        ]
+       ],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "x": {
+     "mean_abs": 0.0026276923076868396,
+     "worst": -0.015620000000012624
+    },
+    "y": {
+     "mean_abs": 0.011481538461536135,
+     "worst": 0.14773999999999887
+    },
+    "width": {
+     "mean_abs": 2.999999999421841e-05,
+     "worst": 0.00038999999992483936
+    },
+    "height": {
+     "mean_abs": 0.011407930769232385,
+     "worst": -0.14730300000002217
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0026276923076868396,
+      "worst": -0.015620000000012624
+     },
+     "top": {
+      "mean_abs": 0.011481538461536135,
+      "worst": 0.14773999999999887
+     },
+     "right": {
+      "mean_abs": 0.002657692307681058,
+      "worst": -0.015620000000012624
+     },
+     "bottom": {
+      "mean_abs": 7.822307692497186e-05,
+      "worst": 0.000436999999976706
+     }
+    }
+   },
+   "noise_floor": 0.12
+  },
+  {
+   "lines": {
+    "gt": 8,
+    "out": 8,
+    "matched": 7,
+    "missing": 1,
+    "extra": 1,
+    "deviant": 1,
+    "missing_text": [
+     "_x000D_Sensitivity:Internal"
+    ],
+    "extra_text": [
+     "_x000D_#Sensitivity:Internal"
+    ]
+   },
+   "baseline": {
+    "mean_abs_dy": 0.055315384615390976,
+    "worst_dy": 0.23970000000002756,
+    "worst_dy_signed": 0.23970000000002756,
+    "worst_line": "Oct"
+   },
+   "dx0": {
+    "mean_abs": 0.00033615384616216313,
+    "worst": -0.001740000000040709
+   },
+   "width": {
+    "mean_abs_pct": 0.05714106439801912,
+    "worst_pct": 0.4226434345033953
+   },
+   "instances": {
+    "compared": 13,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 0,
+    "fine_shifts": []
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 6,
+    "worst_delta": 0.23970000000002756
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 6,
+    "out_count": 38,
+    "canonical_gt_count": 3,
+    "canonical_out_count": 23,
+    "matched": 3,
+    "unmatched_gt": 0,
+    "unmatched_out": 20,
+    "mean_center_delta": 0.33334833333333336,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 2,
+    "raw_geometry_mismatch_samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       472.0,
+       63.0,
+       708.0,
+       113.0
+      ],
+      "out_bbox": [
+       473.0,
+       63.0,
+       708.0,
+       113.0
+      ],
+      "dx": 1.0,
+      "dy": 0.0,
+      "dwidth": -1.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.0,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       1
+      ],
+      "out_indices": [
+       1
+      ],
+      "gt_bbox": [
+       472.0,
+       444.0,
+       708.0,
+       494.0
+      ],
+      "out_bbox": [
+       473.0,
+       444.0,
+       708.0,
+       494.0
+      ],
+      "dx": 1.0,
+      "dy": 0.0,
+      "dwidth": -1.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.0,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "coverage_equivalent_count": 2,
+    "coverage_unmodeled_count": 1,
+    "geometry_mismatch_count": 1,
+    "geometry_mismatch_samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       2
+      ],
+      "out_indices": [
+       2
+      ],
+      "gt_bbox": [
+       -312.0126,
+       132.01260000000002,
+       703.9653,
+       439.9858
+      ],
+      "out_bbox": [
+       -312.0126,
+       132.01258,
+       703.96539,
+       439.98583
+      ],
+      "dx": 0.0,
+      "dy": -2.0000000006348273e-05,
+      "dwidth": 9.000000000014552e-05,
+      "dheight": 5.000000004429239e-05,
+      "edges": {
+       "left": 0.0,
+       "top": -2.0000000006348273e-05,
+       "right": 9.000000000014552e-05,
+       "bottom": 3.000000003794412e-05
+      },
+      "center_dx": 4.500000000007276e-05,
+      "center_dy": 5.000000044219632e-06,
+      "max_abs_delta": 9.000000000014552e-05,
+      "visible_coverage": {
+       "status": "different",
+       "mismatch_area_pt2": 1780.330451809981,
+       "unmodeled_area_pt2": 75.0,
+       "unmodeled_samples": [
+        [
+         488.0,
+         388.0,
+         493.0,
+         390.82434606000004
+        ],
+        [
+         488.0,
+         390.82434606000004,
+         493.0,
+         391.56135394
+        ],
+        [
+         488.0,
+         391.56135394,
+         493.0,
+         393.0
+        ],
+        [
+         569.0,
+         388.0,
+         574.0,
+         390.82434606000004
+        ],
+        [
+         569.0,
+         390.82434606000004,
+         574.0,
+         391.56135394
+        ]
+       ],
+       "mismatch_samples": [
+        [
+         472.0,
+         142.64407606,
+         488.0,
+         143.38108394000002
+        ],
+        [
+         472.0,
+         167.63149606,
+         488.0,
+         168.36850394
+        ],
+        [
+         472.0,
+         192.63149606,
+         488.0,
+         193.36850394
+        ],
+        [
+         472.0,
+         216.63149606,
+         488.0,
+         217.36850394
+        ],
+        [
+         472.0,
+         241.63149606,
+         488.0,
+         242.36850394
+        ]
+       ],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       472.0,
+       63.0,
+       708.0,
+       113.0
+      ],
+      "out_bbox": [
+       473.0,
+       63.0,
+       708.0,
+       113.0
+      ],
+      "dx": 1.0,
+      "dy": 0.0,
+      "dwidth": -1.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.0,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       1
+      ],
+      "out_indices": [
+       1
+      ],
+      "gt_bbox": [
+       472.0,
+       444.0,
+       708.0,
+       494.0
+      ],
+      "out_bbox": [
+       473.0,
+       444.0,
+       708.0,
+       494.0
+      ],
+      "dx": 1.0,
+      "dy": 0.0,
+      "dwidth": -1.0,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.0,
+       "top": 0.0,
+       "right": 0.0,
+       "bottom": 0.0
+      },
+      "center_dx": 0.5,
+      "center_dy": 0.0,
+      "max_abs_delta": 1.0,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "equivalent",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     },
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       2
+      ],
+      "out_indices": [
+       2
+      ],
+      "gt_bbox": [
+       -312.0126,
+       132.01260000000002,
+       703.9653,
+       439.9858
+      ],
+      "out_bbox": [
+       -312.0126,
+       132.01258,
+       703.96539,
+       439.98583
+      ],
+      "dx": 0.0,
+      "dy": -2.0000000006348273e-05,
+      "dwidth": 9.000000000014552e-05,
+      "dheight": 5.000000004429239e-05,
+      "edges": {
+       "left": 0.0,
+       "top": -2.0000000006348273e-05,
+       "right": 9.000000000014552e-05,
+       "bottom": 3.000000003794412e-05
+      },
+      "center_dx": 4.500000000007276e-05,
+      "center_dy": 5.000000044219632e-06,
+      "max_abs_delta": 9.000000000014552e-05,
+      "visible_coverage": {
+       "status": "different",
+       "mismatch_area_pt2": 1780.330451809981,
+       "unmodeled_area_pt2": 75.0,
+       "unmodeled_samples": [
+        [
+         488.0,
+         388.0,
+         493.0,
+         390.82434606000004
+        ],
+        [
+         488.0,
+         390.82434606000004,
+         493.0,
+         391.56135394
+        ],
+        [
+         488.0,
+         391.56135394,
+         493.0,
+         393.0
+        ],
+        [
+         569.0,
+         388.0,
+         574.0,
+         390.82434606000004
+        ],
+        [
+         569.0,
+         390.82434606000004,
+         574.0,
+         391.56135394
+        ]
+       ],
+       "mismatch_samples": [
+        [
+         472.0,
+         142.64407606,
+         488.0,
+         143.38108394000002
+        ],
+        [
+         472.0,
+         167.63149606,
+         488.0,
+         168.36850394
+        ],
+        [
+         472.0,
+         192.63149606,
+         488.0,
+         193.36850394
+        ],
+        [
+         472.0,
+         216.63149606,
+         488.0,
+         217.36850394
+        ],
+        [
+         472.0,
+         241.63149606,
+         488.0,
+         242.36850394
+        ]
+       ],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "x": {
+     "mean_abs": 0.6666666666666666,
+     "worst": 1.0
+    },
+    "y": {
+     "mean_abs": 6.666666668782757e-06,
+     "worst": -2.0000000006348273e-05
+    },
+    "width": {
+     "mean_abs": 0.6666966666666667,
+     "worst": -1.0
+    },
+    "height": {
+     "mean_abs": 1.6666666681430797e-05,
+     "worst": 5.000000004429239e-05
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.6666666666666666,
+      "worst": 1.0
+     },
+     "top": {
+      "mean_abs": 6.666666668782757e-06,
+      "worst": -2.0000000006348273e-05
+     },
+     "right": {
+      "mean_abs": 3.0000000000048505e-05,
+      "worst": 9.000000000014552e-05
+     },
+     "bottom": {
+      "mean_abs": 1.0000000012648039e-05,
+      "worst": 3.000000003794412e-05
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 3,
+ "out_pages": 3
+}

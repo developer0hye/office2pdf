@@ -22,6 +22,7 @@ use crate::ir::{
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
 
+use self::body_frames::{BodyFrames, FlowChild};
 #[cfg(test)]
 use self::contexts::scan_table_headers;
 use self::contexts::{
@@ -80,8 +81,12 @@ use self::text::{
 
 #[path = "docx_automatic_colors.rs"]
 mod automatic_colors;
+#[path = "docx_body_frames.rs"]
+mod body_frames;
 #[path = "docx_cell_decimal_tabs.rs"]
 mod cell_decimal_tabs;
+#[path = "docx_cell_diagonals.rs"]
+mod cell_diagonals;
 #[path = "docx_contexts.rs"]
 mod contexts;
 #[path = "docx_font_table.rs"]
@@ -609,27 +614,17 @@ impl Parser for DocxParser {
         let line_grid_snaps_cell_lines: bool =
             setting_is_on(data, &[b"settings", b"compat", b"adjustLineHeightInTable"]);
         let mut section_layout_index: usize = 0;
-        // The body index at which the frame of the last top-margin frame box
-        // opened starts, so the frame's later lines join that box.
-        let mut open_frame_box: Option<usize> = None;
-        // The last run of children sharing a frame at a fixed place on its
-        // page, so its later children join that frame.
-        let mut open_fixed_frame: Option<FixedFrameGroup> = None;
         // The body index the current section's first child sits at.
         let mut section_start: usize = 0;
         // The `w:after` of an empty section mark that took no line before a
         // continuous section, until that section's first block takes it.
         let mut section_mark_after: Option<f64> = None;
-        let style_frames: HashMap<String, docx_rs::FrameProperty> =
-            paragraph_style_frames(&docx.styles);
-        let body_frames: Vec<Option<docx_rs::FrameProperty>> = docx
-            .document
-            .children
-            .iter()
-            .map(|child| {
-                leading_frame_property(child, &style_frames, default_paragraph_style_id.as_deref())
-            })
-            .collect();
+        let mut body_frames = BodyFrames::new(
+            &docx.document.children,
+            &paragraph_style_frames(&docx.styles),
+            default_paragraph_style_id.as_deref(),
+            word_compatibility_mode == WordCompatibilityMode::Word2013OrLater,
+        );
         for (idx, child) in docx.document.children.iter().enumerate() {
             // A removed paragraph mark merges into the next paragraph; zero-width
             // bookmark/comment markers leave it pending. Tables, TOCs, and
@@ -673,59 +668,15 @@ impl Parser for DocxParser {
                         &ctx,
                         is_at_page_top,
                     );
-                    if let Some(frame) = body_frames[idx].as_ref().and_then(fixed_text_frame) {
-                        tagged = join_fixed_text_frame(
-                            &mut elements,
-                            &mut open_fixed_frame,
-                            frame,
-                            tagged,
-                            &docx.document.children,
-                            &body_frames,
-                            idx,
-                        );
-                    } else if is_empty_lifted_frame(
-                        &tagged,
-                        &docx.document.children,
-                        &body_frames,
-                        idx,
-                    ) {
-                        tracing::debug!(
-                            format = "DOCX",
-                            body_index = idx,
-                            "Empty framed paragraph leaves no body line"
-                        );
-                        let lines: Vec<TaggedElement> = std::mem::take(&mut tagged);
-                        if word_compatibility_mode == WordCompatibilityMode::Word2013OrLater {
-                            tagged = keep_line_in_top_margin_frame_box(
-                                &mut elements,
-                                &mut open_frame_box,
-                                para,
-                                lines,
-                                &body_frames,
-                                idx,
-                            );
-                        }
-                    } else if let Some(frame) = lifted_text_frame(&tagged, &body_frames, idx) {
-                        tracing::debug!(
-                            format = "DOCX",
-                            body_index = idx,
-                            x_pt = frame.x,
-                            y_pt = frame.y,
-                            width_pt = frame.width,
-                            height_pt = frame.height,
-                            "Framed paragraph lifted out of the body flow"
-                        );
-                        tagged = vec![TaggedElement::Plain(vec![Block::TextFrame(Box::new(
-                            frame,
-                        ))])];
-                    }
+                    let flow_index: usize = body_frames.flow_range(idx).start;
+                    tagged = body_frames.place_paragraph(&mut elements, para, tagged, flow_index);
                     // Inject charts for this body child
                     let chs = chart_ctx.take(idx);
                     for ch in chs {
                         tagged.push(TaggedElement::Plain(vec![Block::Chart(Box::new(ch))]));
                     }
                     if para.property.section_property.is_some()
-                        && body_frames[idx].is_none()
+                        && !body_frames.is_framed(flow_index)
                         && is_blank_paragraph_output(&tagged)
                         && !empty_section_mark_keeps_line(
                             &docx.document.children,
@@ -764,27 +715,47 @@ impl Parser for DocxParser {
                             &style_map,
                             &ctx,
                         )])];
-                    match body_frames[idx].as_ref().and_then(fixed_text_frame) {
-                        Some(frame) => join_fixed_text_frame(
-                            &mut elements,
-                            &mut open_fixed_frame,
-                            frame,
-                            tagged,
-                            &docx.document.children,
-                            &body_frames,
-                            idx,
-                        ),
-                        None => tagged,
-                    }
+                    let flow_index: usize = body_frames.flow_range(idx).start;
+                    body_frames.place_table(&mut elements, tagged, flow_index)
                 }
-                docx_rs::DocumentChild::StructuredDataTag(sdt) => convert_sdt_children(
-                    sdt,
-                    &images,
-                    &hyperlinks,
-                    &style_map,
-                    &ctx,
-                    is_at_page_top,
-                ),
+                docx_rs::DocumentChild::StructuredDataTag(_) => {
+                    for flow_index in body_frames.flow_range(idx) {
+                        let mut placed: Vec<TaggedElement> = match body_frames.child(flow_index) {
+                            FlowChild::Paragraph(para) => {
+                                let is_at_page_top: bool =
+                                    stands_at_page_top(&elements, !section_starts_continuously);
+                                let tagged: Vec<TaggedElement> = convert_paragraph_element(
+                                    para,
+                                    &images,
+                                    &hyperlinks,
+                                    &style_map,
+                                    &ctx,
+                                    is_at_page_top,
+                                );
+                                body_frames.place_paragraph(&mut elements, para, tagged, flow_index)
+                            }
+                            FlowChild::Table(table) => {
+                                let tagged: Vec<TaggedElement> =
+                                    vec![TaggedElement::Plain(vec![convert_body_table_block(
+                                        table,
+                                        &images,
+                                        &hyperlinks,
+                                        &style_map,
+                                        &ctx,
+                                    )])];
+                                body_frames.place_table(&mut elements, tagged, flow_index)
+                            }
+                            FlowChild::Other => Vec::new(),
+                        };
+                        if let Some(mark_after) = section_mark_after.take() {
+                            pass_on_section_mark_after(&mut placed, mark_after);
+                        }
+                        // The next child joins the frame that it shares with this one only
+                        // while that frame is the last element.
+                        elements.extend(placed);
+                    }
+                    vec![]
+                }
                 docx_rs::DocumentChild::BookmarkStart(_)
                 | docx_rs::DocumentChild::BookmarkEnd(_)
                 | docx_rs::DocumentChild::CommentStart(_)
@@ -1164,52 +1135,6 @@ fn compatibility_mode_of_settings(settings_xml: &str) -> Option<u32> {
             let value_end: usize = rest.find('"')?;
             rest[..value_end].parse().ok()
         })
-}
-
-/// Extract content from a StructuredDataTag (SDT), processing its paragraph
-/// and table children through the standard conversion pipeline.
-/// SDTs are used for various structured content in DOCX, including Table of Contents.
-fn convert_sdt_children(
-    sdt: &docx_rs::StructuredDataTag,
-    images: &ImageMap,
-    hyperlinks: &HyperlinkMap,
-    style_map: &StyleMap,
-    ctx: &DocxConversionContext,
-    is_at_page_top: bool,
-) -> Vec<TaggedElement> {
-    let mut result = Vec::new();
-    for child in &sdt.children {
-        let is_at_page_top: bool = stands_at_page_top(&result, is_at_page_top);
-        match child {
-            docx_rs::StructuredDataTagChild::Paragraph(para) => {
-                result.extend(convert_paragraph_element(
-                    para,
-                    images,
-                    hyperlinks,
-                    style_map,
-                    ctx,
-                    is_at_page_top,
-                ));
-            }
-            docx_rs::StructuredDataTagChild::Table(table) => {
-                result.push(TaggedElement::Plain(vec![convert_body_table_block(
-                    table, images, hyperlinks, style_map, ctx,
-                )]));
-            }
-            docx_rs::StructuredDataTagChild::StructuredDataTag(nested) => {
-                result.extend(convert_sdt_children(
-                    nested,
-                    images,
-                    hyperlinks,
-                    style_map,
-                    ctx,
-                    is_at_page_top,
-                ));
-            }
-            _ => {}
-        }
-    }
-    result
 }
 
 /// Which indents a paragraph with a direct `w:numPr` takes from its style
@@ -2338,8 +2263,11 @@ fn convert_paragraph_blocks(
     let mut emitted_content_paragraph: bool = false;
     // Marks the finished paragraph as a caption that a `TOC \a` list collects (issue #576).
     let caption_identifier: Option<String> = caption_identifier(para);
-    // Word's horizontal lines, which docx-rs drops from the runs (issue #2251).
+    // Word's horizontal lines, which docx-rs drops from the runs (issue #2251), in the
+    // stretch of the paragraph since its last page or column break. The blocks of that
+    // stretch start at `stretch_block_start`.
     let mut horizontal_rules: Vec<HorizontalRule> = Vec::new();
+    let mut stretch_block_start: usize = out.len();
     // A header or footer table's `PAGE` field spans runs (issue #2338).
     let mut page_fields: PageFieldScan = ctx.fields.page_field_scan();
 
@@ -2349,7 +2277,15 @@ fn convert_paragraph_blocks(
         // Taken once per docx-rs run, before the run is split, so a
         // note reference still keeps the paragraph's runs in step.
         let scanned: RunScan<'_> = run_scan.next_run(run);
-        horizontal_rules.extend_from_slice(scanned.horizontal_rules);
+        let rules_after_break = |layout_breaks: usize| {
+            scanned
+                .horizontal_rules
+                .iter()
+                .filter(move |scanned| scanned.layout_breaks_before == layout_breaks)
+                .map(|scanned| scanned.rule)
+        };
+        let mut run_layout_breaks: usize = 0;
+        horizontal_rules.extend(rules_after_break(run_layout_breaks));
         // The run's line breaks in order; its split parts keep that
         // order.
         let mut line_break_clears = scanned.line_break_clears.iter().copied();
@@ -2374,7 +2310,9 @@ fn convert_paragraph_blocks(
                     // Flush queued inline media even when no text run
                     // precedes the break; images are run children too.
                     push_inline_images(out, &mut inline_images, para, resolved_style, flow);
-                    if !runs.is_empty() {
+                    let ends_on_rule_line: bool =
+                        is_rule_line(&horizontal_rules, &runs, &out[stretch_block_start..]);
+                    if !runs.is_empty() || ends_on_rule_line {
                         clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
                         push_paragraph_from_runs(
                             out,
@@ -2385,6 +2323,9 @@ fn convert_paragraph_blocks(
                             &mut runs,
                             caption_identifier.as_deref(),
                         );
+                        if ends_on_rule_line && let Some(rule_line) = out.last_mut() {
+                            attach_horizontal_rule(rule_line, &horizontal_rules);
+                        }
                         emitted_paragraph = true;
                         emitted_content_paragraph = true;
                     } else if !emitted_content_paragraph
@@ -2434,6 +2375,10 @@ fn convert_paragraph_blocks(
                     });
                     emitted_layout_break = true;
                     layout_fragment += 1;
+                    run_layout_breaks += 1;
+                    horizontal_rules.clear();
+                    horizontal_rules.extend(rules_after_break(run_layout_breaks));
+                    stretch_block_start = out.len();
                 }
                 RunLayoutPart::Note(note) => {
                     runs.extend(note_run(run, note, style_map, ctx));
@@ -2556,8 +2501,13 @@ fn convert_paragraph_blocks(
 
     push_inline_images(out, &mut inline_images, para, resolved_style, flow);
 
+    // A rule alone behind the last break is a line there, and the paragraph's mark ends it.
+    let ends_on_rule_line: bool =
+        is_rule_line(&horizontal_rules, &runs, &out[stretch_block_start..]);
+
     if emitted_layout_break
         && runs.is_empty()
+        && !ends_on_rule_line
         && !emitted_content_paragraph
         && !emitted_media_blocks
         && paragraph_has_visible_background(para, resolved_style, flow)
@@ -2593,20 +2543,22 @@ fn convert_paragraph_blocks(
     let mark_moves_with_break: bool = place.is_in_page_flow
         && !mark_is_removed
         && runs.is_empty()
+        && !ends_on_rule_line
         && match out[paragraph_block_start..].last() {
             Some(Block::PageBreak) => ctx.page_breaks_move_the_mark,
             Some(Block::ColumnBreak) => ctx.column_breaks_move_the_mark.get(),
             _ => false,
         };
     let is_layout_break_carrier: bool =
-        emitted_layout_break && runs.is_empty() && !mark_moves_with_break;
+        emitted_layout_break && runs.is_empty() && !ends_on_rule_line && !mark_moves_with_break;
 
     if !is_layout_break_carrier
         && (!runs.is_empty()
             || !emitted_media_blocks
+            || ends_on_rule_line
             || (emitted_floating_anchor && !emitted_paragraph))
     {
-        if !runs.is_empty() {
+        if !runs.is_empty() || ends_on_rule_line {
             clear_paragraph_fragment_borders(out, &empty_break_fragment_indices);
         }
         // Keep paragraph marks for floating drawing anchors. The drawing itself
@@ -2662,12 +2614,20 @@ fn move_gap_below_to_mark(fragments: &mut [Block]) {
     }
 }
 
-/// Give a paragraph whose only content is a horizontal rule that rule, which
-/// is drawn on the paragraph's line (issue #2251).
+/// Whether the stretch of a paragraph since its last page or column break, or since its
+/// start, holds nothing but one horizontal rule: `runs` and `blocks` are the text and the
+/// blocks of that stretch. The rule is a line of its own there, on its side of the break,
+/// also in the `w:r` of the break itself (Word for Mac 16.118, issue #2251).
+fn is_rule_line(horizontal_rules: &[HorizontalRule], runs: &[Run], blocks: &[Block]) -> bool {
+    horizontal_rules.len() == 1 && runs.is_empty() && blocks.is_empty()
+}
+
+/// Give a paragraph, or a stretch of one ([`is_rule_line`]), whose only content is a
+/// horizontal rule that rule, which is drawn on the paragraph's line (issue #2251).
 ///
-/// TODO(rule beside text): Word gives a rule a line of its own inside a
-/// paragraph that also holds text or another rule. That line is not laid out,
-/// so such a paragraph draws no rule rather than one over its text.
+/// TODO(rule beside text): Word gives a rule a line of its own beside text or
+/// another rule that no page or column break parts it from. That line is not
+/// laid out, so such a rule is not drawn rather than drawn over the text.
 ///
 /// Header and footer stories convert through their own path, which gives
 /// their rules to their paragraphs itself (`attach_story_horizontal_rule`).
@@ -2713,8 +2673,9 @@ fn clear_paragraph_fragment_border(blocks: &mut [Block], fragment_index: usize) 
 }
 
 /// Keep paragraph-wide spacing and first-line indentation on the paragraph's
-/// first text fragment. A hard layout break does not begin a new paragraph,
-/// so its continuation must not repeat those edges or its first-line indent.
+/// first line of text or rule. A hard layout break does not begin a new
+/// paragraph, so its continuation must not repeat those edges or its
+/// first-line indent.
 fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
     let fragments: Vec<usize> = blocks[start..]
         .iter()
@@ -2727,8 +2688,8 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
         .iter()
         .copied()
         .filter(|index| match &blocks[*index] {
-            Block::Paragraph(paragraph) => !paragraph.runs.is_empty(),
-            Block::Caption(caption) => !caption.paragraph.runs.is_empty(),
+            Block::Paragraph(paragraph) => has_line_content(paragraph),
+            Block::Caption(caption) => has_line_content(&caption.paragraph),
             _ => false,
         })
         .collect();
@@ -2744,17 +2705,18 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
             is_empty_paragraph_block(block)
                 || matches!(block, Block::PageBreak | Block::ColumnBreak)
         });
+    // Word for Mac 16.118 starts the line of a rule that opens its page or column at the
+    // top, shaded or not: the next line stands as if the paragraph had no space before it.
+    let opens_on_rule_line: bool =
+        starts_after_layout_break && is_empty_paragraph_block(&blocks[first_content]);
 
     for index in fragments {
-        let (style, has_content): (&mut ParagraphStyle, bool) = match &mut blocks[index] {
-            Block::Paragraph(paragraph) => (&mut paragraph.style, !paragraph.runs.is_empty()),
-            Block::Caption(caption) => (
-                &mut caption.paragraph.style,
-                !caption.paragraph.runs.is_empty(),
-            ),
+        let style: &mut ParagraphStyle = match &mut blocks[index] {
+            Block::Paragraph(paragraph) => &mut paragraph.style,
+            Block::Caption(caption) => &mut caption.paragraph.style,
             _ => unreachable!("fragment indices only include paragraphs and captions"),
         };
-        if !has_content {
+        if !content_fragments.contains(&index) {
             style.space_before = None;
             style.space_after = None;
             move_hanging_line_to_frame(style);
@@ -2765,6 +2727,9 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
         if index != first_content {
             style.space_before = None;
             move_hanging_line_to_frame(style);
+        } else if opens_on_rule_line {
+            style.space_before = None;
+            style.decoration_before_spacing = None;
         }
         if index != last_content {
             style.space_after = None;
@@ -2777,6 +2742,12 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
 fn move_hanging_line_to_frame(style: &mut ParagraphStyle) {
     let first_line: f64 = style.indent_first_line.take().unwrap_or(0.0);
     style.frame_hanging = (-first_line).max(0.0);
+}
+
+/// Whether a fragment of a split paragraph is a line of its text or of a rule, and not the
+/// shading or the mark that an empty one leaves.
+fn has_line_content(paragraph: &Paragraph) -> bool {
+    !paragraph.runs.is_empty() || paragraph.style.horizontal_rule.is_some()
 }
 
 fn is_empty_paragraph_block(block: &Block) -> bool {
@@ -2967,10 +2938,10 @@ fn paint_nothing(blocks: &[Block]) -> bool {
 /// The other paragraphs of the frame are judged on their source runs, which
 /// cannot tell a paragraph style's border or shading.
 ///
-/// `frames` holds each body child's [`leading_frame_property`].
+/// `frames` holds each flow child's [`leading_frame_property`].
 fn is_empty_lifted_frame(
     converted: &[TaggedElement],
-    body: &[docx_rs::DocumentChild],
+    body: &[FlowChild<'_>],
     frames: &[Option<docx_rs::FrameProperty>],
     index: usize,
 ) -> bool {
@@ -2996,9 +2967,8 @@ fn is_empty_lifted_frame(
                     && paragraph.style.border.is_none()
             )
         )
-        && frame_mates.all(|child| {
-            matches!(child, docx_rs::DocumentChild::Paragraph(mate) if shows_only_spaces(mate))
-        })
+        && frame_mates
+            .all(|child| matches!(child, FlowChild::Paragraph(mate) if shows_only_spaces(mate)))
 }
 
 /// Keep an empty framed paragraph's line in the box Word 2013 and later keep
@@ -3009,7 +2979,7 @@ fn is_empty_lifted_frame(
 /// `empty-margin-frame-15-one-empty` keeps one line for an empty paragraph
 /// and the section mark after it (issue #2231).
 ///
-/// `open_box` is the body index the frame of the box opened last starts at.
+/// `open_box` is the flow index the frame of the box opened last starts at.
 fn keep_line_in_top_margin_frame_box(
     elements: &mut [TaggedElement],
     open_box: &mut Option<usize>,
@@ -3044,7 +3014,7 @@ fn keep_line_in_top_margin_frame_box(
     }
     tracing::debug!(
         format = "DOCX",
-        body_index = index,
+        flow_index = index,
         x_pt = frame.x,
         width_pt = frame.width,
         "Empty frame keeps its box at the top margin"
@@ -3120,17 +3090,17 @@ fn lifted_text_frame(
     (!frame.content.is_empty()).then_some(frame)
 }
 
-/// The run of adjacent body children that share a frame Word keeps at a
+/// The run of adjacent flow children that share a frame Word keeps at a
 /// fixed place on its page, as [`join_fixed_text_frame`] last saw it.
 struct FixedFrameGroup {
-    /// The body index the run starts at.
+    /// The flow index the run starts at.
     start: usize,
     /// Whether the run is drawn in its frame, or stays in the flow because one
     /// of its children holds what a placed frame cannot.
     lifted: bool,
 }
 
-/// Draw a body child in the `w:framePr` frame Word keeps at a fixed place on
+/// Draw a flow child in the `w:framePr` frame Word keeps at a fixed place on
 /// its page ([`fixed_text_frame`]), together with the adjacent children that
 /// share the frame: the first opens it, and the others join it while it is
 /// still the last element. Returns what the flow keeps: the frame when this
@@ -3152,13 +3122,13 @@ struct FixedFrameGroup {
 /// TODO(lists and drawings in a fixed frame): Word draws them in the frame
 /// too.
 ///
-/// `frames` holds each body child's [`leading_frame_property`].
+/// `frames` holds each flow child's [`leading_frame_property`].
 fn join_fixed_text_frame(
     elements: &mut Vec<TaggedElement>,
     group: &mut Option<FixedFrameGroup>,
     mut frame: TextFrame,
     converted: Vec<TaggedElement>,
-    body: &[docx_rs::DocumentChild],
+    body: &[FlowChild<'_>],
     frames: &[Option<docx_rs::FrameProperty>],
     index: usize,
 ) -> Vec<TaggedElement> {
@@ -3202,8 +3172,8 @@ fn join_fixed_text_frame(
     }
     let frame_shows_something: bool = (start..body.len())
         .take_while(|&mate| frames[mate] == frames[start])
-        .any(|mate| match &body[mate] {
-            docx_rs::DocumentChild::Paragraph(paragraph) => !shows_only_spaces(paragraph),
+        .any(|mate| match body[mate] {
+            FlowChild::Paragraph(paragraph) => !shows_only_spaces(paragraph),
             _ => true,
         });
     if !fits_in_frame || !frame_shows_something {
@@ -3215,7 +3185,7 @@ fn join_fixed_text_frame(
     }
     tracing::debug!(
         format = "DOCX",
-        body_index = index,
+        flow_index = index,
         x_pt = frame.x,
         y_pt = frame.y,
         width_pt = frame.width,
@@ -3240,7 +3210,7 @@ fn plain_blocks(element: TaggedElement) -> Vec<Block> {
     }
 }
 
-/// The body index at which the run of children sharing the frame of the
+/// The flow index at which the run of children sharing the frame of the
 /// child at `index` starts.
 fn frame_start(frames: &[Option<docx_rs::FrameProperty>], index: usize) -> usize {
     index
@@ -3251,22 +3221,18 @@ fn frame_start(frames: &[Option<docx_rs::FrameProperty>], index: usize) -> usize
             .count()
 }
 
-/// The `w:framePr` a body child would sit in: a paragraph's, or a table's
+/// The `w:framePr` a flow child would sit in: a paragraph's, or a table's
 /// first cell paragraph's, which is how Word frames a table, merged over its
 /// paragraph style's ([`effective_frame_property`]). A paragraph that names
 /// no style takes the default paragraph style's, `default_style_id`.
-///
-/// TODO(frames in block-level content controls): a framed paragraph inside a
-/// body `w:sdt` is not a body child here, so it stays in the flow; bulk
-/// `tdf148671` keeps three of its six page frames there.
 fn leading_frame_property(
-    child: &docx_rs::DocumentChild,
+    child: FlowChild<'_>,
     style_frames: &HashMap<String, docx_rs::FrameProperty>,
     default_style_id: Option<&str>,
 ) -> Option<docx_rs::FrameProperty> {
     let paragraph: &docx_rs::Paragraph = match child {
-        docx_rs::DocumentChild::Paragraph(paragraph) => paragraph,
-        docx_rs::DocumentChild::Table(table) => {
+        FlowChild::Paragraph(paragraph) => paragraph,
+        FlowChild::Table(table) => {
             let docx_rs::TableChild::TableRow(row) = table.rows.first()?;
             let docx_rs::TableRowChild::TableCell(cell) = row.cells.first()?;
             match cell.children.first()? {
@@ -3274,7 +3240,7 @@ fn leading_frame_property(
                 _ => return None,
             }
         }
-        _ => return None,
+        FlowChild::Other => return None,
     };
     let style_id: Option<&str> = get_paragraph_style_id(&paragraph.property).or(default_style_id);
     effective_frame_property(

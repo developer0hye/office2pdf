@@ -308,6 +308,11 @@ Published library builds can omit the rotation of anchored DOCX pictures.
 
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
 bounds, including split rows and continuation fragments of merged cells.
+Diagonal rules of DOCX table cells run between the rules around the cell, over its
+text, and start again in each part of a row that continues on the next page; a
+vertically merged cell has them on its first page only. Custom
+`TableCell` values use `diagonals: None` for a cell without them; PPTX and XLSX
+diagonals are not drawn.
 
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews
@@ -381,8 +386,8 @@ follow the mode 15 rule yet: the typesetter chooses their breaks.
 Single spaces that open a line or stand beside a tab or between two runs are
 printed, in the body, headers and footers, and a line of nothing but a space
 takes a line. Two or more spaces that end a centred or right-aligned line still
-count in its alignment (#2953), and a paragraph of nothing but spaces is as tall
-as their font instead of the paragraph mark (#2955).
+count in its alignment (#2953), and a body paragraph of nothing but spaces is as
+tall as their font instead of the paragraph mark (#2955).
 A negative left or right indent widens a body paragraph's lines into the
 margin, as Word does; table cells still clamp it to zero until they clip their
 content at the cell edge (#2261). A body list item's marker likewise starts at

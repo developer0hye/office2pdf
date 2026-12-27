@@ -6043,19 +6043,22 @@ fn fitted_budget_title_rests_its_rounded_descent_on_the_native_row_boundary() {
     );
 }
 
-/// Right-aligned cells on the fitted budget sheet start where Excel for Mac
-/// 16.112.3 starts them on page 2, whichever number-format section painted
+/// Right-aligned and centred cells on the fitted budget sheet start where Excel
+/// for Mac 16.112.3 starts them on page 2, whichever number-format section painted
 /// them: the `_)`-padded positive section of `#,##0_);[Red]\(#,##0\);\-\ \ `,
 /// its parenthesised negative section, its escaped-literal zero section, and
 /// a `General` text cell. The native left edges are the GT trace values kept
 /// in `assets/bugfixes/issue-1729/layout-audit.json`; the Trebuchet MS
 /// numbers' matched widths agree within 0.07%, so their right edges are
 /// native too. The report measured all four classes 0.915pt left of Excel
-/// (#1773). `YEAR` is Cambria Bold, whose substitutes round to different
-/// whole-point widths, so it is checked only when Cambria itself shapes it.
+/// (#1773). The month headers hold text that ends in a space, which Excel
+/// counts in the width it places them by, right-aligned (#1774) as well as in
+/// the centred `JAN ` and `% INC ` (#1761). `YEAR` and those headers are
+/// Cambria Bold, whose substitutes round to different whole-point widths and
+/// have other line boxes, so they are checked only where Cambria is installed.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn fitted_budget_right_aligned_cells_start_at_native_edges_in_every_format_section() {
+fn fitted_budget_placed_cells_start_at_native_edges_in_every_format_section() {
     if !crate::test_support::has_own_face("Trebuchet MS") {
         return;
     }
@@ -6077,12 +6080,19 @@ fn fitted_budget_right_aligned_cells_start_at_native_edges_in_every_format_secti
         ("(771)", "Trebuchet MS", 446.94, 455.52),
         ("-", "Trebuchet MS", 301.08, 515.58),
         ("YEAR", "Cambria", 659.88, 499.98),
+        ("FEB", "Cambria", 323.70, 499.98),
+        ("OCT", "Cambria", 573.30, 499.98),
+        ("JAN", "Cambria", 699.66, 424.32),
+        ("% INC", "Cambria", 695.76, 499.98),
     ] {
+        if !crate::test_support::has_own_face(face) {
+            continue;
+        }
         let matches: Vec<_> = runs
             .iter()
             .filter(|run| {
                 run.text.trim() == text
-                    && (run.baseline_pt - native_baseline_pt).abs() < 0.5
+                    && (run.baseline_pt - native_baseline_pt).abs() < 1.0
                     && (run.left_pt - native_left_pt).abs() < 15.0
             })
             .collect();
@@ -6094,9 +6104,7 @@ fn fitted_budget_right_aligned_cells_start_at_native_edges_in_every_format_secti
             continue;
         }
         if matches[0].family != face {
-            if face == "Trebuchet MS" {
-                differences.push(format!("{text}: shaped with {}", matches[0].family));
-            }
+            differences.push(format!("{text}: shaped with {}", matches[0].family));
             continue;
         }
         if (matches[0].left_pt - native_left_pt).abs() > 0.01 {

@@ -1,0 +1,1415 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 171.648,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 33.12,
+        "x": 180.48,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-785af65770df",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 143.5392,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 30.24,
+        "x": 485.28,
+        "y": 435.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-238e1580b42e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 142.848,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 28.8,
+        "x": 197.28,
+        "y": 268.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-533327382e54",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 139.6224,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 27.84,
+        "x": 158.88,
+        "y": 265.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-58a5626959f2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 131.0976,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 28.8,
+        "x": 148.8,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-647bc8fe1500",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 129.9456,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 27.36,
+        "x": 198.24,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-50f58ddc1321",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 112.2048,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 23.04,
+        "x": 147.36,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-d85664bdbe8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 108.0576,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 21.12,
+        "x": 192.0,
+        "y": 248.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7b2cc7a7b045",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 106.4448,
+      "bbox_pt": {
+        "height": 183.36,
+        "width": 24.0,
+        "x": 672.48,
+        "y": 149.28
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-1de2989aac08",
+      "region": "top"
+    },
+    {
+      "area_pt2": 104.832,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 25.92,
+        "x": 194.88,
+        "y": 179.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-25f48b266e91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 100.4544,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 21.6,
+        "x": 173.76,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-52278be2c5b1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 98.3808,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 19.2,
+        "x": 228.48,
+        "y": 216.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7dc771756d9b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 98.1504,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 20.64,
+        "x": 196.8,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-27e05a37a052",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 97.2288,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.28,
+        "x": 230.88,
+        "y": 145.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-d3335b6a27e6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 90.7776,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 21.12,
+        "x": 222.24,
+        "y": 233.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-3bcf42378aab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 87.0912,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 19.2,
+        "x": 138.72,
+        "y": 216.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-5e4b6ef8ceb5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 86.1696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.76,
+        "x": 235.2,
+        "y": 179.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-1cdc0d8dc539",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 76.7232,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 16.32,
+        "x": 129.12,
+        "y": 199.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-fbf681a7abf1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 74.88,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 16.8,
+        "x": 111.84,
+        "y": 199.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-d4d11686c2b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 73.728,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.28,
+        "x": 121.92,
+        "y": 233.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-b25b1bd6e799",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 71.1936,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 17.28,
+        "x": 171.84,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-18eb68d3f5cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 70.5024,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 14.4,
+        "x": 226.56,
+        "y": 268.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-9d3c0faf952f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 64.9728,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 19.68,
+        "x": 112.8,
+        "y": 812.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-3fb80b7f3680",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.48,
+        "x": 118.08,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-762aca40ce8c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 14.88,
+        "x": 79.68,
+        "y": 812.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-444f0423f527",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.48,
+        "x": 175.68,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-48eba2ef6e48",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 55.0656,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.48,
+        "x": 120.0,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-e482ca56db9b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 56.64,
+        "width": 43.2,
+        "x": 732.96,
+        "y": 235.2
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-647059c9f5e7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 218.4,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-605ec1bb1480",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 57.6,
+        "width": 44.16,
+        "x": 734.88,
+        "y": 234.72
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-828e3b4e0be0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 216.96,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-0a56b3fe6eb0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.52,
+        "x": 183.36,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-9db2bb867f77",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.6,
+        "x": 142.56,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-06a0e311c31a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.16,
+        "x": 151.68,
+        "y": 179.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-9e1aa872887f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 137.28,
+        "y": 265.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-f5c7b1d95bf2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 133.92,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7c075889e621",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 197.76,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-a3e4c38bcdc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 12.48,
+        "x": 95.04,
+        "y": 812.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-1047884c0718",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 186.24,
+        "y": 266.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-f1a6e17b7440",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.52,
+        "x": 299.04,
+        "y": 288.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $60 stands 0.45pt off and the others less."
+      },
+      "id": "p2-375da1de0f91",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 34.56,
+        "width": 18.72,
+        "x": 669.12,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-d6f8d9034e48",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 150.72,
+        "y": 248.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-43f790aafb84",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 184.32,
+        "y": 233.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7c7e2825c570",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 12.48,
+        "x": 815.52,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The labels of the 6pt legend stand 0.29pt below native, where they stood 0.85pt below it before. The filled keys and the line sample share the native centre at 359.19pt. The marker on the sample is a full circle in our output and a cut one in native."
+      },
+      "id": "p2-f60fb62eb9db",
+      "region": "right"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 66.24,
+        "y": 810.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-bbd708e52cd9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.08,
+        "x": 564.48,
+        "y": 438.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-65429a5066c8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 48.48,
+        "width": 17.28,
+        "x": 652.32,
+        "y": 181.44
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-a096f24fc586",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.64,
+        "x": 100.8,
+        "y": 148.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-1d2c3c70cbbc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 17.76,
+        "x": 168.96,
+        "y": 107.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-b1508e2242c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 302.88,
+        "y": 267.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $60 stands 0.45pt off and the others less."
+      },
+      "id": "p2-eaf312c13fc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 177.12,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-42369a8c7f54",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 302.4,
+        "y": 185.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $60 stands 0.45pt off and the others less."
+      },
+      "id": "p2-a534fbd314fc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 111.84,
+        "y": 233.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-52b1a7d4fad7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 9.6,
+        "x": 188.16,
+        "y": 75.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-e1e86e3aaa1d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 11.04,
+        "x": 803.04,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The labels of the 6pt legend stand 0.29pt below native, where they stood 0.85pt below it before. The filled keys and the line sample share the native centre at 359.19pt. The marker on the sample is a full circle in our output and a cut one in native."
+      },
+      "id": "p2-83e6587c1d85",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 10.08,
+        "x": 176.64,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-ddcf1b6ccab8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 105.12,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-1bc3ade4f798",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 10.08,
+        "x": 211.2,
+        "y": 107.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-87abf39ebaa1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 40.32,
+        "width": 14.4,
+        "x": 655.2,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-216c965edf29",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 962.88,
+        "y": 344.64
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-c37c514c897d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.68,
+        "x": 495.36,
+        "y": 424.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-5814f1d1e390",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 216.48,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-6c9e69c426e8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 897.12,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints two stray ones, near Sep at $96 and below the axis at Oct. We paint one marker on each of the twelve points. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-90c9dcf1d7fb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 1.44,
+        "x": 170.4,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-590612a6fc56",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 1.44,
+        "x": 208.32,
+        "y": 107.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-ca1de282943a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 230.4,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-be197a31f5e1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 302.88,
+        "y": 164.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $60 stands 0.45pt off and the others less."
+      },
+      "id": "p2-3ee34a6138e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 108.96,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-4d97bc179e9e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 188.64,
+        "y": 148.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-dc8160e63175",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 9.12,
+        "x": 608.64,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The labels of the 6pt legend stand 0.29pt below native, where they stood 0.85pt below it before. The filled keys and the line sample share the native centre at 359.19pt. The marker on the sample is a full circle in our output and a cut one in native."
+      },
+      "id": "p2-7aa0745c860a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 9.12,
+        "x": 732.96,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The labels of the 6pt legend stand 0.29pt below native, where they stood 0.85pt below it before. The filled keys and the line sample share the native centre at 359.19pt. The marker on the sample is a full circle in our output and a cut one in native."
+      },
+      "id": "p2-15bac7aed4d5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 775.2,
+        "y": 438.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7df1cca93ab4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 162.72,
+        "y": 233.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-1909a5b5fd07",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 209.28,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-9a71a42e226b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 8.16,
+        "x": 177.12,
+        "y": 78.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-56174575e34d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 1.44,
+        "x": 148.8,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-4aa764e81015",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 1.44,
+        "x": 227.04,
+        "y": 77.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7d8ee6512536",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 8.64,
+        "x": 189.6,
+        "y": 77.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-71d729fbf57b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 164.16,
+        "y": 216.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-144ba88c3358",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 674.4,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The labels of the 6pt legend stand 0.29pt below native, where they stood 0.85pt below it before. The filled keys and the line sample share the native centre at 359.19pt. The marker on the sample is a full circle in our output and a cut one in native."
+      },
+      "id": "p2-7f5f1b521b3d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 212.64,
+        "y": 234.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-a56ad5e17778",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 161.28,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-7b8d606ea944",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 210.24,
+        "y": 117.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-2e318f647ccd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 113.76,
+        "y": 216.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-280764747fda",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 161.28,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-45956ee70e90",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 61.92,
+        "y": 810.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-5f7284b8d532",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.28,
+        "x": 563.52,
+        "y": 424.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.44pt and end up to 2.24pt away from native on the same baselines, in the table cells up to 0.75pt. Both are the same before this change."
+      },
+      "id": "p2-a50888aa508a",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 87,
+    "duplicate": 0,
+    "total": 87,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

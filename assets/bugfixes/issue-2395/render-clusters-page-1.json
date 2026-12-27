@@ -1,0 +1,503 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 479.4624,
+      "bbox_pt": {
+        "height": 26.4,
+        "width": 363.36,
+        "x": 72.0,
+        "y": 89.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-85b31c222952",
+      "region": "top"
+    },
+    {
+      "area_pt2": 191.9232,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 178.08,
+        "x": 253.92,
+        "y": 92.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-f2671fb487d3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 155.52,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 32.64,
+        "x": 257.76,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-98f79501cb80",
+      "region": "top"
+    },
+    {
+      "area_pt2": 152.9856,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 32.16,
+        "x": 277.92,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-f0774919db5f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 109.9008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 20.16,
+        "x": 303.36,
+        "y": 214.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-ff116215e713",
+      "region": "top"
+    },
+    {
+      "area_pt2": 108.0576,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 180.0,
+        "x": 252.0,
+        "y": 102.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-a321462620c9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 17.28,
+        "x": 337.44,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-a551bd02b94e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 97.92,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 20.16,
+        "x": 314.4,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-6f042ca5ad5e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 90.5472,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 177.12,
+        "x": 74.88,
+        "y": 102.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-7959375bd337",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 90.0864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 17.28,
+        "x": 262.56,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-b5a89d928033",
+      "region": "top"
+    },
+    {
+      "area_pt2": 89.6256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 17.28,
+        "x": 257.28,
+        "y": 92.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-35d113b37b7f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 77.8752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 16.8,
+        "x": 292.8,
+        "y": 106.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-d98d4a28745d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 75.5712,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 16.8,
+        "x": 281.76,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-eef3aa21e818",
+      "region": "top"
+    },
+    {
+      "area_pt2": 62.6688,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 16.32,
+        "x": 301.44,
+        "y": 155.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-300ab671f9cb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 60.5952,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 14.88,
+        "x": 314.88,
+        "y": 228.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-79e562ae7fc6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.2128,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 16.32,
+        "x": 290.4,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-19572a5dcd0d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.3792,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 338.88,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-1bda86248f35",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 13.44,
+        "x": 320.16,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-37e67bb0214b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 323.04,
+        "y": 155.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-6a6a0f6be0f8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.232,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 283.2,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-de168f170c85",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 306.72,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-f0499de23742",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 287.52,
+        "y": 153.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-595b2c8352ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 334.08,
+        "y": 153.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-8f5863063224",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 281.76,
+        "y": 153.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-3ae94871da98",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 126.72,
+        "y": 92.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-e9f5bfd37b27",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 276.96,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-202c365b0ab8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 1.92,
+        "x": 252.0,
+        "y": 225.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The inner rule of the third table stands at 252.00pt, Word's at 252.96pt, and the blue and yellow right border is 3.12pt wide, Word's 2.88pt. Both have the colours of Word."
+      },
+      "id": "p1-ece11ffbf2c5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 1.92,
+        "x": 252.0,
+        "y": 212.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The inner rule of the third table stands at 252.00pt, Word's at 252.96pt, and the blue and yellow right border is 3.12pt wide, Word's 2.88pt. Both have the colours of Word."
+      },
+      "id": "p1-8c6fde16f3fb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 353.28,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The texts of the left column are within 0.2pt of Word's. Those of the right column start 0.82 to 0.94pt to the left of Word's in the first and the third table and 0.58pt to the right in the second one, because Word moves the inner rule with the thickness of the outer ones: it stands at 252.96pt in the first and the third table and at 251.52pt in the second, ours at 252.00pt in all three. No line is more than 0.15pt higher or lower. Colours and sides of all borders are the same."
+      },
+      "id": "p1-7d4b0116838f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 25.92,
+        "width": 3.36,
+        "x": 432.0,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The inner rule of the third table stands at 252.00pt, Word's at 252.96pt, and the blue and yellow right border is 3.12pt wide, Word's 2.88pt. Both have the colours of Word."
+      },
+      "id": "p1-833995318f04",
+      "region": "top-right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 30,
+    "duplicate": 0,
+    "total": 30,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

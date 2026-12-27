@@ -3,10 +3,13 @@ use super::*;
 use std::borrow::Cow;
 use std::collections::HashMap;
 
+#[path = "typst_gen_word_cell_diagonals.rs"]
+mod word_cell_diagonals;
 #[path = "typst_gen_word_row_rules.rs"]
 mod word_row_rules;
 
-use word_row_rules::{WordCellRules, WordRowRules};
+use word_cell_diagonals::WordCellDiagonals;
+use word_row_rules::{WordCellRules, WordRowRules, rule_extent_pt};
 
 pub(super) fn generate_table(
     out: &mut String,
@@ -272,6 +275,7 @@ fn generate_table_inner(
         } else {
             out.push_str("  table.header(\n");
         }
+        word_borders.diagonals.rows_repeat = true;
         generate_table_rows(
             out,
             &table.rows[title_start..title_start + header_row_count],
@@ -290,6 +294,7 @@ fn generate_table_inner(
             &mut word_borders,
             ctx,
         )?;
+        word_borders.diagonals.rows_repeat = false;
         out.push_str("  ),\n");
     }
 
@@ -343,6 +348,7 @@ fn generate_table_inner(
             word_borders.specs
         );
     }
+    word_borders.diagonals.write_metadata(out);
     Ok(())
 }
 
@@ -372,6 +378,12 @@ pub(crate) fn header_row_count_covering_rowspans(
         row_index += 1;
     }
     covered_count
+}
+
+/// The rule painted at the left of a cell, by itself or by the cell before it in its row.
+fn left_rule_of_cell(row: &[Option<CellBorder>], cell_index: usize) -> Option<&BorderSide> {
+    let own: Option<&BorderSide> = row[cell_index].as_ref().and_then(|own| own.left.as_ref());
+    own.or_else(|| row[..cell_index].last()?.as_ref()?.right.as_ref())
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -484,10 +496,24 @@ fn generate_table_rows(
             let word_rules: WordCellRules = word_row_rules.map_or_else(Default::default, |rules| {
                 rules.of_cell(row_offset + row_index, cell.row_span as usize)
             });
+            let diagonals_fill: Option<String> = if cell.diagonals.is_some() {
+                let left_rule: Option<&BorderSide> = painted_borders
+                    .map(|painted| &painted[row_index])
+                    .and_then(|row| left_rule_of_cell(row, cell_index));
+                word_borders.diagonals.marker_fill(
+                    cell,
+                    word_rules,
+                    left_rule.map_or(0.0, |side| rule_extent_pt(&word_pdf_border_side(side))),
+                    ctx,
+                )?
+            } else {
+                None
+            };
             let boundary_band: Option<BoundaryBandCell> =
                 painted_borders.map(|p| BoundaryBandCell {
                     painted_border: &p[row_index][cell_index],
                     word_rules,
+                    diagonals_fill,
                     paint_model: boundary_band_model
                         .expect("painted borders require a boundary-band model"),
                     vertical_extent: vertical_band_extent(
@@ -1132,9 +1158,9 @@ fn generate_table_cell(
         || cell.background.is_some()
         || cell.vertical_align.is_some()
         || cell.padding.is_some()
-        || boundary_band
-            .as_ref()
-            .is_some_and(|band| band.word_rules != WordCellRules::default())
+        || boundary_band.as_ref().is_some_and(|band| {
+            band.word_rules != WordCellRules::default() || band.diagonals_fill.is_some()
+        })
         || seats_on_row_line;
 
     let enclosing_cell_seats_on_descender: bool = ctx.cell_seats_text_on_descender;
@@ -2580,6 +2606,8 @@ struct BoundaryBandCell<'a> {
     painted_border: &'a Option<CellBorder>,
     /// The rules of a Word table that the cell makes room for; none elsewhere.
     word_rules: WordCellRules,
+    /// The fill that marks a cell with diagonals, in the place of its own.
+    diagonals_fill: Option<String>,
     /// The source application's placement convention for those bands.
     paint_model: TableBorderPaintModel,
     /// How far this cell's vertical bands may extend.
@@ -3009,6 +3037,7 @@ fn write_word_positive_axis_border_overlays(
 struct WordAutoBorderEmitter {
     specs: String,
     markers: HashMap<String, u32>,
+    diagonals: WordCellDiagonals,
 }
 
 impl WordAutoBorderEmitter {
@@ -3609,7 +3638,9 @@ fn write_cell_params(
     if cell.row_span > 1 {
         write_param(out, &mut first, &format!("rowspan: {}", cell.row_span));
     }
-    if let Some(ref bg) = cell.background {
+    if let Some(fill) = boundary_band.and_then(|band| band.diagonals_fill.as_ref()) {
+        write_param(out, &mut first, &format!("fill: {fill}"));
+    } else if let Some(ref bg) = cell.background {
         let fill: String = cell.background_alpha.map_or_else(
             || format_color(bg),
             |alpha| {
@@ -3802,7 +3833,14 @@ fn sheet_run_needs_hangul_bold_rewrite(run: &Run) -> bool {
     // make), so it is what actually scopes this Excel-only fact to XLSX.
     sheet_advance_grid_scale().is_some()
         && matches!(run.style.bold, Some(true))
-        && run.text.chars().any(is_hangul)
+        && is_substituted_hangul(run)
+}
+
+/// Whether the run is Hangul in a face that is not there, which Excel for Mac
+/// draws glyph by glyph in others: the Hangul in Malgun Gothic, the spaces in
+/// Times New Roman (issue #1625).
+fn is_substituted_hangul(run: &Run) -> bool {
+    run.text.chars().any(is_hangul)
         && run
             .style
             .font_family
@@ -4613,6 +4651,11 @@ fn generate_cell_paragraph(
                     cell.row_east_asian,
                     ctx,
                 )?;
+                if sheet_line_counts_its_end_space(style, &para.runs) {
+                    // Markup drops the space a paragraph ends with, unless
+                    // text follows it.
+                    out.push_str("#\"\";");
+                }
                 if let Some(space_pt) = sheet_trailing_advance_space_pt(style, &para.runs) {
                     let _ = write!(out, "#h({}pt)", format_geometry(space_pt));
                 }
@@ -4635,6 +4678,25 @@ fn generate_cell_paragraph(
 
     if has_block_wrapper {
         out.push_str("\n]");
+        if let Some(label) = cell
+            .sheet_cell_box
+            .as_ref()
+            .filter(|_| {
+                !cell.in_spill_cell
+                    && indent.is_none()
+                    && centered_sheet_line_start_shift_pt.is_none()
+                    // Typst takes the spaces from the face of the Hangul, a
+                    // point wider than Excel's at 10pt, and a seat reckoned
+                    // from that width is a point off.
+                    && !para
+                        .runs
+                        .iter()
+                        .any(|run| run.text.contains(' ') && is_substituted_hangul(run))
+            })
+            .and_then(|cell_box| centered_sheet_lines_label(style, &para.runs, cell_box))
+        {
+            let _ = write!(out, "<{label}>");
+        }
     }
 
     if let Some((line_advance_pt, leading_pt, shift_pt, measure_width_pt)) =

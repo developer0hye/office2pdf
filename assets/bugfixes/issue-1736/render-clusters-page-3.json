@@ -1,0 +1,119 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 119.3472,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 29.28,
+        "x": 87.36,
+        "y": 811.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer words start up to 1.29pt away from native on the same baseline."
+      },
+      "id": "p3-6e2f41c08a54",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 15.36,
+        "x": 136.32,
+        "y": 813.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer words start up to 1.29pt away from native on the same baseline."
+      },
+      "id": "p3-41b21fed480b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 67.68,
+        "y": 809.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer words start up to 1.29pt away from native on the same baseline."
+      },
+      "id": "p3-e8a63032e351",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 49.92,
+        "width": 0.48,
+        "x": 472.8,
+        "y": 62.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left edge of the two heading bands is less than one pixel further right than in native at 600 DPI."
+      },
+      "id": "p3-c1aa6ab26fe5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 49.92,
+        "width": 0.48,
+        "x": 472.8,
+        "y": 444.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left edge of the two heading bands is less than one pixel further right than in native at 600 DPI."
+      },
+      "id": "p3-baec21e0e83b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.24,
+        "x": 127.68,
+        "y": 811.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Footer words start up to 1.29pt away from native on the same baseline."
+      },
+      "id": "p3-ced91b26ca72",
+      "region": "bottom-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 3,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 6,
+    "duplicate": 0,
+    "total": 6,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -495,6 +495,49 @@ fn a_mark_moved_past_a_page_break_is_a_line_of_the_new_page() {
     }
 }
 
+/// A horizontal rule alone before a page break stays on the page that the break ends, also
+/// where the paragraph's mark moves to the new page. Word for Mac 16.118 gives the mark its
+/// line there without a rule, and a rule behind the break is that line (issue #2251).
+#[test]
+fn a_rule_stays_on_its_side_of_a_page_break_that_moves_the_mark() {
+    let rule: &str = r#"<w:r><w:pict xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><v:rect style="width:0;height:1.5pt" o:hr="t"/></w:pict></w:r>"#;
+    let page_break: &str = r#"<w:r><w:br w:type="page"/></w:r>"#;
+    // Whether each line of the paragraph has the rule, with `None` for the break.
+    let lines = |runs: &str, compatibility: &str| -> Vec<Option<bool>> {
+        let body: String = format!("<w:p>{runs}</w:p>{}", text_paragraph("Behind"));
+        let data: Vec<u8> = docx_with_compatibility(&body, "nextPage", Some(compatibility));
+        let (document, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let Page::Flow(page) = &document.pages[0] else {
+            panic!("a flow page");
+        };
+        let (_behind, lines) = page.content.split_last().expect("the paragraph behind");
+        lines
+            .iter()
+            .map(|block| match block {
+                Block::Paragraph(line) => Some(line.style.horizontal_rule.is_some()),
+                Block::PageBreak => None,
+                _ => panic!("neither a line nor a page break: {block:?}"),
+            })
+            .collect()
+    };
+    let before: String = [rule, page_break].concat();
+    let after: String = [page_break, rule].concat();
+    assert_eq!(
+        lines(&before, &compatibility_mode_setting(15)),
+        [Some(true), None]
+    );
+    assert_eq!(
+        lines(&before, SPLIT_BREAK_AND_MARK),
+        [Some(true), None, Some(false)]
+    );
+    for compatibility in [
+        compatibility_mode_setting(15),
+        SPLIT_BREAK_AND_MARK.to_string(),
+    ] {
+        assert_eq!(lines(&after, &compatibility), [None, Some(true)]);
+    }
+}
+
 /// A package of `body` closed by a continuous section with `columns`
 /// (`w:cols` markup, or none), whose numbering part holds a decimal list,
 /// `w:numId` 1.
@@ -624,6 +667,41 @@ fn a_dropped_section_mark_absorbs_only_its_own_after_of_the_next_before() {
             }
         }
     }
+}
+
+/// The first paragraph of a content control takes the gap as the same paragraph does
+/// without the control, and the one behind it does not.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_dropped_section_mark_passes_its_after_on_into_a_content_control() {
+    let next: String = format!(
+        r#"<w:p><w:pPr>{}</w:pPr><w:r><w:t>Next</w:t></w:r></w:p>"#,
+        spacing(10.0, 0.0)
+    );
+    let behind: String = next.replace("Next", "Behind");
+    let bare: String = spaced_section_mark_body(12.0, 8.0, 10.0, false) + &behind;
+    let content: String = format!("{next}{behind}");
+    assert_eq!(bare.matches(&content).count(), 1, "{bare}");
+    let controlled: String = bare.replace(
+        &content,
+        &format!("<w:sdt><w:sdtPr/><w:sdtContent>{content}</w:sdtContent></w:sdt>"),
+    );
+    let baselines = |body: &str| -> Vec<(String, f64)> {
+        let (document, _warnings) = DocxParser
+            .parse(
+                &continuous_section_docx(body, ""),
+                &ConvertOptions::default(),
+            )
+            .expect("document parses");
+        let output =
+            crate::render::typst_gen::generate_typst(&document).expect("document generates");
+        crate::render::pdf::compiled_text_runs(&output.source, 0)
+            .expect("page compiles")
+            .into_iter()
+            .map(|run| (run.text, run.baseline_pt))
+            .collect()
+    };
+    assert_eq!(baselines(&controlled), baselines(&bare));
 }
 
 /// A mark after a page break opens the next section at the top of the new

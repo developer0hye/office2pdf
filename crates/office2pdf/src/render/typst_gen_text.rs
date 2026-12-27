@@ -8162,6 +8162,21 @@ fn sheet_advance_grid_tracking_pt(style: &TextStyle, text: &str) -> Option<f64> 
     (tracking_pt != 0.0).then_some(tracking_pt)
 }
 
+/// Whether a sheet line is placed by a width that includes a space at its end.
+///
+/// Excel counts the spaces at the end of an unwrapped cell's text although they
+/// paint nothing: `Total ` prints the advance of its space further left than
+/// `Total` in a right-aligned cell, and about half of it in a centred one
+/// (issues #1761 and #1774). The seats below measure the same glyphs, so the
+/// line has to be laid out with the space. Where Excel lets the spaces hang
+/// instead, the XLSX parser has already left them out.
+pub(super) fn sheet_line_counts_its_end_space(style: &ParagraphStyle, runs: &[Run]) -> bool {
+    sheet_advance_grid_scale().is_some()
+        && matches!(style.alignment, Some(Alignment::Center | Alignment::Right))
+        && runs.last().is_some_and(|run| run.text.ends_with(' '))
+        && runs.iter().any(|run| !run.text.trim().is_empty())
+}
+
 /// The final rounded glyph advance Excel includes when placing a right-aligned
 /// sheet line from the cell's trailing edge.
 ///
@@ -8285,12 +8300,12 @@ pub(super) struct SheetCellBox {
 /// Typst centres the tracked line — the rounded gap advances plus the last
 /// glyph's natural one, see [`sheet_advance_grid_tracking_pt`] — inside the
 /// inset measure, so the seat is the difference between the two origins,
-/// evaluated at the declared size and scaled like the grid (issue #1238). A
-/// line the measure cannot hold wraps in Typst and keeps its symmetric
-/// centring, as does a hard-broken block, a small-caps run, or a face the
-/// measurement cannot read. So does a cell whose inset pair is not the
-/// symmetric split the XLSX parser gives a centred cell: an icon-set cell
-/// reserves the icon's advance on its left (issue #652), and where Excel
+/// evaluated at the declared size and scaled like the grid (issue #1238). In a
+/// wrapped cell, the lines of a hard-broken block, and of text the measure cannot
+/// hold, are seated on the completed frame instead, see [`centered_sheet_lines_label`]. A
+/// small-caps run keeps its symmetric centring. So does a cell whose inset pair
+/// is not the symmetric split the XLSX parser gives a centred cell: an icon-set
+/// cell reserves the icon's advance on its left (issue #652), and where Excel
 /// seats a centred value beside an icon is unmeasured.
 pub(super) fn centered_sheet_line_start_shift_pt(
     style: &ParagraphStyle,
@@ -8348,12 +8363,41 @@ pub(super) fn centered_sheet_line_start_shift_pt(
         return None;
     }
     let seat_term: f64 = if cell_box.wraps_text { 1.0 } else { 2.0 };
+    // `55 * 0.78 / 0.78` falls short of 55, and the floor would take a whole
+    // point for it.
     let excel_start_sheet_pt: f64 =
-        ((column_sheet_pt - whole_point_width_sheet_pt + seat_term) / 2.0).floor();
+        ((column_sheet_pt - whole_point_width_sheet_pt + seat_term) / 2.0 + 1e-6).floor();
     let typst_start_sheet_pt: f64 =
         inset_left_sheet_pt + (measure_sheet_pt - laid_out_width_sheet_pt) / 2.0;
     let shift_pt: f64 = (excel_start_sheet_pt - typst_start_sheet_pt) * scale;
     (shift_pt.abs() > 1e-9).then_some(shift_pt)
+}
+
+/// The label that has the lines of a centred, wrapped sheet cell seated on
+/// Excel's whole points once they are laid out, or `None` where the lines stay
+/// where Typst centres them; see `excel_centred_lines`.
+///
+/// An unwrapped cell gets none. Excel prints its text on one line even over a
+/// line feed, so its lines have no counterpart.
+pub(super) fn centered_sheet_lines_label(
+    style: &ParagraphStyle,
+    runs: &[Run],
+    cell_box: &SheetCellBox,
+) -> Option<String> {
+    let is_centred_block: bool = cell_box.wraps_text
+        && matches!(style.alignment, Some(Alignment::Center))
+        && !matches!(style.direction, Some(TextDirection::Rtl))
+        && (cell_box.inset_left_pt - cell_box.inset_right_pt).abs() <= 1e-6
+        && !runs
+            .iter()
+            .any(|run| matches!(run.style.small_caps, Some(true)) || run.text.contains('\t'));
+    is_centred_block.then(|| {
+        format!(
+            "{}{}",
+            crate::render::excel_centred_lines::CENTRED_LINES_LABEL_PREFIX,
+            format_f64(cell_box.width_pt)
+        )
+    })
 }
 
 fn sheet_advance_grid_glyph_advances_em(style: &TextStyle, text: &str) -> Option<Vec<f64>> {
