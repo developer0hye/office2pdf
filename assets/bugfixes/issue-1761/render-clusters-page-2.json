@@ -1,0 +1,1447 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 350.8992,
+      "bbox_pt": {
+        "height": 91.68,
+        "width": 158.4,
+        "x": 419.04,
+        "y": 179.52
+      },
+      "disposition": {
+        "issue": "#1759",
+        "kind": "issue",
+        "note": "Horizontal bars of the expense chart sit about 0.5pt above Excel's; same widths and colours."
+      },
+      "id": "p2-89e2dcfdfca9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 311.7312,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 649.44,
+        "x": 79.68,
+        "y": 620.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-73818271ddfd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 238.2336,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 188.16,
+        "x": 175.2,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-85685da68ba6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 158.2848,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 113.28,
+        "x": 152.64,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1778",
+        "kind": "issue",
+        "note": "Bars of the income and cash flow charts sit 0.78pt (one sheet point) above Excel's."
+      },
+      "id": "p2-acca3c145ed7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 146.304,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 125.76,
+        "x": 152.64,
+        "y": 214.56
+      },
+      "disposition": {
+        "issue": "#1778",
+        "kind": "issue",
+        "note": "Bars of the income and cash flow charts sit 0.78pt (one sheet point) above Excel's."
+      },
+      "id": "p2-2b7c3762303e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 133.632,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 698.4
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-93ad3bd783a4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 131.328,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 125.76,
+        "x": 152.64,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1778",
+        "kind": "issue",
+        "note": "Bars of the income and cash flow charts sit 0.78pt (one sheet point) above Excel's."
+      },
+      "id": "p2-7d9cd8a4667a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 121.4208,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 816.96
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-68a6cf1b60f5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 119.5776,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 757.92
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-a1e5be0aff68",
+      "region": "right"
+    },
+    {
+      "area_pt2": 117.9648,
+      "bbox_pt": {
+        "height": 20.16,
+        "width": 113.28,
+        "x": 152.64,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1778",
+        "kind": "issue",
+        "note": "Bars of the income and cash flow charts sit 0.78pt (one sheet point) above Excel's."
+      },
+      "id": "p2-22a5ca9f06c5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 112.896,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 446.4
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-557219f28c3d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 106.2144,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 1098.72
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-50ad1a465fca",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 103.2192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 133.44,
+        "x": 567.84,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-372653adfe5a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 100.9152,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 19.68,
+        "x": 658.56,
+        "y": 1102.56
+      },
+      "disposition": {
+        "issue": "#1631",
+        "kind": "issue",
+        "note": "The two ##### overflow marks of the YEAR column start 1.56pt right of Excel's (659.88pt against 658.32pt); the mark is a repeated sign, not text with a space at its end."
+      },
+      "id": "p2-816578f648a7",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 100.9152,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 19.68,
+        "x": 658.56,
+        "y": 583.68
+      },
+      "disposition": {
+        "issue": "#1631",
+        "kind": "issue",
+        "note": "The two ##### overflow marks of the YEAR column start 1.56pt right of Excel's (659.88pt against 658.32pt); the mark is a repeated sign, not text with a space at its end."
+      },
+      "id": "p2-1d31de0dd428",
+      "region": "right"
+    },
+    {
+      "area_pt2": 98.1504,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 461.28
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-3b15b3f01155",
+      "region": "right"
+    },
+    {
+      "area_pt2": 94.6944,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 579.84
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-efaa2b392af1",
+      "region": "right"
+    },
+    {
+      "area_pt2": 88.4736,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 905.76
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-0a25be8dd270",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 88.0128,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 125.76,
+        "x": 556.32,
+        "y": 312.48
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-c5ff5c23d394",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 88.0128,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 1024.32
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-37031e7dfeaa",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 80.4096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 14.88,
+        "x": 542.4,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-981c570ee6de",
+      "region": "center"
+    },
+    {
+      "area_pt2": 71.6544,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 13.92,
+        "x": 704.64,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-c4547403b3b4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 16.8,
+        "x": 384.48,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-e85b6bf8ceb8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.3648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.96,
+        "x": 414.24,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-3d56fbcb5414",
+      "region": "center"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.52,
+        "x": 602.4,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-b7178f30e4d3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 55.7568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 14.4,
+        "x": 324.0,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-abbcefa6269c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 27.84,
+        "x": 731.04,
+        "y": 624.48
+      },
+      "disposition": {
+        "issue": "#1784",
+        "kind": "issue",
+        "note": "Sparkline strokes print thinner and lighter than the bitmaps Excel embeds."
+      },
+      "id": "p2-434240300476",
+      "region": "right"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 96.0,
+        "x": 368.64,
+        "y": 309.6
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-c711d3a83908",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 15.84,
+        "x": 664.8,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-eddcaccc164c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 14.4,
+        "x": 359.52,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-417b7850cce6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.7712,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.52,
+        "x": 296.16,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-8d909dcb1b3d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 54.72,
+        "x": 429.12,
+        "y": 311.52
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-cf9beb4310b4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 13.44,
+        "x": 36.48,
+        "y": 1163.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-16e54cdb3a47",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 12.96,
+        "x": 51.84,
+        "y": 1163.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-57290b30a69f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 12.0,
+        "x": 400.32,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-b6c62362274e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 659.04,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-80cfd2dbf5c9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 480.96,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-e28240dd5098",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 312.48,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-32aefc6fc7ad",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 672.48,
+        "y": 642.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-0ef2e91565ca",
+      "region": "right"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 10.56,
+        "x": 401.76,
+        "y": 185.28
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-2494ec84afdb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.24,
+        "x": 635.04,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-5e89d83e812f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 572.16,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-f5c6ff556d93",
+      "region": "right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 395.52,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-a3042d03185a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 61.44,
+        "x": 489.6,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-fcc721e54ea7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 351.84,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-c81a31f57a4e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 711.36,
+        "y": 642.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-48e6c8a0c2a8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 104.64,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-6b8e55e00e6f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 212.64,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-ec370b342461",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 456.0,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-7b2827560074",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 181.92,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-a83ce94cc3d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 55.68,
+        "x": 269.28,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "The cash flow chart paints a selected-period circle at jan that Excel's PDF leaves out, and its line sits under half a point off."
+      },
+      "id": "p2-70e8b836ec2f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 274.56,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-d9e7bb129eb0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 378.72,
+        "y": 246.24
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-0c9e15823667",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.24,
+        "x": 397.92,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-38e4c37d2197",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.68,
+        "x": 384.0,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-3d08274c7871",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 305.28,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-d58d2ce9944e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.72,
+        "x": 405.12,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-13fe840dbe92",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 636.96,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-fc38b50f0444",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 514.08,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-d3e1abe53687",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 364.8,
+        "y": 244.8
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-6258395dbc46",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 274.08,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-f0f1da5f5a50",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 641.28,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-1db4047cb58b",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 677.28,
+        "y": 1102.56
+      },
+      "disposition": {
+        "issue": "#1631",
+        "kind": "issue",
+        "note": "The two ##### overflow marks of the YEAR column start 1.56pt right of Excel's (659.88pt against 658.32pt); the mark is a repeated sign, not text with a space at its end."
+      },
+      "id": "p2-2e807160c55d",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 677.28,
+        "y": 583.68
+      },
+      "disposition": {
+        "issue": "#1631",
+        "kind": "issue",
+        "note": "The two ##### overflow marks of the YEAR column start 1.56pt right of Excel's (659.88pt against 658.32pt); the mark is a repeated sign, not text with a space at its end."
+      },
+      "id": "p2-02a79b10c2a3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 25.92,
+        "x": 672.96,
+        "y": 240.96
+      },
+      "disposition": {
+        "issue": "#1778",
+        "kind": "issue",
+        "note": "Bars of the income and cash flow charts sit 0.78pt (one sheet point) above Excel's."
+      },
+      "id": "p2-9d6c57a9fbce",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 25.92,
+        "x": 672.96,
+        "y": 208.8
+      },
+      "disposition": {
+        "issue": "#1778",
+        "kind": "issue",
+        "note": "Bars of the income and cash flow charts sit 0.78pt (one sheet point) above Excel's."
+      },
+      "id": "p2-dc052ec004bb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 64.32,
+        "y": 1163.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-426160f42064",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 384.48,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-377353743255",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 384.96,
+        "y": 185.28
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-ac6503027d8a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 242.88,
+        "y": 276.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-ffbf5d4ef1e4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.2,
+        "x": 371.04,
+        "y": 185.28
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-6e10aef3dbd6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 451.2,
+        "y": 277.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-14c787a0668c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 376.32,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-40c551e3c638",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 557.28,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-f6b57593e35b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 23.52,
+        "width": 3.84,
+        "x": 330.72,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-7996e47e5ce8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 401.76,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-384e03c21010",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 23.04,
+        "width": 2.4,
+        "x": 268.8,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-aaf68bbd4400",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 363.36,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-fcee40f2fc39",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 426.72,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-3204eb6f3214",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 359.52,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#2197",
+        "kind": "issue",
+        "note": "Row 27 is 10.5pt text: Excel paints it at 8.58pt (11pt at the 0.78 scale), office2pdf at 8.19pt, one device step lower (dy +0.78pt), and Excel rounds its glyph advances at 11pt. APR, MAY, OCT, NOV, DEC and YEAR start 0.78pt right, SEP 1.56pt; JAN, FEB, MAR, JUN, JUL, AUG and % INC start on Excel's points now."
+      },
+      "id": "p2-ad3f1c47dafa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 2.4,
+        "x": 262.56,
+        "y": 73.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-c0811790d776",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 6.24,
+        "x": 375.84,
+        "y": 261.6
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-80935ba739b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 12.48,
+        "x": 198.72,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-b5df9a15bd93",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 480.0,
+        "y": 277.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-016672e918bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.2,
+        "x": 397.44,
+        "y": 261.6
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-a498085f6fa3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 673.44,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-9a27275606ed",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 230.4,
+        "y": 341.28
+      },
+      "disposition": {
+        "issue": "#1785",
+        "kind": "issue",
+        "note": "Category labels of the cash flow chart sit 0.33pt above Excel's baseline."
+      },
+      "id": "p2-7dc3ac85c751",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 6.72,
+        "x": 199.68,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-point differences this change does not touch: glyph pacing inside the 32.76pt title and inside CASH FLOW (their first glyphs match to 0.05pt), chart axis percentages 0.09pt high (income) and 0.11pt low (expenses), the rule under MONTHLY EXPENSE rasterised one device row apart (same extent and colour at 400 DPI), 6,780 and 53.5% glyph edges at matching origins, and the Sensitivity footer 0.41pt right and 0.06pt high."
+      },
+      "id": "p2-893756e880eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 375.84,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1621",
+        "kind": "issue",
+        "note": "Category labels of the expense chart sit up to 0.31pt off Excel's baselines, varying by row."
+      },
+      "id": "p2-8cc786033f58",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 89,
+    "duplicate": 0,
+    "total": 89,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

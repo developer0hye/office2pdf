@@ -2441,7 +2441,7 @@ pub(super) fn estimate_line_width_pt(text: &str, family: Option<&str>, font_size
 }
 
 /// Whether a worksheet cell carries Excel's `wrapText="1"` alignment flag.
-fn cell_wraps_text(umya_cell: Option<&umya_spreadsheet::Cell>) -> bool {
+pub(super) fn cell_wraps_text(umya_cell: Option<&umya_spreadsheet::Cell>) -> bool {
     umya_cell
         .and_then(|cell| cell.get_style().get_alignment())
         .is_some_and(|alignment| *alignment.get_wrap_text())
@@ -4034,6 +4034,13 @@ pub(super) fn build_rows_for_range(
                     .and_then(|cell| cell.get_value_number())
                     .map(|_| crate::ir::Alignment::Right)
             });
+
+            if matches!(
+                paragraph_alignment,
+                Some(crate::ir::Alignment::Center | crate::ir::Alignment::Right)
+            ) {
+                super::line_end_spaces::drop_hanging_line_end_spaces(&mut runs, umya_cell);
+            }
 
             let (col_span, row_span) = if let Some(info) = ctx.merge_tops.get(&(col_idx, row_idx)) {
                 (info.col_span, info.row_span)

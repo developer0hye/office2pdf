@@ -4245,6 +4245,126 @@ fn test_centred_sheet_line_seat_is_scoped_to_fitting_single_lines() {
     );
 }
 
+/// How far right of the left gridline the compiled page starts the one line of
+/// a sheet cell in a column of `column_pt`, in sheet points. The gridline comes
+/// from the same cell set left-aligned, which starts one inset inside it.
+#[cfg(not(target_arch = "wasm32"))]
+fn compiled_sheet_line_start_pt(
+    text: &str,
+    alignment: Alignment,
+    column_pt: f64,
+    print_scale: f64,
+) -> f64 {
+    const INSET_PT: f64 = 2.5;
+    let left_pt = |alignment: Alignment| -> f64 {
+        let mut page = centred_sheet_page(
+            text,
+            TextStyle {
+                font_family: Some("Arial".to_string()),
+                font_size: Some(10.0 * print_scale),
+                ..TextStyle::default()
+            },
+            column_pt * print_scale,
+            INSET_PT * print_scale,
+            false,
+        );
+        let Page::Sheet(sheet) = &mut page else {
+            unreachable!("centred_sheet_page returns a sheet")
+        };
+        sheet.table.print_scale = (print_scale != 1.0).then_some(print_scale);
+        let Block::Paragraph(paragraph) = &mut sheet.table.rows[0].cells[0].content[0] else {
+            unreachable!("the cell holds one paragraph")
+        };
+        paragraph.style.alignment = Some(alignment);
+        let source: String = generate_typst(&make_doc(vec![page])).unwrap().source;
+        let runs = crate::render::pdf::compiled_text_runs(&source, 0)
+            .unwrap_or_else(|error| panic!("the cell must compile: {error}\n{source}"));
+        assert_eq!(runs.len(), 1, "{text:?} paints one run: {runs:?}\n{source}");
+        runs[0].left_pt
+    };
+    (left_pt(alignment) - left_pt(Alignment::Left)) / print_scale + INSET_PT
+}
+
+/// Excel counts the spaces at the end of an unwrapped cell's text in the width
+/// it places the line by, although they paint nothing. Typst drops the one
+/// space a paragraph ends with, so such a line sat about half a space right of
+/// Excel when centred (issue #1761) and a whole one when right-aligned (issue
+/// #1774).
+///
+/// The starts are those of Excel for Mac 16.118 for Arial 10 in a 66pt column.
+/// Its right-aligned cells end their lines 2pt before the gridline, where the
+/// symmetric box of this test ends them 2.5pt before it.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn test_unwrapped_sheet_line_is_placed_with_the_space_at_its_end() {
+    for (text, alignment, native_start_pt) in [
+        ("Total", Alignment::Center, 22.0),
+        ("Total ", Alignment::Center, 21.0),
+        ("Total  ", Alignment::Center, 19.0),
+        ("FEB ", Alignment::Center, 22.0),
+        (" Total ", Alignment::Center, 19.0),
+        ("Total", Alignment::Right, 41.0),
+        ("Total ", Alignment::Right, 38.0),
+        ("Total  ", Alignment::Right, 35.0),
+        ("FEB ", Alignment::Right, 41.0),
+        ("Online ", Alignment::Right, 31.0),
+    ] {
+        let expected_pt: f64 = match alignment {
+            Alignment::Right => native_start_pt - 0.5,
+            _ => native_start_pt,
+        };
+        for print_scale in [1.0, 0.5] {
+            let start_pt: f64 = compiled_sheet_line_start_pt(text, alignment, 66.0, print_scale);
+            assert!(
+                (start_pt - expected_pt).abs() < 0.005,
+                "{text:?} {alignment:?} at scale {print_scale}: Excel starts it {expected_pt}pt \
+                 from the gridline, the compiled line starts {start_pt}pt"
+            );
+        }
+    }
+}
+
+/// A table of another format keeps the line Typst lays out, and so does a
+/// left-aligned cell, whose start does not depend on the width of its text.
+#[test]
+fn test_only_a_placed_sheet_line_keeps_the_space_at_its_end() {
+    let keeps_space = |source: &str| -> bool { source.contains("#\"\";") };
+    for (alignment, expected) in [
+        (Some(Alignment::Center), true),
+        (Some(Alignment::Right), true),
+        (Some(Alignment::Left), false),
+        (None, false),
+    ] {
+        let page = sheet_page_with_aligned_cell("Total ", libertinus_total(), alignment);
+        let source: String = generate_typst(&make_doc(vec![page])).unwrap().source;
+        assert_eq!(keeps_space(&source), expected, "{alignment:?}: {source}");
+    }
+
+    let mut paragraph: Block = styled_paragraph("Total ", libertinus_total());
+    if let Block::Paragraph(paragraph) = &mut paragraph {
+        paragraph.style.alignment = Some(Alignment::Center);
+    }
+    let word_table = Table {
+        rows: vec![TableRow {
+            cant_split: false,
+            cells: vec![TableCell {
+                content: vec![paragraph],
+                ..TableCell::default()
+            }],
+            height: None,
+            minimum_height: None,
+        }],
+        column_widths: vec![80.0],
+        ..Table::default()
+    };
+    let source: String = generate_typst(&make_doc(vec![make_flow_page(vec![Block::Table(
+        word_table,
+    )])]))
+    .unwrap()
+    .source;
+    assert!(!keeps_space(&source), "a Word table: {source}");
+}
+
 // ── Page breaks inside a multi-column section (issue #1695) ───────
 
 /// Generate one flow page and report both its markup and the page count Typst

@@ -4644,6 +4644,11 @@ fn generate_cell_paragraph(
                     cell.row_east_asian,
                     ctx,
                 )?;
+                if sheet_line_counts_its_end_space(style, &para.runs) {
+                    // Markup drops the space a paragraph ends with, unless
+                    // text follows it.
+                    out.push_str("#\"\";");
+                }
                 if let Some(space_pt) = sheet_trailing_advance_space_pt(style, &para.runs) {
                     let _ = write!(out, "#h({}pt)", format_geometry(space_pt));
                 }

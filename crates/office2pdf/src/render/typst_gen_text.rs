@@ -8162,6 +8162,21 @@ fn sheet_advance_grid_tracking_pt(style: &TextStyle, text: &str) -> Option<f64> 
     (tracking_pt != 0.0).then_some(tracking_pt)
 }
 
+/// Whether a sheet line is placed by a width that includes a space at its end.
+///
+/// Excel counts the spaces at the end of an unwrapped cell's text although they
+/// paint nothing: `Total ` prints the advance of its space further left than
+/// `Total` in a right-aligned cell, and about half of it in a centred one
+/// (issues #1761 and #1774). The seats below measure the same glyphs, so the
+/// line has to be laid out with the space. Where Excel lets the spaces hang
+/// instead, the XLSX parser has already left them out.
+pub(super) fn sheet_line_counts_its_end_space(style: &ParagraphStyle, runs: &[Run]) -> bool {
+    sheet_advance_grid_scale().is_some()
+        && matches!(style.alignment, Some(Alignment::Center | Alignment::Right))
+        && runs.last().is_some_and(|run| run.text.ends_with(' '))
+        && runs.iter().any(|run| !run.text.trim().is_empty())
+}
+
 /// The final rounded glyph advance Excel includes when placing a right-aligned
 /// sheet line from the cell's trailing edge.
 ///
