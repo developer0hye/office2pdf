@@ -1081,12 +1081,14 @@ fn bottom_aligned_spill_cell_anchors_its_line_box_at_the_bottom() {
     let result = generate_typst(&doc).unwrap().source;
     assert!(
         result.contains(&format!(
-            "place(left + bottom, dx: 0pt, dy: {}pt, box(width: 195pt, height: {}pt, clip: true)",
+            "place(left + bottom, dx: 0pt, dy: {}pt, box(width: 195pt, height: {}pt, outset: (bottom: {}pt), clip: true)",
             crate::render::typst_gen::tables::format_geometry(seat_shortfall_pt),
-            format_f64(line_box_height_pt)
+            format_f64(line_box_height_pt),
+            crate::render::typst_gen::tables::format_geometry(5.0 - seat_shortfall_pt)
         )),
         "bottom cell's spill box must anchor at the bottom, sized to its own line and \
-         dropped by the seat's remainder: {result}"
+         dropped by the seat's remainder, with a clip that lets the descenders reach the \
+         gridline: {result}"
     );
     assert!(
         result.contains(&format!(
@@ -1155,7 +1157,7 @@ fn center_aligned_spill_cell_sizes_its_clip_box_from_its_own_font() {
         let result = generate_typst(&doc).unwrap().source;
         assert!(
             result.contains(&format!(
-                "place(left + horizon, box(width: 195pt, height: {}pt, clip: true)",
+                "place(left + horizon, box(width: 195pt, height: {}pt, outset: (bottom: 5pt), clip: true)",
                 format_f64(line_box_height_pt)
             )),
             "a centred spill cell stays centred but is sized to its own line \

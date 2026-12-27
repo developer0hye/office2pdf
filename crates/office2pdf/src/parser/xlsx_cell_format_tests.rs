@@ -2178,7 +2178,7 @@ fn test_explicit_alignment_wins_over_rtl_text() {
 }
 
 #[test]
-fn test_native_digit_locale_format_renders_arabic_indic_digits() {
+fn test_native_digit_locale_format_renders_extended_arabic_indic_digits() {
     let data = build_xlsx_formatted(|sheet| {
         let cell = sheet.get_cell_mut("A1");
         cell.set_value_number(123.0);
@@ -2193,8 +2193,8 @@ fn test_native_digit_locale_format_renders_arabic_indic_digits() {
         panic!("expected paragraph");
     };
     assert_eq!(
-        p.runs[0].text, "١٢٣",
-        "native-digit locale prefix must map to Arabic-Indic digits"
+        p.runs[0].text, "۱۲۳",
+        "the first byte of the locale names the digits: 03 is extended Arabic-Indic"
     );
 }
 

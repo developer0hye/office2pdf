@@ -1695,6 +1695,9 @@ fn test_cell_default_span_values() {
 #[path = "xlsx_cell_format_tests.rs"]
 mod cell_format_tests;
 
+#[path = "xlsx_number_format_tests.rs"]
+mod number_format_tests;
+
 #[path = "xlsx_page_feature_tests.rs"]
 mod page_feature_tests;
 

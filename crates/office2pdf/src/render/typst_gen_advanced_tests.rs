@@ -1050,7 +1050,7 @@ fn test_spill_continuation_redraws_the_line_shifted_left_and_clipped_at_the_grid
     assert!(
         output.source.contains(
             "if measure(o2p-spill).width > 145pt {place(left + horizon, dx: -5pt, dy: 0pt, \
-             box(width: 40pt, height: 1.3em, clip: true)\
+             box(width: 40pt, height: 1.3em, outset: (bottom: 5pt), clip: true)\
              [#move(dx: -145pt)[#box(width: measure(o2p-spill).width)[#o2p-spill]]])}}"
         ),
         "a continuation must open its clip on the gridline and shift the line back by \

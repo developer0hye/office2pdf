@@ -31,6 +31,7 @@ pub(crate) mod embedded_fonts;
 mod emf;
 pub(crate) mod metadata;
 pub(crate) mod metafile;
+pub(crate) mod number_format;
 pub(crate) mod omml;
 pub mod pptx;
 pub(crate) mod smartart;

@@ -1,6 +1,8 @@
 use std::collections::HashMap;
 
 use crate::ir::{Color, DataBarInfo, IconShading};
+use crate::parser::number_format::NumberFormats;
+use crate::parser::xlsx::cell_text::formatted_cell;
 use crate::parser::xlsx::cond_fmt_raw::{RawCondFmtHint, RawCondFmtHints};
 use crate::parser::xlsx::xlsx_style::{blend_color, pattern_ink_coverage, resolve_style_color};
 use crate::parser::xlsx::{CellPos, CellRange, parse_cell_ref};
@@ -247,6 +249,7 @@ fn apply_text_rule(
     rule: &umya_spreadsheet::ConditionalFormattingRule,
     ranges: &[CellRange],
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    number_formats: &NumberFormats,
     overrides: &mut HashMap<CellPos, CondFmtOverride>,
 ) {
     use umya_spreadsheet::ConditionalFormatValues;
@@ -262,7 +265,7 @@ fn apply_text_rule(
                 let Some(cell) = sheet.get_cell((col, row)) else {
                     continue;
                 };
-                let value = cell.get_formatted_value();
+                let value: String = formatted_cell(cell, number_formats).text;
                 let matched = match rule.get_type() {
                     ConditionalFormatValues::ContainsText => value.contains(needle),
                     ConditionalFormatValues::NotContainsText => !value.contains(needle),
@@ -993,6 +996,7 @@ pub(crate) fn build_cond_fmt_overrides(
     raw_hints: Option<&RawCondFmtHints>,
     defined_names: &HashMap<String, String>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    number_formats: &NumberFormats,
 ) -> HashMap<(u32, u32), CondFmtOverride> {
     let mut overrides: HashMap<CellPos, CondFmtOverride> = HashMap::new();
 
@@ -1023,7 +1027,7 @@ pub(crate) fn build_cond_fmt_overrides(
                 | ConditionalFormatValues::NotContainsText
                 | ConditionalFormatValues::BeginsWith
                 | ConditionalFormatValues::EndsWith => {
-                    apply_text_rule(sheet, rule, &ranges, theme, &mut overrides);
+                    apply_text_rule(sheet, rule, &ranges, theme, number_formats, &mut overrides);
                 }
                 ConditionalFormatValues::ColorScale => {
                     apply_color_scale_rule(sheet, rule, &ranges, &mut overrides);

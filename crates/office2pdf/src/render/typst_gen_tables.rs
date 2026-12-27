@@ -1579,6 +1579,13 @@ fn generate_table_cell(
             None if seat_shortfall_pt > 0.0 => Some((0.0, seat_shortfall_pt)),
             None => None,
         };
+        // The line box leaves out most of the descenders. Excel clips a line at
+        // the gridline below the cell, which lies under the box by the inset:
+        // the clip reaches down to it.
+        let clip_outset: String = format!(
+            "outset: (bottom: {}pt)",
+            format_geometry(spill_inset.bottom - placement_shift.map_or(0.0, |(_, dy)| dy))
+        );
         // The spill width is an estimate, so a continuation is emitted for
         // every line that may cross the boundary. Excel prints nothing on
         // the strip for a line that ends before it, so the placement is
@@ -1599,7 +1606,7 @@ fn generate_table_cell(
         if let Some((placement_dx, placement_dy)) = placement_shift {
             let _ = write!(
                 out,
-                "]; {placement_gate}place({anchor} + {vertical_anchor}, dx: {}pt, dy: {}pt, box(width: {}pt, height: {height}, clip: true)\
+                "]; {placement_gate}place({anchor} + {vertical_anchor}, dx: {}pt, dy: {}pt, box(width: {}pt, height: {height}, {clip_outset}, clip: true)\
                  [{single_line}]){placement_gate_close}}}#box(width: 0pt, height: {height})",
                 format_geometry(placement_dx),
                 format_geometry(placement_dy),
@@ -1608,7 +1615,7 @@ fn generate_table_cell(
         } else {
             let _ = write!(
                 out,
-                "]; {placement_gate}place({anchor} + {vertical_anchor}, box(width: {}pt, height: {height}, clip: true)\
+                "]; {placement_gate}place({anchor} + {vertical_anchor}, box(width: {}pt, height: {height}, {clip_outset}, clip: true)\
                  [{single_line}]){placement_gate_close}}}#box(width: 0pt, height: {height})",
                 format_f64(clip_width_pt),
             );

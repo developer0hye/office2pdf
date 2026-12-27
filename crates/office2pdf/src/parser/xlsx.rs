@@ -1,4 +1,5 @@
 use std::io::Cursor;
+use std::rc::Rc;
 
 use crate::config::{ConvertOptions, PaperSize};
 use crate::error::{ConvertError, ConvertWarning};
@@ -7,10 +8,13 @@ use crate::ir::{
     SheetPage, StyleSheet, Table, TableBorderPaintModel, TableRow,
 };
 use crate::parser::Parser;
+use crate::parser::number_format::NumberFormats;
 
 #[path = "xlsx_cond_fmt_raw.rs"]
 pub(crate) mod cond_fmt_raw;
 
+#[path = "xlsx_cell_text.rs"]
+pub(in crate::parser) mod cell_text;
 #[path = "xlsx_chartsheet.rs"]
 mod chartsheet;
 #[path = "xlsx_empty_columns.rs"]
@@ -54,8 +58,8 @@ use self::xlsx_cells::*;
 use self::xlsx_drawing::*;
 use self::xlsx_hf::*;
 
-// Share cell addressing with conditional formatting and literal formats with charts.
-pub(crate) use self::xlsx_cells::{CellPos, CellRange, literal_number_format_text, parse_cell_ref};
+// Share cell addressing with conditional formatting.
+pub(crate) use self::xlsx_cells::{CellPos, CellRange, parse_cell_ref};
 
 /// Parser for XLSX (Office Open XML Excel) spreadsheets.
 /// The margins Excel prints a sheet at when it states none: 0.7" left and
@@ -933,6 +937,8 @@ fn empty_sheet_context(
         row_boundary_points: row_boundary_points.cloned().unwrap_or_default(),
         indent_unit_pt: resolve_indent_unit_pt(normal_font),
         hidden,
+        // It has no cell to format either.
+        number_formats: Rc::new(NumberFormats::new(false)),
     }
 }
 
@@ -1236,6 +1242,7 @@ impl XlsxParser {
         let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
+        let number_formats = Rc::new(NumberFormats::new(false));
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
@@ -1306,6 +1313,7 @@ impl XlsxParser {
                     &line_shape_map,
                 ),
                 hidden.clone(),
+                &number_formats,
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
@@ -1709,6 +1717,7 @@ impl Parser for XlsxParser {
         let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
+        let number_formats = Rc::new(NumberFormats::new(false));
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
@@ -1777,6 +1786,7 @@ impl Parser for XlsxParser {
                     &line_shape_map,
                 ),
                 hidden.clone(),
+                &number_formats,
             ) else {
                 // A sheet without used cells can still carry drawings; give
                 // its images a page instead of dropping them.
