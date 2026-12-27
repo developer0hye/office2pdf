@@ -217,6 +217,76 @@ fn a_note_has_its_number_where_its_text_says() {
     }
 }
 
+/// `paragraphs`, each its properties and its runs, as the content of a note.
+fn note_of(paragraphs: &[(&str, &str)]) -> String {
+    paragraphs
+        .iter()
+        .map(|(properties, runs)| match *properties {
+            "" => runs.to_string(),
+            _ => format!("<w:pPr>{properties}</w:pPr>{runs}"),
+        })
+        .collect::<Vec<String>>()
+        .join("</w:p><w:p>")
+}
+
+/// The paragraphs of a note start on lines of their own, and a tab keeps the words beside it
+/// apart (issue #2138).
+#[test]
+fn a_note_keeps_its_paragraphs_and_tabs() {
+    let body: String = paragraph("", &(text("Line") + &reference(1) + &reference(2)));
+    let number: String = run(REFERENCE, NUMBER);
+    let tab: String = run("", "<w:tab/>");
+    let tab_stop = r#"<w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs>"#;
+    let large = r#"<w:pStyle w:val="Large"/>"#;
+    let notes: [String; 2] = [
+        note_of(&[
+            ("", &(number.clone() + &tab + &text("one"))),
+            (tab_stop, &text("two")),
+            ("", ""),
+        ]),
+        note_of(&[
+            ("", &(number + &text(" three"))),
+            ("", ""),
+            (large, &text("four")),
+        ]),
+    ];
+    let lines: Vec<Vec<PlacedTextRun>> = placed_lines(&document(&body, &notes));
+    let texts: Vec<String> = lines
+        .iter()
+        .map(|line| line.iter().map(|run| run.text.as_str()).collect())
+        .collect();
+    assert_eq!(texts, ["Line12", "1 one", "two", "2 three", "four"]);
+    let baselines: Vec<f64> = lines[3..]
+        .iter()
+        .map(|line| line[line.len() - 1].baseline_pt)
+        .collect();
+    assert!(
+        baselines[1] - baselines[0] > 18.0,
+        "the empty paragraph is a line: {baselines:?}"
+    );
+    assert_eq!(
+        lines[4][0].font_size_pt, 16.0,
+        "a paragraph has the format of its own style"
+    );
+}
+
+/// A note can have a table, with its number and its text in cells beside each other. Their
+/// texts stay on one line.
+#[test]
+fn a_table_row_in_a_note_is_a_line() {
+    let cell = |runs: &str| format!("<w:tc>{}</w:tc>", paragraph("", runs));
+    let row = |cells: &str| format!("<w:tr>{cells}</w:tr>");
+    let table: String = row(&(cell(&run(REFERENCE, NUMBER)) + &cell(&text("one"))))
+        + &row(&(cell("") + &cell(&text("two"))));
+    // The paragraph that the note starts with is empty.
+    let note: String = format!("</w:p><w:tbl>{table}</w:tbl><w:p>{}", text("behind"));
+    let body: String = paragraph("", &(text("Line") + &reference(1)));
+    assert_eq!(
+        line_texts(&document(&body, &[note])),
+        ["Line1", "1 one", " two", "behind"]
+    );
+}
+
 /// Word prints the blanks beside a reference (issue #2137).
 #[test]
 fn a_reference_keeps_the_spaces_beside_it() {

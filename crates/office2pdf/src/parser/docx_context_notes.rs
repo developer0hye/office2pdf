@@ -62,6 +62,8 @@ impl NoteReference {
 pub(in super::super) struct NoteRun {
     pub(in super::super) text: String,
     pub(in super::super) explicit: TextStyle,
+    /// The style of its paragraph (`w:pStyle`).
+    pub(in super::super) paragraph_style_id: Option<String>,
     /// The character style the run names (`w:rStyle`).
     pub(in super::super) character_style_id: Option<String>,
     /// `w:vertAlign w:val="baseline"`, against a style that raises or lowers the text.
@@ -119,10 +121,9 @@ fn extent_pt(value: Option<String>) -> Option<f64> {
     (emu > 0).then(|| emu_to_pt(emu))
 }
 
-/// A note's content: the paragraph style it names, and its runs.
+/// A note's content: the runs of its paragraphs.
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct NoteContent {
-    pub(in super::super) style_id: Option<String>,
     pub(in super::super) runs: Vec<NoteRun>,
 }
 
@@ -246,14 +247,15 @@ pub(in super::super) fn read_zip_text(
 
 /// Read `footnotes.xml` or `endnotes.xml` into per-note styled runs.
 ///
-/// The note's `w:pStyle` and each run's `w:rPr` are what Word styles the text
+/// Each paragraph's `w:pStyle` and each run's `w:rPr` are what Word styles the text
 /// with; flattening the part to one unstyled string left every note at the
 /// rendering engine's own footnote size and face — 9.35pt Libertinus Serif
 /// against the 8pt Calibri the document asks for (issue #580).
 ///
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
 /// properties the cascade needs — weight, slant, lines, highlight, shading, capitals, spacing, size,
-/// colour, family, and script — and leaves the rest to the styles the note and the run name.
+/// colour, family, and script — and leaves the rest to the styles the paragraph and the run
+/// name.
 /// Small capitals come from the marks of [`docx_small_capitals`], which knows the styles.
 /// It also reads each `wp:inline` picture.
 fn parse_notes_xml(
@@ -266,6 +268,9 @@ fn parse_notes_xml(
     let mut current_id: Option<usize> = None;
     let mut current: NoteContent = NoteContent::default();
     let mut run: NoteRun = NoteRun::default();
+    let mut paragraph_style_id: Option<String> = None;
+    // What the text of a table row, for which a note has no box, has between two cells.
+    let mut between_paragraphs: &str = "\n";
     let mut in_text = false;
     let mut in_run_property = false;
     let mut picture: Option<NotePicture> = None;
@@ -324,13 +329,28 @@ fn parse_notes_xml(
                             })
                             .and_then(|value| value.parse::<usize>().ok());
                     }
-                    b"pStyle" => {
-                        if current.style_id.is_none() {
-                            current.style_id = attribute_value(element, b"val");
+                    // TODO(#2138): a paragraph of a note has no indents, tab stops, spacing
+                    // and alignment.
+                    b"p" => {
+                        paragraph_style_id = None;
+                        if let Some(last) = current.runs.last() {
+                            let paragraph_style_id = last.paragraph_style_id.clone();
+                            current.runs.push(NoteRun {
+                                text: between_paragraphs.to_string(),
+                                paragraph_style_id,
+                                ..NoteRun::default()
+                            });
+                        }
+                        between_paragraphs = "\n";
+                    }
+                    b"pStyle" => paragraph_style_id = attribute_value(element, b"val"),
+                    // A `w:rPr` before it is that of the paragraph mark.
+                    b"r" => {
+                        run = NoteRun {
+                            paragraph_style_id: paragraph_style_id.clone(),
+                            ..NoteRun::default()
                         }
                     }
-                    // A `w:rPr` before it is that of the paragraph mark.
-                    b"r" => run = NoteRun::default(),
                     b"rPr" => in_run_property = true,
                     b"rStyle" if in_run_property => {
                         run.character_style_id = attribute_value(element, b"val");
@@ -437,6 +457,8 @@ fn parse_notes_xml(
                     }
                     b"t" => in_text = true,
                     b"br" | b"cr" => run.text.push('\n'),
+                    // The tab stops of `w:pPr` come here too, but `w:r` starts a new run.
+                    b"tab" => run.text.push(' '),
                     b"footnoteRef" | b"endnoteRef" => run.text.push(NOTE_NUMBER_CHAR),
                     _ => {}
                 }
@@ -444,6 +466,8 @@ fn parse_notes_xml(
             Ok(quick_xml::events::Event::End(ref element)) => match element.local_name().as_ref() {
                 b"t" => in_text = false,
                 b"rPr" => in_run_property = false,
+                b"tc" => between_paragraphs = " ",
+                b"tr" => between_paragraphs = "\n",
                 b"inline" => {
                     if let Some(inline_box) =
                         picture.take().and_then(|picture| picture.boxed(images))
@@ -498,12 +522,17 @@ fn parse_notes_xml(
 /// reference and in the note area, and the notes behind it count on (issue
 /// #2136).
 fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: NoteContent) {
-    if let Some(last) = content.runs.last_mut() {
-        last.text = last.text.trim_end().to_string();
-    }
-    content
+    while let Some(last) = content
         .runs
-        .retain(|run| !run.text.is_empty() || run.inline_box.is_some());
+        .last_mut()
+        .filter(|run| run.inline_box.is_none())
+    {
+        last.text.truncate(last.text.trim_end().len());
+        if !last.text.is_empty() {
+            break;
+        }
+        content.runs.pop();
+    }
     map.insert(id, content);
 }
 

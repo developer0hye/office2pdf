@@ -1941,25 +1941,24 @@ fn field_instructions(para: &docx_rs::Paragraph) -> Vec<String> {
     instructions
 }
 
-/// Resolve a note's runs against the style it names.
+/// Resolve a note's runs against the styles that its paragraphs name.
 ///
 /// A note is read from `footnotes.xml` before the stylesheet is, so its runs
 /// arrive carrying only their own `w:rPr`. Word resolves them through the same
-/// cascade as the body: the note's `w:pStyle` — `FootnoteText` and friends —
+/// cascade as the body: the `w:pStyle` — `FootnoteText` and friends —
 /// supplies the size, colour, and family the runs leave unstated, and falls
 /// back to the document defaults when the note names no style (issue #580). A
 /// character style stands between the two (issue #3044).
 fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
-    let note_style = content
-        .style_id
-        .as_deref()
-        .and_then(|style_id| style_map.get(style_id))
-        .or_else(|| style_map.get(DOC_DEFAULT_STYLE_ID));
-
     content
         .runs
         .iter()
         .map(|note_run| {
+            let paragraph_style = note_run
+                .paragraph_style_id
+                .as_deref()
+                .and_then(|style_id| style_map.get(style_id))
+                .or_else(|| style_map.get(DOC_DEFAULT_STYLE_ID));
             let mut stated: TextStyle = note_run
                 .character_style_id
                 .as_deref()
@@ -1967,7 +1966,7 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
                 .map(|character_style| character_style.text.clone())
                 .unwrap_or_default();
             stated.merge_from(&note_run.explicit);
-            let mut style: TextStyle = merge_text_style(&stated, note_style);
+            let mut style: TextStyle = merge_text_style(&stated, paragraph_style);
             if note_run.is_set_on_baseline {
                 style.vertical_align = None;
             }
