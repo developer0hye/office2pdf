@@ -36,9 +36,10 @@ pub(in super::super) struct DrawingMetadata {
     pub(in super::super) anchor: Option<AnchorPlacement>,
     /// The width and the height of its `wp:extent`, in points.
     size_pt: Option<(f64, f64)>,
-    /// The number of the drawing, if a chart is all that its anchor holds.
+    /// The number of the drawing, if a chart is all that it holds, in line or anchored
+    /// outside a table cell and a text box.
     pub(in super::super) chart: Option<usize>,
-    /// What a `wp:inline` drawing states of its one picture; `None` for a
+    /// What a `wp:inline` drawing states of its one picture or chart; `None` for a
     /// `wp:anchor` and for a drawing group or canvas. docx-rs keeps the size
     /// of the transform, not the extent, and rounds the rotation to degrees.
     pub(in super::super) inline: Option<InlinePicture>,
@@ -102,6 +103,19 @@ struct ScannedDrawing {
     subtree_end: usize,
 }
 
+/// A drawing that holds one chart and states its place and its size.
+pub(super) struct PlacedChart<'a> {
+    /// The number of the drawing.
+    pub(super) drawing: usize,
+    pub(super) relationship_id: &'a str,
+    /// `None` for a `wp:inline`.
+    pub(super) anchor: Option<AnchorPlacement>,
+    /// The width and the height of its `wp:extent`, in points.
+    pub(super) size_pt: (f64, f64),
+    /// The `wp:effectExtent` of a `wp:inline`.
+    pub(super) effect_extent: Insets,
+}
+
 /// The released docx-rs does not expose source rectangles, `wp:docPr`
 /// visibility or a `wp:anchor`'s wrap. Keep metadata per drawing occurrence,
 /// not per media relationship, which pictures can share.
@@ -119,21 +133,31 @@ impl PictureCropContext {
         }
     }
 
-    /// The charts that a `wp:anchor` in the flow of the page places and that move no text: the
-    /// number of the drawing, the relationship of the chart, the anchor and the size.
-    pub(super) fn anchored_charts(
-        &self,
-    ) -> impl Iterator<Item = (usize, &str, AnchorPlacement, (f64, f64))> {
+    /// The charts that stand on their line, and those that a `wp:anchor` in the flow of the page
+    /// places and that move no text.
+    pub(super) fn placed_charts(&self) -> impl Iterator<Item = PlacedChart<'_>> {
         self.drawings.iter().filter_map(|drawing| {
             let DrawingMetadata {
                 anchor,
                 chart,
                 size_pt,
+                inline,
                 ..
             } = drawing.metadata;
-            let anchor: AnchorPlacement =
-                anchor.filter(|a| matches!(a.wrap_mode(), WrapMode::None | WrapMode::Behind))?;
-            Some((chart?, drawing.chart_id.as_deref()?, anchor, size_pt?))
+            let inline: InlinePicture = inline.unwrap_or_default();
+            let size_pt: (f64, f64) = match anchor {
+                Some(anchor) => size_pt
+                    .filter(|_| matches!(anchor.wrap_mode(), WrapMode::None | WrapMode::Behind))?,
+                None => Some(inline.extent_pt)
+                    .filter(|(width, height)| *width > 0.0 && *height > 0.0)?,
+            };
+            Some(PlacedChart {
+                drawing: chart?,
+                relationship_id: drawing.chart_id.as_deref()?,
+                anchor,
+                size_pt,
+                effect_extent: inline.effect_extent,
+            })
         })
     }
 
@@ -408,12 +432,15 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                 drawings[*index].metadata.hidden = doc_pr_states_hidden(&element);
             } else if uri == CHART
                 && local == b"chart"
-                // Not the chart of a group, whose anchor is that of the whole group, nor one
-                // in a table cell or a text box.
-                && path.iter().rev().nth(2).is_some_and(|parent| parent.1 == b"anchor")
-                && !path
-                    .iter()
-                    .any(|(_, parent)| matches!(parent.as_slice(), b"tbl" | b"txbxContent"))
+                // Not the chart of a group, whose place is that of the whole group, nor an
+                // anchored one in a table cell or a text box.
+                && path.iter().rev().nth(2).is_some_and(|parent| {
+                    parent.1 == b"inline"
+                        || parent.1 == b"anchor"
+                            && !path.iter().any(|(_, parent)| {
+                                matches!(parent.as_slice(), b"tbl" | b"txbxContent")
+                            })
+                })
                 && let Some((index, _)) = open_drawings.last()
             {
                 drawings[*index].metadata.chart = Some(*index);

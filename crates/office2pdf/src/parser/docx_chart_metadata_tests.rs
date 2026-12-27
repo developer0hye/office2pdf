@@ -126,6 +126,145 @@ fn test_parse_docx_with_bar_chart() {
     assert_eq!(chart_blocks[0].series[0].values, vec![100.0, 200.0]);
 }
 
+/// The texts and the charts of a document in reading order; a chart is written as `[w x h]`,
+/// or as `[chart]` when it has no size of its own.
+fn texts_and_charts(blocks: &[Block], found: &mut Vec<String>) {
+    for block in blocks {
+        match block {
+            Block::Paragraph(paragraph) => {
+                for run in &paragraph.runs {
+                    if let Some(frame) = &run.inline_box {
+                        if matches!(&frame.content[..], [Block::DrawingGroup(group)]
+                            if matches!(&group.elements[..], [element]
+                                if matches!(element.kind, FixedElementKind::Chart(_))))
+                        {
+                            found.push(format!("[{} x {}]", frame.width, frame.height));
+                        } else {
+                            texts_and_charts(&frame.content, found);
+                        }
+                    } else if !run.text.is_empty() {
+                        found.push(run.text.clone());
+                    }
+                }
+            }
+            Block::Table(table) => {
+                for cell in table.rows.iter().flat_map(|row| &row.cells) {
+                    texts_and_charts(&cell.content, found);
+                }
+            }
+            Block::Chart(_) => found.push("[chart]".to_string()),
+            _ => {}
+        }
+    }
+}
+
+const COLUMN_CHART: &str = r#"<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart><c:plotArea><c:barChart><c:barDir val="col"/><c:ser><c:idx val="0"/><c:val><c:numLit><c:pt idx="0"><c:v>3</c:v></c:pt></c:numLit></c:val></c:ser></c:barChart></c:plotArea></c:chart></c:chartSpace>"#;
+
+/// The texts and the charts of a document with this body.
+fn texts_and_charts_of(body: &str) -> Vec<String> {
+    let document_xml: String = format!(
+        r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>{body}</w:body></w:document>"#
+    );
+    let data: Vec<u8> = build_docx_with_chart(&document_xml, COLUMN_CHART);
+    let (document, _) = DocxParser
+        .parse(&data, &ConvertOptions::default())
+        .expect("parse should succeed");
+    let mut found: Vec<String> = Vec::new();
+    for page in &document.pages {
+        let Page::Flow(page) = page else {
+            panic!("expected a flow page");
+        };
+        texts_and_charts(&page.content, &mut found);
+    }
+    found
+}
+
+/// A run with a chart of this size in points.
+fn inline_chart(width_pt: u32, height_pt: u32) -> String {
+    format!(
+        r#"<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{}" cy="{}"/><wp:docPr id="1" name="Chart 1"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId4"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"#,
+        width_pt * 12_700,
+        height_pt * 12_700,
+    )
+}
+
+#[test]
+fn inline_charts_stand_in_their_own_paragraphs_at_their_own_size() {
+    let text = |text: &str| format!("<w:r><w:t>{text}</w:t></w:r>");
+    let body: String = format!(
+        r#"<w:p>{}{}{}</w:p><w:bookmarkStart w:id="0" w:name="x"/><w:bookmarkEnd w:id="0"/><w:p/><w:p>{}</w:p><w:p>{}{}</w:p><w:tbl><w:tr><w:tc><w:p>{}</w:p></w:tc><w:tc><w:p>{}</w:p></w:tc></w:tr></w:tbl><w:sdt><w:sdtContent><w:p>{}{}</w:p></w:sdtContent></w:sdt><w:p>{}</w:p>"#,
+        text("One"),
+        inline_chart(360, 216),
+        text("Two"),
+        text("Three"),
+        inline_chart(100, 50),
+        inline_chart(120, 60),
+        text("Cell"),
+        inline_chart(90, 40),
+        text("Control"),
+        inline_chart(80, 30),
+        text("End"),
+    );
+    assert_eq!(
+        texts_and_charts_of(&body),
+        [
+            "One",
+            "[360 x 216]",
+            "Two",
+            "Three",
+            "[100 x 50]",
+            "[120 x 60]",
+            "Cell",
+            "[90 x 40]",
+            "Control",
+            "[80 x 30]",
+            "End",
+        ]
+    );
+}
+
+#[test]
+fn a_chart_in_a_text_box_is_drawn_once() {
+    let text = |text: &str| format!("<w:p><w:r><w:t>{text}</w:t></w:r></w:p>");
+    let content: String = format!(
+        "<w:txbxContent>{}<w:p>{}</w:p></w:txbxContent>",
+        text("In the box"),
+        inline_chart(100, 50)
+    );
+    let body: String = format!(
+        r#"<w:p xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:v="urn:schemas-microsoft-com:vml"><w:r><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="2540000" cy="1270000"/><wp:docPr id="2" name="Box"/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:cNvSpPr txBox="1"/><wps:spPr><a:prstGeom prst="rect"/></wps:spPr><wps:txbx>{content}</wps:txbx><wps:bodyPr/></wps:wsp></a:graphicData></a:graphic></wp:inline></w:drawing></mc:Choice><mc:Fallback><w:pict><v:shape style="width:200pt;height:100pt"><v:textbox>{content}</v:textbox></v:shape></w:pict></mc:Fallback></mc:AlternateContent></w:r></w:p>{}"#,
+        text("End"),
+    );
+    assert_eq!(
+        texts_and_charts_of(&body),
+        ["In the box", "[100 x 50]", "End"]
+    );
+}
+
+#[test]
+fn charts_without_a_place_of_their_own_follow_what_holds_them() {
+    // No `wp:extent`, so nothing states a size.
+    let chart: &str = r#"<w:r><w:drawing><wp:inline><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId4"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"#;
+    let paragraph =
+        |text: &str, chart: &str| format!("<w:p><w:r><w:t>{text}</w:t></w:r>{chart}</w:p>");
+    let body: String = format!(
+        r#"{}<w:bookmarkStart w:id="0" w:name="x"/><w:bookmarkEnd w:id="0"/><w:p/>{}{}<w:tbl><w:tr><w:tc>{}</w:tc></w:tr></w:tbl><w:sdt><w:sdtContent>{}</w:sdtContent></w:sdt>{}"#,
+        paragraph("One", chart),
+        paragraph("Two", chart),
+        paragraph("Three", ""),
+        paragraph("Cell", chart),
+        paragraph("Control", chart),
+        paragraph("End", ""),
+    );
+    assert_eq!(
+        texts_and_charts_of(&body),
+        [
+            "One", "[chart]", "Two", "[chart]", "Three", "Cell", "[chart]", "Control", "[chart]",
+            "End",
+        ]
+    );
+}
+
 #[test]
 fn test_parse_docx_with_pie_chart() {
     let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

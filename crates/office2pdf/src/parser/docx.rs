@@ -16,8 +16,8 @@ use crate::ir::{
     HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
     InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing, LinkTarget, NOTE_NUMBER_CHAR,
     Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet, TabAlignment,
-    TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow, TextBoxVerticalAlign,
-    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
+    TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow, TextDirection, TextFrame,
+    TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
@@ -26,11 +26,11 @@ use self::body_frames::{BodyFrames, FlowChild};
 #[cfg(test)]
 use self::contexts::scan_table_headers;
 use self::contexts::{
-    AnchorRun, AnchoredCharts, BidiContext, ChartContext, ContextualSpacingContext,
-    DocxConversionContext, DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo,
-    FieldContent, FieldContext, NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan,
-    ParagraphContextualSpacing, ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext,
-    PictureCropContext, ReferencedNote, RunScan, RunScanContext, ScannedNoteReference,
+    AnchorRun, BidiContext, ChartContext, ContextualSpacingContext, DocxConversionContext,
+    DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
+    NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan, ParagraphContextualSpacing,
+    ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext,
+    PlacedCharts, ReferencedNote, RunScan, RunScanContext, ScannedNoteReference,
     TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext,
     WpgDrawingInfo, WrapContext, build_chart_context_from_xml, build_note_context_from_xml,
     build_wrap_context_from_xml, content_length, extract_column_layout_from_section_property,
@@ -47,7 +47,7 @@ use self::lists::{
 use self::media::{
     DrawingTextBoxPlacement, describe_group, extract_drawing_image,
     extract_drawing_text_box_blocks, extract_shape_image, extract_vml_shape_text_box,
-    group_picture_frame, inline_group_box, inline_picture_box,
+    group_picture_frame, inline_drawing_box, inline_group_box, inline_picture_box,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -347,7 +347,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 .with_upright_turned_extents(turned_extents_stay_upright(
                     declared_compatibility_mode(data),
                 ));
-            let anchored_charts = chart_ctx.take_anchored(&picture_crops);
+            let placed_charts = chart_ctx.take_placed(&picture_crops);
             let column_layouts = doc_xml
                 .as_deref()
                 .map(scan_column_layouts)
@@ -382,7 +382,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 notes,
                 wraps,
                 picture_crops,
-                anchored_charts,
+                placed_charts,
                 drawing_text_boxes,
                 drawing_shapes,
                 table_headers,
@@ -447,7 +447,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 notes: NoteContext::empty(),
                 wraps: WrapContext::empty(),
                 picture_crops: PictureCropContext::default(),
-                anchored_charts: AnchoredCharts::default(),
+                placed_charts: PlacedCharts::default(),
                 drawing_text_boxes: DrawingTextBoxContext::from_xml(None),
                 drawing_shapes: DrawingShapeContext::from_xml(None),
                 table_headers: TableHeaderContext::from_xml(None),
@@ -467,7 +467,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 default_paragraph_style_is_defined: false,
                 paragraph_property_defaults_are_declared: false,
             },
-            chart_ctx: ChartContext::empty(),
+            chart_ctx: ChartContext::default(),
             column_layouts: Vec::new(),
             page_numbering: Vec::new(),
             page_borders: Vec::new(),
@@ -616,6 +616,8 @@ impl Parser for DocxParser {
         let mut section_layout_index: usize = 0;
         // The body index the current section's first child sits at.
         let mut section_start: usize = 0;
+        // The paragraphs, tables and content controls before the child.
+        let mut block_index: usize = 0;
         // The `w:after` of an empty section mark that took no line before a
         // continuous section, until that section's first block takes it.
         let mut section_mark_after: Option<f64> = None;
@@ -658,6 +660,16 @@ impl Parser for DocxParser {
                     &docx.document.section_property,
                 );
             let is_at_page_top: bool = stands_at_page_top(&elements, !section_starts_continuously);
+            let mut charts_below: Vec<TaggedElement> = Vec::new();
+            if is_body_block(child) {
+                charts_below.extend(
+                    chart_ctx
+                        .take(block_index)
+                        .into_iter()
+                        .map(|chart| TaggedElement::Plain(vec![Block::Chart(Box::new(chart))])),
+                );
+                block_index += 1;
+            }
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| match child {
                 docx_rs::DocumentChild::Paragraph(para) => {
                     let mut tagged: Vec<TaggedElement> = convert_paragraph_element(
@@ -670,11 +682,7 @@ impl Parser for DocxParser {
                     );
                     let flow_index: usize = body_frames.flow_range(idx).start;
                     tagged = body_frames.place_paragraph(&mut elements, para, tagged, flow_index);
-                    // Inject charts for this body child
-                    let chs = chart_ctx.take(idx);
-                    for ch in chs {
-                        tagged.push(TaggedElement::Plain(vec![Block::Chart(Box::new(ch))]));
-                    }
+                    tagged.append(&mut charts_below);
                     if para.property.section_property.is_some()
                         && !body_frames.is_framed(flow_index)
                         && is_blank_paragraph_output(&tagged)
@@ -716,7 +724,10 @@ impl Parser for DocxParser {
                             &ctx,
                         )])];
                     let flow_index: usize = body_frames.flow_range(idx).start;
-                    body_frames.place_table(&mut elements, tagged, flow_index)
+                    let mut placed: Vec<TaggedElement> =
+                        body_frames.place_table(&mut elements, tagged, flow_index);
+                    placed.append(&mut charts_below);
+                    placed
                 }
                 docx_rs::DocumentChild::StructuredDataTag(_) => {
                     for flow_index in body_frames.flow_range(idx) {
@@ -754,7 +765,7 @@ impl Parser for DocxParser {
                         // while that frame is the last element.
                         elements.extend(placed);
                     }
-                    vec![]
+                    charts_below
                 }
                 docx_rs::DocumentChild::BookmarkStart(_)
                 | docx_rs::DocumentChild::BookmarkEnd(_)
@@ -1677,21 +1688,14 @@ fn extract_run_children_media(
                     anchor.wrap_mode = wrap_mode;
                     text_box_blocks.push(Block::DrawingGroup(Box::new(group)));
                 } else {
-                    // Word seats an inline diagram on its paragraph's baseline,
-                    // reserving its effect extents outside the drawing itself.
-                    let padding: crate::ir::Insets = group.effect_extent;
-                    inline_text_boxes.push(InlineTextBox {
-                        width: group.width + padding.left + padding.right,
-                        height: group.height + padding.top + padding.bottom,
-                        content: vec![Block::DrawingGroup(Box::new(group))],
-                        padding,
-                        vertical_align: TextBoxVerticalAlign::Top,
-                        stroke: None,
-                        fill: None,
-                    });
+                    inline_text_boxes.push(inline_drawing_box(group));
                 }
-            } else if let Some(chart) = ctx.anchored_charts.take(metadata.chart) {
-                text_box_blocks.push(Block::DrawingGroup(Box::new(chart)));
+            } else if let Some(chart) = ctx.placed_charts.take(metadata.chart) {
+                if chart.anchor.is_some() {
+                    text_box_blocks.push(Block::DrawingGroup(Box::new(chart)));
+                } else {
+                    inline_text_boxes.push(inline_drawing_box(chart));
+                }
             } else if let Some(wpg_drawing) = wpg_drawing {
                 // docx-rs represents only one child from a WPG group. Use the
                 // complete raw-XML group instead to avoid dropping its siblings.

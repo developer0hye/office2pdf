@@ -1312,7 +1312,7 @@ pub enum WrapMode {
     None,
 }
 
-/// Fixed-position shapes, pictures and searchable text within a flow frame.
+/// Fixed-position shapes, pictures, charts and searchable text within a flow frame.
 #[derive(Debug, Clone)]
 pub struct DrawingGroup {
     pub width: f64,
@@ -1429,8 +1429,8 @@ pub struct FloatingTextBox {
 /// box's own paragraphs, tables, and pictures flow inside it. Emitting those
 /// blocks into the body instead gives the box's content its own flow and loses
 /// the outline, so the box travels with the run it was anchored to (issues
-/// #1690, #1889). An inline cached diagram, and an inline picture that shares
-/// its paragraph with text, ride the line in the same box (issue #2227), as does
+/// #1690, #1889). An inline cached diagram or chart, and an inline picture that
+/// shares its paragraph with text, ride the line in the same box (issue #2227), as does
 /// every inline picture of a stated size in a header or footer (issue #2164).
 /// So does an inline drawing group: the content of its box is the group's
 /// children, [`Block::FloatingShape`] and [`Block::FloatingTextBox`], at their
@@ -1443,14 +1443,14 @@ pub struct FloatingTextBox {
 pub struct InlineTextBox {
     /// The box's own flow, including paragraphs, tables, and pictures.
     pub content: Vec<Block>,
-    /// On-page width in points, from `wp:extent`. A drawing group and a turned
-    /// picture add their `wp:effectExtent` to it.
+    /// On-page width in points, from `wp:extent`. A drawing group, a diagram, a
+    /// chart and a turned picture add their `wp:effectExtent` to it.
     pub width: f64,
     /// On-page height in points, from `wp:extent`, as the width.
     pub height: f64,
     /// Distance from the box's edges to its text: the insets of `wps:bodyPr`
     /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline. For a
-    /// drawing group, its `wp:effectExtent`.
+    /// drawing group, a diagram and a chart, its `wp:effectExtent`.
     pub padding: Insets,
     /// Where the text stands in the box when it does not fill it, from the
     /// `anchor` of `wps:bodyPr`.
@@ -1462,8 +1462,8 @@ pub struct InlineTextBox {
 }
 
 impl InlineTextBox {
-    /// Whether the box is a drawing on its line, a cached diagram or a drawing
-    /// group, and not a text box or a picture.
+    /// Whether the box is a drawing on its line, a cached diagram, a chart or a
+    /// drawing group, and not a text box or a picture.
     pub(crate) fn is_drawing(&self) -> bool {
         self.is_drawing_group()
             || self

@@ -2505,15 +2505,19 @@ fn parse_value_data(reader: &mut Reader<&[u8]>) -> (Vec<f64>, Option<String>) {
 
 /// Scan document.xml for chart relationship IDs.
 ///
-/// Returns `(body_child_index, relationship_id, description)` tuples for each chart
-/// reference found in drawing elements.
+/// Returns `(block_index, relationship_id, description)` tuples for each chart
+/// reference found in drawing elements. The index counts the paragraphs, tables and
+/// content controls of the body, not the markers between them. A chart that was removed,
+/// and the copy of one that an `mc:Fallback` keeps for older programs, are left out.
 pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String, DrawingDescription)> {
     let mut results = Vec::new();
     let mut reader = Reader::from_str(xml);
 
+    let is_block = |name: &[u8]| matches!(name, b"p" | b"tbl" | b"sdt");
     let mut in_body = false;
-    let mut body_child_index: usize = 0;
-    let mut depth_in_body: u32 = 0;
+    let mut block_index: usize = 0;
+    // The open elements from the block of the body on.
+    let mut depth_in_block: u32 = 0;
     let mut in_graphic_data = false;
     let mut description = DrawingDescription::default();
 
@@ -2532,13 +2536,18 @@ pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String, DrawingDes
 
                 if name == b"body" {
                     in_body = true;
-                    depth_in_body = 0;
-                    body_child_index = 0;
                     continue;
                 }
 
-                if in_body {
-                    depth_in_body += 1;
+                if matches!(name, b"Fallback" | b"del" | b"moveFrom") {
+                    if reader.read_to_end(e.name()).is_err() {
+                        break;
+                    }
+                    continue;
+                }
+
+                if in_body && (depth_in_block > 0 || is_block(name)) {
+                    depth_in_block += 1;
                 }
 
                 if name == b"graphicData" {
@@ -2556,10 +2565,8 @@ pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String, DrawingDes
                 let local = e.local_name();
                 let name = local.as_ref();
 
-                if in_body {
-                    depth_in_body += 1;
-                    // Empty elements open and close immediately
-                    depth_in_body -= 1;
+                if in_body && depth_in_block == 0 && is_block(name) {
+                    block_index += 1;
                 }
 
                 if in_graphic_data && name == b"chart" {
@@ -2567,7 +2574,7 @@ pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String, DrawingDes
                         if attr.key.local_name().as_ref() == b"id"
                             && let Ok(val) = attr.normalized_value(OOXML_XML_VERSION)
                         {
-                            results.push((body_child_index, val.to_string(), description.clone()));
+                            results.push((block_index, val.to_string(), description.clone()));
                         }
                     }
                 }
@@ -2578,12 +2585,15 @@ pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String, DrawingDes
                 let name = e.local_name();
                 if name.as_ref() == b"body" {
                     in_body = false;
-                } else if name.as_ref() == b"graphicData" {
+                    continue;
+                }
+                if name.as_ref() == b"graphicData" {
                     in_graphic_data = false;
-                } else if in_body && depth_in_body > 0 {
-                    depth_in_body -= 1;
-                    if depth_in_body == 0 {
-                        body_child_index += 1;
+                }
+                if depth_in_block > 0 {
+                    depth_in_block -= 1;
+                    if depth_in_block == 0 {
+                        block_index += 1;
                     }
                 }
             }

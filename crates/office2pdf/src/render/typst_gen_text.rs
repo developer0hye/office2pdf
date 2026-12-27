@@ -4572,7 +4572,7 @@ impl<'a> TabPen<'a> {
 #[derive(Clone, Copy, Default)]
 pub(super) struct InlineBoxLine {
     /// The paragraph's `w:spacing` rule: an expanded proportional line
-    /// reserves room below a tall inline diagram.
+    /// reserves room below a tall inline drawing.
     pub(super) line_spacing: Option<LineSpacing>,
     /// How far an exact line reaches above its baseline, from
     /// [`exact_line_ascent_pt`].
@@ -4622,7 +4622,7 @@ fn word_inline_drawing_spacing_pt(run: &Run, line_spacing: Option<LineSpacing>) 
     {
         return 0.0;
     }
-    // Native Word reserves automatic spacing below tall inline diagrams,
+    // Native Word reserves automatic spacing below tall inline diagrams and charts,
     // measured from the host run's natural line rather than the frame height.
     word_line_advance_pt(std::slice::from_ref(run)).unwrap_or(0.0) * (proportion - 1.0)
 }

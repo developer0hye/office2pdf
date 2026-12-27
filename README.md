@@ -523,8 +523,12 @@ that their `wp:positionH` and `wp:positionV` name. Not covered yet: text boxes, 
 diagrams that text wraps beside, and diagrams with text above and below them, which float at
 the top of the page; the offset from its paragraph of a picture with text above and below it;
 aligned drawings in table cells, which do not align to the cell; and the offset of an anchored
-chart positioned in percent. Inline and wrapped charts, and charts in groups, table cells and
-text boxes, keep a built-in size instead of their own.
+chart positioned in percent.
+
+A chart in line with the text of a DOCX body rides a run: `Run::inline_box` holds a box of its
+`wp:extent` plus its `wp:effectExtent`, with a `DrawingGroup` of the chart in it, in table cells
+and content controls too. Wrapped charts, charts in groups, and anchored ones in table cells and
+text boxes follow the block that holds them as a `Chart` block, at a size the renderer gives it.
 
 Custom `FloatingShape` values use `FrameAnchor::Text` for both anchors and `None` for both
 alignments, custom `FloatingImage` values `horizontal_anchor: FrameAnchor::Text` with both

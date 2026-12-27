@@ -10,7 +10,7 @@ const UNSTATED_SIDE_PT: f64 = 72.0;
 /// resized picture on its own.
 const SAME_SIZE_PT: f64 = 0.05;
 
-/// What a `wp:inline` with one picture states of its size and its position.
+/// What a `wp:inline` with one picture or chart states of its size and its position.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(super) struct InlinePicture {
     /// `wp:extent`, in points.
