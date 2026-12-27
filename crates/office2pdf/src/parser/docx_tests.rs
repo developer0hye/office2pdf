@@ -1313,6 +1313,8 @@ fn build_docx_bytes_with_stylesheet(
     cursor.into_inner()
 }
 
+#[path = "docx_shading_tests.rs"]
+mod shading_tests;
 #[path = "docx_style_tests.rs"]
 mod style_tests;
 
@@ -1651,6 +1653,9 @@ mod line_break_tests;
 #[path = "docx_line_end_hyphen_tests.rs"]
 mod line_end_hyphen_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_line_grid_tests.rs"]
+mod line_grid_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_link_content_tests.rs"]
 mod link_content_tests;
 #[path = "docx_list_label_tests.rs"]
@@ -1689,6 +1694,10 @@ mod story_picture_tests;
 mod story_table_height_tests;
 #[path = "docx_story_table_tests.rs"]
 mod story_table_tests;
+#[path = "docx_story_table_text_box_tests.rs"]
+mod story_table_text_box_tests;
+#[path = "docx_story_text_box_table_tests.rs"]
+mod story_text_box_table_tests;
 #[path = "docx_tall_footer_tests.rs"]
 mod tall_footer_tests;
 #[cfg(not(target_arch = "wasm32"))]

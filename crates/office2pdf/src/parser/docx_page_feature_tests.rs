@@ -1125,8 +1125,7 @@ fn paragraph_anchored_header_picture_stands_above_the_space_before_its_paragraph
         .iter_mut()
         .find_map(|shape| match &mut shape.content {
             crate::ir::HeaderFooterShapeContent::Table(table) => Some(table),
-            crate::ir::HeaderFooterShapeContent::Shape(_)
-            | crate::ir::HeaderFooterShapeContent::Picture(_) => None,
+            _ => None,
         })
         .unwrap();
     let title_paragraph = header_table

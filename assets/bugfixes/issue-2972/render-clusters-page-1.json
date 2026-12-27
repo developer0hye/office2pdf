@@ -1,0 +1,327 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 221.76,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-c747d566927c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 481.44,
+        "y": 217.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-73d256d36809",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 468.96,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-2b33b5a5ae12",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 168.48,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-735c52f4ede0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 218.88,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-4a189d9aab14",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 321.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-5929a34bcbee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 86.88,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-11c9b81d5b59",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 197.28,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-6e557ba8ebf0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 188.16,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-0e55fc23ef61",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 210.72,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-c885eb2d391f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-b1caceb1dde7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 151.2,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-5ac8fdd1c587",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 485.76,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-de3043ef9262",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 97.92,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-393ee4eb247d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 144.0,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-76862d63124c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-f762ba088603",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 137.76,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-97721e724733",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 143.04,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-8ff29315086b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 97.92,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges of Arial text that stands where Word sets it. Down to the table every baseline is within 0.3pt of Word's, and the widths of the lines are within 0.2%, which shows at the right end of two long lines. The two lines under the table stand 0.63pt higher: its rules are within 0.1pt of Word's in height (their right end is 0.48pt short), and Word leaves that much more between the last rule and the next line. No line is missing, re-wrapped or on another line of the grid."
+      },
+      "id": "p1-a34d90f5c6f6",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 19,
+    "duplicate": 0,
+    "total": 19,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

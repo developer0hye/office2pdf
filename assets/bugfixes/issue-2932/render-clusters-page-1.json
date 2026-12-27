@@ -1,0 +1,1495 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 905.0112,
+      "bbox_pt": {
+        "height": 36.96,
+        "width": 180.96,
+        "x": 329.28,
+        "y": 50.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-97c9c4ecddb1",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 366.336,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 180.0,
+        "x": 329.28,
+        "y": 756.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c84a50168e83",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 317.2608,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 180.48,
+        "x": 329.76,
+        "y": 756.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5140ecc14d0f",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 86.4,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 22.56,
+        "x": 336.0,
+        "y": 770.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-d0a57b2afb01",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 66.3552,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 13.92,
+        "x": 431.52,
+        "y": 772.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1755bd6da357",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 59.4432,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 338.4,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-e43240f430a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.0608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 349.44,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5f3ea71820fa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 50.4576,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 358.56,
+        "y": 770.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1eee7cc46c97",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.96,
+        "x": 368.16,
+        "y": 41.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-e41cb0223bee",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 13.44,
+        "x": 391.2,
+        "y": 784.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-3b748f2f8dc9",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 352.32,
+        "y": 758.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-ee983893cb8e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 46.3104,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 329.76,
+        "y": 88.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-30d8bbeff279",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 418.56,
+        "y": 772.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4f1813e7a736",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 336.48,
+        "y": 41.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-aa71daa7eded",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 372.0,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4467a36255cc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 421.92,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-65ca1d8680b6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 362.88,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-248d78543f81",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 348.48,
+        "y": 43.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1b843469c3f1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 413.28,
+        "y": 65.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-05501b55fff3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 411.36,
+        "y": 88.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-98f882b68120",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 290.88,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-2146189d7974",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 139.68,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6d62c9a311d6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 445.92,
+        "y": 772.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-fe7c813a18d4",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 407.52,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4b011e7f14d5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 191.52,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-06bd7f480075",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 405.6,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b9977a11e939",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 344.64,
+        "y": 53.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-857917ff046b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 95.04,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-bcc39fca2bb6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 189.6,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-2bb6a4e947e5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 125.76,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4e02b6a76862",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 141.6,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-2d0d16e51008",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 383.04,
+        "y": 88.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-bd1c324c05f1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 391.68,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-41823562f0be",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 368.64,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c469c58f4841",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 344.16,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-975999af5b48",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 162.72,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-a7db0b218bb4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 345.6,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b6a67dc17857",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 195.36,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-592b7dd41ce2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 180.96,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-14d8706ea0e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 290.88,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-09c2fb568473",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 128.16,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-46db5d749229",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 269.76,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1487ef2c5e65",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 96.96,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5c7d758320eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 156.96,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6f41dfb648a9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 243.36,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6c2b46fda97e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-35ac99c094be",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-bc95519008fd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 176.64,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-cb591b388c17",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 87.36,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-76609fed489a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 299.52,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c569bcc56a01",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 285.6,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-957e340b847e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 88.8,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-0c3c6693bf94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 312.96,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-67eab181f7c1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 104.16,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-ee0527850317",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 251.52,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-707edbb4d44a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 135.84,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-37c0a4db1a24",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 256.8,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b4244a054fda",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 80.64,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5550e764a5fc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 80.64,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-7ebd47a97f41",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 328.8,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-f2f6b34818b9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-51162a831dd3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 301.44,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-ef8b38f6574b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 338.4,
+        "y": 758.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-3d24ffd591c2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.16,
+        "x": 377.28,
+        "y": 784.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-f727d7644bfc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 137.28,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-3525c61c06b3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 354.24,
+        "y": 782.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-591ee656840c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 346.08,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5054e67ac608",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 165.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-149fec545b83",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 154.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-3f1f4f3543b1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 198.24,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-abed825c9daf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 99.84,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b4b5aaa2ee5d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 372.48,
+        "y": 770.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4cc392ab133a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 216.48,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-44a404a58d0c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 109.44,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-79ca14fca6c4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 13.44,
+        "x": 225.12,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-38360b174bc7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 250.56,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c7ee9c002dc3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 329.28,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-0db6de2ca1c6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 120.0,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6e78ce276c01",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 205.44,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-d5835bc45964",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 144.96,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6bb9bed82c8b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 92.16,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-fbfa15814b3d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 123.84,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-74f4fa2466ef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 157.92,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5d75ef947bce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 329.76,
+        "y": 41.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-82a11631645d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 360.96,
+        "y": 758.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4947856ebabf",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 330.72,
+        "y": 77.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-94311c6756d9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 178.08,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-a123e2dcb487",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 132.0,
+        "y": 200.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-726deb3923b6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 360.0,
+        "y": 784.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-16fbd5cce48f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.28,
+        "x": 371.52,
+        "y": 784.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-0f72d65710ac",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 397.44,
+        "y": 90.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1478f8fb13d4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 144.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The table of each box is printed in its place between the paragraphs. All 17 lines of the page match Word's and none wraps differently; they are 0.19pt off on average and 0.72pt at most, which is the line below the first table. The four cells of the table in the centred footer box are 0.54pt lower. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5c94425714e4",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 92,
+    "duplicate": 0,
+    "total": 92,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

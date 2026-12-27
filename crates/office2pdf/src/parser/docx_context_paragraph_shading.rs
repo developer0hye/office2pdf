@@ -11,14 +11,19 @@ use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
 use crate::ir::Color;
-use crate::parser::xml_util;
 
+use super::super::shading::shading_color;
 use super::paragraph_cursor::{
     ParagraphCursor, PropertyOwner, ScannedParagraph, attribute_value, scan_body_paragraphs,
 };
 
 fn shading_fill(reader: &Reader<&[u8]>, element: &BytesStart<'_>) -> Option<Color> {
-    attribute_value(reader, element, b"fill").and_then(|fill| xml_util::parse_hex_color(&fill))
+    let attribute = |name: &[u8]| attribute_value(reader, element, name);
+    shading_color(
+        attribute(b"val").as_deref(),
+        attribute(b"color").as_deref(),
+        attribute(b"fill").as_deref(),
+    )
 }
 
 pub(in super::super) struct ParagraphShadingContext {

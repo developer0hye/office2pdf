@@ -25,11 +25,21 @@ pub(super) use line_end_hyphens::with_hyphens_guarded_in;
 mod word_line_ends;
 use word_line_ends::WordEnds;
 pub(super) use word_line_ends::with_line_ends_of_word;
+#[path = "typst_gen_word_line_grid.rs"]
+mod word_line_grid;
+use word_line_grid::word_grid_line_box_pt;
+pub(super) use word_line_grid::{list_on_word_grid_lines, runs_on_word_grid_lines};
 
 #[path = "typst_gen_word_script.rs"]
 mod word_script;
-use word_script::RunScript;
 pub(crate) use word_script::drawn_font_size_pt;
+use word_script::{RunScript, run_face_metrics, run_size_pt};
+
+#[path = "typst_gen_small_capitals.rs"]
+mod small_capitals;
+pub(crate) use small_capitals::runs_as_drawn;
+pub(super) use small_capitals::with_powerpoint_capitals;
+use small_capitals::{SmallCapitals, all_capitals};
 
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
@@ -165,10 +175,14 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
     box[#scale(x: target / natural * 100%, origin: left, body)] + h(target - natural)
   }}
 }}
-#let o2p-pptx-space(left, right) = context {{
+#let o2p-pptx-kerning(left, right) = context h(measure(left + right).width - measure(left).width - measure(right).width)
+#let o2p-pptx-space(left, right, left-size: none) = context {{
   let natural = measure(" ").width
   let target = calc.round(natural / o2p-pptx-advance-grid) * o2p-pptx-advance-grid
-  let pair-delta = measure(left + " " + right).width - measure(left).width - natural - measure(right).width
+  let pair-delta = if left-size == none {{ measure(left + " " + right).width - measure(left).width - natural - measure(right).width }} else {{
+    let small(letters) = measure(text(size: left-size, letters)).width
+    small(left + " .") - small(left) - small(" .") + measure(" " + right).width - natural - measure(right).width
+  }}
   [#" "; #h(target - natural + pair-delta, weak: true)]
 }}
 #let o2p-pptx-snap-baseline(raw-seat, layout-seat, body, nonfinal-seat: none, round-position: true, round-lines: false, size-seats: none, origin: 0pt) = context {{
@@ -258,6 +272,7 @@ pub(super) fn runs_after_inline_list_number(para: &Paragraph) -> &[Run] {
 fn word_inline_numbering_runs(para: &Paragraph, line_grid_pitch: Option<f64>) -> Option<Vec<Run>> {
     if para.style.line_box.is_some()
         || matches!(para.style.line_spacing, Some(LineSpacing::Exact(_)))
+        || word_grid_line_box_pt(&para.runs, &para.style, line_grid_pitch).is_some()
     {
         return None;
     }
@@ -309,7 +324,12 @@ pub(super) fn generate_paragraph(
     let clears_floats: Option<BreakClear> = ctx.float_wrap_clear.take();
     let style = &para.style;
     let inline_numbering_runs: Option<Vec<Run>> = word_inline_numbering_runs(para, line_grid_pitch);
-    let runs: &[Run] = inline_numbering_runs.as_deref().unwrap_or(&para.runs);
+    let grid_line_runs: Option<Vec<Run>> =
+        runs_on_word_grid_lines(&para.runs, style, line_grid_pitch);
+    let runs: &[Run] = inline_numbering_runs
+        .as_deref()
+        .or(grid_line_runs.as_deref())
+        .unwrap_or(&para.runs);
     let body_metric_runs: &[Run] = inline_numbering_runs
         .as_ref()
         .and_then(|_| inline_numbering_prefix_len(style).and_then(|count| runs.get(count..)))
@@ -1022,16 +1042,16 @@ pub(super) fn needs_block_wrapper(style: &ParagraphStyle) -> bool {
 
 /// Line-box settings for a body paragraph: a fixed box spanning Word's full
 /// natural line advance — the font's hhea line, 1.3 times its gap-free part
-/// when the line carries East Asian text, or a snapping document grid's
-/// pitch — or the declared positive exact advance, with zero leading.
+/// when the line carries East Asian text — the lines of a document grid
+/// ([`word_grid_line_box_pt`]) or the declared positive exact advance, with
+/// zero leading.
 /// Typst's glyph-tight default renders such documents 20-30% shorter and
 /// shifts every page break (issue #354).
 ///
-/// For natural and grid advances, the baseline sits at a constant `hhea
+/// For natural advances, the baseline sits at a constant `hhea
 /// ascender + lineGap` below the box top — bare `hhea ascender` for an East
 /// Asian line, which leaves the gap out entirely (issue #1638) — never at the
-/// font's ascender/descender proportion of it. Extra East Asian or grid
-/// height accrues below the baseline (issues #508, #518). An at-least height
+/// font's ascender/descender proportion of it (issue #508). An at-least height
 /// above that advance adds the difference above the baseline (issue #2285).
 /// An exact height replaces the box whatever the font
 /// ([`word_exact_line_box_pt`]).
@@ -1049,8 +1069,8 @@ pub(super) fn word_line_height_settings(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
 ) -> Option<String> {
-    if let Some(line_box_pt) = stated_exact_line_box_pt(style) {
-        return Some(exact_line_settings(line_box_pt));
+    if let Some(line_box_pt) = fixed_line_box_pt(runs, style, line_grid_pitch) {
+        return Some(fixed_line_settings(line_box_pt));
     }
     let (top_em, bottom_em) = word_line_box_em(runs, style, line_grid_pitch)?;
     // Pin the line box to the nominal font's own metric edges as fixed em
@@ -1073,19 +1093,18 @@ pub(super) fn word_line_box_em(
     style: &ParagraphStyle,
     line_grid_pitch: Option<f64>,
 ) -> Option<(f64, f64)> {
-    if let Some((top_pt, bottom_pt)) = stated_exact_line_box_pt(style) {
+    if let Some((top_pt, bottom_pt)) = fixed_line_box_pt(runs, style, line_grid_pitch) {
         let font_size_pt: f64 = paragraph_font_size_pt(runs);
         return (font_size_pt.is_finite() && font_size_pt > 0.0)
             .then_some((top_pt / font_size_pt, bottom_pt / font_size_pt));
     }
 
-    let (ascender_em, descender_em, leading_em) =
-        word_line_box_and_leading(runs, style, line_grid_pitch)?;
+    let (ascender_em, descender_em, leading_em) = word_line_box_and_leading(runs, style)?;
     let metric_em: f64 = ascender_em + descender_em;
     if metric_em <= 0.0 {
         return None;
     }
-    let share: f64 = tight_line_share(style, line_grid_pitch);
+    let share: f64 = tight_line_share(style);
     let pitch_em: f64 = (metric_em + leading_em) * share;
     let top_em: f64 = (ascender_em + east_asian_ascent_excess_em(runs, metric_em)) * share;
     let extra_em: f64 = least_line_extra_em(style, pitch_em, paragraph_font_size_pt(runs));
@@ -1100,17 +1119,11 @@ pub(super) fn word_line_box_em(
 /// 16.118 did so for Arial, Times New Roman, Calibri and Malgun Gothic with multiples from
 /// 0.95 to 0.5, in the text and in cells of every alignment (issues #2374, #2375).
 ///
-/// TODO(#2972): on a document grid Word does not go below whole grid lines. There a line
-/// keeps at least the height of its font.
-fn tight_line_share(style: &ParagraphStyle, line_grid_pitch: Option<f64>) -> f64 {
+/// A line on a document grid does not come here: it keeps whole grid lines
+/// ([`word_grid_line_box_pt`]).
+fn tight_line_share(style: &ParagraphStyle) -> f64 {
     match style.line_spacing {
-        Some(LineSpacing::Proportional(factor))
-            if factor > 0.0
-                && factor < 1.0
-                && line_grid_pitch.is_none_or(|pitch_pt| pitch_pt <= 0.0) =>
-        {
-            factor
-        }
+        Some(LineSpacing::Proportional(factor)) if factor > 0.0 && factor < 1.0 => factor,
         _ => 1.0,
     }
 }
@@ -1121,7 +1134,7 @@ fn tight_line_share(style: &ParagraphStyle, line_grid_pitch: Option<f64>) -> f64
 /// Word gives the line the larger of the two heights and puts what the rule adds above the
 /// baseline. Word for Mac 16.118 did so for Arial, Times New Roman, Calibri and Malgun
 /// Gothic at 8, 16 and 24pt with 1.15, 6, 12, 18 and 40pt, in the text, cells, text boxes,
-/// headers and footers, and on a document grid, whose line counts as the natural one.
+/// headers and footers. On a document grid [`word_grid_line_box_pt`] does the same.
 ///
 /// TODO(list labels in another size): the label of a list in the text takes these em
 /// edges at its own size, so a larger label makes its line higher than Word's.
@@ -1147,10 +1160,11 @@ fn least_line_extra_em(style: &ParagraphStyle, line_em: f64, font_size_pt: f64) 
 ///
 /// The same holds for the sizes of a `w:lineRule="atLeast"` paragraph: the least height is
 /// in points, so its em edges differ from size to size.
+///
+/// A paragraph on a document grid has none of these ([`runs_on_word_grid_lines`]).
 #[derive(Clone, Copy)]
 struct WordRunLineMetrics<'a> {
     paragraph_style: &'a ParagraphStyle,
-    line_grid_pitch: Option<f64>,
     /// The row's metrics where the paragraph is in a table cell.
     cell_row: Option<RowEastAsianMetrics>,
 }
@@ -1162,14 +1176,29 @@ impl<'a> WordRunLineMetrics<'a> {
         paragraph_style: &'a ParagraphStyle,
         line_grid_pitch: Option<f64>,
     ) -> Option<Self> {
-        Self::for_mixed_least_lines(runs, paragraph_style, line_grid_pitch, None)
-            .or_else(|| Self::for_mixed_declared_families(runs, paragraph_style, line_grid_pitch))
+        if word_grid_line_box_pt(runs, paragraph_style, line_grid_pitch).is_some() {
+            return None;
+        }
+        Self::for_mixed_least_lines(runs, paragraph_style, None)
+            .or_else(|| Self::for_mixed_declared_families(runs, paragraph_style))
+    }
+
+    /// [`Self::for_mixed_runs`] for a paragraph in a table cell.
+    fn for_mixed_cell_runs(
+        runs: &[Run],
+        paragraph_style: &'a ParagraphStyle,
+        line_grid_pitch: Option<f64>,
+        row: RowEastAsianMetrics,
+    ) -> Option<Self> {
+        if word_grid_line_box_pt(runs, paragraph_style, line_grid_pitch).is_some() {
+            return None;
+        }
+        Self::for_mixed_least_lines(runs, paragraph_style, Some(row))
     }
 
     fn for_mixed_least_lines(
         runs: &[Run],
         paragraph_style: &'a ParagraphStyle,
-        line_grid_pitch: Option<f64>,
         cell_row: Option<RowEastAsianMetrics>,
     ) -> Option<Self> {
         if !matches!(paragraph_style.line_spacing, Some(LineSpacing::AtLeast(_))) {
@@ -1187,7 +1216,6 @@ impl<'a> WordRunLineMetrics<'a> {
         let first_face = faces.next()?;
         faces.any(|face| face != first_face).then_some(Self {
             paragraph_style,
-            line_grid_pitch,
             cell_row,
         })
     }
@@ -1195,7 +1223,6 @@ impl<'a> WordRunLineMetrics<'a> {
     fn for_mixed_declared_families(
         runs: &[Run],
         paragraph_style: &'a ParagraphStyle,
-        line_grid_pitch: Option<f64>,
     ) -> Option<Self> {
         let mut families = runs
             .iter()
@@ -1206,7 +1233,6 @@ impl<'a> WordRunLineMetrics<'a> {
             .any(|family| !family.eq_ignore_ascii_case(first_family))
             .then_some(Self {
                 paragraph_style,
-                line_grid_pitch,
                 cell_row: None,
             })
     }
@@ -1216,7 +1242,7 @@ impl<'a> WordRunLineMetrics<'a> {
             return word_cell_line_box(
                 std::slice::from_ref(run),
                 self.paragraph_style,
-                self.line_grid_pitch,
+                None,
                 row,
                 None,
                 false,
@@ -1226,11 +1252,7 @@ impl<'a> WordRunLineMetrics<'a> {
             )
             .map(|line| (line.top_em, line.bottom_em));
         }
-        word_line_box_em(
-            std::slice::from_ref(run),
-            self.paragraph_style,
-            self.line_grid_pitch,
-        )
+        word_line_box_em(std::slice::from_ref(run), self.paragraph_style, None)
     }
 }
 
@@ -1828,14 +1850,10 @@ pub(super) fn powerpoint_line_box_pt(runs: &[Run]) -> Option<f64> {
 /// when the metric-edge treatment does not apply.
 ///
 /// Since #508 the pair already sums to the font's single-spacing pitch, so the
-/// leading is zero for a Latin line with no grid; it carries the East Asian
-/// bonus and any grid slack (issue #518).
-fn word_line_box_and_leading(
-    runs: &[Run],
-    style: &ParagraphStyle,
-    line_grid_pitch: Option<f64>,
-) -> Option<(f64, f64, f64)> {
-    let leading_pt: f64 = word_line_leading_pt(runs, style, line_grid_pitch)?;
+/// leading is zero for a Latin line; it carries the East Asian bonus
+/// (issue #518).
+fn word_line_box_and_leading(runs: &[Run], style: &ParagraphStyle) -> Option<(f64, f64, f64)> {
+    let leading_pt: f64 = word_line_leading_pt(runs, style)?;
     let family: &str = word_paragraph_metric_family(runs, style)?;
     let (ascender_em, descender_em, _word_pitch_em) =
         word_line_metrics_em(family, line_takes_east_asian_metrics(runs))?;
@@ -2036,8 +2054,7 @@ pub(super) fn line_takes_east_asian_metrics(runs: &[Run]) -> bool {
 /// The extra ascent, in em, that Word gives a line set in an East Asian face.
 ///
 /// `pitch_em` is the font's own gap-free line ([`word_line_metrics_em`]), never
-/// the line's advance: under a document grid the slot's extra height accrues
-/// entirely below the baseline, so this term must not scale with the slot
+/// the line's advance, whose spacing multiple must not scale this term
 /// (issues #518, #1638).
 fn east_asian_ascent_excess_em(runs: &[Run], pitch_em: f64) -> f64 {
     if line_takes_east_asian_metrics(runs) {
@@ -2280,10 +2297,20 @@ fn stated_exact_line_box_pt(style: &ParagraphStyle) -> Option<(f64, f64)> {
     }
 }
 
-/// The settings of a paragraph of exact lines. The edges are lengths, not shares of the
+/// The box of a Word line whose height the paragraph or the document grid fixes, in
+/// points above and below its baseline.
+fn fixed_line_box_pt(
+    runs: &[Run],
+    style: &ParagraphStyle,
+    line_grid_pitch: Option<f64>,
+) -> Option<(f64, f64)> {
+    stated_exact_line_box_pt(style).or_else(|| word_grid_line_box_pt(runs, style, line_grid_pitch))
+}
+
+/// The settings of a paragraph of such lines. The edges are lengths, not shares of the
 /// font size, so a line whose letters are all smaller than the paragraph's largest is as
 /// high as the others.
-fn exact_line_settings((top_pt, bottom_pt): (f64, f64)) -> String {
+pub(super) fn fixed_line_settings((top_pt, bottom_pt): (f64, f64)) -> String {
     format!(
         "#set text(top-edge: {}pt, bottom-edge: -{}pt)\n#set par(leading: 0pt)\n",
         format_f64(top_pt),
@@ -2360,45 +2387,16 @@ fn largest_font_size_pt(sizes: impl Iterator<Item = f64>) -> f64 {
 /// The row-level East Asian line metrics shared by cells, decided once per
 /// row so cell text cannot shift the row's answer (issue #498).
 ///
-/// The two gates deliberately differ, mirroring the body path's asymmetry:
-/// the line *box* keys on the face the row's lines are set in (issues #643,
-/// #814), while a snapping document grid keys on the characters — Word does
-/// not stretch a Latin-only line to the grid pitch (issue #354).
+/// The two answers differ: the line *box* keys on the face the row's lines are
+/// set in (issues #643, #814), and the face that sizes a sheet row on the
+/// characters.
 #[derive(Clone, Copy)]
 pub(super) struct RowEastAsianMetrics {
-    /// Whether any cell in the row carries East Asian characters — what a
-    /// snapping grid and its `w:spacing w:after` absorption key on (issues
-    /// #354, #500).
+    /// Whether any cell in the row carries East Asian characters.
     pub has_east_asian_text: bool,
     /// Whether the row's lines take Word's East Asian line box — keyed on the
     /// resolved face, not the script of the characters (issues #643, #814).
     pub takes_east_asian_metrics: bool,
-}
-
-/// Whether a cell's grid-snapped line box already contains the paragraph's
-/// `w:spacing w:after`, so the caller must not emit it a second time.
-///
-/// Mirrors the guard inside [`word_cell_line_box_settings`] exactly, including
-/// its early return for a paragraph carrying its own line box — gating on
-/// `has_east_asian_text` alone would strip the gap from those.
-///
-/// A declared `w:spacing w:line` is deliberately *not* a bail here, and must
-/// not become one again: since issue #727 the box scales by the multiple
-/// rather than being abandoned, so it absorbs the gap like any other, and
-/// re-adding the clause would emit `w:after` twice on a grid-snapped
-/// line-spaced row.
-///
-/// TODO(#2972): an exact line's box is its stated height and holds no `w:after`,
-/// yet this still reports the gap as absorbed, so it is lost on a grid-snapped
-/// East Asian row.
-pub(super) fn cell_grid_absorbs_space_after(
-    style: &ParagraphStyle,
-    line_grid_pitch: Option<f64>,
-    row_east_asian: RowEastAsianMetrics,
-) -> bool {
-    row_east_asian.has_east_asian_text
-        && style.line_box.is_none()
-        && line_grid_pitch.is_some_and(|pitch| pitch > 0.0)
 }
 
 /// Shared metrics for tight-row centered cells and horizontal bottom merges
@@ -2933,10 +2931,6 @@ pub(super) struct CellLineBox {
 /// carries its own line box; a declared
 /// `w:spacing w:line` scales the box instead of suppressing it (issue #727).
 ///
-/// The box also carries the paragraph's `w:spacing w:after` when a snapping
-/// grid is in force, because Word snaps the line and that gap together (issues
-/// #500, #503).
-///
 /// When `sheet_row_line` is `Some`, a tight-row centered cell or horizontal
 /// bottom merge uses the row's shared metrics (#839). Unmerged top/bottom cells
 /// keep their own seats (#1721).
@@ -2979,9 +2973,9 @@ pub(super) fn word_cell_line_box_settings(
 ) -> Option<String> {
     if sheet_print_scale.is_none()
         && style.line_box.is_none()
-        && let Some(line_box_pt) = stated_exact_line_box_pt(style)
+        && let Some(line_box_pt) = fixed_line_box_pt(runs, style, line_grid_pitch)
     {
-        return Some(exact_line_settings(line_box_pt));
+        return Some(fixed_line_settings(line_box_pt));
     }
     let line_box: CellLineBox = word_cell_line_box(
         runs,
@@ -3028,7 +3022,7 @@ pub(super) fn word_cell_line_box(
         return None;
     }
     if sheet_print_scale.is_none()
-        && let Some((top_pt, bottom_pt)) = stated_exact_line_box_pt(style)
+        && let Some((top_pt, bottom_pt)) = fixed_line_box_pt(runs, style, line_grid_pitch)
     {
         let font_size_pt: f64 = paragraph_font_size_pt(runs);
         return (font_size_pt.is_finite() && font_size_pt > 0.0).then_some(CellLineBox {
@@ -3075,39 +3069,17 @@ pub(super) fn word_cell_line_box(
     } else {
         word_pitch_em
     };
-    // A grid-snapped row snaps the line *plus* the paragraph's own `w:spacing
-    // w:after`, not the line alone. Snapping the bare line and then adding the
-    // gap outside it made every grid-scoped row 1.06pt too tall, because
-    // 12.64pt of Malgun and a 1.5pt gap both fit inside one 18pt line where
-    // 18 + 1.5 does not (issues #500, #503). `cell_grid_absorbs_space_after`
-    // gates the caller's matching suppression of the trailing gap; the two must
-    // agree. The grid keys on the row's *text*, not its face: Word does not
-    // stretch a Latin-only line to the grid pitch (issues #354, #814).
-    let advance_em: f64 = match line_grid_pitch.filter(|pitch| *pitch > 0.0) {
-        Some(pitch) if row_east_asian.has_east_asian_text => {
-            // Same two-way choice as the body path (issue #508), with the
-            // paragraph's `w:after` inside the quantity being compared.
-            let natural_pt: f64 = natural_em * font_size + style.space_after.unwrap_or(0.0);
-            let advance_pt: f64 = if natural_pt <= pitch {
-                pitch
-            } else {
-                natural_pt
-            };
-            advance_pt / font_size
-        }
-        _ => natural_em,
-    };
     // `w:spacing w:line` states the advance the same way inside a cell as it
     // does in the body: a proportional rule scales Word's own line, an exact
     // one replaces it outright. Bailing on any declared spacing left the
     // paragraph with no fixed box at all, so the multiple never applied and the
     // advance fell back to whatever Typst chose (issue #727).
     let advance_em: f64 = match style.line_spacing {
-        None => advance_em,
-        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => advance_em * factor,
+        None => natural_em,
+        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => natural_em * factor,
         Some(LineSpacing::Exact(points)) if points > 0.0 => points / font_size,
         // A non-positive rule states nothing usable; Word ignores it.
-        Some(_) => advance_em,
+        Some(_) => natural_em,
     };
     let least_line_extra_em: f64 = least_line_extra_em(style, advance_em, font_size);
     let advance_em: f64 = advance_em + least_line_extra_em;
@@ -3119,7 +3091,7 @@ pub(super) fn word_cell_line_box(
     // A multiple below 1 takes the same share of what stands above the baseline as of the
     // whole line; see `tight_line_share`. A sheet cell has line seats of its own below.
     let share: f64 = if sheet_print_scale.is_none() {
-        tight_line_share(style, None)
+        tight_line_share(style)
     } else {
         1.0
     };
@@ -3296,8 +3268,7 @@ pub(super) fn word_cell_line_box(
 }
 
 /// The top-up that raises the font's typographic metric box to Word's line
-/// advance — its hhea single-space line, or the document grid pitch for East
-/// Asian text under a `w:docGrid`. `word_line_height_settings` folds this
+/// advance, its hhea single-space line. `word_line_height_settings` folds this
 /// into the fixed line-box height rather than emitting it as `par(leading:)`
 /// whitespace between boxes, because Typst inserts that only *between* the
 /// lines of one paragraph and every paragraph then came up one top-up short
@@ -3307,11 +3278,7 @@ pub(super) fn word_cell_line_box(
 /// `None` when the paragraph states an exact advance, carries its own line
 /// box, or the font's metrics are unknown — the treatment does not apply
 /// then.
-pub(super) fn word_line_leading_pt(
-    runs: &[Run],
-    style: &ParagraphStyle,
-    line_grid_pitch: Option<f64>,
-) -> Option<f64> {
+pub(super) fn word_line_leading_pt(runs: &[Run], style: &ParagraphStyle) -> Option<f64> {
     if style.line_box.is_some() {
         return None;
     }
@@ -3325,9 +3292,7 @@ pub(super) fn word_line_leading_pt(
     // takes the share of a multiple below 1 off the whole line.
     let proportion: f64 = match style.line_spacing {
         None | Some(LineSpacing::AtLeast(_)) => 1.0,
-        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => {
-            factor / tight_line_share(style, line_grid_pitch)
-        }
+        Some(LineSpacing::Proportional(factor)) if factor > 0.0 => factor / tight_line_share(style),
         Some(_) => return None,
     };
     let family: &str = word_paragraph_metric_family(runs, style)?;
@@ -3350,32 +3315,7 @@ pub(super) fn word_line_leading_pt(
     // (issue #518).
     let natural_line_pt: f64 = word_natural_line_em(runs, word_pitch_em) * font_size;
 
-    // Word only snaps East Asian *text* to the document grid, so this gate
-    // stays keyed on the characters even though the line height above is keyed
-    // on the face: a Latin-only paragraph keeps whatever advance its own line
-    // asks for rather than being stretched to the grid pitch (native Word GT:
-    // Arial 10.5 lines stay 12pt in a Korean document). Snapping Latin
-    // paragraphs inflated every Western document by 30-50% (issue #354).
-    //
-    // That advance is no longer always the bare hhea line: a Latin-only
-    // paragraph set in a CJK face now carries the 1.3 factor (issue #643). It
-    // still does not snap.
-    let advance_pt: f64 = match line_grid_pitch {
-        Some(pitch) if pitch > 0.0 && has_east_asian_text(runs) => {
-            // A grid line never compresses text below the height its font
-            // needs, and Word chooses between exactly two advances, never a
-            // multiple: the grid pitch when the natural line fits inside one
-            // grid line, otherwise the natural line untouched (issues #402,
-            // #508).
-            if natural_line_pt <= pitch {
-                pitch
-            } else {
-                natural_line_pt
-            }
-        }
-        _ => natural_line_pt,
-    };
-    Some((advance_pt * proportion - line_box_pt).max(0.0))
+    Some((natural_line_pt * proportion - line_box_pt).max(0.0))
 }
 
 pub(super) fn write_block_params(out: &mut String, style: &ParagraphStyle) {
@@ -4388,11 +4328,10 @@ fn generate_powerpoint_inline_runs(
 fn powerpoint_hard_break_line_fits(line: &PowerPointHardBreakLine, measure_pt: f64) -> bool {
     const WRAP_RESERVE_PT: f64 = 1.0;
     let mut advance_pt: f64 = 0.0;
-    for run in &line.runs {
+    for run in runs_as_drawn(&line.runs).iter() {
         if run.footnote.is_some()
             || run.text.contains('\t')
             || matches!(run.style.italic, Some(true))
-            || matches!(run.style.small_caps, Some(true))
             || run.style.vertical_align.is_some()
             || run.style.baseline_shift.is_some()
             || run
@@ -4402,11 +4341,6 @@ fn powerpoint_hard_break_line_fits(line: &PowerPointHardBreakLine, measure_pt: f
         {
             return false;
         }
-        let source: String = if matches!(run.style.all_caps, Some(true)) {
-            run.text.to_uppercase()
-        } else {
-            run.text.clone()
-        };
         let latin_family: &str = match run.style.font_family.as_deref() {
             Some(family) => family,
             None => return false,
@@ -4424,7 +4358,7 @@ fn powerpoint_hard_break_line_fits(line: &PowerPointHardBreakLine, measure_pt: f
             .is_some_and(|weight| weight != "regular" && weight != "light");
         let mut segment: String = String::new();
         let mut segment_is_east_asian: Option<bool> = None;
-        for character in source.chars() {
+        for character in run.text.chars() {
             let is_east_asian: bool = is_cjk_like(character);
             if segment_is_east_asian != Some(is_east_asian) && !segment.is_empty() {
                 let family: &str = if segment_is_east_asian == Some(true) {
@@ -4824,8 +4758,8 @@ fn tab_strut_runs(tab_styles: &[&TextStyle]) -> Vec<Run> {
 ///
 /// A leader is the tab character's own ink, so Word sets it in the face,
 /// size and colour of the run holding the tab rather than the engine's
-/// default face (issue #2244). The run's underline, strike and highlight are
-/// left off: they mark the tab's whole span, not each repeated leader mark.
+/// default face (issue #2244). The run's underline, strike, highlight and
+/// shading are left off: they mark the tab's whole span, not each repeated leader mark.
 fn tab_leader_runs(
     tab_stops: Option<&[TabStop]>,
     tab_style: Option<&TextStyle>,
@@ -4834,6 +4768,7 @@ fn tab_leader_runs(
         underline: None,
         strikethrough: None,
         highlight: None,
+        shading: None,
         ..tab_style.cloned().unwrap_or_default()
     };
     let mut leaders: Vec<(TabLeader, Run)> = Vec::new();
@@ -4934,12 +4869,8 @@ pub(super) fn generate_cell_runs_with_tabs_context(
     row_east_asian: RowEastAsianMetrics,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
-    let metrics: Option<WordRunLineMetrics<'_>> = WordRunLineMetrics::for_mixed_least_lines(
-        runs,
-        style,
-        line_grid_pitch,
-        Some(row_east_asian),
-    );
+    let metrics: Option<WordRunLineMetrics<'_>> =
+        WordRunLineMetrics::for_mixed_cell_runs(runs, style, line_grid_pitch, row_east_asian);
     if let Some(lines) = squeezed_lines {
         lines.write(out, metrics.map(RunLineMetrics::Word));
         return Ok(());
@@ -5715,11 +5646,7 @@ fn split_overlong_latin_token(
 /// Whether `token`, with what it cannot leave at the end of `before`, is known to fit a
 /// line of `measure_pt`.
 fn fits_line(before: &[EojeolPiece], token: &[EojeolPiece], measure_pt: Option<f64>) -> bool {
-    let is_measured = |style: &TextStyle| {
-        style.letter_spacing.is_none_or(|spacing| spacing == 0.0)
-            && style.all_caps != Some(true)
-            && style.small_caps != Some(true)
-    };
+    let is_measured = |style: &TextStyle| style.letter_spacing.is_none_or(|spacing| spacing == 0.0);
     let advance_pt: Option<f64> = token
         .iter()
         .map(|piece| {
@@ -5776,6 +5703,14 @@ fn glued_word_advance_pt(before: &[EojeolPiece], token: &[EojeolPiece]) -> f64 {
 fn glyph_advances_with_typst_fallback_pt(run: &Run) -> Option<Vec<(char, f64)>> {
     if run.text.is_empty() {
         return Some(Vec::new());
+    }
+    if let std::borrow::Cow::Owned(drawn) = runs_as_drawn(std::slice::from_ref(run)) {
+        let mut advances_pt: Vec<f64> = Vec::new();
+        for piece in &drawn {
+            let glyphs = glyph_advances_with_typst_fallback_pt(piece)?;
+            advances_pt.extend(glyphs.into_iter().map(|(_, advance_pt)| advance_pt));
+        }
+        return Some(run.text.chars().zip(advances_pt).collect());
     }
     let family_chain = font_subst::family_chain_for_text(
         run.style.font_family.as_deref()?,
@@ -6085,23 +6020,26 @@ fn is_framed_eojeol(token: &[EojeolPiece], measure_pt: Option<f64>) -> bool {
 /// which only matters for a token already within a quarter em of the measure.
 fn eojeol_advance_pt(token: &[EojeolPiece]) -> Option<f64> {
     let mut advance_pt: f64 = 0.0;
-    for piece in token {
-        let latin_family: &str = piece.run.style.font_family.as_deref()?;
-        let east_asian_family: &str = piece
-            .run
+    let pieces: Vec<std::borrow::Cow<'_, [Run]>> = token
+        .iter()
+        .map(|piece| runs_as_drawn(std::slice::from_ref(&piece.run)))
+        .collect();
+    for run in pieces.iter().flat_map(|runs| runs.iter()) {
+        let latin_family: &str = run.style.font_family.as_deref()?;
+        let east_asian_family: &str = run
             .style
             .east_asian_font_family
             .as_deref()
             .unwrap_or(latin_family);
-        let font_size_pt: f64 = drawn_font_size_pt(&piece.run)?;
-        let is_bold: bool = effective_font_weight(&piece.run.style)
+        let font_size_pt: f64 = drawn_font_size_pt(run)?;
+        let is_bold: bool = effective_font_weight(&run.style)
             .is_some_and(|weight| weight != "regular" && weight != "light");
         // One `text_advance_em` call per maximal same-face segment: the call
         // takes a global face-cache lock, so a per-character loop would be
         // needlessly hot on long Korean paragraphs.
         let mut segment: String = String::new();
         let mut segment_is_east_asian: Option<bool> = None;
-        for character in piece.run.text.chars() {
+        for character in run.text.chars() {
             if matches!(
                 character,
                 EAST_ASIAN_AUTO_SPACE_CHAR | HANGUL_KINSOKU_BREAK_CHAR
@@ -7102,12 +7040,12 @@ fn check_box(run: &Run, is_checked: bool) -> String {
         "])]#box(width: {}pt, height: 0pt)[",
         format_f64(place_pt)
     );
-    if let Some(highlight) = &run.style.highlight {
+    if let Some(background) = &run.style.text_background() {
         let _ = write!(
             markup,
             "#place(top + left, dy: -{}pt, rect(width: {place}pt, height: {place}pt, fill: {}))",
             format_f64(ascent_pt),
-            rgb(highlight),
+            rgb(background),
             place = format_f64(place_pt),
         );
     }
@@ -7154,26 +7092,36 @@ fn write_run_segment(
     let style: &TextStyle = paint_style.as_ref().unwrap_or(&run.style);
     let has_baseline_displacement: bool = baseline_move.is_some();
 
-    let needs_all_caps: bool = matches!(style.all_caps, Some(true));
-    let source: String = if needs_all_caps {
-        text.to_uppercase()
+    let capitals: Option<SmallCapitals<'_>> = SmallCapitals::of(run);
+    let source: String = if matches!(style.all_caps, Some(true)) {
+        all_capitals(text)
     } else {
-        text.to_string()
+        capitals.map_or_else(|| text.to_string(), |capitals| capitals.drawn(text))
     };
-    let marked: String = word_line_ends::with_marks(&source, place.next, place.word_ends);
-    // A lone space that markup would drop has to become a code-mode string here,
-    // inside the run's own `#text(...)`, so it takes the run's font and size —
-    // emitted outside the wrapper it would be set in the ambient face and come
-    // out the wrong width (issue #752).
-    let escaped: String = match marked.strip_prefix(' ') {
-        Some(rest) if keeps_opening_space && !rest.starts_with(' ') => {
-            format!("#\" \";{}", escape_typst(rest))
+    let with_line_ends = |text: &str| word_line_ends::with_marks(text, place.next, place.word_ends);
+    let escaped: String = match capitals {
+        Some(capitals) => capitals.markup(&with_line_ends(text), keeps_opening_space),
+        None => {
+            let marked: String = with_line_ends(&source);
+            match marked.strip_prefix(' ') {
+                // A lone space that markup would drop has to become a code-mode string
+                // here, inside the run's own `#text(...)`, so it takes the run's font and
+                // size — emitted outside the wrapper it would be set in the ambient face
+                // and come out the wrong width (issue #752).
+                Some(rest) if keeps_opening_space && !rest.starts_with(' ') => {
+                    format!("#\" \";{}", escape_typst(rest))
+                }
+                _ => escape_typst(&marked),
+            }
         }
-        _ => escape_typst(&marked),
     };
 
-    let wrappers: Vec<String> =
-        collect_formatting_wrappers(run, script.as_ref(), place.shares_underline);
+    let wrappers: Vec<String> = collect_formatting_wrappers(
+        run,
+        script.as_ref(),
+        capitals.as_ref(),
+        place.shares_underline,
+    );
 
     if has_baseline_displacement {
         // PowerPoint's baseline displacement changes the glyph position but
@@ -7189,7 +7137,7 @@ fn write_run_segment(
         out.push_str(wrapper);
     }
 
-    match synthetic_oblique_units(style, &source) {
+    match synthetic_oblique_units(style, text) {
         Some(units) => write_synthetic_oblique_content(
             out,
             style,
@@ -7197,6 +7145,12 @@ fn write_run_segment(
             &units,
             keeps_opening_space,
             seat_bottom_pt,
+            |text, keeps_opening_space| match capitals {
+                Some(capitals) => capitals.markup(text, keeps_opening_space),
+                None if keeps_opening_space => format!("#\"{text}\";"),
+                None if style.all_caps == Some(true) => escape_typst(&all_capitals(text)),
+                None => escape_typst(text),
+            },
         ),
         // A tracked run keeps one shaped item: the grid path splits words and
         // spaces into separate Typst items, and Typst trims tracking at every
@@ -7210,7 +7164,12 @@ fn write_run_segment(
             && can_snap_powerpoint_run(&source)
             && !style.letter_spacing.is_some_and(|spacing| spacing != 0.0) =>
         {
-            write_powerpoint_grid_run_content(out, &source, &escaped, style)
+            match capitals {
+                Some(capitals) => {
+                    write_run_content(out, &source, &capitals.powerpoint_grid_markup(text), style)
+                }
+                None => write_powerpoint_grid_run_content(out, &source, &escaped, style),
+            }
         }
         None => write_run_content(out, &source, &escaped, style),
     }
@@ -7452,6 +7411,7 @@ fn write_synthetic_oblique_content(
     units: &[ObliqueUnit<'_>],
     keeps_opening_space: bool,
     seat_bottom_pt: Option<f64>,
+    letters: impl Fn(&str, bool) -> String,
 ) {
     let upright_style: TextStyle = TextStyle {
         italic: None,
@@ -7466,12 +7426,11 @@ fn write_synthetic_oblique_content(
             // The opening space has to be a code-mode string for the same
             // reason it does on the ordinary path: markup would drop it
             // (issue #752).
-            ObliqueUnit::Space(spaces) if index == 0 && keeps_opening_space => {
-                let _ = write!(out, "#\"{spaces}\";");
+            ObliqueUnit::Space(spaces) => {
+                out.push_str(&letters(spaces, index == 0 && keeps_opening_space));
             }
-            ObliqueUnit::Space(spaces) => out.push_str(&escape_typst(spaces)),
             ObliqueUnit::RealItalic(chunk) => {
-                let _ = write!(out, "#text(style: \"italic\")[{}]", escape_typst(chunk));
+                let _ = write!(out, "#text(style: \"italic\")[{}]", letters(chunk, false));
             }
             ObliqueUnit::Slanted(chunk) => {
                 // Three details keep the box from moving the text it slants.
@@ -7498,7 +7457,7 @@ fn write_synthetic_oblique_content(
                     out,
                     "#box({seat}skew(ax: -{}deg, origin: bottom + left)[#text(bottom-edge: \"baseline\")[{}]])",
                     format_f64(SYNTHETIC_OBLIQUE_ANGLE_DEG),
-                    escape_typst(chunk)
+                    letters(chunk, false)
                 );
             }
         }
@@ -7508,10 +7467,15 @@ fn write_synthetic_oblique_content(
 
 /// Builds the ordered list of `#command[` openers that wrap a run's content.
 /// The order matches the original nesting: link > highlight > strike >
-/// underline > super/sub > smallcaps.
+/// underline > super/sub.
+///
+/// Typst sizes the highlight and the lines of each piece of text by its glyphs, so those of
+/// small `capitals`, which have two sizes, get the measures of the full one. A script goes
+/// around each of their pieces ([`SmallCapitals::markup`]).
 fn collect_formatting_wrappers(
     run: &Run,
     script: Option<&RunScript>,
+    capitals: Option<&SmallCapitals<'_>>,
     shares_underline: bool,
 ) -> Vec<String> {
     let style: &TextStyle = &run.style;
@@ -7520,45 +7484,39 @@ fn collect_formatting_wrappers(
     if let Some(destination) = run.href.as_ref().and_then(link_destination) {
         wrappers.push(format!("#link({destination})["));
     }
-    if let Some(ref highlight) = style.highlight {
-        let edges: Option<(f64, f64)> = DRAWINGML_HIGHLIGHT
-            .with(std::cell::Cell::get)
-            .then(|| {
-                let family = font_subst::painted_family_for_text(
-                    style
-                        .font_family
-                        .as_deref()
-                        .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_FAMILY),
-                    style.east_asian_font_family.as_deref(),
-                    &run.text,
-                );
-                crate::render::pdf::font_highlight_edges_em(
-                    &family,
-                    run_font_weight(style),
-                    style.italic == Some(true),
-                )
-            })
-            .flatten();
-        if let Some((top, bottom)) = script.and_then(|script| script.highlight_edges_pt(edges)) {
+    if let Some(ref background) = style.text_background() {
+        let edges: Option<(f64, f64)> = drawingml_highlight_edges_em(run);
+        let edges_pt: Option<(f64, f64)> = match script {
+            Some(script) => script.highlight_edges_pt(edges),
+            None => capitals.and_then(SmallCapitals::highlight_edges_pt),
+        };
+        if let Some((top, bottom)) = edges_pt {
             wrappers.push(format!(
                 "#highlight(fill: {}, top-edge: {}pt, bottom-edge: -{}pt)[",
-                rgb(highlight),
+                rgb(background),
                 format_f64(top),
                 format_f64(bottom)
             ));
         } else if let Some((top, bottom)) = edges {
             wrappers.push(format!(
                 "#highlight(fill: {}, top-edge: {}em, bottom-edge: -{}em)[",
-                rgb(highlight),
+                rgb(background),
                 format_f64(top),
                 format_f64(bottom)
             ));
         } else {
-            wrappers.push(format!("#highlight(fill: {})[", rgb(highlight)));
+            wrappers.push(format!("#highlight(fill: {})[", rgb(background)));
         }
     }
     if matches!(style.strikethrough, Some(true)) {
-        wrappers.push("#strike[".to_string());
+        wrappers.push(match capitals.and_then(SmallCapitals::strikethrough_pt) {
+            Some((height_pt, thickness_pt)) => format!(
+                "#strike(offset: {}pt, stroke: {}pt)[",
+                format_f64(-height_pt),
+                format_f64(thickness_pt)
+            ),
+            None => "#strike[".to_string(),
+        });
     }
     if matches!(style.underline, Some(true)) {
         // Word draws the rule as one filled rectangle straight through any
@@ -7568,7 +7526,8 @@ fn collect_formatting_wrappers(
         // one 89.28pt rectangle (issue #641).
         let line_underline: Option<(f64, f64)> = script
             .filter(|_| shares_underline)
-            .and_then(RunScript::line_underline_pt);
+            .and_then(RunScript::line_underline_pt)
+            .or_else(|| capitals?.underline_pt());
         wrappers.push(match line_underline {
             Some((depth_pt, thickness_pt)) => format!(
                 "#underline(evade: false, offset: {}pt, stroke: {}pt)[",
@@ -7578,14 +7537,32 @@ fn collect_formatting_wrappers(
             None => "#underline(evade: false)[".to_string(),
         });
     }
-    if let Some(script) = script {
+    if let Some(script) = script.filter(|_| capitals.is_none()) {
         wrappers.push(script.opening());
-    }
-    if matches!(style.small_caps, Some(true)) {
-        wrappers.push("#smallcaps[".to_string());
     }
 
     wrappers
+}
+
+/// The edges of the highlight of DrawingML text, if this is one and its face is known.
+fn drawingml_highlight_edges_em(run: &Run) -> Option<(f64, f64)> {
+    if !DRAWINGML_HIGHLIGHT.with(std::cell::Cell::get) {
+        return None;
+    }
+    let style: &TextStyle = &run.style;
+    let family: String = font_subst::painted_family_for_text(
+        style
+            .font_family
+            .as_deref()
+            .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_FAMILY),
+        style.east_asian_font_family.as_deref(),
+        &run.text,
+    );
+    crate::render::pdf::font_highlight_edges_em(
+        &family,
+        run_font_weight(style),
+        style.italic == Some(true),
+    )
 }
 
 /// The weight that [`effective_font_weight`] names.

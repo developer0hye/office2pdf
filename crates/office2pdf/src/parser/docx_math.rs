@@ -181,8 +181,12 @@ impl Equations {
             paragraph.elements = elements;
         }
         for shape in &mut story.shapes {
-            if let HeaderFooterShapeContent::Table(table) = &mut shape.content {
-                self.set_in_table(table);
+            match &mut shape.content {
+                HeaderFooterShapeContent::Table(table) => self.set_in_table(table),
+                HeaderFooterShapeContent::TextBox(text_box) => {
+                    self.set_in_blocks(&mut text_box.content);
+                }
+                HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => {}
             }
         }
     }

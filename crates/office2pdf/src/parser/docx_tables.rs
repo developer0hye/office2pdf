@@ -2,10 +2,12 @@ use super::cell_decimal_tabs::write_implied_decimal_tabs;
 use super::contexts::{
     DocxConversionContext, ResolvedTableStyle, TableCellPlace, apply_table_text_style,
 };
+use super::shading::shading_color_from_json;
 use super::{
     Alignment, Block, BorderLineStyle, BorderSide, CellBorder, CellVerticalAlign, Color,
-    HyperlinkMap, ImageMap, Insets, LineCap, LineJoin, MAX_TABLE_DEPTH, StyleMap, Table, TableCell,
-    TableRow, convert_labelled_paragraph_blocks, parse_hex_color, withheld_paragraph_block,
+    ColumnLayout, HyperlinkMap, ImageMap, Insets, LineCap, LineJoin, MAX_TABLE_DEPTH, StyleMap,
+    Table, TableCell, TableRow, TaggedElement, convert_labelled_paragraph_blocks, parse_hex_color,
+    withheld_paragraph_block,
 };
 use crate::ir::TableBorderPaintModel;
 use crate::parser::units::{emu_to_pt, twips_to_pt};
@@ -23,6 +25,56 @@ struct RawCell {
     has_explicit_background: bool,
     vertical_align: Option<CellVerticalAlign>,
     padding: Option<Insets>,
+}
+
+/// The columns of the section that a table of the body stands in, where they differ in
+/// width.
+#[derive(Clone, Copy)]
+pub(super) struct ColumnsAtTable {
+    first_pt: f64,
+    /// The width of the column that the table is in.
+    /// TODO(#1874): only the column breaks before the table tell which one that is, so a
+    /// table that text pushed on into another column takes the width of the one before.
+    current_pt: f64,
+}
+
+impl ColumnsAtTable {
+    /// The columns at the end of `content`, the blocks of the section so far.
+    pub(super) fn after(columns: &ColumnLayout, content: &[TaggedElement]) -> Option<Self> {
+        let widths_pt: &[f64] = columns
+            .column_widths
+            .as_deref()
+            .filter(|_| columns.columns_differ())?;
+        let breaks_on_page: usize = content
+            .iter()
+            .rev()
+            .filter_map(|element| match element {
+                TaggedElement::Plain(blocks) => Some(blocks),
+                TaggedElement::ListParagraph { .. } => None,
+            })
+            .flat_map(|blocks| blocks.iter().rev())
+            .take_while(|block| !matches!(block, Block::PageBreak))
+            .filter(|block| matches!(block, Block::ColumnBreak))
+            .count();
+        Some(Self {
+            first_pt: *widths_pt.first()?,
+            current_pt: widths_pt[breaks_on_page % widths_pt.len()],
+        })
+    }
+
+    /// How wide Word makes a table with these `properties` at most, measured in Word 16.118
+    /// for Mac: as wide as its column where it states no width, and a share of the first
+    /// column, whichever it is in, where it states one in percent. Another stated width
+    /// stays.
+    fn table_limit_pt(self, properties: &serde_json::Value) -> Option<f64> {
+        let width: &serde_json::Value = properties.get("width")?;
+        match width.get("widthType")?.as_str()? {
+            "auto" => Some(self.current_pt),
+            // In fiftieths of a percent.
+            "pct" => Some(self.first_pt * width.get("width")?.as_f64()? / 5000.0),
+            _ => None,
+        }
+    }
 }
 
 struct RawRow {
@@ -220,7 +272,11 @@ fn convert_table_with_context(
     depth: usize,
     content_context: TableContentContext,
 ) -> Table {
+    // For this table only, not for those in its cells.
+    let columns: Option<ColumnsAtTable> = ctx.columns_at_table.take();
     let header_info = ctx.table_headers.consume_next();
+    // Word keeps the columns of a fixed layout.
+    let columns: Option<ColumnsAtTable> = columns.filter(|_| !header_info.has_fixed_layout);
     let table_style = ctx.table_styles.consume_next();
     let table_prop_json = serde_json::to_value(&table.property).ok();
     let alignment = extract_table_alignment(table_prop_json.as_ref());
@@ -316,7 +372,9 @@ fn convert_table_with_context(
         // serializes an absent element as `{width: 0, widthType: "auto"}`,
         // which the extractor (auto) and the filter (0) both reject.
         let declared_table_width_pt: Option<f64> =
-            extract_table_cell_width(table_prop_json.as_ref()).filter(|width| *width > 0.0);
+            extract_table_cell_width(table_prop_json.as_ref())
+                .filter(|width| *width > 0.0)
+                .or_else(|| columns?.table_limit_pt(table_prop_json.as_ref()?));
         reconcile_auto_layout_widths(&grid, &raw_rows, declared_table_width_pt)
     };
 
@@ -482,7 +540,7 @@ fn extract_raw_rows(
                 .as_ref()
                 .and_then(|j| j.get("shading"))
                 .filter(|value| !value.is_null());
-            let background = shading.and_then(extract_cell_shading);
+            let background = shading.and_then(shading_color_from_json);
             let has_explicit_background = shading.is_some();
             let vertical_align = prop_json
                 .as_ref()
@@ -1019,7 +1077,7 @@ fn max_unbreakable_token_advance_pt(
             continue;
         };
         let mut current_token_pt: f64 = 0.0;
-        for run in &paragraph.runs {
+        for run in crate::render::typst_gen::runs_as_drawn(&paragraph.runs).iter() {
             if run.text.chars().all(is_token_breaking_whitespace) {
                 if !run.text.is_empty() {
                     widest_token_pt = widest_token_pt.max(current_token_pt);
@@ -1644,15 +1702,4 @@ fn extract_cell_borders(borders_json: &serde_json::Value) -> Option<CellBorder> 
         left,
         right,
     })
-}
-
-fn extract_cell_shading(shading_json: &serde_json::Value) -> Option<Color> {
-    if shading_json.is_null() {
-        return None;
-    }
-    let fill = shading_json.get("fill").and_then(|v| v.as_str())?;
-    if fill == "auto" || fill.is_empty() {
-        return None;
-    }
-    parse_hex_color(fill)
 }

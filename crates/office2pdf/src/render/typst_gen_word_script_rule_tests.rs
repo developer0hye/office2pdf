@@ -16,6 +16,7 @@ const fn face(
         descender: line.2,
         highlight: (0.0, 0.0),
         underline: (0.0, 0.0),
+        strikethrough: (0.0, 0.0),
     }
 }
 

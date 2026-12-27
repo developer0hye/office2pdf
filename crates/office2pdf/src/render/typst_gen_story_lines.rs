@@ -98,6 +98,16 @@ fn measured_advance_pt(run: &Run, text: &str) -> Option<f64> {
     } else {
         text.into()
     };
+    if run.style.all_caps == Some(true) || run.style.small_caps == Some(true) {
+        let run = Run {
+            text: text.into_owned(),
+            ..run.clone()
+        };
+        return runs_as_drawn(&[run])
+            .iter()
+            .map(|piece| measured_advance_pt(piece, &piece.text))
+            .sum();
+    }
     let family: &str = run.style.font_family.as_deref()?;
     let is_bold: bool = matches!(run.style.bold, Some(true));
     let font_size_pt: f64 =

@@ -1,3 +1,4 @@
+use super::shading::shading_color_from_json;
 use super::{
     Alignment, Color, FieldContent, HyperlinkMap, LineSpacing, PageFieldScan, PairKerning,
     ParagraphStyle, TabAlignment, TabLeader, TabStop, TabStopOverride, TextStyle,
@@ -7,6 +8,7 @@ use crate::ir::{
     BorderLineStyle, BorderSide, BreakClear, CellBorder, ClearingBreak, Insets, LineCap, LineJoin,
     Run,
 };
+use crate::parser::docx_small_capitals;
 use crate::parser::units::{half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util;
 use crate::parser::xml_util::OOXML_XML_VERSION;
@@ -122,6 +124,7 @@ pub(super) fn extract_paragraph_style(prop: &docx_rs::ParagraphProperty) -> Para
         // unpublishable (issue #1041). The raw-XML word-wrap context supplies
         // the paragraph value; styles take theirs from `scan_style_word_wrap`.
         word_wrap: None,
+        snap_to_grid: prop.snap_to_grid,
         indent_left,
         indent_right,
         indent_first_line,
@@ -384,6 +387,11 @@ pub(super) fn is_set_on_baseline(rp: &docx_rs::RunProperty) -> bool {
     rp.vert_align == Some(docx_rs::VertAlign::new(docx_rs::VertAlignType::Baseline))
 }
 
+/// Whether a `w:rPr` states the automatic colour, which takes back that of a style.
+pub(super) fn states_automatic_color(rp: &docx_rs::RunProperty) -> bool {
+    rp.color == Some(docx_rs::Color::new("auto"))
+}
+
 /// The formatting that a `w:rPr` states itself, with its theme fonts resolved.
 pub(super) fn extract_run_style_from_json(
     rp: &serde_json::Value,
@@ -428,10 +436,11 @@ pub(super) fn extract_run_style_from_json(
             .get("highlight")
             .and_then(serde_json::Value::as_str)
             .and_then(resolve_highlight_color),
+        shading: rp.get("shading").and_then(shading_color_from_json),
         vertical_align,
         baseline_shift: None,
         all_caps,
-        small_caps: None,
+        small_caps: docx_small_capitals::of_run(rp),
         letter_spacing: rp
             .get("characterSpacing")
             .and_then(serde_json::Value::as_i64)

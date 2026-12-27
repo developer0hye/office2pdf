@@ -1,6 +1,7 @@
 //! The text of anchored, grouped and inline text boxes. Measured in Word 16.118.1 for
 //! Mac (issue #2314).
 
+use super::horizontal_rule_tests::build_docx_with_header_and_footer;
 use super::*;
 
 const FIXTURE: &[u8] =
@@ -65,8 +66,13 @@ fn docx(boxes: &str) -> Vec<u8> {
 }
 
 fn docx_with_body(body: &str) -> Vec<u8> {
+    docx_with_section(body, "")
+}
+
+/// A document of `body` whose section also has the settings `section`.
+fn docx_with_section(body: &str, section: &str) -> Vec<u8> {
     let document = format!(
-        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:bottom="1440" w:left="1440" w:right="1440" w:header="720" w:footer="720"/></w:sectPr></w:body></w:document>"#
+        r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:bottom="1440" w:left="1440" w:right="1440" w:header="720" w:footer="720"/>{section}</w:sectPr></w:body></w:document>"#
     );
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for (name, content) in [
@@ -200,4 +206,65 @@ fn text_in_a_box_does_not_wrap_around_the_floats_of_the_page() {
         LINE_PT,
         "beside a floating table",
     );
+}
+
+/// The cell stays off the line grid of the section, for the document does not ask for
+/// `w:adjustLineHeightInTable`. The box in it follows the grid (issue #2972).
+#[test]
+fn a_text_box_in_a_cell_follows_the_line_grid_of_the_section() {
+    let lines = format!("{}{}", paragraph(0, "Box one"), paragraph(0, "Box two"));
+    let text_box: String = anchored_box(40.0, 120.0, "<wps:bodyPr/>", &lines);
+    let anchor: String =
+        paragraph(0, "Cell one").replacen("</w:p>", &format!("{text_box}</w:p>"), 1);
+    let cell_end: String = paragraph(0, "Cell two");
+    let after_table: String = paragraph(0, "After");
+    let body = format!(
+        r#"<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="6000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="6000" w:type="dxa"/></w:tcPr>{anchor}{cell_end}</w:tc></w:tr></w:tbl>{after_table}"#
+    );
+    let runs = runs(&docx_with_section(
+        &body,
+        r#"<w:docGrid w:type="lines" w:linePitch="360"/>"#,
+    ));
+
+    let step_pt = |upper: &str, lower: &str| place(&runs, lower).1 - place(&runs, upper).1;
+    assert_close(step_pt("Cell one", "Cell two"), LINE_PT, "the cell");
+    assert_close(step_pt("Box one", "Box two"), 18.0, "the box");
+}
+
+/// Even where the cells of the text follow the line grid, nothing in a header does
+/// (issue #2972). The second section shows it: its header is written after the text of
+/// the first, which follows the grid.
+#[test]
+fn a_table_and_a_text_box_in_a_header_leave_the_line_grid() {
+    let box_lines = format!("{}{}", paragraph(0, "Box one"), paragraph(0, "Box two"));
+    let text_box: String = anchored_box(240.0, 60.0, "<wps:bodyPr/>", &box_lines).replacen(
+        "<w:drawing>",
+        r#"<w:drawing xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">"#,
+        1,
+    );
+    let anchor: String = paragraph(0, "Header").replacen("</w:p>", &format!("{text_box}</w:p>"), 1);
+    let cell_lines = format!("{}{}", paragraph(0, "Cell one"), paragraph(0, "Cell two"));
+    let header = format!(
+        r#"{anchor}<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="3000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="3000" w:type="dxa"/></w:tcPr>{cell_lines}</w:tc></w:tr></w:tbl>{}"#,
+        paragraph(0, "End")
+    );
+    let data: Vec<u8> = build_docx_with_header_and_footer(&header, &paragraph(0, "Footer"));
+    let (mut document, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let Page::Flow(page) = &mut document.pages[0] else {
+        panic!("a DOCX section is a flow page");
+    };
+    page.line_grid_pitch = Some(18.0);
+    page.line_grid_snaps_lines = true;
+    page.line_grid_snaps_cell_lines = true;
+    let second_section: Page = document.pages[0].clone();
+    document.pages.push(second_section);
+    let source = crate::render::typst_gen::generate_typst(&document).unwrap();
+    let runs = crate::render::pdf::compiled_text_runs(&source.source, 1).unwrap();
+
+    let step_pt = |upper: &str, lower: &str| place(&runs, lower).1 - place(&runs, upper).1;
+    assert_close(step_pt("Cell one", "Cell two"), LINE_PT, "the table");
+    // A box in a header has the natural lines of its face, and that is another one where
+    // Arial is not installed. The grid would make them 18pt high.
+    let box_pt: f64 = step_pt("Box one", "Box two");
+    assert!((9.0..14.0).contains(&box_pt), "the box: {box_pt}");
 }

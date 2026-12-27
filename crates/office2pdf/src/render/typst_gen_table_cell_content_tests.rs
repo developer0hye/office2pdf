@@ -322,32 +322,16 @@ fn test_table_cell_compact_list_adds_inter_item_spacing_from_line_spacing() {
     );
 }
 
+/// A cell follows the grid of its section where the document asks for it with
+/// `w:adjustLineHeightInTable` (issue #2972). The box is fixed, with zero leading, so
+/// auto-height rows are not left short (issue #396).
 #[test]
 fn test_east_asian_table_cell_snaps_to_the_document_grid() {
-    // Under a grid the author actually turned on, East Asian cell text snaps
-    // to it exactly as body text does. The box is still emitted as a fixed box
-    // with zero leading so auto-height rows are not left short (issue #396).
-    //
-    // No fixture in the business corpus reaches this branch: their `w:docGrid`
-    // elements carry the `default` type, so their rows are sized from the East
-    // Asian line alone — 03_meeting_minutes_ko's 25.44pt rows decompose to
-    // 3.5pt cell margins, a 16.43pt line for 9.5pt Malgun, its 1.5pt `w:after`
-    // and a 0.5pt border, with no 18pt slot anywhere (issue #518). Uses a
-    // Typst-embedded font, so default builds do not need an installed copy.
-    let Some((ascender, _descender, word_pitch_em)) =
-        crate::render::pdf::font_line_metrics_em("Libertinus Serif")
-    else {
+    if crate::render::pdf::font_line_metrics_em("Libertinus Serif").is_none() {
         return; // no installed copy in a native build without embedded-fonts
-    };
+    }
     let font_size: f64 = 10.0;
-    // One 18pt grid line, since the East Asian line fits inside it.
-    let grid_em: f64 = 18.0 / font_size;
-    // The slot's slack accrues below the baseline: the ascent stays the
-    // constant it would be without a grid (issue #518).
-    let top_em: f64 = ascender + 0.15 * word_pitch_em;
-    let bottom_em: f64 = grid_em - top_em;
-    // What the same cell would emit with no grid in force.
-    let ungridded_bottom_em: f64 = 1.3 * word_pitch_em - top_em;
+    let ascent_pt: f64 = ascent_on_a_grid_pt("Libertinus Serif", font_size, true, 18.0);
     let cell = TableCell {
         content: vec![Block::Paragraph(Paragraph {
             style: ParagraphStyle::default(),
@@ -381,27 +365,18 @@ fn test_east_asian_table_cell_snaps_to_the_document_grid() {
     };
     page.line_grid_pitch = Some(18.0);
     page.line_grid_snaps_lines = true;
+    page.line_grid_snaps_cell_lines = true;
     let doc = make_doc(vec![Page::Flow(page)]);
     let result = generate_typst(&doc).unwrap().source;
 
-    assert!(
-        result.contains(&format!(
-            "top-edge: {}em, bottom-edge: -{}em",
-            format_f64(top_em),
-            format_f64(bottom_em)
-        )),
-        "Korean cell must fill the 18pt grid line box: {result}"
+    assert_line_box(
+        emitted_line_box(&result, "pt"),
+        (ascent_pt, 18.0 - ascent_pt),
+        &result,
     );
     assert!(
         result.contains("#set par(leading: 0pt)"),
         "cell line box uses zero leading (box already equals the full line): {result}"
-    );
-    assert!(
-        !result.contains(&format!(
-            "bottom-edge: -{}em",
-            format_f64(ungridded_bottom_em)
-        )),
-        "Korean cell must take the grid slot, not its own East Asian line: {result}"
     );
 }
 
@@ -627,22 +602,14 @@ fn powerpoint_table_auto_rows_use_the_native_proportional_line_box() {
     }
 }
 
-/// Word puts every cell in a table row on one baseline. Choosing the
-/// grid-snapped line box per cell, from that cell's own text, gave a Korean
-/// label a taller box than its numeric neighbours and split the row across two
-/// baselines 4.29pt apart (issue #498). The grid is a property of the section,
-/// not of a cell's content.
+/// Each cell of a row on the grid centres its own line in the grid line, the numeric cells
+/// beside an East Asian label included (issue #2972).
 #[test]
-fn mixed_script_row_shares_one_line_box() {
-    let Some((ascender, _descender, word_pitch_em)) =
-        crate::render::pdf::font_line_metrics_em("Libertinus Serif")
-    else {
+fn every_cell_of_a_mixed_script_row_fills_the_grid_line() {
+    if crate::render::pdf::font_line_metrics_em("Libertinus Serif").is_none() {
         return; // no font book available (e.g. exotic CI sandbox)
-    };
+    }
     let font_size: f64 = 10.0;
-    let grid_em: f64 = 18.0 / font_size;
-    let top_em: f64 = ascender + 0.15 * word_pitch_em;
-    let bottom_em: f64 = grid_em - top_em;
     let make_cell = |text: &str| TableCell {
         content: vec![Block::Paragraph(Paragraph {
             style: ParagraphStyle::default(),
@@ -678,24 +645,26 @@ fn mixed_script_row_shares_one_line_box() {
     };
     page.line_grid_pitch = Some(18.0);
     page.line_grid_snaps_lines = true;
+    page.line_grid_snaps_cell_lines = true;
     let doc = make_doc(vec![Page::Flow(page)]);
     let result = generate_typst(&doc).unwrap().source;
 
-    let grid_box = format!(
-        "top-edge: {}em, bottom-edge: -{}em",
-        format_f64(top_em),
-        format_f64(bottom_em)
-    );
-    assert_eq!(
-        result.matches(&grid_box).count(),
-        2,
-        "both cells in the row must take the same grid line box: {result}"
-    );
+    for (text, is_east_asian) in [("2024년", true), ("380", false)] {
+        let before_text: &str = &result[..result.find(text).unwrap()];
+        let settings: &str = &before_text[before_text.rfind("#set text(top-edge").unwrap()..];
+        let ascent_pt: f64 =
+            ascent_on_a_grid_pt("Libertinus Serif", font_size, is_east_asian, 18.0);
+        assert_line_box(
+            emitted_line_box(settings, "pt"),
+            (ascent_pt, 18.0 - ascent_pt),
+            &result,
+        );
+    }
 }
 
-/// Triangulation for [`mixed_script_row_shares_one_line_box`]: the rule is
-/// "the row decides", not "always snap". A row with no East Asian text keeps
-/// the font's own hhea line even when the section declares a grid.
+/// Triangulation for [`every_cell_of_a_mixed_script_row_fills_the_grid_line`]: without
+/// `w:adjustLineHeightInTable` the cells of a section with a grid keep the font's own hhea
+/// line (issue #2972).
 #[test]
 fn latin_only_row_under_a_grid_keeps_the_font_line() {
     let Some((ascender, _descender, word_pitch_em)) =
@@ -817,10 +786,8 @@ fn latin_only_row_in_east_asian_face_keeps_the_east_asian_line_box() {
 }
 
 /// Triangulation for [`latin_only_row_in_east_asian_face_keeps_the_east_asian_line_box`]:
-/// the face keys the line *height*, but only East Asian *text* snaps to a
-/// document grid — the same asymmetry the body path measured (issues #354,
-/// #643). A Latin-only row in a CJK face keeps its own 1.3-line advance under
-/// an active grid rather than being stretched to the grid pitch.
+/// a section with a grid does not change the row either, unless the document lets cells
+/// follow it (issue #2972).
 #[test]
 fn latin_only_row_in_east_asian_face_does_not_snap_to_the_grid() {
     let Some((ascender, _descender, word_pitch_em)) =
@@ -1204,21 +1171,16 @@ fn sheet_row_line_box_probe_takes_the_bare_hhea_line_for_every_row() {
     }
 }
 
-/// Word snaps a grid row's line *plus* the paragraph's `w:spacing w:after`,
-/// so the gap lives inside the line box and must not also be emitted after the
-/// runs. Adding it outside made every grid-scoped row 1.06pt too tall
-/// (issues #500, #503).
+/// Word adds a paragraph's `w:spacing w:after` to the grid line of its last line, in a cell
+/// as in the text: 19.5pt from a 10pt line to the next with 1.5pt between them
+/// (issue #2972).
 #[test]
-fn grid_cell_absorbs_space_after_into_the_line_box() {
-    let Some((ascender, _descender, word_pitch_em)) =
-        crate::render::pdf::font_line_metrics_em("Libertinus Serif")
-    else {
+fn a_cell_on_the_grid_adds_space_after_to_the_grid_line() {
+    if crate::render::pdf::font_line_metrics_em("Libertinus Serif").is_none() {
         return; // no font book available (e.g. exotic CI sandbox)
-    };
+    }
     let font_size: f64 = 10.0;
-    // The East Asian line plus a 1.5pt gap still fits one 18pt grid line.
-    let grid_em: f64 = 18.0 / font_size;
-    let top_em: f64 = ascender + 0.15 * word_pitch_em;
+    let ascent_pt: f64 = ascent_on_a_grid_pt("Libertinus Serif", font_size, true, 18.0);
     let cell = TableCell {
         content: vec![Block::Paragraph(Paragraph {
             style: ParagraphStyle {
@@ -1255,25 +1217,19 @@ fn grid_cell_absorbs_space_after_into_the_line_box() {
     };
     page.line_grid_pitch = Some(18.0);
     page.line_grid_snaps_lines = true;
+    page.line_grid_snaps_cell_lines = true;
     let doc = make_doc(vec![Page::Flow(page)]);
     let result = generate_typst(&doc).unwrap().source;
 
-    assert!(
-        result.contains(&format!(
-            "top-edge: {}em, bottom-edge: -{}em",
-            format_f64(top_em),
-            format_f64(grid_em - top_em)
-        )),
-        "line plus w:after should snap to one 18pt grid line: {result}"
+    assert_line_box(
+        emitted_line_box(&result, "pt"),
+        (ascent_pt, 18.0 - ascent_pt),
+        &result,
     );
-    assert!(
-        !result.contains("#v(1.5pt)"),
-        "the absorbed gap must not also be emitted after the runs: {result}"
-    );
+    assert_eq!(result.matches("#v(1.5pt)").count(), 1, "{result}");
 }
 
-/// Triangulation: without a grid there is no snap to absorb the gap into, so
-/// the paragraph's `w:spacing w:after` must still be emitted.
+/// Triangulation for [`a_cell_on_the_grid_adds_space_after_to_the_grid_line`].
 #[test]
 fn ungridded_cell_still_emits_space_after() {
     let cell = TableCell {
@@ -2616,10 +2572,7 @@ fn an_exact_line_seats_its_baseline_at_four_fifths_in_every_cell() {
     }
 }
 
-/// A grid-snapped row folds the paragraph's `w:spacing w:after` into its line
-/// box, so the caller must not emit it again. That holds for a line-spaced
-/// paragraph too, now that one resolves a box at all: gating the absorption on
-/// `line_spacing` would emit the gap twice (issue #727).
+/// A line-spaced paragraph of a cell states its `w:spacing w:after` once too (issue #727).
 #[test]
 fn a_grid_snapped_line_spaced_cell_emits_its_space_after_once() {
     if crate::render::pdf::font_line_metrics_em("Libertinus Serif").is_none() {
@@ -2662,14 +2615,17 @@ fn a_grid_snapped_line_spaced_cell_emits_its_space_after_once() {
     };
     page.line_grid_pitch = Some(18.0);
     page.line_grid_snaps_lines = true;
+    page.line_grid_snaps_cell_lines = true;
     let source = generate_typst(&make_doc(vec![Page::Flow(page)]))
         .unwrap()
         .source;
 
-    assert_eq!(
-        source.matches("#v(1.5pt)").count(),
-        0,
-        "the grid-snapped box already carries the gap: {source}"
+    assert_eq!(source.matches("#v(1.5pt)").count(), 1, "{source}");
+    let ascent_pt: f64 = ascent_on_a_grid_pt("Libertinus Serif", 9.5, true, 27.0);
+    assert_line_box(
+        emitted_line_box(&source, "pt"),
+        (ascent_pt, 27.0 - ascent_pt),
+        &source,
     );
 }
 
@@ -5710,7 +5666,9 @@ fn perturb_header_footer_marks(story: &mut Option<HeaderFooter>) -> usize {
                     HeaderFooterShapeContent::Table(table) => {
                         perturb_header_story_table_marks(table)
                     }
-                    HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => 0,
+                    HeaderFooterShapeContent::Shape(_)
+                    | HeaderFooterShapeContent::Picture(_)
+                    | HeaderFooterShapeContent::TextBox(_) => 0,
                 })
                 .sum()
         })

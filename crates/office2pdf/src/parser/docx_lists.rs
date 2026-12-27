@@ -348,8 +348,7 @@ fn extract_raw_level(
     // Level run properties format the generated marker, not the body runs.
     // Resolve its character style/theme like ordinary text; unspecified
     // properties inherit surrounding list text at render time.
-    let marker_style =
-        super::resolve_run_style(&level.run_property, false, None, style_map, theme_fonts);
+    let marker_style = super::resolve_run_style(&level.run_property, None, style_map, theme_fonts);
     RawListLevel {
         start: serialize_u32(&level.start).unwrap_or(1),
         number_format: level.format.val.clone(),

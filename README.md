@@ -326,9 +326,12 @@ Table cells and text boxes draw list labels in the first line of the paragraph.
 Numbers run in document order through tables and sections; text boxes share a
 sequence of their own. List paragraphs directly in a header or footer have no
 labels yet (#2893), nor do items that hold only a picture or a break (#2895).
-Custom `TextStyle` values use `line_box: None` for automatic run edges.
+Custom `TextStyle` values use `line_box: None` for automatic run edges and
+`shading: None` for text without a box behind it.
 Custom `ParagraphStyle` values use `frame_hanging: 0.0`; a negative
-`indent_first_line` moves shading and borders out by itself.
+`indent_first_line` moves shading and borders out by itself. With
+`snap_to_grid: None` the line grid of the section applies, in table cells only
+where the `FlowPage` has `line_grid_snaps_cell_lines: true`.
 
 DOCX child numbering supports never-restart and earlier-level restart rules;
 omitted rules restart after any higher-level item. Word ignores restart rules
@@ -397,6 +400,12 @@ Numbers use the document default font;
 custom line-number styles and paragraph suppression are not supported. Multi-column
 number placement follows Typst's outside-margin behavior. Custom `FlowPage` values
 use `line_numbering: None` to disable numbering.
+
+DOCX section columns of different widths (`w:equalWidth="0"`) hold text that flows from
+column to column and page to page, as in Word. A list item, a table row or a paragraph
+with tabs moves to the next column as a whole, and footnotes stand below the columns at
+full width (#1874). Custom `ColumnLayout` values use `column_gaps: None` for gaps of one
+width.
 
 DOCX and PPTX default language tags set the PDF language and text-layout language.
 Per-run languages and DOCX East Asian/complex-script language tags are not yet used.

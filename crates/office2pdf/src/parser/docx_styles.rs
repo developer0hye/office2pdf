@@ -9,6 +9,7 @@ use super::{
     ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
     extract_doc_default_text_style_with_theme, extract_paragraph_style, extract_run_style,
     extract_tab_stop_overrides, is_set_on_baseline, pair_kerning_from_half_points,
+    states_automatic_color,
 };
 
 /// The `w:kern` thresholds a document states outside its runs, read from the
@@ -26,14 +27,13 @@ use super::{
 /// `w:rPr/w:kern`.
 ///
 /// TODO(direct run `w:kern` in `word/document.xml` is not read): docx-rs drops
-/// the element from `RunProperty`, and the only way to reattach it without
-/// re-implementing run parsing is a positional cursor over `<w:r>` elements,
-/// the shape `SmallCapsContext` uses. That cursor cannot be trusted here: the
-/// scan counts runs the conversion never consumes — `w:del` runs, which
-/// `flatten_tracked_changes` drops, and text-box runs, which convert through
-/// their own path — so a document mixing those with a direct `w:kern` would
-/// hand the threshold to the wrong run. A document whose runs state `w:kern`
-/// therefore takes its style's answer, not the run's. The only tracked fixture
+/// the element from `RunProperty`. A mark in the run could carry it, as
+/// `docx_small_capitals` writes one for `w:smallCaps`. A positional cursor over
+/// `<w:r>` elements could not: the scan counts runs the conversion never consumes
+/// — `w:del` runs, which `flatten_tracked_changes` drops, and text-box runs, which
+/// convert through their own path — so a document mixing those with a direct
+/// `w:kern` would hand the threshold to the wrong run. A document whose runs state
+/// `w:kern` therefore takes its style's answer, not the run's. The only tracked fixture
 /// with direct run `w:kern` states `w:val="0"`, which is what the absent
 /// `w:docDefaults` element already resolves to, so nothing in the corpus
 /// changes. Reading it properly needs the element parsed upstream.
@@ -769,6 +769,9 @@ fn merge_style_definition(
     if is_set_on_baseline(&style.run_property) {
         resolved.text.vertical_align = None;
     }
+    if states_automatic_color(&style.run_property) {
+        resolved.text.color = None;
+    }
 
     if style.style_type != docx_rs::StyleType::Paragraph {
         return;
@@ -852,6 +855,9 @@ pub(super) fn merge_paragraph_style(
         word_wrap: explicit
             .word_wrap
             .or(style_paragraph.and_then(|style| style.word_wrap)),
+        snap_to_grid: explicit
+            .snap_to_grid
+            .or(style_paragraph.and_then(|style| style.snap_to_grid)),
         indent_left: explicit
             .indent_left
             .or(style_paragraph.and_then(|style| style.indent_left)),

@@ -13,6 +13,7 @@ use zip::ZipArchive;
 use super::docx_auto_spacing::AutoSpacing;
 use super::docx_hidden_text::{self, HiddenText};
 use super::docx_math::Equations;
+use super::docx_small_capitals::SmallCapitals;
 use super::{
     docx_contents_links, docx_form_fields, docx_page_setup, docx_picture_extensions,
     docx_run_characters, docx_sequence_fields, docx_vml_pictures,
@@ -24,7 +25,8 @@ use crate::error::ConvertError;
 /// text of [`docx_hidden_text`], with the shapes of [`docx_vml_pictures`], the contents
 /// entries of [`docx_contents_links`] without their link style, the pictures without the
 /// extensions of [`docx_picture_extensions`], the page setup of [`docx_page_setup`], the
-/// margins of [`AutoSpacing`] and a mark for each of its equations.
+/// margins of [`AutoSpacing`], the marks of [`super::docx_small_capitals`] and a mark for
+/// each of its equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -39,6 +41,7 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
     let settings: String = read_part(&mut archive, "word/settings.xml").unwrap_or_default();
     let hidden_text = HiddenText::new(&styles);
     let auto_spacing = AutoSpacing::new(&styles, &settings);
+    let small_capitals = SmallCapitals::new(&styles);
     let link_styles: Vec<String> = docx_contents_links::link_style_ids(&styles);
     let numbering: &str = "word/numbering.xml";
     if let Some(rewritten) =
@@ -85,6 +88,10 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         // After the hidden text goes, because the margins depend on the neighbours.
         rewritten = auto_spacing
             .state_in(rewritten.as_deref().unwrap_or(&xml))
+            .or(rewritten);
+        // After the passes above, which look into the runs.
+        rewritten = small_capitals
+            .mark_runs(rewritten.as_deref().unwrap_or(&xml))
             .or(rewritten);
         let marked: Option<String> = equations.mark_part(rewritten.as_deref().unwrap_or(&xml));
         if let Some(rewritten) = marked.or(rewritten) {

@@ -121,6 +121,9 @@ pub struct ParagraphStyle {
     /// non-justified paragraph. The property overrides the style chain, so it
     /// cannot be inferred from `pStyle` (issue #730).
     pub word_wrap: Option<bool>,
+    /// Word's `w:snapToGrid`: whether the lines follow the section's document
+    /// grid. `None` means they do.
+    pub snap_to_grid: Option<bool>,
     pub indent_left: Option<f64>,
     pub indent_right: Option<f64>,
     pub indent_first_line: Option<f64>,
@@ -509,6 +512,9 @@ pub struct TextStyle {
     pub color_alpha: Option<f64>,
     /// Text highlight background color.
     pub highlight: Option<Color>,
+    /// The fill behind the text of a DOCX run (`w:rPr/w:shd`), which a `highlight` covers.
+    /// The two are apart because only a shading counts for the automatic text color.
+    pub shading: Option<Color>,
     /// Superscript or subscript vertical alignment.
     pub vertical_align: Option<VerticalTextAlign>,
     /// Font-relative baseline displacement without automatic glyph scaling.
@@ -549,6 +555,11 @@ pub struct TextStyle {
 }
 
 impl TextStyle {
+    /// The color of the box behind the text.
+    pub(crate) fn text_background(&self) -> Option<Color> {
+        self.highlight.or(self.shading)
+    }
+
     /// Merge fields from `other` into `self`. For each field, if `other` has
     /// `Some(value)`, it overwrites `self`'s value. Fields that are `None` in
     /// `other` are left unchanged.
@@ -587,6 +598,9 @@ impl TextStyle {
         if other.highlight.is_some() {
             self.highlight = other.highlight;
         }
+        if other.shading.is_some() {
+            self.shading = other.shading;
+        }
         if other.vertical_align.is_some() {
             self.vertical_align = other.vertical_align;
         }
@@ -621,6 +635,9 @@ impl ParagraphStyle {
         }
         if other.word_wrap.is_some() {
             self.word_wrap = other.word_wrap;
+        }
+        if other.snap_to_grid.is_some() {
+            self.snap_to_grid = other.snap_to_grid;
         }
         if other.indent_left.is_some() {
             self.indent_left = other.indent_left;

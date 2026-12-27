@@ -150,13 +150,6 @@ impl DrawingShapeContext {
         self.wpg_drawings.get(index).cloned().flatten()
     }
 
-    /// Step past drawings that another path converts.
-    pub(in super::super) fn skip(&self, drawings: usize) {
-        for cursor in [&self.cursor, &self.wpg_cursor, &self.canvas_cursor] {
-            cursor.set(cursor.get() + drawings);
-        }
-    }
-
     /// Return the selected picture's offset inside a WordprocessingCanvas.
     /// The cursor advances for every docx-rs drawing. The scan passes over what never becomes
     /// one, such as the copy in an AlternateContent fallback.

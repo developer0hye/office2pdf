@@ -29,13 +29,13 @@ use self::contexts::{
     DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
     NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan, ParagraphContextualSpacing,
     ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan,
-    RunScanContext, ScannedNoteReference, SmallCapsContext, TableHeaderContext, TableStyleContext,
-    VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext,
-    build_chart_context_from_xml, build_note_context_from_xml, build_wrap_context_from_xml,
-    content_length, extract_column_layout_from_section_property, is_note_reference_run,
-    read_zip_text, scan_column_layouts, scan_line_numbering, scan_page_borders,
-    scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
-    scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
+    RunScanContext, ScannedNoteReference, TableHeaderContext, TableStyleContext, VmlTextBoxContext,
+    VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext, build_chart_context_from_xml,
+    build_note_context_from_xml, build_wrap_context_from_xml, content_length,
+    extract_column_layout_from_section_property, is_note_reference_run, read_zip_text,
+    scan_column_layouts, scan_line_numbering, scan_page_borders, scan_page_numbering,
+    scan_section_alignment, scan_style_paragraph_shading, scan_style_word_wrap, seq_identifier,
+    toc_caption_identifier, toc_heading_depth,
 };
 use self::font_table::{FontTable, parse_font_table};
 use self::lists::{
@@ -61,7 +61,7 @@ use self::styles::{
     get_paragraph_style_id, merge_paragraph_style, merge_text_style, paragraph_style_frames,
     resolve_doc_default_text_style,
 };
-use self::tables::{convert_table, convert_table_in_text_box};
+use self::tables::{ColumnsAtTable, convert_table, convert_table_in_text_box};
 #[cfg(test)]
 use self::text::{
     RunFontFamilies, extract_pair_kerning, extract_tab_stops, resolve_highlight_color,
@@ -72,10 +72,12 @@ use self::text::{
     extract_paragraph_style, extract_run_style, extract_run_style_id, extract_run_text,
     extract_run_text_reading_fields, extract_tab_stop_overrides, insert_east_asian_auto_space,
     is_column_break, is_page_break, is_set_on_baseline, pair_kerning_from_half_points,
-    parse_hex_color, parse_theme_fonts, resolve_hyperlink_url, take_clearing_break_markers,
-    word_built_in_doc_defaults,
+    parse_hex_color, parse_theme_fonts, resolve_hyperlink_url, states_automatic_color,
+    take_clearing_break_markers, word_built_in_doc_defaults,
 };
 
+#[path = "docx_automatic_colors.rs"]
+mod automatic_colors;
 #[path = "docx_cell_decimal_tabs.rs"]
 mod cell_decimal_tabs;
 #[path = "docx_contexts.rs"]
@@ -90,6 +92,8 @@ mod lists;
 mod media;
 #[path = "docx_sections.rs"]
 mod sections;
+#[path = "docx_shading.rs"]
+mod shading;
 #[path = "docx_smartart.rs"]
 mod smartart;
 #[path = "docx_styles.rs"]
@@ -351,7 +355,6 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 .map(scan_page_numbering)
                 .unwrap_or_default();
             let bidi = BidiContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref());
-            let small_caps = SmallCapsContext::from_xml(doc_xml.as_deref());
             let metafile_images = build_document_metafile_image_map(&mut archive);
             let ctx = DocxConversionContext {
                 theme_fonts: theme_fonts.clone(),
@@ -371,7 +374,6 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 table_styles,
                 vml_text_boxes,
                 bidi,
-                small_caps,
                 run_scan: RunScanContext::from_xml(doc_xml.as_deref()),
                 paragraph_shading: ParagraphShadingContext::from_xml(doc_xml.as_deref()),
                 word_wraps: WordWrapContext::from_xml(doc_xml.as_deref()),
@@ -381,6 +383,8 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 )
                 .with_gaps_that_add_up(paragraph_gaps_add_up(data)),
                 page_breaks_move_the_mark: page_breaks_move_the_mark(data),
+                column_breaks_move_the_mark: std::cell::Cell::new(false),
+                columns_at_table: std::cell::Cell::new(None),
                 page_breaks_before: PageBreakBeforeContext::from_xml(
                     doc_xml.as_deref(),
                     styles_xml.as_deref(),
@@ -434,12 +438,13 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 table_styles: TableStyleContext::from_xml(None, None),
                 vml_text_boxes: VmlTextBoxContext::from_xml(None),
                 bidi: BidiContext::from_xml(None, None),
-                small_caps: SmallCapsContext::from_xml(None),
                 run_scan: RunScanContext::from_xml(None),
                 paragraph_shading: ParagraphShadingContext::from_xml(None),
                 word_wraps: WordWrapContext::from_xml(None),
                 contextual_spacing: ContextualSpacingContext::from_xml(None, None),
                 page_breaks_move_the_mark: false,
+                column_breaks_move_the_mark: std::cell::Cell::new(false),
+                columns_at_table: std::cell::Cell::new(None),
                 page_breaks_before: PageBreakBeforeContext::from_xml(None, None),
                 paragraph_marks: ParagraphMarkContext::from_xml(None),
                 fields: FieldContext::default(),
@@ -590,6 +595,8 @@ impl Parser for DocxParser {
         let mut linked_stories = LinkedStories::default();
         let even_pages_differ: bool = setting_is_on(data, &[b"settings", b"evenAndOddHeaders"]);
         let gutter_at_top: bool = setting_is_on(data, &[b"settings", b"gutterAtTop"]);
+        let line_grid_snaps_cell_lines: bool =
+            setting_is_on(data, &[b"settings", b"compat", b"adjustLineHeightInTable"]);
         let mut section_layout_index: usize = 0;
         // The body index at which the frame of the last top-margin frame box
         // opened starts, so the frame's later lines join that box.
@@ -625,6 +632,18 @@ impl Parser for DocxParser {
             {
                 elements.push(TaggedElement::Plain(vec![block]));
             }
+            let columns: Option<&ColumnLayout> = column_layouts
+                .get(section_layout_index)
+                .and_then(Option::as_ref);
+            // TODO(#1874): the mark takes that line in columns of equal width as well, where
+            // it is still dropped.
+            ctx.column_breaks_move_the_mark
+                .set(columns.is_some_and(ColumnLayout::columns_differ));
+            ctx.columns_at_table.set(
+                columns
+                    .filter(|_| matches!(child, docx_rs::DocumentChild::Table(_)))
+                    .and_then(|columns| ColumnsAtTable::after(columns, &elements)),
+            );
             let mut dropped_mark_after: Option<f64> = None;
             let section_starts_continuously: bool = section_start > 0
                 && next_section_starts_continuously(
@@ -827,6 +846,7 @@ impl Parser for DocxParser {
                             .copied()
                             .flatten(),
                         gutter_at_top,
+                        line_grid_snaps_cell_lines,
                     },
                     header_footer_styles,
                     &mut warnings,
@@ -877,6 +897,7 @@ impl Parser for DocxParser {
                     .copied()
                     .flatten(),
                 gutter_at_top,
+                line_grid_snaps_cell_lines,
             },
             header_footer_styles,
             &mut warnings,
@@ -929,6 +950,7 @@ impl Parser for DocxParser {
         if paragraph_gaps_add_up(data) {
             super::docx_paragraph_gaps::add_up_paragraph_gaps(&mut pages);
         }
+        automatic_colors::resolve_automatic_colors(&mut pages);
 
         Ok((
             Document {
@@ -1218,8 +1240,8 @@ fn convert_body_table_block(
 /// outrank `w:rPrDefault`. Word formats the label this way whatever the
 /// item's runs state (issue #2337).
 ///
-/// The mark's underline, vertical position and small capitals stay off the
-/// label, as LibreOffice's `IsIgnoredCharFormatForNumbering` and
+/// The mark's underline, shading, vertical position and small capitals stay off
+/// the label, as LibreOffice's `IsIgnoredCharFormatForNumbering` and
 /// `checkApplyParagraphMarkFormatToNumbering` record for Word.
 fn numbering_label_style(
     para: &docx_rs::Paragraph,
@@ -1231,12 +1253,12 @@ fn numbering_label_style(
         .or_else(|| style_map.get(DOC_DEFAULT_STYLE_ID));
     let mut style: TextStyle = resolve_run_style(
         &para.property.run_property,
-        false,
         resolved_style,
         style_map,
         theme_fonts,
     );
     style.underline = None;
+    style.shading = None;
     style.vertical_align = None;
     style.baseline_shift = None;
     style.small_caps = None;
@@ -1432,7 +1454,6 @@ fn convert_paragraph_element(
 fn build_text_run(
     text: String,
     run_property: &docx_rs::RunProperty,
-    is_small_caps: bool,
     resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     theme_fonts: &ThemeFonts,
@@ -1443,13 +1464,7 @@ fn build_text_run(
     }
     Some(Run {
         text,
-        style: resolve_run_style(
-            run_property,
-            is_small_caps,
-            resolved_style,
-            style_map,
-            theme_fonts,
-        ),
+        style: resolve_run_style(run_property, resolved_style, style_map, theme_fonts),
         href: href.map(LinkTarget::Url),
         footnote: None,
         inline_box: None,
@@ -1464,15 +1479,11 @@ fn build_text_run(
 /// reaches a running head exactly as it reaches body copy (issue #1822).
 fn resolve_run_style(
     run_property: &docx_rs::RunProperty,
-    is_small_caps: bool,
     resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     theme_fonts: &ThemeFonts,
 ) -> TextStyle {
     let mut explicit_style: TextStyle = extract_run_style(run_property, theme_fonts);
-    if is_small_caps {
-        explicit_style.small_caps = Some(true);
-    }
     // Layer the referenced character style (`<w:rStyle>`, e.g. a syntax
     // highlighting token) beneath the run's explicit properties so its color
     // and weight apply while explicit run formatting still wins (issue #176).
@@ -1484,6 +1495,9 @@ fn resolve_run_style(
     let mut merged: TextStyle = merge_text_style(&explicit_style, resolved_style);
     if is_set_on_baseline(run_property) {
         merged.vertical_align = None;
+    }
+    if states_automatic_color(run_property) {
+        merged.color = None;
     }
     merged
 }
@@ -1805,6 +1819,7 @@ fn convert_wpg_drawing_blocks(
 ) -> Vec<Block> {
     let mut result: Vec<Block> = Vec::new();
     for child in drawing.children {
+        let shape_fill: Option<Color> = child.shape.as_ref().and_then(|shape| shape.shape.fill);
         if let Some(shape) = child.shape {
             result.push(Block::FloatingShape(shape));
         }
@@ -1836,6 +1851,8 @@ fn convert_wpg_drawing_blocks(
         if let Some(text_color) = child.text_color {
             apply_default_text_color(&mut content, text_color);
         }
+        // The shape is a block of its own, which the pass over the pages cannot tell from others.
+        automatic_colors::resolve_automatic_colors_in(&mut content, shape_fill);
         if !content.is_empty() {
             result.push(Block::FloatingTextBox(FloatingTextBox {
                 content,
@@ -1981,6 +1998,9 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
             let mut style: TextStyle = merge_text_style(&stated, note_style);
             if note_run.is_set_on_baseline {
                 style.vertical_align = None;
+            }
+            if note_run.states_automatic_color {
+                style.color = None;
             }
             Run {
                 text: note_run.text.clone(),
@@ -2278,8 +2298,6 @@ fn convert_paragraph_blocks(
     // `w:pgNum` and `w:numPages` are header and footer fields; the body resolves its
     // page numbers through `w:fldSimple` instead.
     for (run, href) in linked_runs(&para.children, hyperlinks) {
-        // Advance smallCaps cursor for every <w:r> in body
-        let is_small_caps: bool = ctx.small_caps.next_is_small_caps();
         // Taken once per docx-rs run, before the run is split, so a
         // note reference still keeps the paragraph's runs in step.
         let scanned: RunScan<'_> = run_scan.next_run(run);
@@ -2444,7 +2462,6 @@ fn convert_paragraph_blocks(
                     if let Some(mut ir_run) = build_text_run(
                         text,
                         &run_segment.run_property,
-                        is_small_caps,
                         resolved_style,
                         style_map,
                         &ctx.theme_fonts,
@@ -2467,7 +2484,6 @@ fn convert_paragraph_blocks(
                         let style: TextStyle = if is_cached_drawing {
                             resolve_run_style(
                                 &run_segment.run_property,
-                                is_small_caps,
                                 resolved_style,
                                 style_map,
                                 &ctx.theme_fonts,
@@ -2543,14 +2559,18 @@ fn convert_paragraph_blocks(
     // page or column break is a break carrier: Word uses it only to force the
     // break, so it must not add a line box on the new page. An empty paragraph
     // with no break is a deliberate blank line and is still kept. So is the mark
-    // that a compatibility setting moves to the page the break starts.
-    let mark_moves_to_new_page: bool = ctx.page_breaks_move_the_mark
-        && place.is_in_page_flow
+    // that a compatibility setting moves to the page the break starts, and the
+    // one after a column break.
+    let mark_moves_with_break: bool = place.is_in_page_flow
         && !mark_is_removed
         && runs.is_empty()
-        && matches!(out[paragraph_block_start..].last(), Some(Block::PageBreak));
+        && match out[paragraph_block_start..].last() {
+            Some(Block::PageBreak) => ctx.page_breaks_move_the_mark,
+            Some(Block::ColumnBreak) => ctx.column_breaks_move_the_mark.get(),
+            _ => false,
+        };
     let is_layout_break_carrier: bool =
-        emitted_layout_break && runs.is_empty() && !mark_moves_to_new_page;
+        emitted_layout_break && runs.is_empty() && !mark_moves_with_break;
 
     if !is_layout_break_carrier
         && (!runs.is_empty()
@@ -2584,8 +2604,14 @@ fn convert_paragraph_blocks(
     }
 
     normalize_split_paragraph_styles(out, paragraph_block_start);
-    if mark_moves_to_new_page {
-        move_gap_below_to_mark(&mut out[paragraph_block_start..]);
+    if mark_moves_with_break {
+        match &mut out[paragraph_block_start..] {
+            // The break takes a line of its own before it.
+            [Block::ColumnBreak, Block::Paragraph(mark)] => {
+                mark.style.starts_after_layout_break = true;
+            }
+            fragments => move_gap_below_to_mark(fragments),
+        }
     }
 }
 
@@ -3444,7 +3470,6 @@ fn build_paragraph_block(
     if runs.is_empty() || crate::render::typst_gen::ends_with_tab(runs) {
         style.paragraph_mark_text_style = Some(Box::new(resolve_run_style(
             &para.property.run_property,
-            false,
             resolved_style,
             style_map,
             flow.theme_fonts,

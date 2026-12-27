@@ -1,0 +1,1111 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 4577.1264,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 36.0
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-9125d9b7e807",
+      "region": "top"
+    },
+    {
+      "area_pt2": 1789.056,
+      "bbox_pt": {
+        "height": 24.0,
+        "width": 78.72,
+        "x": 303.36,
+        "y": 734.88
+      },
+      "disposition": {
+        "issue": "#2313",
+        "kind": "issue",
+        "note": "The two text boxes count from the left margin instead of the page, so they stand 72pt too far right. The shading in the second one ends at its text; that of Word reaches the bottom of the text area."
+      },
+      "id": "p1-0e06e98cb76f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 1728.0,
+      "bbox_pt": {
+        "height": 24.0,
+        "width": 72.0,
+        "x": 72.0,
+        "y": 734.88
+      },
+      "disposition": {
+        "issue": "#2313",
+        "kind": "issue",
+        "note": "The two text boxes count from the left margin instead of the page, so they stand 72pt too far right. The shading in the second one ends at its text; that of Word reaches the bottom of the text area."
+      },
+      "id": "p1-6207521e13a5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 1567.872,
+      "bbox_pt": {
+        "height": 24.0,
+        "width": 98.4,
+        "x": 205.92,
+        "y": 734.88
+      },
+      "disposition": {
+        "issue": "#2313",
+        "kind": "issue",
+        "note": "The two text boxes count from the left margin instead of the page, so they stand 72pt too far right. The shading in the second one ends at its text; that of Word reaches the bottom of the text area."
+      },
+      "id": "p1-d972f9351f3a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 1363.2768,
+      "bbox_pt": {
+        "height": 32.16,
+        "width": 450.72,
+        "x": 72.0,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-46daead2c512",
+      "region": "center"
+    },
+    {
+      "area_pt2": 1172.5056,
+      "bbox_pt": {
+        "height": 21.12,
+        "width": 112.8,
+        "x": 72.48,
+        "y": 95.04
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-f50b26d6342a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 1162.8288,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 112.32,
+        "x": 409.92,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-48445de3107c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 1104.9984,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 104.64,
+        "x": 76.32,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-a0f12d44d160",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 752.7168,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 70.56,
+        "x": 171.36,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-4d14dd2b001f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 565.8624,
+      "bbox_pt": {
+        "height": 24.0,
+        "width": 450.72,
+        "x": 72.0,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-fb24a1a4fda6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 506.6496,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 58.56,
+        "x": 379.2,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-1746f41131d1",
+      "region": "right"
+    },
+    {
+      "area_pt2": 469.5552,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 53.76,
+        "x": 320.64,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-a57a16c67324",
+      "region": "center"
+    },
+    {
+      "area_pt2": 438.912,
+      "bbox_pt": {
+        "height": 24.0,
+        "width": 19.2,
+        "x": 180.96,
+        "y": 734.88
+      },
+      "disposition": {
+        "issue": "#2313",
+        "kind": "issue",
+        "note": "The two text boxes count from the left margin instead of the page, so they stand 72pt too far right. The shading in the second one ends at its text; that of Word reaches the bottom of the text area."
+      },
+      "id": "p1-1bd7066d3aac",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 431.7696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 450.72,
+        "x": 72.0,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-382521a0fb30",
+      "region": "top"
+    },
+    {
+      "area_pt2": 428.544,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 450.72,
+        "x": 72.0,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-aca0a48a62aa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 330.8544,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 30.24,
+        "x": 246.72,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-2794402b5f85",
+      "region": "center"
+    },
+    {
+      "area_pt2": 294.912,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 34.08,
+        "x": 281.76,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-d48fb5634723",
+      "region": "center"
+    },
+    {
+      "area_pt2": 264.7296,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 29.76,
+        "x": 96.0,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-c680a59f41ef",
+      "region": "left"
+    },
+    {
+      "area_pt2": 219.5712,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-f1d0c208c50e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 217.9584,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 226.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-9d2349b1d906",
+      "region": "top"
+    },
+    {
+      "area_pt2": 198.144,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 112.8,
+        "x": 184.32,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-56713f5982c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 189.6192,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 111.84,
+        "x": 297.6,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-ab942ec8762c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 164.2752,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 60.96,
+        "x": 302.88,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-289658cf2864",
+      "region": "top"
+    },
+    {
+      "area_pt2": 142.848,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 112.8,
+        "x": 72.48,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-29d03eba33b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 130.176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 111.84,
+        "x": 297.6,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-4937e40fdbc8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 126.72,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 62.88,
+        "x": 223.2,
+        "y": 307.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-a724beb4add5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 120.0384,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 35.52,
+        "x": 130.56,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-5f917125665c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 117.9648,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 112.32,
+        "x": 409.92,
+        "y": 134.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-223c37c1ef64",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 113.3568,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 58.56,
+        "x": 379.2,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-03cf466714b9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 103.2192,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 53.76,
+        "x": 320.64,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-2c77ca7e06f3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 86.4,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 32.16,
+        "x": 190.08,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-6d0c14ebd716",
+      "region": "top"
+    },
+    {
+      "area_pt2": 65.4336,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 34.08,
+        "x": 281.76,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-a1cd87902de1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 58.0608,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 45.12,
+        "x": 342.72,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-61ca72bb39e1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.1392,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 29.76,
+        "x": 96.0,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Word's bands behind the runs of a line reach over the whole height of the line; ours have the height of the run's own font."
+      },
+      "id": "p1-458b43b9d82a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 44.64,
+        "x": 72.48,
+        "y": 355.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-448e461fd654",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 44.64,
+        "x": 252.48,
+        "y": 355.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-f9fd6bc4498b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 44.64,
+        "x": 117.6,
+        "y": 355.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-6d859e7a3233",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.0,
+        "x": 128.16,
+        "y": 364.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-8d0175c6e7e2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 44.64,
+        "x": 297.6,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-6fdd0bbd0d2d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 44.64,
+        "x": 432.48,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-f55cb802375e",
+      "region": "right"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 44.64,
+        "x": 477.6,
+        "y": 361.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-49ffce4cd2c3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 42.24,
+        "x": 415.2,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-ffd817d8246a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 171.36,
+        "y": 740.16
+      },
+      "disposition": {
+        "issue": "#2313",
+        "kind": "issue",
+        "note": "The two text boxes count from the left margin instead of the page, so they stand 72pt too far right. The shading in the second one ends at its text; that of Word reaches the bottom of the text area."
+      },
+      "id": "p1-3807650ffed9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 308.16,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-5a8c1072f72e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 420.48,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-a86889ef1c64",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 210.24,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-6e97b77b14d0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 83.04,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-4f9c5fa04046",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 77.76,
+        "y": 365.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-aae809701ff8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 127.68,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-c3fbc04d8a8c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-e04527ba26ae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 160.32,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-2d466f1bfb6c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 135.84,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-2ea4eb0def99",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 184.8,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-66276fc4b556",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 147.84,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-03878393acf5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 151.2,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-03023f76d638",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 200.64,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-56cd82d89d10",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 122.4,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-2fe7e4715ddf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 195.36,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#3077",
+        "kind": "issue",
+        "note": "The shading of a paragraph in a header or a table cell is not painted, so its text does not turn white either."
+      },
+      "id": "p1-73f1c09757e2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 151.2,
+        "y": 740.16
+      },
+      "disposition": {
+        "issue": "#2313",
+        "kind": "issue",
+        "note": "The two text boxes count from the left margin instead of the page, so they stand 72pt too far right. The shading in the second one ends at its text; that of Word reaches the bottom of the text area."
+      },
+      "id": "p1-460458441012",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 103.2,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-4561e5ddd497",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 157.44,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-7b799d940b7a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 97.92,
+        "y": 363.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-485a442f356b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 315.84,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-dd2a4bb0e058",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 102.72,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-7bd52a630037",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 333.6,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-c37501126f7d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 114.72,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-96e77c96f60c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 166.08,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-95decf4301b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 122.88,
+        "y": 365.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Glyph edges and sub-point placement of the text, tracked as sub-material."
+      },
+      "id": "p1-b30c538aebf4",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 68,
+    "duplicate": 0,
+    "total": 68,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1,0 +1,1559 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 193.536,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 67.2,
+        "x": 204.0,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "The highlight is one band without seams, as in Word, but it is 11.3pt high from 219.69pt, where Word fills the line with 13.7pt from 217.20pt. Plain text has the same difference."
+      },
+      "id": "p1-402d5fefef16",
+      "region": "top"
+    },
+    {
+      "area_pt2": 83.4048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 25.44,
+        "x": 249.12,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-0fb774c342eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 79.2576,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 82.56,
+        "x": 36.0,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-5de1802568ab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 21.12,
+        "x": 156.48,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-d4f78d78b274",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.688,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 22.56,
+        "x": 342.72,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-ecf1dda4e234",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 19.2,
+        "x": 472.8,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-53f943ac7446",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 17.76,
+        "x": 140.64,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-985695a9e8b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 20.64,
+        "x": 108.48,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-2af897961b07",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 56.16,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-45c98a79bad4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 180.48,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-87ba244dc088",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 16.8,
+        "x": 171.36,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-fa7e179236b4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 14.88,
+        "x": 251.52,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-b88e0c8a144d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 66.72,
+        "y": 354.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-e69d782c85c3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 295.2,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-8bd359a17499",
+      "region": "center"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 410.88,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-e7e7ea823457",
+      "region": "right"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 37.92,
+        "width": 0.96,
+        "x": 495.84,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-a774a4c33575",
+      "region": "right"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 17.28,
+        "x": 379.68,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-71173310e0d5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 19.2,
+        "x": 49.44,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-6cb039690214",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 143.52,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-673589451e07",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 13.44,
+        "x": 207.36,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-871d58653e5f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 323.04,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-3dd59bf7ff17",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 408.48,
+        "y": 192.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-64e444ae8c85",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 13.44,
+        "x": 262.08,
+        "y": 387.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-a5f1211c87c0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 50.88,
+        "y": 79.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-0e29195999c9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.04,
+        "x": 55.68,
+        "y": 343.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-a6b1bb885eb2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 212.16,
+        "y": 354.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-2807a95543b8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 36.96,
+        "y": 329.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-f0d4a7740f1f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 122.88,
+        "y": 160.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-75171185b604",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 228.48,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-cba228df8700",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 208.8,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-422185e69bea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 203.04,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-b8abc91f4c47",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 48.96,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-ac8cd9bcc98b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 122.4,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-59e4626471ae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 131.52,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-f6805a642539",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 168.48,
+        "y": 354.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-5ad4dc00e53b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 277.92,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-78c0e71c39b4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 182.4,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-6a802349bc22",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 149.28,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-d6d57d492820",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-018224e88a36",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 78.72,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-b64274407f44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 50.4,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-7e6eba8db247",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 251.04,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-606447667d45",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 240.0,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-15ecee9acb24",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 349.92,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-596bd69a6f89",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 13.92,
+        "x": 407.04,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-e22d155efe52",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 403.2,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-de5b7a8a491f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 155.52,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-304efbbf7929",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 325.44,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-63b9404b71f9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 220.32,
+        "y": 302.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-2fd6f08d0c7a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 16.8,
+        "x": 228.48,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-afb436aa2d9b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.24,
+        "x": 399.84,
+        "y": 343.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-14f34580b54a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.16,
+        "x": 155.52,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-0dd1b8f7857a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 52.32,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-af9f8062f9da",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 323.52,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-f1a712d8b109",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 58.08,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-1031f0e1e6ef",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 278.88,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-208bdde90175",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.12,
+        "x": 106.08,
+        "y": 164.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-b4806508c1f1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 203.04,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-392b6cda9194",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.0,
+        "x": 492.48,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-f08cbc208dc7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 169.44,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-d586ca047504",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.08,
+        "x": 312.96,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-c237f4ea8c66",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 114.24,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-1a6880a6b87b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 44.64,
+        "y": 330.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-54643ee56570",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 107.52,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-7a00179d0926",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 200.64,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-a334c5d4615a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 65.76,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-5a3640c8ddc7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 248.16,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-3f858e85e00c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 527.52,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-7d2ae2a00706",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 297.6,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-d45a6bb5c8df",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 390.72,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-e2565285e500",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 246.24,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-ad4675a589d9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 68.64,
+        "y": 77.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-c11b33eca10a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 78.72,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-51e40cdee561",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 428.64,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-88cec9330f7c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 446.88,
+        "y": 47.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-f93711f5352c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 10.56,
+        "x": 53.28,
+        "y": 391.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-03c50e43aa1e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 241.44,
+        "y": 77.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-46e1eaf00b71",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 343.68,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-779545dff6a1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 62.4,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-f743b0164fa0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 543.36,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-efc4f10b8485",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 292.8,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-74a87dabd21a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 163.68,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-5964b3d2968b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 11.04,
+        "x": 126.72,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-f44b1abf2ca1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 396.48,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-7d907226d9f1",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 449.28,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-9c35c9537666",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 96.0,
+        "y": 388.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-fa4f5975e0e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 91.68,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-2e0190ab52bb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 98.4,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-6b1e55e07be0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 72.96,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-37c918bac559",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 287.52,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-1b678f3b608e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 72.48,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-a884308e83dc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 316.32,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-4810879ee24b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 140.16,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-342113704763",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 444.48,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-0606ff0fc0ce",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 383.04,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Lines in Times New Roman, Georgia and Calibri, leader dots and the borders of the table. The baselines differ by 0.35pt at most (Harbour Dues). The leader starts at once behind the text, where Word starts its dots on a grid. Word draws the inner and the right borders at 166.08, 376.08 and 496.08pt, we at 166.00, 376.00 and 496.00pt."
+      },
+      "id": "p1-1324cc84cae3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 10.56,
+        "x": 385.92,
+        "y": 332.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Arial text of the fixture. All 25 lines match Word's in letters, sizes and breaks. Their baselines lie 0.14pt from Word's on average and 0.35pt at most, and their widths differ by 0.28% at most, because Word rounds baselines and advances to its 0.24pt grid. What is left are the edges of glyphs."
+      },
+      "id": "p1-9c5d9142c31e",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 96,
+    "duplicate": 0,
+    "total": 96,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

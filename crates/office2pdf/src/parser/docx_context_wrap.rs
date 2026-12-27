@@ -26,11 +26,6 @@ impl WrapContext {
         self.cursor.set(index + 1);
         self.wraps.get(index).copied().unwrap_or(WrapMode::None)
     }
-
-    /// Step past drawings that another path converts.
-    pub(in super::super) fn skip(&self, drawings: usize) {
-        self.cursor.set(self.cursor.get() + drawings);
-    }
 }
 
 pub(in super::super) fn build_wrap_context_from_xml(doc_xml: Option<&str>) -> WrapContext {

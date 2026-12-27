@@ -90,11 +90,6 @@ impl PictureCropContext {
         }
     }
 
-    /// How many drawings have gone by.
-    pub(in super::super) fn position(&self) -> usize {
-        self.cursor.get()
-    }
-
     /// Header text-box children use a separate conversion path;
     /// skip their nested drawing entries when the ordinary path does not visit them.
     pub(in super::super) fn next_drawing(&self, skip_nested: bool) -> DrawingMetadata {

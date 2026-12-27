@@ -32,8 +32,6 @@ mod paragraph_shading;
 mod picture;
 #[path = "docx_context_run_scan.rs"]
 mod run_scan;
-#[path = "docx_context_small_caps.rs"]
-mod small_caps;
 #[path = "docx_context_table_header.rs"]
 mod table_header;
 #[path = "docx_context_table_style.rs"]
@@ -71,7 +69,6 @@ pub(super) use picture::{
 pub(super) use run_scan::{
     ParagraphRunScan, RunScan, RunScanContext, ScannedNoteReference, content_length,
 };
-pub(super) use small_caps::SmallCapsContext;
 pub(super) use table_header::TableHeaderContext;
 #[cfg(test)]
 pub(super) use table_header::scan_table_headers;
@@ -83,6 +80,7 @@ pub(super) use word_wrap::{WordWrapContext, scan_style_word_wrap};
 pub(super) use wrap::{WrapContext, build_wrap_context_from_xml};
 
 use super::lists::NumberingContext;
+use super::tables::ColumnsAtTable;
 use super::text::ThemeFonts;
 
 /// Bundled conversion contexts threaded through the recursive DOCX call tree.
@@ -102,7 +100,6 @@ pub(super) struct DocxConversionContext {
     pub(super) table_styles: TableStyleContext,
     pub(super) vml_text_boxes: VmlTextBoxContext,
     pub(super) bidi: BidiContext,
-    pub(super) small_caps: SmallCapsContext,
     /// Each run's own `w14:ligatures` (issue #2205) and its line breaks'
     /// `w:clear` (issue #2230), which docx-rs drops.
     pub(super) run_scan: RunScanContext,
@@ -116,6 +113,11 @@ pub(super) struct DocxConversionContext {
     /// Whether the paragraph mark after a page break is a line of the page the break starts
     /// (`w:splitPgBreakAndParaMark`, issue #2907).
     pub(super) page_breaks_move_the_mark: bool,
+    /// Whether the paragraph mark after a column break is a line of the column the break
+    /// starts, in the section being converted (issue #2273).
+    pub(super) column_breaks_move_the_mark: std::cell::Cell<bool>,
+    /// The columns around the next table of the body, taken when it is converted.
+    pub(super) columns_at_table: std::cell::Cell<Option<ColumnsAtTable>>,
     /// Which paragraph marks a tracked deletion or move removed from the final
     /// document, so those paragraphs merge into the next one (issue #1710).
     pub(super) paragraph_marks: ParagraphMarkContext,
@@ -131,8 +133,9 @@ pub(super) struct DocxConversionContext {
 }
 
 impl DocxConversionContext {
-    /// Build independent cursors for one header/footer part, whose paragraphs
-    /// and tables must not consume the document body's pre-scanned entries.
+    /// Build independent cursors for a header or footer, whose tables and text boxes
+    /// must not consume the document body's pre-scanned entries. `story_xml` holds, in
+    /// a `w:body`, just what is converted with them (see `docx_story_scans`).
     pub(super) fn for_header_footer_story(
         story_xml: &str,
         styles_xml: Option<&str>,
@@ -156,7 +159,6 @@ impl DocxConversionContext {
             table_styles: TableStyleContext::from_xml(story_xml, styles_xml),
             vml_text_boxes: VmlTextBoxContext::from_xml(story_xml),
             bidi: BidiContext::from_xml(story_xml, styles_xml),
-            small_caps: SmallCapsContext::from_xml(story_xml),
             run_scan: RunScanContext::from_xml(story_xml),
             paragraph_shading: ParagraphShadingContext::from_xml(story_xml),
             word_wraps: WordWrapContext::from_xml(story_xml),
@@ -164,6 +166,8 @@ impl DocxConversionContext {
             page_breaks_before: PageBreakBeforeContext::from_xml(story_xml, styles_xml),
             // A header or footer starts no page.
             page_breaks_move_the_mark: false,
+            column_breaks_move_the_mark: std::cell::Cell::new(false),
+            columns_at_table: std::cell::Cell::new(None),
             paragraph_marks: ParagraphMarkContext::from_xml(story_xml),
             fields: FieldContext::for_header_footer_story(),
             default_paragraph_style_is_defined,
@@ -174,16 +178,9 @@ impl DocxConversionContext {
     /// Crop, anchor and visibility of the next drawing of a header or footer paragraph.
     ///
     /// Those paragraphs have a converter of their own, which reads no other scan of the
-    /// drawings. The tables of the story go through the body's converter, so the other
-    /// cursors have to step past the same drawings, or a table's drawing takes the entry
-    /// of a picture above it.
+    /// drawings. The other scans hold the drawings of the story's tables only.
     pub(super) fn next_story_drawing(&self) -> DrawingMetadata {
-        let start: usize = self.picture_crops.position();
-        let metadata: DrawingMetadata = self.picture_crops.next_drawing(true);
-        let passed: usize = self.picture_crops.position() - start;
-        self.wraps.skip(passed);
-        self.drawing_shapes.skip(passed);
-        metadata
+        self.picture_crops.next_drawing(true)
     }
 }
 

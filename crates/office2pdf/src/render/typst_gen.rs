@@ -80,7 +80,7 @@ pub(crate) use self::text::{
     EAST_ASIAN_JUSTIFIED_GAP_RATIO_TERM_PERCENT,
 };
 pub(crate) use self::text::{
-    check_box_side_pt, drawn_font_size_pt, ends_with_tab, is_check_box, is_cjk_like,
+    check_box_side_pt, drawn_font_size_pt, ends_with_tab, is_check_box, is_cjk_like, runs_as_drawn,
 };
 
 /// A virtual file of the Typst compilation: an embedded image, or the data file
@@ -159,6 +159,16 @@ struct GenCtx {
     /// Whether tabs of a Word paragraph were written, which needs
     /// [`text::write_word_tabs_preamble`].
     sets_word_tabs: bool,
+    /// Whether columns that differ in width were written, which needs
+    /// [`unequal_columns::write_unequal_columns_preamble`].
+    sets_unequal_columns: bool,
+    /// The columns of different widths being written, if any.
+    unequal_columns: Option<UnequalColumns>,
+    /// Whether the section before ended in such columns, which hold the space after its
+    /// last paragraph.
+    follows_unequal_columns: bool,
+    /// The space after the last paragraph of the section before.
+    previous_section_after_pt: f64,
     /// Which flow section is being written, so a `<w:titlePg/>` header can
     /// label its own section's first page (issue #846).
     flow_section_index: usize,
@@ -201,8 +211,14 @@ struct GenCtx {
     /// The table being written is a block of a breakable section body, so
     /// its rows may continue on the next page (issue #2217).
     table_rows_may_split: bool,
-    /// Active section's Word document-grid line pitch, in points.
+    /// The pitch of the active section's document grid, in points, where the lines
+    /// being written follow it: not in table cells, unless
+    /// `line_grid_snaps_cell_lines`.
     line_grid_pitch: Option<f64>,
+    /// The pitch that the active section's body text follows, in points.
+    body_line_grid_pitch: Option<f64>,
+    /// Whether the lines in table cells follow the section's document grid too.
+    line_grid_snaps_cell_lines: bool,
     /// `w:defaultTabStop` from the document settings, in points.
     document_default_tab_stop_pt: Option<f64>,
     /// Effective default tab stop interval, in points, for the active page.
@@ -380,6 +396,10 @@ impl GenCtx {
         Self {
             sets_equations: false,
             sets_word_tabs: false,
+            sets_unequal_columns: false,
+            unequal_columns: None,
+            follows_unequal_columns: false,
+            previous_section_after_pt: 0.0,
             flow_section_index: 0,
             flow_run_title_page_members: Vec::new(),
             page_parts_in_force: PageParts::default(),
@@ -405,6 +425,8 @@ impl GenCtx {
             table_rows_may_split: false,
             table_uses_powerpoint_line_box: false,
             line_grid_pitch: None,
+            body_line_grid_pitch: None,
+            line_grid_snaps_cell_lines: false,
             row_east_asian: RowEastAsianMetrics {
                 has_east_asian_text: false,
                 takes_east_asian_metrics: false,
@@ -858,13 +880,16 @@ fn generate_pages(
     if numbers_restart {
         page_numbers::write_document_end(&mut out);
     }
-    if ctx.sets_equations || ctx.sets_word_tabs {
+    if ctx.sets_equations || ctx.sets_word_tabs || ctx.sets_unequal_columns {
         let pages: String = out.split_off(preamble_end);
         if ctx.sets_equations {
             text::write_equation_preamble(&mut out);
         }
         if ctx.sets_word_tabs {
             text::write_word_tabs_preamble(&mut out);
+        }
+        if ctx.sets_unequal_columns {
+            unequal_columns::write_unequal_columns_preamble(&mut out);
         }
         out.push_str(&pages);
     }
@@ -905,15 +930,18 @@ fn generate_page_sequence(
             Page::Flow(flow) | Page::FlowContinuous(flow) => {
                 ctx.flow_run_title_page_members =
                     title_page_run_members(&doc.pages, index, ctx.flow_section_index);
-                ctx.previous_flow_ends_at_layout_break = index
+                let previous_content: &[Block] = index
                     .checked_sub(1)
-                    .and_then(|previous| doc.pages.get(previous))
-                    .is_some_and(|previous| match previous {
+                    .and_then(|previous| match doc.pages.get(previous)? {
                         Page::Flow(previous) | Page::FlowContinuous(previous) => {
-                            previous.content.last().is_some_and(is_layout_break)
+                            Some(previous.content.as_slice())
                         }
-                        _ => false,
-                    });
+                        _ => None,
+                    })
+                    .unwrap_or_default();
+                ctx.previous_flow_ends_at_layout_break =
+                    previous_content.last().is_some_and(is_layout_break);
+                ctx.previous_section_after_pt = unequal_columns::closing_space_pt(previous_content);
                 text::with_line_ends_of_word(|| {
                     generate_flow_page(
                         out,
@@ -991,6 +1019,12 @@ fn generate_flow_page(
         section_content.pop_if(|block| matches!(block, Block::PageBreak));
     }
     let mut section_mark_space: Option<(usize, f64)> = None;
+    if std::mem::take(&mut ctx.follows_unequal_columns) && begins_continuously {
+        unequal_columns::collapse_opening_space(
+            &mut section_content,
+            ctx.previous_section_after_pt,
+        );
+    }
     if begins_continuously {
         suppress_typst_spacing_at_continuous_section_start(&mut section_content);
         section_mark_space = take_section_mark_space(&mut section_content);
@@ -1048,7 +1082,9 @@ fn generate_flow_page(
     // `default` declares a pitch Word ignores for layout (issue #518). The bare
     // presence of the element still marks an East Asian edition for the tab
     // default below, which is a different question.
-    ctx.line_grid_pitch = page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines);
+    ctx.body_line_grid_pitch = page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines);
+    ctx.line_grid_pitch = ctx.body_line_grid_pitch;
+    ctx.line_grid_snaps_cell_lines = page.line_grid_snaps_cell_lines;
 
     // Apply body alignment after page decorations have captured their styles.
     // Typst distributes each page's flow, preserving page breaks and horizontal alignment.
@@ -1407,6 +1443,14 @@ fn generate_flow_page_columns(
     options: FlowColumnRenderOptions,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
+    let are_unequal: bool = unequal_columns::are_unequal(cols, ctx.available_measure_pt);
+    let cols: &ColumnLayout = &ColumnLayout {
+        spacing: unequal_columns::column_gaps_pt(cols, cols.num_columns as usize)
+            .first()
+            .copied()
+            .unwrap_or(cols.spacing),
+        ..cols.clone()
+    };
     let has_leading_page_break: bool =
         ctx.at_document_start && starts_with_page_break_before_content(content);
     let segments: Vec<(usize, &[Block])> = split_at_page_breaks(content);
@@ -1428,6 +1472,15 @@ fn generate_flow_page_columns(
         let mut layout_break_space_before: Option<(usize, f64)> = None;
         if index == 0 {
             layout_break_space_before = options.section_mark_space;
+            if are_unequal && layout_break_space_before.is_none() {
+                let space_above_pt: f64 = if options.begins_continuously {
+                    ctx.previous_section_after_pt
+                } else {
+                    0.0
+                };
+                layout_break_space_before =
+                    unequal_columns::take_opening_space(&mut page_content, space_above_pt);
+            }
         } else {
             let has_content_before_page_break: bool = segments[..index]
                 .iter()
@@ -1475,6 +1528,25 @@ fn generate_flow_page_columns(
             ends_with_page_break: segment_end < content.len(),
             balance_at_section_end: options.balance_final_segment && index == last_segment_index,
         };
+        if are_unequal {
+            let page_margins: Margins = ctx.active_page_margins.unwrap_or(page.margins);
+            let page_width_pt: f64 = ctx.active_page_size.unwrap_or(*size).width;
+            unequal_columns::write_unequal_columns(
+                out,
+                &page_content,
+                cols,
+                ColumnPlacement {
+                    continues_page: options.begins_continuously && index == 0,
+                    offset_pt: page.margins.left - page_margins.left,
+                    page_text_width_pt: page_width_pt - page_margins.left - page_margins.right,
+                },
+                layout_break_space_before,
+                page_boundaries,
+                ctx,
+            )?;
+            ctx.follows_unequal_columns = index == last_segment_index;
+            continue;
+        }
         let suppress_section_boundary_spacing: bool = options.begins_continuously
             && index == 0
             && !segment.is_empty()
@@ -1578,11 +1650,6 @@ fn paragraph_border_neighbors_match(
         .is_some_and(|(previous, next)| paragraph_borders_match(previous, next))
 }
 
-/// Generate one page's worth of a multi-column section.
-///
-/// Equal columns use `#columns(n, gutter: Xpt)[content]`.
-/// Unequal columns use `#grid(columns: (W1pt, W2pt, ...), gutter: Xpt)` with
-/// content split by `ColumnBreak` blocks into separate grid cells.
 #[derive(Clone, Copy, Debug, Default)]
 struct PageSegmentBoundaries {
     joins_previous_at_page_boundary: bool,
@@ -1591,6 +1658,8 @@ struct PageSegmentBoundaries {
     balance_at_section_end: bool,
 }
 
+/// Generate one page's worth of a section with equal columns:
+/// `#columns(n, gutter: Xpt)[content]`.
 fn generate_column_section_page(
     out: &mut String,
     content: &[Block],
@@ -1600,143 +1669,39 @@ fn generate_column_section_page(
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     let text_width_pt: Option<f64> = ctx.available_measure_pt;
-    if let Some(ref widths) = cols.column_widths {
-        // Unequal columns: use grid with explicit column widths.
-        // Split content at ColumnBreak boundaries.
-        let _ = write!(out, "#grid(columns: (");
-        for (i, w) in widths.iter().enumerate() {
-            if i > 0 {
-                out.push_str(", ");
-            }
-            let _ = write!(out, "{}pt", format_f64(*w));
-        }
-        let _ = write!(out, "), gutter: {}pt", format_f64(cols.spacing));
-        out.push_str(")\n");
-        // Split content by ColumnBreak into grid cells
-        let segments = split_at_column_breaks(content);
-        let layout_space_location: Option<(usize, usize)> = layout_break_space_before
-            .map(|(block_index, _)| column_segment_location(content, block_index));
-        for (segment_index, segment) in segments.iter().enumerate() {
-            out.push('[');
-            let mut cell_content: Vec<Block> =
-                segment.iter().map(|block| (*block).clone()).collect();
-            if segment_index > 0
-                && let Some(first_block) = cell_content.first_mut()
-            {
-                let has_content_before_column_break: bool = segments[..segment_index]
-                    .iter()
-                    .flatten()
-                    .any(|block| block_has_paragraph_content(block));
-                emit_layout_break_space_before(out, first_block, has_content_before_column_break);
-            }
-            let previous_column_block: Option<&Block> = segments[..segment_index]
-                .iter()
-                .rev()
-                .flat_map(|previous_segment| previous_segment.iter().rev())
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let next_column_block: Option<&Block> = segments[segment_index + 1..]
-                .iter()
-                .flat_map(|next_segment| next_segment.iter())
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let first_column_block: Option<&Block> = segment
-                .iter()
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let last_column_block: Option<&Block> = segment
-                .iter()
-                .rev()
-                .copied()
-                .find(|block| !is_layout_break(block));
-            let joins_previous_at_boundary: bool = if segment_index == 0 {
-                page_boundaries.joins_previous_at_page_boundary
-            } else {
-                paragraph_border_neighbors_match(previous_column_block, first_column_block)
-            };
-            let joins_next_at_boundary: bool = if segment_index + 1 == segments.len() {
-                page_boundaries.joins_next_at_page_boundary
-            } else {
-                paragraph_border_neighbors_match(last_column_block, next_column_block)
-            };
-            let first_block_index: Option<usize> = cell_content
-                .iter()
-                .position(|block| !is_layout_break(block));
-            let last_block_index: Option<usize> = cell_content
-                .iter()
-                .rposition(|block| !is_layout_break(block));
-            for (block_index, original_block) in cell_content.iter().enumerate() {
-                if block_index > 0 {
-                    out.push('\n');
-                }
-                if layout_space_location == Some((segment_index, block_index))
-                    && let Some((_, space_before)) = layout_break_space_before
-                {
-                    write_explicit_vertical_space(out, space_before);
-                }
-                let mut block: Block = original_block.clone();
-                let joins_previous_across_page: bool = joins_previous_at_boundary
-                    && first_block_index == Some(block_index)
-                    && paragraph_border_group_bounds(&cell_content, block_index)
-                        .is_some_and(|(group_start, _)| group_start == block_index);
-                let joins_next_across_page: bool = joins_next_at_boundary
-                    && last_block_index == Some(block_index)
-                    && paragraph_border_group_bounds(&cell_content, block_index)
-                        .is_some_and(|(_, group_end)| group_end == block_index + 1);
-                let joins_previous: bool =
-                    previous_non_layout_block_index(&cell_content, block_index).is_some_and(
-                        |previous_index| {
-                            paragraph_borders_match(&cell_content[previous_index], original_block)
-                        },
-                    ) || joins_previous_across_page;
-                let joins_next: bool = next_non_layout_block_index(&cell_content, block_index)
-                    .is_some_and(|next_index| {
-                        paragraph_borders_match(original_block, &cell_content[next_index])
-                    })
-                    || joins_next_across_page;
-                suppress_joined_paragraph_border_edges(&mut block, joins_previous, joins_next);
-                ctx.available_measure_pt = widths.get(segment_index).copied().or(text_width_pt);
-                generate_block(out, &block, ctx)?;
-            }
-            out.push(']');
-        }
-        out.push('\n');
+    if page_boundaries.balance_at_section_end
+        && !content
+            .iter()
+            .any(|block| matches!(block, Block::ColumnBreak))
+        && let Some(content_width) = ctx.available_measure_pt
+    {
+        generate_balanced_flow_columns(
+            out,
+            content,
+            cols,
+            content_width,
+            layout_break_space_before,
+            page_boundaries,
+            ctx,
+        )?;
     } else {
-        if page_boundaries.balance_at_section_end
-            && !content
-                .iter()
-                .any(|block| matches!(block, Block::ColumnBreak))
-            && let Some(content_width) = ctx.available_measure_pt
-        {
-            generate_balanced_flow_columns(
-                out,
-                content,
-                cols,
-                content_width,
-                layout_break_space_before,
-                page_boundaries,
-                ctx,
-            )?;
-        } else {
-            // Equal columns: use Typst columns()
-            ctx.available_measure_pt = text_width_pt.map(|width| equal_column_width(cols, width));
-            let _ = writeln!(
-                out,
-                "#columns({}, gutter: {}pt)[",
-                cols.num_columns,
-                format_f64(cols.spacing)
-            );
-            generate_blocks_with_layout_space_before(
-                out,
-                content,
-                ctx,
-                layout_break_space_before,
-                page_boundaries.joins_previous_at_page_boundary,
-                page_boundaries.joins_next_at_page_boundary,
-                page_boundaries.ends_with_page_break,
-            )?;
-            out.push_str("\n]\n");
-        }
+        ctx.available_measure_pt = text_width_pt.map(|width| equal_column_width(cols, width));
+        let _ = writeln!(
+            out,
+            "#columns({}, gutter: {}pt)[",
+            cols.num_columns,
+            format_f64(cols.spacing)
+        );
+        generate_blocks_with_layout_space_before(
+            out,
+            content,
+            ctx,
+            layout_break_space_before,
+            page_boundaries.joins_previous_at_page_boundary,
+            page_boundaries.joins_next_at_page_boundary,
+            page_boundaries.ends_with_page_break,
+        )?;
+        out.push_str("\n]\n");
     }
     ctx.available_measure_pt = text_width_pt;
     Ok(())
@@ -1821,19 +1786,6 @@ fn split_at_page_breaks(content: &[Block]) -> Vec<(usize, &[Block])> {
     segments
 }
 
-/// Split content blocks at ColumnBreak boundaries into segments.
-fn split_at_column_breaks(content: &[Block]) -> Vec<Vec<&Block>> {
-    let mut segments: Vec<Vec<&Block>> = vec![vec![]];
-    for block in content {
-        if matches!(block, Block::ColumnBreak) {
-            segments.push(vec![]);
-        } else if let Some(last) = segments.last_mut() {
-            last.push(block);
-        }
-    }
-    segments
-}
-
 fn generate_fixed_page(
     out: &mut String,
     page: &FixedPage,
@@ -1879,7 +1831,7 @@ fn generate_fixed_page(
         .filter(|(_, element)| is_full_page_opaque_image(element, size))
         .collect();
 
-    with_powerpoint_advance_grid(true, || -> Result<(), ConvertError> {
+    let write_elements = || -> Result<(), ConvertError> {
         for (index, elem) in page.elements.iter().enumerate() {
             if is_frame_bounded_text_box(elem)
                 && occluding_images.iter().any(|(cover_index, cover)| {
@@ -1891,7 +1843,8 @@ fn generate_fixed_page(
             generate_fixed_element(out, elem, size.height, ctx)?;
         }
         Ok(())
-    })?;
+    };
+    with_powerpoint_advance_grid(true, || text::with_powerpoint_capitals(write_elements))?;
     write_link_areas(out, &page.links);
     Ok(())
 }
@@ -3387,7 +3340,6 @@ fn flow_footer_value(
 ) -> FlowFooterValue {
     let mut value = String::new();
     let text_width: f64 = page.size.width - page.margins.left - page.margins.right;
-    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
     // `w:sectPr/w:pgMar/@w:footer` is the distance from the bottom page
     // edge to the *bottom* of the footer, which then grows upward.
     // `footer-descent: 0pt` puts Typst's footer origin on the bottom margin
@@ -3459,20 +3411,13 @@ fn flow_footer_value(
         // probes stack a footer's boxes, gaps and empty lines up from its
         // anchor exactly as a header's go down (issue #2062).
         if hf_story_draws_line_boxes(footer, HfStoryEdge::Bottom) {
-            generate_line_boxed_hf_paragraphs(
-                &mut value,
-                footer,
-                HfStoryEdge::Bottom,
-                line_grid_pitch,
-                ctx,
-            );
+            generate_line_boxed_hf_paragraphs(&mut value, footer, HfStoryEdge::Bottom, ctx);
         } else {
             generate_flow_hf_content(
                 &mut value,
                 footer,
                 descent_em.unwrap_or(0.0),
                 text_width,
-                line_grid_pitch,
                 ctx,
             );
         }
@@ -3511,14 +3456,14 @@ fn flow_footer_value(
     }
     if hf_needs_stack_offset(footer) {
         value.push_str("context { let footer_content = block(width: 100%)[");
-        generate_flow_hf_content(&mut value, footer, 0.0, text_width, line_grid_pitch, ctx);
+        generate_flow_hf_content(&mut value, footer, 0.0, text_width, ctx);
         value.push_str("]; move(dy: -measure(footer_content).height / 2)[#footer_content] }");
     } else {
         if hf_needs_context(footer) {
             value.push_str("context ");
         }
         value.push('[');
-        generate_flow_hf_content(&mut value, footer, 0.0, text_width, line_grid_pitch, ctx);
+        generate_flow_hf_content(&mut value, footer, 0.0, text_width, ctx);
         value.push(']');
     }
     FlowFooterValue {
@@ -3686,12 +3631,11 @@ fn flow_header_value(
     // The margin has no room for the shift that a clamped band would need where a header,
     // this one or another of the section's, made it larger than `w:top`, nor below a story
     // that holds a table and is as tall as Word's.
-    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
     let is_unclamped: bool = header.body_keeps_margin
         || hf_story_holds_a_table(header)
         || top_margin_pt > page.margins.top;
     if let Some(room) = header_room.filter(|_| is_unclamped) {
-        write_unclamped_header(&mut out, header, room, text_width, line_grid_pitch, ctx);
+        write_unclamped_header(&mut out, header, room, text_width, ctx);
         return FlowHeaderValue {
             markup: out,
             wants_zero_ascent: true,
@@ -3711,7 +3655,7 @@ fn flow_header_value(
                     "block(width: 100%, height: {}pt)[#place(top, block(width: 100%)[",
                     format_f64(band)
                 );
-                generate_flow_header_content(&mut out, header, text_width, line_grid_pitch, ctx);
+                generate_flow_header_content(&mut out, header, text_width, ctx);
                 out.push_str("])]");
             }
         }
@@ -3725,7 +3669,7 @@ fn flow_header_value(
     } else {
         out.push('[');
     }
-    generate_flow_header_content(&mut out, header, text_width, line_grid_pitch, ctx);
+    generate_flow_header_content(&mut out, header, text_width, ctx);
     out.push(']');
     FlowHeaderValue {
         markup: out,
@@ -3758,11 +3702,6 @@ fn first_page_header_value(
         );
     }
     value
-}
-
-/// The pitch of the grid a flow page's lines snap to, if they do.
-fn flow_page_line_grid_pitch(page: &FlowPage) -> Option<f64> {
-    page.line_grid_pitch.filter(|_| page.line_grid_snaps_lines)
 }
 
 /// The top margin a section's pages need, and by how much the first page's
@@ -3834,7 +3773,7 @@ fn header_reach_pt(
     let overlay_bottom: Option<f64> = continuation_page
         .then(|| page_anchored_header_shape_bottom_pt(header, size, page.margins.top))
         .flatten();
-    let story_tables_pt: f64 = hf_story_tables_height_pt(header, flow_page_line_grid_pitch(page));
+    let story_tables_pt: f64 = hf_story_tables_height_pt(header);
     // A story of nothing but empty paragraphs still has their lines
     // (issue #2056), and one of nothing but a table its rows.
     if !hf_has_flow_content(header)
@@ -3975,7 +3914,7 @@ fn hf_story_reach_pt(
         text_width_pt,
         HfLineHeights::Declared,
     )?;
-    let tables_pt: f64 = hf_story_tables_height_pt(story, flow_page_line_grid_pitch(page));
+    let tables_pt: f64 = hf_story_tables_height_pt(story);
     let height_pt: f64 = lines_pt + tables_pt;
     (height_pt > 0.0).then(|| story.distance_from_edge.unwrap_or(0.0) + height_pt)
 }
@@ -4267,6 +4206,8 @@ fn page_anchored_header_shape_bottom_pt(
         .shapes
         .iter()
         .filter(|shape| shape.story_position.is_none())
+        // A text box that paints anything is among the shapes itself.
+        .filter(|shape| !matches!(shape.content, HeaderFooterShapeContent::TextBox(_)))
         .filter(|shape| shape.frame.vertical_anchor == crate::ir::FrameAnchor::Page)
         .filter_map(|shape| {
             if shape.height <= 0.0 {
@@ -4291,7 +4232,9 @@ fn hf_story_tables(story: &HeaderFooter) -> impl Iterator<Item = (usize, &Table)
         .iter()
         .filter_map(|shape| match &shape.content {
             HeaderFooterShapeContent::Table(table) => Some((shape.story_position?, table)),
-            HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => None,
+            HeaderFooterShapeContent::Shape(_)
+            | HeaderFooterShapeContent::Picture(_)
+            | HeaderFooterShapeContent::TextBox(_) => None,
         })
 }
 
@@ -4301,9 +4244,9 @@ fn hf_story_holds_a_table(story: &HeaderFooter) -> bool {
 
 /// The height of the tables in a header or footer story's flow, in points, which Word
 /// stacks with the story's paragraphs (issue #2250).
-fn hf_story_tables_height_pt(story: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
+fn hf_story_tables_height_pt(story: &HeaderFooter) -> f64 {
     hf_story_tables(story)
-        .map(|(_, table)| tables::word_story_table_height_pt(table, line_grid_pitch))
+        .map(|(_, table)| tables::word_story_table_height_pt(table))
         .sum()
 }
 
@@ -4354,12 +4297,11 @@ fn hf_story_table_distance_pt(
         HfStoryEdge::Top
     };
     let text_width_pt: f64 = page_size.width - page.margins.left - page.margins.right;
-    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
     let segments: Vec<HfStorySegment<'_>> = hf_story_segments(story);
     let table_pt = |segment: &HfStorySegment<'_>| {
-        segment.table.map_or(0.0, |table| {
-            tables::word_story_table_height_pt(table, line_grid_pitch)
-        })
+        segment
+            .table
+            .map_or(0.0, tables::word_story_table_height_pt)
     };
     let paragraph_heights_pt: Vec<f64> = if hf_story_draws_line_boxes(story, edge) {
         hf_boxed_segments(story, edge)
@@ -4408,14 +4350,8 @@ fn hf_story_table_distance_pt(
 
 /// Leave the room of a table in the story's flow, which is drawn in the page
 /// background ([`generate_page_anchored_hf_elements`]).
-fn write_hf_story_table_space(
-    out: &mut String,
-    table: Option<&Table>,
-    line_grid_pitch: Option<f64>,
-) {
-    let height_pt: f64 = table.map_or(0.0, |table| {
-        tables::word_story_table_height_pt(table, line_grid_pitch)
-    });
+fn write_hf_story_table_space(out: &mut String, table: Option<&Table>) {
+    let height_pt: f64 = table.map_or(0.0, tables::word_story_table_height_pt);
     if height_pt > 0.0 {
         let _ = writeln!(out, "\n#v({}pt)", format_f64(height_pt));
     }
@@ -4604,6 +4540,24 @@ impl BodyTop {
 }
 
 fn write_flow_page_setup(
+    out: &mut String,
+    page: &FlowPage,
+    size: &PageSize,
+    continuation_page: bool,
+    ctx: &mut GenCtx,
+) -> Result<FirstPageBody, ConvertError> {
+    // The lines of headers and footers follow no document grid, nor do those in their
+    // tables and text boxes.
+    let line_grid_pitch: Option<f64> = ctx.line_grid_pitch.take();
+    let body_line_grid_pitch: Option<f64> = ctx.body_line_grid_pitch.take();
+    let result: Result<FirstPageBody, ConvertError> =
+        write_flow_page_setup_off_grid(out, page, size, continuation_page, ctx);
+    ctx.line_grid_pitch = line_grid_pitch;
+    ctx.body_line_grid_pitch = body_line_grid_pitch;
+    result
+}
+
+fn write_flow_page_setup_off_grid(
     out: &mut String,
     page: &FlowPage,
     size: &PageSize,
@@ -5061,6 +5015,46 @@ fn generate_page_anchored_hf_elements(
                 // including artwork that hangs past the page edge.
                 generate_page_anchored_hf_shape(out, element, shape, x, y, ctx);
             }
+            HeaderFooterShapeContent::TextBox(text_box) => {
+                if element.behind_text != behind_text {
+                    continue;
+                }
+                let Some(HfFramePlacement { x, y, .. }) = hf_frame_placement(
+                    hf,
+                    &element.frame,
+                    (element.width, element.height),
+                    page,
+                    page_size,
+                    is_footer,
+                ) else {
+                    continue;
+                };
+                let _ = write!(
+                    out,
+                    "#place(top + left, dx: {}pt, dy: {}pt)[",
+                    format_f64(x),
+                    format_f64(y)
+                );
+                let padding: Insets = text_box.padding;
+                let _ = writeln!(
+                    out,
+                    "#box(width: {}pt, height: {}pt, inset: {})[",
+                    format_f64(element.width),
+                    format_f64(element.height),
+                    format_insets(&padding)
+                );
+                write_text_box_text(
+                    out,
+                    &text_box.content,
+                    (
+                        (element.width - padding.left - padding.right).max(0.0),
+                        (element.height - padding.top - padding.bottom).max(0.0),
+                    ),
+                    text_box.vertical_align,
+                    ctx,
+                )?;
+                out.push_str("]\n]\n");
+            }
             HeaderFooterShapeContent::Table(table) => {
                 if element.behind_text != behind_text {
                     continue;
@@ -5175,7 +5169,6 @@ fn generate_flow_hf_content(
     hf: &HeaderFooter,
     bottom_edge_em: f64,
     text_width_pt: f64,
-    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     // `par(leading:)` is what separates a paragraph's lines. Typst advances a
@@ -5208,14 +5201,7 @@ fn generate_flow_hf_content(
     // laid out as the stack of blocks it already is, each as tall as Word's
     // lines, so the flow advances by them and needs no shift to seat it.
     if hf_story_rules_a_paragraph(hf) {
-        generate_stacked_hf_paragraphs(
-            out,
-            hf,
-            bottom_edge_em,
-            text_width_pt,
-            line_grid_pitch,
-            ctx,
-        );
+        generate_stacked_hf_paragraphs(out, hf, bottom_edge_em, text_width_pt, ctx);
         return;
     }
     let mut emitted = hf
@@ -5247,7 +5233,7 @@ fn generate_flow_hf_content(
     for segment in hf_story_segments(hf) {
         // The spacings of the paragraphs around it still collapse into one, so
         // this moves the lines below it by exactly its height.
-        write_hf_story_table_space(out, segment.table, line_grid_pitch);
+        write_hf_story_table_space(out, segment.table);
         for paragraph in segment.paragraphs {
             if !hf_paragraph_is_emitted(paragraph) {
                 continue;
@@ -5316,7 +5302,6 @@ fn hf_frame_placement(
                 frame.anchor_paragraph_index?,
                 page_size,
                 text_width_pt,
-                flow_page_line_grid_pitch(page),
                 is_footer,
             )?
         }
@@ -5343,13 +5328,12 @@ fn hf_story_paragraph_span_pt(
     paragraph_index: usize,
     page_size: &PageSize,
     text_width_pt: f64,
-    line_grid_pitch: Option<f64>,
     is_footer: bool,
 ) -> Option<(f64, f64)> {
     let mut story_height: f64 = 0.0;
     let mut preceding_height: f64 = 0.0;
     for (position, table) in hf_story_tables(hf) {
-        let table_height: f64 = tables::word_story_table_height_pt(table, line_grid_pitch);
+        let table_height: f64 = tables::word_story_table_height_pt(table);
         story_height += table_height;
         if position <= paragraph_index {
             preceding_height += table_height;
@@ -5433,11 +5417,10 @@ fn generate_stacked_hf_paragraphs(
     hf: &HeaderFooter,
     bottom_edge_em: f64,
     text_width_pt: f64,
-    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     for segment in hf_story_segments(hf) {
-        write_hf_story_table_space(out, segment.table, line_grid_pitch);
+        write_hf_story_table_space(out, segment.table);
         for paragraph in segment.paragraphs {
             if !hf_paragraph_is_emitted(paragraph) {
                 continue;
@@ -5475,13 +5458,12 @@ fn generate_flow_header_content(
     out: &mut String,
     header: &HeaderFooter,
     text_width_pt: f64,
-    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     if hf_story_draws_line_boxes(header, HfStoryEdge::Top) {
-        generate_line_boxed_hf_paragraphs(out, header, HfStoryEdge::Top, line_grid_pitch, ctx);
+        generate_line_boxed_hf_paragraphs(out, header, HfStoryEdge::Top, ctx);
     } else {
-        generate_flow_hf_content(out, header, 0.0, text_width_pt, line_grid_pitch, ctx);
+        generate_flow_hf_content(out, header, 0.0, text_width_pt, ctx);
     }
 }
 
@@ -5783,7 +5765,6 @@ fn generate_line_boxed_hf_paragraphs(
     out: &mut String,
     hf: &HeaderFooter,
     edge: HfStoryEdge,
-    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     // A story taller than its band overflows it, as Word lets it, where a
@@ -5796,7 +5777,7 @@ fn generate_line_boxed_hf_paragraphs(
         if space_above_table_pt > 0.0 {
             let _ = writeln!(out, "#v({}pt)", format_f64(space_above_table_pt));
         }
-        write_hf_story_table_space(out, segment.table, line_grid_pitch);
+        write_hf_story_table_space(out, segment.table);
         for (gap_pt, paragraph) in segment.paragraphs {
             if gap_pt > 0.0 {
                 let _ = writeln!(out, "#v({}pt)", format_f64(gap_pt));
@@ -5918,7 +5899,6 @@ fn write_unclamped_header(
     header: &HeaderFooter,
     room: f64,
     text_width: f64,
-    line_grid_pitch: Option<f64>,
     ctx: &mut GenCtx,
 ) {
     if hf_needs_context(header) {
@@ -5931,7 +5911,7 @@ fn write_unclamped_header(
         format_f64(room.max(0.0)),
         format_f64(shift)
     );
-    generate_flow_header_content(out, header, text_width, line_grid_pitch, ctx);
+    generate_flow_header_content(out, header, text_width, ctx);
     out.push_str("])]");
 }
 
@@ -5957,8 +5937,7 @@ fn write_shifted_header_band(
     // Keep float noise (595.28 - 70.85 - 70.85) out of the emitted source.
     let text_width: f64 = (text_width * 100.0).round() / 100.0;
     out.push_str("context { let header_content = block(width: 100%)[");
-    let line_grid_pitch: Option<f64> = flow_page_line_grid_pitch(page);
-    generate_flow_header_content(out, header, text_width, line_grid_pitch, ctx);
+    generate_flow_header_content(out, header, text_width, ctx);
     let _ = write!(
         out,
         "]; block(width: 100%, height: {band}pt)[#place(top, dy: calc.min({shift}pt, calc.max(0pt, {band}pt - measure(header_content, width: {text_width}pt).height)), header_content)] }}",
@@ -7389,8 +7368,10 @@ fn generate_blocks_with_layout_space_before(
         if !matches!(blocks[index], Block::TextFrame(_)) {
             ctx.frame_box_carry_text_bottom_pt = None;
         }
-        let follows_column_break: bool =
-            index > 0 && matches!(blocks[index - 1], Block::ColumnBreak);
+        // The function that fills columns of several widths leaves the gap itself.
+        let follows_column_break: bool = index > 0
+            && matches!(blocks[index - 1], Block::ColumnBreak)
+            && ctx.unequal_columns.is_none();
         let follows_source_paragraph_page_break: bool = index > 0
             && matches!(blocks[index - 1], Block::PageBreak)
             && block_starts_after_layout_break(&blocks[index]);
@@ -7695,20 +7676,6 @@ fn take_block_space_before(
 
 fn write_explicit_vertical_space(out: &mut String, space_before: f64) {
     let _ = writeln!(out, "#v({}pt, weak: false)", format_f64(space_before));
-}
-
-fn column_segment_location(content: &[Block], block_index: usize) -> (usize, usize) {
-    let mut segment_index: usize = 0;
-    let mut block_in_segment_index: usize = 0;
-    for block in &content[..block_index] {
-        if matches!(block, Block::ColumnBreak) {
-            segment_index += 1;
-            block_in_segment_index = 0;
-        } else {
-            block_in_segment_index += 1;
-        }
-    }
-    (segment_index, block_in_segment_index)
 }
 
 fn suppress_block_space_before(block: &mut Block) {
@@ -8047,7 +8014,10 @@ fn generate_block_inner(
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     match block {
-        Block::Paragraph(para) => generate_paragraph(out, para, ctx),
+        Block::Paragraph(para) => {
+            unequal_columns::write_paragraph_continuation(out, para, ctx)?;
+            generate_paragraph(out, para, ctx)
+        }
         Block::TableOfContents(contents) => {
             generate_table_of_contents(out, contents, ctx);
             Ok(())
@@ -8217,32 +8187,8 @@ fn generate_block_inner(
             Ok(())
         }
         Block::DrawingGroup(group) => generate_drawing_group(out, group, ctx),
-        Block::List(list) => {
-            // Grid-snapped line height applies to list items too (Word's
-            // document grid covers all body text).
-            let first_paragraph = list.items.first().and_then(|item| item.content.first());
-            let settings: Option<String> = first_paragraph.and_then(|paragraph| {
-                word_line_height_settings(&paragraph.runs, &paragraph.style, ctx.line_grid_pitch)
-            });
-            // `generate_list` emits the wrapper itself, so the line box and
-            // the list's own `w:spacing` gaps share one block (issue #463).
-            let line_box_em: Option<(f64, f64)> = first_paragraph.and_then(|paragraph| {
-                word_line_box_em(&paragraph.runs, &paragraph.style, ctx.line_grid_pitch)
-            });
-            generate_list(
-                out,
-                list,
-                settings.as_deref(),
-                ListEojeolWrap {
-                    breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
-                    line_box_em,
-                    available_measure_pt: ctx.available_measure_pt,
-                    // A Word list hangs into the margin like its paragraphs.
-                    hangs_into_margin: ctx.breaks_hangul_at_eojeol,
-                },
-                ctx,
-            )
-        }
+        // A Word list hangs into the margin like its paragraphs.
+        Block::List(list) => generate_word_list(out, list, ctx.breaks_hangul_at_eojeol, ctx),
         Block::MathEquation(math) => {
             generate_math_equation(out, math);
             ctx.sets_equations = true;
@@ -8252,11 +8198,44 @@ fn generate_block_inner(
             generate_chart(out, chart);
             Ok(())
         }
-        Block::ColumnBreak => {
-            out.push_str("#colbreak()\n");
-            Ok(())
-        }
+        Block::ColumnBreak => unequal_columns::write_column_break(out, ctx),
     }
+}
+
+/// A list of the text or of a cell that follows the line grid. Word's document grid
+/// covers the items of a list too.
+fn generate_word_list(
+    out: &mut String,
+    list: &List,
+    hangs_into_margin: bool,
+    ctx: &mut GenCtx,
+) -> Result<(), ConvertError> {
+    let on_grid: Option<(List, (f64, f64))> = list_on_word_grid_lines(list, ctx.line_grid_pitch);
+    let list: &List = on_grid.as_ref().map_or(list, |(list, _)| list);
+    let first_paragraph = list.items.first().and_then(|item| item.content.first());
+    let settings: Option<String> = match &on_grid {
+        Some((_, line_box_pt)) => Some(fixed_line_settings(*line_box_pt)),
+        None => first_paragraph.and_then(|paragraph| {
+            word_line_height_settings(&paragraph.runs, &paragraph.style, ctx.line_grid_pitch)
+        }),
+    };
+    // `generate_list` emits the wrapper itself, so the line box and
+    // the list's own `w:spacing` gaps share one block (issue #463).
+    let line_box_em: Option<(f64, f64)> = first_paragraph.and_then(|paragraph| {
+        word_line_box_em(&paragraph.runs, &paragraph.style, ctx.line_grid_pitch)
+    });
+    generate_list(
+        out,
+        list,
+        settings.as_deref(),
+        ListEojeolWrap {
+            breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
+            line_box_em,
+            available_measure_pt: ctx.available_measure_pt,
+            hangs_into_margin,
+        },
+        ctx,
+    )
 }
 
 /// Generate Typst markup for a math equation.
@@ -9155,6 +9134,11 @@ fn generate_floating_text_box_overlay(
     let _ = write!(out, "#place(top + left, dx: {dx}, dy: {dy}");
     if should_float {
         out.push_str(", float: true");
+        // The text of a cell follows the box at once, so that the row is as high as the
+        // two. Typst would keep 1.5em between them.
+        if ctx.table_depth > 0 {
+            out.push_str(", clearance: 0pt");
+        }
     }
     out.push_str(")[\n");
     generate_floating_text_box_content(out, ftb, ctx)?;
@@ -9304,6 +9288,10 @@ fn write_text_box_text(
     }
 
     let previous_measure_pt: Option<f64> = ctx.available_measure_pt.replace(width);
+    // The text of a box in a table cell follows the document grid even where the cell
+    // does not.
+    let previous_line_grid_pitch: Option<f64> =
+        std::mem::replace(&mut ctx.line_grid_pitch, ctx.body_line_grid_pitch);
     // The text is not at the root of the flow, so it wraps around no float of the page.
     ctx.block_depth += 1;
     let result: Result<(), ConvertError> = generate_blocks_with_layout_space_before(
@@ -9316,6 +9304,7 @@ fn write_text_box_text(
         false,
     );
     ctx.block_depth -= 1;
+    ctx.line_grid_pitch = previous_line_grid_pitch;
     ctx.available_measure_pt = previous_measure_pt;
     result?;
 
@@ -9848,3 +9837,7 @@ mod section_alignment;
 
 #[path = "typst_gen_float_wrap.rs"]
 mod float_wrap;
+
+#[path = "typst_gen_unequal_columns.rs"]
+mod unequal_columns;
+use unequal_columns::{ColumnPlacement, UnequalColumns};

@@ -5,6 +5,7 @@ use std::io::{Read, Seek};
 
 use super::super::media::inline_picture_box;
 use super::super::sections::build_part_image_map;
+use super::super::shading::shading_color;
 #[cfg(test)]
 use super::super::text::parse_theme_fonts;
 use super::super::text::{
@@ -14,6 +15,7 @@ use super::super::{ImageMap, extract_run_text};
 use super::picture::source_rectangle;
 use crate::error::ConvertWarning;
 use crate::ir::{ImageCrop, ImageData, InlineTextBox, TextStyle};
+use crate::parser::docx_small_capitals;
 use crate::parser::units::{emu_to_pt, half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util::{event_text, parse_hex_color};
 
@@ -66,6 +68,8 @@ pub(in super::super) struct NoteRun {
     pub(in super::super) character_style_id: Option<String>,
     /// `w:vertAlign w:val="baseline"`, against a style that raises or lowers the text.
     pub(in super::super) is_set_on_baseline: bool,
+    /// `w:color w:val="auto"`, against a style that colors the text.
+    pub(in super::super) states_automatic_color: bool,
     /// The picture that stands in the line in place of any text.
     pub(in super::super) inline_box: Option<Box<InlineTextBox>>,
 }
@@ -223,8 +227,9 @@ pub(in super::super) fn read_zip_text(
 /// against the 8pt Calibri the document asks for (issue #580).
 ///
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
-/// properties the cascade needs — weight, slant, lines, highlight, capitals, spacing, size,
+/// properties the cascade needs — weight, slant, lines, highlight, shading, capitals, spacing, size,
 /// colour, family, and script — and leaves the rest to the styles the note and the run name.
+/// Small capitals come from the marks of [`docx_small_capitals`], which knows the styles.
 /// It also reads each `wp:inline` picture.
 fn parse_notes_xml(
     xml: &str,
@@ -320,11 +325,16 @@ fn parse_notes_xml(
                             .as_deref()
                             .and_then(resolve_highlight_color);
                     }
+                    b"shd" if in_run_property => {
+                        let attribute = |name: &[u8]| attribute_value(element, name);
+                        run.explicit.shading = shading_color(
+                            attribute(b"val").as_deref(),
+                            attribute(b"color").as_deref(),
+                            attribute(b"fill").as_deref(),
+                        );
+                    }
                     b"caps" if in_run_property => {
                         run.explicit.all_caps = Some(toggle_on(element));
-                    }
-                    b"smallCaps" if in_run_property => {
-                        run.explicit.small_caps = Some(toggle_on(element));
                     }
                     b"spacing" if in_run_property => {
                         run.explicit.letter_spacing = attribute_value(element, b"val")
@@ -337,15 +347,20 @@ fn parse_notes_xml(
                             value.as_deref().and_then(parse_vertical_align);
                         run.is_set_on_baseline = value.as_deref() == Some("baseline");
                     }
+                    b"ptab" if in_run_property => {
+                        run.explicit.small_caps = attribute_value(element, b"alignment")
+                            .as_deref()
+                            .map(docx_small_capitals::of_mark);
+                    }
                     b"sz" if in_run_property => {
                         run.explicit.font_size = attribute_value(element, b"val")
                             .and_then(|value| value.parse::<f64>().ok())
                             .map(half_points_to_pt);
                     }
                     b"color" if in_run_property => {
-                        run.explicit.color = attribute_value(element, b"val")
-                            .as_deref()
-                            .and_then(parse_hex_color);
+                        let value: Option<String> = attribute_value(element, b"val");
+                        run.explicit.color = value.as_deref().and_then(parse_hex_color);
+                        run.states_automatic_color = value.as_deref() == Some("auto");
                     }
                     b"rFonts" if in_run_property => {
                         let fonts: serde_json::Map<String, serde_json::Value> = [

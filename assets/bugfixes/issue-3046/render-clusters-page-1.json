@@ -1,0 +1,1383 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 403.2,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 420.48,
+        "x": 72.0,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Rules of the tables and outlines of the boxes at the same offset of less than half a point."
+      },
+      "id": "p1-2b04ef40fe98",
+      "region": "top"
+    },
+    {
+      "area_pt2": 306.8928,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 420.48,
+        "x": 72.0,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-453cf22f40ef",
+      "region": "top"
+    },
+    {
+      "area_pt2": 205.9776,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 286.56,
+        "x": 72.48,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1710b4731c67",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 137.7792,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 286.56,
+        "x": 72.48,
+        "y": 769.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Rules of the tables and outlines of the boxes at the same offset of less than half a point."
+      },
+      "id": "p1-543929b195ac",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 137.088,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 285.6,
+        "x": 72.96,
+        "y": 83.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Rules of the tables and outlines of the boxes at the same offset of less than half a point."
+      },
+      "id": "p1-f52804ea284b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 137.088,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 285.6,
+        "x": 72.96,
+        "y": 789.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Rules of the tables and outlines of the boxes at the same offset of less than half a point."
+      },
+      "id": "p1-7ced64d86d8f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 96.768,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 200.64,
+        "x": 72.48,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Rules of the tables and outlines of the boxes at the same offset of less than half a point."
+      },
+      "id": "p1-5b4f8f2b3061",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 70.0416,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 16.32,
+        "x": 133.44,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-773e618bbfde",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.9184,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.96,
+        "x": 421.92,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-9c4302b4d997",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 240.48,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-cbfbcd26a562",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.96,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c6e4f4f67fc5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 384.96,
+        "y": 773.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1d327668f91f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 116.64,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-670a7c8e50ba",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 12.48,
+        "x": 161.76,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b0deb4e5054c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 316.32,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-ea2f56d309e0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 179.52,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-118035fd5fb3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 265.92,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-96fe0ecc8bd4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 344.16,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1b49eab59f84",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 305.28,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-181675c67aaf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 80.16,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-223e02d9fb38",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 390.72,
+        "y": 63.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-8ec967113317",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 380.16,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-03fac429c7bd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 201.12,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-d68155eba5f9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-f60a9b62bea2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 173.76,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-a15355128ba2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 324.96,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-10803d914f58",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 219.36,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-506964dadf3b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 142.56,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-735ced497a21",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 293.76,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-f4b7b2722872",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 388.32,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-02537130e7af",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 384.96,
+        "y": 63.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4cacb7eedad2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 125.28,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-93b75f047179",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 253.92,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c041943a9e39",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 179.04,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-8a1d550ecc2a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 267.84,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b682a91bfc85",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 254.88,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-139187e5b301",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 285.12,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-0cc07640c989",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 113.76,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6a5d29c9c4d3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 271.68,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-d4166a634a2c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 134.4,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-8141b623ee1f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 166.56,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-87587571d382",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 264.96,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-1f2f749402d1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 187.68,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6403ab15e721",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 121.44,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-de2dd9eecf2a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 96.96,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-17097eea0ff2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 162.24,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-08ffe3904180",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 352.32,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b7bc9906abd3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 192.96,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-2fb62d353feb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 163.2,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5732959e6f2c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 416.16,
+        "y": 51.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-9f5f88678837",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 404.64,
+        "y": 771.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-e63fb31301a5",
+      "region": "bottom-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 215.52,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-d6b8a79daf81",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 88.8,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5a12bfb3fbd5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 360.96,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-fdbb2847bfd8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 285.6,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-feebc09808eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 79.68,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-072859002039",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 103.2,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-e154aba8c07b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 296.64,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5c68cb1d5b87",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-7ff4f21dd16a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 135.84,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c9a59ec089cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 236.16,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-e71d43f38e98",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 219.84,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-31bdd01adecc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-3de46cb4bdbb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 179.52,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-6aef8e03a0b5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 333.6,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b21cde5ea15c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 291.36,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-167187e9b703",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-02dbdb8f2897",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 244.8,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-53b432dc9341",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 184.8,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-845782dc14fa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 373.44,
+        "y": 61.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-05ebe43805f4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 197.76,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-a1f270e1f3fb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 154.56,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-c2816ffd420d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 140.16,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-74a200ce10de",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 94.56,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-5440581798c1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-8a6cf023b739",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 410.88,
+        "y": 49.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-bb84ec6f8de6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 186.72,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b107182379b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 148.8,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-f8d1ba19563f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 162.72,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-99d8993060f2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 192.0,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-7ee0a492ceac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 156.48,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-b2068982c5ce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 235.2,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-a417763c9b9d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 116.16,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-be13616126cf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 72.48,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-4ab553473c55",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 84.48,
+        "y": 195.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The boxes have their size, fill, outline and insets, their text stands on one line and the body starts below the row that the second box makes higher. All 13 lines of the page match Word's; they are 0.28pt off on average and 0.47pt at most, and 0.1pt at most sideways. What is left is that offset and the antialiasing of the same Arial glyphs and hairlines."
+      },
+      "id": "p1-3aab57134129",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 85,
+    "duplicate": 0,
+    "total": 85,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -29,6 +29,7 @@ fn make_flow_page(content: Vec<Block>) -> Page {
         columns: None,
         line_grid_pitch: None,
         line_grid_snaps_lines: false,
+        line_grid_snaps_cell_lines: false,
         page_numbering: None,
         page_borders: None,
         line_numbering: None,
@@ -120,6 +121,27 @@ fn assert_line_advance(
     assert!(
         (top - expected_top).abs() < 0.001,
         "baseline should sit {expected_top}em below the box top, not {top}em: {source}"
+    );
+}
+
+/// How far below the top of a line `height_pt` high Word seats the baseline of text in
+/// `family` on a line grid: the natural line stands in the middle (issue #2972).
+fn ascent_on_a_grid_pt(family: &str, font_size: f64, is_east_asian: bool, height_pt: f64) -> f64 {
+    let (ascender, _descender, pitch) =
+        crate::render::pdf::font_line_metrics_em(family).expect("font metrics should resolve");
+    let (excess, factor): (f64, f64) = if is_east_asian {
+        (0.15, 1.3)
+    } else {
+        (0.0, 1.0)
+    };
+    (ascender + excess * pitch) * font_size + (height_pt - factor * pitch * font_size) / 2.0
+}
+
+fn assert_line_box(line_box: Option<(f64, f64)>, expected: (f64, f64), source: &str) {
+    let (top, bottom) = line_box.unwrap_or_else(|| panic!("no line box emitted in: {source}"));
+    assert!(
+        (top - expected.0).abs() < 0.001 && (bottom - expected.1).abs() < 0.001,
+        "the line box is {top}/{bottom}, not {expected:?}: {source}"
     );
 }
 
@@ -362,6 +384,10 @@ mod word_justify_tests;
 #[path = "typst_gen_word_script_tests.rs"]
 mod word_script_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_small_capitals_tests.rs"]
+mod small_capitals_tests;
+
 #[path = "typst_gen_visual_tests.rs"]
 mod visual_tests;
 
@@ -529,6 +555,7 @@ fn continuous_section_columns_do_not_add_typst_block_spacing() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -805,6 +832,7 @@ fn continuous_section_columns_start_without_typst_block_spacing() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -880,6 +908,7 @@ fn continuous_section_balancing_keeps_paragraphs_in_one_column() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -967,6 +996,7 @@ fn continuous_section_uses_its_horizontal_margins_on_the_current_page() {
         num_columns: 2,
         spacing: 20.0,
         column_widths: None,
+        column_gaps: None,
         has_separator: false,
     });
 
@@ -1084,8 +1114,8 @@ fn test_generate_run_small_caps() {
     })])]);
     let result = generate_typst(&doc).unwrap().source;
     assert!(
-        result.contains("#smallcaps[Hello]"),
-        "Small caps should use #smallcaps[...]. Got: {result}"
+        result.contains("#[H]#text(size: 0.8181818181818182em)[#upper[ello]]"),
+        "Small caps should be capitals in two sizes. Got: {result}"
     );
 }
 
