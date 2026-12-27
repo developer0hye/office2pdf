@@ -80,7 +80,7 @@ pub(crate) use self::text::{
     EAST_ASIAN_JUSTIFIED_GAP_RATIO_TERM_PERCENT,
 };
 pub(crate) use self::text::{
-    check_box_side_pt, drawn_font_size_pt, ends_with_tab, is_check_box, is_cjk_like,
+    check_box_side_pt, drawn_font_size_pt, ends_with_tab, is_check_box, is_cjk_like, runs_as_drawn,
 };
 
 /// A virtual file of the Typst compilation: an embedded image, or the data file
@@ -1831,7 +1831,7 @@ fn generate_fixed_page(
         .filter(|(_, element)| is_full_page_opaque_image(element, size))
         .collect();
 
-    with_powerpoint_advance_grid(true, || -> Result<(), ConvertError> {
+    let write_elements = || -> Result<(), ConvertError> {
         for (index, elem) in page.elements.iter().enumerate() {
             if is_frame_bounded_text_box(elem)
                 && occluding_images.iter().any(|(cover_index, cover)| {
@@ -1843,7 +1843,8 @@ fn generate_fixed_page(
             generate_fixed_element(out, elem, size.height, ctx)?;
         }
         Ok(())
-    })?;
+    };
+    with_powerpoint_advance_grid(true, || text::with_powerpoint_capitals(write_elements))?;
     write_link_areas(out, &page.links);
     Ok(())
 }

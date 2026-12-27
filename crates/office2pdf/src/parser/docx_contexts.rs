@@ -32,8 +32,6 @@ mod paragraph_shading;
 mod picture;
 #[path = "docx_context_run_scan.rs"]
 mod run_scan;
-#[path = "docx_context_small_caps.rs"]
-mod small_caps;
 #[path = "docx_context_table_header.rs"]
 mod table_header;
 #[path = "docx_context_table_style.rs"]
@@ -71,7 +69,6 @@ pub(super) use picture::{
 pub(super) use run_scan::{
     ParagraphRunScan, RunScan, RunScanContext, ScannedNoteReference, content_length,
 };
-pub(super) use small_caps::SmallCapsContext;
 pub(super) use table_header::TableHeaderContext;
 #[cfg(test)]
 pub(super) use table_header::scan_table_headers;
@@ -103,7 +100,6 @@ pub(super) struct DocxConversionContext {
     pub(super) table_styles: TableStyleContext,
     pub(super) vml_text_boxes: VmlTextBoxContext,
     pub(super) bidi: BidiContext,
-    pub(super) small_caps: SmallCapsContext,
     /// Each run's own `w14:ligatures` (issue #2205) and its line breaks'
     /// `w:clear` (issue #2230), which docx-rs drops.
     pub(super) run_scan: RunScanContext,
@@ -163,7 +159,6 @@ impl DocxConversionContext {
             table_styles: TableStyleContext::from_xml(story_xml, styles_xml),
             vml_text_boxes: VmlTextBoxContext::from_xml(story_xml),
             bidi: BidiContext::from_xml(story_xml, styles_xml),
-            small_caps: SmallCapsContext::from_xml(story_xml),
             run_scan: RunScanContext::from_xml(story_xml),
             paragraph_shading: ParagraphShadingContext::from_xml(story_xml),
             word_wraps: WordWrapContext::from_xml(story_xml),

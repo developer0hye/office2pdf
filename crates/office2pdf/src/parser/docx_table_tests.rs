@@ -354,6 +354,40 @@ fn test_auto_layout_floors_a_column_at_its_min_content_width() {
     );
 }
 
+/// Small capitals of 20pt text are capitals of 16pt (issue #3035), so the column of the
+/// test above needs 4 x 0.951em x 16pt + 10.8pt = 71.66pt.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn test_auto_layout_measures_small_capitals_as_they_are_drawn() {
+    let cell = |width: u32, text: &str| {
+        auto_layout_cell_xml(Some(width), None, text).replace(
+            r#"<w:sz w:val="40"/>"#,
+            r#"<w:smallCaps/><w:sz w:val="40"/>"#,
+        )
+    };
+    let document_xml = format!(
+        r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+        <w:body>
+            <w:tbl>
+                <w:tblPr><w:tblW w:type="dxa" w:w="6000"/></w:tblPr>
+                <w:tblGrid><w:gridCol w:w="600"/><w:gridCol w:w="5400"/></w:tblGrid>
+                <w:tr>{narrow}{wide}</w:tr>
+                <w:tr>{narrow}{wider}</w:tr>
+            </w:tbl>
+            <w:sectPr/>
+        </w:body>
+    </w:document>"#,
+        narrow = cell(600, "wwww"),
+        wide = cell(5400, "a"),
+        wider = cell(6000, "a"),
+    );
+    let data = build_docx_with_columns(&document_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let widths = &first_table(&doc).column_widths;
+
+    assert!((widths[0] - 71.66).abs() < 0.05, "{widths:?}");
+}
+
 /// When the cell preferences agree with the fit width (Σpref == W) the grid
 /// is reproduced verbatim — even when a column's min-content exceeds its
 /// preference. No golden mock but the invoice reaches the redistribution

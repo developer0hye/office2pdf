@@ -1693,7 +1693,6 @@ fn convert_hf_paragraph(
                 }
                 let run_style = resolve_run_style(
                     &run.run_property,
-                    false,
                     resolved_style,
                     styles.style_map,
                     styles.theme_fonts,
@@ -1768,7 +1767,6 @@ fn convert_hf_paragraph(
     if elements.is_empty() {
         style.paragraph_mark_text_style = Some(Box::new(resolve_run_style(
             &paragraph.property.run_property,
-            false,
             resolved_style,
             styles.style_map,
             styles.theme_fonts,

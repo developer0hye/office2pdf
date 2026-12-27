@@ -8,6 +8,7 @@ use crate::ir::{
     BorderLineStyle, BorderSide, BreakClear, CellBorder, ClearingBreak, Insets, LineCap, LineJoin,
     Run,
 };
+use crate::parser::docx_small_capitals;
 use crate::parser::units::{half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util;
 use crate::parser::xml_util::OOXML_XML_VERSION;
@@ -439,7 +440,7 @@ pub(super) fn extract_run_style_from_json(
         vertical_align,
         baseline_shift: None,
         all_caps,
-        small_caps: None,
+        small_caps: docx_small_capitals::of_run(rp),
         letter_spacing: rp
             .get("characterSpacing")
             .and_then(serde_json::Value::as_i64)

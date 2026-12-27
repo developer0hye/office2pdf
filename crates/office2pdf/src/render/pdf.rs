@@ -1121,6 +1121,27 @@ pub(crate) fn compiled_glyph_runs(
     Ok(runs)
 }
 
+/// The text of every heading, from which the PDF takes its bookmarks.
+#[cfg(all(test, not(target_arch = "wasm32")))]
+pub(crate) fn compiled_heading_texts(typst_source: &str) -> Result<Vec<String>, ConvertError> {
+    use typst::foundations::NativeElement;
+    use typst::introspection::Introspector;
+    use typst::model::HeadingElem;
+
+    let font_paths: &[PathBuf] = super::font_context::default_font_search_paths();
+    let world = MinimalWorld::new_with_in_memory_fonts(typst_source, &[], font_paths, &[]);
+    let document = typst::compile::<PagedDocument>(&world)
+        .output
+        .map_err(|errors| ConvertError::Render(format!("{errors:?}")))?;
+    Ok(document
+        .introspector()
+        .query(&HeadingElem::ELEM.select())
+        .iter()
+        .filter_map(|element| element.to_packed::<HeadingElem>())
+        .map(|heading| heading.body.plain_text().to_string())
+        .collect())
+}
+
 /// One image box as the layout engine actually placed it.
 #[cfg(all(test, not(target_arch = "wasm32")))]
 #[derive(Debug, Clone, Copy)]
@@ -2391,6 +2412,8 @@ pub(crate) struct FaceScriptMetrics {
     pub(crate) highlight: (f64, f64),
     /// The depth of Typst's underline and its thickness.
     pub(crate) underline: (f64, f64),
+    /// The height of the line with which Typst strikes text through, and its thickness.
+    pub(crate) strikethrough: (f64, f64),
 }
 
 /// The [`FaceScriptMetrics`] of a run's own face; `None` if there is no such face, or
@@ -2418,6 +2441,10 @@ pub(crate) fn face_script_metrics(
         underline: (
             -metrics.underline.position.get(),
             metrics.underline.thickness.get(),
+        ),
+        strikethrough: (
+            metrics.strikethrough.position.get(),
+            metrics.strikethrough.thickness.get(),
         ),
     })
 }

@@ -156,8 +156,6 @@ fn draws_plain_glyphs(run: &Run) -> bool {
     run_text_on_line(run).is_some()
         && is_zero(style.letter_spacing)
         && is_zero(style.baseline_shift.map(|BaselineShiftEm(shift)| shift))
-        && style.all_caps != Some(true)
-        && style.small_caps != Some(true)
         && style.ligatures.is_some_and(|ligatures| {
             !standard_ligatures_apply(ligatures) && !ligatures.historical && !ligatures.discretional
         })

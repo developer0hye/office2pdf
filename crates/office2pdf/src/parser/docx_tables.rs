@@ -1077,7 +1077,7 @@ fn max_unbreakable_token_advance_pt(
             continue;
         };
         let mut current_token_pt: f64 = 0.0;
-        for run in &paragraph.runs {
+        for run in crate::render::typst_gen::runs_as_drawn(&paragraph.runs).iter() {
             if run.text.chars().all(is_token_breaking_whitespace) {
                 if !run.text.is_empty() {
                     widest_token_pt = widest_token_pt.max(current_token_pt);

@@ -1525,19 +1525,27 @@ fn fixed_text_list_marker(
     }
 }
 
+/// The style of a marker before `runs`. Neither PowerPoint nor Word gives it the small
+/// capitals of its text (issue #3035).
+fn marker_run_style(marker_style: Option<TextStyle>, runs: &[Run]) -> TextStyle {
+    let style: TextStyle = marker_style
+        .or_else(|| runs.first().map(|run| run.style.clone()))
+        .unwrap_or_default();
+    TextStyle {
+        small_caps: None,
+        ..style
+    }
+}
+
 fn prepend_marker_run(
     runs: &[Run],
     marker_text: String,
     marker_style: Option<&TextStyle>,
 ) -> Vec<Run> {
-    let marker_style: TextStyle = marker_style
-        .cloned()
-        .or_else(|| runs.first().map(|run| run.style.clone()))
-        .unwrap_or_default();
     let mut combined_runs: Vec<Run> = Vec::with_capacity(runs.len() + 1);
     combined_runs.push(Run {
         text: marker_text,
-        style: marker_style,
+        style: marker_run_style(marker_style.cloned(), runs),
         href: None,
         footnote: None,
         inline_box: None,
@@ -1594,13 +1602,9 @@ fn fixed_text_list_marker_run(
     } else {
         list_style.marker_style.cloned()
     };
-    let marker_style: TextStyle = normalized_marker_style
-        .or_else(|| runs.first().map(|run| run.style.clone()))
-        .unwrap_or_default();
-
     Run {
         text: marker_text,
-        style: marker_style,
+        style: marker_run_style(normalized_marker_style, runs),
         href: None,
         footnote: None,
         inline_box: None,

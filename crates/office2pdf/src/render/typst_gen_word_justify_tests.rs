@@ -303,6 +303,11 @@ fn text_of_unknown_width_keeps_the_optimized_breaker() {
     };
     let text = format!("{HEAD} {LONG_WORD} {TAIL}");
     assert!(is_first_fit(vec![run(&text, style())]));
+    let small_capitals = TextStyle {
+        small_caps: Some(true),
+        ..style()
+    };
+    assert!(is_first_fit(vec![run(&text, small_capitals)]));
     let mut hyphenated = Probe::new(&text, 200.0);
     hyphenated.is_hyphenated = true;
     assert!(!hyphenated.source().contains("linebreaks:"));
@@ -313,10 +318,6 @@ fn text_of_unknown_width_keeps_the_optimized_breaker() {
         },
         TextStyle {
             pair_kerning: Some(PairKerning::AtOrAbovePt(8.0)),
-            ..style()
-        },
-        TextStyle {
-            small_caps: Some(true),
             ..style()
         },
         TextStyle {

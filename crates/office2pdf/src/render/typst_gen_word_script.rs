@@ -103,24 +103,8 @@ impl RunScript {
     /// `None` for a run that stands on the line.
     pub(super) fn of(run: &Run) -> Option<Self> {
         let align: VerticalTextAlign = run.style.vertical_align?;
-        let size_pt: f64 = run
-            .style
-            .font_size
-            .filter(|size_pt| *size_pt > 0.0)
-            .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
-        let family: String = font_subst::painted_family_for_text(
-            run.style
-                .font_family
-                .as_deref()
-                .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_FAMILY),
-            run.style.east_asian_font_family.as_deref(),
-            &run.text,
-        );
-        let face: Option<FaceScriptMetrics> = crate::render::pdf::face_script_metrics(
-            &family,
-            run_font_weight(&run.style),
-            run.style.italic == Some(true),
-        );
+        let size_pt: f64 = run_size_pt(run);
+        let face: Option<FaceScriptMetrics> = run_face_metrics(run);
         let is_east_asian: bool = line_takes_east_asian_metrics(std::slice::from_ref(run));
         Some(Self {
             align,
@@ -141,6 +125,28 @@ impl RunScript {
             },
             format_f64(-self.place.rise_em),
             format_f64(self.place.size_em)
+        )
+    }
+
+    /// The size in which the script is drawn.
+    pub(super) fn size_pt(&self) -> f64 {
+        self.size_pt * self.place.size_em
+    }
+
+    /// As [`Self::opening`], for letters of another size at the same height. The text goes
+    /// into an element of its own, for its letter spacing.
+    pub(super) fn opening_for_size(&self, size_pt: f64, letter_spacing: Option<f64>) -> String {
+        let script = Self {
+            place: ScriptPlace {
+                size_em: size_pt / self.size_pt,
+                ..self.place
+            },
+            ..*self
+        };
+        format!(
+            "{}#text(tracking: {}pt)[",
+            script.opening(),
+            format_f64(letter_spacing.unwrap_or(0.0) / script.place.size_em)
         )
     }
 
@@ -177,6 +183,31 @@ impl RunScript {
             thickness_em * self.size_pt,
         ))
     }
+}
+
+/// The size of `run`, or the one that a run has without any.
+pub(super) fn run_size_pt(run: &Run) -> f64 {
+    run.style
+        .font_size
+        .filter(|size_pt| *size_pt > 0.0)
+        .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT)
+}
+
+/// The metrics of the face that draws `run`, if it is known.
+pub(super) fn run_face_metrics(run: &Run) -> Option<FaceScriptMetrics> {
+    let family: String = font_subst::painted_family_for_text(
+        run.style
+            .font_family
+            .as_deref()
+            .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_FAMILY),
+        run.style.east_asian_font_family.as_deref(),
+        &run.text,
+    );
+    crate::render::pdf::face_script_metrics(
+        &family,
+        run_font_weight(&run.style),
+        run.style.italic == Some(true),
+    )
 }
 
 /// The size in which the glyphs of `run` are drawn, if the run states one.

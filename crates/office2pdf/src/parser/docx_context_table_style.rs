@@ -130,6 +130,7 @@ struct TableRegionStyle {
     /// template puts the uppercasing of its header row; the runs themselves
     /// stay mixed-case (issue #845).
     all_caps: Option<bool>,
+    small_caps: Option<bool>,
     /// `w:jc` from the region's `w:pPr`, i.e. how text sits inside the cell.
     /// `w:tblPr/w:jc` is a different property — it places the table box — and
     /// is deliberately not read here.
@@ -147,6 +148,7 @@ impl TableRegionStyle {
             text_color: other.text_color.or(self.text_color),
             bold: other.bold.or(self.bold),
             all_caps: other.all_caps.or(self.all_caps),
+            small_caps: other.small_caps.or(self.small_caps),
             alignment: other.alignment.or(self.alignment),
             space_after: other.space_after.or(self.space_after),
             cell_margins: self.cell_margins.overlay(other.cell_margins),
@@ -263,6 +265,7 @@ pub(in super::super) struct ResolvedTableCellStyle {
     pub(in super::super) text_color: Option<Color>,
     pub(in super::super) bold: Option<bool>,
     pub(in super::super) all_caps: Option<bool>,
+    pub(in super::super) small_caps: Option<bool>,
     pub(in super::super) alignment: Option<Alignment>,
     pub(in super::super) padding: Option<Insets>,
     pub(in super::super) border: Option<CellBorder>,
@@ -386,6 +389,7 @@ impl ResolvedTableStyle {
             text_color: region.text_color,
             bold: region.bold,
             all_caps: region.all_caps,
+            small_caps: region.small_caps,
             alignment: region.alignment,
             padding: (region.cell_margins != self.definition.base.cell_margins)
                 .then(|| region.cell_margins.complete())
@@ -442,6 +446,9 @@ fn apply_text_style(block: &mut Block, region: &ResolvedTableCellStyle) {
             }
             if style.all_caps.is_none() {
                 style.all_caps = region.all_caps;
+            }
+            if style.small_caps.is_none() {
+                style.small_caps = region.small_caps;
             }
             run.style = style;
         }
@@ -720,6 +727,9 @@ fn apply_style_element(
         }
         b"caps" if in_run_properties => {
             target.all_caps = Some(on_off_element_is_enabled(element));
+        }
+        b"smallCaps" if in_run_properties => {
+            target.small_caps = Some(on_off_element_is_enabled(element));
         }
         b"jc" if in_paragraph_properties => {
             target.alignment = attribute_value(element, b"val")

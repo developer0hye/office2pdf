@@ -29,13 +29,13 @@ use self::contexts::{
     DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
     NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan, ParagraphContextualSpacing,
     ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext, RunScan,
-    RunScanContext, ScannedNoteReference, SmallCapsContext, TableHeaderContext, TableStyleContext,
-    VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext,
-    build_chart_context_from_xml, build_note_context_from_xml, build_wrap_context_from_xml,
-    content_length, extract_column_layout_from_section_property, is_note_reference_run,
-    read_zip_text, scan_column_layouts, scan_line_numbering, scan_page_borders,
-    scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
-    scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
+    RunScanContext, ScannedNoteReference, TableHeaderContext, TableStyleContext, VmlTextBoxContext,
+    VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext, build_chart_context_from_xml,
+    build_note_context_from_xml, build_wrap_context_from_xml, content_length,
+    extract_column_layout_from_section_property, is_note_reference_run, read_zip_text,
+    scan_column_layouts, scan_line_numbering, scan_page_borders, scan_page_numbering,
+    scan_section_alignment, scan_style_paragraph_shading, scan_style_word_wrap, seq_identifier,
+    toc_caption_identifier, toc_heading_depth,
 };
 use self::font_table::{FontTable, parse_font_table};
 use self::lists::{
@@ -355,7 +355,6 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 .map(scan_page_numbering)
                 .unwrap_or_default();
             let bidi = BidiContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref());
-            let small_caps = SmallCapsContext::from_xml(doc_xml.as_deref());
             let metafile_images = build_document_metafile_image_map(&mut archive);
             let ctx = DocxConversionContext {
                 theme_fonts: theme_fonts.clone(),
@@ -375,7 +374,6 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 table_styles,
                 vml_text_boxes,
                 bidi,
-                small_caps,
                 run_scan: RunScanContext::from_xml(doc_xml.as_deref()),
                 paragraph_shading: ParagraphShadingContext::from_xml(doc_xml.as_deref()),
                 word_wraps: WordWrapContext::from_xml(doc_xml.as_deref()),
@@ -440,7 +438,6 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 table_styles: TableStyleContext::from_xml(None, None),
                 vml_text_boxes: VmlTextBoxContext::from_xml(None),
                 bidi: BidiContext::from_xml(None, None),
-                small_caps: SmallCapsContext::from_xml(None),
                 run_scan: RunScanContext::from_xml(None),
                 paragraph_shading: ParagraphShadingContext::from_xml(None),
                 word_wraps: WordWrapContext::from_xml(None),
@@ -1256,7 +1253,6 @@ fn numbering_label_style(
         .or_else(|| style_map.get(DOC_DEFAULT_STYLE_ID));
     let mut style: TextStyle = resolve_run_style(
         &para.property.run_property,
-        false,
         resolved_style,
         style_map,
         theme_fonts,
@@ -1458,7 +1454,6 @@ fn convert_paragraph_element(
 fn build_text_run(
     text: String,
     run_property: &docx_rs::RunProperty,
-    is_small_caps: bool,
     resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     theme_fonts: &ThemeFonts,
@@ -1469,13 +1464,7 @@ fn build_text_run(
     }
     Some(Run {
         text,
-        style: resolve_run_style(
-            run_property,
-            is_small_caps,
-            resolved_style,
-            style_map,
-            theme_fonts,
-        ),
+        style: resolve_run_style(run_property, resolved_style, style_map, theme_fonts),
         href: href.map(LinkTarget::Url),
         footnote: None,
         inline_box: None,
@@ -1490,15 +1479,11 @@ fn build_text_run(
 /// reaches a running head exactly as it reaches body copy (issue #1822).
 fn resolve_run_style(
     run_property: &docx_rs::RunProperty,
-    is_small_caps: bool,
     resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     theme_fonts: &ThemeFonts,
 ) -> TextStyle {
     let mut explicit_style: TextStyle = extract_run_style(run_property, theme_fonts);
-    if is_small_caps {
-        explicit_style.small_caps = Some(true);
-    }
     // Layer the referenced character style (`<w:rStyle>`, e.g. a syntax
     // highlighting token) beneath the run's explicit properties so its color
     // and weight apply while explicit run formatting still wins (issue #176).
@@ -2313,8 +2298,6 @@ fn convert_paragraph_blocks(
     // `w:pgNum` and `w:numPages` are header and footer fields; the body resolves its
     // page numbers through `w:fldSimple` instead.
     for (run, href) in linked_runs(&para.children, hyperlinks) {
-        // Advance smallCaps cursor for every <w:r> in body
-        let is_small_caps: bool = ctx.small_caps.next_is_small_caps();
         // Taken once per docx-rs run, before the run is split, so a
         // note reference still keeps the paragraph's runs in step.
         let scanned: RunScan<'_> = run_scan.next_run(run);
@@ -2479,7 +2462,6 @@ fn convert_paragraph_blocks(
                     if let Some(mut ir_run) = build_text_run(
                         text,
                         &run_segment.run_property,
-                        is_small_caps,
                         resolved_style,
                         style_map,
                         &ctx.theme_fonts,
@@ -2502,7 +2484,6 @@ fn convert_paragraph_blocks(
                         let style: TextStyle = if is_cached_drawing {
                             resolve_run_style(
                                 &run_segment.run_property,
-                                is_small_caps,
                                 resolved_style,
                                 style_map,
                                 &ctx.theme_fonts,
@@ -3489,7 +3470,6 @@ fn build_paragraph_block(
     if runs.is_empty() || crate::render::typst_gen::ends_with_tab(runs) {
         style.paragraph_mark_text_style = Some(Box::new(resolve_run_style(
             &para.property.run_property,
-            false,
             resolved_style,
             style_map,
             flow.theme_fonts,

@@ -27,14 +27,13 @@ use super::{
 /// `w:rPr/w:kern`.
 ///
 /// TODO(direct run `w:kern` in `word/document.xml` is not read): docx-rs drops
-/// the element from `RunProperty`, and the only way to reattach it without
-/// re-implementing run parsing is a positional cursor over `<w:r>` elements,
-/// the shape `SmallCapsContext` uses. That cursor cannot be trusted here: the
-/// scan counts runs the conversion never consumes — `w:del` runs, which
-/// `flatten_tracked_changes` drops, and text-box runs, which convert through
-/// their own path — so a document mixing those with a direct `w:kern` would
-/// hand the threshold to the wrong run. A document whose runs state `w:kern`
-/// therefore takes its style's answer, not the run's. The only tracked fixture
+/// the element from `RunProperty`. A mark in the run could carry it, as
+/// `docx_small_capitals` writes one for `w:smallCaps`. A positional cursor over
+/// `<w:r>` elements could not: the scan counts runs the conversion never consumes
+/// — `w:del` runs, which `flatten_tracked_changes` drops, and text-box runs, which
+/// convert through their own path — so a document mixing those with a direct
+/// `w:kern` would hand the threshold to the wrong run. A document whose runs state
+/// `w:kern` therefore takes its style's answer, not the run's. The only tracked fixture
 /// with direct run `w:kern` states `w:val="0"`, which is what the absent
 /// `w:docDefaults` element already resolves to, so nothing in the corpus
 /// changes. Reading it properly needs the element parsed upstream.

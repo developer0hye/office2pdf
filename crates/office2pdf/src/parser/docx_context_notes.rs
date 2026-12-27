@@ -15,6 +15,7 @@ use super::super::{ImageMap, extract_run_text};
 use super::picture::source_rectangle;
 use crate::error::ConvertWarning;
 use crate::ir::{ImageCrop, ImageData, InlineTextBox, TextStyle};
+use crate::parser::docx_small_capitals;
 use crate::parser::units::{emu_to_pt, half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util::{event_text, parse_hex_color};
 
@@ -228,6 +229,7 @@ pub(in super::super) fn read_zip_text(
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
 /// properties the cascade needs — weight, slant, lines, highlight, shading, capitals, spacing, size,
 /// colour, family, and script — and leaves the rest to the styles the note and the run name.
+/// Small capitals come from the marks of [`docx_small_capitals`], which knows the styles.
 /// It also reads each `wp:inline` picture.
 fn parse_notes_xml(
     xml: &str,
@@ -334,9 +336,6 @@ fn parse_notes_xml(
                     b"caps" if in_run_property => {
                         run.explicit.all_caps = Some(toggle_on(element));
                     }
-                    b"smallCaps" if in_run_property => {
-                        run.explicit.small_caps = Some(toggle_on(element));
-                    }
                     b"spacing" if in_run_property => {
                         run.explicit.letter_spacing = attribute_value(element, b"val")
                             .and_then(|value| value.parse::<f64>().ok())
@@ -347,6 +346,11 @@ fn parse_notes_xml(
                         run.explicit.vertical_align =
                             value.as_deref().and_then(parse_vertical_align);
                         run.is_set_on_baseline = value.as_deref() == Some("baseline");
+                    }
+                    b"ptab" if in_run_property => {
+                        run.explicit.small_caps = attribute_value(element, b"alignment")
+                            .as_deref()
+                            .map(docx_small_capitals::of_mark);
                     }
                     b"sz" if in_run_property => {
                         run.explicit.font_size = attribute_value(element, b"val")

@@ -26,15 +26,18 @@
 //! is not known here. In a table with such a style, only a direct one hides text.
 
 use std::cell::OnceCell;
-use std::cmp::Reverse;
-use std::collections::HashMap;
 use std::ops::Range;
 
 use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
 use super::docx_run_characters::is_word;
+use super::docx_toggles::{
+    Edit, Element, RunProperties, Style, Styles, children, rewrite, take_child,
+};
 use super::xml_util::get_attr_str;
+
+const VANISH: &str = "vanish";
 
 /// What the styles part says about hidden text.
 pub(super) struct HiddenText<'a> {
@@ -61,7 +64,7 @@ impl<'a> HiddenText<'a> {
         }
         let styles: &Styles = self
             .styles
-            .get_or_init(|| Styles::read(self.styles_xml).unwrap_or_default());
+            .get_or_init(|| Styles::read(self.styles_xml, VANISH).unwrap_or_default());
         rewrite(xml, |xml| {
             let mut scan = Scan {
                 xml,
@@ -88,256 +91,7 @@ pub(super) fn remove_labels(xml: &str) -> Option<String> {
 }
 
 fn names_vanish(xml: &str) -> bool {
-    xml.contains("vanish")
-}
-
-/// What stands in place of a range of a part.
-type Edit = (Range<usize>, String);
-
-/// `xml` with the edits that `find` makes, or `None` when there are none.
-fn rewrite(xml: &str, find: impl FnOnce(&str) -> Option<Vec<Edit>>) -> Option<String> {
-    // The reader does not count a byte order mark in its positions.
-    let (byte_order_mark, xml) = xml.split_at(xml.len() - xml.trim_start_matches('\u{FEFF}').len());
-    let mut edits: Vec<Edit> = find(xml)?;
-    if edits.is_empty() {
-        return None;
-    }
-    // What is inserted at the start of a removed range comes before it, and an outer range
-    // before the ones in it, which go with it.
-    edits.sort_by_key(|(range, _)| (range.start, !range.is_empty(), Reverse(range.end)));
-    let mut written = String::from(byte_order_mark);
-    let mut copied: usize = 0;
-    for (range, text) in edits {
-        if range.start < copied {
-            continue;
-        }
-        written.push_str(xml.get(copied..range.start)?);
-        written.push_str(&text);
-        copied = range.end;
-    }
-    written.push_str(xml.get(copied..)?);
-    Some(written)
-}
-
-/// An element of a part: its tag, and where it stands.
-struct Element<'a> {
-    tag: BytesStart<'a>,
-    range: Range<usize>,
-}
-
-impl Element<'_> {
-    fn is(&self, local_name: &[u8]) -> bool {
-        self.tag.local_name().as_ref() == local_name
-    }
-
-    fn value(&self) -> Option<String> {
-        get_attr_str(&self.tag, b"val")
-    }
-
-    /// The element with only the value `value`.
-    fn with_value(&self, value: &str) -> Option<Edit> {
-        let attribute = self
-            .tag
-            .attributes()
-            .flatten()
-            .find(|attribute| attribute.key.local_name().as_ref() == b"val")?;
-        Some((
-            self.range.clone(),
-            format!(
-                "<{} {}=\"{value}\"/>",
-                std::str::from_utf8(self.tag.name().as_ref()).ok()?,
-                std::str::from_utf8(attribute.key.as_ref()).ok()?,
-            ),
-        ))
-    }
-}
-
-/// The elements directly in the element at `range` of `xml`.
-fn children<'a>(xml: &'a str, range: &Range<usize>) -> Option<Vec<Element<'a>>> {
-    let mut reader = Reader::from_str(xml.get(range.clone())?);
-    let mut children: Vec<Element<'a>> = Vec::new();
-    let mut is_inside: bool = false;
-    loop {
-        let start: usize = reader.buffer_position() as usize;
-        let tag: BytesStart<'a> = match reader.read_event().ok()? {
-            Event::Start(_) if !is_inside => {
-                is_inside = true;
-                continue;
-            }
-            Event::Start(tag) => {
-                reader.read_to_end(tag.name()).ok()?;
-                tag
-            }
-            Event::Empty(tag) if is_inside => tag,
-            Event::Empty(_) | Event::End(_) | Event::Eof => return Some(children),
-            _ => continue,
-        };
-        children.push(Element {
-            tag,
-            range: range.start + start..range.start + reader.buffer_position() as usize,
-        });
-    }
-}
-
-/// What a `w:rPr` says about hiding.
-#[derive(Default)]
-struct RunProperties {
-    character_style: Option<String>,
-    vanish: Option<bool>,
-    /// Where it states a `w:vanish`.
-    stated: Vec<Range<usize>>,
-}
-
-impl RunProperties {
-    fn read(xml: &str, range: &Range<usize>) -> Option<Self> {
-        let mut properties = Self::default();
-        for child in children(xml, range)? {
-            if child.is(b"rStyle") {
-                properties.character_style = child.value();
-            } else if child.is(b"vanish") {
-                properties.vanish = Some(is_on(&child));
-                properties.stated.push(child.range);
-            }
-        }
-        Some(properties)
-    }
-}
-
-fn is_on(toggle: &Element<'_>) -> bool {
-    !matches!(toggle.value().as_deref(), Some("0" | "false" | "off"))
-}
-
-/// The styles of a document, each with what it inherits.
-#[derive(Default)]
-struct Styles {
-    /// Whether the document defaults hide text.
-    defaults_hide: bool,
-    default_paragraph_style: Option<String>,
-    paragraph: HashMap<String, Style>,
-    character: HashMap<String, Style>,
-    table: HashMap<String, Style>,
-}
-
-#[derive(Default, Clone)]
-struct Style {
-    based_on: Option<String>,
-    vanish: Option<bool>,
-    /// Whether it is a table style that toggles the text of some cells only.
-    varies: bool,
-    numbers: bool,
-}
-
-impl Styles {
-    fn read(xml: &str) -> Option<Self> {
-        let xml: &str = xml.trim_start_matches('\u{FEFF}');
-        let mut styles = Self::default();
-        for child in children(xml, &(0..xml.len()))? {
-            if child.is(b"docDefaults") {
-                for default in children(xml, &child.range)? {
-                    if default.is(b"rPrDefault") {
-                        for properties in children(xml, &default.range)? {
-                            styles.defaults_hide =
-                                RunProperties::read(xml, &properties.range)?.vanish == Some(true);
-                        }
-                    }
-                }
-            } else if child.is(b"style") {
-                styles.add(xml, &child)?;
-            }
-        }
-        for family in [
-            &mut styles.paragraph,
-            &mut styles.character,
-            &mut styles.table,
-        ] {
-            inherit(family);
-        }
-        Some(styles)
-    }
-
-    fn add(&mut self, xml: &str, element: &Element<'_>) -> Option<()> {
-        let Some(id) = get_attr_str(&element.tag, b"styleId") else {
-            return Some(());
-        };
-        let family: &mut HashMap<String, Style> =
-            match get_attr_str(&element.tag, b"type").as_deref() {
-                Some("character") => &mut self.character,
-                Some("table") => &mut self.table,
-                Some("numbering") => return Some(()),
-                _ => {
-                    let is_default: Option<String> = get_attr_str(&element.tag, b"default");
-                    if matches!(is_default.as_deref(), Some("1" | "true" | "on")) {
-                        self.default_paragraph_style = Some(id.clone());
-                    }
-                    &mut self.paragraph
-                }
-            };
-        let mut style = Style::default();
-        for child in children(xml, &element.range)? {
-            if child.is(b"basedOn") {
-                style.based_on = child.value();
-            } else if child.is(b"rPr") {
-                style.vanish = RunProperties::read(xml, &child.range)?.vanish;
-            } else if child.is(b"tblStylePr") {
-                style.varies |= xml.get(child.range).is_some_and(names_vanish);
-            } else if child.is(b"pPr") {
-                style.numbers = children(xml, &child.range)?
-                    .iter()
-                    .any(|property| property.is(b"numPr"));
-            }
-        }
-        family.insert(id, style);
-        Some(())
-    }
-
-    /// The paragraph style of a paragraph that names `id`. One without a style, or with
-    /// one the document does not define, has the default style.
-    fn paragraph_style(&self, id: Option<&str>) -> Option<&Style> {
-        id.and_then(|id| self.paragraph.get(id))
-            .or_else(|| self.paragraph.get(self.default_paragraph_style.as_deref()?))
-    }
-
-    /// Whether text is hidden that has the direct properties `own`, in a paragraph and a
-    /// table with these styles. A style that states no `w:vanish` has the one of the
-    /// document defaults, and only a style that differs from these toggles.
-    fn hide(&self, own: &RunProperties, paragraph: Option<&Style>, table: Option<&Style>) -> bool {
-        if own.vanish.is_some() || table.is_some_and(|style| style.varies) {
-            return own.vanish == Some(true);
-        }
-        let character: Option<&Style> = own
-            .character_style
-            .as_deref()
-            .and_then(|id| self.character.get(id));
-        [table, paragraph, character]
-            .into_iter()
-            .filter_map(|style| style?.vanish)
-            .fold(self.defaults_hide, |hides, style| {
-                hides ^ (style != self.defaults_hide)
-            })
-    }
-}
-
-/// Give each style of `family` what it takes from the styles it is based on.
-fn inherit(family: &mut HashMap<String, Style>) {
-    let inherited: Vec<(String, Style)> = family
-        .iter()
-        .map(|(id, own)| {
-            let mut style: Style = own.clone();
-            let mut base: Option<&str> = own.based_on.as_deref();
-            // Styles that are based on each other end after as many steps as there are.
-            for _ in 0..family.len() {
-                let Some(next) = base.and_then(|id| family.get(id)) else {
-                    break;
-                };
-                style.vanish = style.vanish.or(next.vanish);
-                style.varies |= next.varies;
-                style.numbers |= next.numbers;
-                base = next.based_on.as_deref();
-            }
-            (id.clone(), style)
-        })
-        .collect();
-    family.extend(inherited);
+    xml.contains(VANISH)
 }
 
 /// An open element of a part.
@@ -518,7 +272,7 @@ impl<'a, 's> Scan<'a, 's> {
                 }
                 b"r" if is_word && !is_empty => {
                     let properties: RunProperties = match take_child(&mut reader, word, b"rPr") {
-                        Some(range) => RunProperties::read(xml, &range)?,
+                        Some(range) => RunProperties::read(xml, &range, VANISH)?,
                         None => RunProperties::default(),
                     };
                     if self.hides(&properties)
@@ -578,7 +332,7 @@ impl<'a, 's> Scan<'a, 's> {
                     b"numPr" => numbers = true,
                     b"sectPr" => is_needed = true,
                     b"rPr" => {
-                        mark_properties = RunProperties::read(self.xml, &property.range)?;
+                        mark_properties = RunProperties::read(self.xml, &property.range, VANISH)?;
                         mark_range = property.range;
                     }
                     _ => {}
@@ -591,9 +345,7 @@ impl<'a, 's> Scan<'a, 's> {
             start: start_tag.start,
             style,
             mark: Mark {
-                is_hidden: self
-                    .styles
-                    .hide(&mark_properties, style, self.table_style()),
+                is_hidden: self.hides_in(&mark_properties, style),
                 range: mark_range,
                 is_in_properties: mark_is_in_properties,
                 stated: mark_properties.stated,
@@ -619,7 +371,9 @@ impl<'a, 's> Scan<'a, 's> {
                         .iter()
                         .find(|child| is_word(child.tag.name().as_ref(), word, b"rPr"))
                     {
-                        Some(properties) => RunProperties::read(self.xml, &properties.range)?,
+                        Some(properties) => {
+                            RunProperties::read(self.xml, &properties.range, VANISH)?
+                        }
                         None => RunProperties::default(),
                     };
                     if self.hides(&properties) {
@@ -859,26 +613,19 @@ impl<'a, 's> Scan<'a, 's> {
                 _ => None,
             })
             .flatten();
-        self.styles.hide(own, paragraph, self.table_style())
+        self.hides_in(own, paragraph)
     }
-}
 
-/// The range of the element `local_name` of WordprocessingML if it comes next, which
-/// `reader` has then read.
-fn take_child(reader: &mut Reader<&[u8]>, word: &str, local_name: &[u8]) -> Option<Range<usize>> {
-    let mut ahead: Reader<&[u8]> = reader.clone();
-    loop {
-        let start: usize = ahead.buffer_position() as usize;
-        match ahead.read_event().ok()? {
-            Event::Start(tag) if is_word(tag.name().as_ref(), word, local_name) => {
-                ahead.read_to_end(tag.name()).ok()?;
-            }
-            Event::Empty(tag) if is_word(tag.name().as_ref(), word, local_name) => {}
-            Event::Text(_) | Event::Comment(_) => continue,
-            _ => return None,
-        }
-        *reader = ahead;
-        return Some(start..reader.buffer_position() as usize);
+    /// Whether text is hidden that has the direct properties `own`, in a paragraph with the
+    /// style `paragraph` here.
+    fn hides_in(&self, own: &RunProperties, paragraph: Option<&Style>) -> bool {
+        let table: Option<&Style> = self.table_style();
+        let value: Option<bool> = if table.is_some_and(|style| style.varies) {
+            own.value
+        } else {
+            self.styles.value(own, paragraph, table)
+        };
+        value == Some(true)
     }
 }
 
@@ -898,7 +645,7 @@ fn hidden_labels(xml: &str) -> Option<Vec<Edit>> {
         let level: Vec<Element<'_>> = children(xml, &(start..reader.buffer_position() as usize))?;
         let find = |local_name: &[u8]| level.iter().find(|child| child.is(local_name));
         let vanish: Option<bool> = match find(b"rPr") {
-            Some(properties) => RunProperties::read(xml, &properties.range)?.vanish,
+            Some(properties) => RunProperties::read(xml, &properties.range, VANISH)?.value,
             None => None,
         };
         // TODO(picture bullets): whether Word hides one was not measured, so it stays.

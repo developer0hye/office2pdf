@@ -384,6 +384,10 @@ mod word_justify_tests;
 #[path = "typst_gen_word_script_tests.rs"]
 mod word_script_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_small_capitals_tests.rs"]
+mod small_capitals_tests;
+
 #[path = "typst_gen_visual_tests.rs"]
 mod visual_tests;
 
@@ -1110,8 +1114,8 @@ fn test_generate_run_small_caps() {
     })])]);
     let result = generate_typst(&doc).unwrap().source;
     assert!(
-        result.contains("#smallcaps[Hello]"),
-        "Small caps should use #smallcaps[...]. Got: {result}"
+        result.contains("#[H]#text(size: 0.8181818181818182em)[#upper[ello]]"),
+        "Small caps should be capitals in two sizes. Got: {result}"
     );
 }
 

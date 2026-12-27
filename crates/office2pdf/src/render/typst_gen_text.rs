@@ -32,8 +32,14 @@ pub(super) use word_line_grid::{list_on_word_grid_lines, runs_on_word_grid_lines
 
 #[path = "typst_gen_word_script.rs"]
 mod word_script;
-use word_script::RunScript;
 pub(crate) use word_script::drawn_font_size_pt;
+use word_script::{RunScript, run_face_metrics, run_size_pt};
+
+#[path = "typst_gen_small_capitals.rs"]
+mod small_capitals;
+pub(crate) use small_capitals::runs_as_drawn;
+pub(super) use small_capitals::with_powerpoint_capitals;
+use small_capitals::{SmallCapitals, all_capitals};
 
 /// Word's default tab stop interval (0.5 inch = 36pt).
 pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
@@ -169,10 +175,14 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
     box[#scale(x: target / natural * 100%, origin: left, body)] + h(target - natural)
   }}
 }}
-#let o2p-pptx-space(left, right) = context {{
+#let o2p-pptx-kerning(left, right) = context h(measure(left + right).width - measure(left).width - measure(right).width)
+#let o2p-pptx-space(left, right, left-size: none) = context {{
   let natural = measure(" ").width
   let target = calc.round(natural / o2p-pptx-advance-grid) * o2p-pptx-advance-grid
-  let pair-delta = measure(left + " " + right).width - measure(left).width - natural - measure(right).width
+  let pair-delta = if left-size == none {{ measure(left + " " + right).width - measure(left).width - natural - measure(right).width }} else {{
+    let small(letters) = measure(text(size: left-size, letters)).width
+    small(left + " .") - small(left) - small(" .") + measure(" " + right).width - natural - measure(right).width
+  }}
   [#" "; #h(target - natural + pair-delta, weak: true)]
 }}
 #let o2p-pptx-snap-baseline(raw-seat, layout-seat, body, nonfinal-seat: none, round-position: true, round-lines: false, size-seats: none, origin: 0pt) = context {{
@@ -4318,11 +4328,10 @@ fn generate_powerpoint_inline_runs(
 fn powerpoint_hard_break_line_fits(line: &PowerPointHardBreakLine, measure_pt: f64) -> bool {
     const WRAP_RESERVE_PT: f64 = 1.0;
     let mut advance_pt: f64 = 0.0;
-    for run in &line.runs {
+    for run in runs_as_drawn(&line.runs).iter() {
         if run.footnote.is_some()
             || run.text.contains('\t')
             || matches!(run.style.italic, Some(true))
-            || matches!(run.style.small_caps, Some(true))
             || run.style.vertical_align.is_some()
             || run.style.baseline_shift.is_some()
             || run
@@ -4332,11 +4341,6 @@ fn powerpoint_hard_break_line_fits(line: &PowerPointHardBreakLine, measure_pt: f
         {
             return false;
         }
-        let source: String = if matches!(run.style.all_caps, Some(true)) {
-            run.text.to_uppercase()
-        } else {
-            run.text.clone()
-        };
         let latin_family: &str = match run.style.font_family.as_deref() {
             Some(family) => family,
             None => return false,
@@ -4354,7 +4358,7 @@ fn powerpoint_hard_break_line_fits(line: &PowerPointHardBreakLine, measure_pt: f
             .is_some_and(|weight| weight != "regular" && weight != "light");
         let mut segment: String = String::new();
         let mut segment_is_east_asian: Option<bool> = None;
-        for character in source.chars() {
+        for character in run.text.chars() {
             let is_east_asian: bool = is_cjk_like(character);
             if segment_is_east_asian != Some(is_east_asian) && !segment.is_empty() {
                 let family: &str = if segment_is_east_asian == Some(true) {
@@ -5642,11 +5646,7 @@ fn split_overlong_latin_token(
 /// Whether `token`, with what it cannot leave at the end of `before`, is known to fit a
 /// line of `measure_pt`.
 fn fits_line(before: &[EojeolPiece], token: &[EojeolPiece], measure_pt: Option<f64>) -> bool {
-    let is_measured = |style: &TextStyle| {
-        style.letter_spacing.is_none_or(|spacing| spacing == 0.0)
-            && style.all_caps != Some(true)
-            && style.small_caps != Some(true)
-    };
+    let is_measured = |style: &TextStyle| style.letter_spacing.is_none_or(|spacing| spacing == 0.0);
     let advance_pt: Option<f64> = token
         .iter()
         .map(|piece| {
@@ -5703,6 +5703,14 @@ fn glued_word_advance_pt(before: &[EojeolPiece], token: &[EojeolPiece]) -> f64 {
 fn glyph_advances_with_typst_fallback_pt(run: &Run) -> Option<Vec<(char, f64)>> {
     if run.text.is_empty() {
         return Some(Vec::new());
+    }
+    if let std::borrow::Cow::Owned(drawn) = runs_as_drawn(std::slice::from_ref(run)) {
+        let mut advances_pt: Vec<f64> = Vec::new();
+        for piece in &drawn {
+            let glyphs = glyph_advances_with_typst_fallback_pt(piece)?;
+            advances_pt.extend(glyphs.into_iter().map(|(_, advance_pt)| advance_pt));
+        }
+        return Some(run.text.chars().zip(advances_pt).collect());
     }
     let family_chain = font_subst::family_chain_for_text(
         run.style.font_family.as_deref()?,
@@ -6012,23 +6020,26 @@ fn is_framed_eojeol(token: &[EojeolPiece], measure_pt: Option<f64>) -> bool {
 /// which only matters for a token already within a quarter em of the measure.
 fn eojeol_advance_pt(token: &[EojeolPiece]) -> Option<f64> {
     let mut advance_pt: f64 = 0.0;
-    for piece in token {
-        let latin_family: &str = piece.run.style.font_family.as_deref()?;
-        let east_asian_family: &str = piece
-            .run
+    let pieces: Vec<std::borrow::Cow<'_, [Run]>> = token
+        .iter()
+        .map(|piece| runs_as_drawn(std::slice::from_ref(&piece.run)))
+        .collect();
+    for run in pieces.iter().flat_map(|runs| runs.iter()) {
+        let latin_family: &str = run.style.font_family.as_deref()?;
+        let east_asian_family: &str = run
             .style
             .east_asian_font_family
             .as_deref()
             .unwrap_or(latin_family);
-        let font_size_pt: f64 = drawn_font_size_pt(&piece.run)?;
-        let is_bold: bool = effective_font_weight(&piece.run.style)
+        let font_size_pt: f64 = drawn_font_size_pt(run)?;
+        let is_bold: bool = effective_font_weight(&run.style)
             .is_some_and(|weight| weight != "regular" && weight != "light");
         // One `text_advance_em` call per maximal same-face segment: the call
         // takes a global face-cache lock, so a per-character loop would be
         // needlessly hot on long Korean paragraphs.
         let mut segment: String = String::new();
         let mut segment_is_east_asian: Option<bool> = None;
-        for character in piece.run.text.chars() {
+        for character in run.text.chars() {
             if matches!(
                 character,
                 EAST_ASIAN_AUTO_SPACE_CHAR | HANGUL_KINSOKU_BREAK_CHAR
@@ -7081,26 +7092,36 @@ fn write_run_segment(
     let style: &TextStyle = paint_style.as_ref().unwrap_or(&run.style);
     let has_baseline_displacement: bool = baseline_move.is_some();
 
-    let needs_all_caps: bool = matches!(style.all_caps, Some(true));
-    let source: String = if needs_all_caps {
-        text.to_uppercase()
+    let capitals: Option<SmallCapitals<'_>> = SmallCapitals::of(run);
+    let source: String = if matches!(style.all_caps, Some(true)) {
+        all_capitals(text)
     } else {
-        text.to_string()
+        capitals.map_or_else(|| text.to_string(), |capitals| capitals.drawn(text))
     };
-    let marked: String = word_line_ends::with_marks(&source, place.next, place.word_ends);
-    // A lone space that markup would drop has to become a code-mode string here,
-    // inside the run's own `#text(...)`, so it takes the run's font and size —
-    // emitted outside the wrapper it would be set in the ambient face and come
-    // out the wrong width (issue #752).
-    let escaped: String = match marked.strip_prefix(' ') {
-        Some(rest) if keeps_opening_space && !rest.starts_with(' ') => {
-            format!("#\" \";{}", escape_typst(rest))
+    let with_line_ends = |text: &str| word_line_ends::with_marks(text, place.next, place.word_ends);
+    let escaped: String = match capitals {
+        Some(capitals) => capitals.markup(&with_line_ends(text), keeps_opening_space),
+        None => {
+            let marked: String = with_line_ends(&source);
+            match marked.strip_prefix(' ') {
+                // A lone space that markup would drop has to become a code-mode string
+                // here, inside the run's own `#text(...)`, so it takes the run's font and
+                // size — emitted outside the wrapper it would be set in the ambient face
+                // and come out the wrong width (issue #752).
+                Some(rest) if keeps_opening_space && !rest.starts_with(' ') => {
+                    format!("#\" \";{}", escape_typst(rest))
+                }
+                _ => escape_typst(&marked),
+            }
         }
-        _ => escape_typst(&marked),
     };
 
-    let wrappers: Vec<String> =
-        collect_formatting_wrappers(run, script.as_ref(), place.shares_underline);
+    let wrappers: Vec<String> = collect_formatting_wrappers(
+        run,
+        script.as_ref(),
+        capitals.as_ref(),
+        place.shares_underline,
+    );
 
     if has_baseline_displacement {
         // PowerPoint's baseline displacement changes the glyph position but
@@ -7116,7 +7137,7 @@ fn write_run_segment(
         out.push_str(wrapper);
     }
 
-    match synthetic_oblique_units(style, &source) {
+    match synthetic_oblique_units(style, text) {
         Some(units) => write_synthetic_oblique_content(
             out,
             style,
@@ -7124,6 +7145,12 @@ fn write_run_segment(
             &units,
             keeps_opening_space,
             seat_bottom_pt,
+            |text, keeps_opening_space| match capitals {
+                Some(capitals) => capitals.markup(text, keeps_opening_space),
+                None if keeps_opening_space => format!("#\"{text}\";"),
+                None if style.all_caps == Some(true) => escape_typst(&all_capitals(text)),
+                None => escape_typst(text),
+            },
         ),
         // A tracked run keeps one shaped item: the grid path splits words and
         // spaces into separate Typst items, and Typst trims tracking at every
@@ -7137,7 +7164,12 @@ fn write_run_segment(
             && can_snap_powerpoint_run(&source)
             && !style.letter_spacing.is_some_and(|spacing| spacing != 0.0) =>
         {
-            write_powerpoint_grid_run_content(out, &source, &escaped, style)
+            match capitals {
+                Some(capitals) => {
+                    write_run_content(out, &source, &capitals.powerpoint_grid_markup(text), style)
+                }
+                None => write_powerpoint_grid_run_content(out, &source, &escaped, style),
+            }
         }
         None => write_run_content(out, &source, &escaped, style),
     }
@@ -7379,6 +7411,7 @@ fn write_synthetic_oblique_content(
     units: &[ObliqueUnit<'_>],
     keeps_opening_space: bool,
     seat_bottom_pt: Option<f64>,
+    letters: impl Fn(&str, bool) -> String,
 ) {
     let upright_style: TextStyle = TextStyle {
         italic: None,
@@ -7393,12 +7426,11 @@ fn write_synthetic_oblique_content(
             // The opening space has to be a code-mode string for the same
             // reason it does on the ordinary path: markup would drop it
             // (issue #752).
-            ObliqueUnit::Space(spaces) if index == 0 && keeps_opening_space => {
-                let _ = write!(out, "#\"{spaces}\";");
+            ObliqueUnit::Space(spaces) => {
+                out.push_str(&letters(spaces, index == 0 && keeps_opening_space));
             }
-            ObliqueUnit::Space(spaces) => out.push_str(&escape_typst(spaces)),
             ObliqueUnit::RealItalic(chunk) => {
-                let _ = write!(out, "#text(style: \"italic\")[{}]", escape_typst(chunk));
+                let _ = write!(out, "#text(style: \"italic\")[{}]", letters(chunk, false));
             }
             ObliqueUnit::Slanted(chunk) => {
                 // Three details keep the box from moving the text it slants.
@@ -7425,7 +7457,7 @@ fn write_synthetic_oblique_content(
                     out,
                     "#box({seat}skew(ax: -{}deg, origin: bottom + left)[#text(bottom-edge: \"baseline\")[{}]])",
                     format_f64(SYNTHETIC_OBLIQUE_ANGLE_DEG),
-                    escape_typst(chunk)
+                    letters(chunk, false)
                 );
             }
         }
@@ -7435,10 +7467,15 @@ fn write_synthetic_oblique_content(
 
 /// Builds the ordered list of `#command[` openers that wrap a run's content.
 /// The order matches the original nesting: link > highlight > strike >
-/// underline > super/sub > smallcaps.
+/// underline > super/sub.
+///
+/// Typst sizes the highlight and the lines of each piece of text by its glyphs, so those of
+/// small `capitals`, which have two sizes, get the measures of the full one. A script goes
+/// around each of their pieces ([`SmallCapitals::markup`]).
 fn collect_formatting_wrappers(
     run: &Run,
     script: Option<&RunScript>,
+    capitals: Option<&SmallCapitals<'_>>,
     shares_underline: bool,
 ) -> Vec<String> {
     let style: &TextStyle = &run.style;
@@ -7448,25 +7485,12 @@ fn collect_formatting_wrappers(
         wrappers.push(format!("#link({destination})["));
     }
     if let Some(ref background) = style.text_background() {
-        let edges: Option<(f64, f64)> = DRAWINGML_HIGHLIGHT
-            .with(std::cell::Cell::get)
-            .then(|| {
-                let family = font_subst::painted_family_for_text(
-                    style
-                        .font_family
-                        .as_deref()
-                        .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_FAMILY),
-                    style.east_asian_font_family.as_deref(),
-                    &run.text,
-                );
-                crate::render::pdf::font_highlight_edges_em(
-                    &family,
-                    run_font_weight(style),
-                    style.italic == Some(true),
-                )
-            })
-            .flatten();
-        if let Some((top, bottom)) = script.and_then(|script| script.highlight_edges_pt(edges)) {
+        let edges: Option<(f64, f64)> = drawingml_highlight_edges_em(run);
+        let edges_pt: Option<(f64, f64)> = match script {
+            Some(script) => script.highlight_edges_pt(edges),
+            None => capitals.and_then(SmallCapitals::highlight_edges_pt),
+        };
+        if let Some((top, bottom)) = edges_pt {
             wrappers.push(format!(
                 "#highlight(fill: {}, top-edge: {}pt, bottom-edge: -{}pt)[",
                 rgb(background),
@@ -7485,7 +7509,14 @@ fn collect_formatting_wrappers(
         }
     }
     if matches!(style.strikethrough, Some(true)) {
-        wrappers.push("#strike[".to_string());
+        wrappers.push(match capitals.and_then(SmallCapitals::strikethrough_pt) {
+            Some((height_pt, thickness_pt)) => format!(
+                "#strike(offset: {}pt, stroke: {}pt)[",
+                format_f64(-height_pt),
+                format_f64(thickness_pt)
+            ),
+            None => "#strike[".to_string(),
+        });
     }
     if matches!(style.underline, Some(true)) {
         // Word draws the rule as one filled rectangle straight through any
@@ -7495,7 +7526,8 @@ fn collect_formatting_wrappers(
         // one 89.28pt rectangle (issue #641).
         let line_underline: Option<(f64, f64)> = script
             .filter(|_| shares_underline)
-            .and_then(RunScript::line_underline_pt);
+            .and_then(RunScript::line_underline_pt)
+            .or_else(|| capitals?.underline_pt());
         wrappers.push(match line_underline {
             Some((depth_pt, thickness_pt)) => format!(
                 "#underline(evade: false, offset: {}pt, stroke: {}pt)[",
@@ -7505,14 +7537,32 @@ fn collect_formatting_wrappers(
             None => "#underline(evade: false)[".to_string(),
         });
     }
-    if let Some(script) = script {
+    if let Some(script) = script.filter(|_| capitals.is_none()) {
         wrappers.push(script.opening());
-    }
-    if matches!(style.small_caps, Some(true)) {
-        wrappers.push("#smallcaps[".to_string());
     }
 
     wrappers
+}
+
+/// The edges of the highlight of DrawingML text, if this is one and its face is known.
+fn drawingml_highlight_edges_em(run: &Run) -> Option<(f64, f64)> {
+    if !DRAWINGML_HIGHLIGHT.with(std::cell::Cell::get) {
+        return None;
+    }
+    let style: &TextStyle = &run.style;
+    let family: String = font_subst::painted_family_for_text(
+        style
+            .font_family
+            .as_deref()
+            .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_FAMILY),
+        style.east_asian_font_family.as_deref(),
+        &run.text,
+    );
+    crate::render::pdf::font_highlight_edges_em(
+        &family,
+        run_font_weight(style),
+        style.italic == Some(true),
+    )
 }
 
 /// The weight that [`effective_font_weight`] names.

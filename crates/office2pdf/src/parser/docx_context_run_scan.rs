@@ -252,7 +252,9 @@ impl RunScanContext {
                 dropped_depth += 1;
                 continue;
             }
-            if matches!(name.as_ref(), b"tab" | b"ptab" | b"sym" | b"br" | b"cr")
+            // The `w:ptab` of the properties is a mark of `docx_small_capitals`.
+            if !in_run_properties
+                && matches!(name.as_ref(), b"tab" | b"ptab" | b"sym" | b"br" | b"cr")
                 && let Some((paragraph, run)) = current_run(&open_paragraphs, &open_runs)
             {
                 paragraphs[paragraph].value[run].mark_count += 1;
