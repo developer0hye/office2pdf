@@ -1,0 +1,1079 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 224.64,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 73.92,
+        "x": 414.72,
+        "y": 305.28
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "The highlight is one band over text and scripts as in Word, but starts 2.99pt lower: a highlight spans the ascender and descender of the face, where Word fills the line."
+      },
+      "id": "p1-15c90b8ca3ac",
+      "region": "right"
+    },
+    {
+      "area_pt2": 117.2736,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 149.76,
+        "x": 372.48,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-133122b8eca7",
+      "region": "right"
+    },
+    {
+      "area_pt2": 85.4784,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 149.76,
+        "x": 72.48,
+        "y": 439.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-c82ece33a604",
+      "region": "left"
+    },
+    {
+      "area_pt2": 82.0224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 149.28,
+        "x": 222.72,
+        "y": 439.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-c9ed216c9cb4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 54.6048,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.08,
+        "x": 73.92,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-2630ea8116a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 248.16,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-83267473410b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 12.48,
+        "x": 158.88,
+        "y": 234.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-b0b979908f47",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 486.72,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-9aa07602c734",
+      "region": "right"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 73.44,
+        "y": 447.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-8fcee41a6f0a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 269.76,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-f25867d9d08e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 372.96,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-247b619ef12d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 12.48,
+        "x": 254.4,
+        "y": 235.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-36a4cef21912",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 73.92,
+        "x": 414.72,
+        "y": 321.12
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "The highlight is one band over text and scripts as in Word, but starts 2.99pt lower: a highlight spans the ascender and descender of the face, where Word fills the line."
+      },
+      "id": "p1-31c14c6dae5c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 391.2,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-91029703adc6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 102.24,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-0b37e79e8c67",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 256.8,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-eb37131e9477",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 71.52,
+        "x": 238.08,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-1b5ba31c04de",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 88.8,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-fa784e7fcbfc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.64,
+        "x": 160.8,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-ae5b296e1b56",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 11.04,
+        "x": 316.8,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-c2fb61b574db",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 448.8,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-a77ba93d108e",
+      "region": "right"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 80.64,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-f6d76087df40",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 89.76,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-caf251f5a5a4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 380.64,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-51e45d61476c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 16.8,
+        "x": 279.36,
+        "y": 281.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-710dc48a9248",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 329.28,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-27ce09e971fd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 408.0,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-ce3f46b8d220",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 373.44,
+        "y": 468.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-1843f17ebbc1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 72.48,
+        "y": 434.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-c4ec8433ac37",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 103.2,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-8347fc1d0e95",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 245.28,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-c2545ba0c59c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 513.6,
+        "y": 468.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-d350d4ffdf68",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 369.6,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-20a26d247c5b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 463.68,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-671b8ebeed67",
+      "region": "right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 355.2,
+        "y": 468.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-8e9f9fb965ac",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 351.36,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-d4d169d92473",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 93.12,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-cf058fcbbaa0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 185.28,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-427059796d71",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 425.76,
+        "y": 447.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-efe31004334a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 483.84,
+        "y": 468.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-3427eaa6c7c4",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 157.92,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-89a48252f786",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.12,
+        "x": 137.28,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-6bcdbee208a0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 407.04,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-a5ac643e2b15",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 252.96,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-21beca0b1cab",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 380.16,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-7357a92f8569",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 253.92,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-9c0f9a822e12",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 301.92,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-1702a13d5a84",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 87.84,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-6ab4f0a10668",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 357.12,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-214e67264bde",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 267.36,
+        "y": 436.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-027cc87bdb3b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 424.8,
+        "y": 468.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-a0cfa3f6a10a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 416.16,
+        "y": 466.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-d7c2f7737349",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 226.56,
+        "y": 400.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-f74a592ca847",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 3.84,
+        "x": 216.96,
+        "y": 228.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-d0a65b80f78c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 323.52,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-266aca96d2dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 105.6,
+        "y": 230.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-0ef2e097eaa3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 46.08,
+        "x": 237.6,
+        "y": 319.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-06f41fa3fda9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 72.96,
+        "y": 447.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-8fbe95e7e350",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 143.52,
+        "y": 320.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-a50337eac614",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 143.52,
+        "y": 319.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-76b815779df4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 472.8,
+        "y": 312.0
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "The highlight is one band over text and scripts as in Word, but starts 2.99pt lower: a highlight spans the ascender and descender of the face, where Word fills the line."
+      },
+      "id": "p1-e30cbd1a7d59",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 72.0,
+        "y": 283.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-362a382cc79a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 416.64,
+        "y": 432.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-db36c8d72cd8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.68,
+        "x": 163.68,
+        "y": 399.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-6e787deae344",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.24,
+        "x": 391.2,
+        "y": 450.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. All 58 text instances of the audit match and stand within 0.10pt of Word horizontally. Vertically 23 are more than 0.50pt off, from 0.63pt above to 0.86pt below Word (both rows of the table: 0.81 to 0.86pt): the distance of a script can be half a point off, and Word's PDF export puts baselines on a 0.24pt grid. The rules under the text are up to 0.5pt higher. The row of sizes is one line in both files; the audit only cuts it into other pieces."
+      },
+      "id": "p1-e976e6581584",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 247.68,
+        "y": 127.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material. Lines in Times New Roman, Calibri, Cambria and Malgun Gothic, and edges of rules. The largest shift is that of the bold and the italic Calibri superscript, 0.63pt above Word, and no text is more than 0.10pt off horizontally."
+      },
+      "id": "p1-1328c3092c7c",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 66,
+    "duplicate": 0,
+    "total": 66,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

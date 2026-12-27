@@ -2889,3 +2889,46 @@ fn a_centred_title_style_with_an_outline_level_prints_centred() {
          centred paragraph does ({centred_line}pt)"
     );
 }
+
+/// `w:vertAlign w:val="baseline"` puts text back on the line that a style raises.
+#[test]
+fn a_baseline_run_or_style_undoes_the_script_of_its_style() {
+    let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p>
+  <w:r><w:rPr><w:rStyle w:val="Raised"/></w:rPr><w:t>raised</w:t></w:r>
+  <w:r><w:rPr><w:rStyle w:val="Raised"/><w:vertAlign w:val="baseline"/></w:rPr><w:t>run</w:t></w:r>
+  <w:r><w:rPr><w:rStyle w:val="Level"/></w:rPr><w:t>style</w:t></w:r>
+</w:p></w:body></w:document>"#;
+    let styles_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:style w:type="character" w:styleId="Raised"><w:name w:val="Raised"/>
+    <w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>
+  <w:style w:type="character" w:styleId="Level"><w:name w:val="Level"/><w:basedOn w:val="Raised"/>
+    <w:rPr><w:vertAlign w:val="baseline"/></w:rPr></w:style>
+</w:styles>"#;
+    let data = build_docx_with_notes_xml(
+        document_xml,
+        styles_xml,
+        r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>"#,
+    );
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let Page::Flow(flow) = &doc.pages[0] else {
+        panic!("expected flow page");
+    };
+    let Block::Paragraph(paragraph) = &flow.content[0] else {
+        panic!("expected a paragraph");
+    };
+    let scripts: Vec<(&str, Option<VerticalTextAlign>)> = paragraph
+        .runs
+        .iter()
+        .map(|run| (run.text.as_str(), run.style.vertical_align))
+        .collect();
+    assert_eq!(
+        scripts,
+        [
+            ("raised", Some(VerticalTextAlign::Superscript)),
+            ("run", None),
+            ("style", None),
+        ]
+    );
+}

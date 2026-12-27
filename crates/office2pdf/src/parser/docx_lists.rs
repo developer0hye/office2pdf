@@ -847,7 +847,7 @@ fn put_label_in_line(
     }
     paragraph.style.has_inline_list_number = true;
     paragraph.style.numbering_suffix = level.paragraph_style.numbering_suffix;
-    // The paragraph mark formats the number, not the first run (issue #2337).
+    // The paragraph mark formats the label, not the first run (issue #2337).
     let mut label_style: TextStyle = paragraph
         .style
         .numbering_label_style
@@ -913,7 +913,16 @@ pub(super) fn label_paragraph(
         paragraph.style.indent_first_line = None;
     }
     apply_numbering_level_indentation(paragraph, Some(&level.paragraph_style));
-    let (label, replaces_symbol_font): (String, bool) = match level.style.kind {
+    let (label, replaces_symbol_font) = label_in_line(number, level);
+    if !label.is_empty() {
+        put_label_in_line(paragraph, label, replaces_symbol_font, level);
+    }
+}
+
+/// The label of a paragraph of `level` as text of its first line, and whether it stands
+/// for a character of a symbol font, which that font cannot draw.
+fn label_in_line(number: ListNumber, level: &ResolvedListLevel) -> (String, bool) {
+    match level.style.kind {
         ListKind::Ordered => (number.label, false),
         ListKind::Unordered => crate::numbering::displayable_bullet(
             level.style.marker_text.as_deref().unwrap_or_default(),
@@ -923,9 +932,6 @@ pub(super) fn label_paragraph(
                 .as_ref()
                 .and_then(|style| style.font_family.as_deref()),
         ),
-    };
-    if !label.is_empty() {
-        put_label_in_line(paragraph, label, replaces_symbol_font, level);
     }
 }
 
@@ -1017,14 +1023,16 @@ pub(super) fn group_into_lists(
                     && paragraph.style.indent_first_line.unwrap_or(0.0) == 0.0;
                 let has_paragraph_frame: bool =
                     paragraph.style.background.is_some() || paragraph.style.border.is_some();
+                let is_numbered: bool = number.value.is_some();
                 // A list block takes the numbers above a label from the items it holds.
-                if number.value.is_some()
-                    && (is_flush_numbered || has_paragraph_frame || number.has_hidden_parent)
+                let needs_own_label: bool =
+                    is_numbered && (is_flush_numbered || number.has_hidden_parent);
+                if (has_paragraph_frame || needs_own_label)
                     && let Some(level) = resolved_level
                 {
                     if !is_flush_numbered {
                         // The list renderer emits item runs without their paragraph frame.
-                        // Inline numbering lets normal paragraph codegen keep shading and borders.
+                        // An inline label lets normal paragraph codegen keep shading and borders.
                         apply_numbering_level_indentation(
                             &mut paragraph,
                             Some(&level.paragraph_style),
@@ -1050,7 +1058,8 @@ pub(super) fn group_into_lists(
                             numberings,
                         )));
                     }
-                    put_label_in_line(&mut paragraph, number.label, false, level);
+                    let (label, replaces_symbol_font) = label_in_line(number, level);
+                    put_label_in_line(&mut paragraph, label, replaces_symbol_font, level);
                     result.push(Block::Paragraph(*paragraph));
                     continue;
                 }

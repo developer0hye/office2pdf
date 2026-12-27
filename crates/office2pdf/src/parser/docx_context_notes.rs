@@ -6,7 +6,7 @@ use std::io::{Read, Seek};
 use super::super::extract_run_text;
 #[cfg(test)]
 use super::super::text::parse_theme_fonts;
-use super::super::text::{RunFontFamilies, ThemeFonts};
+use super::super::text::{RunFontFamilies, ThemeFonts, parse_vertical_align};
 use crate::ir::TextStyle;
 use crate::parser::units::half_points_to_pt;
 use crate::parser::xml_util::{event_text, parse_hex_color};
@@ -162,8 +162,8 @@ pub(in super::super) fn read_zip_text(
 /// against the 8pt Calibri the document asks for (issue #580).
 ///
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
-/// properties the cascade needs — weight, slant, size, colour, and family —
-/// and leaves the rest to the style the note names.
+/// properties the cascade needs — weight, slant, size, colour, family, and
+/// script — and leaves the rest to the style the note names.
 fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteContent> {
     let mut map: HashMap<usize, NoteContent> = HashMap::new();
     let mut reader = quick_xml::Reader::from_str(xml);
@@ -220,9 +220,16 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                             current.style_id = attribute_value(element, b"val");
                         }
                     }
+                    // A `w:rPr` before it is that of the paragraph mark.
+                    b"r" => run = NoteRun::default(),
                     b"rPr" => in_run_property = true,
                     b"b" if in_run_property => run.explicit.bold = Some(toggle_on(element)),
                     b"i" if in_run_property => run.explicit.italic = Some(toggle_on(element)),
+                    b"vertAlign" if in_run_property => {
+                        run.explicit.vertical_align = attribute_value(element, b"val")
+                            .as_deref()
+                            .and_then(parse_vertical_align);
+                    }
                     b"sz" if in_run_property => {
                         run.explicit.font_size = attribute_value(element, b"val")
                             .and_then(|value| value.parse::<f64>().ok())
@@ -342,6 +349,7 @@ pub(in super::super) fn is_note_reference_run(run: &docx_rs::Run, notes: &NoteCo
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::ir::VerticalTextAlign;
 
     #[test]
     fn a_break_in_a_note_run_starts_a_line() {
@@ -350,6 +358,21 @@ mod tests {
             &parse_theme_fonts("<a:theme/>", None),
         );
         assert_eq!(notes[&2].runs[0].text, "one\ntwo\nthree");
+    }
+
+    /// Word draws no run in the format of the paragraph mark.
+    #[test]
+    fn a_note_run_has_its_own_script_and_not_that_of_the_paragraph_mark() {
+        let notes = parse_notes_xml(
+            r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:pPr><w:rPr><w:vertAlign w:val="subscript"/></w:rPr></w:pPr><w:r><w:t>x</w:t></w:r><w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>2</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
+            &parse_theme_fonts("<a:theme/>", None),
+        );
+        let scripts: Vec<Option<VerticalTextAlign>> = notes[&2]
+            .runs
+            .iter()
+            .map(|run| run.explicit.vertical_align)
+            .collect();
+        assert_eq!(scripts, [None, Some(VerticalTextAlign::Superscript)]);
     }
 
     #[test]

@@ -323,6 +323,8 @@ Numbers run in document order through tables and sections; text boxes share a
 sequence of their own. List paragraphs directly in a header or footer have no
 labels yet (#2893), nor do items that hold only a picture or a break (#2895).
 Custom `TextStyle` values use `line_box: None` for automatic run edges.
+Custom `ParagraphStyle` values use `frame_hanging: 0.0`; a negative
+`indent_first_line` moves shading and borders out by itself.
 
 DOCX child numbering supports never-restart and earlier-level restart rules;
 omitted rules restart after any higher-level item. Word ignores restart rules
@@ -403,7 +405,14 @@ Webdings, Zapf Dingbats and Monotype Sorts become the common character that look
 like them, or a box if there is none; those of Wingdings 3, Marlett, MT Extra and
 Bookshelf Symbol 7 become a box. In DOCX, a non-breaking hyphen
 (`w:noBreakHyphen`, U+2011 or U+00AD) is the ordinary hyphen of its font. A line
-may end at a `w:softHyphen`, which prints a hyphen only there.
+may end at a `w:softHyphen`, which prints a hyphen only there. After a line that ends
+with a hyphen of the text, the next one starts without another in every language, as in
+Word, PowerPoint and Excel (#2409).
+
+Check boxes and drop-down lists of legacy DOCX form fields show their state: a
+`FORMCHECKBOX` is a drawn square, crossed when it is checked, and a `FORMDROPDOWN`
+the text of the chosen entry. As in a PDF from Word, a check box adds nothing to the
+text of the page.
 
 Automatic hyphenation is off unless enabled in the DOCX document settings.
 Paragraph-level suppression and advanced hyphenation controls are not yet supported.

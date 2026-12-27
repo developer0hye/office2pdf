@@ -1,0 +1,1399 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 258.9696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 264.48,
+        "x": 72.0,
+        "y": 617.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-ba1d2bb244d9",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 57.1392,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 183.84,
+        "y": 237.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-930cb8354e3a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 55.5264,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 12.96,
+        "x": 72.48,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-4c9af5b39ffb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.992,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.52,
+        "x": 148.32,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-967709cc06c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 334.08,
+        "y": 514.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-d0f478694e84",
+      "region": "center"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 204.48,
+        "y": 471.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-41a4e508c12d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 48.1536,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 86.88,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-cfec39cd638c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 78.72,
+        "y": 438.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-9a9dff47c3c1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-d4bc009b5839",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 84.48,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-5f5c313d1141",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.48,
+        "x": 203.52,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-095d45017b9c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 132.0,
+        "y": 440.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-30e38402de7f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 260.64,
+        "y": 514.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-02f87cdad85b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 114.72,
+        "y": 471.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-589e42b947c3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 149.28,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-0c4b554a01de",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 241.92,
+        "y": 457.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-5a171a88cb38",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 297.6,
+        "y": 516.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-51d5d6a5f45c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 130.08,
+        "y": 352.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-66634651822f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 176.64,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-8cbb524320d5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 104.64,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-03785c047c66",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 72.48,
+        "y": 296.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-8bc89c5622e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 173.28,
+        "y": 325.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-7be6b41c66a2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 108.0,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-fa91341fed77",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 136.32,
+        "y": 471.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b776a9643093",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 126.24,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-7cfe1dab5c87",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 328.32,
+        "y": 516.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-1022d9c886b8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 185.28,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-f48e5eee1686",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 78.24,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-41404bffb495",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 211.68,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-d4c26459de0f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 352.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-0ec6e30f5895",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 196.8,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-9adfd3cf74b3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 161.28,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-65317233c130",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 83.04,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-c3e5bb600622",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 142.56,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b75d06b02710",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 175.68,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-bb5ddb218e1c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 77.76,
+        "y": 352.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-cc3b0eaa460f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 256.32,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-2d99fc2ba170",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 113.28,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-bd2d5e3e0372",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 122.4,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b54fef5fc6d3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 84.48,
+        "y": 471.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-834b5385da86",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 107.52,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-ef8bd1171d45",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 159.84,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b2d617643c94",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 132.96,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-72b24974832e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 113.76,
+        "y": 440.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b7996abf943a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 197.76,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-f277e1bc63e2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 127.2,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-d78d346ea223",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 113.76,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-fc128bf53778",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 291.84,
+        "y": 516.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-a8b1467d7658",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 136.8,
+        "y": 325.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b691dbf10ed5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 156.96,
+        "y": 440.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-391fa378b530",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 72.0,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-ccac092fc251",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 72.0,
+        "y": 352.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b8b8f102b00a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 179.52,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-86ca22d53e43",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 175.68,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-44f576ab85dc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 175.68,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-a4e17f615684",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 135.84,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-6a94af88a8a1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 279.84,
+        "y": 516.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-f4663c6aa1d3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 82.08,
+        "y": 459.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-59a3fcee1abd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 149.28,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-ff8647b4dcef",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 87.36,
+        "y": 382.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-f5f8f5827d77",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 94.08,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-c8833a7d503c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 119.04,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-af9d5eb65540",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 139.2,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-cb52f7eb8b29",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 108.0,
+        "y": 471.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-8ac8c6c2e58d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 98.4,
+        "y": 113.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-9b58c4d19b98",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 190.56,
+        "y": 471.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-13cb3a235a03",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 111.84,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-710f640573b8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 108.0,
+        "y": 352.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-4ded75fdf17f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 150.24,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-58c652f3640e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 127.68,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-15a2df4464d0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 158.4,
+        "y": 384.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-8ee7cd9f9b9e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 96.0,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-aea8f996fbdb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 144.96,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-ae3611192db7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-300f61778930",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 235.68,
+        "y": 469.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-5c6b9b9b1cd0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 144.0,
+        "y": 472.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b854256ef46c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 72.48,
+        "y": 457.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-b3624516e488",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 85.92,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-4524352a158c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 168.96,
+        "y": 457.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-dd9074b8f2ee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 169.92,
+        "y": 240.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-616b6db44d57",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 192.96,
+        "y": 239.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-903955658068",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 138.72,
+        "y": 183.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-8b6e3ffde610",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 127.68,
+        "y": 296.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-4d947885e09e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 102.24,
+        "y": 459.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-f1f4cc59fea7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 11.04,
+        "x": 77.76,
+        "y": 331.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-1ee42bb813f3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 11.04,
+        "x": 77.76,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every line starts and ends as in Word, and no line starts with the hyphen of the line before it. Baselines differ by at most 0.27pt, line starts by 0.02pt and widths by 0.1%; the lower edge of the table is 0.6pt higher. This is sub-material (#1874)."
+      },
+      "id": "p1-e3bee0a44a77",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 86,
+    "duplicate": 0,
+    "total": 86,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

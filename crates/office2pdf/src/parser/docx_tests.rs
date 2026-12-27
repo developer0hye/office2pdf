@@ -1613,6 +1613,12 @@ mod floating_table_anchor_tests;
 #[path = "docx_floating_table_wrap_tests.rs"]
 mod floating_table_wrap_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_framed_bullet_tests.rs"]
+mod framed_bullet_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_framed_hanging_tests.rs"]
+mod framed_hanging_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_heading_weight_tests.rs"]
 mod heading_weight_tests;
 #[path = "docx_hf_table_field_tests.rs"]
@@ -1625,6 +1631,9 @@ mod horizontal_rule_tests;
 mod layout_rtl_tests;
 #[path = "docx_line_break_tests.rs"]
 mod line_break_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_line_end_hyphen_tests.rs"]
+mod line_end_hyphen_tests;
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_link_content_tests.rs"]
 mod link_content_tests;
@@ -1642,6 +1651,8 @@ mod page_number_tests;
 mod paragraph_cursor_tests;
 #[path = "docx_paragraph_tab_tests.rs"]
 mod paragraph_tab_tests;
+#[path = "docx_picture_extent_tests.rs"]
+mod picture_extent_tests;
 #[path = "docx_section_mark_tests.rs"]
 mod section_mark_tests;
 #[cfg(not(target_arch = "wasm32"))]
@@ -1652,6 +1663,9 @@ mod story_inline_picture_tests;
 mod story_numbering_tests;
 #[path = "docx_story_picture_tests.rs"]
 mod story_picture_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_story_table_height_tests.rs"]
+mod story_table_height_tests;
 #[path = "docx_story_table_tests.rs"]
 mod story_table_tests;
 #[path = "docx_tall_footer_tests.rs"]

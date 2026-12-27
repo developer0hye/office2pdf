@@ -261,6 +261,40 @@ fn text_after_a_clearing_break_resumes_below_a_floating_table() {
     }
 }
 
+/// The shading below the table starts where the first line hangs out to, as it does beside
+/// the table: 88.56pt in Word for Mac 16.118 (issue #2318).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn shading_after_a_clearing_break_keeps_the_edge_of_the_hanging_line() {
+    use crate::render::pdf::{PaintedKind, compiled_paint_sequence};
+
+    let data = clear_docx(
+        &[
+            floating_table(1200, ""),
+            paragraph_of(
+                r#"<w:shd w:val="clear" w:color="auto" w:fill="DDEBF7"/><w:ind w:left="720" w:hanging="360"/>"#,
+                &[text("Before"), clearing_break("all"), text("After")],
+            ),
+        ]
+        .concat(),
+    );
+    let runs = placed(&data);
+    let (after, _) = find(&runs, "After");
+    assert_close(after.left_pt, MARGIN_PT + 36.0, "the text below the table");
+    let shade_left_pt: f64 = compiled_paint_sequence(&typst_source(&data), &[], 0)
+        .unwrap()
+        .iter()
+        .filter(|paint| paint.kind == PaintedKind::Shape && paint.rectangle_fill.is_some())
+        .map(|paint| paint.bounds)
+        .filter(|bounds| bounds.1 < after.baseline_pt && after.baseline_pt < bounds.3)
+        .map(|bounds| bounds.0)
+        .fold(f64::INFINITY, f64::min);
+    assert!(
+        (shade_left_pt - 88.56).abs() < 0.5,
+        "the shading below the table should start at 88.56pt, got {shade_left_pt:.2}pt"
+    );
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn each_further_clearing_break_adds_one_ordinary_line() {

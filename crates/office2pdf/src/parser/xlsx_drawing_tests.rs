@@ -760,3 +760,55 @@ fn a_shape_past_the_printed_cells_is_measured_with_the_declared_widths() {
         [(0.0, 228.0), (72.0, 156.0), (192.0, 179.0), (238.0, 90.0)]
     );
 }
+
+/// The group that a oneCellAnchor of 100 by 50pt holds, with `object` in it.
+fn grouped_in_one_cell_anchor(transform: &str, object: &str) -> String {
+    format!(
+        r#"<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart">
+  <xdr:oneCellAnchor>
+    <xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from>
+    <xdr:ext cx="1270000" cy="635000"/>
+    <xdr:grpSp>
+      <xdr:nvGrpSpPr><xdr:cNvPr id="2" name="Group 1"><a:extLst><a:ext uri="{{FF2B5EF4-FFF2-40B4-BE49-F238E27FC236}}"/></a:extLst></xdr:cNvPr><xdr:cNvGrpSpPr/></xdr:nvGrpSpPr>
+      <xdr:grpSpPr>{transform}</xdr:grpSpPr>
+      {object}
+    </xdr:grpSp>
+    <xdr:clientData/>
+  </xdr:oneCellAnchor>
+</xdr:wsDr>"#
+    )
+}
+
+/// The anchor states the size of a group before it. Neither the group's own `a:xfrm`
+/// nor an entry of its `a:extLst`, which is an `a:ext` too, replaces that (issue #2435).
+#[test]
+fn a_one_cell_anchor_keeps_its_own_extent_around_a_group() {
+    const CHART: &str = r#"<xdr:graphicFrame macro=""><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId1"/></a:graphicData></a:graphic></xdr:graphicFrame>"#;
+    const PICTURE: &str =
+        r#"<xdr:pic><xdr:blipFill><a:blip r:embed="rId1"/></xdr:blipFill><xdr:spPr/></xdr:pic>"#;
+    const TEXT_BOX: &str = r#"<xdr:sp macro="" textlink=""><xdr:spPr/><xdr:txBody><a:bodyPr/><a:p><a:r><a:t>hello</a:t></a:r></a:p></xdr:txBody></xdr:sp>"#;
+    const LINE: &str = r#"<xdr:cxnSp macro=""><xdr:spPr><a:prstGeom prst="line"/><a:ln><a:solidFill><a:srgbClr val="FF0000"/></a:solidFill></a:ln></xdr:spPr></xdr:cxnSp>"#;
+    let theme: HashMap<String, Color> = accent_theme();
+    for transform in [
+        "",
+        r#"<a:xfrm><a:off x="0" y="0"/><a:ext cx="254000" cy="127000"/><a:chOff x="0" y="0"/><a:chExt cx="254000" cy="127000"/></a:xfrm>"#,
+    ] {
+        let xml = |object: &str| grouped_in_one_cell_anchor(transform, object);
+        let charts = parse_drawing_chart_anchors(&xml(CHART));
+        let pictures = parse_drawing_image_anchors(&xml(PICTURE));
+        let boxes = parse_drawing_text_boxes(&xml(TEXT_BOX), &theme, &ThemeFontScheme::default());
+        let lines = parse_drawing_line_shapes(&xml(LINE), &theme);
+        for (object, geometry) in [
+            ("chart", &charts[0].0),
+            ("picture", &pictures[0].0),
+            ("text box", &boxes[0].geometry),
+            ("line", &lines[0].geometry),
+        ] {
+            assert_eq!(
+                geometry.ext_emu,
+                Some((1_270_000, 635_000)),
+                "{object} with the group transform {transform:?}"
+            );
+        }
+    }
+}

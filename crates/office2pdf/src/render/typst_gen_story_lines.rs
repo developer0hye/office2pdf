@@ -68,11 +68,6 @@ pub(super) fn hf_paragraph_lines(paragraph: &HeaderFooterParagraph, width_pt: f6
     runs_lines(&hf_paragraph_layout_runs(paragraph), available_pt)
 }
 
-/// How many lines a paragraph's runs take in `available_pt`: see [`runs_lines`].
-pub(super) fn runs_line_count(runs: &[Run], available_pt: f64) -> usize {
-    runs_lines(runs, available_pt).len()
-}
-
 /// The lines a paragraph's runs take in `available_pt`.
 ///
 /// Its words and pictures are laid greedily on their widths, as a line breaker
@@ -105,11 +100,12 @@ fn measured_advance_pt(run: &Run, text: &str) -> Option<f64> {
     };
     let family: &str = run.style.font_family.as_deref()?;
     let is_bold: bool = matches!(run.style.bold, Some(true));
-    let font_size_pt: f64 = run
-        .style
-        .font_size
-        .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
-    Some(crate::render::pdf::text_advance_em(family, is_bold, &text)? * font_size_pt)
+    let font_size_pt: f64 =
+        drawn_font_size_pt(run).unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
+    let boxes_pt: f64 = text.matches(is_check_box).count() as f64 * check_box_side_pt(run);
+    let text: String = text.replace(is_check_box, "");
+    let text_em: f64 = crate::render::pdf::text_advance_em(family, is_bold, &text)?;
+    Some(text_em * font_size_pt + boxes_pt)
 }
 
 const LINE_BREAKS: [char; 3] = ['\n', '\r', '\u{000B}'];

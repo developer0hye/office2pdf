@@ -7,19 +7,20 @@ use crate::config::ConvertOptions;
 use crate::error::ConvertError;
 use crate::ir::{
     Alignment, ArrowHead, AxisTickMark, BarBandLayout, BaselineShiftEm, Block, BorderLineStyle,
-    BorderSide, BreakClear, CellBorder, CellVerticalAlign, Chart, ChartGrouping, ChartType, Color,
-    ColumnLayout, Document, FixedElement, FixedElementKind, FixedPage, FloatingImage,
-    FloatingImageVerticalAnchor, FloatingShape, FloatingTable, FloatingTextBox, FlowPage,
-    FrameAnchor, GradientFill, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
-    HeaderFooterShapeContent, HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth,
-    IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
-    InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin, LineSpacing, LinkArea,
-    LinkTarget, List, ListKind, Margins, MathEquation, Metadata, PAGE_NUMBER_FIELD_CHAR, Page,
-    PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill,
-    PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind,
-    SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop,
-    Table, TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData,
-    TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
+    BorderSide, BreakClear, CHECKED_BOX_CHAR, CellBorder, CellVerticalAlign, Chart, ChartGrouping,
+    ChartType, Color, ColumnLayout, Document, EMPTY_BOX_CHAR, FixedElement, FixedElementKind,
+    FixedPage, FloatingImage, FloatingImageVerticalAnchor, FloatingShape, FloatingTable,
+    FloatingTextBox, FlowPage, FrameAnchor, GradientFill, HFInline, HeaderFooter,
+    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule,
+    HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
+    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
+    LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
+    Metadata, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap,
+    Paragraph, ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment,
+    PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo,
+    TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
+    TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
+    TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
@@ -40,7 +41,7 @@ use self::shapes::{
 use self::story_lines::{
     PictureLine, RunLine, hf_element_run, hf_line_box_pt, hf_line_is_pictures_only,
     hf_lines_height_pt, hf_paragraph_holds_a_picture, hf_paragraph_lines, hf_picture_metric_runs,
-    run_picture, runs_line_count,
+    run_picture, runs_lines,
 };
 use self::tables::generate_table;
 use self::text::*;
@@ -74,7 +75,9 @@ pub(crate) use self::text::{
     EAST_ASIAN_AUTO_SPACE_EM, EAST_ASIAN_AUTO_SPACE_GLYPH, EAST_ASIAN_JUSTIFIED_GAP_CEILING_EM,
     EAST_ASIAN_JUSTIFIED_GAP_RATIO_TERM_PERCENT,
 };
-pub(crate) use self::text::{ends_with_tab, is_cjk_like};
+pub(crate) use self::text::{
+    check_box_side_pt, drawn_font_size_pt, ends_with_tab, is_check_box, is_cjk_like,
+};
 
 /// A virtual file of the Typst compilation: an embedded image, or the data file
 /// that tells an output part its page numbers.
@@ -835,8 +838,10 @@ fn generate_pages(
         .iter()
         .take_while(|page| matches!(page, Page::Fixed(_)))
         .count();
-    with_linkable_pages(linkable_pages, || {
-        generate_page_sequence(doc, &alignment_plan, &mut out, &mut ctx, options)
+    text::with_hyphens_guarded_in(doc.styles.default_language.as_ref(), || {
+        with_linkable_pages(linkable_pages, || {
+            generate_page_sequence(doc, &alignment_plan, &mut out, &mut ctx, options)
+        })
     })?;
     if numbers_restart {
         page_numbers::write_document_end(&mut out);
@@ -4277,20 +4282,8 @@ fn hf_story_holds_a_table(story: &HeaderFooter) -> bool {
 /// stacks with the story's paragraphs (issue #2250).
 fn hf_story_tables_height_pt(story: &HeaderFooter, line_grid_pitch: Option<f64>) -> f64 {
     hf_story_tables(story)
-        .map(|(_, table)| hf_story_table_height_pt(table, line_grid_pitch))
+        .map(|(_, table)| tables::word_story_table_height_pt(table, line_grid_pitch))
         .sum()
-}
-
-/// The height Word gives a table in a story's flow, in points. One that cannot
-/// be measured takes none, so that a margin never grows on a guess.
-fn hf_story_table_height_pt(table: &Table, line_grid_pitch: Option<f64>) -> f64 {
-    tables::word_story_table_height_pt(table, line_grid_pitch).unwrap_or_else(|| {
-        tracing::debug!(
-            rows = table.rows.len(),
-            "table in a header or footer story is not measurable; not reserved"
-        );
-        0.0
-    })
 }
 
 /// A part of a header or footer story: a table in its flow, which only the first
@@ -4344,7 +4337,7 @@ fn hf_story_table_distance_pt(
     let segments: Vec<HfStorySegment<'_>> = hf_story_segments(story);
     let table_pt = |segment: &HfStorySegment<'_>| {
         segment.table.map_or(0.0, |table| {
-            hf_story_table_height_pt(table, line_grid_pitch)
+            tables::word_story_table_height_pt(table, line_grid_pitch)
         })
     };
     let paragraph_heights_pt: Vec<f64> = if hf_story_draws_line_boxes(story, edge) {
@@ -4400,7 +4393,7 @@ fn write_hf_story_table_space(
     line_grid_pitch: Option<f64>,
 ) {
     let height_pt: f64 = table.map_or(0.0, |table| {
-        hf_story_table_height_pt(table, line_grid_pitch)
+        tables::word_story_table_height_pt(table, line_grid_pitch)
     });
     if height_pt > 0.0 {
         let _ = writeln!(out, "\n#v({}pt)", format_f64(height_pt));
@@ -5338,7 +5331,7 @@ fn hf_story_paragraph_span_pt(
     let mut story_height: f64 = 0.0;
     let mut preceding_height: f64 = 0.0;
     for (position, table) in hf_story_tables(hf) {
-        let table_height: f64 = hf_story_table_height_pt(table, line_grid_pitch);
+        let table_height: f64 = tables::word_story_table_height_pt(table, line_grid_pitch);
         story_height += table_height;
         if position <= paragraph_index {
             preceding_height += table_height;
@@ -7256,23 +7249,18 @@ fn generate_hf_elements(
     picture_line: Option<PictureLine<'_>>,
     ctx: &mut GenCtx,
 ) {
-    let keeps_opening_space: Vec<bool> =
-        text::opening_spaces_to_keep_among(elements.iter().map(|element| match element {
-            HFInline::Run(run) => text::run_text_on_line(run),
+    let places: Vec<text::RunPlace> =
+        text::run_places_among(elements.iter().map(|element| match element {
+            HFInline::Run(run) => Some(run),
             _ => None,
         }));
-    for (element, keeps_opening_space) in elements.iter().zip(keeps_opening_space) {
+    for (element, place) in elements.iter().zip(places) {
         match element {
             HFInline::Run(run) => {
                 let mut run_markup: String = String::new();
                 let written: Result<(), ConvertError> = match (picture_line, run_picture(run)) {
                     (Some(line), Some(picture)) => line.write(&mut run_markup, picture, ctx),
-                    _ => text::generate_run_with_context(
-                        &mut run_markup,
-                        run,
-                        keeps_opening_space,
-                        ctx,
-                    ),
+                    _ => text::generate_run_with_context(&mut run_markup, run, place, ctx),
                 };
                 match written {
                     Ok(()) => out.push_str(&run_markup),
@@ -7502,7 +7490,7 @@ fn next_non_layout_block_index(blocks: &[Block], index: usize) -> Option<usize> 
 }
 
 /// Return the contiguous run of paragraph blocks with identical paragraph
-/// border settings. Layout-break blocks end a frame segment, while paragraph
+/// border settings and frame edges. Layout-break blocks end a frame segment, while paragraph
 /// spacing inside the run remains within the shared outer frame.
 fn paragraph_border_group_bounds(blocks: &[Block], index: usize) -> Option<(usize, usize)> {
     paragraph_border_style(blocks.get(index)?)?
@@ -7554,7 +7542,12 @@ fn paragraph_borders_match(first: &Block, second: &Block) -> bool {
         .as_deref()
         .copied()
         .unwrap_or_default();
-    first_border == second_border && first_space == second_space
+    let (first_left_pt, first_right_pt) = paragraph_frame_indents_pt(first_style);
+    let (second_left_pt, second_right_pt) = paragraph_frame_indents_pt(second_style);
+    // Word gives paragraphs with other edges boxes of their own (issue #2318).
+    let have_the_same_edges: bool = (first_left_pt - second_left_pt).abs() < 0.01
+        && (first_right_pt - second_right_pt).abs() < 0.01;
+    first_border == second_border && first_space == second_space && have_the_same_edges
 }
 
 fn suppress_joined_paragraph_border_edges(

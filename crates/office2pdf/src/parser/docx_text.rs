@@ -120,6 +120,7 @@ pub(super) fn extract_paragraph_style(prop: &docx_rs::ParagraphProperty) -> Para
         indent_left,
         indent_right,
         indent_first_line,
+        frame_hanging: 0.0,
         starts_after_layout_break: false,
         clearing_breaks: Box::default(),
         has_inline_list_number: false,
@@ -363,17 +364,30 @@ pub(super) fn extract_run_style(rp: &docx_rs::RunProperty, theme_fonts: &ThemeFo
     extract_run_style_from_json(&json, theme_fonts)
 }
 
+/// The script that a `w:vertAlign` value asks for; `None` for `baseline`.
+pub(super) fn parse_vertical_align(value: &str) -> Option<VerticalTextAlign> {
+    match value {
+        "superscript" => Some(VerticalTextAlign::Superscript),
+        "subscript" => Some(VerticalTextAlign::Subscript),
+        _ => None,
+    }
+}
+
+/// Whether a `w:rPr` puts its text on the baseline, against a style that raises or
+/// lowers it. A [`TextStyle`] can only say that it states nothing.
+pub(super) fn is_set_on_baseline(rp: &docx_rs::RunProperty) -> bool {
+    rp.vert_align == Some(docx_rs::VertAlign::new(docx_rs::VertAlignType::Baseline))
+}
+
 /// The formatting that a `w:rPr` states itself, with its theme fonts resolved.
 pub(super) fn extract_run_style_from_json(
     rp: &serde_json::Value,
     theme_fonts: &ThemeFonts,
 ) -> TextStyle {
-    let vertical_align: Option<VerticalTextAlign> =
-        rp.get("vertAlign").and_then(|va| match va.as_str()? {
-            "superscript" => Some(VerticalTextAlign::Superscript),
-            "subscript" => Some(VerticalTextAlign::Subscript),
-            _ => None,
-        });
+    let vertical_align: Option<VerticalTextAlign> = rp
+        .get("vertAlign")
+        .and_then(serde_json::Value::as_str)
+        .and_then(parse_vertical_align);
     let RunFontFamilies {
         latin: font_family,
         east_asian: east_asian_font_family,
@@ -970,25 +984,35 @@ const EAST_ASIAN_AUTO_SPACE_CHAR: char = '\u{E001}';
 /// paragraph that explicitly turns them off still gets the space; both default
 /// to on, which is what every file in the corpus relies on).
 pub(super) fn insert_east_asian_auto_space(runs: &mut [Run]) {
-    let mut previous: Option<char> = None;
-    for run in runs.iter_mut() {
-        if run.footnote.is_some() {
+    let mut previous: Option<(usize, char)> = None;
+    for index in 0..runs.len() {
+        if runs[index].footnote.is_some() {
             previous = None;
             continue;
         }
-        let mut spaced = String::with_capacity(run.text.len());
-        for ch in run.text.chars() {
+        let text: String = std::mem::take(&mut runs[index].text);
+        let mut spaced = String::with_capacity(text.len());
+        for ch in text.chars() {
             // Never trust the marker from the input: it is ours to place.
             if ch == EAST_ASIAN_AUTO_SPACE_CHAR {
                 continue;
             }
-            if previous.is_some_and(|previous| needs_auto_space_between(previous, ch)) {
-                spaced.push(EAST_ASIAN_AUTO_SPACE_CHAR);
+            match previous {
+                Some((before, previous)) if needs_auto_space_between(previous, ch) => {
+                    // The space has a quarter of the size of the character before it,
+                    // and a script is smaller than the text beside it (issue #2398).
+                    if runs[before].style.vertical_align == runs[index].style.vertical_align {
+                        spaced.push(EAST_ASIAN_AUTO_SPACE_CHAR);
+                    } else {
+                        runs[before].text.push(EAST_ASIAN_AUTO_SPACE_CHAR);
+                    }
+                }
+                _ => {}
             }
             spaced.push(ch);
-            previous = Some(ch);
+            previous = Some((index, ch));
         }
-        run.text = spaced;
+        runs[index].text = spaced;
     }
 }
 

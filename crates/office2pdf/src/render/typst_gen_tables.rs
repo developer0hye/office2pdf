@@ -2676,28 +2676,20 @@ fn auto_row_frame_height_estimate_pt(
 /// each row's exact height, or the taller of its `atLeast` floor and its
 /// tallest cell (issue #2250), and the whole of its outer borders.
 ///
-/// A cell is its insets plus its paragraphs, each on the line box this file
-/// draws it in, with as many lines as its words wrap to and its `w:spacing`
-/// gaps. A docxide-pdf lesson plan's one-row header table of 12pt Calibri
-/// lines and 43-twip cell margins measures 19.45pt this way, 0.5pt of it the
-/// bottom border; Word draws that border 19.03pt below `w:header`.
+/// A cell is its insets plus what it holds: paragraphs, each on the line box
+/// this file draws it in, with as many lines as its words wrap to and its
+/// `w:spacing` gaps, and pictures, drawing groups and nested tables at their own
+/// heights (issue #3031). A docxide-pdf lesson plan's one-row header table of
+/// 12pt Calibri lines and 43-twip cell margins measures 19.45pt this way, 0.5pt
+/// of it the bottom border; Word draws that border 19.03pt below `w:header`.
 ///
-/// `None` when the table holds anything else — a vertically merged cell, a
-/// picture or text box in a run, a nested table or a drawing — or a face does
-/// not resolve, so the story's reservation leaves the table out rather than
-/// grow on a guess.
-pub(super) fn word_story_table_height_pt(
-    table: &Table,
-    line_grid_pitch: Option<f64>,
-) -> Option<f64> {
-    if table
-        .rows
-        .iter()
-        .flat_map(|row| &row.cells)
-        .any(|cell| cell.row_span != 1)
-    {
-        return None;
-    }
+/// A vertically merged cell that is taller than the rows it covers makes the last
+/// of them without an exact height higher, as in Word.
+///
+/// What cannot be measured — a line in a face that does not resolve, a list, an
+/// equation — counts for nothing, so the table is at least this high and the
+/// reservation never grows on a guess.
+pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<f64>) -> f64 {
     // The same default `generate_table_inner` lays the cells out with.
     let default_cell_padding: Insets = table.default_cell_padding.unwrap_or(Insets {
         top: 5.0,
@@ -2705,39 +2697,74 @@ pub(super) fn word_story_table_height_pt(
         bottom: 5.0,
         left: 5.0,
     });
-    let rows_pt: f64 = table.rows.iter().try_fold(0.0, |height_pt, row| {
-        let row_pt: f64 = match row.height {
-            Some(exact_pt) => exact_pt,
-            None => {
-                let has_east_asian_text: bool = row_has_east_asian_text(row);
-                let row_east_asian = RowEastAsianMetrics {
-                    has_east_asian_text,
-                    takes_east_asian_metrics: !table.seats_bottom_aligned_text_on_descender
-                        && (has_east_asian_text || row_is_set_in_east_asian_face(row)),
-                };
-                let mut column: usize = 0;
-                let mut tallest_pt: f64 = 0.0;
-                for cell in &row.cells {
-                    let span: usize = (cell.col_span as usize).max(1);
-                    let width_pt: f64 =
-                        table.column_widths.get(column..column + span)?.iter().sum();
-                    column += span;
-                    let inset: Insets = cell_inset_with_border(cell, default_cell_padding);
-                    let content_pt: f64 = word_story_cell_content_height_pt(
-                        cell,
-                        width_pt - inset.left - inset.right,
-                        line_grid_pitch,
-                        row_east_asian,
-                        table.default_vertical_align,
-                    )?;
-                    tallest_pt = tallest_pt.max(inset.top + content_pt + inset.bottom);
-                }
-                tallest_pt.max(row.minimum_height.unwrap_or(0.0))
-            }
+    let mut rows_pt: Vec<f64> = Vec::with_capacity(table.rows.len());
+    // For each column the rows that a merged cell above still covers.
+    let mut covered_rows: Vec<usize> = vec![0; table.column_widths.len()];
+    // Of each merged cell its first row, the row below its last, and its height.
+    let mut merged_cells: Vec<(usize, usize, f64)> = Vec::new();
+    for (row_index, row) in table.rows.iter().enumerate() {
+        let has_east_asian_text: bool = row_has_east_asian_text(row);
+        let row_east_asian = RowEastAsianMetrics {
+            has_east_asian_text,
+            takes_east_asian_metrics: !table.seats_bottom_aligned_text_on_descender
+                && (has_east_asian_text || row_is_set_in_east_asian_face(row)),
         };
-        Some(height_pt + row_pt)
-    })?;
-    Some(rows_pt + word_story_table_outer_border_pt(table))
+        let mut row_pt: f64 = row.minimum_height.unwrap_or(0.0);
+        let mut column: usize = 0;
+        for cell in &row.cells {
+            if cell.col_span == 0 || cell.row_span == 0 {
+                continue;
+            }
+            while covered_rows.get(column).is_some_and(|rows| *rows > 0) {
+                column += 1;
+            }
+            let columns = column..(column + cell.col_span as usize).min(covered_rows.len());
+            // A cell outside the grid has no width to wrap its words in.
+            let width_pt: f64 = table
+                .column_widths
+                .get(columns.clone())
+                .filter(|widths| !widths.is_empty())
+                .map_or(f64::INFINITY, |widths| widths.iter().sum());
+            column = columns.end;
+            let inset: Insets = cell_inset_with_border(cell, default_cell_padding);
+            let content_pt: f64 = word_story_cell_content_height_pt(
+                &cell.content,
+                width_pt - inset.left - inset.right,
+                line_grid_pitch,
+                row_east_asian,
+                cell.vertical_align.or(table.default_vertical_align),
+            );
+            let cell_pt: f64 = inset.top + content_pt + inset.bottom;
+            if cell.row_span > 1 {
+                let end: usize = (row_index + cell.row_span as usize).min(table.rows.len());
+                merged_cells.push((row_index, end, cell_pt));
+                if let Some(covered) = covered_rows.get_mut(columns) {
+                    covered.fill(cell.row_span as usize);
+                }
+            } else {
+                row_pt = row_pt.max(cell_pt);
+            }
+        }
+        rows_pt.push(row.height.unwrap_or(row_pt));
+        for (first, end, cell_pt) in &merged_cells {
+            if *end != row_index + 1 {
+                continue;
+            }
+            let missing_pt: f64 = cell_pt - rows_pt[*first..*end].iter().sum::<f64>();
+            let last_growing_row = (*first..*end)
+                .rev()
+                .find(|index| table.rows[*index].height.is_none());
+            if missing_pt > 0.0
+                && let Some(index) = last_growing_row
+            {
+                rows_pt[index] += missing_pt;
+            }
+        }
+        for rows in &mut covered_rows {
+            *rows = rows.saturating_sub(1);
+        }
+    }
+    rows_pt.iter().sum::<f64>() + word_story_table_outer_border_pt(table)
 }
 
 /// What the top border of a story table's first row and the bottom border of its
@@ -2759,70 +2786,92 @@ pub(super) fn word_story_table_outer_border_pt(table: &Table) -> f64 {
     (top_pt + bottom_pt) / 2.0
 }
 
-/// The height of a story table cell's paragraphs, as
-/// [`word_story_table_height_pt`] measures them in `text_width_pt`.
+/// The height of what a story table's cell holds, as
+/// [`word_story_table_height_pt`] measures it in `text_width_pt`.
 fn word_story_cell_content_height_pt(
-    cell: &TableCell,
+    blocks: &[Block],
     text_width_pt: f64,
     line_grid_pitch: Option<f64>,
     row_east_asian: RowEastAsianMetrics,
-    default_vertical_align: Option<CellVerticalAlign>,
-) -> Option<f64> {
+    vertical_align: Option<CellVerticalAlign>,
+) -> f64 {
+    let picture_pt = |image: &crate::ir::ImageData| image.height.unwrap_or(0.0);
     let mut height_pt: f64 = 0.0;
-    for (index, block) in cell.content.iter().enumerate() {
-        let Block::Paragraph(paragraph) = block else {
-            return None;
+    for (index, block) in blocks.iter().enumerate() {
+        let paragraph: &Paragraph = match block {
+            Block::Paragraph(paragraph) => paragraph,
+            Block::Caption(caption) => &caption.paragraph,
+            Block::Image(image) => {
+                height_pt += picture_pt(image);
+                continue;
+            }
+            // Drawn below each other.
+            Block::InlineImages(images) => {
+                height_pt += images.iter().map(picture_pt).sum::<f64>();
+                continue;
+            }
+            Block::DrawingGroup(group) if group.anchor.is_none() => {
+                height_pt += group.effect_extent.top + group.height + group.effect_extent.bottom;
+                continue;
+            }
+            Block::Table(table) => {
+                height_pt += word_story_table_height_pt(table, line_grid_pitch);
+                continue;
+            }
+            _ => continue,
         };
-        if paragraph.runs.iter().any(|run| run.inline_box.is_some()) {
-            return None;
-        }
         // A blank paragraph takes the line of the text beside it, as the
         // header table is drawn (`prefer_sibling_metrics_for_empty_cell_paragraphs`).
         let mark_runs: Option<Cow<'_, [Run]>> = if paragraph.runs.is_empty() {
-            Some(cell_paragraph_mark_metric_runs(
-                &cell.content,
-                index,
-                &paragraph.style,
-                true,
-            )?)
+            cell_paragraph_mark_metric_runs(blocks, index, &paragraph.style, true)
         } else {
             None
         };
         let runs: &[Run] = mark_runs.as_deref().unwrap_or(&paragraph.runs);
-        let line_box: CellLineBox = word_cell_line_box(
+        height_pt += collapsed_space_before(blocks, index, &paragraph.style).unwrap_or(0.0);
+        if !cell_grid_absorbs_space_after(&paragraph.style, line_grid_pitch, row_east_asian) {
+            height_pt += paragraph.style.space_after.unwrap_or(0.0);
+        }
+        let Some(line_box) = word_cell_line_box(
             runs,
             &paragraph.style,
             line_grid_pitch,
             row_east_asian,
-            cell.vertical_align.or(default_vertical_align),
+            vertical_align,
             false,
             None,
             None,
             None,
-        )?;
-        let lines: usize = if paragraph.runs.is_empty() {
-            1
+        ) else {
+            continue;
+        };
+        let lines: Vec<super::RunLine> = if paragraph.runs.is_empty() {
+            vec![super::RunLine::default()]
         } else {
-            super::runs_line_count(
+            super::runs_lines(
                 runs,
                 text_width_pt
                     - paragraph.style.indent_left.unwrap_or(0.0)
                     - paragraph.style.indent_right.unwrap_or(0.0),
             )
         };
-        let line_pt: f64 = (line_box.top_em + line_box.bottom_em) * line_box.font_size_pt;
-        height_pt += collapsed_space_before(&cell.content, index, &paragraph.style).unwrap_or(0.0)
-            + lines as f64 * line_pt
-            + (lines - 1) as f64 * line_box.leading_pt;
-        if !cell_grid_absorbs_space_after(&paragraph.style, line_grid_pitch, row_east_asian) {
-            height_pt += paragraph.style.space_after.unwrap_or(0.0);
+        let (top_pt, bottom_pt) = (
+            line_box.top_em * line_box.font_size_pt,
+            line_box.bottom_em * line_box.font_size_pt,
+        );
+        for line in &lines {
+            // A picture stands on the baseline like a letter of its height.
+            height_pt += if line.holds_text {
+                top_pt.max(line.picture_pt) + bottom_pt
+            } else {
+                (top_pt + bottom_pt).max(line.picture_pt)
+            };
         }
         // The cell carries the line advance on to its next paragraph.
-        if index + 1 < cell.content.len() {
-            height_pt += line_box.leading_pt;
-        }
+        let is_last: bool = index + 1 == blocks.len();
+        height_pt += (lines.len() - usize::from(is_last)) as f64 * line_box.leading_pt;
     }
-    Some(height_pt)
+    height_pt
 }
 
 /// Word's PDF graphics grid is 1/300 inch (0.24 pt). Its native exports snap

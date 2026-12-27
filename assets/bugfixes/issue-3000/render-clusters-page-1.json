@@ -1,0 +1,2535 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 202.0608,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 210.72,
+        "x": 71.52,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-e51a6d7f8eac",
+      "region": "left"
+    },
+    {
+      "area_pt2": 135.4752,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 24.48,
+        "x": 169.44,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-cbe1686810d2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 135.2448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 26.4,
+        "x": 113.76,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-12ab44bd5e1a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 126.9504,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 24.48,
+        "x": 266.88,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-93da0cbe51bd",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 112.2048,
+      "bbox_pt": {
+        "height": 24.96,
+        "width": 24.48,
+        "x": 326.4,
+        "y": 195.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-4ef04a3813ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 108.9792,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 17.76,
+        "x": 78.24,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-fdb08670bca7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 101.6064,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 210.72,
+        "x": 71.52,
+        "y": 364.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-cc55c391ce91",
+      "region": "left"
+    },
+    {
+      "area_pt2": 101.376,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 17.28,
+        "x": 243.36,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-22a063405c75",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.4544,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.28,
+        "x": 72.48,
+        "y": 364.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-31a186ed64e1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 88.2432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 16.32,
+        "x": 250.08,
+        "y": 763.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-165325313bc4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 81.5616,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 18.24,
+        "x": 138.72,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-7de8cb6e19fc",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 77.8752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 15.84,
+        "x": 228.0,
+        "y": 763.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-93b2ae4d9972",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 754.08
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-75cbb6f6e2fb",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 13.92,
+        "x": 201.6,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-15baf18f49b4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 65.8944,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.48,
+        "x": 273.6,
+        "y": 102.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-7abaed2b122b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 64.9728,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 135.36,
+        "x": 72.0,
+        "y": 757.92
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-5038de08f3d6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 282.24,
+        "y": 280.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-ac0f311d60d7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 167.04,
+        "y": 280.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-889a411ef834",
+      "region": "left"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.04,
+        "x": 416.16,
+        "y": 244.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-1b86090e6bc3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 278.4,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-f5012feb8f95",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 15.36,
+        "x": 92.64,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-c7b115e5c849",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.9136,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.04,
+        "x": 380.16,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-b297b4b4b9fb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 181.92,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-9df1a8b97469",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 14.4,
+        "x": 121.92,
+        "y": 308.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-585e37191579",
+      "region": "left"
+    },
+    {
+      "area_pt2": 51.3792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 139.2,
+        "y": 209.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-b95696477d9a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 96.48,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-c074f65f35dd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 94.08,
+        "y": 323.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-2daa6140c1c4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 440.64,
+        "y": 268.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-f4a4798e9375",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 110.4,
+        "y": 268.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-3c0b0877d897",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 264.48,
+        "y": 102.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-795c4a265178",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 79.68,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-c648069674d1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 15.36,
+        "x": 72.48,
+        "y": 269.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-8a266691864a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 101.76,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-fe78bb3797cf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 121.44,
+        "y": 230.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-df21215a8579",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 204.0,
+        "y": 143.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-11819191e895",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 294.24,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-3a7466ecef03",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 180.48,
+        "y": 230.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-922b5800cd65",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 348.0,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-b85ffd28607b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 444.0,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-1e61cf8a9ca5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 83.04,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-2f67499e04b9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 284.16,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-05fbe004973a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 194.4,
+        "y": 763.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-b0901f10778d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 109.44,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-0648fd7af8dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 176.64,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-888a1f2eac6c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 88.32,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-889376c2a679",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 108.0,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-89d3305e1294",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 79.68,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-fdb0e4dddc89",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 244.32,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-dfbd8c9210d2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 222.72,
+        "y": 761.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-c36ae915b431",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 105.12,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-6c22cc97496b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 291.36,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-cf8f5de111bb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 107.52,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-390bbe747cb1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 169.92,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-2d169ab79898",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 250.56,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-14828777a78b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 384.96,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-6600b6ac6579",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 446.88,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-1deab8806f6a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 145.44,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-2ec20ad631d6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 155.04,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-095dfc32f5b4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 276.0,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-67240814daf3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 86.88,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-6db46cde3151",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 467.04,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-f01404a2bb9e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 202.56,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-6afec7d70b31",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 216.96,
+        "y": 204.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-1e45eeb6244d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 247.68,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-0f423829b8c3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 374.88,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-da7b9d440e21",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 220.8,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-07c8e1792a0b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 399.36,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-f123b2d63b24",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 157.44,
+        "y": 763.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-8deb75561ab4",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 273.12,
+        "y": 268.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-0cb9f03c6a17",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 273.12,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-63bd92579353",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 98.4,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-70cc7f70aba4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 113.76,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-dae94df7669c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 324.48,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a86fde018679",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 94.08,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-fa4962673b78",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 406.56,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-01ef8ac54f51",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 80.64,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-e132901b6139",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 270.72,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-41bf54b569d8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 208.8,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-db593b99a8e0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 150.72,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-e596e47059d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 280.8,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-7a46594e3d90",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 227.04,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-f8c0dce6b6b8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 97.92,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-1fe2e85e0d5c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 317.76,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-30274a63750b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 477.12,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-e7f4dbb7371f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 370.56,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-ee1be8873d65",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 79.68,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-7d99aa0f4b98",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 190.56,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-5b0641f7ffd0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 93.12,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-388c4703bb26",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 375.36,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-6fecd6f171a0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 202.56,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-46dd83fbc3b8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 122.4,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-39b92b01e4ef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 288.96,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-e5d8ae31da2b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-dc9ddd5c6641",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-8ad6b552d2c1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 73.44,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-006d97897ced",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 164.16,
+        "y": 763.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-a6ec3ca2c19b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 284.16,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-3779c27c547f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 303.84,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-d595361e3c2b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 341.76,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a83b7bbb4960",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 328.8,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-3fb3d6b14c8c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 340.32,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-1e5321d87d97",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 437.76,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-99a57548ef9f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 324.96,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-7b52692e1c6e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-f443927ac9cc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 139.68,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-4f839ce47b50",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 142.56,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-043009fe7537",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 125.28,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-09fb76d58408",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 217.92,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-2cc62a6ee190",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 111.84,
+        "y": 158.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a12eac2d3c0d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 461.76,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-63fd9e6c13b2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 86.88,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-d099ba43bc77",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 97.92,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-72ee66064840",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 261.12,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-345c8a0171d8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 358.08,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-9779aa57c1e7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 457.92,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-ed2a8529d76f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 412.32,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-257690127428",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 323.04,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a09f012f4a93",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 303.84,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-649404ad8657",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 497.76,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-54c0ede7bca5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 144.48,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-c6639da0968c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.0,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-43a0f150b893",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 394.08,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-edf07166b24e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 235.2,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-dec1d925c0b5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 318.24,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-9f20f82f326e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 259.2,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-7b08b6cd1bda",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 230.4,
+        "y": 247.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-dc5829639b28",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 81.12,
+        "y": 322.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-2362f46f88e4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 221.28,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-798874edda99",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 277.92,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-d8f45553123f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 329.28,
+        "y": 283.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-c7e8e656e805",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 476.16,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-ae1691eab503",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.6,
+        "x": 302.88,
+        "y": 120.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: check box outlines at most 0.63pt from Word's (the box of 8pt text) with sides at most 0.14pt longer; the horizontal rules of the table end at 477.0pt instead of 477.6pt."
+      },
+      "id": "p1-6230838e0c41",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 141.12,
+        "y": 324.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-9848ef3fb1da",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 430.56,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-e68a73a24eef",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 215.52,
+        "y": 763.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The note area uses the engine's defaults: separator 135.4pt instead of 144pt long and 3.8pt lower, the note 7pt further right and 2pt lower. Its check box is drawn as in Word."
+      },
+      "id": "p1-880f66e62420",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 135.36,
+        "y": 324.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-6f3da9def57c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-f79a686c1c56",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-2411771c779b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 116.16,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-cf76f877d81f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 131.04,
+        "y": 339.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-88d983056d42",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 294.72,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-d0d5a0b5dd19",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 324.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-0bbbb3743237",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 142.56,
+        "y": 310.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-4af7674d3996",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 190.56,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-78ba941f1ab8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 129.12,
+        "y": 322.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-0bdefbea8ecc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 152.16,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-feec75da80d0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 107.52,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-b9a824fef4a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 4.8,
+        "x": 286.08,
+        "y": 799.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a69f9e83605c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 111.36,
+        "y": 323.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-1e828e7ca827",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 101.76,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a7b3f2fca5c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 310.56,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-e544d2c386f1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 85.44,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-48cdda3e901d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 253.44,
+        "y": 233.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-d184875d457a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 73.44,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-867c1fe01bc9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 125.28,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-a5563655eaf6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 93.6,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-3ab4ede6ee2b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 139.68,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Sub-material, #1874: every line holds the same words as in Word and stands at most 0.66pt from Word's baseline (line 'Box sizes: 8pt'), text starts at most 0.15pt to the side."
+      },
+      "id": "p1-ce50c006ebf6",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 157,
+    "duplicate": 0,
+    "total": 157,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

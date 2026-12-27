@@ -228,6 +228,34 @@ fn a_squeezed_line_is_found_across_runs_and_after_indents() {
     assert_eq!(cell.line_texts()[0], first_line);
 }
 
+#[test]
+fn a_superscript_takes_the_width_of_its_smaller_glyphs() {
+    let superscript = TextStyle {
+        vertical_align: Some(VerticalTextAlign::Superscript),
+        ..style()
+    };
+    // Superscripts of 12pt text in this font have 7pt.
+    let line_pt: f64 =
+        width_pt(&format!("{HEAD} {LONG_WORD}"), false) + width_pt("2468", false) * 7.0 / SIZE_PT;
+    let measure_pt: f64 = line_pt - 0.2 * 7.0 * width_pt(" ", false);
+    let runs = vec![
+        run(HEAD, style()),
+        run("2468", superscript),
+        run(&format!(" {LONG_WORD} {TAIL}"), style()),
+    ];
+    let placed = compiled_text_runs(&Probe::of(runs, measure_pt).source(), 0).unwrap();
+    let baseline_pt: f64 = placed[0].baseline_pt;
+    let last: &PlacedTextRun = placed
+        .iter()
+        .rfind(|run| (run.baseline_pt - baseline_pt).abs() < 0.01)
+        .unwrap();
+    assert_eq!(last.text.trim(), LONG_WORD, "{placed:?}");
+    assert!(
+        (last.ink_end_pt - MARGIN_PT - measure_pt).abs() < 0.02,
+        "{last:?}"
+    );
+}
+
 /// With one of its seven spaces a no-break space, the line cannot lose as much.
 #[test]
 fn a_no_break_space_is_not_squeezed() {
@@ -289,10 +317,6 @@ fn text_of_unknown_width_keeps_the_optimized_breaker() {
         },
         TextStyle {
             small_caps: Some(true),
-            ..style()
-        },
-        TextStyle {
-            vertical_align: Some(VerticalTextAlign::Superscript),
             ..style()
         },
         TextStyle {

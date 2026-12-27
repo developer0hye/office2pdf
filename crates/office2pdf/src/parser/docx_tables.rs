@@ -926,9 +926,10 @@ fn is_token_breaking_whitespace(character: char) -> bool {
 /// token (no-break spaces do not — see [`is_token_breaking_whitespace`]), and
 /// a CJK character is ALWAYS a token of its own because Word may break
 /// between any two CJK characters — a Korean phrase's min-content is its
-/// widest single glyph, and "모델A" splits as 모/델/A. Everything else forms
-/// maximal non-CJK segments that accumulate across run boundaries (a price
-/// like "$1,240.00" split over runs is one unbreakable token).
+/// widest single glyph, and "모델A" splits as 모/델/A. A check box of a form
+/// field is a token of its own too. Everything else forms maximal non-CJK
+/// segments that accumulate across run boundaries (a price like "$1,240.00"
+/// split over runs is one unbreakable token).
 /// TODO(issue #624): Word also breaks after hyphens, and kinsoku forbids
 /// breaks before CJK closing punctuation / after opening punctuation; no
 /// fixture exercises either, so neither is modeled here.
@@ -963,15 +964,17 @@ fn max_unbreakable_token_advance_pt(
                 continue;
             }
             let font_family: &str = run.style.font_family.as_deref()?;
-            let font_size: f64 = run.style.font_size?;
+            let font_size: f64 = crate::render::typst_gen::drawn_font_size_pt(run)?;
             let is_bold: bool = run.style.bold == Some(true);
 
             let text: &str = &run.text;
             // Start of the current maximal non-CJK, non-breaking segment.
             let mut segment_start: Option<usize> = None;
             for (byte_index, character) in text.char_indices() {
+                let is_check_box: bool = crate::render::typst_gen::is_check_box(character);
                 if !is_token_breaking_whitespace(character)
                     && !crate::render::typst_gen::is_cjk_like(character)
+                    && !is_check_box
                 {
                     segment_start.get_or_insert(byte_index);
                     continue;
@@ -990,10 +993,15 @@ fn max_unbreakable_token_advance_pt(
                     current_token_pt = 0.0;
                     continue;
                 }
-                // A CJK character: break before and after, so it is a
-                // singleton token measured with the `w:eastAsia` face.
+                // A CJK character, measured with the `w:eastAsia` face, or a check
+                // box: break before and after, so it is a singleton token.
                 widest_token_pt = widest_token_pt.max(current_token_pt);
                 current_token_pt = 0.0;
+                if is_check_box {
+                    widest_token_pt =
+                        widest_token_pt.max(crate::render::typst_gen::check_box_side_pt(run));
+                    continue;
+                }
                 let cjk_family: &str = run
                     .style
                     .east_asian_font_family

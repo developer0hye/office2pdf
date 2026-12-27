@@ -1,0 +1,263 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 160.3584,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 24.48,
+        "x": 138.72,
+        "y": 303.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-2ef95abd0c18",
+      "region": "left"
+    },
+    {
+      "area_pt2": 130.6368,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 23.04,
+        "x": 95.52,
+        "y": 303.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-9235a0d14e25",
+      "region": "left"
+    },
+    {
+      "area_pt2": 94.6944,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 16.32,
+        "x": 120.0,
+        "y": 303.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-5f1530d3bda5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 90.0864,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 15.84,
+        "x": 77.76,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-ed854b9e5082",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 228.0,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-56237fb13a8f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 99.84,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-cd5994e9e9f5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 60.48,
+        "width": 0.48,
+        "x": 182.88,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One pixel column on the edge of a picture. The pictures have the position and size of Word's: the one in the line 120 x 60 pt at (183.30, 100.10) in both, the anchored one with its right edge at 507 pt in both."
+      },
+      "id": "p1-9f7b52d04219",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 60.48,
+        "width": 0.48,
+        "x": 506.88,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One pixel column on the edge of a picture. The pictures have the position and size of Word's: the one in the line 120 x 60 pt at (183.30, 100.10) in both, the anchored one with its right edge at 507 pt in both."
+      },
+      "id": "p1-406b987df173",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 93.6,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-8fbe6b976d6e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 113.76,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-1e1d99267e34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 155.52,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-05b05dbd5fef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 144.0,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-1d4ea90dda5f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 192.0,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-f046f8e75398",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 186.24,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-0dcc1ae8ca93",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 72.0,
+        "y": 216.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of the text: all 10 lines match, none is more than 0.19 pt off in height (mean 0.06 pt) or 0.10 pt off sideways."
+      },
+      "id": "p1-7d7c8bb3f5a7",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 15,
+    "duplicate": 0,
+    "total": 15,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -343,13 +343,15 @@ impl AnchorState {
                 let parsed = drawingml::parse_color_from_empty(element, scheme).color;
                 self.apply_color(resolved_or_legacy(parsed, tag, element));
             }
-            b"ext" if !self.saw_shape => {
-                let emu = |name: &[u8]| -> f64 {
-                    xml_util::get_attr_str(element, name)
-                        .and_then(|value| value.parse::<f64>().ok())
-                        .unwrap_or(0.0)
+            // The anchor's own size comes before the object. In a group, an
+            // `a:xfrm` and the entries of an `a:extLst` hold an `ext` as well,
+            // and the entries state no size (issue #2435).
+            b"ext" if !self.saw_shape && self.ext_pt.is_none() => {
+                let points = |name: &[u8]| -> Option<f64> {
+                    let emu: f64 = xml_util::get_attr_str(element, name)?.trim().parse().ok()?;
+                    Some(emu / EMU_PER_POINT)
                 };
-                self.ext_pt = Some((emu(b"cx") / EMU_PER_POINT, emu(b"cy") / EMU_PER_POINT));
+                self.ext_pt = points(b"cx").zip(points(b"cy"));
             }
             _ => {}
         }
