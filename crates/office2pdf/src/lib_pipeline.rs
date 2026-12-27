@@ -356,6 +356,7 @@ fn convert_document(
         None => render::typst_gen::generate_typst_with_options(&doc, options)?,
     };
     let codegen_duration = codegen_start.elapsed();
+    warnings.extend(undescribed_picture_warnings(format, &output));
 
     let compile_start: Instant = Instant::now();
     #[cfg(not(target_arch = "wasm32"))]
@@ -399,6 +400,35 @@ fn convert_document(
             page_count,
         }),
     ))
+}
+
+/// A warning for each picture that an accessible PDF must describe and the document does
+/// not, so that the author learns what a reader of the PDF misses (issue #3017).
+fn undescribed_picture_warnings(
+    format: Format,
+    output: &render::typst_gen::TypstOutput,
+) -> impl Iterator<Item = ConvertWarning> + '_ {
+    /// A logo of a slide master can be on every page.
+    const NAMED_PLACES: usize = 3;
+    output.undescribed_pictures.iter().map(move |picture| {
+        let (mut element, stand_in): (String, &str) = match &picture.name {
+            Some(name) => (format!("picture \"{name}\""), "its name"),
+            None => ("picture".to_string(), "\"Picture\""),
+        };
+        let named: usize = picture.places.len().min(NAMED_PLACES);
+        if named > 0 {
+            element.push_str(" on ");
+            element.push_str(&picture.places[..named].join(", "));
+        }
+        if picture.places.len() > named {
+            element.push_str(&format!(" and {} more", picture.places.len() - named));
+        }
+        ConvertWarning::PartialElement {
+            format: format_label(format).to_string(),
+            element,
+            detail: format!("the document has no description of it, the PDF has {stand_in}"),
+        }
+    })
 }
 
 #[cfg(feature = "pdf-ops")]
@@ -792,6 +822,7 @@ fn convert_bytes_streaming_xlsx(
             options,
             font_context.as_ref(),
         )?;
+        warnings.extend(undescribed_picture_warnings(Format::Xlsx, &output));
         let (pdf, page_count) = render::pdf::compile_to_pdf_with_fonts_counted(
             &output.source,
             &output.images,
@@ -855,6 +886,7 @@ fn convert_bytes_streaming_xlsx(
             Some(output_part),
         )?;
         codegen_duration_total += codegen_start.elapsed();
+        warnings.extend(undescribed_picture_warnings(Format::Xlsx, &output));
         output_part.pages_before += planned_chunk.page_count;
 
         let compile_start: Instant = Instant::now();

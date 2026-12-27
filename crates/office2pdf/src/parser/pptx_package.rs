@@ -2,6 +2,7 @@ use crate::parser::chart_style::parse_chart_with_style;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
 
 use super::*;
+use crate::parser::drawing_description::read_property;
 
 /// Build the .rels path for a given file path.
 ///
@@ -173,11 +174,17 @@ pub(super) fn scan_chart_refs(slide_xml: &str) -> Vec<ChartRef> {
     let mut graphic_frame_cx: i64 = 0;
     let mut graphic_frame_cy: i64 = 0;
     let mut in_graphic_frame_transform = false;
+    let mut description = crate::ir::DrawingDescription::default();
 
     loop {
-        match reader.read_event() {
+        let event = reader.read_event();
+        if let Ok(Event::Start(element) | Event::Empty(element)) = &event {
+            read_property(&mut description, element);
+        }
+        match event {
             Ok(Event::Start(ref element)) => match element.local_name().as_ref() {
                 b"graphicFrame" if !in_graphic_frame => {
+                    description = crate::ir::DrawingDescription::default();
                     in_graphic_frame = true;
                     graphic_frame_x = 0;
                     graphic_frame_y = 0;
@@ -207,6 +214,7 @@ pub(super) fn scan_chart_refs(slide_xml: &str) -> Vec<ChartRef> {
                             cx: graphic_frame_cx,
                             cy: graphic_frame_cy,
                             chart_rid,
+                            description: description.clone(),
                         });
                     }
                 }

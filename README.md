@@ -271,8 +271,8 @@ Native Rust callers can use the same per-conversion path through
 | `--default-paper <SIZE>` | XLSX paper for a sheet with no print settings, as Excel's own default paper: `a4` (default), `letter`, `legal` |
 | `--map-paper` | With `--default-paper letter`, print XLSX sheets that declare A4 on Letter, shrunk unless fitted to pages or declaring `usePrinterDefaults="0"`, as Excel's "Scale content for A4 or 8.5 x 11" paper sizes" does; `--paper` and `--landscape` turn it off |
 | `--landscape` | Force landscape orientation |
-| `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
-| `--pdf-ua` | Produce tagged PDF/UA-1 output for accessibility. PDF/UA requires a title: a document that states none gets its file name without the extension (in the library, `ConvertOptions::fallback_title`) |
+| `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF and describe its pictures as `--pdf-ua` does, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
+| `--pdf-ua` | Produce tagged PDF/UA-1 output for accessibility. PDF/UA requires a title: a document that states none gets its file name without the extension (in the library, `ConvertOptions::fallback_title`). It also requires a description of every picture and equation: a picture without one gets its name in the document, or "Picture", and a warning; an equation gets its text |
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |
 | `--xlsx-ui-script <SCRIPT>` | UI script of the Excel to reproduce: `hangul` (default) or `latin`; picks the theme face for theme (scheme) fonts |
 | `--max-page-columns <N>` | Most pages one XLSX sheet prints across (default 12); columns past them are clipped, with a warning. `0` prints every column, so a cell far to the right can add thousands of pages |
@@ -521,6 +521,9 @@ text boxes, keep a built-in size instead of their own.
 Custom `FloatingShape` values use `FrameAnchor::Text` for both anchors and `None` for both
 alignments, custom `FloatingImage` values `horizontal_anchor: FrameAnchor::Text` with both
 alignments `None`, and custom `DrawingGroupAnchor` values `None` for both alignments.
+Custom `ImageData`, `Chart`, `Shape`, `SmartArt` and `DrawingGroup` values use
+`description: Default::default()`, and custom `MathEquation` values use `text: String::new()`,
+which a tagged PDF reads as "Equation".
 
 ## Unattended issue runner
 

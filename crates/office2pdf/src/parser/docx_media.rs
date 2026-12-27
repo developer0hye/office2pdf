@@ -8,6 +8,8 @@ use super::{
     StyleMap, TextBoxVerticalAlign, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks,
     convert_table, convert_table_in_text_box, withheld_paragraph_block,
 };
+use crate::ir::DrawingDescription;
+use crate::parser::drawing_description::share_out;
 use crate::parser::units::emu_to_pt;
 
 /// The box an inline picture of this size takes on its line. Its bottom edge
@@ -45,6 +47,24 @@ pub(super) fn inline_group_box(extent: InlineGroupExtent, content: Vec<Block>) -
     }
 }
 
+/// Give the shapes and pictures of a drawing group the description of the group.
+///
+/// TODO(text boxes have no description): the group's description is not written where no
+/// shape or picture can take it: in a group of nothing but text boxes, or one whose shapes
+/// and pictures all have their own.
+pub(super) fn describe_group(parts: &mut [Block], group: &DrawingDescription) {
+    let parts = parts.iter_mut().filter_map(|part| match part {
+        Block::FloatingShape(floating) => Some(&mut floating.shape.description),
+        // The frame of a picture, from `group_picture_frame`.
+        Block::FloatingTextBox(frame) => match frame.content.as_mut_slice() {
+            [Block::Image(image)] => Some(&mut image.description),
+            _ => None,
+        },
+        _ => None,
+    });
+    share_out(group, parts);
+}
+
 /// A picture of a drawing group at its place there. A text box turns about its centre, as the
 /// picture does, and stands in the same anchor as the group's shapes, so the children keep
 /// their order.
@@ -71,6 +91,7 @@ pub(super) fn group_picture_frame(
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: picture.description.clone(),
     };
     Some(FloatingTextBox {
         content: vec![Block::Image(image)],
@@ -133,6 +154,7 @@ pub(super) fn extract_drawing_image(
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: metadata.description.clone(),
     };
 
     if pic.position_type == docx_rs::DrawingPositionType::Anchor {
@@ -190,7 +212,11 @@ pub(super) fn extract_drawing_image(
     }
 }
 
-pub(super) fn extract_shape_image(shape: &docx_rs::Shape, images: &ImageMap) -> Option<Block> {
+pub(super) fn extract_shape_image(
+    shape: &docx_rs::Shape,
+    images: &ImageMap,
+    description: DrawingDescription,
+) -> Option<Block> {
     let image_id = shape.image_data.as_ref()?.id.as_str();
     let asset = images.get(image_id)?;
 
@@ -221,6 +247,7 @@ pub(super) fn extract_shape_image(shape: &docx_rs::Shape, images: &ImageMap) -> 
             .as_deref()
             .is_some_and(is_positioned_vml_shape)
             .then(ImageParagraphIndent::default),
+        description,
     }))
 }
 

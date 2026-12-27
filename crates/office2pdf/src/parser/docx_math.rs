@@ -11,7 +11,7 @@ use std::borrow::Cow;
 use quick_xml::Reader;
 use quick_xml::events::Event;
 
-use super::omml::{ARRAY_LINE_STYLE, omml_to_typst};
+use super::omml::{ARRAY_LINE_STYLE, omml_to_text, omml_to_typst};
 use super::xml_util::get_attr_str;
 use crate::ir::{
     Alignment, Block, FixedElementKind, HFInline, HeaderFooter, HeaderFooterShapeContent,
@@ -108,16 +108,16 @@ impl Equations {
         };
         let alignment: Option<Alignment> =
             is_para.then(|| equation_alignment(inner, b"jc")).flatten();
-        let lines: Vec<String> = if is_para {
+        let lines: Vec<EquationLine> = if is_para {
             equation_para_lines(inner)
         } else {
             equation_lines(inner)
         };
-        if lines.iter().all(String::is_empty) {
+        if lines.iter().all(|line| line.content.is_empty()) {
             return String::new();
         }
         let mut runs = String::new();
-        for (index, content) in lines.into_iter().enumerate() {
+        for (index, EquationLine { content, text }) in lines.into_iter().enumerate() {
             if index > 0 {
                 runs.push_str(&format!("<{prefix}r><{prefix}br/></{prefix}r>"));
             }
@@ -128,6 +128,7 @@ impl Equations {
                 ));
                 self.0.push(MathEquation {
                     content,
+                    text,
                     display: false,
                     alignment,
                 });
@@ -465,13 +466,14 @@ fn display_equations_alone_on_a_line(runs: &mut Vec<Run>, style: &mut ParagraphS
         let Some((&first, others)) = equations.split_first().filter(|_| *is_alone) else {
             continue;
         };
-        let content: Vec<String> = equations
+        let (content, text): (Vec<String>, Vec<String>) = equations
             .iter()
             .filter_map(|&index| run_equation(&runs[index]))
-            .map(|equation| equation.content.clone())
-            .collect();
+            .map(|equation| (equation.content.clone(), equation.text.clone()))
+            .unzip();
         if let Some(equation) = run_equation_mut(&mut runs[first]) {
             equation.content = content.join(" ");
+            equation.text = text.join(" ");
             equation.display = true;
             displayed += 1;
         }
@@ -532,10 +534,37 @@ fn equation_alignment(xml: &str, element: &[u8]) -> Option<Alignment> {
     }
 }
 
-/// The lines of an `m:oMathPara`, in Typst math. Equations beside each other
-/// share a line.
-fn equation_para_lines(inner: &str) -> Vec<String> {
-    let mut lines: Vec<String> = Vec::new();
+/// One line of an equation, in Typst math and as text.
+#[derive(Default)]
+struct EquationLine {
+    content: String,
+    text: String,
+}
+
+impl EquationLine {
+    fn new(omml: &str) -> Self {
+        Self {
+            content: omml_to_typst(omml),
+            text: omml_to_text(omml),
+        }
+    }
+
+    fn append(&mut self, next: Self) {
+        for (own, next) in [
+            (&mut self.content, next.content),
+            (&mut self.text, next.text),
+        ] {
+            if !own.is_empty() && !next.is_empty() {
+                own.push(' ');
+            }
+            own.push_str(&next);
+        }
+    }
+}
+
+/// The lines of an `m:oMathPara`. Equations beside each other share a line.
+fn equation_para_lines(inner: &str) -> Vec<EquationLine> {
+    let mut lines: Vec<EquationLine> = Vec::new();
     let mut reader = Reader::from_str(inner);
     loop {
         match reader.read_event() {
@@ -549,11 +578,7 @@ fn equation_para_lines(inner: &str) -> Vec<String> {
                 };
                 let mut added = equation_lines(&equation).into_iter();
                 if let Some(last) = lines.last_mut() {
-                    let first: String = added.next().unwrap_or_default();
-                    if !last.is_empty() && !first.is_empty() {
-                        last.push(' ');
-                    }
-                    last.push_str(&first);
+                    last.append(added.next().unwrap_or_default());
                 }
                 lines.extend(added);
             }
@@ -564,11 +589,11 @@ fn equation_para_lines(inner: &str) -> Vec<String> {
     lines
 }
 
-/// The content of an `m:oMath` in Typst math, split after each run that holds
-/// a line break and stands directly in the equation.
-fn equation_lines(inner: &str) -> Vec<String> {
+/// The content of an `m:oMath`, split after each run that holds a line break and
+/// stands directly in the equation.
+fn equation_lines(inner: &str) -> Vec<EquationLine> {
     let mut reader = Reader::from_str(inner);
-    let mut lines: Vec<String> = Vec::new();
+    let mut lines: Vec<EquationLine> = Vec::new();
     let mut line_start: usize = 0;
     let mut depth: usize = 0;
     let mut breaks_after_run = false;
@@ -582,7 +607,7 @@ fn equation_lines(inner: &str) -> Vec<String> {
                 depth = depth.saturating_sub(1);
                 if depth == 0 && std::mem::take(&mut breaks_after_run) {
                     let end: usize = reader.buffer_position() as usize;
-                    lines.push(omml_to_typst(&inner[line_start..end]));
+                    lines.push(EquationLine::new(&inner[line_start..end]));
                     line_start = end;
                 }
             }
@@ -590,7 +615,7 @@ fn equation_lines(inner: &str) -> Vec<String> {
             Ok(_) => {}
         }
     }
-    lines.push(omml_to_typst(&inner[line_start..]));
+    lines.push(EquationLine::new(&inner[line_start..]));
     lines
 }
 

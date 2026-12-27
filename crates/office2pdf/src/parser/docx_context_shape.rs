@@ -20,10 +20,11 @@ use docx_rs::FromXML;
 use quick_xml::events::{BytesStart, Event};
 
 use crate::ir::{
-    ArrowHead, BorderLineStyle, BorderSide, Color, FloatingShape, FrameAnchor, GradientFill,
-    ImageCrop, Insets, LineCap, LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign,
-    WrapMode,
+    ArrowHead, BorderLineStyle, BorderSide, Color, DrawingDescription, FloatingShape, FrameAnchor,
+    GradientFill, ImageCrop, Insets, LineCap, LineJoin, Shape, ShapeKind, Subpath,
+    TextBoxVerticalAlign, WrapMode,
 };
+use crate::parser::drawing_description::read_property;
 use crate::parser::drawingml::{
     ParsedColor, SchemeColors, is_color_element, line_cap, mirror_outline, mirrored_angle,
     parse_color_from_empty, parse_color_from_start, parse_theme_color_scheme,
@@ -62,6 +63,8 @@ pub(in super::super) struct WpgPicture {
     pub(in super::super) crop: Option<ImageCrop>,
     pub(in super::super) flip_h: bool,
     pub(in super::super) flip_v: bool,
+    /// From its own `pic:cNvPr`, the one place for it in a group.
+    pub(in super::super) description: DrawingDescription,
 }
 
 /// The size that a `wp:inline` states for its group, in points.
@@ -207,6 +210,8 @@ enum PositionAxis {
 /// Mutable accumulator for a single `<w:drawing>` while scanning.
 #[derive(Default)]
 pub(super) struct ShapeBuilder {
+    /// From the `wp:docPr` of the drawing.
+    description: DrawingDescription,
     has_wsp: bool,
     has_wpg: bool,
     has_text_box: bool,
@@ -301,6 +306,7 @@ impl ShapeBuilder {
                 stroke_opacity: self.line_opacity,
                 shadow: None,
                 top_bevel: None,
+                description: self.description,
             },
             width,
             height,
@@ -539,7 +545,14 @@ fn scan_drawing_shapes_with_theme(xml: &str, theme: &ShapeTheme) -> Vec<Option<F
     let mut drawings: Vec<OpenDrawing> = Vec::new();
 
     loop {
-        match reader.read_event_into(&mut buffer) {
+        let event = reader.read_event_into(&mut buffer);
+        if let Ok(Event::Start(element) | Event::Empty(element)) = &event
+            && matches!(element.local_name().as_ref(), b"docPr" | b"decorative")
+            && let Some(drawing) = drawings.last_mut()
+        {
+            read_property(&mut drawing.builder.description, element);
+        }
+        match event {
             Ok(Event::Start(ref element))
                 if is_position_fallback(
                     element,
@@ -1612,7 +1625,7 @@ fn handle_wpg_geometry_element(drawing: &mut WpgDrawingBuilder, element: &BytesS
         match local_name {
             b"blip" => picture.image_id = attribute_value(element, b"embed").unwrap_or_default(),
             b"srcRect" => picture.crop = source_rectangle(element),
-            _ => {}
+            _ => read_property(&mut picture.description, element),
         }
         return;
     }

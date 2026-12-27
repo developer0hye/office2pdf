@@ -44,9 +44,9 @@ use self::lists::{
     build_numbering_map, group_into_lists, label_paragraph,
 };
 use self::media::{
-    DrawingTextBoxPlacement, extract_drawing_image, extract_drawing_text_box_blocks,
-    extract_shape_image, extract_vml_shape_text_box, group_picture_frame, inline_group_box,
-    inline_picture_box,
+    DrawingTextBoxPlacement, describe_group, extract_drawing_image,
+    extract_drawing_text_box_blocks, extract_shape_image, extract_vml_shape_text_box,
+    group_picture_frame, inline_group_box, inline_picture_box,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -1747,6 +1747,7 @@ fn extract_run_children_media(
                 inline_images.len(),
             ];
             if let Some(mut group) = ctx.smartart.consume_next() {
+                group.description = metadata.description.clone();
                 if let Some(anchor) = group.anchor.as_mut() {
                     anchor.wrap_mode = wrap_mode;
                     text_box_blocks.push(Block::DrawingGroup(Box::new(group)));
@@ -1770,8 +1771,9 @@ fn extract_run_children_media(
                 // docx-rs represents only one child from a WPG group. Use the
                 // complete raw-XML group instead to avoid dropping its siblings.
                 let inline_extent = wpg_drawing.inline_extent;
-                let group: Vec<Block> =
+                let mut group: Vec<Block> =
                     convert_wpg_drawing_blocks(wpg_drawing, images, hyperlinks, style_map, ctx);
+                describe_group(&mut group, &metadata.description);
                 match inline_extent {
                     Some(extent) => inline_text_boxes.push(inline_group_box(extent, group)),
                     None => text_box_blocks.extend(group),
@@ -1830,14 +1832,15 @@ fn extract_run_children_media(
             }
         }
         if let docx_rs::RunChild::Shape(shape) = run_child {
-            let vml_text_box: VmlTextBoxInfo = ctx.vml_text_boxes.consume_next();
+            let mut vml_text_box: VmlTextBoxInfo = ctx.vml_text_boxes.consume_next();
+            let description = std::mem::take(&mut vml_text_box.description);
             if let Some(floating_text_box) = extract_vml_shape_text_box(shape, &vml_text_box) {
                 text_box_blocks.push(Block::FloatingTextBox(floating_text_box));
             } else {
                 text_box_blocks.extend(vml_text_box.into_blocks());
             }
 
-            if let Some(img_block) = extract_shape_image(shape, images) {
+            if let Some(img_block) = extract_shape_image(shape, images, description) {
                 inline_images.push(img_block);
             }
         }

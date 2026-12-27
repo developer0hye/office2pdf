@@ -270,6 +270,7 @@ fn test_shape_rotation_codegen() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -299,6 +300,7 @@ fn shape_rotation_keeps_the_declared_box_center_as_its_pivot() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -334,6 +336,7 @@ fn test_shape_opacity_codegen() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -362,6 +365,7 @@ fn test_shape_rotation_and_opacity_codegen() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -452,6 +456,7 @@ fn test_line_arrowhead_uses_place_overlay() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -496,6 +501,7 @@ fn test_polyline_segments_use_place_overlay() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -545,6 +551,7 @@ fn test_rotated_polyline_pre_rotates_points_without_typst_rotate_wrapper() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         }],
     )]);

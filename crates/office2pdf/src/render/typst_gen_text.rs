@@ -4920,7 +4920,7 @@ pub(super) fn generate_run_with_context(
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     if let Some(equation) = run_equation(run) {
-        write_line_equation(out, equation, &run.style, None);
+        write_line_equation(out, equation, &run.style, None, ctx);
         ctx.sets_equations = true;
         return Ok(());
     }
@@ -4975,6 +4975,7 @@ fn generate_runs_with_metrics_in_context(
                     equation,
                     &run.style,
                     inline_box_line.equation_line_spacing,
+                    ctx,
                 );
                 ctx.sets_equations = true;
             } else if let Some(inline_box) = run.inline_box.as_deref() {
@@ -6725,12 +6726,14 @@ fn write_line_equation(
     equation: &MathEquation,
     style: &TextStyle,
     line_spacing: Option<LineSpacing>,
+    ctx: &super::GenCtx,
 ) {
     let math: String = if equation.display {
         format!("$display({})$", equation.content)
     } else {
         format!("${}$", equation.content)
     };
+    let math: String = super::descriptions::described_equation(math, equation, ctx);
     let is_seated =
         |alignment: Alignment| equation.display && equation.alignment == Some(alignment);
     if is_seated(Alignment::Center) || is_seated(Alignment::Right) {

@@ -8,14 +8,15 @@ use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
 use super::chart_style::ChartDefaults;
+use super::drawing_description::read_property;
 use super::drawingml::{self, ColorTransform, SchemeColors};
 use super::xml_util;
 use crate::ir::{
     AxisTickMark, BarBandLayout, Chart, ChartAreaFill, ChartAreaOutline, ChartFillMode,
     ChartGrouping, ChartHost, ChartLine, ChartMarkerStyle, ChartPlotAreaLayout,
     ChartSecondaryValueAxis, ChartSeries, ChartTextStyle, ChartTitleLayout, ChartType,
-    ChartValueAxisRole, Color, DataLabelPosition, DataLabels, LegendPosition, MarkerSymbol,
-    ValueAxisSide,
+    ChartValueAxisRole, Color, DataLabelPosition, DataLabels, DrawingDescription, LegendPosition,
+    MarkerSymbol, ValueAxisSide,
 };
 
 /// Mapping from XML chart element tag names to their corresponding `ChartType`.
@@ -477,6 +478,7 @@ pub(super) fn parse_chart_xml_with_defaults(
             text_font_family: axis.font_family,
             text_style: axis.text_style,
         }),
+        description: Default::default(),
     })
 }
 
@@ -2503,9 +2505,9 @@ fn parse_value_data(reader: &mut Reader<&[u8]>) -> (Vec<f64>, Option<String>) {
 
 /// Scan document.xml for chart relationship IDs.
 ///
-/// Returns `(body_child_index, relationship_id)` tuples for each chart reference
-/// found in drawing elements.
-pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String)> {
+/// Returns `(body_child_index, relationship_id, description)` tuples for each chart
+/// reference found in drawing elements.
+pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String, DrawingDescription)> {
     let mut results = Vec::new();
     let mut reader = Reader::from_str(xml);
 
@@ -2513,9 +2515,17 @@ pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String)> {
     let mut body_child_index: usize = 0;
     let mut depth_in_body: u32 = 0;
     let mut in_graphic_data = false;
+    let mut description = DrawingDescription::default();
 
     loop {
-        match reader.read_event() {
+        let event = reader.read_event();
+        if let Ok(Event::Start(element) | Event::Empty(element)) = &event {
+            if element.local_name().as_ref() == b"drawing" {
+                description = DrawingDescription::default();
+            }
+            read_property(&mut description, element);
+        }
+        match event {
             Ok(Event::Start(ref e)) => {
                 let local = e.local_name();
                 let name = local.as_ref();
@@ -2557,7 +2567,7 @@ pub(crate) fn scan_chart_references(xml: &str) -> Vec<(usize, String)> {
                         if attr.key.local_name().as_ref() == b"id"
                             && let Ok(val) = attr.normalized_value(OOXML_XML_VERSION)
                         {
-                            results.push((body_child_index, val.to_string()));
+                            results.push((body_child_index, val.to_string(), description.clone()));
                         }
                     }
                 }

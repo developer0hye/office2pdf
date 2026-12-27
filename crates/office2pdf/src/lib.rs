@@ -158,6 +158,10 @@ pub fn render_document(doc: &ir::Document) -> Result<Vec<u8>, ConvertError> {
 mod pipeline_tests;
 
 #[cfg(test)]
+#[path = "lib_description_tests.rs"]
+mod description_tests;
+
+#[cfg(test)]
 #[path = "lib_render_tests.rs"]
 mod render_tests;
 

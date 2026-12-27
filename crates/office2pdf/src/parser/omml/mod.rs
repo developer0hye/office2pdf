@@ -3,6 +3,7 @@
 //! Parses OMML XML elements (m:oMath, m:oMathPara) from DOCX documents
 //! and converts them to Typst math notation strings.
 
+mod linear;
 mod text;
 mod unicode;
 
@@ -13,6 +14,7 @@ use typst::utils::default_math_class;
 
 use super::xml_util;
 
+pub(crate) use linear::omml_to_text;
 use text::{LetterStyle, map_equation_array_text, map_math_text, quote_spaces};
 
 // Re-export for test access via `use super::*`

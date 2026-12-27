@@ -5,7 +5,8 @@ use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::ResolveResult;
 
 use super::super::inline_picture::{InlinePicture, PictureTransform};
-use crate::ir::{FrameAlign, FrameAnchor, ImageCrop, Insets, WrapMode};
+use crate::ir::{DrawingDescription, FrameAlign, FrameAnchor, ImageCrop, Insets, WrapMode};
+use crate::parser::drawing_description::read_property;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 
 use super::anchor::{frame_align, frame_anchor};
@@ -19,7 +20,7 @@ const WORD_DRAWING: &[u8] =
     b"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
 
 /// What one `w:drawing` states that the released docx-rs does not expose.
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Default)]
 pub(in super::super) struct DrawingMetadata {
     pub(in super::super) crop: Option<ImageCrop>,
     /// A floating drawing whose `wp:docPr` states `hidden`. Word neither
@@ -41,6 +42,9 @@ pub(in super::super) struct DrawingMetadata {
     /// `wp:anchor` and for a drawing group or canvas. docx-rs keeps the size
     /// of the transform, not the extent, and rounds the rotation to degrees.
     pub(in super::super) inline: Option<InlinePicture>,
+    /// From the drawing's `wp:docPr`, which Word shows and lets the author edit. The
+    /// `pic:cNvPr` of a picture often keeps the file name it was inserted from.
+    pub(in super::super) description: DrawingDescription,
 }
 
 /// A `wp:anchor`'s position and text wrap, as its own children state them.
@@ -155,7 +159,7 @@ impl PictureCropContext {
         } else {
             index + 1
         });
-        drawing.metadata
+        drawing.metadata.clone()
     }
 }
 
@@ -360,12 +364,16 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
         }
         if skipped_depth.is_none() && !skip {
             if let Some((index, _)) = open_drawings.last() {
+                let metadata = &mut drawings[*index].metadata;
+                if is_in_drawing_properties(&path, &uri, &local) {
+                    read_property(&mut metadata.description, &element);
+                }
                 scan_inline_picture(
                     &reader,
                     &element,
                     (uri.as_slice(), local.as_slice()),
                     &path,
-                    &mut drawings[*index].metadata.inline,
+                    &mut metadata.inline,
                 );
             }
             if uri == WORD && local == b"drawing" {
@@ -496,6 +504,17 @@ fn scan_inline_picture(
     {
         transform.size_pt = (length(b"cx"), length(b"cy"));
     }
+}
+
+/// Whether an element is the `wp:docPr` of a drawing or an entry of its extension list.
+fn is_in_drawing_properties(path: &[(Vec<u8>, Vec<u8>)], uri: &[u8], local: &[u8]) -> bool {
+    let is_doc_pr = |uri: &[u8], local: &[u8]| uri == WORD_DRAWING && local == b"docPr";
+    is_doc_pr(uri, local)
+        || path
+            .iter()
+            .rev()
+            .nth(2)
+            .is_some_and(|(uri, local)| is_doc_pr(uri, local))
 }
 
 /// Read one `wp:anchor` element, or one of its position and wrap children,

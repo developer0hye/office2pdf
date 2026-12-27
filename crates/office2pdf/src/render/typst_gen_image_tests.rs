@@ -65,6 +65,7 @@ fn floating_band_picture(
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             },
             wrap_mode,
             horizontal_anchor: FrameAnchor::Text,
@@ -752,6 +753,7 @@ fn make_image(format: ImageFormat, width: Option<f64>, height: Option<f64>) -> B
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: Default::default(),
     })
 }
 
@@ -781,6 +783,7 @@ fn picture_paragraph_spacing_becomes_block_gaps() {
             after: Some(3.0),
         }),
         paragraph_indent: None,
+        description: Default::default(),
     })])]);
     let output = generate_typst(&doc).unwrap();
     assert!(
@@ -847,6 +850,7 @@ fn test_image_crop_preprocesses_raster_asset() {
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: Default::default(),
     })])]);
     let output = generate_typst(&doc).unwrap();
     assert!(
@@ -1080,6 +1084,7 @@ fn test_image_with_border_renders_box_stroke() {
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: Default::default(),
     })])]);
     let output = generate_typst(&doc).unwrap();
     assert!(
@@ -1144,6 +1149,7 @@ fn a_bordered_picture_casts_its_shadow_from_the_stroked_frame() {
                 }),
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -1195,6 +1201,7 @@ fn a_cut_picture_casts_the_shadow_of_its_outline() {
             }),
             paragraph_spacing: None,
             paragraph_indent: None,
+            description: Default::default(),
         };
         let element = FixedElement {
             x: 100.0,
@@ -1289,6 +1296,7 @@ fn a_bordered_picture_rounds_its_shadow_corner_like_the_border_join() {
                     }),
                     paragraph_spacing: None,
                     paragraph_indent: None,
+                    description: Default::default(),
                 }),
             }],
         )]);
@@ -1349,6 +1357,7 @@ fn a_blurred_picture_uses_one_filtered_frame_asset() {
                 }),
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -1410,6 +1419,7 @@ fn test_fixed_image_with_border_uses_rect_overlay() {
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -1464,6 +1474,7 @@ fn a_fixed_picture_flip_is_applied_inside_its_rotation() {
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -1524,6 +1535,7 @@ fn oversized_turned_picture() -> (Document, [(f64, f64); 4]) {
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             }),
         }],
     )]);
@@ -1643,6 +1655,7 @@ fn an_svg_crop_narrows_the_view_box() {
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: Default::default(),
     })])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -1710,6 +1723,7 @@ fn an_uncropped_svg_is_left_alone() {
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: Default::default(),
     })])]);
 
     let output = generate_typst(&doc).unwrap();

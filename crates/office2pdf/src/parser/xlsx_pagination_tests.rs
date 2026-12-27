@@ -148,6 +148,7 @@ fn bar_chart() -> crate::ir::Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -932,6 +933,7 @@ fn test_fit_to_width_scales_an_anchored_line_shape_with_the_grid() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         },
     }];
 
@@ -1573,6 +1575,7 @@ fn sheet_image(x: f64, width: f64) -> crate::ir::SheetImage {
             paragraph_indent: None,
             flip_h: false,
             flip_v: false,
+            description: Default::default(),
         },
         clip_width_pt: None,
     }

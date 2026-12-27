@@ -18,6 +18,7 @@ fn fixed_element_positioned_returns_direct_fields() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     assert!((elem.x() - 10.5).abs() < f64::EPSILON);
@@ -46,6 +47,7 @@ fn floating_image_positioned_maps_offsets_to_xy() {
             shadow: None,
             paragraph_spacing: None,
             paragraph_indent: None,
+            description: Default::default(),
         },
         wrap_mode: WrapMode::Square,
         horizontal_anchor: FrameAnchor::Text,
@@ -81,6 +83,7 @@ fn floating_image_positioned_returns_zero_when_dimensions_absent() {
             shadow: None,
             paragraph_spacing: None,
             paragraph_indent: None,
+            description: Default::default(),
         },
         wrap_mode: WrapMode::None,
         horizontal_anchor: FrameAnchor::Text,
@@ -139,6 +142,7 @@ fn positioned_trait_works_through_dyn_dispatch() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let ftb = FloatingTextBox {
@@ -183,6 +187,7 @@ fn fixed_element_positioned_with_zero_dimensions() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     assert!(elem.x().abs() < f64::EPSILON);

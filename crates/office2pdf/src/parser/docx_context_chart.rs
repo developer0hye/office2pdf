@@ -1,7 +1,10 @@
 use std::cell::RefCell;
 use std::collections::HashMap;
 
-use crate::ir::{Chart, DrawingGroup, DrawingGroupAnchor, FixedElement, FixedElementKind, Insets};
+use crate::ir::{
+    Chart, DrawingDescription, DrawingGroup, DrawingGroupAnchor, FixedElement, FixedElementKind,
+    Insets,
+};
 use crate::parser::chart;
 
 use super::notes::read_zip_text;
@@ -93,6 +96,8 @@ fn chart_at_anchor(
             wrap_mode: anchor.wrap_mode(),
         }),
         effect_extent: Insets::default(),
+        // The chart in it has its own.
+        description: DrawingDescription::default(),
     }
 }
 
@@ -141,7 +146,7 @@ pub(in super::super) fn build_chart_context_from_xml(
         .map(crate::parser::pptx::parse_theme_line_styles)
         .unwrap_or_default();
 
-    for (body_index, relationship_id) in chart_references {
+    for (body_index, relationship_id, description) in chart_references {
         if let Some(chart_path) = chart_relationships.get(&relationship_id)
             && let Some(chart_xml) = read_zip_text(archive, chart_path)
             && let Some(mut chart) = crate::parser::chart_style::parse_chart_with_style(
@@ -150,6 +155,7 @@ pub(in super::super) fn build_chart_context_from_xml(
         {
             chart.theme_accent_colors = theme_accents.clone();
             chart.host = crate::ir::ChartHost::WordProcessing;
+            chart.description = description;
             theme_fonts.resolve_chart_text_fonts(&mut chart);
             // The shapes the chart's own drawing part lays over it, which the
             // chart XML can only name through a relationship (issue #1186).

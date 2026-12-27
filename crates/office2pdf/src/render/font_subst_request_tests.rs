@@ -201,6 +201,7 @@ fn smart_art(text: &str) -> Document {
             text: text.to_string(),
             depth: 0,
         }],
+        description: Default::default(),
     }))
 }
 
@@ -243,6 +244,7 @@ fn picture(families: &str, text: &str) -> ImageData {
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: Default::default(),
     }
 }
 

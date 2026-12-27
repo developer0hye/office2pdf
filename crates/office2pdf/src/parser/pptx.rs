@@ -735,6 +735,7 @@ struct ChartRef {
     cx: i64,
     cy: i64,
     chart_rid: String,
+    description: crate::ir::DrawingDescription,
 }
 
 /// Map from relationship ID → parsed Chart data.

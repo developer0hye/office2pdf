@@ -400,6 +400,7 @@ fn test_floating_image_square_wrap_codegen() {
                     shadow: None,
                     paragraph_spacing: None,
                     paragraph_indent: None,
+                    description: Default::default(),
                 },
                 wrap_mode: WrapMode::Square,
                 horizontal_anchor: FrameAnchor::Text,
@@ -469,6 +470,7 @@ fn test_floating_image_top_and_bottom_codegen() {
                     shadow: None,
                     paragraph_spacing: None,
                     paragraph_indent: None,
+                    description: Default::default(),
                 },
                 wrap_mode: WrapMode::TopAndBottom,
                 horizontal_anchor: FrameAnchor::Text,
@@ -533,6 +535,7 @@ fn test_floating_image_behind_codegen() {
                     shadow: None,
                     paragraph_spacing: None,
                     paragraph_indent: None,
+                    description: Default::default(),
                 },
                 wrap_mode: WrapMode::Behind,
                 horizontal_anchor: FrameAnchor::Text,
@@ -851,6 +854,7 @@ fn test_consecutive_floating_shapes_share_one_anchor_line() {
         stroke_opacity: None,
         shadow: None,
         top_bevel: None,
+        description: Default::default(),
     };
     let doc = make_doc(vec![make_flow_page(vec![
         Block::FloatingShape(FloatingShape {
@@ -913,6 +917,7 @@ fn a_translucent_floating_shape_fill_uses_shape_opacity() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             },
             width: 100.0,
             height: 40.0,
@@ -939,6 +944,7 @@ fn test_codegen_display_math() {
     let doc = make_doc(vec![make_flow_page(vec![Block::MathEquation(
         MathEquation {
             content: "frac(a, b)".to_string(),
+            text: "a/b".to_string(),
             display: true,
             alignment: None,
         },
@@ -957,6 +963,7 @@ fn test_codegen_inline_math() {
     let doc = make_doc(vec![make_flow_page(vec![Block::MathEquation(
         MathEquation {
             content: "x^2".to_string(),
+            text: "x^2".to_string(),
             display: false,
             alignment: None,
         },
@@ -975,6 +982,7 @@ fn test_codegen_complex_math() {
     let doc = make_doc(vec![make_flow_page(vec![Block::MathEquation(
         MathEquation {
             content: "sum_(i=1)^n i".to_string(),
+            text: "∑_(i=1)^n i".to_string(),
             display: true,
             alignment: None,
         },
@@ -1112,6 +1120,7 @@ fn test_gradient_shape_fill_codegen() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1169,6 +1178,7 @@ fn translucent_gradient_ellipse() -> FixedElement {
             stroke_opacity: Some(0.25),
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     }
 }
@@ -1241,6 +1251,7 @@ fn test_light_upward_diagonal_pattern_fill_codegen() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1292,6 +1303,7 @@ fn test_all_pattern_presets_compile_to_pdf() {
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
         })
         .collect();
@@ -1332,6 +1344,7 @@ fn test_shape_shadow_codegen() {
                 opacity: 0.5,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1381,6 +1394,7 @@ fn test_path_shape_casts_its_outline_as_a_shadow() {
                 opacity: 0.35,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1446,6 +1460,7 @@ fn test_open_subpath_casts_an_offset_copy_of_its_stroke() {
                 opacity: 0.35,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1508,6 +1523,7 @@ fn test_blurred_open_subpath_filters_its_stroke_without_filling_it() {
                 opacity: 0.35,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let output =
@@ -1570,6 +1586,7 @@ fn shadowed_rectangle(
                 opacity: 0.35,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     }
 }
@@ -1720,6 +1737,7 @@ fn test_shape_no_shadow_no_extra_output() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1755,6 +1773,7 @@ fn test_rectangle_top_bevel_draws_four_lit_rim_faces() {
                 height: 2.0,
                 light_rig_rotation_deg: 20.0,
             }),
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -1891,6 +1910,7 @@ fn test_shape_shadow_blur_uses_one_continuous_gaussian_asset() {
                 opacity: 0.5,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2020,6 +2040,7 @@ fn test_shadow_silhouette_outsets_by_half_the_outline_width() {
                 opacity: 0.38,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2073,6 +2094,7 @@ fn test_shadow_silhouette_ignores_outline_when_shape_has_none() {
                 opacity: 0.38,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2123,6 +2145,7 @@ fn banner_shadow_output(stroke: Option<BorderSide>, rounded: bool) -> TypstOutpu
                 opacity: 0.38,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2203,6 +2226,7 @@ fn test_shape_shadow_without_blur_keeps_single_duplicate() {
                 opacity: 0.5,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2280,6 +2304,7 @@ fn triangle_shadow_output(stroke: Option<BorderSide>, blur_radius: f64) -> Typst
                 opacity: 1.0,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2407,6 +2432,7 @@ fn test_path_shadow_shrinks_a_hole_while_it_grows_the_outline() {
                 opacity: 1.0,
             }),
             top_bevel: None,
+            description: Default::default(),
         }),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
@@ -2541,6 +2567,7 @@ fn test_inline_text_box_is_emitted_inside_its_anchor_paragraph() {
                             shadow: None,
                             paragraph_spacing: None,
                             paragraph_indent: None,
+                            description: Default::default(),
                         }),
                     ],
                     width: 144.0,
@@ -2913,6 +2940,7 @@ fn drawingml_highlight_covers_the_selected_faces_natural_line_box() {
                         effect_extent: Insets::default(),
                         anchor: None,
                         elements: vec![element],
+                        description: Default::default(),
                     },
                 ))])]);
                 let output = generate_typst_with_options_and_font_context(

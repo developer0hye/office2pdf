@@ -3,8 +3,8 @@ use std::io::Cursor;
 use crate::config::{ConvertOptions, PaperSize};
 use crate::error::{ConvertError, ConvertWarning};
 use crate::ir::{
-    Document, ImageData, Margins, Metadata, Page, PageSize, PaperMap, SheetPage, StyleSheet, Table,
-    TableBorderPaintModel, TableRow,
+    Document, DrawingDescription, ImageData, Margins, Metadata, Page, PageSize, PaperMap,
+    SheetPage, StyleSheet, Table, TableBorderPaintModel, TableRow,
 };
 use crate::parser::Parser;
 
@@ -836,6 +836,7 @@ fn anchored_image(
         shadow: None,
         paragraph_spacing: None,
         paragraph_indent: None,
+        description: anchor.description,
     };
     crate::ir::SheetImage {
         anchor_row: anchor.from_row + 1,
@@ -949,6 +950,7 @@ fn anchored_text_box(
             ext_emu: anchor.geometry.ext_emu,
             data: Vec::new(),
             format: crate::ir::ImageFormat::Png,
+            description: DrawingDescription::default(),
         },
         sheet,
         ctx,
@@ -986,6 +988,7 @@ fn anchored_line_shape(
             ext_emu: anchor.geometry.ext_emu,
             data: Vec::new(),
             format: crate::ir::ImageFormat::Png,
+            description: DrawingDescription::default(),
         },
         sheet,
         ctx,
@@ -1027,6 +1030,7 @@ fn anchored_line_shape(
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: anchor.geometry.description,
         },
     }
 }
@@ -1087,6 +1091,7 @@ fn anchored_chart(
             ext_emu: geometry.ext_emu,
             data: Vec::new(),
             format: crate::ir::ImageFormat::Png,
+            description: DrawingDescription::default(),
         },
         sheet,
         ctx,

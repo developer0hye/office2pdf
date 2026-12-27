@@ -1655,12 +1655,13 @@ fn generate_sparkline_overlay(
     let path = ctx.add_generated_png(data);
     let _ = write!(
         out,
-        "#place(top + left, dx: {}pt, dy: {}pt, image(\"{}\", width: {}pt, height: {}pt, fit: \"stretch\"))",
+        "#place(top + left, dx: {}pt, dy: {}pt, image(\"{}\", width: {}pt, height: {}pt, fit: \"stretch\"{}))",
         format_geometry(scale - inset.left),
         format_geometry(2.0 * scale - inset.top),
         path,
         format_f64(frame_width_pt),
         format_f64(frame_height_pt),
+        descriptions::sparkline_argument(ctx),
     );
 }
 
@@ -3962,10 +3963,9 @@ fn generate_cell_content(
                 }
             }
             Block::MathEquation(math) => {
-                generate_math_equation(out, math);
-                ctx.sets_equations = true;
+                generate_math_equation(out, math, ctx);
             }
-            Block::Chart(chart) => generate_chart(out, chart),
+            Block::Chart(chart) => generate_described_chart(out, chart, ctx),
             Block::PageBreak | Block::ColumnBreak => {}
         }
     }

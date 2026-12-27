@@ -381,6 +381,7 @@ fn test_drawings_shift_with_the_inset_grid() {
             shadow: None,
             paragraph_spacing: None,
             paragraph_indent: None,
+            description: Default::default(),
         },
     });
     page.text_boxes.push(SheetTextBox {
@@ -447,6 +448,7 @@ fn test_drawings_shift_with_the_inset_grid() {
             title_layout: None,
             plot_area_layout: None,
             user_shapes: Vec::new(),
+            description: Default::default(),
         },
     });
 

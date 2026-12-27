@@ -788,6 +788,7 @@ fn an_equation_requests_the_math_font_of_word() {
     page.content
         .push(Block::MathEquation(crate::ir::MathEquation {
             content: "x".to_string(),
+            text: "x".to_string(),
             display: true,
             alignment: None,
         }));
@@ -1770,6 +1771,7 @@ fn test_document_requests_font_families_true_for_a_chart_only_document() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
 
     let doc = Document {

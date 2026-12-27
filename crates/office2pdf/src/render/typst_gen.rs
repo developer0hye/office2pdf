@@ -49,6 +49,8 @@ use self::tables::generate_table;
 use self::text::*;
 use super::font_context::FontSearchContext;
 
+#[path = "typst_gen_descriptions.rs"]
+mod descriptions;
 #[path = "typst_gen_diagrams.rs"]
 mod diagrams;
 #[path = "typst_gen_fmt.rs"]
@@ -72,6 +74,7 @@ mod text;
 
 // The DOCX table min-content measurement routes East Asian codepoints to the
 // run's `w:eastAsia` face the same way rendering does (issue #624).
+pub(crate) use self::descriptions::UndescribedPicture;
 pub(crate) use self::diagrams::chart_uses_data_table;
 pub(crate) use self::tables::header_row_count_covering_rowspans;
 pub(crate) use self::text::{
@@ -102,6 +105,8 @@ pub struct TypstOutput {
     pub source: String,
     /// Files referenced by the markup: images, and an output part's data file.
     pub images: Vec<ImageAsset>,
+    /// The pictures that the output must describe and the document does not.
+    pub(crate) undescribed_pictures: Vec<UndescribedPicture>,
 }
 
 /// Maximum nesting depth for tables-within-tables, matching the parser limit.
@@ -156,6 +161,7 @@ const CAPTION_ENTRY_SPACING_PT: f64 = 16.4;
 
 /// Internal context for tracking image assets during code generation.
 struct GenCtx {
+    descriptions: descriptions::Descriptions,
     /// Whether an equation was written, which needs [`text::write_equation_preamble`].
     sets_equations: bool,
     /// Whether tabs of a Word paragraph were written, which needs
@@ -399,6 +405,7 @@ impl GenCtx {
 
     fn new() -> Self {
         Self {
+            descriptions: descriptions::Descriptions::default(),
             sets_equations: false,
             sets_word_tabs: false,
             sets_unequal_columns: false,
@@ -868,6 +875,7 @@ fn generate_pages(
 
     let preamble_end: usize = out.len();
     let mut ctx = GenCtx::new();
+    ctx.descriptions = descriptions::Descriptions::new(options);
     ctx.page_fields.numbers_restart = numbers_restart;
     ctx.page_fields.in_part = part.is_some();
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
@@ -886,6 +894,9 @@ fn generate_pages(
     if numbers_restart {
         page_numbers::write_document_end(&mut out);
     }
+    let mut helpers = String::new();
+    descriptions::write_described_function(&mut helpers, &ctx);
+    out.insert_str(preamble_end, &helpers);
     if ctx.sets_equations || ctx.sets_word_tabs || ctx.sets_unequal_columns {
         let pages: String = out.split_off(preamble_end);
         if ctx.sets_equations {
@@ -903,6 +914,7 @@ fn generate_pages(
     Ok(TypstOutput {
         source: out,
         images: ctx.images,
+        undescribed_pictures: ctx.descriptions.into_undescribed_pictures(),
     })
 }
 
@@ -961,8 +973,14 @@ fn generate_page_sequence(
                 })?;
                 ctx.flow_section_index += 1;
             }
-            Page::Fixed(fixed) => generate_fixed_page(out, fixed, ctx, options)?,
+            Page::Fixed(fixed) => {
+                ctx.descriptions
+                    .set_place(Some(format!("page {}", index + 1)));
+                generate_fixed_page(out, fixed, ctx, options)?;
+            }
             Page::Sheet(sheet_page) => {
+                ctx.descriptions
+                    .set_place(Some(format!("sheet \"{}\"", sheet_page.name)));
                 generate_table_page(out, sheet_page, ctx, options)?;
             }
         }
@@ -1039,7 +1057,9 @@ fn generate_flow_page(
         }
     }
     if !begins_continuously {
-        let first_page: FirstPageBody = write_flow_page_setup(out, page, &size, false, ctx)?;
+        let first_page: FirstPageBody = descriptions::write_covered(out, ctx, |out, ctx| {
+            write_flow_page_setup(out, page, &size, false, ctx)
+        })?;
         out.push('\n');
         write_first_page_body(out, &first_page);
     }
@@ -1243,7 +1263,9 @@ fn write_continuation_flow_setup(
     ctx.in_flow_body = false;
     ctx.preserve_page_after_spacing = false;
     reset_flow_body_alignment(out, ctx);
-    write_flow_page_setup(out, page, size, true, ctx)?;
+    descriptions::write_covered(out, ctx, |out, ctx| {
+        write_flow_page_setup(out, page, size, true, ctx)
+    })?;
     ctx.in_flow_body = true;
     Ok(())
 }
@@ -1982,14 +2004,16 @@ fn generate_table_page(
         sheet_drawing_layer(page, centering_inset_pt, paint_offset_pt, ctx)
     });
 
-    write_table_page_setup(
-        out,
-        page,
-        &size,
-        ctx,
-        drawings.as_ref().map(|layer| layer.foreground.as_str()),
-        options.drops_blank_sheet_pages(),
-    );
+    descriptions::write_covered(out, ctx, |out, ctx| {
+        write_table_page_setup(
+            out,
+            page,
+            &size,
+            ctx,
+            drawings.as_ref().map(|layer| layer.foreground.as_str()),
+            options.drops_blank_sheet_pages(),
+        );
+    });
     // Excel's A4/Letter paper mapping: the page keeps its own layout and is
     // shrunk onto the mapped paper once laid out (`excel_paper_map`). A sheet
     // page sets no background otherwise, so each sheet states its own, and
@@ -2209,7 +2233,7 @@ fn generate_sheet_grid(
     // A chart no drawing anchors has no worksheet coordinates to overlay it
     // at, so it stays flow content and follows the grid.
     for sheet_chart in charts.iter().filter(|chart| chart.placement.is_none()) {
-        generate_chart(out, &sheet_chart.chart);
+        generate_described_chart(out, &sheet_chart.chart, ctx);
         out.push('\n');
     }
 
@@ -2425,12 +2449,15 @@ fn write_placed_sheet_anchor(
                 (left_pt + placement.x_offset_pt) / coordinate_scale,
                 dy_pt / coordinate_scale,
             );
-            generate_sheet_chart_in(
-                out,
-                &sheet_chart.chart,
-                (placement.width, placement.height),
-                sheet_frame_origin_pt,
-            );
+            let chart: &Chart = &sheet_chart.chart;
+            descriptions::write_described(out, &chart.description, ctx, |out, _| {
+                generate_sheet_chart_in(
+                    out,
+                    chart,
+                    (placement.width, placement.height),
+                    sheet_frame_origin_pt,
+                );
+            });
             if fitted {
                 out.push(']');
             }
@@ -2668,12 +2695,16 @@ fn generate_fixed_element(
             result?;
         }
         FixedElementKind::SmartArt(smartart) => {
-            generate_smartart(out, smartart, elem.width, elem.height);
+            descriptions::write_described(out, &smartart.description, ctx, |out, _| {
+                generate_smartart(out, smartart, elem.width, elem.height);
+            });
         }
         FixedElementKind::Chart(chart) => {
             // A slide chart is laid out at its `<p:graphicFrame>` extent, the
             // way every other fixed element already honours its own.
-            generate_chart_in(out, chart, Some((elem.width, elem.height)));
+            descriptions::write_described(out, &chart.description, ctx, |out, _| {
+                generate_chart_in(out, chart, Some((elem.width, elem.height)));
+            });
         }
     }
 
@@ -8229,12 +8260,11 @@ fn generate_block_inner(
         // A Word list hangs into the margin like its paragraphs.
         Block::List(list) => generate_word_list(out, list, ctx.breaks_hangul_at_eojeol, ctx),
         Block::MathEquation(math) => {
-            generate_math_equation(out, math);
-            ctx.sets_equations = true;
+            generate_math_equation(out, math, ctx);
             Ok(())
         }
         Block::Chart(chart) => {
-            generate_chart(out, chart);
+            generate_described_chart(out, chart, ctx);
             Ok(())
         }
         Block::ColumnBreak => unequal_columns::write_column_break(out, ctx),
@@ -8281,12 +8311,22 @@ fn generate_word_list(
 ///
 /// Display math is rendered as `$ content $` (on its own line, centered).
 /// Inline math is rendered as `$content$`.
-fn generate_math_equation(out: &mut String, math: &MathEquation) {
-    if math.display {
-        let _ = writeln!(out, "$ {} $", math.content);
-    } else {
-        let _ = write!(out, "${}$", math.content);
+fn generate_math_equation(out: &mut String, math: &MathEquation, ctx: &mut GenCtx) {
+    let (space, line_end) = if math.display { (" ", "\n") } else { ("", "") };
+    let markup: String = format!("${space}{}{space}$", math.content);
+    let described: String = descriptions::described_equation(markup, math, ctx);
+    if described.starts_with('[') {
+        out.push('#');
     }
+    let _ = write!(out, "{described}{line_end}");
+    ctx.sets_equations = true;
+}
+
+/// Write a chart of the flow with its description.
+fn generate_described_chart(out: &mut String, chart: &Chart, ctx: &mut GenCtx) {
+    descriptions::write_described(out, &chart.description, ctx, |out, _| {
+        generate_chart(out, chart);
+    });
 }
 
 fn format_insets(insets: &Insets) -> String {
@@ -8414,27 +8454,8 @@ fn generate_image(out: &mut String, img: &ImageData, ctx: &mut GenCtx) {
 
     let path = ctx.add_image(img);
 
-    out.push_str("#image(\"");
-    out.push_str(&path);
-    out.push('"');
-
-    if let Some(w) = img.width {
-        let _ = write!(out, ", width: {}pt", format_f64(w));
-    }
-    if let Some(h) = img.height {
-        let _ = write!(out, ", height: {}pt", format_f64(h));
-    }
-
-    // Typst defaults to fit: "cover" which preserves the image's native
-    // aspect ratio.  When both width and height are specified (common for
-    // PPTX slides), the image must fill its bounding box exactly — e.g.
-    // after a non-uniform group transform the AR may differ from the
-    // pixel data.  "stretch" ensures the rendered size matches.
-    if img.width.is_some() && img.height.is_some() {
-        out.push_str(", fit: \"stretch\"");
-    }
-
-    out.push_str(")\n");
+    descriptions::write_image(out, img, &path, ctx);
+    out.push('\n');
 }
 
 /// Draw an anchored picture of the page's flow at the place its anchor states.
@@ -8444,7 +8465,7 @@ fn generate_body_picture(out: &mut String, picture: &FloatingImage, ctx: &mut Ge
         WrapMode::Behind | WrapMode::InFront | WrapMode::None => {
             let path = ctx.add_image(&picture.image);
             let close: String = anchor::open_unwrapped_picture(out, picture, space_before_pt, ctx);
-            generate_floating_image_content(out, &picture.image, &path);
+            generate_floating_image_content(out, &picture.image, &path, ctx);
             out.push_str(&close);
         }
         WrapMode::TopAndBottom => {
@@ -8453,7 +8474,7 @@ fn generate_body_picture(out: &mut String, picture: &FloatingImage, ctx: &mut Ge
             // TODO(#3043): the offset from the paragraph is lost.
             let place = anchor::AnchoredPlace::of_picture(picture, 0.0);
             let close: &str = anchor::open_place(out, &place, ctx, false);
-            generate_floating_image_content(out, &picture.image, &path);
+            generate_floating_image_content(out, &picture.image, &path, ctx);
             out.push_str(close);
             if let Some(height) = picture.image.height {
                 let _ = writeln!(out, "  #v({}pt)", format_f64(height));
@@ -8504,7 +8525,7 @@ fn generate_floating_image(out: &mut String, fi: &FloatingImage, ctx: &mut GenCt
                 "  #place(top + left, dx: {}pt, dy: 0pt)[",
                 format_f64(fi.offset_x)
             );
-            generate_floating_image_content(out, &fi.image, &path);
+            generate_floating_image_content(out, &fi.image, &path, ctx);
             out.push_str("]\n");
             // Reserve vertical space equal to image height
             if let Some(h) = fi.image.height {
@@ -8520,7 +8541,7 @@ fn generate_floating_image(out: &mut String, fi: &FloatingImage, ctx: &mut GenCt
                 format_f64(fi.offset_x),
                 format_f64(fi.offset_y)
             );
-            generate_floating_image_content(out, &fi.image, &path);
+            generate_floating_image_content(out, &fi.image, &path, ctx);
             out.push_str("]\n");
         }
         WrapMode::Square | WrapMode::Tight => {
@@ -8531,7 +8552,7 @@ fn generate_floating_image(out: &mut String, fi: &FloatingImage, ctx: &mut GenCt
                 format_f64(fi.offset_x),
                 format_f64(fi.offset_y)
             );
-            generate_floating_image_content(out, &fi.image, &path);
+            generate_floating_image_content(out, &fi.image, &path, ctx);
             out.push_str("]\n");
         }
     }
@@ -8546,7 +8567,12 @@ fn generate_floating_image(out: &mut String, fi: &FloatingImage, ctx: &mut GenCt
 /// Typst can clamp the body frame before resolving `origin: center`; pivot on
 /// the unclamped top-left corner and translate it back to Word's centre instead
 /// (issues #1032, #1366).
-fn generate_floating_image_content(out: &mut String, image: &ImageData, path: &str) {
+fn generate_floating_image_content(
+    out: &mut String,
+    image: &ImageData,
+    path: &str,
+    ctx: &mut GenCtx,
+) {
     let rotation = image.rotation_deg.filter(|degrees| *degrees != 0.0);
     let pivot_shift = rotation.and_then(|degrees| {
         image
@@ -8568,21 +8594,7 @@ fn generate_floating_image_content(out: &mut String, image: &ImageData, path: &s
         }
     }
 
-    out.push_str("#image(\"");
-    out.push_str(path);
-    out.push('"');
-    if let Some(width) = image.width {
-        let _ = write!(out, ", width: {}pt", format_f64(width));
-    }
-    if let Some(height) = image.height {
-        let _ = write!(out, ", height: {}pt", format_f64(height));
-    }
-    // DrawingML's frame can have a different aspect ratio from the asset.
-    // Stretch the retained source into that frame instead of cropping it.
-    if image.width.is_some() && image.height.is_some() {
-        out.push_str(", fit: \"stretch\"");
-    }
-    out.push(')');
+    descriptions::write_image(out, image, path, ctx);
 
     if rotation.is_some() {
         out.push(']');
@@ -9152,6 +9164,16 @@ fn generate_drawing_group_overlay(
 }
 
 fn generate_drawing_group_content(
+    out: &mut String,
+    group: &crate::ir::DrawingGroup,
+    ctx: &mut GenCtx,
+) -> Result<(), ConvertError> {
+    descriptions::write_described(out, &group.description, ctx, |out, ctx| {
+        write_drawing_group(out, group, ctx)
+    })
+}
+
+fn write_drawing_group(
     out: &mut String,
     group: &crate::ir::DrawingGroup,
     ctx: &mut GenCtx,

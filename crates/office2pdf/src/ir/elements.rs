@@ -586,6 +586,8 @@ pub struct Chart {
     /// cannot settle, since the relationship it names is resolved by whichever
     /// package holds it, exactly as [`Chart::theme_accent_colors`] is.
     pub user_shapes: Vec<ChartUserShape>,
+    /// From the frame that holds the chart, so the loader that knows the package sets it.
+    pub description: DrawingDescription,
 }
 
 /// The top-left title-box anchor stated by
@@ -1273,6 +1275,9 @@ pub struct MathEquation {
     pub content: String,
     /// Whether this is a display equation (on its own line) vs inline.
     pub display: bool,
+    /// The equation as plain text in one line, such as `x^2/2`, for a reader who cannot
+    /// see it.
+    pub text: String,
     /// Where a display equation stands in a line of a paragraph that has other
     /// lines. `None` leaves it where the paragraph's alignment puts it.
     pub alignment: Option<super::style::Alignment>,
@@ -1305,6 +1310,7 @@ pub struct DrawingGroup {
     pub elements: Vec<super::document::FixedElement>,
     /// None places the frame inline; an anchor positions it independently.
     pub anchor: Option<DrawingGroupAnchor>,
+    pub description: DrawingDescription,
 }
 
 #[derive(Debug, Clone)]
@@ -2201,6 +2207,18 @@ pub enum ImageOutlineGeometry {
     },
 }
 
+/// What a document says about one of its drawings to a reader who cannot see it.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct DrawingDescription {
+    /// The alternative text. `None` where the document states none or a blank one.
+    pub alt_text: Option<String>,
+    /// The name of the drawing in the document, such as "Picture 3".
+    pub name: Option<String>,
+    /// Whether the document marks the drawing as decorative, so that a reader may pass
+    /// over it.
+    pub is_decorative: bool,
+}
+
 /// Image data.
 #[derive(Debug, Clone)]
 pub struct ImageData {
@@ -2249,6 +2267,7 @@ pub struct ImageData {
     /// (flow documents). A picture is a glyph-like inline object, so it starts
     /// where that paragraph's line of text would.
     pub paragraph_indent: Option<ImageParagraphIndent>,
+    pub description: DrawingDescription,
 }
 
 /// The `w:ind` of the paragraph that held an inline picture, in points.
@@ -2328,6 +2347,7 @@ pub struct SmartArtNode {
 pub struct SmartArt {
     /// Nodes extracted from SmartArt data points with hierarchy depth.
     pub items: Vec<SmartArtNode>,
+    pub description: DrawingDescription,
 }
 
 /// A single stop in a gradient fill.
@@ -2614,6 +2634,7 @@ pub struct Shape {
     pub shadow: Option<Shadow>,
     /// Top/front-face bevel effect (rendered on filled rectangles only).
     pub top_bevel: Option<TopBevel>,
+    pub description: DrawingDescription,
 }
 
 /// Shape types.
