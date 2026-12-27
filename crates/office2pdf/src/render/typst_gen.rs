@@ -813,7 +813,7 @@ pub(crate) fn generate_typst_for_output_part(
     let justification = text::WordJustification::of(&doc.styles);
     // What the source says about its fonts travels with it, so a face that states
     // itself sans is not guessed at by name (issue #891).
-    super::font_subst::with_document_fonts(&doc.styles, || {
+    super::font_subst::with_fonts_of(doc, || {
         super::font_subst::with_font_search_context(font_context, || {
             text::with_word_justification(justification, || {
                 let first_pass: TypstOutput =

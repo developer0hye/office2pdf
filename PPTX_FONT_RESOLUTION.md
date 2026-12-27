@@ -44,6 +44,11 @@ After the requested family, candidates are ranked as Office-managed fonts,
 user-provided font paths, other available fonts, and unavailable names. The
 static substitution-table order breaks ties within the same source rank.
 
+A family that the table does not list is different in a presentation: after the
+face for the character set it states, if any, it takes Calibri and its stand-ins
+in that order, wherever the files are. A fixed-pitch family keeps the
+fixed-pitch list.
+
 ## Why PowerPoint Looked Correct
 
 The affected deck does not rely only on theme fonts. It contains explicit

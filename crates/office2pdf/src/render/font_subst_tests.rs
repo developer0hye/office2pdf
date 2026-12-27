@@ -694,6 +694,93 @@ fn the_class_tail_cannot_outrank_an_available_family_substitute() {
     );
 }
 
+/// macOS and Windows come with Times New Roman, but with none of the other
+/// serif faces of the list. Without it a missing Cambria printed in Academy
+/// Engraved LET on a Mac that has no Office.
+#[test]
+fn a_missing_serif_family_can_reach_the_serif_face_of_the_system() {
+    for family in ["Cambria", "Avenir Next LT Pro"] {
+        let painted: String = font_with_fallbacks_for_text(family, "Sales");
+        let position = |face: &str| {
+            painted
+                .find(&format!("\"{face}\""))
+                .unwrap_or_else(|| panic!("{family} offers {face}: {painted}"))
+        };
+        assert!(
+            position("Liberation Serif") < position("Times New Roman"),
+            "the free faces come first: {painted}"
+        );
+        assert!(
+            position("Times New Roman") < position("DejaVu Serif"),
+            "the narrow face comes before the wide one: {painted}"
+        );
+    }
+}
+
+/// PowerPoint for Mac 16.118 printed eleven such families in Calibri, whatever
+/// class they state. Without a list Typst drew them in Abadi Condensed Extra Bold.
+#[test]
+fn a_presentation_takes_calibri_for_a_missing_family_of_any_class() {
+    use DeclaredFontClass::{SansSerif, Serif};
+    let styles = StyleSheet {
+        declared_font_classes: HashMap::from([
+            ("zqb".to_string(), Serif),
+            ("zqc".to_string(), SansSerif),
+        ]),
+        alternate_font_names: HashMap::from([("zqd".to_string(), "Malgun Gothic".to_string())]),
+        ..StyleSheet::default()
+    };
+    with_document_fonts(Application::PowerPoint, &styles, || {
+        for family in ["Zqa", "Zqb", "Zqc", "Zqe Serif"] {
+            assert_eq!(
+                family_candidates(family)[1..3],
+                ["Calibri", "Carlito"],
+                "{family}"
+            );
+        }
+        // The face of the character set comes first.
+        assert_eq!(
+            family_candidates("Zqd")[..3],
+            ["Zqd", "Malgun Gothic", "Calibri"]
+        );
+        // These two are ours, not PowerPoint's: a fixed-pitch family stays one,
+        // and a listed family keeps its own substitutes.
+        assert_eq!(family_candidates("Zqf Mono")[1], "DejaVu Sans Mono");
+        assert_eq!(family_candidates("Cambria")[1], "Caladea");
+    });
+}
+
+/// Excel for Mac 16.118 prints Times New Roman, whose widths Liberation Serif has.
+#[test]
+fn a_workbook_takes_a_serif_face_for_a_missing_family_without_a_class() {
+    with_document_fonts(Application::Excel, &StyleSheet::default(), || {
+        assert_eq!(substitutes("Zqa"), Some(SERIF_SUBSTITUTES));
+        assert_eq!(substitutes("Zqb Sans"), Some(SANS_SERIF_SUBSTITUTES));
+    });
+    assert_eq!(substitutes("Zqa"), None);
+}
+
+/// The same through a compiled page. CI's Mac has no Office, so Cambria is
+/// missing there.
+#[cfg(target_os = "macos")]
+#[test]
+fn cambria_prints_in_a_plain_serif_face_on_every_mac() {
+    let font: String = font_with_fallbacks_for_text("Cambria", "Sales");
+    let runs = crate::render::pdf::compiled_text_runs(&format!("#text(font: {font})[Sales]"), 0)
+        .expect("a line of text compiles");
+    assert!(!runs.is_empty());
+    for run in &runs {
+        assert!(
+            run.family == "Cambria"
+                || run.family == "Caladea"
+                || SERIF_SUBSTITUTES.contains(&run.family.as_str()),
+            "{:?} is printed in {}",
+            run.text,
+            run.family
+        );
+    }
+}
+
 #[test]
 fn a_metrics_lookup_stops_at_the_metric_compatible_substitutes() {
     // A metrics lookup resolves one face and reads its numbers whole, so the
@@ -1996,7 +2083,7 @@ fn a_declared_sans_family_stops_falling_back_to_a_serif() {
         )]),
         ..StyleSheet::default()
     };
-    with_document_fonts(&styles, || {
+    with_document_fonts(Application::Unknown, &styles, || {
         let declared = substitutes("Posterama").expect("a declared class must yield substitutes");
         assert_eq!(declared, SANS_SERIF_SUBSTITUTES);
         // The lookup normalizes, so the spelling at the call site does not matter.
@@ -2703,7 +2790,7 @@ fn a_word_document_takes_words_own_faces_for_a_missing_one() {
     use DeclaredFontClass::{SansSerif, Serif};
     let styles = word_styles(&[("zqb", Serif), ("zqc", SansSerif)], &[]);
     let first_two = |family: &str| -> Vec<String> {
-        with_document_fonts(&styles, || {
+        with_document_fonts(Application::Word, &styles, || {
             fallback_candidates(family, None, ChainPurpose::Metrics)[..2].to_vec()
         })
     };
@@ -2720,7 +2807,7 @@ fn a_word_document_takes_words_own_faces_for_a_missing_one() {
 #[test]
 fn an_alternate_name_comes_before_words_own_faces_but_after_measured_ones() {
     let styles = word_styles(&[], &[("zqa", "Georgia"), ("aptos", "Calibri")]);
-    with_document_fonts(&styles, || {
+    with_document_fonts(Application::Word, &styles, || {
         assert_eq!(family_candidates("Zqa")[..3], ["Zqa", "Georgia", "Cambria"]);
         assert_eq!(
             family_candidates("Aptos")[..3],
@@ -2738,12 +2825,19 @@ fn an_alternate_name_comes_before_words_own_faces_but_after_measured_ones() {
 /// The metrics of a family are cached for the process, not for the document.
 #[test]
 fn two_documents_do_not_share_the_cache_key_of_a_family_they_describe_differently() {
-    let key = |styles: &StyleSheet| with_document_fonts(styles, || family_cache_key("Zqa"));
+    let key = |application: Application, styles: &StyleSheet| {
+        with_document_fonts(application, styles, || family_cache_key("Zqa"))
+    };
     let keys: Vec<String> = vec![
-        key(&StyleSheet::default()),
-        key(&word_styles(&[], &[])),
-        key(&word_styles(&[("zqa", DeclaredFontClass::SansSerif)], &[])),
-        key(&word_styles(&[], &[("zqa", "Georgia")])),
+        key(Application::Unknown, &StyleSheet::default()),
+        key(Application::PowerPoint, &StyleSheet::default()),
+        key(Application::Excel, &StyleSheet::default()),
+        key(Application::Word, &word_styles(&[], &[])),
+        key(
+            Application::Word,
+            &word_styles(&[("zqa", DeclaredFontClass::SansSerif)], &[]),
+        ),
+        key(Application::Word, &word_styles(&[], &[("zqa", "Georgia")])),
     ];
     assert_eq!(keys[0], "zqa");
     let distinct: std::collections::BTreeSet<&String> = keys.iter().collect();
@@ -2753,9 +2847,11 @@ fn two_documents_do_not_share_the_cache_key_of_a_family_they_describe_differentl
 #[test]
 fn a_panic_does_not_leave_the_fonts_of_its_document_behind() {
     let styles = word_styles(&[], &[]);
-    let result = std::panic::catch_unwind(|| with_document_fonts(&styles, || panic!("inner")));
+    let result = std::panic::catch_unwind(|| {
+        with_document_fonts(Application::Word, &styles, || panic!("inner"))
+    });
     assert!(result.is_err());
-    assert!(!is_word_document());
+    assert_eq!(application(), Application::Unknown);
 }
 
 #[test]

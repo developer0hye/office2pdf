@@ -703,17 +703,41 @@ pub(crate) fn declared_font_class(
     }
 }
 
-/// Collect every `<a:latin>` in a part that states its family class.
+/// What the parts of a presentation say about the fonts they name, keyed by
+/// lowercased family name.
+#[derive(Debug, Default)]
+pub(crate) struct DeclaredFonts {
+    pub(crate) classes: HashMap<String, DeclaredFontClass>,
+    /// The face that PowerPoint takes for a missing font of a character set.
+    pub(crate) alternate_names: HashMap<String, String>,
+}
+
+/// What PowerPoint for Mac 16.118 prints in place of a missing font whose
+/// `@charset` is `charset`, a signed byte. It takes Calibri for the others that
+/// were tried: none, 0, 1, 2 and -52 (Cyrillic).
+fn powerpoint_face_of_charset(charset: i8) -> Option<&'static str> {
+    match charset {
+        -128 => Some("Yu Gothic"),
+        -127 => Some("Malgun Gothic"),
+        -122 => Some("Microsoft YaHei"),
+        -120 => Some("Microsoft JhengHei"),
+        -78 => Some("Arial"),
+        _ => None,
+    }
+}
+
+/// Collect the class that every `<a:latin>` of a part states for its family, and
+/// the character set that it, `<a:ea>` and `<a:cs>` state.
 ///
 /// One sweep per part beats threading the attributes through each of the ten
-/// places a run's typeface is read, and the answer is the same: a family's
-/// class does not vary by where it is named.
-pub(crate) fn scan_declared_font_classes(xml: &str, out: &mut HashMap<String, DeclaredFontClass>) {
+/// places a run's typeface is read, and the answer is the same: neither varies
+/// by where a family is named.
+pub(crate) fn scan_declared_fonts(xml: &str, out: &mut DeclaredFonts) {
     let mut reader: Reader<&[u8]> = Reader::from_str(xml);
     loop {
         match reader.read_event() {
             Ok(Event::Empty(ref e)) | Ok(Event::Start(ref e))
-                if e.local_name().as_ref() == b"latin" =>
+                if matches!(e.local_name().as_ref(), b"latin" | b"ea" | b"cs") =>
             {
                 let Some(typeface) = get_attr_str(e, b"typeface") else {
                     continue;
@@ -722,12 +746,22 @@ pub(crate) fn scan_declared_font_classes(xml: &str, out: &mut HashMap<String, De
                 if typeface.starts_with('+') || typeface.trim().is_empty() {
                     continue;
                 }
-                if let Some(class) = declared_font_class(
-                    get_attr_str(e, b"panose").as_deref(),
-                    get_attr_str(e, b"pitchFamily").as_deref(),
-                ) {
-                    out.entry(typeface.trim().to_ascii_lowercase())
-                        .or_insert(class);
+                let family: String = typeface.trim().to_ascii_lowercase();
+                if let Some(face) = get_attr_str(e, b"charset")
+                    .and_then(|charset| charset.trim().parse().ok())
+                    .and_then(powerpoint_face_of_charset)
+                {
+                    out.alternate_names
+                        .entry(family.clone())
+                        .or_insert_with(|| face.to_string());
+                }
+                if e.local_name().as_ref() == b"latin"
+                    && let Some(class) = declared_font_class(
+                        get_attr_str(e, b"panose").as_deref(),
+                        get_attr_str(e, b"pitchFamily").as_deref(),
+                    )
+                {
+                    out.classes.entry(family).or_insert(class);
                 }
             }
             Ok(Event::Eof) | Err(_) => break,

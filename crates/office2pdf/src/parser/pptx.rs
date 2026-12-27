@@ -20,7 +20,7 @@ use crate::ir::{
     TableCell, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextStyle, TopBevel,
 };
 use crate::parser::Parser;
-use crate::parser::drawingml::is_color_element;
+use crate::parser::drawingml::{DeclaredFonts, is_color_element};
 use crate::parser::smartart;
 use crate::parser::units::emu_to_pt;
 
@@ -516,10 +516,9 @@ impl Parser for PptxParser {
         options: &ConvertOptions,
     ) -> Result<(Document, Vec<ConvertWarning>), ConvertError> {
         let mut archive = crate::parser::open_zip(data)?;
-        // A face's declared family class does not vary by where it is named,
+        // What a deck says about a font does not vary by where it is named,
         // so one sweep of the package answers for the whole deck (issue #891).
-        let declared_font_classes: std::collections::HashMap<String, crate::ir::DeclaredFontClass> =
-            scan_package_font_classes(&mut archive);
+        let declared_fonts: DeclaredFonts = scan_package_fonts(&mut archive);
 
         // Extract metadata from docProps/core.xml
         let metadata = crate::parser::metadata::extract_metadata_from_zip(&mut archive);
@@ -648,7 +647,8 @@ impl Parser for PptxParser {
                 metadata,
                 pages,
                 styles: StyleSheet {
-                    declared_font_classes,
+                    declared_font_classes: declared_fonts.classes,
+                    alternate_font_names: declared_fonts.alternate_names,
                     default_language,
                     ..StyleSheet::default()
                 },
@@ -750,12 +750,12 @@ use super::xml_util::get_attr_str;
 mod tests;
 
 /// Sweep every DrawingML part in a package for faces that declare their family
-/// class, so the substitution chooser can prefer the declaration over the name
-/// (issue #891).
-fn scan_package_font_classes<R: std::io::Read + std::io::Seek>(
+/// class or character set, so the substitution chooser can prefer the
+/// declaration over the name (issue #891).
+fn scan_package_fonts<R: std::io::Read + std::io::Seek>(
     archive: &mut zip::ZipArchive<R>,
-) -> std::collections::HashMap<String, crate::ir::DeclaredFontClass> {
-    let mut classes = std::collections::HashMap::new();
+) -> DeclaredFonts {
+    let mut fonts = DeclaredFonts::default();
     let names: Vec<String> = (0..archive.len())
         .filter_map(|index| {
             archive
@@ -775,8 +775,8 @@ fn scan_package_font_classes<R: std::io::Read + std::io::Seek>(
         .collect();
     for name in names {
         if let Ok(xml) = self::package::read_zip_entry(archive, &name) {
-            crate::parser::drawingml::scan_declared_font_classes(&xml, &mut classes);
+            crate::parser::drawingml::scan_declared_fonts(&xml, &mut fonts);
         }
     }
-    classes
+    fonts
 }

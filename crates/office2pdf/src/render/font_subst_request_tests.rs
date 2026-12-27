@@ -409,3 +409,25 @@ fn a_run_requests_each_family_for_the_text_that_it_draws() {
         [request("Arial", TextScript::Korean)]
     );
 }
+
+#[test]
+fn a_document_belongs_to_the_application_of_its_pages() {
+    let picture = picture("Arial", LATIN);
+    let (_, sheet) = picture_documents(&picture)
+        .into_iter()
+        .find(|(_, document)| matches!(document.pages[..], [Page::Sheet(_)]))
+        .expect("one of the places is a sheet");
+    let slide = slide(FixedElementKind::Image(picture));
+    let without_settings = body(run(LATIN, None, None));
+    let mut word = body(run(LATIN, None, None));
+    word.styles.word_compatibility_mode = Some(crate::ir::WordCompatibilityMode::Legacy);
+    for (document, application) in [
+        (sheet, Application::Excel),
+        (slide, Application::PowerPoint),
+        (word, Application::Word),
+        (without_settings, Application::Unknown),
+        (document(Vec::new()), Application::Unknown),
+    ] {
+        assert_eq!(Application::of(&document), application);
+    }
+}

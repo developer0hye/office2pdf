@@ -9,7 +9,9 @@ use super::xlsx_style::{
     apply_rich_run_font, extract_cell_alignment, extract_cell_background, extract_cell_borders,
     extract_cell_text_style, extract_style_background, resolve_style_color,
 };
-use crate::ir::{BorderSide, CellBorder, Color, Insets, SheetLineExtent, TableCell, TextStyle};
+use crate::ir::{
+    BorderSide, CellBorder, Color, Insets, SheetLineExtent, StyleSheet, TableCell, TextStyle,
+};
 
 /// The last addressable spreadsheet column (XFD), bounding how far a text
 /// overflow may extend the printed range.
@@ -808,6 +810,70 @@ pub(super) fn extract_normal_font(
         theme_scheme,
         theme_ui_script_faces,
     })
+}
+
+/// What Excel for Mac 16.118 prints in place of a missing font of the East Asian
+/// character set `charset`.
+fn excel_face_of_charset(charset: u8) -> Option<&'static str> {
+    match charset {
+        128 => Some("MS Mincho"),
+        129 => Some("Malgun Gothic"),
+        134 => Some("SimSun"),
+        136 => Some("PMingLiU"),
+        _ => None,
+    }
+}
+
+/// What the workbook says about its fonts: the face that Excel takes for the
+/// character set of each `<font>` in `xl/styles.xml`.
+pub(super) fn extract_declared_fonts(data: &[u8]) -> StyleSheet {
+    use quick_xml::events::Event;
+    use std::io::Read;
+
+    let mut alternate_font_names: HashMap<String, String> = HashMap::new();
+    let mut xml = String::new();
+    let is_read: bool =
+        zip::ZipArchive::new(std::io::Cursor::new(data)).is_ok_and(|mut archive| {
+            archive
+                .by_name("xl/styles.xml")
+                .is_ok_and(|mut file| file.read_to_string(&mut xml).is_ok())
+        });
+    let mut reader = quick_xml::Reader::from_str(if is_read { &xml } else { "" });
+    let mut name: Option<String> = None;
+    let mut face: Option<&'static str> = None;
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(ref e)) if e.local_name().as_ref() == b"font" => {
+                (name, face) = (None, None);
+            }
+            Ok(Event::Empty(ref e)) => match e.local_name().as_ref() {
+                b"name" => name = crate::parser::xml_util::get_attr_str(e, b"val"),
+                b"charset" => {
+                    face = crate::parser::xml_util::get_attr_str(e, b"val")
+                        .and_then(|charset| charset.trim().parse().ok())
+                        .and_then(excel_face_of_charset);
+                }
+                _ => {}
+            },
+            Ok(Event::End(ref e)) => match e.local_name().as_ref() {
+                b"font" => {
+                    if let (Some(name), Some(face)) = (name.take(), face.take()) {
+                        alternate_font_names
+                            .entry(name.trim().to_ascii_lowercase())
+                            .or_insert_with(|| face.to_string());
+                    }
+                }
+                b"fonts" => break,
+                _ => {}
+            },
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
+    StyleSheet {
+        alternate_font_names,
+        ..StyleSheet::default()
+    }
 }
 
 /// Read an explicit workbook indexed-colour palette. With no such table,
