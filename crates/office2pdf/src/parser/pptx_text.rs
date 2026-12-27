@@ -719,10 +719,12 @@ pub(super) fn extract_paragraph_props(
             _ => None,
         };
     }
-    if let Some(val) = get_attr_str(e, b"rtl")
-        && (val == "1" || val == "true")
-    {
-        style.direction = Some(TextDirection::Rtl);
+    // `rtl="0"` counts as well: it takes back what a list style or the master states.
+    if let Some(val) = get_attr_str(e, b"rtl") {
+        style.direction = Some(match val.as_str() {
+            "1" | "true" => TextDirection::Rtl,
+            _ => TextDirection::Ltr,
+        });
     }
     if let Some(value) = get_attr_i64(e, b"marL") {
         style.indent_left = Some(emu_to_pt(value));
