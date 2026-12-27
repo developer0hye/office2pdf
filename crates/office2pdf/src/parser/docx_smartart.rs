@@ -100,7 +100,9 @@ impl SmartArtContext {
                                         offset_x: 0.0,
                                         offset_y: 0.0,
                                         horizontal_anchor: FrameAnchor::Text,
+                                        horizontal_align: None,
                                         vertical_anchor: FrameAnchor::Text,
+                                        vertical_position_align: None,
                                         wrap_mode: WrapMode::None,
                                     })
                                 }
@@ -119,12 +121,10 @@ impl SmartArtContext {
                                 b"positionH" | b"positionV" => {
                                     frame.horizontal_position = name.as_ref() == b"positionH";
                                     if let Some(anchor) = frame.anchor.as_mut() {
-                                        let relative =
-                                            match attribute(&element, b"relativeFrom").as_deref() {
-                                                Some("page") => FrameAnchor::Page,
-                                                Some("margin") => FrameAnchor::Margin,
-                                                _ => FrameAnchor::Text,
-                                            };
+                                        let relative: FrameAnchor =
+                                            attribute(&element, b"relativeFrom")
+                                                .map(|value| super::contexts::anchor_frame(&value))
+                                                .unwrap_or_default();
                                         if frame.horizontal_position {
                                             anchor.horizontal_anchor = relative;
                                         } else {

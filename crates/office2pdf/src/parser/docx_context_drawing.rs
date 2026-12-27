@@ -5,6 +5,7 @@ use crate::parser::pptx::ThemeLineStyle;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::events::BytesStart;
 
+use super::anchor::{frame_align, frame_anchor};
 use super::docx_context_shape::{ShapeBuilder, ShapeScanState, ShapeTheme};
 use super::paragraph_cursor::hides_its_drawings;
 
@@ -151,12 +152,12 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
             }
             Ok(quick_xml::events::Event::Text(ref text)) if in_horizontal_align => {
                 if let Ok(value) = text.xml_content(OOXML_XML_VERSION) {
-                    horizontal_align = drawing_alignment(&value);
+                    horizontal_align = frame_align(value.trim());
                 }
             }
             Ok(quick_xml::events::Event::Text(ref text)) if in_vertical_align => {
                 if let Ok(value) = text.xml_content(OOXML_XML_VERSION) {
-                    vertical_position_align = drawing_vertical_alignment(&value);
+                    vertical_position_align = frame_align(value.trim());
                 }
             }
             Ok(quick_xml::events::Event::End(ref element)) => match element.local_name().as_ref() {
@@ -200,35 +201,16 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
     result
 }
 
-fn drawing_alignment(value: &str) -> Option<FrameAlign> {
-    match value.trim() {
-        "left" | "start" => Some(FrameAlign::Start),
-        "center" => Some(FrameAlign::Center),
-        "right" | "end" => Some(FrameAlign::End),
-        _ => None,
-    }
-}
-
-fn drawing_vertical_alignment(value: &str) -> Option<FrameAlign> {
-    match value.trim() {
-        "top" | "start" => Some(FrameAlign::Start),
-        "center" => Some(FrameAlign::Center),
-        "bottom" | "end" => Some(FrameAlign::End),
-        _ => None,
-    }
-}
-
 fn drawing_position_anchor(element: &BytesStart<'_>) -> FrameAnchor {
     element
         .attributes()
         .flatten()
         .find(|attribute| attribute.key.local_name().as_ref() == b"relativeFrom")
-        .map(|attribute| match attribute.value.as_ref() {
-            b"page" => FrameAnchor::Page,
-            b"margin" => FrameAnchor::Margin,
-            _ => FrameAnchor::Text,
+        .and_then(|attribute| {
+            let value = std::str::from_utf8(attribute.value.as_ref()).ok()?;
+            Some(frame_anchor(value))
         })
-        .unwrap_or(FrameAnchor::Text)
+        .unwrap_or_default()
 }
 
 fn text_box_info(

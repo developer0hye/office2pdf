@@ -3705,6 +3705,44 @@ fn a_header_tab_places_its_segment_exactly_like_a_body_tab() {
 
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
+fn a_tab_that_ends_a_full_header_line_moves_nothing_to_the_next_one() {
+    // The third text ends at a right stop that is the edge of the text, so no room is left
+    // for the tab behind it. Word 16.118 for Mac keeps all three on the line, with pictures
+    // in the place of the texts as well (issue #3038).
+    let texts: [&str; 4] = ["Left", "Middle", "Margin", ""];
+    let head = running_head(
+        &texts,
+        vec![
+            stop(225.6, TabAlignment::Center),
+            stop(451.28, TabAlignment::Right),
+        ],
+    );
+    let Page::Flow(mut flow) = make_flow_page(vec![make_paragraph("Body")]) else {
+        unreachable!()
+    };
+    flow.header = Some(crate::ir::HeaderFooter {
+        paragraphs: vec![head],
+        ..HeaderFooter::default()
+    });
+    let source: String = generate_typst(&make_doc(vec![Page::Flow(flow)]))
+        .unwrap()
+        .source;
+
+    let runs = crate::render::pdf::compiled_text_runs(&source, 0).unwrap();
+    let baselines: Vec<f64> = texts[..3]
+        .iter()
+        .map(|text| {
+            runs.iter()
+                .find(|run| run.text == *text)
+                .unwrap_or_else(|| panic!("no '{text}' in {runs:?}"))
+                .baseline_pt
+        })
+        .collect();
+    assert_eq!(baselines, [baselines[0]; 3]);
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
 fn a_header_tab_leader_takes_the_tab_runs_formatting_like_a_body_tab() {
     // A leader is the tab character's own ink, in the run holding the tab
     // (issue #2244). Header tabs are written by a separate path from body

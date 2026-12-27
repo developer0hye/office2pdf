@@ -402,7 +402,7 @@ fn parse_notes_xml(
                     }
                     b"srcRect" => {
                         if let Some(picture) = picture.as_mut() {
-                            picture.crop = source_rectangle(&reader, element);
+                            picture.crop = source_rectangle(element);
                         }
                     }
                     b"t" => in_text = true,

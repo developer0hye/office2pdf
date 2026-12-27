@@ -1605,6 +1605,9 @@ fn build_docx_with_styles_xml(document_xml: &str, styles_xml: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_anchor_position_tests.rs"]
+mod anchor_position_tests;
 #[path = "docx_bidi_tests.rs"]
 mod bidi_tests;
 #[path = "docx_chart_metadata_tests.rs"]
@@ -1637,6 +1640,9 @@ mod framed_bullet_tests;
 #[path = "docx_framed_hanging_tests.rs"]
 mod framed_hanging_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_group_picture_tests.rs"]
+mod group_picture_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_heading_weight_tests.rs"]
 mod heading_weight_tests;
 #[path = "docx_hf_table_field_tests.rs"]
@@ -1645,6 +1651,9 @@ mod hf_table_field_tests;
 mod hidden_drawing_tests;
 #[path = "docx_horizontal_rule_tests.rs"]
 mod horizontal_rule_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_inline_picture_tests.rs"]
+mod inline_picture_tests;
 #[path = "docx_layout_rtl_tests.rs"]
 mod layout_rtl_tests;
 #[path = "docx_line_break_tests.rs"]

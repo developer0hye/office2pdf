@@ -1,3 +1,4 @@
+use super::line_pictures::generate_line_picture;
 use super::*;
 use std::borrow::Cow;
 use std::collections::HashMap;
@@ -3913,10 +3914,10 @@ fn generate_cell_content(
                     generate_table(out, &table.table, ctx)?;
                 }
             }
-            Block::Image(img) => generate_image(out, img, ctx),
+            Block::Image(img) => generate_line_picture(out, img, ctx),
             Block::InlineImages(images) => {
                 for image in images {
-                    generate_image(out, image, ctx);
+                    generate_line_picture(out, image, ctx);
                 }
             }
             Block::FloatingImage(fi)

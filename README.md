@@ -297,9 +297,14 @@ line, in run order, with its bottom edge on the baseline; in the IR it rides
 `Run::inline_box`. In the body and in table cells, pictures with no text beside
 them remain `Image` or `InlineImages` blocks; in a header or footer paragraph
 outside a table every inline picture of a stated size rides a run.
+An inline picture is scaled evenly into its extent, which is its room on the line,
+and is turned and mirrored in it. An inline DOCX drawing group rides a run in the
+same way, with its shapes and pictures at their places in the group. A rotation or
+flip of the group itself is not applied, and an inline group in a header or footer
+paragraph outside a table is not drawn.
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
-Published library builds can omit DOCX picture rotation.
+Published library builds can omit the rotation of anchored DOCX pictures.
 
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
 bounds, including split rows and continuation fragments of merged cells.
@@ -504,6 +509,18 @@ blocks; inline frames reserve their effect extents. Picture fills apply source
 crops and signed stretch rectangles before shape clipping. Unavailable linked caches
 and presets that the standard does not name produce warnings.
 Header and footer diagrams are not yet imported.
+
+Anchored text boxes, shapes, groups, pictures and charts of a DOCX body stand in the frames
+that their `wp:positionH` and `wp:positionV` name. Not covered yet: text boxes, pictures and
+diagrams that text wraps beside, and diagrams with text above and below them, which float at
+the top of the page; the offset from its paragraph of a picture with text above and below it;
+aligned drawings in table cells, which do not align to the cell; and the offset of an anchored
+chart positioned in percent. Inline and wrapped charts, and charts in groups, table cells and
+text boxes, keep a built-in size instead of their own.
+
+Custom `FloatingShape` values use `FrameAnchor::Text` for both anchors and `None` for both
+alignments, custom `FloatingImage` values `horizontal_anchor: FrameAnchor::Text` with both
+alignments `None`, and custom `DrawingGroupAnchor` values `None` for both alignments.
 
 ## Unattended issue runner
 

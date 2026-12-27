@@ -1,12 +1,15 @@
+use std::cell::RefCell;
 use std::collections::HashMap;
 
-use crate::ir::Chart;
+use crate::ir::{Chart, DrawingGroup, DrawingGroupAnchor, FixedElement, FixedElementKind, Insets};
 use crate::parser::chart;
 
 use super::notes::read_zip_text;
+use super::picture::{AnchorPlacement, PictureCropContext};
 
 pub(in super::super) struct ChartContext {
-    charts: HashMap<usize, Vec<Chart>>,
+    /// The charts of each body child with their relationship ids.
+    charts: HashMap<usize, Vec<(String, Chart)>>,
 }
 
 impl ChartContext {
@@ -17,7 +20,79 @@ impl ChartContext {
     }
 
     pub(in super::super) fn take(&mut self, index: usize) -> Vec<Chart> {
-        self.charts.remove(&index).unwrap_or_default()
+        let charts: Vec<(String, Chart)> = self.charts.remove(&index).unwrap_or_default();
+        charts.into_iter().map(|(_, chart)| chart).collect()
+    }
+
+    /// Takes the charts out that stand at the place of an anchor instead of below their
+    /// paragraph (issue #2313).
+    ///
+    /// TODO(charts in the flow): an inline chart, one that text wraps around and one in a group,
+    /// a table cell or a text box keep the size the renderer gives every chart instead of their
+    /// own.
+    ///
+    /// TODO(positions in percent): the offset that Word repeats beside them is not read, so such
+    /// a chart stands at the start of its frame.
+    pub(in super::super) fn take_anchored(
+        &mut self,
+        drawings: &PictureCropContext,
+    ) -> AnchoredCharts {
+        let placed: HashMap<usize, DrawingGroup> = drawings
+            .anchored_charts()
+            .filter_map(|(drawing, relationship_id, anchor, size_pt)| {
+                let chart: Chart = self.take_related(relationship_id)?;
+                Some((drawing, chart_at_anchor(chart, &anchor, size_pt)))
+            })
+            .collect();
+        AnchoredCharts(RefCell::new(placed))
+    }
+
+    fn take_related(&mut self, relationship_id: &str) -> Option<Chart> {
+        self.charts.values_mut().find_map(|charts| {
+            let index: usize = charts.iter().position(|(id, _)| id == relationship_id)?;
+            Some(charts.remove(index).1)
+        })
+    }
+}
+
+/// The charts that stand at the place of an anchor, by the number of their drawing.
+#[derive(Default)]
+pub(in super::super) struct AnchoredCharts(RefCell<HashMap<usize, DrawingGroup>>);
+
+impl AnchoredCharts {
+    /// The chart of a drawing, which `DrawingMetadata::chart` numbers.
+    pub(in super::super) fn take(&self, drawing: Option<usize>) -> Option<DrawingGroup> {
+        self.0.borrow_mut().remove(&drawing?)
+    }
+}
+
+/// A chart that fills a frame at the offsets of its anchor. `place_drawing` names what they
+/// count from.
+fn chart_at_anchor(
+    chart: Chart,
+    anchor: &AnchorPlacement,
+    (width, height): (f64, f64),
+) -> DrawingGroup {
+    DrawingGroup {
+        width,
+        height,
+        elements: vec![FixedElement {
+            x: 0.0,
+            y: 0.0,
+            width,
+            height,
+            kind: FixedElementKind::Chart(Box::new(chart)),
+        }],
+        anchor: Some(DrawingGroupAnchor {
+            offset_x: anchor.horizontal.offset_pt.unwrap_or(0.0),
+            offset_y: anchor.vertical.offset_pt.unwrap_or(0.0),
+            horizontal_anchor: anchor.horizontal.frame(),
+            horizontal_align: None,
+            vertical_anchor: anchor.vertical.frame(),
+            vertical_position_align: None,
+            wrap_mode: anchor.wrap_mode(),
+        }),
+        effect_extent: Insets::default(),
     }
 }
 
@@ -25,7 +100,7 @@ pub(in super::super) fn build_chart_context_from_xml(
     doc_xml: Option<&str>,
     archive: &mut zip::ZipArchive<std::io::Cursor<&[u8]>>,
 ) -> ChartContext {
-    let mut charts: HashMap<usize, Vec<Chart>> = HashMap::new();
+    let mut charts: HashMap<usize, Vec<(String, Chart)>> = HashMap::new();
 
     let Some(doc_xml) = doc_xml else {
         return ChartContext { charts };
@@ -86,7 +161,10 @@ pub(in super::super) fn build_chart_context_from_xml(
                 &theme_fonts,
                 &theme_line_styles,
             );
-            charts.entry(body_index).or_default().push(chart);
+            charts
+                .entry(body_index)
+                .or_default()
+                .push((relationship_id, chart));
         }
     }
 

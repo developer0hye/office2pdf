@@ -153,6 +153,24 @@ pub enum FrameAlign {
     Start,
     Center,
     End,
+    /// The edge at the binding: `Start` on a page with an odd number, `End` on one with an
+    /// even number.
+    Inside,
+    /// The edge away from the binding.
+    Outside,
+}
+
+impl FrameAlign {
+    /// The edge this names on a page with an odd or an even number.
+    pub(crate) fn on_page(self, is_odd: bool) -> Self {
+        match self {
+            Self::Inside if is_odd => Self::Start,
+            Self::Inside => Self::End,
+            Self::Outside if is_odd => Self::End,
+            Self::Outside => Self::Start,
+            edge => edge,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -164,14 +182,31 @@ pub enum FrameAnchor {
     LeadingMargin,
     /// The page margin after it: `rightMargin` or `bottomMargin`.
     TrailingMargin,
+    /// The page margin at the binding: the leading one on a page with an odd number, the
+    /// trailing one on a page with an even number.
+    InsideMargin,
+    /// The page margin away from the binding.
+    OutsideMargin,
     #[default]
     Text,
 }
 
 impl FrameAnchor {
+    /// The reference this names on a page with an odd or an even number.
+    pub(crate) fn on_page(self, is_odd: bool) -> Self {
+        match self {
+            Self::InsideMargin if is_odd => Self::LeadingMargin,
+            Self::InsideMargin => Self::TrailingMargin,
+            Self::OutsideMargin if is_odd => Self::TrailingMargin,
+            Self::OutsideMargin => Self::LeadingMargin,
+            reference => reference,
+        }
+    }
+
     /// Where on the page this reference starts along one axis and how long it
     /// is, in points. [`Self::Text`] takes the area between the margins; a
     /// caller that knows its column or paragraph measures from that instead.
+    /// The page has an odd number unless [`Self::on_page`] settled it before.
     pub(crate) fn page_span(
         self,
         page_extent: f64,
@@ -184,8 +219,10 @@ impl FrameAnchor {
                 leading_margin,
                 (page_extent - leading_margin - trailing_margin).max(0.0),
             ),
-            Self::LeadingMargin => (0.0, leading_margin),
-            Self::TrailingMargin => (page_extent - trailing_margin, trailing_margin),
+            Self::LeadingMargin | Self::InsideMargin => (0.0, leading_margin),
+            Self::TrailingMargin | Self::OutsideMargin => {
+                (page_extent - trailing_margin, trailing_margin)
+            }
         }
     }
 }
@@ -1275,7 +1312,11 @@ pub struct DrawingGroupAnchor {
     pub offset_x: f64,
     pub offset_y: f64,
     pub horizontal_anchor: FrameAnchor,
+    /// `<wp:align>` of the horizontal position, in place of `offset_x`.
+    pub horizontal_align: Option<FrameAlign>,
     pub vertical_anchor: FrameAnchor,
+    /// `<wp:align>` of the vertical position, in place of `offset_y`.
+    pub vertical_position_align: Option<FrameAlign>,
     pub wrap_mode: WrapMode,
 }
 
@@ -1284,8 +1325,14 @@ pub struct DrawingGroupAnchor {
 pub struct FloatingImage {
     pub image: ImageData,
     pub wrap_mode: WrapMode,
+    /// Horizontal reference frame from DrawingML `wp:positionH/@relativeFrom`.
+    pub horizontal_anchor: FrameAnchor,
+    /// `<wp:align>` of the horizontal position, in place of `offset_x`.
+    pub horizontal_align: Option<FrameAlign>,
     /// Vertical reference frame from DrawingML `wp:positionV/@relativeFrom`.
     pub vertical_anchor: FloatingImageVerticalAnchor,
+    /// `<wp:align>` of the vertical position, in place of `offset_y`.
+    pub vertical_position_align: Option<FrameAlign>,
     /// Horizontal offset in points from the anchor reference.
     pub offset_x: f64,
     /// Vertical offset in points from the anchor reference.
@@ -1304,6 +1351,21 @@ pub enum FloatingImageVerticalAnchor {
     Page,
     Paragraph,
     TopMargin,
+}
+
+impl FloatingImageVerticalAnchor {
+    /// The reference frame every other drawing states for the same source.
+    pub(crate) fn frame_anchor(self) -> FrameAnchor {
+        match self {
+            Self::Page => FrameAnchor::Page,
+            Self::Margin => FrameAnchor::Margin,
+            Self::TopMargin => FrameAnchor::LeadingMargin,
+            Self::BottomMargin => FrameAnchor::TrailingMargin,
+            Self::InsideMargin => FrameAnchor::InsideMargin,
+            Self::OutsideMargin => FrameAnchor::OutsideMargin,
+            Self::Line | Self::Paragraph => FrameAnchor::Text,
+        }
+    }
 }
 
 /// A floating text box with positioning, size, and text wrap mode.
@@ -1352,6 +1414,9 @@ pub struct FloatingTextBox {
 /// #1690, #1889). An inline cached diagram, and an inline picture that shares
 /// its paragraph with text, ride the line in the same box (issue #2227), as does
 /// every inline picture of a stated size in a header or footer (issue #2164).
+/// So does an inline drawing group: the content of its box is the group's
+/// children, [`Block::FloatingShape`] and [`Block::FloatingTextBox`], at their
+/// places in the group (issue #3037).
 ///
 /// A box that holds one [`Block::MathEquation`] and nothing else is the
 /// equation itself: it is set in the line without a box, so its size is not
@@ -1360,12 +1425,14 @@ pub struct FloatingTextBox {
 pub struct InlineTextBox {
     /// The box's own flow, including paragraphs, tables, and pictures.
     pub content: Vec<Block>,
-    /// On-page width in points, from `wp:extent`.
+    /// On-page width in points, from `wp:extent`. A drawing group and a turned
+    /// picture add their `wp:effectExtent` to it.
     pub width: f64,
-    /// On-page height in points, from `wp:extent`.
+    /// On-page height in points, from `wp:extent`, as the width.
     pub height: f64,
     /// Distance from the box's edges to its text: the insets of `wps:bodyPr`
-    /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline.
+    /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline. For a
+    /// drawing group, its `wp:effectExtent`.
     pub padding: Insets,
     /// Where the text stands in the box when it does not fill it, from the
     /// `anchor` of `wps:bodyPr`.
@@ -1374,6 +1441,28 @@ pub struct InlineTextBox {
     pub stroke: Option<BorderSide>,
     /// Background fill from the shape's `a:solidFill`.
     pub fill: Option<Color>,
+}
+
+impl InlineTextBox {
+    /// Whether the box is a drawing on its line, a cached diagram or a drawing
+    /// group, and not a text box or a picture.
+    pub(crate) fn is_drawing(&self) -> bool {
+        self.is_drawing_group()
+            || self
+                .content
+                .iter()
+                .any(|block| matches!(block, Block::DrawingGroup(_)))
+    }
+
+    /// Whether the box is a DOCX drawing group. It holds nothing but the
+    /// group's children, while the text of a text box ends with a paragraph.
+    pub(crate) fn is_drawing_group(&self) -> bool {
+        !self.content.is_empty()
+            && self
+                .content
+                .iter()
+                .all(|block| matches!(block, Block::FloatingShape(_) | Block::FloatingTextBox(_)))
+    }
 }
 
 /// A floating geometric shape (rectangle, line/arrow, ellipse, …) positioned
@@ -1387,6 +1476,16 @@ pub struct FloatingShape {
     pub width: f64,
     /// On-page bounding-box height in points (from `wp:extent`).
     pub height: f64,
+    /// Reference frame for the source's horizontal position.
+    pub horizontal_anchor: FrameAnchor,
+    /// The edge of `horizontal_anchor` the shape stands at when the source uses
+    /// `<wp:align>`; `offset_x` counts from there.
+    pub horizontal_align: Option<FrameAlign>,
+    /// Reference frame for the source's vertical position.
+    pub vertical_anchor: FrameAnchor,
+    /// The edge of `vertical_anchor` the shape stands at when the source uses
+    /// `<wp:align>`; `offset_y` counts from there.
+    pub vertical_position_align: Option<FrameAlign>,
     /// Horizontal offset in points from the anchor reference.
     pub offset_x: f64,
     /// Vertical offset in points from the anchor reference.
@@ -2110,15 +2209,20 @@ pub struct ImageData {
     /// own `a:xfrm/@rot`, composed with the angle of any rotated ancestor
     /// `<p:grpSp>` in PPTX. `None` means upright (issues #682, #895, #1366).
     pub rotation_deg: Option<f64>,
-    /// Mirror a fixed PPTX picture left-to-right across its frame's vertical
-    /// axis. PPTX stores this as `a:xfrm/@flipH`; the frame is flipped after
-    /// source crop and geometry clipping, before its rotation (issue #1017).
+    /// Mirror the picture left-to-right across its frame's vertical axis, for
+    /// fixed PPTX pictures, inline DOCX pictures and the pictures of DOCX drawing
+    /// groups. DrawingML stores this as `a:xfrm/@flipH`; the frame is flipped after
+    /// source crop and geometry clipping, before its rotation (issues #1017, #3038).
     pub flip_h: bool,
-    /// Mirror a fixed PPTX picture top-to-bottom across its frame's horizontal
-    /// axis (`a:xfrm/@flipV`; issue #1017).
+    /// Mirror the picture top-to-bottom across its frame's horizontal axis
+    /// (`a:xfrm/@flipV`; issues #1017, #3038).
     pub flip_v: bool,
     pub format: ImageFormat,
+    /// Width of the picture's frame in points. For [`Block::Image`] and
+    /// [`Block::InlineImages`] it is the room on the line, which stays upright
+    /// when `rotation_deg` turns the picture in it (issue #3039).
     pub width: Option<f64>,
+    /// Height of the picture's frame in points, as the width.
     pub height: Option<f64>,
     pub crop: Option<ImageCrop>,
     /// Optional border stroke around the image.
@@ -2131,6 +2235,9 @@ pub struct ImageData {
     /// Clip geometry from the picture's `<a:prstGeom>` (crop to shape).
     pub clip_shape: Option<ImageClipShape>,
     /// Stretch the cropped source into this rectangle before shape clipping.
+    /// For [`Block::Image`] and [`Block::InlineImages`] it is where the picture
+    /// lies in its room before it is turned and mirrored about its own centre;
+    /// it is cut off above and below the room, not beside it (issue #3038).
     pub fill_rect: Option<ImageFillRect>,
     /// Outer shadow effect (`a:effectLst/a:outerShdw` on `p:pic`).
     pub shadow: Option<Shadow>,

@@ -4611,12 +4611,10 @@ fn word_inline_drawing_spacing_pt(run: &Run, line_spacing: Option<LineSpacing>) 
         return 0.0;
     };
     if proportion <= 1.0
-        || !run.inline_box.as_deref().is_some_and(|inline_box| {
-            inline_box
-                .content
-                .iter()
-                .any(|block| matches!(block, Block::DrawingGroup(_)))
-        })
+        || !run
+            .inline_box
+            .as_deref()
+            .is_some_and(InlineTextBox::is_drawing)
     {
         return 0.0;
     }
@@ -4718,6 +4716,7 @@ fn generate_runs_with_tabs_and_metrics_in_context(
             default_tab_width_pt,
             tab_origin,
             &leaders,
+            false,
         );
     }
 
@@ -5019,6 +5018,7 @@ fn generate_runs_with_tabs_and_metrics(
         &tab_run_styles(runs),
         tab_stops,
         default_tab_width_pt,
+        false,
         |out, index| {
             generate_runs_with_metrics(out, &segments[index], eojeol_wrap, run_line_metrics)
         },
@@ -5050,12 +5050,18 @@ fn generate_runs_with_tabs_and_metrics(
 /// against two running-head shapes instead, which sent a lone tab to the right
 /// margin whenever the last stop was a right stop, so a header centred on the
 /// Header style's centre stop printed right-aligned (issue #1821).
+///
+/// `last_tab_hangs` says that the last tab ends a line that starts at its left edge. Past
+/// the last stop Word lets such a tab run over the end of the line; with a width of its own
+/// it would take what stands before it to a second line.
+#[allow(clippy::too_many_arguments)]
 pub(super) fn write_measured_tab_segments(
     out: &mut String,
     segment_runs: &[Vec<Run>],
     tab_styles: &[&TextStyle],
     tab_stops: Option<&[TabStop]>,
     default_tab_width_pt: f64,
+    last_tab_hangs: bool,
     mut write_segment: impl FnMut(&mut String, usize),
     mut write_run: impl FnMut(&mut String, &Run),
 ) {
@@ -5088,6 +5094,7 @@ pub(super) fn write_measured_tab_segments(
             default_tab_width_pt,
             None,
             &leaders,
+            last_tab_hangs && index + 1 == segment_runs.len(),
         );
     }
 
@@ -5128,7 +5135,8 @@ pub(super) fn generate_runs_with_tabs_no_wrap(
 /// the accumulated prefix content variable.
 ///
 /// `leaders` holds the markup of each leader the tab draws, from
-/// [`tab_leader_runs`].
+/// [`tab_leader_runs`]. For `hangs` see [`write_measured_tab_segments`].
+#[allow(clippy::too_many_arguments)]
 fn write_tab_segment_bindings(
     out: &mut String,
     index: usize,
@@ -5137,6 +5145,7 @@ fn write_tab_segment_bindings(
     default_tab_width_pt: f64,
     tab_origin: Option<&str>,
     leaders: &[(TabLeader, String)],
+    hangs: bool,
 ) {
     let previous = index - 1;
     let _ = write!(
@@ -5187,7 +5196,7 @@ fn write_tab_segment_bindings(
     let _ = writeln!(
         out,
         "  let tab_fill_{index} = {}",
-        build_tab_fill_expr(index, tab_stops, leaders)
+        build_tab_fill_expr(index, tab_stops, leaders, hangs)
     );
     let _ = writeln!(
         out,
@@ -6335,13 +6344,20 @@ fn build_tab_fill_expr(
     index: usize,
     tab_stops: Option<&[TabStop]>,
     leaders: &[(TabLeader, String)],
+    hangs: bool,
 ) -> String {
+    // Typst leaves out weak spacing at the end of a line.
+    let past_last_stop: String = if hangs {
+        format!("h(tab_advance_{index}, weak: true)")
+    } else {
+        format!("h(tab_advance_{index})")
+    };
     let Some(tab_stops) = tab_stops else {
-        return format!("h(tab_advance_{index})");
+        return past_last_stop;
     };
 
     if tab_stops.is_empty() {
-        return format!("h(tab_advance_{index})");
+        return past_last_stop;
     }
 
     let prefix_width_var = format!("tab_prefix_width_{index}");
@@ -6364,7 +6380,7 @@ fn build_tab_fill_expr(
         }
     }
 
-    let _ = write!(expr, " else {{ h(tab_advance_{index}) }}");
+    let _ = write!(expr, " else {{ {past_last_stop} }}");
     expr
 }
 
@@ -6591,7 +6607,8 @@ fn generate_run_at_with_metrics(
 /// On an exact line the box may reach only `exact_line_ascent_pt` above the
 /// baseline. A taller box keeps its bottom on the baseline inside a clipping
 /// box of that height, so the line keeps its stated height and only the part
-/// inside the line is painted, as in Word (issue #2228).
+/// inside the line is painted, as in Word (issue #2228). Word paints the whole of a
+/// drawing group on such a line, over what stands above it (issue #3037).
 pub(super) fn write_inline_text_box(
     out: &mut String,
     inline_box: &InlineTextBox,
@@ -6600,19 +6617,30 @@ pub(super) fn write_inline_text_box(
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
     let padding: &Insets = &inline_box.padding;
-    let drawing_spacing_pt: f64 = if inline_box
-        .content
-        .iter()
-        .any(|block| matches!(block, Block::DrawingGroup(_)))
-    {
+    let drawing_spacing_pt: f64 = if inline_box.is_drawing() {
         inline_drawing_spacing_pt
     } else {
         0.0
     };
     let box_height_pt: f64 = inline_box.height + drawing_spacing_pt;
+    let is_group: bool = inline_box.is_drawing_group();
     let clip_height_pt: Option<f64> =
-        exact_line_ascent_pt.filter(|ascent_pt| box_height_pt > *ascent_pt);
-    if let Some(clip_height_pt) = clip_height_pt {
+        exact_line_ascent_pt.filter(|ascent_pt| is_group || box_height_pt > *ascent_pt);
+    if let Some(ascent_pt) = clip_height_pt
+        && is_group
+    {
+        // No text gives a line with nothing but the group its share below the baseline.
+        let line_pt: f64 = ascent_pt / WORD_EXACT_LINE_ASCENT_SHARE;
+        let descent_pt: f64 = line_pt - ascent_pt;
+        let _ = write!(
+            out,
+            "#box(width: {}pt, height: {}pt, baseline: {}pt)[#place(bottom + left, dy: -{}pt)[",
+            format_f64(inline_box.width),
+            format_f64(line_pt),
+            format_f64(descent_pt),
+            format_f64(descent_pt),
+        );
+    } else if let Some(clip_height_pt) = clip_height_pt {
         let _ = write!(
             out,
             "#box(width: {}pt, height: {}pt, clip: true)[#place(bottom + left)[",
@@ -8456,6 +8484,7 @@ pub(super) fn generate_right_to_left_item_runs_with_tabs(
         &tab_run_styles(runs),
         tab_stops,
         default_tab_width_pt,
+        false,
         |out, index| match index {
             0 => write_item_start(out, &segments[0]),
             _ => generate_runs(out, &segments[index], eojeol_wrap),
