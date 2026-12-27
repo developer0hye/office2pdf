@@ -319,7 +319,7 @@ fn test_inline_image_before_run_page_break_stays_before_break() {
     let image_index: usize = flow
         .content
         .iter()
-        .position(|block| matches!(block, Block::Image(_) | Block::InlineImages(_)))
+        .position(|block| !super::image_tests::pictures_of(std::slice::from_ref(block)).is_empty())
         .expect("the image remains in the paragraph flow");
     let page_break_index: usize = flow
         .content

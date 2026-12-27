@@ -292,11 +292,11 @@ Native Rust callers can use the same per-conversion path through
 | PPTX | Supported | Slides, text boxes, shapes, tables, images, masters, gradients, effects, hyperlinks |
 | XLSX | Supported | Sheets, formatting, merged cells, column/row sizing, conditional formatting |
 
-An inline DOCX picture that shares its paragraph with text stays on that text's
-line, in run order, with its bottom edge on the baseline; in the IR it rides
-`Run::inline_box`. In the body and in table cells, pictures with no text beside
-them remain `Image` or `InlineImages` blocks; in a header or footer paragraph
-outside a table every inline picture of a stated size rides a run.
+A DOCX picture in line with text that states a size stands on its paragraph's
+line, in run order, with its bottom edge on the baseline, also where the
+paragraph holds nothing else; in the IR it rides `Run::inline_box`. So does the
+picture of an embedded object without a position, except in header and footer
+paragraphs outside a table.
 An inline picture is scaled evenly into its extent, which is its room on the line,
 and is turned and mirrored in it. An inline DOCX drawing group rides a run in the
 same way, with its shapes and pictures at their places in the group. A rotation or
@@ -335,7 +335,7 @@ Inline markers retain their size without stretching body line spacing.
 Table cells and text boxes draw list labels in the first line of the paragraph.
 Numbers run in document order through tables and sections; text boxes share a
 sequence of their own. List paragraphs directly in a header or footer have no
-labels yet (#2893), nor do items that hold only a picture or a break (#2895).
+labels yet (#2893), nor do items that hold only an anchored shape or a break.
 Custom `TextStyle` values use `line_box: None` for automatic run edges,
 `shading: None` for text without a box behind it and `raise_pt: None` for text
 that is neither raised nor lowered.

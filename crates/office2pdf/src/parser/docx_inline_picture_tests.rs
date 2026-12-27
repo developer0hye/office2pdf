@@ -124,7 +124,7 @@ impl Page {
         Self::in_mode(body, Some(15))
     }
 
-    fn in_mode(body: &str, compatibility_mode: Option<u32>) -> Self {
+    pub(super) fn in_mode(body: &str, compatibility_mode: Option<u32>) -> Self {
         Self::of_package(&package(body, "<w:pPrDefault/>", compatibility_mode))
     }
 
@@ -513,6 +513,131 @@ fn a_line_with_a_stated_height_holds_a_turned_picture_as_an_upright_one() {
             is_near(cut, baseline - line_above),
             "{spacing}: cut at {cut}"
         );
+    }
+}
+
+/// A line with only a picture is at least as high as the line of a font: since Word 2013
+/// that of the picture's run, before that of the paragraph mark (issue #3032).
+#[test]
+fn the_font_of_a_picture_alone_depends_on_the_compatibility_mode() {
+    const LARGE: &str = r#"<w:rPr><w:sz w:val="60"/></w:rPr>"#;
+    // A line of 30pt Arial is that much higher than the picture.
+    const LARGE_LINE_PT: f64 = 34.5 - 24.0;
+    let height_pt = |run: &str, mark: &str, mode: Option<u32>| {
+        let picture: String = inline(
+            (60.0, 24.0),
+            None,
+            &picture(&transform((60.0, 24.0), ""), ""),
+        )
+        .replacen("<w:r>", &format!("<w:r>{run}"), 1);
+        let body: String = format!(
+            "{}<w:p><w:pPr>{mark}</w:pPr>{picture}</w:p>{}",
+            paragraph("", &text("Above")),
+            paragraph("", &text("Below"))
+        );
+        let page = Page::in_mode(&body, mode);
+        page.text("Below").1 - page.text("Above").1
+    };
+    for (mode, counts_run, counts_mark) in [
+        (Some(15), true, false),
+        (Some(14), false, true),
+        (None, false, true),
+    ] {
+        let plain_pt: f64 = height_pt("", "", mode);
+        for (run, mark, counts) in [(LARGE, "", counts_run), ("", LARGE, counts_mark)] {
+            let expected_pt: f64 = if counts { LARGE_LINE_PT } else { 0.0 };
+            let actual_pt: f64 = height_pt(run, mark, mode) - plain_pt;
+            assert!(
+                (actual_pt - expected_pt).abs() < 0.3,
+                "{mode:?} run {run} mark {mark}: {actual_pt}pt more, in Word {expected_pt}pt"
+            );
+        }
+    }
+}
+
+/// Spaces and breaks of 28pt beside pictures, whose line has the 10pt mark of its paragraph
+/// (Word 16.118.1 for Mac, issue #3032).
+#[test]
+fn spaces_and_breaks_beside_pictures_count_as_in_word() {
+    const LARGE: &str = r#"<w:rPr><w:sz w:val="56"/></w:rPr>"#;
+    let large = |content: &str| format!("<w:r>{LARGE}{content}</w:r>");
+    let space: String = large(r#"<w:t xml:space="preserve"> </w:t>"#);
+    let large_break: String = large("<w:br/>");
+    let plain_break: &str = "<w:r><w:br/></w:r>";
+    let of_height = |height_pt: f64| {
+        let size: (f64, f64) = (60.0, height_pt);
+        inline(size, None, &picture(&transform(size, ""), ""))
+    };
+    let (high, low) = (of_height(24.0), of_height(4.0));
+    for (content, since_2013_pt, before_pt) in [
+        (format!("{high}{space}{high}"), 24.0, 32.2),
+        (format!("{high}{space}"), 24.0, 24.0),
+        (format!("{space}{high}"), 24.0, 32.2),
+        (format!("{low}{space}"), 11.5, 11.5),
+        (format!("{high}{large_break}{high}"), 48.0, 56.2),
+        (format!("{low}{large_break}{low}"), 23.0, 43.7),
+        (format!("{large_break}{high}"), 56.2, 56.2),
+        (
+            format!("{high}{plain_break}{space}{plain_break}{high}"),
+            59.5,
+            59.5,
+        ),
+    ] {
+        for (mode, expected_pt) in [(15, since_2013_pt), (14, before_pt)] {
+            let body: String = format!(
+                "{}{}{}",
+                paragraph("", &text("Above")),
+                paragraph("", &content),
+                paragraph("", &text("Below"))
+            );
+            let page = Page::in_mode(&body, Some(mode));
+            let actual_pt: f64 = page.text("Below").1 - page.text("Above").1 - 11.5;
+            assert!(
+                (actual_pt - expected_pt).abs() < 0.3,
+                "mode {mode}, {expected_pt}pt in Word, {actual_pt}pt: {content}"
+            );
+        }
+    }
+}
+
+/// Spaces that push a picture to the next line fill a line of their own, which has the
+/// height of their font (Word 16.118.1 for Mac, in documents before and since Word 2013).
+#[test]
+fn spaces_that_push_a_picture_to_the_next_line_keep_their_height() {
+    let spaces = |count: usize, size: u32| {
+        format!(
+            r#"<w:r><w:rPr><w:sz w:val="{size}"/></w:rPr><w:t xml:space="preserve">{}</w:t></w:r>"#,
+            " ".repeat(count)
+        )
+    };
+    let wide = |height_pt: f64| {
+        let size: (f64, f64) = (400.0, height_pt);
+        inline(size, None, &picture(&transform(size, ""), ""))
+    };
+    let one_and_a_half: &str = r#"w:line="360" w:lineRule="auto""#;
+    for (spacing, content, word_pt) in [
+        ("", spaces(50, 20) + &wide(24.0), 35.5),
+        ("", spaces(20, 56) + &wide(60.0), 92.2),
+        ("", spaces(50, 8) + &spaces(50, 20) + &wide(24.0), 35.5),
+        (one_and_a_half, spaces(50, 20) + &wide(24.0), 47.0),
+        // These stand on the line of the picture.
+        ("", spaces(5, 20) + &wide(24.0), 24.0),
+        ("", spaces(5, 56) + &wide(60.0), 60.0),
+    ] {
+        for mode in [14, 15] {
+            let body: String = format!(
+                "{}{}{}",
+                paragraph("", &text("Above")),
+                paragraph(spacing, &content),
+                paragraph("", &text("Below"))
+            );
+            let page = Page::in_mode(&body, Some(mode));
+            let actual_pt: f64 = page.text("Below").1 - page.text("Above").1 - 11.5;
+            assert!(
+                is_near(actual_pt, word_pt),
+                "mode {mode}, {word_pt}pt in Word, {actual_pt}pt: {spacing} {content}"
+            );
+        }
     }
 }
 

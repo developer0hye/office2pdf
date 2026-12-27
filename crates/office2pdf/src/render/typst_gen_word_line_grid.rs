@@ -238,6 +238,52 @@ pub(in super::super) fn runs_on_word_grid_lines(
     takes_other_edges.then_some(runs)
 }
 
+/// How the pictures of a paragraph stand on the grid: a line with one is as many grid lines
+/// high as the picture and the text below its baseline need, and stands in their middle
+/// (Word 16.118.1).
+///
+/// TODO(low text): where the text beside a picture needs more room below the baseline than
+/// is left there, the line is up to a few points higher than its grid lines.
+#[derive(Clone, Copy)]
+pub(in super::super) struct GridPictureLine {
+    pitch_pt: f64,
+    spacing: Option<LineSpacing>,
+    text: Option<NaturalLine>,
+}
+
+impl GridPictureLine {
+    /// The lines of the paragraph that holds `runs`, if it follows the grid.
+    pub(in super::super) fn of(
+        runs: &[Run],
+        style: &ParagraphStyle,
+        line_grid_pitch: Option<f64>,
+    ) -> Option<Self> {
+        let pitch_pt: f64 = followed_pitch_pt(style, line_grid_pitch)?;
+        let text: Option<NaturalLine> = runs
+            .iter()
+            .any(sets_line_height)
+            .then(|| NaturalLine::of_runs(runs, style))
+            .flatten();
+        Some(Self {
+            pitch_pt,
+            spacing: style.line_spacing,
+            text,
+        })
+    }
+
+    /// What the line of a picture that reaches `top_pt` above the baseline takes above and
+    /// below it.
+    pub(in super::super) fn edges_pt(self, top_pt: f64) -> (f64, f64) {
+        let picture = NaturalLine {
+            ascent_pt: top_pt,
+            descent_pt: 0.0,
+        };
+        self.text
+            .map_or(picture, |text| text.joined(picture))
+            .on_grid_pt(self.spacing, self.pitch_pt)
+    }
+}
+
 fn separated_by_hard_break(run: &Run, next: &Run) -> bool {
     run.text.ends_with('\n') || next.text.starts_with('\n')
 }

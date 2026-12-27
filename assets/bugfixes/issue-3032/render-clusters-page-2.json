@@ -1,0 +1,151 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 102.72,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-5a94462065b4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-baf5797585bf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 149.28,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-8c0ade379cb6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 187.68,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-c6536cbcd7f4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 138.24,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-b0e96d62f605",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 120.0,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-15823e75d14a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 125.28,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-358eb6e6ca8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.24,
+        "x": 154.56,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p2-54ed50950b46",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 8,
+    "duplicate": 0,
+    "total": 8,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

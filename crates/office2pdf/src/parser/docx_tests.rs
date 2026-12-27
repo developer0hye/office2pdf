@@ -1692,6 +1692,9 @@ mod picture_extent_tests;
 #[path = "docx_raised_line_tests.rs"]
 mod raised_line_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_picture_line_tests.rs"]
+mod picture_line_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_row_height_tests.rs"]
 mod row_height_tests;
 #[path = "docx_section_mark_tests.rs"]

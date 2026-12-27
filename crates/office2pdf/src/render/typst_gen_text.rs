@@ -28,7 +28,9 @@ pub(super) use word_line_ends::with_line_ends_of_word;
 #[path = "typst_gen_word_line_grid.rs"]
 mod word_line_grid;
 use word_line_grid::word_grid_line_box_pt;
-pub(super) use word_line_grid::{list_on_word_grid_lines, runs_on_word_grid_lines};
+pub(super) use word_line_grid::{
+    GridPictureLine, list_on_word_grid_lines, runs_on_word_grid_lines,
+};
 
 #[path = "typst_gen_word_script.rs"]
 mod word_script;
@@ -616,13 +618,8 @@ pub(super) fn generate_paragraph(
         );
     }
 
-    if let Some(indent) = first_line_indent {
-        let _ = write!(
-            out,
-            "#par(first-line-indent: (amount: {}pt, all: true))[",
-            format_f64(indent)
-        );
-    }
+    let closes_first_line_indent: bool =
+        first_line_indent.is_some_and(|indent| write_first_line_indent_open(out, indent, style));
 
     // Whichever fixed line box the wrapper above put in force — the computed
     // Word line, or the paragraph's own `LineBox` — is what a framed eojeol
@@ -671,6 +668,8 @@ pub(super) fn generate_paragraph(
                         line_spacing: style.line_spacing,
                         exact_ascent_pt: exact_line_ascent_pt,
                         equation_line_spacing: style.line_spacing,
+                        width_pt: line_width_pt(style, available_measure_pt, ctx),
+                        grid: GridPictureLine::of(runs, style, line_grid_pitch),
                     },
                     ctx,
                 )?,
@@ -696,7 +695,7 @@ pub(super) fn generate_paragraph(
         }
     }
 
-    if first_line_indent.is_some() {
+    if closes_first_line_indent {
         out.push(']');
     }
 
@@ -727,6 +726,35 @@ pub(super) fn generate_paragraph(
 
     out.push('\n');
     Ok(())
+}
+
+/// Write the indent of a paragraph's first line before its runs, and say whether a bracket
+/// ends the paragraph.
+///
+/// Typst has no such indent where the lines do not start at the start of the column. Word
+/// aligns the first line within what the indent leaves of it (Word 16.118.1, issue #2440).
+pub(super) fn write_first_line_indent_open(
+    out: &mut String,
+    indent_pt: f64,
+    style: &ParagraphStyle,
+) -> bool {
+    let indent: String = format_f64(indent_pt);
+    let is_right_to_left: bool = runs_right_to_left(style);
+    let starts_with_column: bool = match style.alignment {
+        Some(Alignment::Center) => false,
+        Some(Alignment::Right) => is_right_to_left,
+        Some(Alignment::Left) => !is_right_to_left,
+        Some(Alignment::Justify) | None => true,
+    };
+    if starts_with_column {
+        let _ = write!(
+            out,
+            "#par(first-line-indent: (amount: {indent}pt, all: true))["
+        );
+    } else {
+        let _ = write!(out, "#h({indent}pt)");
+    }
+    starts_with_column
 }
 
 fn write_terminal_word_paragraph_mark(
@@ -4595,6 +4623,8 @@ fn generate_word_runs_with_tabs_in_context(
             line_spacing: style.line_spacing,
             exact_ascent_pt: exact_line_ascent_pt,
             equation_line_spacing: style.line_spacing,
+            width_pt: line_width_pt(style, ctx.available_measure_pt, ctx),
+            grid: GridPictureLine::of(runs, style, line_grid_pitch),
         },
         ctx,
     )
@@ -4656,8 +4686,29 @@ pub(super) struct InlineBoxLine {
     /// How far an exact line reaches above its baseline, from
     /// [`exact_line_ascent_pt`].
     pub(super) exact_ascent_pt: Option<f64>,
-    /// The paragraph's `w:spacing` rule for the equations on the line.
+    /// The paragraph's `w:spacing` rule for the equations and the paragraph mark on
+    /// the line.
     pub(super) equation_line_spacing: Option<LineSpacing>,
+    /// How wide the lines are, where that is known.
+    pub(super) width_pt: Option<f64>,
+    /// How a line with a picture stands on the document grid, if the paragraph follows it.
+    pub(super) grid: Option<GridPictureLine>,
+}
+
+/// How wide a paragraph's lines are in a column of `available_pt`, where that does not
+/// depend on the column the paragraph comes to stand in. The indent of the first line counts
+/// for all of them.
+pub(super) fn line_width_pt(
+    style: &ParagraphStyle,
+    available_pt: Option<f64>,
+    ctx: &super::GenCtx,
+) -> Option<f64> {
+    if ctx.unequal_columns.is_some() {
+        return None;
+    }
+    let (left, right) = paragraph_indent_pt(style).unwrap_or_default();
+    let first_line: f64 = style.indent_first_line.unwrap_or(0.0).max(0.0);
+    available_pt.map(|available_pt| available_pt - left - right - first_line)
 }
 
 /// The equation a run stands for (see [`InlineTextBox`]).
@@ -5008,7 +5059,7 @@ pub(super) fn generate_run_with_context(
         return Ok(());
     }
     if let Some(inline_box) = run.inline_box.as_deref() {
-        return write_inline_text_box(out, inline_box, raise_pt(&run.style), 0.0, None, ctx);
+        return write_inline_box(out, run, inline_box, InlineBoxLine::default(), ctx);
     }
     if let Some(note) = run.footnote.as_deref() {
         return write_note_reference(out, run, note, place, None, ctx);
@@ -5063,14 +5114,7 @@ fn generate_runs_with_metrics_in_context(
                 );
                 ctx.sets_equations = true;
             } else if let Some(inline_box) = run.inline_box.as_deref() {
-                write_inline_text_box(
-                    out,
-                    inline_box,
-                    raise_pt(&run.style),
-                    word_inline_drawing_spacing_pt(run, inline_box_line.line_spacing),
-                    inline_box_line.exact_ascent_pt,
-                    ctx,
-                )?;
+                write_inline_box(out, run, inline_box, inline_box_line, ctx)?;
             } else if let Some(note) = run.footnote.as_deref() {
                 write_note_reference(out, run, note, place, run_line_metrics, ctx)?;
             } else {
@@ -6681,6 +6725,82 @@ fn generate_run_at_with_metrics(
     generate_run_seated_with_metrics(out, run, place, None, run_line_metrics);
 }
 
+/// Write the paragraph mark on a line that holds nothing but pictures, as a strut of no
+/// width.
+///
+/// Word gives the mark its whole natural line above the baseline, on which the pictures
+/// stand, and adds the share of a spacing multiple below it (Word 16.118.1, issue #3032).
+/// The joiner, which has no height, keeps the mark on the line of the last picture, also
+/// where that one is wider than the line.
+fn write_mark_beside_pictures(out: &mut String, mark: &Run, line_spacing: Option<LineSpacing>) {
+    let natural_pt: f64 = word_line_advance_pt(std::slice::from_ref(mark)).unwrap_or(0.0);
+    let (above_pt, below_pt): (f64, f64) = match line_spacing {
+        Some(LineSpacing::Exact(line_pt)) if line_pt > 0.0 => word_exact_line_box_pt(line_pt),
+        Some(LineSpacing::AtLeast(least_pt)) => (natural_pt.max(least_pt), 0.0),
+        Some(LineSpacing::Proportional(multiple)) if multiple > 1.0 => {
+            (natural_pt, natural_pt * (multiple - 1.0))
+        }
+        Some(LineSpacing::Proportional(multiple)) => (natural_pt * multiple, 0.0),
+        _ => (natural_pt, 0.0),
+    };
+    let _ = write!(
+        out,
+        "#text(top-edge: 0pt, bottom-edge: 0pt)[#sym.wj]\
+         #box(width: 0pt, height: {}pt, baseline: {}pt)",
+        format_f64(above_pt + below_pt),
+        format_f64(below_pt)
+    );
+}
+
+/// How the box of one run stands on its line.
+#[derive(Clone, Copy, Default)]
+pub(super) struct InlineBoxSeat {
+    /// How far above the baseline the box stands, or below it.
+    pub(super) raise_pt: f64,
+    /// The room below a drawing, on a line of several times its height.
+    pub(super) spacing_below_pt: f64,
+    /// By how much a picture reaches out of the top of its line. Word takes the share of a
+    /// multiple below 1 off there, whatever the height of the picture (Word 16.118.1).
+    ///
+    /// TODO(lines without a mark): in a document older than Word 2013 a line of pictures
+    /// that neither a break nor the end of the paragraph ends keeps its height.
+    pub(super) taken_off_top_pt: f64,
+}
+
+/// Write the box of `run`, on a line of this kind.
+fn write_inline_box(
+    out: &mut String,
+    run: &Run,
+    inline_box: &InlineTextBox,
+    line: InlineBoxLine,
+    ctx: &mut super::GenCtx,
+) -> Result<(), ConvertError> {
+    if inline_box.is_paragraph_mark() {
+        // On the grid each picture sets the height of its line.
+        if line.grid.is_none() {
+            write_mark_beside_pictures(out, run, line.equation_line_spacing);
+        }
+        return Ok(());
+    }
+    let taken_off_top_pt: f64 = match line.equation_line_spacing {
+        Some(LineSpacing::Proportional(multiple)) if multiple < 1.0 => {
+            word_line_advance_pt(std::slice::from_ref(run)).unwrap_or(0.0) * (1.0 - multiple)
+        }
+        _ => 0.0,
+    };
+    write_inline_text_box(
+        out,
+        inline_box,
+        InlineBoxSeat {
+            raise_pt: raise_pt(&run.style),
+            spacing_below_pt: word_inline_drawing_spacing_pt(run, line.line_spacing),
+            taken_off_top_pt,
+        },
+        line,
+        ctx,
+    )
+}
+
 /// Write an inline DrawingML text box, diagram or picture as one item on its
 /// paragraph's line.
 ///
@@ -6696,32 +6816,48 @@ fn generate_run_at_with_metrics(
 /// anchor baseline. With the content placed, the box's own bottom edge is its
 /// baseline. The anchored text box path uses the same `#place(top + left)`.
 ///
-/// On an exact line the box may reach only `exact_line_ascent_pt` above the
+/// On an exact line the box may reach only `line.exact_ascent_pt` above the
 /// baseline. A taller box keeps its bottom on the baseline inside a clipping
 /// box of that height, so the line keeps its stated height and only the part
 /// inside the line is painted, as in Word (issue #2228). Word paints the whole of a
 /// drawing group on such a line, over what stands above it (issue #3037).
 ///
-/// The box stands `raise_pt` above the baseline, or below it. Word raises a picture with
+/// The box stands `seat.raise_pt` above the baseline, or below it. Word raises a picture with
 /// its run, such as the picture of an equation that `w:position` lowers to the height of
 /// the text (issue #3036).
+///
+/// A picture wider than its line starts where the line does, however the paragraph is
+/// aligned, and reaches out of the line at its end (issue #3007).
 pub(super) fn write_inline_text_box(
     out: &mut String,
     inline_box: &InlineTextBox,
-    raise_pt: f64,
-    inline_drawing_spacing_pt: f64,
-    exact_line_ascent_pt: Option<f64>,
+    seat: InlineBoxSeat,
+    line: InlineBoxLine,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
+    let raise_pt: f64 = seat.raise_pt;
+    let is_picture: bool = matches!(inline_box.content[..], [Block::Image(_)]);
+    let width_pt: f64 = line
+        .width_pt
+        .filter(|line_width_pt| is_picture && *line_width_pt > 0.0)
+        .map_or(inline_box.width, |line_width_pt| {
+            inline_box.width.min(line_width_pt)
+        });
     let padding: &Insets = &inline_box.padding;
     let drawing_spacing_pt: f64 = if inline_box.is_drawing() {
-        inline_drawing_spacing_pt
+        seat.spacing_below_pt
+    } else {
+        0.0
+    };
+    let taken_off_top_pt: f64 = if is_picture {
+        seat.taken_off_top_pt
     } else {
         0.0
     };
     let box_height_pt: f64 = inline_box.height + drawing_spacing_pt;
     let is_group: bool = inline_box.is_drawing_group();
-    let clip_height_pt: Option<f64> = exact_line_ascent_pt
+    let clip_height_pt: Option<f64> = line
+        .exact_ascent_pt
         .filter(|ascent_pt| is_group || raise_pt != 0.0 || box_height_pt > *ascent_pt);
     if let Some(ascent_pt) = clip_height_pt
         && is_group
@@ -6732,7 +6868,7 @@ pub(super) fn write_inline_text_box(
         let _ = write!(
             out,
             "#box(width: {}pt, height: {}pt, baseline: {}pt)[#place(bottom + left, dy: -{}pt)[",
-            format_f64(inline_box.width),
+            format_f64(width_pt),
             format_f64(line_pt),
             format_f64(descent_pt),
             format_f64(descent_pt + raise_pt),
@@ -6753,21 +6889,30 @@ pub(super) fn write_inline_text_box(
         let _ = write!(
             out,
             "#box(width: {}pt, height: {}pt, {baseline}clip: true)[#place(bottom + left{shift})[",
-            format_f64(inline_box.width),
+            format_f64(width_pt),
             format_f64(clip_height_pt + below_pt),
         );
     }
-    let raised_in_line_pt: Option<f64> =
-        Some(raise_pt).filter(|raise_pt| *raise_pt > 0.0 && clip_height_pt.is_none());
-    if let Some(raise_pt) = raised_in_line_pt {
-        // The line reaches down to its baseline also where it holds nothing else.
+    // What the line takes above and below its baseline, where that is not the box itself. It
+    // reaches down to the baseline also where it holds nothing but a raised box.
+    let line_edges_pt: Option<(f64, f64)> = if clip_height_pt.is_some() {
+        None
+    } else if let Some(grid) = line.grid.filter(|_| is_picture) {
+        Some(grid.edges_pt((inline_box.height + raise_pt).max(0.0)))
+    } else {
+        (raise_pt > 0.0 || taken_off_top_pt > 0.0).then_some((
+            (inline_box.height + raise_pt - taken_off_top_pt).max(0.0),
+            drawing_spacing_pt + (-raise_pt).max(0.0),
+        ))
+    };
+    if let Some((above_pt, below_pt)) = line_edges_pt {
         let _ = write!(
             out,
-            "#box(width: {}pt, height: {}pt, baseline: {}pt)[#place(bottom + left, dy: -{}pt)[",
-            format_f64(inline_box.width),
-            format_f64(box_height_pt + raise_pt),
-            format_f64(drawing_spacing_pt),
-            format_f64(raise_pt),
+            "#box(width: {}pt, height: {}pt, baseline: {}pt)[#place(bottom + left, dy: {}pt)[",
+            format_f64(width_pt),
+            format_f64(above_pt + below_pt),
+            format_f64(below_pt),
+            format_f64(drawing_spacing_pt - below_pt - raise_pt),
         );
     }
     let inner_width: f64 = (inline_box.width - padding.left - padding.right).max(0.0);
@@ -6775,7 +6920,7 @@ pub(super) fn write_inline_text_box(
     let _ = write!(
         out,
         "#box(width: {}pt, height: {}pt, inset: {}",
-        format_f64(inline_box.width),
+        format_f64(width_pt),
         format_f64(box_height_pt),
         super::format_insets(padding),
     );
@@ -6798,7 +6943,7 @@ pub(super) fn write_inline_text_box(
         ctx,
     )?;
     out.push(']');
-    if clip_height_pt.is_some() || raised_in_line_pt.is_some() {
+    if clip_height_pt.is_some() || line_edges_pt.is_some() {
         out.push_str("]]");
     }
     Ok(())

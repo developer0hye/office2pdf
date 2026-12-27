@@ -1,0 +1,166 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 7,
+    "out": 7,
+    "matched": 7,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 4,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 1.7979485714285712,
+    "worst_dy": 4.195220000000006,
+    "worst_dy_signed": 4.195220000000006,
+    "worst_line": "5.Itemwithtext"
+   },
+   "dx0": {
+    "mean_abs": 0.0,
+    "worst": 0.0
+   },
+   "width": {
+    "mean_abs_pct": 0.1002439329520198,
+    "worst_pct": 0.2794972039170984
+   },
+   "instances": {
+    "compared": 7,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 4,
+    "fine_shifts": [
+     {
+      "label": "3.Itemwithtext",
+      "gt_x": 90.0,
+      "gt_y": 128.40001999999998,
+      "out_x": 90.0,
+      "out_y": 130.49707,
+      "dx": 0.0,
+      "dy": 2.0970500000000243,
+      "width_pct": -0.020387473292901186
+     },
+     {
+      "label": "4.",
+      "gt_x": 90.0,
+      "gt_y": 154.56002,
+      "out_x": 90.0,
+      "out_y": 156.61621,
+      "dx": 0.0,
+      "dy": 2.0561899999999866,
+      "width_pct": -0.2794972039170984
+     },
+     {
+      "label": "5.Itemwithtext",
+      "gt_x": 90.0,
+      "gt_y": 163.92002,
+      "out_x": 90.0,
+      "out_y": 168.11524,
+      "dx": 0.0,
+      "dy": 4.195220000000006,
+      "width_pct": -0.020387473292901186
+     },
+     {
+      "label": "Thetextbelowthelist.",
+      "gt_x": 72.0,
+      "gt_y": 175.44002,
+      "out_x": 72.0,
+      "out_y": 179.61426,
+      "dx": 0.0,
+      "dy": 4.1742399999999975,
+      "width_pct": -0.06032744266538938
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 6,
+    "worst_delta": 2.1390300000000195
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 0,
+    "out_count": 0,
+    "canonical_gt_count": 0,
+    "canonical_out_count": 0,
+    "matched": 0,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}

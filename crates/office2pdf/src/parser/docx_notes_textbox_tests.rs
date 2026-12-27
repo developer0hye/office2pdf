@@ -691,15 +691,12 @@ fn test_docx_inline_drawing_text_box_keeps_picture_in_its_flow() {
             .find_map(|run| run.inline_box.as_deref()),
         _ => None,
     });
-    let image = inline_box
+    let content: &[Block] = &inline_box
         .expect("the picture's text box stays attached to its anchor run")
-        .content
-        .iter()
-        .find_map(|block| match block {
-            Block::Image(image) => Some(image),
-            _ => None,
-        })
-        .expect("the text box keeps the picture in its own flow");
+        .content;
+    let [image] = super::image_tests::pictures_of(content)[..] else {
+        panic!("the text box keeps the picture in its own flow: {content:?}");
+    };
     assert!(!image.data.is_empty());
     assert!(
         !flow

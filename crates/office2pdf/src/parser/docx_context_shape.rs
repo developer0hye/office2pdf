@@ -179,15 +179,6 @@ impl DrawingShapeContext {
         self.wpg_drawings.get(index).cloned().flatten()
     }
 
-    /// Whether the drawing `ahead` places after the next one is a group in a
-    /// `wp:inline`.
-    pub(in super::super) fn is_inline_group(&self, ahead: usize) -> bool {
-        self.wpg_drawings
-            .get(self.wpg_cursor.get() + ahead)
-            .and_then(Option::as_ref)
-            .is_some_and(|drawing| drawing.inline_extent.is_some())
-    }
-
     /// Return the selected picture's offset inside a WordprocessingCanvas.
     /// The cursor advances for every docx-rs drawing. The scan passes over what never becomes
     /// one, such as the copy in an AlternateContent fallback.

@@ -146,7 +146,8 @@ fn the_pictures_of_the_letter_are_drawn_at_their_sizes() {
 /// The equation of an embedded object stands between its words (issue #2503).
 #[test]
 fn the_picture_of_an_object_stands_on_the_line_of_its_text() {
-    /// The texts of the paragraph, with a picture as "#", and the pictures below them.
+    /// The texts of the paragraph, with a picture as "#" and its mark as "|", and the
+    /// pictures below them.
     fn line(blocks: &[Block]) -> (String, usize) {
         let line: String = blocks
             .iter()
@@ -156,6 +157,7 @@ fn the_picture_of_an_object_stands_on_the_line_of_its_text() {
             })
             .flatten()
             .map(|run| match &run.inline_box {
+                Some(inline_box) if inline_box.is_paragraph_mark() => "|",
                 Some(inline_box) => {
                     assert_eq!((inline_box.width, inline_box.height), (72.0, 36.0));
                     "#"
@@ -201,10 +203,10 @@ fn the_picture_of_an_object_stands_on_the_line_of_its_text() {
             "{style}"
         );
     }
-    // Alone in its paragraph it stays a block, which has the paragraph's alignment.
     assert_eq!(
         line(&parse_body(&paragraph(&object("shape", SIZE)))),
-        (String::new(), 1)
+        ("#|".to_string(), 0),
+        "alone in its paragraph"
     );
 }
 
@@ -376,7 +378,7 @@ fn the_picture_of_a_horizontal_rule_replaces_the_rule() {
             _ => None,
         })
         .collect();
-    assert_eq!(rules, [true], "{blocks:?}");
+    assert_eq!(rules, [false, true], "{blocks:?}");
 }
 
 /// The size of an element in a `v:group` is not in points.

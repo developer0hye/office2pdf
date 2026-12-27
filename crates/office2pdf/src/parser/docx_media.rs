@@ -5,10 +5,12 @@ use super::inline_picture::seat_inline_picture;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
     FrameAnchor, HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets,
-    StyleMap, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks, convert_table,
-    convert_table_in_text_box, withheld_paragraph_block,
+    LineSpacing, Run, StyleMap, TextStyle, VmlTextBoxInfo, WordCompatibilityMode, WrapMode,
+    convert_labelled_paragraph_blocks, convert_table, convert_table_in_text_box,
+    withheld_paragraph_block,
 };
-use crate::ir::{DrawingDescription, DrawingGroup, TextBoxVerticalAlign};
+use crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT;
+use crate::ir::{DrawingDescription, DrawingGroup, LineBox, TextBoxVerticalAlign};
 use crate::parser::drawing_description::share_out;
 use crate::parser::units::emu_to_pt;
 
@@ -24,6 +26,126 @@ pub(super) fn inline_picture_box(image: ImageData, width: f64, height: f64) -> I
         stroke: None,
         fill: None,
     }
+}
+
+/// Hardly any font has a line higher than this.
+const HIGHEST_LINE_EM: f64 = 2.0;
+
+/// Give the lines of a paragraph that holds nothing but pictures and spaces their heights,
+/// as [`InlineTextBox::paragraph_mark`]s. No glyph gives such a line one.
+///
+/// Word 16.118.1 (issue #3032) stands the natural line of a font on the baseline of such a
+/// line. In a document of Word 2013 or later that is the font of each picture's run. In an
+/// earlier one it is the font of the paragraph mark or of the break that ends the line, and
+/// of the spaces before a picture; other lines have only what a least or an exact height
+/// states. A line of nothing but spaces is in both as high as what ends it, or as their
+/// font where the picture behind them does not fit beside them.
+///
+/// Which line such a picture stands on is not known here. So since Word 2013 the spaces
+/// before the first picture between two breaks get their height where that picture is at
+/// least [`HIGHEST_LINE_EM`] of their size high, and so higher than their line.
+///
+/// TODO(spaces before a low picture): since Word 2013 the spaces before a lower picture,
+/// or behind another picture, have no height, also where the next picture goes to the next
+/// line.
+///
+/// TODO(large spaces under a multiple): with a multiple above 1 the share below spaces in a
+/// larger font than the picture's run makes a shared line higher, unlike Word's.
+///
+/// TODO(pictures in a large font): in a document of Word 2013 or later the font of its run
+/// counts for a picture beside text too, where that font is larger than the text.
+pub(super) fn hold_picture_lines(
+    runs: &mut Vec<Run>,
+    line_spacing: Option<LineSpacing>,
+    mode: WordCompatibilityMode,
+    mark_style: impl FnOnce() -> TextStyle,
+) {
+    let is_picture = |run: &Run| {
+        run.inline_box
+            .as_ref()
+            .is_some_and(|inline_box| matches!(inline_box.content[..], [Block::Image(_)]))
+    };
+    let is_blank = |run: &Run| {
+        run.inline_box.is_none()
+            && run.footnote.is_none()
+            && run.text.chars().all(|c| matches!(c, ' ' | '\n'))
+    };
+    if !runs.iter().any(is_picture) || !runs.iter().all(|run| is_picture(run) || is_blank(run)) {
+        return;
+    }
+    let mark = |style: TextStyle| Run {
+        text: String::new(),
+        style,
+        href: None,
+        footnote: None,
+        inline_box: Some(Box::new(InlineTextBox::paragraph_mark())),
+    };
+    let is_legacy: bool = mode == WordCompatibilityMode::Legacy;
+    let states_height: bool = matches!(
+        line_spacing,
+        Some(LineSpacing::Exact(_) | LineSpacing::AtLeast(_))
+    );
+    // The pictures, the breaks and the spaces between them, each as a run.
+    let mut parts: Vec<Run> = Vec::with_capacity(runs.len());
+    for run in runs.drain(..) {
+        if is_picture(&run) {
+            parts.push(run);
+            continue;
+        }
+        let part = |text: &str| {
+            let mut part: Run = run.clone();
+            part.text = text.to_string();
+            part.style.line_box = Some(LineBox {
+                ascent_em: 0.0,
+                descent_em: 0.0,
+            });
+            part
+        };
+        for line in run.text.split_inclusive('\n') {
+            let spaces: &str = line.trim_end_matches('\n');
+            parts.extend((!spaces.is_empty()).then(|| part(spaces)));
+            parts.extend(line.ends_with('\n').then(|| part("\n")));
+        }
+    }
+    let style_of = |part: &Run| TextStyle {
+        line_box: None,
+        ..part.style.clone()
+    };
+    let mut held: Vec<Run> = Vec::with_capacity(2 * parts.len() + 1);
+    let mut line_has_picture: bool = false;
+    for (index, part) in parts.iter().enumerate() {
+        if is_picture(part) {
+            line_has_picture = true;
+            held.push(part.clone());
+            if !is_legacy {
+                held.push(mark(part.style.clone()));
+            } else if states_height {
+                held.push(mark(TextStyle::default()));
+            }
+            continue;
+        }
+        let ends_line: bool = part.text == "\n";
+        let counts: bool = if ends_line {
+            is_legacy || !line_has_picture
+        } else {
+            let next_picture_pt: Option<f64> = parts[index..]
+                .iter()
+                .take_while(|next| next.text != "\n")
+                .find(|next| is_picture(next))
+                .and_then(|next| Some(next.inline_box.as_ref()?.height));
+            let size_pt: f64 = part.style.font_size.unwrap_or(TYPST_DEFAULT_FONT_SIZE_PT);
+            next_picture_pt.is_some_and(|height_pt| {
+                is_legacy || !line_has_picture && height_pt >= HIGHEST_LINE_EM * size_pt
+            })
+        };
+        held.extend(counts.then(|| mark(style_of(part))));
+        held.push(part.clone());
+        line_has_picture &= !ends_line;
+    }
+    if is_legacy || !line_has_picture {
+        held.push(mark(mark_style()));
+    }
+    *runs = held;
 }
 
 /// The box a drawing group takes on its line, with `content` at its places in it: the extent

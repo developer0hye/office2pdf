@@ -1429,9 +1429,9 @@ pub struct FloatingTextBox {
 /// box's own paragraphs, tables, and pictures flow inside it. Emitting those
 /// blocks into the body instead gives the box's content its own flow and loses
 /// the outline, so the box travels with the run it was anchored to (issues
-/// #1690, #1889). An inline cached diagram or chart, and an inline picture that
-/// shares its paragraph with text, ride the line in the same box (issue #2227), as does
-/// every inline picture of a stated size in a header or footer (issue #2164).
+/// #1690, #1889). An inline cached diagram or chart, and every picture without a
+/// position that states a size, ride the line in the same box (issues #2164, #2227,
+/// #2503, #3032).
 /// So does an inline drawing group: the content of its box is the group's
 /// children, [`Block::FloatingShape`] and [`Block::FloatingTextBox`], at their
 /// places in the group (issue #3037).
@@ -1441,7 +1441,8 @@ pub struct FloatingTextBox {
 /// used (issue #2859).
 #[derive(Debug, Clone)]
 pub struct InlineTextBox {
-    /// The box's own flow, including paragraphs, tables, and pictures.
+    /// The box's own flow, including paragraphs, tables, and pictures. It is empty, and
+    /// the box has no size, for the paragraph mark on a line that holds only pictures.
     pub content: Vec<Block>,
     /// On-page width in points, from `wp:extent`. A drawing group, a diagram, a
     /// chart and a turned picture add their `wp:effectExtent` to it.
@@ -1462,6 +1463,25 @@ pub struct InlineTextBox {
 }
 
 impl InlineTextBox {
+    /// The mark of a paragraph that holds nothing but pictures: a box of no size without
+    /// content, in a run of the mark's style. It gives the line its height.
+    pub(crate) fn paragraph_mark() -> Self {
+        Self {
+            content: Vec::new(),
+            width: 0.0,
+            height: 0.0,
+            padding: Insets::default(),
+            vertical_align: TextBoxVerticalAlign::Top,
+            stroke: None,
+            fill: None,
+        }
+    }
+
+    /// Whether the box is a [`Self::paragraph_mark`].
+    pub(crate) fn is_paragraph_mark(&self) -> bool {
+        self.content.is_empty() && self.width == 0.0 && self.height == 0.0
+    }
+
     /// Whether the box is a drawing on its line, a cached diagram, a chart or a
     /// drawing group, and not a text box or a picture.
     pub(crate) fn is_drawing(&self) -> bool {

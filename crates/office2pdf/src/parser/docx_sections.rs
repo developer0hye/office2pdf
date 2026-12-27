@@ -9,7 +9,7 @@ use crate::ir::{
     HeaderFooterPicture, HeaderFooterShape, HeaderFooterShapeContent, HorizontalRule, ImageData,
     Margins, PageNumbering, PageParity, PageSize, PositionedTab, PositionedTabAlignment,
     PositionedTabRelativeTo, Run, TabLeader, Table, TextBoxVerticalAlign, TextDirection, TextFrame,
-    TextStyle, WrapMode,
+    TextStyle, WordCompatibilityMode, WrapMode,
 };
 
 use super::automatic_colors::{resolve_automatic_colors_in, resolve_in_story_paragraph};
@@ -81,6 +81,8 @@ pub(super) struct HeaderFooterStyleContext<'a> {
     /// decides the `w:spacing w:after` an unstated gap falls back to
     /// (issue #1085).
     pub(super) paragraph_property_defaults_are_declared: bool,
+    /// The document's compatibility mode, for the pictures in tables and text boxes.
+    pub(super) word_compatibility_mode: WordCompatibilityMode,
 }
 
 #[derive(Clone, Copy)]
@@ -942,11 +944,8 @@ impl StoryParts<'_> {
         let mut context = DocxConversionContext::for_header_footer_story(
             scanned_xml,
             self.styles_xml,
-            styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
-            styles.paragraph_property_defaults_are_declared,
-            styles.theme_fonts.clone(),
             self.theme_xml,
-            styles.numbering.for_new_story(),
+            styles,
         );
         context.picture_crops = context
             .picture_crops
@@ -3625,6 +3624,7 @@ mod structured_tag_tests {
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: false,
+            word_compatibility_mode: WordCompatibilityMode::Legacy,
         };
 
         let converted = convert_hf_paragraph(
@@ -3663,6 +3663,7 @@ mod structured_tag_tests {
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: false,
+            word_compatibility_mode: WordCompatibilityMode::Legacy,
         };
 
         let converted = convert_docx_header(&header, &ImageMap::new(), &[], &[], styles)
@@ -3687,6 +3688,7 @@ mod structured_tag_tests {
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: false,
+            word_compatibility_mode: WordCompatibilityMode::Legacy,
         };
 
         let converted = convert_docx_footer(&footer, &ImageMap::new(), &[], &[], &[], styles)

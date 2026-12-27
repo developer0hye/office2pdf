@@ -385,7 +385,7 @@ fn an_empty_section_mark_is_not_counted() {
     );
 }
 
-/// The label of such an item is still missing (issue #2895).
+/// The label of an item with only an anchored text box is still missing.
 #[test]
 fn an_item_without_a_line_of_text_is_counted() {
     let shape = text_box("<w:p/>").replacen(

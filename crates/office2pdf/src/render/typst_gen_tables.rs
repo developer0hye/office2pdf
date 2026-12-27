@@ -4563,15 +4563,19 @@ fn generate_cell_paragraph(
     if let Some(space_before) = style.space_before {
         let _ = writeln!(out, "#v({}pt)", format_f64(space_before));
     }
-    if let Some(first_line_indent_pt) = first_line_indent_pt {
+    let closes_first_line_indent: bool = first_line_indent_pt.is_some_and(|indent_pt| {
+        if !cell.uses_powerpoint_line_box {
+            return write_first_line_indent_open(out, indent_pt, style);
+        }
         // Typst's hanging-indent moves every later line, while DrawingML's
         // signed offset moves only the first line in either direction.
         let _ = write!(
             out,
             "#par(first-line-indent: (amount: {}pt, all: true))[",
-            format_f64(first_line_indent_pt)
+            format_f64(indent_pt)
         );
-    }
+        true
+    });
     match paragraph_mark_line_pt {
         // TODO(#2251 rules in table cells): a cell paragraph's horizontal
         // rule is not drawn. Word drew those in docxide-pdf's
@@ -4646,6 +4650,8 @@ fn generate_cell_paragraph(
                         line_spacing: None,
                         exact_ascent_pt: exact_line_ascent_pt,
                         equation_line_spacing: style.line_spacing,
+                        width_pt: line_width_pt(style, cell.available_measure_pt, ctx),
+                        grid: GridPictureLine::of(runs, style, cell.line_grid_pitch),
                     },
                     cell.line_grid_pitch,
                     cell.row_east_asian,
@@ -4662,7 +4668,7 @@ fn generate_cell_paragraph(
             }
         }
     }
-    if first_line_indent_pt.is_some() {
+    if closes_first_line_indent {
         out.push(']');
     }
 

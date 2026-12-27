@@ -570,7 +570,13 @@ impl<'a> BoxedLine<'a> {
             text_box_pt: self.text_box_pt,
         };
         let Some((ascent_pt, descent_pt)) = hf_line_box_pt(self.paragraph, line) else {
-            return text::write_inline_text_box(out, picture, 0.0, 0.0, None, ctx);
+            return text::write_inline_text_box(
+                out,
+                picture,
+                InlineBoxSeat::default(),
+                InlineBoxLine::default(),
+                ctx,
+            );
         };
         let is_clipped: bool = matches!(
             self.paragraph.style.line_spacing,
@@ -585,7 +591,13 @@ impl<'a> BoxedLine<'a> {
             if is_clipped { ", clip: true" } else { "" },
             format_f64(descent_pt),
         );
-        text::write_inline_text_box(out, picture, 0.0, 0.0, None, ctx)?;
+        text::write_inline_text_box(
+            out,
+            picture,
+            InlineBoxSeat::default(),
+            InlineBoxLine::default(),
+            ctx,
+        )?;
         out.push_str("]]");
         Ok(())
     }
