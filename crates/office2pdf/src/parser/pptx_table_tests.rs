@@ -280,6 +280,40 @@ fn test_slide_table_cell_margins_map_to_padding() {
 }
 
 #[test]
+fn a_cell_that_states_two_margins_keeps_the_default_of_the_others() {
+    let rows_xml = concat!(
+        r#"<a:tr h="370840">"#,
+        r#"<a:tc><a:txBody><a:bodyPr/><a:p/></a:txBody><a:tcPr marL="0" marR="12700"/></a:tc>"#,
+        r#"<a:tc><a:txBody><a:bodyPr/><a:p/></a:txBody><a:tcPr marT="0" marB="12700"/></a:tc>"#,
+        r#"</a:tr>"#,
+    );
+    let columns = [914_400, 914_400];
+    let table_frame = make_table_graphic_frame(0, 0, 1_828_800, 370_840, &columns, rows_xml);
+    let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[make_slide_xml(&[table_frame])]);
+
+    let (doc, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    let table = table_element(&first_fixed_page(&doc).elements[0]);
+    let margins: Vec<Option<crate::ir::Insets>> = table.rows[0]
+        .cells
+        .iter()
+        .map(|cell| cell.padding)
+        .collect();
+    let insets = |top: f64, right: f64, bottom: f64, left: f64| {
+        Some(crate::ir::Insets {
+            top,
+            right,
+            bottom,
+            left,
+        })
+    };
+    assert_eq!(
+        margins,
+        [insets(3.6, 1.0, 3.6, 0.0), insets(0.0, 7.2, 1.0, 7.2)]
+    );
+}
+
+#[test]
 fn test_slide_table_uses_powerpoint_default_cell_padding() {
     let rows_xml = concat!(
         r#"<a:tr h="370840">"#,

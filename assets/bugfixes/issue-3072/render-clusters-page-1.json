@@ -1,0 +1,167 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 353.76,
+        "y": 143.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-501af72106a3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 375.36,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cddee7be0140",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 305.76,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-03346f6b2004",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 270.72,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-4f587328d985",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 439.2,
+        "y": 143.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f9c6230fcc25",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 7.68,
+        "x": 439.2,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-321a4e1f61df",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 375.84,
+        "y": 143.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-49f6205aca25",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 323.52,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c9eb01cc1470",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 367.2,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text has the margins of PowerPoint on all four sides, within 0.24pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b287c4999e6b",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 9,
+    "duplicate": 0,
+    "total": 9,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

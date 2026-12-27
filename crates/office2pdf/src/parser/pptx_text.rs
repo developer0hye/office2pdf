@@ -1045,7 +1045,8 @@ pub(super) fn extract_pptx_table_cell_props(
         });
     }
 
-    let mut cell_padding = (*padding).unwrap_or_default();
+    // A side that the cell does not state keeps its default, not 0 (issue #3072).
+    let mut cell_padding = (*padding).unwrap_or_else(super::default_pptx_table_cell_padding);
     let mut has_padding = false;
     if let Some(value) = get_attr_i64(e, b"marL") {
         cell_padding.left = emu_to_pt(value);
