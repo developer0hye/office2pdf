@@ -19,34 +19,40 @@ const DXFS: &str = r#"
     <dxf><font><b/></font></dxf>"#;
 
 #[derive(Default)]
-struct Sheet<'a> {
-    name: &'a str,
-    cells: &'a [(&'a str, &'a str)],
+pub(super) struct Sheet<'a> {
+    pub(super) name: &'a str,
+    /// Each cell by its reference, with the number of its cell format behind a
+    /// colon where it has one.
+    pub(super) cells: &'a [(&'a str, &'a str)],
+    /// What stands between the cells and the rules, such as `<mergeCells>`.
+    pub(super) before_rules: &'a str,
     /// The `<conditionalFormatting>` blocks.
-    rules: String,
+    pub(super) rules: String,
     /// The `<x14:conditionalFormatting>` blocks.
-    extension_rules: String,
+    pub(super) extension_rules: String,
 }
 
 /// One cell: a number, `TRUE`, an error such as `#N/A`, a text behind a `'`,
 /// `=` for a formula that answers an empty text, or nothing for a cell that is
 /// there but blank.
 fn cell_xml(reference: &str, value: &str) -> String {
+    let (reference, format) = reference.split_once(':').unwrap_or((reference, "0"));
     let (kind, content) = match value.chars().next() {
-        None => return format!(r#"<c r="{reference}"/>"#),
+        None => return format!(r#"<c r="{reference}" s="{format}"/>"#),
         Some('\'') => ("str", format!("<v>{}</v>", &value[1..])),
         Some('=') => ("str", "<f>\"\"</f><v></v>".to_string()),
         Some('#') => ("e", format!("<v>{value}</v>")),
         Some('T') => ("b", "<v>1</v>".to_string()),
         Some(_) => ("n", format!("<v>{value}</v>")),
     };
-    format!(r#"<c r="{reference}" t="{kind}">{content}</c>"#)
+    format!(r#"<c r="{reference}" s="{format}" t="{kind}">{content}</c>"#)
 }
 
 fn worksheet_xml(sheet: &Sheet<'_>) -> String {
     let mut rows: BTreeMap<u32, String> = BTreeMap::new();
     for (reference, value) in sheet.cells {
-        let (_, row) = parse_cell_ref(reference).expect("a cell reference");
+        let address: &str = reference.split(':').next().unwrap_or_default();
+        let (_, row) = parse_cell_ref(address).expect("a cell reference");
         rows.entry(row)
             .or_default()
             .push_str(&cell_xml(reference, value));
@@ -65,12 +71,32 @@ fn worksheet_xml(sheet: &Sheet<'_>) -> String {
     };
     format!(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main"><sheetData>{rows}</sheetData>{}{extension}</worksheet>"#,
-        sheet.rules
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main"><sheetData>{rows}</sheetData>{}{}{extension}</worksheet>"#,
+        sheet.before_rules, sheet.rules
     )
 }
 
 fn workbook(sheets: &[Sheet<'_>], defined_names: &str) -> Vec<u8> {
+    workbook_with_styles(sheets, defined_names, &styles("", DXFS))
+}
+
+/// A stylesheet with the cell formats that follow format 0, over these fonts,
+/// fills and borders: 1 is bold, a yellow fill and a medium box, and font 2 is
+/// red.
+pub(super) fn styles(cell_formats: &str, differential_formats: &str) -> String {
+    let medium: String = ["left", "right", "top", "bottom"]
+        .map(|side| format!(r#"<{side} style="medium"><color rgb="FF000000"/></{side}>"#))
+        .concat();
+    format!(
+        r#"<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><sz val="10"/><color rgb="FFFF0000"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>{medium}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>{cell_formats}</cellXfs><dxfs>{differential_formats}</dxfs></styleSheet>"#
+    )
+}
+
+pub(super) fn workbook_with_styles(
+    sheets: &[Sheet<'_>],
+    defined_names: &str,
+    styles_xml: &str,
+) -> Vec<u8> {
     use std::io::Write;
 
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
@@ -119,12 +145,7 @@ fn workbook(sheets: &[Sheet<'_>], defined_names: &str) -> Vec<u8> {
             )
         ),
     );
-    part(
-        "xl/styles.xml",
-        format!(
-            r#"<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="10"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><dxfs>{DXFS}</dxfs></styleSheet>"#
-        ),
-    );
+    part("xl/styles.xml", styles_xml.to_string());
     for (index, sheet) in sheets.iter().enumerate() {
         part(
             &format!("xl/worksheets/sheet{}.xml", index + 1),
@@ -134,12 +155,12 @@ fn workbook(sheets: &[Sheet<'_>], defined_names: &str) -> Vec<u8> {
     zip.finish().expect("finish zip").into_inner()
 }
 
-fn block(sqref: &str, rules: &str) -> String {
+pub(super) fn block(sqref: &str, rules: &str) -> String {
     format!(r#"<conditionalFormatting sqref="{sqref}">{rules}</conditionalFormatting>"#)
 }
 
 /// The first sheet of a workbook, which both ways of reading it must agree on.
-fn first_table(data: &[u8]) -> Table {
+pub(super) fn first_table(data: &[u8]) -> Table {
     let options = ConvertOptions::default();
     let (whole, _) = XlsxParser.parse(data, &options).expect("the package opens");
     let (chunks, _) = XlsxParser
@@ -517,6 +538,7 @@ fn rules_of_the_extension_take_part_like_all_others() {
                 cells: &[("A1", "10"), ("A2", "30"), ("A3", "30"), ("A4", "30")],
                 rules: block("A1:A3", everywhere),
                 extension_rules: extension.to_string(),
+                ..Sheet::default()
             },
             Sheet {
                 name: "Limits",

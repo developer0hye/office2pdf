@@ -4,7 +4,9 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use crate::ir::{Block, Paragraph, ParagraphStyle, Run, TableRow};
-use crate::parser::cond_fmt::{SheetCondFmts, build_cond_fmt_overrides};
+use crate::parser::cond_fmt::{
+    SheetCondFmts, border_with_rules, build_cond_fmt_overrides, with_number_format,
+};
 use crate::parser::number_format::{Fit, Formatted, NumberFormats};
 
 use super::cell_text::{
@@ -3249,6 +3251,11 @@ pub(super) fn build_rows_for_range(
 
             // umya-spreadsheet tuple is (column, row), both 1-indexed
             let umya_cell = sheet.get_cell((col_idx, row_idx));
+            // A number format that a rule states takes the place of the
+            // cell's before anything reads it.
+            let cond_fmt = ctx.cond_fmt_overrides.get(&(col_idx, row_idx));
+            let reformatted_cell = umya_cell.and_then(|cell| with_number_format(cell, cond_fmt?));
+            let umya_cell = reformatted_cell.as_ref().or(umya_cell);
             let cell_indent_pt: f64 = ctx.cell_indent_pt(col_idx, row_idx);
             let formatted: Option<Formatted> =
                 umya_cell.map(|cell| formatted_cell(cell, &ctx.number_formats));
@@ -3323,22 +3330,29 @@ pub(super) fn build_rows_for_range(
                 None => umya_cell.and_then(|cell| extract_cell_borders(cell, ctx.theme.as_ref())),
             };
             let border: Option<CellBorder> = add_table_style_rules(border, ctx, col_idx, row_idx);
+            let (cols, rows_spanned) = ctx
+                .merge_tops
+                .get(&(col_idx, row_idx))
+                .map_or((1, 1), |info| (info.col_span, info.row_span));
+            let border: Option<CellBorder> = border_with_rules(
+                border,
+                &ctx.cond_fmt_overrides,
+                CellRange {
+                    start_col: col_idx,
+                    start_row: row_idx,
+                    end_col: col_idx + cols.saturating_sub(1),
+                    end_row: row_idx + rows_spanned.saturating_sub(1),
+                },
+            );
 
             // Apply conditional formatting overrides
             let mut data_bar = None;
             let mut icon_text = None;
             let mut icon_color = None;
             let mut icon_shading = None;
-            if let Some(ovr) = ctx.cond_fmt_overrides.get(&(col_idx, row_idx)) {
-                if ovr.background.is_some() {
-                    background = ovr.background;
-                }
-                if ovr.font_color.is_some() {
-                    text_style.color = ovr.font_color;
-                }
-                if let Some(bold) = ovr.bold {
-                    text_style.bold = Some(bold);
-                }
+            if let Some(ovr) = cond_fmt {
+                background = ovr.background.unwrap_or(background);
+                ovr.restyle_text(&mut text_style);
                 data_bar = ovr.data_bar.clone();
                 icon_text = ovr.icon_text.clone();
                 icon_color = ovr.icon_color;
@@ -3531,8 +3545,12 @@ pub(super) fn build_rows_for_range(
             };
 
             // An explicit cell fill wins; the table's banding only shows
-            // through where the cell declares none (issue #532).
+            // through where the cell declares none (issue #532) and no rule
+            // takes the fill away.
             let background: Option<Color> = background.or_else(|| {
+                if cond_fmt.is_some_and(|rules| rules.background.is_some()) {
+                    return None;
+                }
                 ctx.table_styles
                     .iter()
                     .find_map(|stripes| stripes.fill_at(col_idx, row_idx))

@@ -35,7 +35,7 @@ pub(crate) fn resolve_style_color(
 /// `thick` 3pt. The earlier 0.5/1.75/2.5 values (issue #487) were calibrated
 /// for Typst strokes centred on the boundary; the direct probe supersedes
 /// that indirect scaling.
-pub(super) fn border_style_to_width(style: &str) -> Option<f64> {
+pub(crate) fn border_style_to_width(style: &str) -> Option<f64> {
     match style {
         // `hair` shares `thin`'s 1pt band; only its dotted texture differs.
         "hair" => Some(1.0),
@@ -311,7 +311,7 @@ pub(super) fn extract_style_background(
 }
 
 /// Map Excel border style name to `BorderLineStyle`.
-pub(super) fn border_style_to_line_style(style: &str) -> BorderLineStyle {
+pub(crate) fn border_style_to_line_style(style: &str) -> BorderLineStyle {
     match style {
         "dashed" | "mediumDashed" => BorderLineStyle::Dashed,
         // Excel prints `hair` as a dot-textured 1pt band (it tiles an 8x8

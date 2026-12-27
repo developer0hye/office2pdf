@@ -1701,6 +1701,8 @@ mod number_format_tests;
 #[path = "xlsx_page_feature_tests.rs"]
 mod page_feature_tests;
 
+#[path = "xlsx_cond_fmt_format_tests.rs"]
+mod cond_fmt_format_tests;
 #[path = "xlsx_cond_fmt_rule_tests.rs"]
 mod cond_fmt_rule_tests;
 #[path = "xlsx_condfmt_tests.rs"]

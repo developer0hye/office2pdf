@@ -148,9 +148,7 @@ fn columns_to_keep(
         }
     }
     for (&(col, row), paint) in &ctx.cond_fmt_overrides {
-        if !ctx.leaves_out_cell(col, row)
-            && (paint.background.is_some() || paint.data_bar.is_some() || paint.icon_text.is_some())
-        {
+        if !ctx.leaves_out_cell(col, row) && paint.shows_in_a_blank_cell() {
             mark(&mut keep, col, col);
         }
     }

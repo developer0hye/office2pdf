@@ -56,6 +56,9 @@ pub(super) struct Threshold {
 /// A `CT_Color` as written, resolved against the theme of the workbook.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub(super) struct RawColor {
+    /// The colour the system has for the purpose: black for a text or a line,
+    /// and no colour at all for a fill.
+    pub(super) is_automatic: bool,
     rgb: Option<String>,
     indexed: Option<u32>,
     theme: Option<u32>,
@@ -66,6 +69,7 @@ impl RawColor {
     fn read(element: &BytesStart<'_>) -> Self {
         let number = |name: &[u8]| get_attr_str(element, name).and_then(|value| value.parse().ok());
         Self {
+            is_automatic: get_attr_str(element, b"auto").is_some_and(|value| is_true(&value)),
             rgb: get_attr_str(element, b"rgb"),
             indexed: number(b"indexed"),
             theme: number(b"theme"),
@@ -93,11 +97,25 @@ impl RawColor {
 }
 
 /// A `<dxf>`: the properties a rule gives the cells it matches.
+///
+/// `None` is a property the format does not state. A stated one can also take
+/// something away: `<b val="0"/>` prints a bold cell in regular weight, and an
+/// empty `<left/>` erases the left border of the cell.
 #[derive(Debug, Clone, Default)]
 pub(super) struct DifferentialFormat {
-    pub(super) is_bold: bool,
+    pub(super) bold: Option<bool>,
+    pub(super) italic: Option<bool>,
+    pub(super) underline: Option<bool>,
+    pub(super) strikethrough: Option<bool>,
     pub(super) font_color: Option<RawColor>,
+    /// Excel offers neither the face nor the size for a rule, but prints both
+    /// where another program has written them.
+    pub(super) font_name: Option<String>,
+    pub(super) font_size: Option<f64>,
     pub(super) fill: Option<PatternFill>,
+    pub(super) number_format: Option<String>,
+    /// The stated sides, each with the name of its element.
+    pub(super) sides: Vec<(Vec<u8>, RawBorderSide)>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -105,6 +123,13 @@ pub(super) struct PatternFill {
     pub(super) pattern: Option<String>,
     pub(super) foreground: Option<RawColor>,
     pub(super) background: Option<RawColor>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub(super) struct RawBorderSide {
+    /// `None` for a side that is stated to have no line.
+    pub(super) style: Option<String>,
+    pub(super) color: Option<RawColor>,
 }
 
 /// A stated `CT_Boolean`: present means true unless `val` says otherwise.
@@ -126,12 +151,16 @@ impl DifferentialFormat {
                 Ok(Event::Start(element)) => {
                     let name = element.local_name().as_ref().to_vec();
                     if section.is_empty() {
+                        format.read_property(b"dxf", &element);
                         section = name;
                     } else {
                         format.read_property(&section, &element);
                     }
                 }
-                Ok(Event::Empty(element)) => format.read_property(&section, &element),
+                Ok(Event::Empty(element)) => {
+                    let parent: &[u8] = if section.is_empty() { b"dxf" } else { &section };
+                    format.read_property(parent, &element);
+                }
                 Ok(Event::End(element)) => match element.local_name().as_ref() {
                     b"dxf" => return format,
                     name if name == section => section.clear(),
@@ -144,9 +173,18 @@ impl DifferentialFormat {
     }
 
     fn read_property(&mut self, section: &[u8], element: &BytesStart<'_>) {
+        let value = || get_attr_str(element, b"val");
         match (section, element.local_name().as_ref()) {
-            (b"font", b"b") => self.is_bold = is_on(element),
+            (b"dxf", b"numFmt") => self.number_format = get_attr_str(element, b"formatCode"),
+            (b"font", b"b") => self.bold = Some(is_on(element)),
+            (b"font", b"i") => self.italic = Some(is_on(element)),
+            (b"font", b"strike") => self.strikethrough = Some(is_on(element)),
+            (b"font", b"u") => self.underline = Some(value().as_deref() != Some("none")),
             (b"font", b"color") => self.font_color = Some(RawColor::read(element)),
+            (b"font", b"name") => self.font_name = value(),
+            (b"font", b"sz") => self.font_size = value().and_then(|size| size.parse().ok()),
+            // The theme decides about the face, as it does for the cell.
+            (b"font", b"scheme") => self.font_name = None,
             (b"fill", b"patternFill") => {
                 self.fill.get_or_insert_default().pattern = get_attr_str(element, b"patternType");
             }
@@ -156,6 +194,18 @@ impl DifferentialFormat {
             (b"fill", b"bgColor") => {
                 self.fill.get_or_insert_default().background = Some(RawColor::read(element));
             }
+            (b"border", b"color") => {
+                if let Some((_, side)) = self.sides.last_mut() {
+                    side.color = Some(RawColor::read(element));
+                }
+            }
+            (b"border", side) => self.sides.push((
+                side.to_vec(),
+                RawBorderSide {
+                    style: get_attr_str(element, b"style").filter(|style| style != "none"),
+                    color: None,
+                },
+            )),
             _ => {}
         }
     }
