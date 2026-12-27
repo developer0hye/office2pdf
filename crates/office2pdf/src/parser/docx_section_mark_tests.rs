@@ -626,6 +626,41 @@ fn a_dropped_section_mark_absorbs_only_its_own_after_of_the_next_before() {
     }
 }
 
+/// The first paragraph of a content control takes the gap as the same paragraph does
+/// without the control, and the one behind it does not.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_dropped_section_mark_passes_its_after_on_into_a_content_control() {
+    let next: String = format!(
+        r#"<w:p><w:pPr>{}</w:pPr><w:r><w:t>Next</w:t></w:r></w:p>"#,
+        spacing(10.0, 0.0)
+    );
+    let behind: String = next.replace("Next", "Behind");
+    let bare: String = spaced_section_mark_body(12.0, 8.0, 10.0, false) + &behind;
+    let content: String = format!("{next}{behind}");
+    assert_eq!(bare.matches(&content).count(), 1, "{bare}");
+    let controlled: String = bare.replace(
+        &content,
+        &format!("<w:sdt><w:sdtPr/><w:sdtContent>{content}</w:sdtContent></w:sdt>"),
+    );
+    let baselines = |body: &str| -> Vec<(String, f64)> {
+        let (document, _warnings) = DocxParser
+            .parse(
+                &continuous_section_docx(body, ""),
+                &ConvertOptions::default(),
+            )
+            .expect("document parses");
+        let output =
+            crate::render::typst_gen::generate_typst(&document).expect("document generates");
+        crate::render::pdf::compiled_text_runs(&output.source, 0)
+            .expect("page compiles")
+            .into_iter()
+            .map(|run| (run.text, run.baseline_pt))
+            .collect()
+    };
+    assert_eq!(baselines(&controlled), baselines(&bare));
+}
+
 /// A mark after a page break opens the next section at the top of the new
 /// page, where the next paragraph's `w:before` is still dropped: LibreOffice's
 /// `tdf170119_bottomSpacing` test expects no gap there.
