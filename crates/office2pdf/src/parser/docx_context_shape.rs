@@ -24,8 +24,8 @@ use crate::ir::{
     LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign, WrapMode,
 };
 use crate::parser::drawingml::{
-    ParsedColor, SchemeColors, is_color_element, line_cap, parse_color_from_empty,
-    parse_color_from_start, parse_theme_color_scheme,
+    ParsedColor, SchemeColors, is_color_element, line_cap, mirror_outline, mirrored_angle,
+    parse_color_from_empty, parse_color_from_start, parse_theme_color_scheme,
 };
 use crate::parser::pptx::custom_geometry::parse_custom_geometry;
 use crate::parser::pptx::geometry_guides::ShapeExtent;
@@ -238,7 +238,7 @@ impl ShapeBuilder {
         let width: f64 = self.box_width_pt.unwrap_or(0.0);
         let height: f64 = self.box_height_pt.unwrap_or(0.0);
         let mut kind: ShapeKind = self.resolve_kind(width, height);
-        mirror_shape_kind(&mut kind, self.flip_h, self.flip_v);
+        mirror_outline(&mut kind, self.flip_h, self.flip_v);
         let stroke: Option<BorderSide> = self.resolve_stroke(theme_line_styles);
 
         let mut gradient_fill: Option<GradientFill> = self.gradient_fill;
@@ -435,42 +435,6 @@ impl ShapeBuilder {
                 .unwrap_or(LineCap::Flat),
         })
     }
-}
-
-fn mirror_shape_kind(kind: &mut ShapeKind, flip_h: bool, flip_v: bool) {
-    if !flip_h && !flip_v {
-        return;
-    }
-
-    let mirror = |(x, y): (f64, f64)| -> (f64, f64) {
-        (
-            if flip_h { 1.0 - x } else { x },
-            if flip_v { 1.0 - y } else { y },
-        )
-    };
-    match kind {
-        ShapeKind::Polygon { vertices } => {
-            for point in vertices {
-                *point = mirror(*point);
-            }
-        }
-        ShapeKind::Path { subpaths } => {
-            for subpath in subpaths {
-                for point in &mut subpath.vertices {
-                    *point = mirror(*point);
-                }
-            }
-        }
-        // Line flips are already expressed by its endpoint direction in
-        // `resolve_kind`; the remaining preset geometries are symmetric.
-        _ => {}
-    }
-}
-
-fn mirrored_angle(angle: f64, flip_h: bool, flip_v: bool) -> f64 {
-    let horizontal: f64 = if flip_h { 180.0 - angle } else { angle };
-    let vertical: f64 = if flip_v { -horizontal } else { horizontal };
-    vertical.rem_euclid(360.0)
 }
 
 fn arrow(present: bool) -> ArrowHead {

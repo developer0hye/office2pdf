@@ -2585,14 +2585,17 @@ fn generate_fixed_element(
                 let dir_rad = shadow.direction.to_radians();
                 let dx = shadow.distance * dir_rad.cos();
                 let dy = shadow.distance * dir_rad.sin();
-                if shadow.blur_radius > 0.0 {
+                let silhouette: ShapeKind = shapes::image_silhouette(img);
+                if shadow.blur_radius > 0.0 || !matches!(silhouette, ShapeKind::Rectangle) {
                     // SVG filters are rasterised by Typst at four samples per
                     // output point, giving pictures the same continuous
-                    // Gaussian ramp as geometric shapes (issue #1309).
+                    // Gaussian ramp as geometric shapes (issue #1309). A cut
+                    // picture takes the asset without a blur too, as only a
+                    // rectangle can be written as a `#rect` below (issue #3067).
                     shapes::write_blurred_shadow_asset(
                         out,
                         ctx,
-                        &ShapeKind::Rectangle,
+                        &silhouette,
                         (elem.width, elem.height),
                         &img.stroke,
                         shadow,

@@ -1,0 +1,167 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 15.84,
+        "x": 545.76,
+        "y": 333.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-99280559c50b",
+      "region": "right"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 14.88,
+        "x": 183.84,
+        "y": 333.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-49c632402694",
+      "region": "left"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 12.48,
+        "x": 623.52,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-408286f8fffa",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 10.56,
+        "x": 201.12,
+        "y": 509.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-d6a230489577",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 10.56,
+        "x": 447.36,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-42e183a58e58",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.72,
+        "x": 203.52,
+        "y": 333.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-a3dfeca03173",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.16,
+        "x": 182.88,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-3295bf54ae8e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 271.2,
+        "y": 70.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-d4e4051a74d0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 6.72,
+        "x": 6.72,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same place as in PowerPoint; edge pixels of glyphs whose baseline differs by at most 0.08pt."
+      },
+      "id": "p3-8be75a0433b4",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 3,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 9,
+    "duplicate": 0,
+    "total": 9,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

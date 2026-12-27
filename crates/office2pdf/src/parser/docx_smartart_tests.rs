@@ -480,22 +480,20 @@ fn docx_cached_smartart_text_rotation_is_relative_to_its_shape() {
 
 #[test]
 fn docx_cached_smartart_degradation_warnings_identify_the_document_format() {
-    for preset in ["cube", "unrecognizedPreset"] {
-        let package = rewrite_part(SMARTART_REPORT, "word/diagrams/drawing2.xml", |xml| {
-            xml.replace("prst=\"quadArrow\"", &format!("prst=\"{preset}\""))
-        });
-        let (document, warnings) = DocxParser
-            .parse(&package, &ConvertOptions::default())
-            .unwrap();
-        assert_eq!(drawing_groups(all_blocks(&document)).len(), 2);
-        assert!(
-            warnings.iter().any(|warning| matches!(warning,
-                ConvertWarning::PartialElement { format, element, .. }
-                    if format == "DOCX" && element.contains(preset)
-            )),
-            "cached diagram warning must retain its DOCX owner: {warnings:?}"
-        );
-    }
+    let package = rewrite_part(SMARTART_REPORT, "word/diagrams/drawing2.xml", |xml| {
+        xml.replace("prst=\"quadArrow\"", "prst=\"unrecognizedPreset\"")
+    });
+    let (document, warnings) = DocxParser
+        .parse(&package, &ConvertOptions::default())
+        .unwrap();
+    assert_eq!(drawing_groups(all_blocks(&document)).len(), 2);
+    assert!(
+        warnings.iter().any(|warning| matches!(warning,
+            ConvertWarning::PartialElement { format, element, .. }
+                if format == "DOCX" && element.contains("unrecognizedPreset")
+        )),
+        "cached diagram warning must retain its DOCX owner: {warnings:?}"
+    );
 }
 
 #[cfg(not(target_arch = "wasm32"))]

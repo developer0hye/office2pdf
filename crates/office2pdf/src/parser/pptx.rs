@@ -32,7 +32,7 @@ use self::package::{
 use self::package::{resolve_relative_path, scan_chart_refs};
 use self::shapes::{
     parse_arrow_head, parse_group_shape, parse_src_rect, pptx_dash_to_border_style,
-    preset_text_rect_insets, prst_to_shape_kind,
+    prst_to_shape_kind,
 };
 use self::slides::{PresentationResources, SlideParseContext, parse_single_slide};
 use self::tables::{parse_pptx_table, scale_pptx_table_columns_to_frame};
@@ -60,8 +60,6 @@ pub(super) fn parse_cached_drawing_part<R: Read + std::io::Seek>(
     slides::parse_cached_drawing(&xml, &theme, &default_color_map(), &images)
 }
 
-#[path = "pptx_cached_presets.rs"]
-mod cached_presets;
 #[path = "pptx_compatibility.rs"]
 mod compatibility;
 #[path = "pptx_custom_geometry.rs"]
@@ -76,6 +74,8 @@ mod links;
 mod package;
 #[path = "pptx_placeholders.rs"]
 mod placeholders;
+#[path = "pptx_preset_geometry.rs"]
+mod preset_geometry;
 #[path = "pptx_shapes.rs"]
 mod shapes;
 #[path = "pptx_slides.rs"]

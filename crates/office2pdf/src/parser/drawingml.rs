@@ -14,7 +14,7 @@ use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
 use self::preset_colors::preset_color;
-use crate::ir::{Color, DeclaredFontClass, ImageFormat, LineCap};
+use crate::ir::{Color, DeclaredFontClass, ImageFormat, LineCap, ShapeKind};
 use crate::parser::xml_util::{get_attr_i64, get_attr_str, parse_hex_color};
 
 #[path = "drawingml_preset_colors.rs"]
@@ -55,6 +55,35 @@ pub(crate) fn line_cap(element: &BytesStart<'_>) -> Option<LineCap> {
         Some("sq") => Some(LineCap::Square),
         _ => None,
     }
+}
+
+/// Mirror a geometry whose points are shares of its box, as `a:xfrm/@flipH` and `@flipV` do.
+/// The other kinds are left alone: lines have their flips in the order of their ends, and the
+/// rest look the same mirrored.
+pub(crate) fn mirror_outline(kind: &mut ShapeKind, flip_h: bool, flip_v: bool) {
+    let mirror = |point: &mut (f64, f64)| {
+        if flip_h {
+            point.0 = 1.0 - point.0;
+        }
+        if flip_v {
+            point.1 = 1.0 - point.1;
+        }
+    };
+    match kind {
+        ShapeKind::Polygon { vertices } => vertices.iter_mut().for_each(mirror),
+        ShapeKind::Path { subpaths } => subpaths
+            .iter_mut()
+            .flat_map(|subpath| &mut subpath.vertices)
+            .for_each(mirror),
+        _ => {}
+    }
+}
+
+/// The angle in degrees of a gradient that is mirrored with its shape.
+pub(crate) fn mirrored_angle(angle: f64, flip_h: bool, flip_v: bool) -> f64 {
+    let horizontal: f64 = if flip_h { 180.0 - angle } else { angle };
+    let vertical: f64 = if flip_v { -horizontal } else { horizontal };
+    vertical.rem_euclid(360.0)
 }
 
 /// A format-agnostic view of a theme's color scheme.

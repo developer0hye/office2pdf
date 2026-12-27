@@ -145,7 +145,8 @@ fn apply(operator: &str, operands: &[f64]) -> Option<f64> {
     match (operator, operands) {
         ("val", [x]) => Some(*x),
         ("*/", [x, y, z]) => Some(x * y / z),
-        ("+-", [x, y, z]) => Some(x + y - z),
+        // Eight formulas of the preset definitions have a fourth operand, a zero.
+        ("+-", [x, y, z] | [x, y, z, _]) => Some(x + y - z),
         ("+/", [x, y, z]) => Some((x + y) / z),
         // "If x > 0, then y, else z."
         ("?:", [x, y, z]) => Some(if *x > 0.0 { *y } else { *z }),

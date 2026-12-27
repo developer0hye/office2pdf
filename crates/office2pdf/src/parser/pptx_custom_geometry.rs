@@ -22,6 +22,8 @@
 //! shape text belongs; callers that lay out text retain that rectangle while
 //! picture masks and Word drawing shapes can keep requesting subpaths alone.
 
+use std::f64::consts::{PI, TAU};
+
 use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
@@ -51,9 +53,52 @@ pub(crate) struct GeometryTextRect {
     pub(crate) bottom: f64,
 }
 
-/// The parts of `<a:custGeom>` used by a shape with text.
-pub(crate) struct ParsedCustomGeometry {
+impl GeometryTextRect {
+    pub(crate) const WHOLE_BOX: Self = Self {
+        left: 0.0,
+        top: 0.0,
+        right: 1.0,
+        bottom: 1.0,
+    };
+}
+
+/// `a:path/@fill`: what a path makes of the fill of its shape.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(crate) enum PathFill {
+    #[default]
+    Normal,
+    None,
+    Lighten,
+    LightenLess,
+    Darken,
+    DarkenLess,
+}
+
+impl PathFill {
+    fn of(element: &BytesStart) -> Self {
+        match get_attr_str(element, b"fill").as_deref() {
+            Some("none") => Self::None,
+            Some("lighten") => Self::Lighten,
+            Some("lightenLess") => Self::LightenLess,
+            Some("darken") => Self::Darken,
+            Some("darkenLess") => Self::DarkenLess,
+            _ => Self::Normal,
+        }
+    }
+}
+
+/// One `<a:path>`: its outlines and how the shape paints them.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct GeometryPath {
     pub(crate) subpaths: Vec<Subpath>,
+    pub(crate) fill: PathFill,
+    /// `a:path/@stroke`: whether the outline of the shape follows this path.
+    pub(crate) is_stroked: bool,
+}
+
+/// The parts of a geometry used by a shape with text.
+pub(crate) struct ParsedGeometry {
+    pub(crate) paths: Vec<GeometryPath>,
     pub(crate) text_rect: Option<GeometryTextRect>,
 }
 
@@ -89,14 +134,40 @@ pub(crate) fn parse_custom_geometry(
     reader: &mut Reader<&[u8]>,
     extent: ShapeExtent,
 ) -> Vec<Subpath> {
-    parse_custom_geometry_with_text_rect(reader, extent).subpaths
+    parse_geometry(reader, extent, &[])
+        .paths
+        .into_iter()
+        .flat_map(|path| path.subpaths)
+        .collect()
 }
 
-/// Parse both the drawable paths and the explicit geometry text rectangle.
-pub(crate) fn parse_custom_geometry_with_text_rect(
+/// Parse the paths of a `<a:custGeom>` with their paint, and its text rectangle.
+///
+/// Neighbouring paths with the same paint become one, so that the boundary in one of them
+/// carves a hole into the other (issue #870).
+pub(crate) fn parse_painted_custom_geometry(
     reader: &mut Reader<&[u8]>,
     extent: ShapeExtent,
-) -> ParsedCustomGeometry {
+) -> ParsedGeometry {
+    let mut geometry: ParsedGeometry = parse_geometry(reader, extent, &[]);
+    geometry.paths.dedup_by(|path, previous| {
+        let is_same_paint: bool =
+            path.fill == previous.fill && path.is_stroked == previous.is_stroked;
+        if is_same_paint {
+            previous.subpaths.append(&mut path.subpaths);
+        }
+        is_same_paint
+    });
+    geometry
+}
+
+/// Parse a geometry whose `<a:avLst>` values `adjustments` replaces by name, as an
+/// `<a:prstGeom>` does with the definition of its preset.
+pub(crate) fn parse_geometry(
+    reader: &mut Reader<&[u8]>,
+    extent: ShapeExtent,
+    adjustments: &[(String, String)],
+) -> ParsedGeometry {
     let mut depth: usize = 1;
     let mut builder = SubpathBuilder::new(extent);
     let mut guides = GuideList::new(extent);
@@ -105,6 +176,7 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
     // points from the list once the command closes.
     let mut pending_points: Vec<(f64, f64)> = Vec::new();
     let mut command: Option<Command> = None;
+    let mut is_in_adjustments: bool = false;
 
     loop {
         let event = reader.read_event();
@@ -112,8 +184,9 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
             Ok(Event::Start(ref element)) => {
                 depth += 1;
                 match element.local_name().as_ref() {
+                    b"avLst" => is_in_adjustments = true,
                     b"path" => builder.start_path(element),
-                    b"arcTo" => apply_arc(element, &guides, builder.vertices()),
+                    b"arcTo" => apply_arc(element, &guides, builder.pen()),
                     b"rect" => {
                         if let Some(rect) = resolve_text_rect(element, &guides, extent) {
                             text_rect = Some(rect);
@@ -131,7 +204,8 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
                 // `<a:gd>` appears in both `<a:avLst>` and `<a:gdLst>`, in the
                 // order a later formula may name an earlier one, and both
                 // precede the `<a:pathLst>` that reads them.
-                b"gd" => define_guide(element, &mut guides),
+                b"gd" if is_in_adjustments => define_guide(element, &mut guides, adjustments),
+                b"gd" => define_guide(element, &mut guides, &[]),
                 b"pt" => {
                     if let Some(point) = resolve_point(element, &guides) {
                         pending_points.push(point);
@@ -140,7 +214,7 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
                 // An arc carries its whole definition in its attributes and
                 // starts wherever the pen already is, so it applies the
                 // moment it is read rather than waiting for child points.
-                b"arcTo" => apply_arc(element, &guides, builder.vertices()),
+                b"arcTo" => apply_arc(element, &guides, builder.pen()),
                 b"rect" => {
                     if let Some(rect) = resolve_text_rect(element, &guides, extent) {
                         text_rect = Some(rect);
@@ -153,6 +227,7 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
             Ok(Event::End(ref element)) => {
                 depth -= 1;
                 match element.local_name().as_ref() {
+                    b"avLst" => is_in_adjustments = false,
                     b"close" => builder.close(),
                     b"path" => builder.end_path(),
                     other => {
@@ -168,7 +243,7 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
                             if kind == Command::Move {
                                 builder.start_subpath();
                             }
-                            apply_command(kind, &pending_points, builder.vertices());
+                            apply_command(kind, &pending_points, builder.pen());
                             pending_points.clear();
                         }
                     }
@@ -182,19 +257,23 @@ pub(crate) fn parse_custom_geometry_with_text_rect(
         }
     }
 
-    ParsedCustomGeometry {
-        subpaths: builder.finish(),
+    ParsedGeometry {
+        paths: builder.finish(),
         text_rect,
     }
 }
 
-/// Bind one `<a:gd name= fmla=>`.
-fn define_guide(element: &BytesStart, guides: &mut GuideList) {
+/// Bind one `<a:gd name= fmla=>`, with the formula `replacements` has for its name, if any.
+fn define_guide(element: &BytesStart, guides: &mut GuideList, replacements: &[(String, String)]) {
     if let (Some(name), Some(formula)) = (
         get_attr_str(element, b"name"),
         get_attr_str(element, b"fmla"),
     ) {
-        guides.define(&name, &formula);
+        let replacement: Option<&str> = replacements
+            .iter()
+            .find(|(replaced, _)| *replaced == name)
+            .map(|(_, formula)| formula.as_str());
+        guides.define(&name, replacement.unwrap_or(&formula));
     }
 }
 
@@ -261,34 +340,10 @@ fn apply_arc(element: &BytesStart, guides: &GuideList, current: &mut Vec<(f64, f
         return;
     };
 
-    append_sampled_arc(
-        current,
-        radius_x,
-        radius_y,
-        start_angle_units,
-        swing_angle_units,
-    );
-}
-
-/// Append a DrawingML elliptical arc to a path as sampled line vertices.
-///
-/// Preset geometries and custom geometries use the same angle units and arc
-/// semantics. Sharing this sampler keeps their rounded outlines equally
-/// smooth and avoids two subtly different interpretations of the current pen
-/// position.
-pub(crate) fn append_sampled_arc(
-    current: &mut Vec<(f64, f64)>,
-    radius_x: f64,
-    radius_y: f64,
-    start_angle_units: f64,
-    swing_angle_units: f64,
-) {
+    let (start_angle, swing) = (to_radians(start_angle_units), to_radians(swing_angle_units));
     let Some(start) = current.last().copied() else {
         return;
     };
-
-    let start_angle: f64 = to_radians(start_angle_units);
-    let swing: f64 = to_radians(swing_angle_units);
     if !(start_angle.is_finite()
         && swing.is_finite()
         && radius_x.is_finite()
@@ -296,14 +351,27 @@ pub(crate) fn append_sampled_arc(
     {
         return;
     }
+    // The angles are those of rays from the centre. The angle that places a point of a flat
+    // ellipse differs from that of the ray through it, by less than a quarter turn. An ellipse
+    // without a width or a height has no such ray, except at its quarters, where both agree.
+    let is_flattened: bool = radius_x == 0.0 || radius_y == 0.0;
+    let parameter = |ray: f64| -> f64 {
+        if is_flattened {
+            return ray;
+        }
+        let placed: f64 = (radius_x * ray.sin()).atan2(radius_y * ray.cos());
+        ray + (placed - ray + PI).rem_euclid(TAU) - PI
+    };
+    let first: f64 = parameter(start_angle);
+    let sweep: f64 = parameter(start_angle + swing) - first;
     let centre: (f64, f64) = (
-        start.0 - radius_x * start_angle.cos(),
-        start.1 - radius_y * start_angle.sin(),
+        start.0 - radius_x * first.cos(),
+        start.1 - radius_y * first.sin(),
     );
 
     let samples: usize = arc_sample_count(swing);
     for step in 1..=samples {
-        let angle: f64 = start_angle + swing * (step as f64 / samples as f64);
+        let angle: f64 = first + sweep * (step as f64 / samples as f64);
         current.push((
             centre.0 + radius_x * angle.cos(),
             centre.1 + radius_y * angle.sin(),
@@ -323,7 +391,7 @@ fn arc_sample_count(swing: f64) -> usize {
 /// against.
 struct SubpathBuilder {
     extent: ShapeExtent,
-    paths: Vec<Subpath>,
+    paths: Vec<GeometryPath>,
     vertices: Vec<(f64, f64)>,
     /// `a:close` on the subpath being collected. It must travel with the
     /// vertices rather than be inferred from them: an elbow connector's last
@@ -345,7 +413,14 @@ impl SubpathBuilder {
         }
     }
 
-    fn vertices(&mut self) -> &mut Vec<(f64, f64)> {
+    /// The points of the subpath that a command goes on with. After an `a:close` the pen
+    /// stands at the first point of the closed outline, where the next one starts.
+    fn pen(&mut self) -> &mut Vec<(f64, f64)> {
+        if self.closed {
+            let start: Option<(f64, f64)> = self.vertices.first().copied();
+            self.start_subpath();
+            self.vertices.extend(start);
+        }
         &mut self.vertices
     }
 
@@ -357,6 +432,12 @@ impl SubpathBuilder {
     /// uses, since its guides are already in the shape's units (issue #1418).
     fn start_path(&mut self, element: &BytesStart) {
         self.start_subpath();
+        self.paths.push(GeometryPath {
+            subpaths: Vec::new(),
+            fill: PathFill::of(element),
+            is_stroked: get_attr_str(element, b"stroke")
+                .is_none_or(|value| value != "0" && value != "false"),
+        });
         let width: f64 = get_attr_i64(element, b"w")
             .map(|value| value as f64)
             .filter(|value| *value > 0.0)
@@ -383,7 +464,10 @@ impl SubpathBuilder {
         if !self.space.spans_an_axis() {
             return;
         }
-        self.paths.push(Subpath {
+        let Some(path) = self.paths.last_mut() else {
+            return;
+        };
+        path.subpaths.push(Subpath {
             vertices: vertices
                 .into_iter()
                 .map(|(x, y)| {
@@ -404,19 +488,26 @@ impl SubpathBuilder {
             return;
         }
         self.closed = true;
-        if let (Some(first), Some(last)) = (
-            self.vertices.first().copied(),
-            self.vertices.last().copied(),
-        ) && (first.0 - last.0).abs() < f64::EPSILON
+        // The one point of an outline that ends where it starts stays: a line may follow, as
+        // in the bar of `accentCallout1`.
+        if self.vertices.len() > 1
+            && let (Some(first), Some(last)) = (
+                self.vertices.first().copied(),
+                self.vertices.last().copied(),
+            )
+            && (first.0 - last.0).abs() < f64::EPSILON
             && (first.1 - last.1).abs() < f64::EPSILON
         {
             self.vertices.pop();
         }
     }
 
-    fn finish(mut self) -> Vec<Subpath> {
+    fn finish(mut self) -> Vec<GeometryPath> {
         self.start_subpath();
-        self.paths.retain(Subpath::encloses_or_draws);
+        for path in &mut self.paths {
+            path.subpaths.retain(Subpath::encloses_or_draws);
+        }
+        self.paths.retain(|path| !path.subpaths.is_empty());
         self.paths
     }
 }

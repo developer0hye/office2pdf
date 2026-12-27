@@ -1,5 +1,39 @@
 use super::*;
 
+/// The points of a shape that has one closed outline.
+fn outline(kind: &ShapeKind) -> Option<&[(f64, f64)]> {
+    match kind {
+        ShapeKind::Path { subpaths } => match subpaths.as_slice() {
+            [subpath] if subpath.closed => Some(&subpath.vertices),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// The one outline of a preset of this size in points, with its adjustments by name.
+fn preset_outline(
+    preset: &str,
+    width: f64,
+    height: f64,
+    adjustments: &[(&str, f64)],
+) -> Vec<(f64, f64)> {
+    let adjustments: Vec<(String, String)> = adjustments
+        .iter()
+        .map(|(name, value)| (name.to_string(), format!("val {value}")))
+        .collect();
+    let extent = geometry_guides::ShapeExtent::new(width * 12_700.0, height * 12_700.0);
+    let geometry = preset_geometry::preset_geometry(preset, &adjustments, extent).unwrap();
+    let [path] = geometry.paths.as_slice() else {
+        panic!("{preset} should have one path");
+    };
+    let [subpath] = path.subpaths.as_slice() else {
+        panic!("{preset} should have one outline");
+    };
+    assert!(subpath.closed, "{preset} should be closed");
+    subpath.vertices.clone()
+}
+
 #[test]
 fn test_shape_triangle() {
     let shape = make_shape(
@@ -19,13 +53,11 @@ fn test_shape_triangle() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
-            assert_eq!(vertices.len(), 3, "Triangle should have 3 vertices");
-            assert!((vertices[0].0 - 0.5).abs() < 0.01);
-            assert!(vertices[0].1.abs() < 0.01);
+    match outline(&shape.kind) {
+        Some(vertices) => {
+            assert_vertices_approx(vertices, &[(0.0, 1.0), (0.5, 0.0), (1.0, 1.0)]);
         }
-        other => panic!("Expected Polygon for triangle, got {other:?}"),
+        None => panic!("Expected one outline for triangle, got {:?}", shape.kind),
     }
     assert_eq!(shape.fill, Some(Color::new(255, 0, 0)));
 }
@@ -49,13 +81,11 @@ fn test_shape_right_triangle() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
-            assert_eq!(vertices.len(), 3, "Right triangle should have 3 vertices");
-            assert!(vertices[0].0.abs() < 0.01);
-            assert!(vertices[0].1.abs() < 0.01);
+    match outline(&shape.kind) {
+        Some(vertices) => {
+            assert_vertices_approx(vertices, &[(0.0, 1.0), (0.0, 0.0), (1.0, 1.0)]);
         }
-        other => panic!("Expected Polygon for rtTriangle, got {other:?}"),
+        None => panic!("Expected one outline for rtTriangle, got {:?}", shape.kind),
     }
 }
 
@@ -106,9 +136,9 @@ fn test_shape_diamond() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_eq!(vertices.len(), 4),
-        other => panic!("Expected Polygon for diamond, got {other:?}"),
+    match outline(&shape.kind) {
+        Some(vertices) => assert_eq!(vertices.len(), 4),
+        None => panic!("Expected one outline for diamond, got {:?}", shape.kind),
     }
 }
 
@@ -122,9 +152,9 @@ fn test_shape_pentagon() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_eq!(vertices.len(), 5),
-        other => panic!("Expected Polygon for pentagon, got {other:?}"),
+    match outline(&shape.kind) {
+        Some(vertices) => assert_eq!(vertices.len(), 5),
+        None => panic!("Expected one outline for pentagon, got {:?}", shape.kind),
     }
 }
 
@@ -138,9 +168,9 @@ fn test_shape_hexagon() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_eq!(vertices.len(), 6),
-        other => panic!("Expected Polygon for hexagon, got {other:?}"),
+    match outline(&shape.kind) {
+        Some(vertices) => assert_eq!(vertices.len(), 6),
+        None => panic!("Expected one outline for hexagon, got {:?}", shape.kind),
     }
 }
 
@@ -154,9 +184,9 @@ fn test_shape_octagon() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_eq!(vertices.len(), 8),
-        other => panic!("Expected Polygon for octagon, got {other:?}"),
+    match outline(&shape.kind) {
+        Some(vertices) => assert_eq!(vertices.len(), 8),
+        None => panic!("Expected one outline for octagon, got {:?}", shape.kind),
     }
 }
 
@@ -179,8 +209,8 @@ fn test_shape_right_arrow() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 7);
             let rightmost = vertices
                 .iter()
@@ -188,7 +218,7 @@ fn test_shape_right_arrow() {
                 .fold(f64::NEG_INFINITY, f64::max);
             assert!((rightmost - 1.0).abs() < 0.01);
         }
-        other => panic!("Expected Polygon for rightArrow, got {other:?}"),
+        None => panic!("Expected one outline for rightArrow, got {:?}", shape.kind),
     }
     assert_eq!(shape.fill, Some(Color::new(255, 136, 0)));
 }
@@ -203,8 +233,8 @@ fn test_shape_right_arrow_uses_short_side_for_default_head_length() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    let ShapeKind::Polygon { vertices } = &shape.kind else {
-        panic!("Expected Polygon for rightArrow, got {:?}", shape.kind);
+    let Some(vertices) = outline(&shape.kind) else {
+        panic!("Expected one outline for rightArrow, got {:?}", shape.kind);
     };
 
     assert_eq!(vertices.len(), 7);
@@ -224,8 +254,8 @@ fn test_shape_right_arrow_applies_adjustment_guides() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    let ShapeKind::Polygon { vertices } = &shape.kind else {
-        panic!("Expected Polygon for rightArrow, got {:?}", shape.kind);
+    let Some(vertices) = outline(&shape.kind) else {
+        panic!("Expected one outline for rightArrow, got {:?}", shape.kind);
     };
 
     assert!((vertices[1].0 - 0.875).abs() < 1e-9, "{vertices:?}");
@@ -243,8 +273,8 @@ fn test_shape_left_arrow() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 7);
             let leftmost = vertices
                 .iter()
@@ -253,7 +283,7 @@ fn test_shape_left_arrow() {
             assert!(leftmost.abs() < 0.01);
             assert!((vertices[1].0 - 0.25).abs() < 1e-9, "{vertices:?}");
         }
-        other => panic!("Expected Polygon for leftArrow, got {other:?}"),
+        None => panic!("Expected one outline for leftArrow, got {:?}", shape.kind),
     }
 }
 
@@ -267,12 +297,12 @@ fn test_shape_up_arrow() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 7);
-            assert!((vertices[1].1 - 0.25).abs() < 1e-9, "{vertices:?}");
+            assert!((vertices[0].1 - 0.25).abs() < 1e-9, "{vertices:?}");
         }
-        other => panic!("Expected Polygon for upArrow, got {other:?}"),
+        None => panic!("Expected one outline for upArrow, got {:?}", shape.kind),
     }
 }
 
@@ -286,12 +316,12 @@ fn test_shape_down_arrow() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 7);
             assert!((vertices[1].1 - 0.75).abs() < 1e-9, "{vertices:?}");
         }
-        other => panic!("Expected Polygon for downArrow, got {other:?}"),
+        None => panic!("Expected one outline for downArrow, got {:?}", shape.kind),
     }
 }
 
@@ -314,8 +344,8 @@ fn test_shape_star5() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_vertices_approx(
+    match outline(&shape.kind) {
+        Some(vertices) => assert_vertices_approx(
             vertices,
             &[
                 (0.000_001_058, 0.381_965_041),
@@ -330,7 +360,7 @@ fn test_shape_star5() {
                 (0.309_020_404, 0.618_031_392),
             ],
         ),
-        other => panic!("Expected Polygon for star5, got {other:?}"),
+        None => panic!("Expected one outline for star5, got {:?}", shape.kind),
     }
     assert_eq!(shape.fill, Some(Color::new(255, 215, 0)));
 }
@@ -345,8 +375,8 @@ fn test_shape_star5_applies_adjustment_guide() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    let ShapeKind::Polygon { vertices } = &shape.kind else {
-        panic!("Expected Polygon for star5, got {:?}", shape.kind);
+    let Some(vertices) = outline(&shape.kind) else {
+        panic!("Expected one outline for star5, got {:?}", shape.kind);
     };
     assert_vertices_approx(
         vertices,
@@ -375,8 +405,8 @@ fn test_shape_star4() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_vertices_approx(
+    match outline(&shape.kind) {
+        Some(vertices) => assert_vertices_approx(
             vertices,
             &[
                 (0.0, 0.5),
@@ -389,7 +419,7 @@ fn test_shape_star4() {
                 (0.411_611_652, 0.588_388_348),
             ],
         ),
-        other => panic!("Expected Polygon for star4, got {other:?}"),
+        None => panic!("Expected one outline for star4, got {:?}", shape.kind),
     }
 }
 
@@ -403,8 +433,8 @@ fn test_shape_star6() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => assert_vertices_approx(
+    match outline(&shape.kind) {
+        Some(vertices) => assert_vertices_approx(
             vertices,
             &[
                 (0.000_000_233, 0.25),
@@ -421,7 +451,7 @@ fn test_shape_star6() {
                 (0.166_661_204, 0.5),
             ],
         ),
-        other => panic!("Expected Polygon for star6, got {other:?}"),
+        None => panic!("Expected one outline for star6, got {:?}", shape.kind),
     }
 }
 
@@ -458,8 +488,8 @@ fn test_shape_home_plate() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 5, "homePlate should have 5 vertices");
             // First vertex is top-left (0, 0)
             assert!(vertices[0].0.abs() < 0.01);
@@ -474,7 +504,7 @@ fn test_shape_home_plate() {
             assert!(vertices[1].0 > 0.5 && vertices[1].0 < 1.0);
             assert!(vertices[3].0 > 0.5 && vertices[3].0 < 1.0);
         }
-        other => panic!("Expected Polygon for homePlate, got {other:?}"),
+        None => panic!("Expected one outline for homePlate, got {:?}", shape.kind),
     }
     assert_eq!(shape.fill, Some(Color::new(0, 37, 154)));
 }
@@ -490,13 +520,16 @@ fn test_shape_home_plate_square() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 5);
             // For square with default adj=50000: notch_x = 1.0 - 0.5 = 0.5
             assert!((vertices[1].0 - 0.5).abs() < 0.01);
         }
-        other => panic!("Expected Polygon for homePlate square, got {other:?}"),
+        None => panic!(
+            "Expected one outline for homePlate square, got {:?}",
+            shape.kind
+        ),
     }
 }
 
@@ -507,7 +540,7 @@ fn test_unsupported_preset_falls_back_to_rectangle() {
         0,
         2_000_000,
         2_000_000,
-        "cloudCallout",
+        "noSuchShape",
         Some("AABBCC"),
         None,
         None,
@@ -515,11 +548,17 @@ fn test_unsupported_preset_falls_back_to_rectangle() {
     let slide = make_slide_xml(&[shape]);
     let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[slide]);
     let parser = PptxParser;
-    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
+    let (doc, warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
     assert!(matches!(shape.kind, ShapeKind::Rectangle));
+    assert!(
+        warnings.iter().any(|warning| matches!(warning,
+            ConvertWarning::PartialElement { format, element, .. }
+                if format == "PPTX" && element.contains("noSuchShape"))),
+        "{warnings:?}"
+    );
 }
 
 #[test]
@@ -527,29 +566,17 @@ fn test_regular_polygons_fill_their_bounding_box() {
     // Preset geometries span the full shape box (issue #319): an inscribed
     // pentagon leaves ~10% slack at the bottom, printing the shape short.
     for prst in ["pentagon", "hexagon", "octagon"] {
-        let kind = prst_to_shape_kind(
-            prst,
-            100.0,
-            100.0,
-            false,
-            false,
-            ArrowHead::None,
-            ArrowHead::None,
-            &[],
-        );
-        let ShapeKind::Polygon { vertices } = kind else {
-            panic!("{prst} should be a polygon");
-        };
+        let vertices = preset_outline(prst, 100.0, 100.0, &[]);
         let min_x = vertices.iter().map(|v| v.0).fold(f64::MAX, f64::min);
         let max_x = vertices.iter().map(|v| v.0).fold(f64::MIN, f64::max);
         let min_y = vertices.iter().map(|v| v.1).fold(f64::MAX, f64::min);
         let max_y = vertices.iter().map(|v| v.1).fold(f64::MIN, f64::max);
         assert!(
-            min_x.abs() < 1e-9 && (max_x - 1.0).abs() < 1e-9,
+            min_x.abs() < 1e-5 && (max_x - 1.0).abs() < 1e-5,
             "{prst} x span {min_x}..{max_x}"
         );
         assert!(
-            min_y.abs() < 1e-9 && (max_y - 1.0).abs() < 1e-9,
+            min_y.abs() < 1e-5 && (max_y - 1.0).abs() < 1e-5,
             "{prst} y span {min_y}..{max_y}"
         );
     }
@@ -576,8 +603,8 @@ fn test_shape_chevron() {
 
     let page = first_fixed_page(&doc);
     let shape = get_shape(&page.elements[0]);
-    match &shape.kind {
-        ShapeKind::Polygon { vertices } => {
+    match outline(&shape.kind) {
+        Some(vertices) => {
             assert_eq!(vertices.len(), 6, "chevron should have 6 vertices");
             // Pointed right edge at (1.0, 0.5)
             assert!((vertices[2].0 - 1.0).abs() < 0.01);
@@ -588,7 +615,7 @@ fn test_shape_chevron() {
             // Top-left corner starts at x=0
             assert!(vertices[0].0.abs() < 0.01);
         }
-        other => panic!("Expected Polygon for chevron, got {other:?}"),
+        None => panic!("Expected one outline for chevron, got {:?}", shape.kind),
     }
 }
 
@@ -655,23 +682,8 @@ fn pie_preset_uses_adjusted_sector_angles_including_wraparound() {
     ];
 
     for (adjustments, expected_start, expected_end, expected_cardinal) in cases {
-        let kind = prst_to_shape_kind(
-            "pie",
-            200.0,
-            100.0,
-            false,
-            false,
-            ArrowHead::None,
-            ArrowHead::None,
-            &adjustments,
-        );
-        let ShapeKind::Path { subpaths } = kind else {
-            panic!("pie should retain its adjusted elliptical sector outline");
-        };
-        assert_eq!(subpaths.len(), 1);
-        assert!(subpaths[0].closed);
-
-        let vertices = &subpaths[0].vertices;
+        let [start, end] = adjustments;
+        let vertices = preset_outline("pie", 200.0, 100.0, &[("adj1", start), ("adj2", end)]);
         let has_vertex = |expected: (f64, f64), tolerance: f64| {
             vertices.iter().any(|actual| {
                 (actual.0 - expected.0).abs() < tolerance
@@ -684,7 +696,7 @@ fn pie_preset_uses_adjusted_sector_angles_including_wraparound() {
         );
         assert!(has_vertex(expected_end, 1e-6), "missing adjusted arc end");
         assert!(
-            has_vertex(expected_cardinal, 0.01),
+            has_vertex(expected_cardinal, 0.05),
             "the arc should sweep through its intervening cardinal point"
         );
         assert!(
@@ -700,23 +712,7 @@ fn pie_preset_uses_adjusted_sector_angles_including_wraparound() {
 
 #[test]
 fn pie_preset_uses_standard_defaults_and_equal_angles_mean_a_full_sweep() {
-    let default_kind = prst_to_shape_kind(
-        "pie",
-        100.0,
-        100.0,
-        false,
-        false,
-        ArrowHead::None,
-        ArrowHead::None,
-        &[],
-    );
-    let ShapeKind::Path {
-        subpaths: default_subpaths,
-    } = default_kind
-    else {
-        panic!("the default pie should be a sector path");
-    };
-    let default_vertices = &default_subpaths[0].vertices;
+    let default_vertices = preset_outline("pie", 100.0, 100.0, &[]);
     let default_has = |expected: (f64, f64)| {
         default_vertices.iter().any(|actual| {
             (actual.0 - expected.0).abs() < 1e-6 && (actual.1 - expected.1).abs() < 1e-6
@@ -726,23 +722,7 @@ fn pie_preset_uses_standard_defaults_and_equal_angles_mean_a_full_sweep() {
     assert!(default_has((0.5, 0.0)));
     assert!(default_has((0.5, 0.5)));
 
-    let full_kind = prst_to_shape_kind(
-        "pie",
-        100.0,
-        100.0,
-        false,
-        false,
-        ArrowHead::None,
-        ArrowHead::None,
-        &[0.0, 0.0],
-    );
-    let ShapeKind::Path {
-        subpaths: full_subpaths,
-    } = full_kind
-    else {
-        panic!("equal pie angles should retain the standard full sweep");
-    };
-    let full_vertices = &full_subpaths[0].vertices;
+    let full_vertices = preset_outline("pie", 100.0, 100.0, &[("adj1", 0.0), ("adj2", 0.0)]);
     for cardinal in [(1.0, 0.5), (0.5, 1.0), (0.0, 0.5), (0.5, 0.0)] {
         assert!(
             full_vertices.iter().any(|actual| {
@@ -756,23 +736,8 @@ fn pie_preset_uses_standard_defaults_and_equal_angles_mean_a_full_sweep() {
 
 #[test]
 fn wedge_round_rect_callout_matches_the_fixture_bottom_pointer() {
-    let kind = prst_to_shape_kind(
-        "wedgeRoundRectCallout",
-        150.0,
-        114.0,
-        false,
-        false,
-        ArrowHead::None,
-        ArrowHead::None,
-        &[41_242.0, 92_245.0, 16_667.0],
-    );
-    let ShapeKind::Path { subpaths } = kind else {
-        panic!("wedgeRoundRectCallout should retain its rounded wedge outline");
-    };
-    assert_eq!(subpaths.len(), 1);
-    assert!(subpaths[0].closed);
-
-    let vertices = &subpaths[0].vertices;
+    let adjustments = [("adj1", 41_242.0), ("adj2", 92_245.0), ("adj3", 16_667.0)];
+    let vertices = preset_outline("wedgeRoundRectCallout", 150.0, 114.0, &adjustments);
     let has_vertex = |expected: (f64, f64)| {
         vertices.iter().any(|actual| {
             (actual.0 - expected.0).abs() < 1e-6 && (actual.1 - expected.1).abs() < 1e-6
@@ -796,21 +761,8 @@ fn wedge_round_rect_callout_matches_the_fixture_bottom_pointer() {
 
 #[test]
 fn wedge_round_rect_callout_selects_the_top_edge_for_an_upward_pointer() {
-    let kind = prst_to_shape_kind(
-        "wedgeRoundRectCallout",
-        200.0,
-        100.0,
-        false,
-        false,
-        ArrowHead::None,
-        ArrowHead::None,
-        &[70_000.0, -80_000.0, 10_000.0],
-    );
-    let ShapeKind::Path { subpaths } = kind else {
-        panic!("wedgeRoundRectCallout should retain its rounded wedge outline");
-    };
-
-    let vertices = &subpaths[0].vertices;
+    let adjustments = [("adj1", 70_000.0), ("adj2", -80_000.0), ("adj3", 10_000.0)];
+    let vertices = preset_outline("wedgeRoundRectCallout", 200.0, 100.0, &adjustments);
     assert!(
         vertices
             .iter()

@@ -2064,7 +2064,8 @@ pub struct ImageFillRect {
     pub bottom: f64,
 }
 
-/// Picture-frame outline retained separately from image clipping.
+/// Picture-frame outline retained separately from image clipping. The line and the shadow of the
+/// picture follow it.
 #[derive(Debug, Clone)]
 pub struct ImageStrokeOutline {
     pub geometry: ImageOutlineGeometry,
@@ -2150,8 +2151,8 @@ pub struct ImageParagraphSpacing {
 
 /// Supported **preset** picture clip geometries (PowerPoint "crop to shape").
 ///
-/// A custom `a:custGeom` crop is baked into the image's alpha channel instead
-/// and never reaches this enum, so it needs no variant here (issue #872).
+/// A custom `a:custGeom` crop, or a preset that none of these describe, is cut out of the
+/// picture along its path instead and never reaches this enum (issue #872).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum ImageClipShape {
     /// Rounded rectangle with the corner radius as a fraction of the
@@ -2523,8 +2524,9 @@ pub enum ShapeKind {
     /// Several subpaths filled as one path under the even-odd rule, so an
     /// inner boundary carves a hole rather than painting solid.
     ///
-    /// This is what a DrawingML `a:custGeom` is: its `a:pathLst` may hold
-    /// separate `a:path` elements, and one `a:path` may hold several subpaths.
+    /// This is what a DrawingML `a:custGeom` or a preset without a kind of its own is:
+    /// its `a:pathLst` may hold separate `a:path` elements, and one `a:path` may hold
+    /// several subpaths.
     /// Vertices are normalized to 0.0-1.0 of the bounding box, like
     /// [`ShapeKind::Polygon`] (issue #870).
     Path {
