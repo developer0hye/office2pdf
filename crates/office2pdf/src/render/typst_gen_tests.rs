@@ -375,6 +375,10 @@ mod word_line_end_tests;
 mod page_misc_tests;
 
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_story_line_box_tests.rs"]
+mod story_line_box_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "typst_gen_word_tab_tests.rs"]
 mod word_tab_tests;
 

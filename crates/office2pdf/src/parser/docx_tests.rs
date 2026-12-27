@@ -1694,6 +1694,9 @@ mod story_field_tests;
 #[path = "docx_story_inline_picture_tests.rs"]
 mod story_inline_picture_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_story_line_size_tests.rs"]
+mod story_line_size_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_story_numbering_tests.rs"]
 mod story_numbering_tests;
 #[path = "docx_story_picture_tests.rs"]

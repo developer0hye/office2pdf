@@ -268,6 +268,18 @@ pub enum HFInline {
     PositionedTab(PositionedTab),
 }
 
+impl HFInline {
+    /// Whether Word counts the element in the height of a line that holds text
+    /// ([`Run::counts_in_line_height`]).
+    pub(crate) fn counts_in_line_height(&self) -> bool {
+        match self {
+            Self::Run(run) => run.counts_in_line_height(),
+            Self::PositionedTab(_) => false,
+            Self::Image(_) | Self::PageNumber(_) | Self::TotalPages(_) => true,
+        }
+    }
+}
+
 /// Block-level content elements.
 #[derive(Debug, Clone)]
 pub enum Block {
@@ -1734,6 +1746,25 @@ pub struct Run {
     /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because
     /// every run carries the field while almost none carries a box.
     pub inline_box: Option<Box<InlineTextBox>>,
+}
+
+impl Run {
+    /// Whether Word counts the run in the height of a line that holds text
+    /// ([`text_counts_in_line_height`]).
+    pub(crate) fn counts_in_line_height(&self) -> bool {
+        self.inline_box.is_some()
+            || self.footnote.is_some()
+            || text_counts_in_line_height(&self.text)
+    }
+}
+
+/// Whether Word counts text of its run's size in the height of a line that holds other
+/// text. It leaves out tabs, line breaks and spaces, but not a no-break space (issue
+/// #2328).
+pub(crate) fn text_counts_in_line_height(text: &str) -> bool {
+    const NO_BREAK_SPACE: char = '\u{a0}';
+    text.chars()
+        .any(|character| !character.is_whitespace() || character == NO_BREAK_SPACE)
 }
 
 /// In-text marker for a `PAGE` field's result in [`Run::text`]: the renderer
