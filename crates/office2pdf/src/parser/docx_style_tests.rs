@@ -949,9 +949,10 @@ const STYLES_WITHOUT_DOC_DEFAULTS: &str = r#"<?xml version="1.0" encoding="UTF-8
 
 /// Word fills a package with no styles part from its own built-in defaults:
 /// every docxide-pdf reference of that shape embeds `Aptos` at 12pt for a run
-/// that states no `w:rFonts` or `w:sz` (issue #2215). A styles part that
-/// states nothing keeps #1196's serif at #2234's 10pt instead, and direct
-/// formatting still wins over the built-in defaults.
+/// that states no `w:rFonts` or `w:sz` (issue #2215). A styles part keeps
+/// #1196's serif instead, at #3009's 11pt without a `w:rPrDefault` and at #2234's
+/// 10pt with an empty one, and direct formatting still wins over the built-in
+/// defaults.
 #[test]
 fn a_package_without_a_styles_part_takes_words_built_in_run_defaults() {
     let body_xml = r#"<w:p><w:r><w:t>Plain words</w:t></w:r></w:p>
@@ -975,20 +976,28 @@ fn a_package_without_a_styles_part_takes_words_built_in_run_defaults() {
         );
     }
 
-    let styled = super::page_feature_tests::build_docx_with_raw_styles(
-        STYLES_WITHOUT_DOC_DEFAULTS,
-        body_xml,
-    );
-    let (doc, _warnings) = DocxParser
-        .parse(&styled, &ConvertOptions::default())
-        .expect("the package with an empty styles part parses");
-    let style = &parsed_paragraph_with_text(&doc, "Plain words").runs[0].style;
-    assert_eq!(
-        (style.font_family.as_deref(), style.font_size),
-        (Some("Times New Roman"), Some(10.0)),
-        "a styles part that states no defaults keeps Word's serif fallback and \
-         its 10pt for an unstated size (issue #2234)"
-    );
+    for (defaults, size) in [
+        ("", 11.0),
+        ("<w:docDefaults/>", 11.0),
+        ("<w:docDefaults><w:pPrDefault/></w:docDefaults>", 11.0),
+        (
+            "<w:docDefaults><w:rPrDefault/><w:pPrDefault/></w:docDefaults>",
+            10.0,
+        ),
+    ] {
+        let styles_xml =
+            STYLES_WITHOUT_DOC_DEFAULTS.replace("<w:style ", &format!("{defaults}<w:style "));
+        let styled = super::page_feature_tests::build_docx_with_raw_styles(&styles_xml, body_xml);
+        let (doc, _warnings) = DocxParser
+            .parse(&styled, &ConvertOptions::default())
+            .expect("the package with a styles part parses");
+        let style = &parsed_paragraph_with_text(&doc, "Plain words").runs[0].style;
+        assert_eq!(
+            (style.font_family.as_deref(), style.font_size),
+            (Some("Times New Roman"), Some(size)),
+            "a styles part with {defaults:?} keeps Word's serif fallback"
+        );
+    }
 }
 
 /// Word's built-in defaults name the theme's minor font, so a package that has

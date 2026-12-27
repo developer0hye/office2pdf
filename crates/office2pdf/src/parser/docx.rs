@@ -67,12 +67,13 @@ use self::text::{
     RunFontFamilies, extract_pair_kerning, extract_tab_stops, resolve_highlight_color,
 };
 use self::text::{
-    ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
-    extract_doc_default_text_style_with_theme, extract_indent, extract_paragraph_style,
-    extract_run_style, extract_run_style_id, extract_run_text, extract_run_text_reading_fields,
-    extract_tab_stop_overrides, insert_east_asian_auto_space, is_column_break, is_page_break,
-    is_set_on_baseline, pair_kerning_from_half_points, parse_hex_color, parse_theme_fonts,
-    resolve_hyperlink_url, take_clearing_break_markers, word_built_in_doc_defaults,
+    ThemeFonts, WORD_SIZE_WITHOUT_RUN_DEFAULTS_HALF_POINTS, WORD_UNSTATED_FONT_SIZE_PT,
+    extract_doc_default_paragraph_style, extract_doc_default_text_style_with_theme, extract_indent,
+    extract_paragraph_style, extract_run_style, extract_run_style_id, extract_run_text,
+    extract_run_text_reading_fields, extract_tab_stop_overrides, insert_east_asian_auto_space,
+    is_column_break, is_page_break, is_set_on_baseline, pair_kerning_from_half_points,
+    parse_hex_color, parse_theme_fonts, resolve_hyperlink_url, take_clearing_break_markers,
+    word_built_in_doc_defaults,
 };
 
 #[path = "docx_cell_decimal_tabs.rs"]
@@ -274,6 +275,8 @@ struct ZipPreParseAssets {
     /// Whether the package has a `word/styles.xml`; one without it takes
     /// Word's built-in document defaults (issue #2215).
     styles_part_is_present: bool,
+    /// Whether `word/styles.xml` exists and declares no `w:rPrDefault`.
+    run_defaults_are_missing: bool,
 }
 
 /// Build all pre-parse contexts from the DOCX ZIP in a single pass.
@@ -411,6 +414,9 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 ligatures: LigatureRules::from_styles_xml(styles_xml.as_deref()),
                 default_language,
                 styles_part_is_present: styles_xml.is_some(),
+                run_defaults_are_missing: styles_xml
+                    .as_deref()
+                    .is_some_and(|xml| !styles::scan_declares_run_property_defaults(xml)),
             }
         }
         Err(_) => ZipPreParseAssets {
@@ -456,6 +462,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
             default_language: None,
             // docx-rs rejects a package that is not a ZIP, so nothing reads it.
             styles_part_is_present: true,
+            run_defaults_are_missing: false,
         },
     }
 }
@@ -490,6 +497,7 @@ impl Parser for DocxParser {
             ligatures,
             default_language,
             styles_part_is_present,
+            run_defaults_are_missing,
         } = build_zip_preparse_assets(data, &mut warnings);
 
         warnings.append(&mut ctx.smartart.warnings);
@@ -522,6 +530,12 @@ impl Parser for DocxParser {
                 "No styles part; applying Word's built-in document defaults"
             );
             docx.styles.doc_defaults = word_built_in_doc_defaults(&theme_fonts);
+        }
+        if run_defaults_are_missing {
+            docx.styles.doc_defaults = docx
+                .styles
+                .doc_defaults
+                .size(WORD_SIZE_WITHOUT_RUN_DEFAULTS_HALF_POINTS);
         }
 
         let numbering_xml = zip::ZipArchive::new(std::io::Cursor::new(data))

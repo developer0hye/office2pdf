@@ -35,7 +35,12 @@ const WORD_DEFAULT_THEME_MINOR_FONT: &str = "Aptos";
 /// The `w:sz` of Word's built-in document defaults, in half-points: 12pt.
 const WORD_BUILT_IN_FONT_SIZE_HALF_POINTS: usize = 24;
 
-/// The size Word sets text in when a styles part exists but nothing in the
+/// The size of text that states none in a package whose styles part has no
+/// `w:rPrDefault`, in half-points: 11pt. Measured in Word for Mac 16.118, where an
+/// empty `w:rPrDefault` gives [`WORD_UNSTATED_FONT_SIZE_PT`] (issue #3009).
+pub(super) const WORD_SIZE_WITHOUT_RUN_DEFAULTS_HALF_POINTS: usize = 22;
+
+/// The size Word sets text in when `w:rPrDefault` exists but nothing in the
 /// run's cascade states a `w:sz`, in points: 20 half-points. ECMA-376 leaves
 /// that size to the application. docxide-pdf's Word references embed such
 /// runs as Tahoma 10 under a `Normal` that states only `w:szCs="24"`, which
