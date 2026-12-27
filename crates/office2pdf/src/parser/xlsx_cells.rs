@@ -8,8 +8,8 @@ use crate::parser::cond_fmt::build_cond_fmt_overrides;
 use crate::parser::number_format::{Fit, Formatted, NumberFormats};
 
 use super::cell_text::{
-    SeatedText, excel_numeric_text_width_pt, formatted_cell, formatted_cell_in, holds_text,
-    section_color,
+    SeatedText, excel_numeric_text_width_pt, formatted_cell, formatted_cell_in, general_alignment,
+    holds_text, section_color,
 };
 use super::xlsx_style::{
     apply_rich_run_font, extract_cell_alignment, extract_cell_background, extract_cell_borders,
@@ -3436,9 +3436,7 @@ pub(super) fn build_rows_for_range(
                     .map(|_| crate::ir::Alignment::Right)
             });
             let own_alignment = cell_alignment.or_else(|| {
-                umya_cell
-                    .and_then(|cell| cell.get_value_number())
-                    .map(|_| crate::ir::Alignment::Right)
+                umya_cell.and_then(|cell| general_alignment(cell, &ctx.number_formats))
             });
             let paragraph_alignment = seated.alignment.or(own_alignment);
 
@@ -3845,17 +3843,15 @@ fn spill_reach_max_col(
             continue;
         }
         // The same alignment resolution the cell loop applies: explicit
-        // horizontal alignment, else RTL text prints right-aligned, else
-        // numbers print right-aligned — and only general/left spills right.
-        let alignment: Option<crate::ir::Alignment> = extract_cell_alignment(cell)
-            .0
-            .or_else(|| {
+        // horizontal alignment, else RTL text prints right-aligned — and only
+        // general/left spills right.
+        let alignment: Option<crate::ir::Alignment> =
+            extract_cell_alignment(cell).0.or_else(|| {
                 text.chars()
                     .find_map(strong_direction)
                     .filter(|is_rtl| *is_rtl)
                     .map(|_| crate::ir::Alignment::Right)
-            })
-            .or_else(|| cell.get_value_number().map(|_| crate::ir::Alignment::Right));
+            });
         if !matches!(alignment, None | Some(crate::ir::Alignment::Left)) {
             continue;
         }

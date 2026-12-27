@@ -61,6 +61,11 @@ impl NumberFormats {
         self.code(code).number(value, self.date_1904, characters)
     }
 
+    /// Whether `code` formats text only, so that a number under it is text too.
+    pub(crate) fn is_for_text(&self, code: &str) -> bool {
+        self.code(code).numbers.is_empty()
+    }
+
     /// The text of a string, or of a boolean's `TRUE` or `FALSE`, under `code`.
     pub(crate) fn text(&self, code: &str, text: &str) -> Formatted {
         self.code(code).text(text)

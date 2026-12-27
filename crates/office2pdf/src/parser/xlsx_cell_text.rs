@@ -29,16 +29,18 @@ pub(super) fn formatted_cell_in(
     number_formats: &NumberFormats,
     characters: usize,
 ) -> Formatted {
-    let code = || {
-        cell.get_style().get_number_format().map_or(
-            umya_spreadsheet::NumberingFormat::FORMAT_GENERAL,
-            |format| format.get_format_code(),
-        )
+    let code = || format_code(cell);
+    // No value but a string reaches into the next column: `###` takes the
+    // place of a boolean or an error that is too wide (issue #2590).
+    let one_word = |formatted: Formatted| Formatted {
+        fit: Fit::Fixed,
+        ..formatted
     };
     match cell.get_cell_value().get_raw_value() {
         CellRawValue::Numeric(value) => number_formats.number_in(code(), *value, characters),
         CellRawValue::Empty => Formatted::verbatim(String::new()),
-        CellRawValue::Error(error) => Formatted::verbatim(error.to_string()),
+        CellRawValue::Error(error) => one_word(Formatted::verbatim(error.to_string())),
+        CellRawValue::Bool(_) => one_word(number_formats.text(code(), &cell.get_value())),
         _ => number_formats.text(code(), &cell.get_value()),
     }
 }
@@ -49,6 +51,27 @@ pub(super) fn holds_text(cell: &umya_spreadsheet::Cell) -> bool {
         cell.get_cell_value().get_raw_value(),
         CellRawValue::Numeric(_) | CellRawValue::Bool(_) | CellRawValue::Error(_)
     )
+}
+
+fn format_code(cell: &umya_spreadsheet::Cell) -> &str {
+    cell.get_style().get_number_format().map_or(
+        umya_spreadsheet::NumberingFormat::FORMAT_GENERAL,
+        |format| format.get_format_code(),
+    )
+}
+
+/// Where a cell without an alignment of its own puts its value, or `None` for
+/// text, which starts at the left edge.
+pub(super) fn general_alignment(
+    cell: &umya_spreadsheet::Cell,
+    number_formats: &NumberFormats,
+) -> Option<Alignment> {
+    match cell.get_cell_value().get_raw_value() {
+        CellRawValue::Numeric(_) if number_formats.is_for_text(format_code(cell)) => None,
+        CellRawValue::Numeric(_) => Some(Alignment::Right),
+        CellRawValue::Bool(_) | CellRawValue::Error(_) => Some(Alignment::Center),
+        _ => None,
+    }
 }
 
 /// A cell's text laid into its column.

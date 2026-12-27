@@ -373,3 +373,53 @@ fn a_general_number_stays_in_its_column() {
         "{texts:?}"
     );
 }
+
+/// Issue #2590: a value without an alignment of its own stands where its type
+/// puts it.
+#[test]
+fn booleans_and_errors_are_centred() {
+    let cells = [
+        ("General", r#" t="b"><v>1</v>"#),
+        ("0.00", r#" t="b"><v>0</v>"#),
+        ("General", r#" t="e"><v>#REF!</v>"#),
+        ("General", r#" t="b"><f>1=1</f><v>1</v>"#),
+        ("General", r#" t="e"><f>1/0</f><v>#DIV/0!</v>"#),
+        ("General", r#" t="str"><f>"TRUE"</f><v>TRUE</v>"#),
+        ("General", "><v>5</v>"),
+        ("@", "><v>5</v>"),
+    ];
+    let alignments: Vec<Option<Alignment>> = Rows::new(&cells)
+        .paragraphs()
+        .into_iter()
+        .map(|paragraph| paragraph.unwrap().style.alignment)
+        .collect();
+    let centre = Some(Alignment::Center);
+    assert_eq!(
+        alignments,
+        [
+            centre,
+            centre,
+            centre,
+            centre,
+            centre,
+            None,
+            Some(Alignment::Right),
+            None
+        ]
+    );
+}
+
+/// They never reach into the next column either.
+#[test]
+fn booleans_and_errors_that_are_too_wide_turn_into_hashes() {
+    let cells = [
+        ("General", r#" t="b"><v>0</v>"#),
+        ("General", r#" t="e"><v>#DIV/0!</v>"#),
+        ("@", "><v>12345678</v>"),
+    ];
+    let mut rows = Rows::new(&cells);
+    rows.column_width = 3.0;
+    for text in rows.texts() {
+        assert!(text.bytes().all(|byte| byte == b'#'), "{text:?}");
+    }
+}
