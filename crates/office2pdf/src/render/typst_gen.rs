@@ -910,15 +910,17 @@ fn generate_page_sequence(
                         }
                         _ => false,
                     });
-                generate_flow_page(
-                    out,
-                    flow,
-                    begins_continuously && index > 0,
-                    ends_continuously,
-                    &alignment_plan[index],
-                    ctx,
-                    options,
-                )?;
+                text::with_line_ends_of_word(|| {
+                    generate_flow_page(
+                        out,
+                        flow,
+                        begins_continuously && index > 0,
+                        ends_continuously,
+                        &alignment_plan[index],
+                        ctx,
+                        options,
+                    )
+                })?;
                 ctx.flow_section_index += 1;
             }
             Page::Fixed(fixed) => generate_fixed_page(out, fixed, ctx, options)?,

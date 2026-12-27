@@ -24,7 +24,7 @@ use std::cell::Cell;
 use std::ops::Range;
 
 use crate::ir::DocumentLanguage;
-use crate::render::word_text_layer::{HYPHEN_GUARD, WORD_JOINER};
+use crate::render::word_text_layer::{HYPHEN_GUARD, WORD_JOINER, ZERO_WIDTH_SPACE};
 
 /// The languages in which Typst repeats a hyphen, in Spanish only before a small letter.
 const REPEATING_LANGUAGES: [&str; 7] = ["cs", "dsb", "es", "hr", "pl", "pt", "sk"];
@@ -118,9 +118,14 @@ fn with_guards(text: &str) -> String {
         // Between a hyphen and one of these, no line ends, or only a forced one, after
         // which Typst repeats nothing. A superscript such as "-1" keeps the glyphs that
         // some fonts have for it.
-        let stays_on_line =
-            |next: &char| matches!(*next, '0'..='9' | ' ' | '\r' | '\n' | WORD_JOINER);
-        if character == '-' && !characters.peek().is_some_and(stays_on_line) {
+        // A place for a line end hides the hyphen by itself.
+        let needs_no_guard = |next: &char| {
+            matches!(
+                *next,
+                '0'..='9' | ' ' | '\r' | '\n' | WORD_JOINER | ZERO_WIDTH_SPACE
+            )
+        };
+        if character == '-' && !characters.peek().is_some_and(needs_no_guard) {
             written.push(HYPHEN_GUARD);
         }
     }

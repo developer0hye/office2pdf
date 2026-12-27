@@ -10,6 +10,9 @@
 //!   together (issue #2431).
 //! - A [`HYPHEN_GUARD`] keeps Typst from repeating the hyphen before it at the start of
 //!   the next line (issue #2409).
+//! - A line may end after every hyphen in Word, and none after a slash or another mark
+//!   inside a word. A [`ZERO_WIDTH_SPACE`] or a word joiner behind the character
+//!   tells Typst so (issues #2421, #3041 and #2297).
 //! - A soft hyphen shows only where a line ends at it. Word writes a hyphen there
 //!   and nothing for the others.
 //! - A glyph of a symbol font has a private character, and PDF/A-2a, 3a and 4
@@ -36,8 +39,28 @@ pub(crate) const NO_BREAK_HYPHEN: &str = "-\u{2060}";
 /// draws nothing, has no width and belongs to the character before it.
 pub(crate) const HYPHEN_GUARD: char = '\u{FE00}';
 
+/// Draws nothing and has no width, and a line may end at it.
+pub(crate) const ZERO_WIDTH_SPACE: char = '\u{200B}';
+
 /// A place in a word at which a line may end, with a hyphen.
 pub(crate) const SOFT_HYPHEN: &str = "\u{AD}";
+
+/// The hyphens after which Word may end a line. It draws both with the same glyph.
+pub(crate) fn is_hyphen(character: char) -> bool {
+    matches!(character, '-' | '\u{2010}')
+}
+
+/// Whether `mark` serves the layout alone where it follows `character`.
+fn is_layout_mark(mark: char, character: char) -> bool {
+    match mark {
+        ZERO_WIDTH_SPACE => is_hyphen(character),
+        // `typst_gen_word_line_ends` writes it after these.
+        WORD_JOINER => is_hyphen(character) || "/?!…}|:;,.)]%‰°\\$€£+±−№".contains(character),
+        // The third w of an address, see `typst_gen_word_line_ends`.
+        HYPHEN_GUARD => is_hyphen(character) || character == 'w',
+        _ => false,
+    }
+}
 
 pub(super) fn write_text_as_word_does(pages: &mut [Page]) {
     for page in pages {
@@ -89,8 +112,7 @@ fn is_of_symbol_font(text: &TextItem) -> bool {
 }
 
 fn has_layout_characters(text: &str, is_symbol_font: bool) -> bool {
-    text.contains(NO_BREAK_HYPHEN)
-        || text.contains(HYPHEN_GUARD)
+    text.contains([WORD_JOINER, HYPHEN_GUARD, ZERO_WIDTH_SPACE])
         || text.contains(SOFT_HYPHEN)
         || (is_symbol_font && text.contains(is_symbol_character))
 }
@@ -143,8 +165,11 @@ fn text_of_word(
             if shows(start) {
                 written.push('-');
             }
-        } else if !matches!(character, WORD_JOINER | HYPHEN_GUARD) || previous != Some('-') {
+        } else if !previous.is_some_and(|previous| is_layout_mark(character, previous)) {
             written.push(character);
+        } else {
+            // More than one mark can stand behind a character.
+            continue;
         }
         previous = Some(character);
     }
