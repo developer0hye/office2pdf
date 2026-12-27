@@ -33,7 +33,7 @@ fn runs_of(blocks: &[Block]) -> Vec<&Run> {
                     .iter()
                     .flat_map(|run| match (&run.inline_box, &run.footnote) {
                         (Some(inline_box), _) => runs_of(&inline_box.content),
-                        (_, Some(note)) => note.iter().collect(),
+                        (_, Some(note)) => note.content.iter().collect(),
                         _ => vec![run],
                     })
                     .collect(),

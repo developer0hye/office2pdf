@@ -62,8 +62,8 @@ fn document(body: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
-/// The text of the paragraphs in `blocks`, each note without its number in brackets and
-/// each equation as `(equation)` at its place.
+/// The text of the paragraphs in `blocks`, each note without its number in brackets, behind
+/// a mark of its own, and each equation as `(equation)` at its place.
 fn text_of(blocks: &[Block]) -> String {
     let paragraph_text = |paragraph: &Paragraph| -> String {
         paragraph
@@ -71,8 +71,12 @@ fn text_of(blocks: &[Block]) -> String {
             .iter()
             .map(|run| match &run.footnote {
                 Some(note) => {
-                    let note: String = note.iter().map(|run| run.text.as_str()).collect();
-                    format!("[{}]", note.replace(NOTE_NUMBER_CHAR, ""))
+                    let text: String = note.content.iter().map(|run| run.text.as_str()).collect();
+                    let text: String = text.replace(NOTE_NUMBER_CHAR, "");
+                    match &note.mark {
+                        FootnoteMark::Custom(mark) => format!("{mark}[{text}]"),
+                        _ => format!("[{text}]"),
+                    }
                 }
                 None if run.inline_box.is_some() => "(equation)".to_string(),
                 None => run.text.clone(),
@@ -275,7 +279,8 @@ fn a_note_keeps_its_text_behind_other_references() {
     for (first, printed) in [
         (unstyled("foot", 1), "[foot1]"),
         (styled("foot", 1), "[foot1]"),
-        (custom_mark.to_string(), "*"),
+        // The note has a `w:footnoteRef`, for which Word prints the next number.
+        (custom_mark.to_string(), "*[1foot1]"),
         (deleted, ""),
     ] {
         for second in [unstyled("foot", 2), styled("foot", 2)] {

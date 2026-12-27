@@ -417,6 +417,9 @@ with tabs moves to the next column as a whole, and footnotes stand below the col
 full width (#1874). Custom `ColumnLayout` values use `column_gaps: None` for gaps of one
 width.
 
+Custom `Run` values give a note as `footnote: Some(Box::new(Footnote { content,
+..Default::default() }))`, which numbers it in order.
+
 DOCX and PPTX default language tags set the PDF language and text-layout language.
 Per-run languages and DOCX East Asian/complex-script language tags are not yet used.
 

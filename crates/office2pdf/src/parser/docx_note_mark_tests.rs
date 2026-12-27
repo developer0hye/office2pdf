@@ -283,3 +283,106 @@ fn the_two_marks_of_a_note_lead_to_each_other() {
         assert_eq!(count("/Contents(Footnote 2)"), expected);
     }
 }
+
+/// A reference to a note with a mark of its own, `after` it in its run.
+fn marked_reference(id: usize, after: &str) -> String {
+    let reference = format!(r#"<w:footnoteReference w:customMarkFollows="1" w:id="{id}"/>"#);
+    run(REFERENCE, &(reference + after))
+}
+
+/// Word prints the mark that a note has in place of a number, and does not count the note
+/// (issue #2143).
+#[test]
+fn a_note_with_a_mark_of_its_own_has_no_number() {
+    let raised = |content: &str| text_in(REFERENCE, content);
+    let deleted: String = format!(r#"<w:del w:id="9" w:author="A">{}</w:del>"#, reference(1));
+    let references: [(String, &str); 9] = [
+        // In the run of the reference, and in the next one.
+        (marked_reference(1, "<w:t>*</w:t>"), "*"),
+        (marked_reference(2, "") + &raised("†"), "†"),
+        // A reader that joins runs leaves the text after the mark in its run.
+        (
+            marked_reference(3, "") + &raised("** and text"),
+            "** and text",
+        ),
+        (marked_reference(4, ""), ""),
+        (marked_reference(5, "") + &text(" blank"), " blank"),
+        (reference(6), "1"),
+        (
+            reference(7).replace("w:id", r#"w:customMarkFollows="0" w:id"#) + &text("text"),
+            "2text",
+        ),
+        // Word prints neither the mark nor the text of a hidden reference, but its note.
+        (
+            marked_reference(8, "<w:t>*</w:t>").replace("</w:rPr>", "<w:vanish/></w:rPr>")
+                + &text(" blank"),
+            " blank",
+        ),
+        (deleted + &reference(9), "3"),
+    ];
+    let body: String = references
+        .iter()
+        .map(|(reference, _)| paragraph("", &(text("Line ") + reference)))
+        .collect();
+    let own_number: String = run(REFERENCE, NUMBER);
+    let notes: [String; 9] = std::array::from_fn(|index| match index {
+        // Word prints the number that the next note gets.
+        4 | 5 | 6 | 8 => own_number.clone() + &text(" n"),
+        _ => raised("*") + &text(" n"),
+    });
+    let lines: Vec<String> = line_texts(&document(&body, &notes));
+    let (printed, printed_notes) = lines.split_at(9);
+    for ((reference, expected), line) in references.iter().zip(printed) {
+        assert_eq!(line, format!("Line {expected}").trim_end(), "{reference}");
+    }
+    assert_eq!(
+        printed_notes,
+        [
+            "* n", "* n", "* n", "* n", "1 n", "1 n", "2 n", "* n", "3 n"
+        ]
+    );
+}
+
+/// The mark is text in the format of its own run (issue #2143).
+#[test]
+fn a_mark_of_its_own_looks_like_text_in_the_format_of_its_run() {
+    let note: [String; 1] = [text("n")];
+    for (format, mark) in [
+        (REFERENCE, "*"),
+        ("", "[1]"),
+        (
+            r#"<w:b/><w:color w:val="C00000"/><w:sz w:val="28"/><w:vertAlign w:val="superscript"/>"#,
+            "a",
+        ),
+        ("<w:smallCaps/>", "a"),
+    ] {
+        let marked: String = marked_reference(1, "") + &text_in(format, mark);
+        let written: String = text_in(format, mark) + &marked_reference(1, "");
+        let [marked, written] = [marked, written].map(|content| {
+            let body: String = paragraph("", &(text("b") + &content + &text(" c")));
+            look(&placed_lines(&document(&body, &note))[0])
+        });
+        assert_eq!(marked, written, "{format}");
+    }
+}
+
+/// A mark in place of a number leads to its note like a number.
+#[test]
+fn a_mark_of_its_own_leads_to_its_note() {
+    let body: String = paragraph("", &(text("Line") + &marked_reference(1, "<w:t>*</w:t>")));
+    let data: Vec<u8> = document(&body, &[text_in(REFERENCE, "*") + &text(" n")]);
+    for tagged in [false, true] {
+        let options = ConvertOptions {
+            tagged,
+            ..Default::default()
+        };
+        let pdf: Vec<u8> = crate::convert_bytes(&data, crate::Format::Docx, &options)
+            .unwrap()
+            .pdf;
+        let links: Vec<[f64; 4]> = links(&pdf);
+        let [[from_x, to_x, from_y, to_y]] = links.as_slice() else {
+            panic!("one link, got {links:?}");
+        };
+        assert!(from_x - to_x > 5.0 && from_y - to_y > 100.0, "{links:?}");
+    }
+}

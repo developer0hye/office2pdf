@@ -2408,7 +2408,7 @@ fn visit_runs_fonts(runs: &[Run], visitor: &mut impl FnMut(Option<&str>, &str) -
             && run
                 .footnote
                 .as_ref()
-                .is_none_or(|note| visit_runs_fonts(note, visitor))
+                .is_none_or(|note| visit_runs_fonts(&note.content, visitor))
             && run
                 .inline_box
                 .as_ref()

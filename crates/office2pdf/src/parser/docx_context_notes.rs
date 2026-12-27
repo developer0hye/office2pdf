@@ -46,16 +46,30 @@ impl NoteReference {
             b"endnoteReference" => NoteKind::Endnote,
             _ => return None,
         };
-        let id: usize = element
-            .attributes()
-            .flatten()
-            .find(|attribute| attribute.key.local_name().as_ref() == b"id")?
-            .normalized_value(OOXML_XML_VERSION)
-            .ok()?
-            .parse()
-            .ok()?;
+        let id: usize = reference_attribute(element, b"id")?.parse().ok()?;
         Some(Self { kind, id })
     }
+}
+
+fn reference_attribute(element: &quick_xml::events::BytesStart, name: &[u8]) -> Option<String> {
+    element
+        .attributes()
+        .flatten()
+        .find(|attribute| attribute.key.local_name().as_ref() == name)?
+        .normalized_value(OOXML_XML_VERSION)
+        .ok()
+        .map(|value| value.to_string())
+}
+
+/// A reference in the order of the document.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct CountedReference {
+    reference: NoteReference,
+    /// `w:customMarkFollows`: the text after the reference is the mark of the note.
+    has_custom_mark: bool,
+    /// The number of the note. One with a mark of its own is not counted, but Word prints
+    /// the next number for a `w:footnoteRef` in its text.
+    number: usize,
 }
 
 /// One run of a note's text, or one of its inline pictures, with only what its own `w:rPr`
@@ -131,12 +145,20 @@ pub(in super::super) struct NoteContent {
     pub(in super::super) runs: Vec<NoteRun>,
 }
 
+/// A note with what its reference says of it.
+#[derive(Debug, Clone)]
+pub(in super::super) struct ReferencedNote {
+    pub(in super::super) content: NoteContent,
+    pub(in super::super) has_custom_mark: bool,
+    pub(in super::super) number: String,
+}
+
 /// Context for resolving footnote/endnote references during parsing.
 /// The `cursor` stands behind the last reference that was converted.
 pub(in super::super) struct NoteContext {
     footnote_content: HashMap<usize, NoteContent>,
     endnote_content: HashMap<usize, NoteContent>,
-    note_refs: Vec<NoteReference>,
+    note_refs: Vec<CountedReference>,
     cursor: Cell<usize>,
     note_style_ids: HashSet<String>,
 }
@@ -158,25 +180,84 @@ impl NoteContext {
 
     /// The note the next reference in document order names, for a reference
     /// run the run scan cannot vouch for.
-    pub(in super::super) fn consume_next(&self) -> Option<NoteContent> {
-        let reference: NoteReference = *self.note_refs.get(self.cursor.get())?;
-        self.consume(reference)
+    pub(in super::super) fn consume_next(&self) -> Option<ReferencedNote> {
+        self.consume(self.note_refs.get(self.cursor.get())?.reference)
     }
 
     /// The note `reference` names. The references in front of it count as
     /// converted too, so [`Self::consume_next`] goes on behind it.
-    pub(in super::super) fn consume(&self, reference: NoteReference) -> Option<NoteContent> {
+    pub(in super::super) fn consume(&self, reference: NoteReference) -> Option<ReferencedNote> {
         let start: usize = self.cursor.get();
-        if let Some(offset) = self.note_refs[start..]
-            .iter()
-            .position(|candidate| *candidate == reference)
-        {
-            self.cursor.set(start + offset + 1);
-        }
+        let place = |references: &[CountedReference]| {
+            references
+                .iter()
+                .position(|candidate| candidate.reference == reference)
+        };
+        let index: usize = match place(&self.note_refs[start..]) {
+            Some(offset) => {
+                self.cursor.set(start + offset + 1);
+                start + offset
+            }
+            None => place(&self.note_refs)?,
+        };
+        let counted: CountedReference = self.note_refs[index];
+        Some(ReferencedNote {
+            content: self.content(reference)?.clone(),
+            has_custom_mark: counted.has_custom_mark,
+            number: counted.number.to_string(),
+        })
+    }
+
+    fn content(&self, reference: NoteReference) -> Option<&NoteContent> {
         match reference.kind {
-            NoteKind::Footnote => self.footnote_content.get(&reference.id).cloned(),
-            NoteKind::Endnote => self.endnote_content.get(&reference.id).cloned(),
+            NoteKind::Footnote => self.footnote_content.get(&reference.id),
+            NoteKind::Endnote => self.endnote_content.get(&reference.id),
         }
+    }
+
+    /// The references of the document part `xml` that name a note, without those that a
+    /// tracked change has removed.
+    fn scan_references(&self, xml: &str) -> Vec<CountedReference> {
+        let mut references: Vec<CountedReference> = Vec::new();
+        let mut count: usize = 0;
+        let mut reader = quick_xml::Reader::from_str(xml);
+
+        loop {
+            match reader.read_event() {
+                Ok(quick_xml::events::Event::Start(ref element))
+                    if matches!(
+                        element.local_name().as_ref(),
+                        b"del" | b"moveFrom" | b"Fallback"
+                    ) =>
+                {
+                    if reader.read_to_end(element.name()).is_err() {
+                        break;
+                    }
+                }
+                Ok(quick_xml::events::Event::Start(ref element))
+                | Ok(quick_xml::events::Event::Empty(ref element)) => {
+                    let Some(reference) = NoteReference::from_element(element)
+                        .filter(|reference| self.content(*reference).is_some())
+                    else {
+                        continue;
+                    };
+                    let has_custom_mark: bool = matches!(
+                        reference_attribute(element, b"customMarkFollows").as_deref(),
+                        Some("1" | "true" | "on")
+                    );
+                    references.push(CountedReference {
+                        reference,
+                        has_custom_mark,
+                        number: count + 1,
+                    });
+                    count += usize::from(!has_custom_mark);
+                }
+                Ok(quick_xml::events::Event::Eof) | Err(_) => break,
+                _ => {}
+            }
+        }
+
+        references
     }
 
     pub(in super::super) fn populate_style_ids(&mut self, styles: &docx_rs::Styles) {
@@ -210,7 +291,9 @@ pub(in super::super) fn build_note_context_from_xml(
 
     note_context.footnote_content = read_notes("word/footnotes.xml");
     note_context.endnote_content = read_notes("word/endnotes.xml");
-    note_context.note_refs = doc_xml.map(scan_note_refs).unwrap_or_default();
+    note_context.note_refs = doc_xml
+        .map(|xml| note_context.scan_references(xml))
+        .unwrap_or_default();
 
     note_context
 }
@@ -486,25 +569,6 @@ fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: No
         .runs
         .retain(|run| !run.text.is_empty() || run.inline_box.is_some());
     map.insert(id, content);
-}
-
-fn scan_note_refs(xml: &str) -> Vec<NoteReference> {
-    let mut refs: Vec<NoteReference> = Vec::new();
-    let mut reader = quick_xml::Reader::from_str(xml);
-
-    loop {
-        match reader.read_event() {
-            Ok(quick_xml::events::Event::Start(ref element))
-            | Ok(quick_xml::events::Event::Empty(ref element)) => {
-                refs.extend(NoteReference::from_element(element));
-            }
-            Ok(quick_xml::events::Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
-        }
-    }
-
-    refs
 }
 
 /// Whether the style of `run` and its lack of text make it a note reference.

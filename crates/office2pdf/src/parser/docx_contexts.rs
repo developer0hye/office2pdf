@@ -61,8 +61,8 @@ pub(super) use fields::{
     toc_heading_depth,
 };
 pub(super) use notes::{
-    NoteContent, NoteContext, NoteReference, build_note_context_from_xml, is_note_reference_run,
-    read_zip_text,
+    NoteContent, NoteContext, NoteReference, ReferencedNote, build_note_context_from_xml,
+    is_note_reference_run, read_zip_text,
 };
 pub(super) use page_borders::scan_page_borders;
 pub(super) use page_break_before::PageBreakBeforeContext;

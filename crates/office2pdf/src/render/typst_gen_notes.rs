@@ -11,12 +11,12 @@ use super::*;
 /// The number of a note in its own text.
 const NUMBER_IN_NOTE: &str = "#o2p-note-number;";
 
-/// What the markup of a reference starts with. In text, the `#` is escaped.
-const REFERENCE_OPENING: &str = "#footnote[";
+/// What marks the text of a note in the markup. In text, the `<` is escaped.
+const NOTE_TEXT: &str = "<o2p-note-text>";
 
 /// Whether `source` has a note, and so needs the rules of [`write_note_preamble`].
 pub(in super::super) fn source_has_notes(source: &str) -> bool {
-    source.contains(REFERENCE_OPENING)
+    source.contains(NOTE_TEXT)
 }
 
 /// Write the rules that take from the marks of Typst their format, a superscript of the text
@@ -42,6 +42,13 @@ pub(in super::super) fn write_note_preamble(out: &mut String) {
     );
 }
 
+/// Whether something stands on the line for the note that `run` references, if any.
+pub(super) fn prints_mark(run: &Run) -> bool {
+    run.footnote.as_ref().is_some_and(|note| {
+        run.style.color_alpha != Some(0.0) && note.mark != FootnoteMark::Custom(String::new())
+    })
+}
+
 /// Put `number` where the markup in `out` from `start` on has the number of a note.
 fn write_number_from(out: &mut String, start: usize, number: &str) {
     let markup: String = out.split_off(start);
@@ -53,30 +60,49 @@ pub(super) fn write_number_in_note(out: &mut String, start: usize) {
     write_number_from(out, start, NUMBER_IN_NOTE);
 }
 
-/// Write the reference `run` to the note whose markup is `content`.
+/// Write the reference `run` to the note with `mark` whose markup is `content`.
 ///
-/// The number is text of `run`. An invisible one takes no place in the line, while the note
-/// is still set and counted.
+/// The mark is text of `run`. An invisible one takes no place in the line, while the note is
+/// still set and counted.
 pub(super) fn write_reference(
     out: &mut String,
     run: &Run,
+    mark: &FootnoteMark,
     content: &str,
     place: RunPlace,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
-    let note: String = format!("{REFERENCE_OPENING}#[{content}]<o2p-note-text>];");
+    let write_mark = |out: &mut String, text: String| {
+        let mark = Run {
+            text,
+            style: run.style.clone(),
+            href: run.href.clone(),
+            footnote: None,
+            inline_box: None,
+        };
+        write_text_run(out, &mark, place, None, run_line_metrics);
+    };
+    let numbering: String = match mark {
+        FootnoteMark::Automatic => String::new(),
+        FootnoteMark::Number(number) => {
+            format!("(numbering: _ => \"{}\")", escape_typst_string(number))
+        }
+        // The format is in the numbering, because it can draw some characters in another font
+        // or as capitals.
+        FootnoteMark::Custom(mark) => {
+            let mut markup = String::new();
+            write_mark(&mut markup, mark.clone());
+            format!("(numbering: _ => [{markup}])")
+        }
+    };
+    let note: String = format!("#footnote{numbering}[#[{content}]{NOTE_TEXT}];");
     if run.style.color_alpha == Some(0.0) {
         let _ = write!(out, "#{{show footnote: none; [{note}]}}");
-        return;
+    } else if matches!(mark, FootnoteMark::Custom(_)) {
+        out.push_str(&note);
+    } else {
+        let start: usize = out.len();
+        write_mark(out, NOTE_NUMBER_CHAR.to_string());
+        write_number_from(out, start, &note);
     }
-    let number = Run {
-        text: NOTE_NUMBER_CHAR.to_string(),
-        style: run.style.clone(),
-        href: run.href.clone(),
-        footnote: None,
-        inline_box: None,
-    };
-    let start: usize = out.len();
-    write_text_run(out, &number, place, None, run_line_metrics);
-    write_number_from(out, start, &note);
 }

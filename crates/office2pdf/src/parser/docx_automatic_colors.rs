@@ -152,7 +152,7 @@ fn resolve_in_run(run: &mut Run, shading: Option<Color>) {
         resolve_automatic_colors_in(&mut inline_box.content, inline_box.fill);
     }
     // The text of a note stands at the end of the page, not on this shading.
-    for note_run in run.footnote.iter_mut().flatten() {
+    for note_run in run.footnote.iter_mut().flat_map(|note| &mut note.content) {
         resolve_in_run(note_run, None);
     }
 }

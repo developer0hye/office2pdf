@@ -2862,7 +2862,10 @@ fn footnote_inline_text_box_preserves_nested_table_text() {
                     text: String::new(),
                     style: TextStyle::default(),
                     href: None,
-                    footnote: Some(vec![note]),
+                    footnote: Some(Box::new(Footnote {
+                        content: vec![note],
+                        ..Footnote::default()
+                    })),
                     inline_box: None,
                 },
             ],

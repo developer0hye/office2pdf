@@ -12,12 +12,12 @@ const MAX_TABLE_DEPTH: usize = 64;
 use crate::ir::{
     Alignment, Block, BorderLineStyle, BorderSide, Caption, CellBorder, CellVerticalAlign, Color,
     ColumnLayout, Document, DocumentLanguage, FloatingImage, FloatingImageVerticalAnchor,
-    FloatingShape, FloatingTable, FloatingTextBox, FrameAnchor, HorizontalRule, ImageData,
-    ImageFormat, ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, Ligatures,
-    LineCap, LineJoin, LineSpacing, LinkTarget, Page, PageNumbering, PairKerning, Paragraph,
-    ParagraphStyle, Run, StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableCell,
-    TableOfContents, TableRow, TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle,
-    VerticalTextAlign, WordCompatibilityMode, WrapMode,
+    FloatingShape, FloatingTable, FloatingTextBox, Footnote, FootnoteMark, FrameAnchor,
+    HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
+    InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing, LinkTarget, NOTE_NUMBER_CHAR,
+    Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet, TabAlignment,
+    TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow, TextBoxVerticalAlign,
+    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
@@ -30,9 +30,9 @@ use self::contexts::{
     DocxConversionContext, DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo,
     FieldContent, FieldContext, NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan,
     ParagraphContextualSpacing, ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext,
-    PictureCropContext, RunScan, RunScanContext, ScannedNoteReference, TableHeaderContext,
-    TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo,
-    WrapContext, build_chart_context_from_xml, build_note_context_from_xml,
+    PictureCropContext, ReferencedNote, RunScan, RunScanContext, ScannedNoteReference,
+    TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext,
+    WpgDrawingInfo, WrapContext, build_chart_context_from_xml, build_note_context_from_xml,
     build_wrap_context_from_xml, content_length, extract_column_layout_from_section_property,
     is_note_reference_run, place_drawing, read_zip_text, scan_column_layouts, scan_line_numbering,
     scan_page_borders, scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
@@ -2083,32 +2083,11 @@ fn linked_runs<'a>(
         .collect()
 }
 
-/// The run that prints the note `note` references at its place in `run`, if
-/// there is one to print.
-///
-/// TODO(#2143): a reference whose own mark is text of the run prints that mark
-/// only, because a note always gets a number.
+/// The run that carries `note` to the renderer, for the reference in `run`. Its number has
+/// the format of `run`, as in Word (issue #2137). That of a hidden one is invisible.
 fn note_run(
     run: &docx_rs::Run,
-    note: ScannedNoteReference,
-    resolved_style: Option<&ResolvedStyle>,
-    style_map: &StyleMap,
-    ctx: &DocxConversionContext,
-) -> Option<Run> {
-    let content: NoteContent = ctx.notes.consume(note.reference)?;
-    if note.has_custom_mark && !extract_run_text(run).is_empty() {
-        tracing::debug!("note with its own mark in the run; printing the mark only");
-        return None;
-    }
-    Some(footnote_run(run, &content, resolved_style, style_map, ctx))
-}
-
-/// The run that carries a note's content to the renderer, for the reference in `run`. Its
-/// number has the format of `run`, as in Word (issue #2137). That of a hidden one is
-/// invisible.
-fn footnote_run(
-    run: &docx_rs::Run,
-    content: &NoteContent,
+    note: &ReferencedNote,
     resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
@@ -2122,13 +2101,53 @@ fn footnote_run(
     if run.run_property.vanish.is_some() {
         style.color_alpha = Some(0.0);
     }
+    let mut content: Vec<Run> = resolve_note_runs(&note.content, style_map);
+    let mark: FootnoteMark = if note.has_custom_mark {
+        for run in &mut content {
+            run.text = run.text.replace(NOTE_NUMBER_CHAR, &note.number);
+        }
+        FootnoteMark::Custom(String::new())
+    } else {
+        FootnoteMark::Number(note.number.clone())
+    };
     Run {
         text: String::new(),
         style,
         href: None,
-        footnote: Some(resolve_note_runs(content, style_map)),
+        footnote: Some(Box::new(Footnote { content, mark })),
         inline_box: None,
     }
+}
+
+/// How much of the text behind a reference can be its mark. The rest of a longer one is
+/// ordinary text, which looks the same but does not lead to the note.
+const CUSTOM_MARK_CHARACTERS: usize = 10;
+
+/// Move the mark from the start of `text`, the run behind the last of `runs`, to that run if
+/// it references a note without a number. The mark ends at a blank, since other text can
+/// stand in its run (issue #2143).
+///
+/// The text of a hidden reference is gone, so what follows one is no mark.
+fn take_custom_mark(runs: &mut [Run], text: &mut Run) {
+    let Some(reference) = runs.last_mut() else {
+        return;
+    };
+    let Some(note) = &mut reference.footnote else {
+        return;
+    };
+    if note.mark != FootnoteMark::Custom(String::new()) || reference.style.color_alpha == Some(0.0)
+    {
+        return;
+    }
+    let mark: String = text
+        .text
+        .chars()
+        .take_while(|character| !character.is_whitespace())
+        .take(CUSTOM_MARK_CHARACTERS)
+        .collect();
+    text.text.drain(..mark.len());
+    reference.style = text.style.clone();
+    note.mark = FootnoteMark::Custom(mark);
 }
 
 /// Context shared by the output blocks generated from one source `<w:p>`:
@@ -2305,8 +2324,8 @@ fn convert_paragraph_blocks(
         let mut line_break_clears = scanned.line_break_clears.iter().copied();
 
         if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
-            if let Some(content) = ctx.notes.consume_next() {
-                runs.push(footnote_run(run, &content, resolved_style, style_map, ctx));
+            if let Some(note) = ctx.notes.consume_next() {
+                runs.push(note_run(run, &note, resolved_style, style_map, ctx));
             }
             continue;
         }
@@ -2395,7 +2414,9 @@ fn convert_paragraph_blocks(
                     stretch_block_start = out.len();
                 }
                 RunLayoutPart::Note(note) => {
-                    runs.extend(note_run(run, note, resolved_style, style_map, ctx));
+                    if let Some(note) = ctx.notes.consume(note.reference) {
+                        runs.push(note_run(run, &note, resolved_style, style_map, ctx));
+                    }
                 }
                 RunLayoutPart::Content(run_segment) => {
                     let anchor_run = AnchorRun {
@@ -2466,7 +2487,10 @@ fn convert_paragraph_blocks(
                         href.clone(),
                     ) {
                         apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
-                        runs.push(ir_run);
+                        take_custom_mark(&mut runs, &mut ir_run);
+                        if !ir_run.text.is_empty() {
+                            runs.push(ir_run);
+                        }
                     }
 
                     // An inline text box sits on this paragraph's line, after

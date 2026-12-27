@@ -63,9 +63,9 @@ fn line(runs: &[Run]) -> String {
         .map(|run| {
             if let Some(note) = &run.footnote {
                 return if run.style.color_alpha == Some(0.0) {
-                    format!("({})", line(note))
+                    format!("({})", line(&note.content))
                 } else {
-                    format!("[{}]", line(note))
+                    format!("[{}]", line(&note.content))
                 };
             }
             match &run.inline_box {

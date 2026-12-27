@@ -11,6 +11,7 @@ fn note_text(run: &Run) -> Option<String> {
     Some(
         run.footnote
             .as_ref()?
+            .content
             .iter()
             .map(|note_run| note_run.text.as_str())
             .collect(),

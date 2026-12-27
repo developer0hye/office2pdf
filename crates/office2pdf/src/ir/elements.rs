@@ -1738,11 +1738,10 @@ pub struct Run {
     pub style: TextStyle,
     /// Optional hyperlink. When present, the run is rendered as a clickable link.
     pub href: Option<LinkTarget>,
-    /// Optional footnote/endnote content, rendered at the bottom of the page. The number of
-    /// the note stands in the place of the run, whose `text` is empty, in its `style`; a
-    /// `color_alpha` of 0.0 leaves the number out, not the content. The content has the
-    /// number again wherever its text has the character U+0013.
-    pub footnote: Option<Vec<Run>>,
+    /// The footnote or endnote that the run references, rendered at the bottom of the page.
+    /// Its mark stands in the place of the run, whose `text` is empty, in its `style`; a
+    /// `color_alpha` of 0.0 leaves the mark out, not the note.
+    pub footnote: Option<Box<Footnote>>,
     /// A DrawingML text box, diagram or picture anchored inline at this run
     /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because
     /// every run carries the field while almost none carries a box.
@@ -1766,6 +1765,28 @@ pub(crate) fn text_counts_in_line_height(text: &str) -> bool {
     const NO_BREAK_SPACE: char = '\u{a0}';
     text.chars()
         .any(|character| !character.is_whitespace() || character == NO_BREAK_SPACE)
+}
+
+/// A footnote or endnote.
+#[derive(Debug, Clone, Default)]
+pub struct Footnote {
+    /// The text of the note. It has the number of the note wherever a run has the character
+    /// U+0013.
+    pub content: Vec<Run>,
+    pub mark: FootnoteMark,
+}
+
+/// What stands for a [`Footnote`] in the text that references it.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum FootnoteMark {
+    /// The number of the note among all notes of the document.
+    #[default]
+    Automatic,
+    /// A number that the source gives the note.
+    Number(String),
+    /// A mark in place of a number, which may be empty. The content of such a note has its
+    /// mark, if any, as ordinary text.
+    Custom(String),
 }
 
 /// In-text marker for a `PAGE` field's result in [`Run::text`]: the renderer

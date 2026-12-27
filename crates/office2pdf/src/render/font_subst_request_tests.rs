@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 
 use super::*;
 use crate::ir::{
-    FixedElement, FixedPage, FloatingImage, FloatingImageVerticalAnchor, FlowPage, FrameAnchor,
-    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterPicture, HeaderFooterShape,
+    FixedElement, FixedPage, FloatingImage, FloatingImageVerticalAnchor, FlowPage, Footnote,
+    FrameAnchor, HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterPicture, HeaderFooterShape,
     HeaderFooterTextBox, Insets, List, ListItem, ListKind, ListLevelStyle, Margins, Metadata,
     NumberingPattern, PageSize, ParagraphStyle, SheetImage, SheetPage, SmartArt, SmartArtNode,
     TableCell, TableRow, TextBoxVerticalAlign, WrapMode,
@@ -90,7 +90,10 @@ fn body(run: Run) -> Document {
 
 fn note(note: Run) -> Document {
     body(Run {
-        footnote: Some(vec![note]),
+        footnote: Some(Box::new(Footnote {
+            content: vec![note],
+            ..Footnote::default()
+        })),
         ..run(LATIN, Some("Arial"), None)
     })
 }

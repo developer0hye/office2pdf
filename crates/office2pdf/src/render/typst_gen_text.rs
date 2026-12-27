@@ -4931,26 +4931,26 @@ pub(super) fn generate_run_with_context(
     if let Some(inline_box) = run.inline_box.as_deref() {
         return write_inline_text_box(out, inline_box, 0.0, None, ctx);
     }
-    if let Some(content) = run.footnote.as_deref() {
-        return write_note_reference(out, run, content, place, None, ctx);
+    if let Some(note) = run.footnote.as_deref() {
+        return write_note_reference(out, run, note, place, None, ctx);
     }
 
     generate_run_at(out, run, place);
     Ok(())
 }
 
-/// Write `run`, which references the note of `content`.
+/// Write `run`, which references `note`.
 fn write_note_reference(
     out: &mut String,
     run: &Run,
-    content: &[Run],
+    note: &Footnote,
     place: RunPlace,
     run_line_metrics: Option<RunLineMetrics<'_>>,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
-    let mut note = String::new();
-    generate_runs_with_context(&mut note, content, EojeolWrap::Syllable, ctx)?;
-    notes::write_reference(out, run, &note, place, run_line_metrics);
+    let mut content = String::new();
+    generate_runs_with_context(&mut content, &note.content, EojeolWrap::Syllable, ctx)?;
+    notes::write_reference(out, run, &note.mark, &content, place, run_line_metrics);
     Ok(())
 }
 
@@ -4959,7 +4959,7 @@ fn run_needs_generation_context(run: &Run) -> bool {
         || run
             .footnote
             .as_deref()
-            .is_some_and(|content| content.iter().any(run_needs_generation_context))
+            .is_some_and(|note| note.content.iter().any(run_needs_generation_context))
 }
 
 fn generate_runs_with_metrics_in_context(
@@ -4991,8 +4991,8 @@ fn generate_runs_with_metrics_in_context(
                     inline_box_line.exact_ascent_pt,
                     ctx,
                 )?;
-            } else if let Some(content) = run.footnote.as_deref() {
-                write_note_reference(out, run, content, place, run_line_metrics, ctx)?;
+            } else if let Some(note) = run.footnote.as_deref() {
+                write_note_reference(out, run, note, place, run_line_metrics, ctx)?;
             } else {
                 generate_run_at_with_metrics(out, run, place, run_line_metrics);
             }
@@ -6519,9 +6519,10 @@ fn shared_underlines(runs: &[Option<&Run>]) -> Vec<bool> {
 const LINE_BREAKS: [char; 2] = ['\n', PPTX_SOFT_LINE_BREAK_CHAR];
 
 /// `run`'s text, or `None` for a run that stands for something else on the
-/// line: a note's reference, a box or an equation.
+/// line: the mark of a note, a box or an equation.
 fn run_text_on_line(run: &Run) -> Option<&str> {
-    (run.footnote.is_none() && run.inline_box.is_none()).then_some(run.text.as_str())
+    let is_object: bool = notes::prints_mark(run) || run.inline_box.is_some();
+    (!is_object).then_some(run.text.as_str())
 }
 
 /// For each of `texts` that follow each other, whether a single space that opens it has
@@ -6860,15 +6861,15 @@ fn generate_run_seated_with_metrics(
         return;
     }
 
-    if let Some(ref content) = run.footnote {
+    if let Some(note) = run.footnote.as_deref() {
         // The note's runs carry the style its `w:pStyle` and `w:rPr` resolved
         // to, so they emit through the ordinary run path rather than as a bare
         // string that would take the engine's own footnote styling (#580).
         // The note's own line box is the engine's, not the referring
         // paragraph's, so a frame here has no edges to restore.
-        let mut note = String::new();
-        generate_runs(&mut note, content, EojeolWrap::Syllable);
-        notes::write_reference(out, run, &note, place, run_line_metrics);
+        let mut content = String::new();
+        generate_runs(&mut content, &note.content, EojeolWrap::Syllable);
+        notes::write_reference(out, run, &note.mark, &content, place, run_line_metrics);
         return;
     }
 
