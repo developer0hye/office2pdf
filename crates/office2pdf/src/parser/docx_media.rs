@@ -2,7 +2,7 @@ use super::contexts::DocxConversionContext;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
     HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets, StyleMap,
-    TextBoxVerticalAlign, VmlTextBoxInfo, WrapContext, convert_labelled_paragraph_blocks,
+    TextBoxVerticalAlign, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks,
     convert_table, convert_table_in_text_box, withheld_paragraph_block,
 };
 use crate::parser::units::emu_to_pt;
@@ -24,7 +24,7 @@ pub(super) fn inline_picture_box(image: ImageData, width: f64, height: f64) -> I
 pub(super) fn extract_drawing_image(
     drawing: &docx_rs::Drawing,
     images: &ImageMap,
-    wraps: &WrapContext,
+    wrap_mode: WrapMode,
     canvas_image_offset: Option<(f64, f64)>,
     crop: Option<crate::ir::ImageCrop>,
 ) -> Option<Block> {
@@ -66,7 +66,6 @@ pub(super) fn extract_drawing_image(
     };
 
     if pic.position_type == docx_rs::DrawingPositionType::Anchor {
-        let wrap_mode = wraps.consume_next();
         let offset_x = match pic.position_h {
             docx_rs::DrawingPosition::Offset(emu) => emu_to_pt(emu),
             docx_rs::DrawingPosition::Align(_) => 0.0,
@@ -288,6 +287,7 @@ pub(super) fn extract_drawing_text_box_blocks(
     images: &ImageMap,
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
+    wrap_mode: WrapMode,
     ctx: &DocxConversionContext,
 ) -> DrawingTextBoxPlacement {
     let Some(docx_rs::DrawingData::TextBox(text_box)) = &drawing.data else {
@@ -341,7 +341,6 @@ pub(super) fn extract_drawing_text_box_blocks(
         }));
     }
 
-    let wrap_mode = ctx.wraps.consume_next();
     let offset_x = match text_box.position_h {
         docx_rs::DrawingPosition::Offset(emu) => emu_to_pt(emu),
         docx_rs::DrawingPosition::Align(_) => 0.0,

@@ -12,8 +12,8 @@ use crate::ir::{
 };
 
 use super::contexts::{
-    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, PictureCropContext,
-    WrapContext, doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
+    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, doc_pr_states_hidden,
+    horizontal_rule, scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
 use super::media::{extract_drawing_image, inline_picture_box};
@@ -821,7 +821,7 @@ fn convert_docx_header_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
             styles,
-            &conversion_context.picture_crops,
+            Some(&*conversion_context),
             &mut shapes,
         );
         attach_story_horizontal_rule(
@@ -957,7 +957,7 @@ fn convert_docx_footer_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
             styles,
-            &conversion_context.picture_crops,
+            Some(&*conversion_context),
             &mut shapes,
         );
         attach_story_horizontal_rule(
@@ -1604,7 +1604,8 @@ fn convert_hf_paragraph(
     is_bidi: bool,
     simple_fields: &[SimpleFieldMarker],
     styles: HeaderFooterStyleContext<'_>,
-    picture_crops: &PictureCropContext,
+    // `None` for a paragraph whose drawings have no entries in a scan of the story.
+    context: Option<&DocxConversionContext>,
     overlays: &mut Vec<HeaderFooterShape>,
 ) -> HeaderFooterParagraph {
     // A header paragraph resolves `w:pStyle` exactly as a body paragraph
@@ -1668,7 +1669,9 @@ fn convert_hf_paragraph(
                 extract_hf_run_elements(&run.children, &run_style, &mut elements, &mut field_state);
                 for run_child in &run.children {
                     if let docx_rs::RunChild::Drawing(drawing) = run_child {
-                        let metadata = picture_crops.next_drawing(true);
+                        let metadata = context
+                            .map(DocxConversionContext::next_story_drawing)
+                            .unwrap_or_default();
                         // A hidden picture is not drawn (issue #2299).
                         if metadata.hidden {
                             continue;
@@ -1676,7 +1679,7 @@ fn convert_hf_paragraph(
                         let Some(block) = extract_drawing_image(
                             drawing,
                             images,
-                            &WrapContext::empty(),
+                            WrapMode::None,
                             None,
                             metadata.crop,
                         ) else {
@@ -2190,7 +2193,7 @@ fn hf_anchored_text_box_paragraphs<'a>(
                     false,
                     &[],
                     styles,
-                    &PictureCropContext::default(),
+                    None,
                     &mut Vec::new(),
                 );
                 if !hf_paragraph_carries_text(&converted) {
@@ -3447,7 +3450,7 @@ mod structured_tag_tests {
             false,
             &[],
             styles,
-            &PictureCropContext::default(),
+            None,
             &mut Vec::new(),
         );
 

@@ -78,8 +78,7 @@ impl SmartArtContext {
                         matches!(&namespace, ResolveResult::Bound(ns) if ns.as_ref() == DIAGRAM);
                     // Keep cache occurrences aligned with the drawings reached
                     // by paragraph conversion, including final-view revisions.
-                    let skip: bool = super::contexts::is_skipped_subtree(name.as_ref())
-                        || (is_word && matches!(name.as_ref(), b"del" | b"moveFrom"));
+                    let skip: bool = super::contexts::hides_its_drawings(&element);
                     if skipped_depth.is_some() || skip {
                         if children {
                             if skipped_depth.is_none() {

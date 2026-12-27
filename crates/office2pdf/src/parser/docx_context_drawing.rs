@@ -1,19 +1,21 @@
 use std::cell::Cell;
 
 use crate::ir::{BorderSide, Color, FrameAlign, FrameAnchor, Insets, TextBoxVerticalAlign};
-use crate::parser::pptx::{self, ThemeLineStyle};
+use crate::parser::pptx::ThemeLineStyle;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::events::BytesStart;
 
-use super::docx_context_shape::{ShapeBuilder, ShapeScanState};
+use super::docx_context_shape::{ShapeBuilder, ShapeScanState, ShapeTheme};
+use super::paragraph_cursor::hides_its_drawings;
 
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct DrawingTextBoxInfo {
     pub(in super::super) width_pt: Option<f64>,
     pub(in super::super) height_pt: Option<f64>,
-    /// Outline from the shape's `a:ln`, `None` when it paints none.
+    /// Outline from the shape's `a:ln` or the `a:lnRef` of its style, `None` when it
+    /// paints none.
     pub(in super::super) stroke: Option<BorderSide>,
-    /// Background from the shape's `a:solidFill`.
+    /// Background from the shape's `a:solidFill` or the `a:fillRef` of its style.
     pub(in super::super) fill: Option<Color>,
     /// Distance from the box's edges to its text, from `wps:bodyPr` and `a:ln`.
     pub(in super::super) padding: Insets,
@@ -38,12 +40,10 @@ impl DrawingTextBoxContext {
         xml: Option<&str>,
         theme_xml: Option<&str>,
     ) -> Self {
-        let theme_line_styles: Vec<ThemeLineStyle> = theme_xml
-            .map(pptx::parse_theme_line_styles)
-            .unwrap_or_default();
+        let theme = ShapeTheme::from_xml(theme_xml);
         Self {
             text_boxes: xml
-                .map(|xml| scan_drawing_text_boxes(xml, &theme_line_styles))
+                .map(|xml| scan_drawing_text_boxes(xml, &theme))
                 .unwrap_or_default(),
             cursor: Cell::new(0),
         }
@@ -62,10 +62,7 @@ impl DrawingTextBoxContext {
 /// The shared [`ShapeScanState`] reads `wp:extent`, `a:ln`, `a:solidFill` and
 /// `wps:bodyPr`; this scan also preserves `wp:positionH` and `wp:positionV`
 /// alignment/reference metadata.
-fn scan_drawing_text_boxes(
-    xml: &str,
-    theme_line_styles: &[ThemeLineStyle],
-) -> Vec<DrawingTextBoxInfo> {
+fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxInfo> {
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut buffer: Vec<u8> = Vec::new();
     let mut result: Vec<DrawingTextBoxInfo> = Vec::new();
@@ -86,6 +83,14 @@ fn scan_drawing_text_boxes(
     // reference frame alongside the drawing metadata it already omits.
     loop {
         match reader.read_event_into(&mut buffer) {
+            Ok(quick_xml::events::Event::Start(ref element)) if hides_its_drawings(element) => {
+                if reader
+                    .read_to_end_into(element.name(), &mut Vec::new())
+                    .is_err()
+                {
+                    break;
+                }
+            }
             Ok(quick_xml::events::Event::Start(ref element)) => {
                 match element.local_name().as_ref() {
                     b"body" => in_body = true,
@@ -125,7 +130,9 @@ fn scan_drawing_text_boxes(
                     // the box's paragraphs — carries its own `wp:extent`,
                     // `a:ln` and `a:solidFill`, and would otherwise overwrite
                     // the box's size and frame with the picture's.
-                    _ if drawing_depth == 1 => state.start(builder.as_mut(), element),
+                    _ if drawing_depth == 1 => {
+                        state.start(builder.as_mut(), element, &mut reader, theme);
+                    }
                     _ => {}
                 }
             }
@@ -138,7 +145,7 @@ fn scan_drawing_text_boxes(
                         vertical_anchor = drawing_position_anchor(element);
                         vertical_position_align = None;
                     } else {
-                        state.empty(builder.as_mut(), element);
+                        state.empty(builder.as_mut(), element, theme);
                     }
                 }
             }
@@ -176,7 +183,7 @@ fn scan_drawing_text_boxes(
                             horizontal_align,
                             vertical_anchor,
                             vertical_position_align,
-                            theme_line_styles,
+                            &theme.line_styles,
                         ));
                     }
                 }

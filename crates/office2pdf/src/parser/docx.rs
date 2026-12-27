@@ -12,12 +12,12 @@ const MAX_TABLE_DEPTH: usize = 64;
 use crate::ir::{
     Alignment, Block, BorderLineStyle, BorderSide, Caption, CellBorder, CellVerticalAlign, Color,
     ColumnLayout, Document, DocumentLanguage, FloatingImage, FloatingImageVerticalAnchor,
-    FloatingTable, FloatingTextBox, HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent,
-    ImageParagraphSpacing, InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing,
-    LinkTarget, Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet,
-    TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
+    FloatingShape, FloatingTable, FloatingTextBox, HorizontalRule, ImageData, ImageFormat,
+    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, Ligatures, LineCap,
+    LineJoin, LineSpacing, LinkTarget, Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle,
+    Run, StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
     TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle, VerticalTextAlign,
-    WordCompatibilityMode,
+    WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
@@ -1671,11 +1671,13 @@ fn extract_run_children_media(
 
     for run_child in &run.children {
         if let docx_rs::RunChild::Drawing(drawing) = run_child {
+            let geometry_shape: Option<FloatingShape> = ctx.drawing_shapes.consume_next();
             let wpg_drawing: Option<WpgDrawingInfo> = ctx.drawing_shapes.consume_wpg_drawing();
             let canvas_image_offset: Option<(f64, f64)> =
                 ctx.drawing_shapes.consume_canvas_image_offset();
             let metadata = ctx.picture_crops.next_drawing(false);
             let crop = metadata.crop;
+            let wrap_mode: WrapMode = ctx.wraps.consume_next();
             let emitted: [usize; 4] = [
                 text_box_blocks.len(),
                 inline_text_boxes.len(),
@@ -1684,7 +1686,7 @@ fn extract_run_children_media(
             ];
             if let Some(mut group) = ctx.smartart.consume_next() {
                 if let Some(anchor) = group.anchor.as_mut() {
-                    anchor.wrap_mode = ctx.wraps.consume_next();
+                    anchor.wrap_mode = wrap_mode;
                     text_box_blocks.push(Block::DrawingGroup(Box::new(group)));
                 } else {
                     // Word seats an inline diagram on its paragraph's baseline,
@@ -1711,8 +1713,7 @@ fn extract_run_children_media(
                     ctx,
                 ));
             } else {
-                match extract_drawing_image(drawing, images, &ctx.wraps, canvas_image_offset, crop)
-                {
+                match extract_drawing_image(drawing, images, wrap_mode, canvas_image_offset, crop) {
                     Some(Block::Image(image)) if pictures_ride_runs => {
                         match (image.width, image.height) {
                             (Some(width), Some(height)) => {
@@ -1724,7 +1725,9 @@ fn extract_run_children_media(
                     Some(img_block) => inline_images.push(img_block),
                     None => {}
                 }
-                match extract_drawing_text_box_blocks(drawing, images, hyperlinks, style_map, ctx) {
+                match extract_drawing_text_box_blocks(
+                    drawing, images, hyperlinks, style_map, wrap_mode, ctx,
+                ) {
                     DrawingTextBoxPlacement::Absent => {}
                     DrawingTextBoxPlacement::Floating(blocks) => {
                         text_box_blocks.extend(blocks);
@@ -1734,7 +1737,7 @@ fn extract_run_children_media(
                     }
                 }
                 if drawing.data.is_none()
-                    && let Some(shape) = ctx.drawing_shapes.consume_next()
+                    && let Some(shape) = geometry_shape
                 {
                     // docx-rs leaves geometry-only `wps:wsp` drawings unclassified.
                     text_box_blocks.push(Block::FloatingShape(shape));

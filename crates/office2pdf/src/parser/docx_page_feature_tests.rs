@@ -938,6 +938,41 @@ fn a_header_table_flows_in_its_story_unless_tblppr_positions_it() {
     }
 }
 
+/// The tables of a header go through the body's converter and its paragraphs through one of
+/// their own, so a table's shape took what the scan had read for a drawing above it
+/// (issue #2170).
+#[test]
+fn a_shape_in_a_header_table_keeps_its_own_paint_below_another_drawing() {
+    const STYLES: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>"#;
+    let shape = |color: &str| {
+        format!(
+            r#"<w:p><w:r><w:drawing><wp:anchor xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0" simplePos="0" allowOverlap="1" behindDoc="0" locked="0" layoutInCell="1" relativeHeight="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="1270000" cy="635000"/><wp:wrapNone/><wp:docPr id="1" name="Shape"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1270000" cy="635000"/></a:xfrm><a:prstGeom prst="rect"/><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></wps:spPr><wps:bodyPr/></wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p>"#
+        )
+    };
+    let header_xml: String = format!(
+        r#"{}<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="4000" w:type="dxa"/></w:tcPr>{}</w:tc></w:tr></w:tbl><w:p/>"#,
+        shape("FF0000"),
+        shape("0000FF")
+    );
+    let page: FlowPage = parse_flow_page(&build_docx_with_raw_header_styles(STYLES, &header_xml));
+    let header = page.header.as_ref().expect("the section declares a header");
+    let fills: Vec<Option<Color>> = header
+        .shapes
+        .iter()
+        .filter_map(|shape| match &shape.content {
+            crate::ir::HeaderFooterShapeContent::Table(table) => Some(table),
+            _ => None,
+        })
+        .flat_map(|table| &table.rows[0].cells[0].content)
+        .filter_map(|block| match block {
+            Block::FloatingShape(shape) => Some(shape.shape.fill),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(fills, vec![Some(Color::new(0, 0, 255))]);
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn floating_picture_in_header_table_obeys_paragraph_vertical_anchor() {
