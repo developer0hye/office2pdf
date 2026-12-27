@@ -331,13 +331,128 @@ fn values_that_are_no_lengths_stay() {
     assert_eq!(with_plain_values(&document("160")), None);
 }
 
-/// Lengths, shading and merged cells of the file that the issues were found with.
+/// A table with a colour and a margin for each edge, in the names `start` and `end`, and a
+/// cell with its own.
+fn edges(start: &str, end: &str, properties: &str) -> String {
+    let edge = |name: &str, color: &str| {
+        format!(r#"<w:{name} w:val="single" w:sz="8" w:space="0" w:color="{color}"></w:{name}>"#)
+    };
+    format!(
+        concat!(
+            r#"<w:tblPr>{properties}<w:tblW w:w="6000" w:type="dxa"/>"#,
+            "<w:tblBorders>{red}{blue}</w:tblBorders><w:tblCellMar>",
+            r#"<w:{start} w:w="600" w:type="dxa"/><w:{end} w:w="100" w:type="dxa"/>"#,
+            "</w:tblCellMar></w:tblPr>",
+            r#"<w:tblGrid><w:gridCol w:w="3000"/><w:gridCol w:w="3000"/></w:tblGrid>"#,
+            "<w:tr><w:tc><w:tcPr><w:tcBorders>{green}</w:tcBorders><w:tcMar>",
+            r#"<w:{start} w:w="1000" w:type="dxa"/><w:{end} w:w="40" w:type="dxa"/>"#,
+            "</w:tcMar></w:tcPr><w:p/></w:tc><w:tc><w:p/></w:tc></w:tr>",
+        ),
+        properties = properties,
+        start = start,
+        end = end,
+        red = edge(start, "FF0000"),
+        blue = edge(end, "0000FF"),
+        green = edge(end, "00FF00"),
+    )
+}
+
+/// Word prints `w:start` and `w:end` where it prints `w:left` and `w:right`, also in a table
+/// from right to left.
+#[test]
+fn start_and_end_are_the_left_and_the_right_edge() {
+    for properties in ["", "<w:bidiVisual/>"] {
+        let document = |start: &str, end: &str| {
+            let table: String = edges(start, end, properties);
+            typst(&package(
+                &format!(
+                    r#"<w:tbl>{table}</w:tbl><w:p/><w:sectPr><w:headerReference w:type="default" r:id="header1"/></w:sectPr>"#
+                ),
+                &[(
+                    "header1",
+                    "header",
+                    "w:hdr",
+                    &format!("<w:tbl>{table}</w:tbl><w:p/>"),
+                )],
+            ))
+        };
+        let expected: String = document("left", "right");
+        assert_eq!(expected.matches("0, 255, 0").count(), 2, "{expected}");
+        assert_eq!(document("start", "end"), expected, "{properties}");
+    }
+}
+
+/// The edges of a table style, which the table lays its own over.
+#[test]
+fn a_table_overrides_the_edges_of_its_style_by_either_name() {
+    let table = |style: [&str; 2], own: [&str; 2]| {
+        let edges = |[start, end]: [&str; 2], color: &str, twips: u32| {
+            let [left, right] = [start, end].map(|name| {
+                format!(r#"<w:{name} w:val="single" w:sz="8" w:space="0" w:color="{color}"/>"#)
+            });
+            let margins: String = [start, end]
+                .map(|name| format!(r#"<w:{name} w:w="{twips}" w:type="dxa"/>"#))
+                .concat();
+            format!(
+                "<w:tblBorders>{left}{right}</w:tblBorders><w:tblCellMar>{margins}</w:tblCellMar>"
+            )
+        };
+        let styles: String = format!(
+            r#"<w:style w:type="table" w:styleId="Grid"><w:name w:val="Grid"/><w:tblPr>{}</w:tblPr></w:style>"#,
+            edges(style, "000000", 100)
+        );
+        typst(&package(
+            &format!(
+                r#"<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/>{}</w:tblPr><w:tblGrid><w:gridCol w:w="3000"/></w:tblGrid><w:tr><w:tc><w:p/></w:tc></w:tr></w:tbl><w:p/>"#,
+                edges(own, "AEAAAA", 400)
+            ),
+            &[("styles", "styles", "w:styles", &styles)],
+        ))
+    };
+    let [plain, strict] = [["left", "right"], ["start", "end"]];
+    let expected: String = table(plain, plain);
+    assert!(expected.contains("174, 170, 170"), "{expected}");
+    for (style, own) in [(plain, strict), (strict, plain), (strict, strict)] {
+        assert_eq!(table(style, own), expected, "{style:?} {own:?}");
+    }
+}
+
+/// Measured in Word 16.118 for Mac, in the compatibility modes 12, 14 and 15.
+#[test]
+fn an_edge_with_both_names_is_the_strict_one() {
+    let part = |borders: &str| {
+        format!(
+            "<w:document><w:tblBorders>{borders}</w:tblBorders><w:left w:w=\"1\"/></w:document>"
+        )
+    };
+    for both in [
+        r#"<w:start w:sz="4"/><w:left w:sz="8"/><w:top/>"#,
+        r#"<w:left w:sz="8"></w:left><w:start w:sz="4"/><w:top/>"#,
+    ] {
+        assert_eq!(
+            with_plain_values(&part(both)),
+            Some(part(r#"<w:left w:sz="4"/><w:top/>"#))
+        );
+    }
+}
+
+/// `w:start` is also the first number of a list, and `w:left` the edge of a paragraph.
+#[test]
+fn a_start_that_is_no_edge_stays() {
+    let part = r#"<w:numbering><w:lvl><w:start w:val="3"/><w:pBdr><w:left w:sz="4"/></w:pBdr></w:lvl></w:numbering>"#;
+    assert_eq!(with_plain_values(part), None);
+}
+
+/// Lengths, edges, shading and merged cells of the file that the issues were found with.
 #[test]
 fn the_tables_of_a_strict_document_read_as_stated() {
     let data: &[u8] =
         include_bytes!("../../../../tests/fixtures/docx/libreoffice/tdf79272_strictDxa.docx");
     let table: Table = first_table(data);
+    let grey = Color::new(0xAE, 0xAA, 0xAA);
     let first = &table.rows[0].cells[0];
+    let border = first.border.as_ref().expect("the cell has borders");
+    assert_eq!(border.left.as_ref().map(|side| side.color), Some(grey));
     assert_eq!(first.background, Some(Color::new(0x5B, 0x9B, 0xD5)));
     let nested = table.rows[1].cells[1]
         .content
