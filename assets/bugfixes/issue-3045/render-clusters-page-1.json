@@ -1,0 +1,1015 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 521.6256,
+      "bbox_pt": {
+        "height": 31.2,
+        "width": 72.96,
+        "x": 118.56,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-67921e95ca5b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 147.2256,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 24.96,
+        "x": 161.28,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-05a397ee5dc3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 144.6912,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 24.96,
+        "x": 93.6,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-9edbc06ad39b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.9696,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 22.08,
+        "x": 139.68,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-c780e47c08b2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 104.6016,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.68,
+        "x": 93.12,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-66516c7db5b1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 93.7728,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 15.84,
+        "x": 253.92,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-405ca8200f8b",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 91.6992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 16.8,
+        "x": 341.76,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-14284a4dbf78",
+      "region": "top"
+    },
+    {
+      "area_pt2": 89.856,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 17.76,
+        "x": 321.12,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-d1cfc19d00b6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 88.2432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 16.32,
+        "x": 282.24,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-201a519081ac",
+      "region": "top"
+    },
+    {
+      "area_pt2": 86.8608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 16.8,
+        "x": 161.28,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-138e2e63652c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 84.3264,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 15.36,
+        "x": 178.56,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-a621b35b6ce5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 78.5664,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 13.44,
+        "x": 84.48,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-da0ba06f17c1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 72.576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 14.4,
+        "x": 234.72,
+        "y": 749.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-93fa65491c11",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 14.88,
+        "x": 78.24,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-3ccf474bb425",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 710.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-9145d86abc12",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 68.6592,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 13.92,
+        "x": 131.52,
+        "y": 748.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-34da0fd2eef7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 65.4336,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 128.16,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-1c5fac5d4826",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 64.9728,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 135.36,
+        "x": 72.0,
+        "y": 708.0
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-db2fad1fbf74",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 14.4,
+        "x": 78.24,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-7481842da8c0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 120.0,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-17a40918113b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 201.12,
+        "y": 749.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-89191723edfe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 60.8256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 215.52,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-d149560e90be",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 60.5952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 197.28,
+        "y": 736.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-4faf2ca04be1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 59.904,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.96,
+        "x": 219.84,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-4e7a2adce7e9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.904,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.6,
+        "x": 110.88,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-9abe2088363e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 59.4432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 12.96,
+        "x": 253.92,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-00c0a9465c8c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.9824,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.04,
+        "x": 234.24,
+        "y": 735.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-3e239e2ab0f7",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 55.296,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 197.28,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-5374330e986b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 267.36,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-0f31cf79974e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 153.12,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-93a2d6bea28d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 227.04,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-dc609845edbc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 302.4,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-c5ad0aef9d8f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 213.12,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-45c3740a1eb6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 6.72,
+        "x": 120.48,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-4238f40b0466",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 93.12,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-169aa2694349",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 194.4,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-b2b0474d6f47",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 113.28,
+        "y": 749.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-fc845994e6d1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 246.72,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-d3b875bb68de",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 105.6,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-6bd47874cc26",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 227.04,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-6fcacabb45b6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 146.88,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-5638477d4af2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 98.88,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-b41d23dc2b47",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 211.68,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-9abd2fa2e9c1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 208.8,
+        "y": 737.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-509e4f98b199",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 139.68,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-e33f6068de53",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-abc3d88a3e8a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 220.32,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-951136b3070d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 312.96,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-e7c25bfcd519",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 233.28,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-f4e93af25a9e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 171.84,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-c120141cf72f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 103.68,
+        "y": 75.84
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-59c56923a5a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 156.96,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-20f99ebf387a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 124.32,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-a42ca2d6a607",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 246.24,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-61409123e5ba",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 182.88,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-36240c98961b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 185.76,
+        "y": 764.64
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-8991c284d3f0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 268.8,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-b6ffdaff362c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 192.48,
+        "y": 737.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-eb84d0efff34",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 87.36,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-9c05155c6e83",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 177.6,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-31ad5b8c4fc6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 78.24,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: both pictures of the notes are drawn at their sizes. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, so text and pictures stand 6.3pt further right; baselines are 1.2pt higher to 2.2pt lower, and the separator is shorter."
+      },
+      "id": "p1-99e9a1185d26",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 132.96,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller and seated in another way."
+      },
+      "id": "p1-9540c5c5cece",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 62,
+    "duplicate": 0,
+    "total": 62,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

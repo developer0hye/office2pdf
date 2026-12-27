@@ -279,7 +279,7 @@ struct ZipPreParseAssets {
 /// Build all pre-parse contexts from the DOCX ZIP in a single pass.
 /// Falls back to empty contexts if the ZIP cannot be opened, letting
 /// docx-rs produce a proper parse error downstream.
-fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
+fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) -> ZipPreParseAssets {
     match crate::parser::open_zip(data) {
         Ok(mut archive) => {
             let metadata = crate::parser::metadata::extract_metadata_from_zip(&mut archive);
@@ -309,7 +309,12 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 .as_deref()
                 .map(|theme_xml| parse_theme_fonts(theme_xml, theme_language.as_deref()))
                 .unwrap_or_default();
-            let notes = build_note_context_from_xml(doc_xml.as_deref(), &mut archive, &theme_fonts);
+            let notes = build_note_context_from_xml(
+                doc_xml.as_deref(),
+                &mut archive,
+                &theme_fonts,
+                warnings,
+            );
             let wraps = build_wrap_context_from_xml(doc_xml.as_deref());
             let drawing_text_boxes = DrawingTextBoxContext::from_xml_with_theme(
                 doc_xml.as_deref(),
@@ -485,7 +490,7 @@ impl Parser for DocxParser {
             ligatures,
             default_language,
             styles_part_is_present,
-        } = build_zip_preparse_assets(data);
+        } = build_zip_preparse_assets(data, &mut warnings);
 
         warnings.append(&mut ctx.smartart.warnings);
 
@@ -1968,7 +1973,7 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
                 style,
                 href: None,
                 footnote: None,
-                inline_box: None,
+                inline_box: note_run.inline_box.clone(),
             }
         })
         .collect()

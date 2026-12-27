@@ -118,7 +118,10 @@ fn namespace(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Vec<u8> {
     }
 }
 
-fn source_rectangle(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Option<ImageCrop> {
+pub(super) fn source_rectangle(
+    reader: &NsReader<&[u8]>,
+    element: &BytesStart<'_>,
+) -> Option<ImageCrop> {
     let mut crop: ImageCrop = ImageCrop::default();
     for attribute in element.attributes().flatten() {
         // Source-rectangle attributes are unqualified; alien namespaced

@@ -1839,6 +1839,61 @@ fn a_footnote_run_has_the_format_of_its_character_style_and_its_lines() {
     assert!(note.iter().all(|run| run.style.font_size == Some(8.0)));
 }
 
+/// Word draws an inline picture of a note in its line (issue #3045).
+#[test]
+fn a_picture_of_a_footnote_stands_between_the_text_around_it() {
+    let document_xml = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:footnoteReference w:id="2"/></w:r></w:p></w:body></w:document>"#;
+    let drawing = |uri: &str| -> String {
+        format!(
+            r#"<w:drawing><wp:inline><wp:extent cx="762000" cy="381000"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/{uri}"><pic:pic><pic:blipFill><a:blip r:embed="rId7"/><a:srcRect l="25000"/></pic:blipFill></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>"#
+        )
+    };
+    let footnotes_xml: String = format!(
+        r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:footnote w:id="2"><w:p><w:del w:id="1" w:author="A"><w:r>{picture}</w:r></w:del><w:r><w:t xml:space="preserve">Seal </w:t>{picture}<w:t xml:space="preserve"> of 1998</w:t></w:r><w:r>{group}</w:r></w:p></w:footnote></w:footnotes>"#,
+        picture = drawing("picture"),
+        group = drawing("wordprocessingGroup"),
+    );
+    let relationships = br#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/seal.bmp"/></Relationships>"#;
+    let data = build_docx_with_notes_and_parts(
+        document_xml,
+        r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>"#,
+        &footnotes_xml,
+        &[
+            ("word/_rels/footnotes.xml.rels", relationships),
+            ("word/media/seal.bmp", &super::image_tests::make_test_bmp()),
+        ],
+    );
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let Page::Flow(flow) = &doc.pages[0] else {
+        panic!("expected flow page");
+    };
+    let note: &Vec<Run> = flow
+        .content
+        .iter()
+        .find_map(|block| match block {
+            Block::Paragraph(paragraph) => {
+                paragraph.runs.iter().find_map(|run| run.footnote.as_ref())
+            }
+            _ => None,
+        })
+        .expect("a footnote");
+
+    let [before, picture, after] = note.as_slice() else {
+        panic!("text, picture and text, got {note:?}");
+    };
+    assert_eq!(
+        (before.text.as_str(), after.text.as_str()),
+        ("Seal ", " of 1998")
+    );
+    let seal = picture.inline_box.as_deref().expect("a picture");
+    assert_eq!((seal.width, seal.height), (60.0, 30.0));
+    let [Block::Image(image)] = seal.content.as_slice() else {
+        panic!("one picture, got {:?}", seal.content);
+    };
+    assert_eq!(image.format, crate::ir::ImageFormat::Png);
+    assert_eq!(image.crop.map(|crop| crop.left), Some(0.25));
+}
+
 #[test]
 fn test_section_page_numbering_restarts_and_picks_its_numerals() {
     // A front matter that restarts at `i` states both the restart and the

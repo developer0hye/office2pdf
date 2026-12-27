@@ -314,7 +314,8 @@ fn simple_field_kind(element: &quick_xml::events::BytesStart<'_>) -> Option<Simp
     }
 }
 
-fn build_part_image_map<R: Read + Seek>(
+/// The pictures that the relationships of `part_path` name, by relationship ID.
+pub(super) fn build_part_image_map<R: Read + Seek>(
     archive: &mut zip::ZipArchive<R>,
     part_path: &str,
     warnings: &mut Vec<ConvertWarning>,

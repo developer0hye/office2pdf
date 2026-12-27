@@ -1483,6 +1483,16 @@ fn build_docx_with_columns(document_xml: &str) -> Vec<u8> {
 /// Helper: build a DOCX from raw `document.xml`, `styles.xml`, and
 /// `footnotes.xml`.
 fn build_docx_with_notes_xml(document_xml: &str, styles_xml: &str, footnotes_xml: &str) -> Vec<u8> {
+    build_docx_with_notes_and_parts(document_xml, styles_xml, footnotes_xml, &[])
+}
+
+/// [`build_docx_with_notes_xml`] with more `parts` in the package.
+fn build_docx_with_notes_and_parts(
+    document_xml: &str,
+    styles_xml: &str,
+    footnotes_xml: &str,
+    parts: &[(&str, &[u8])],
+) -> Vec<u8> {
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
     let options = zip::write::SimpleFileOptions::default();
 
@@ -1526,9 +1536,13 @@ fn build_docx_with_notes_xml(document_xml: &str, styles_xml: &str, footnotes_xml
         ("word/document.xml", document_xml),
         ("word/styles.xml", styles_xml),
         ("word/footnotes.xml", footnotes_xml),
-    ] {
-        zip.start_file(name, options).unwrap();
-        std::io::Write::write_all(&mut zip, contents.as_bytes()).unwrap();
+    ]
+    .map(|(name, contents)| (name, contents.as_bytes()))
+    .iter()
+    .chain(parts)
+    {
+        zip.start_file(*name, options).unwrap();
+        std::io::Write::write_all(&mut zip, contents).unwrap();
     }
 
     zip.finish().unwrap().into_inner()
