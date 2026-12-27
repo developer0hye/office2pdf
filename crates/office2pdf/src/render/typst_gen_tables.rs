@@ -22,6 +22,10 @@ pub(super) fn generate_table(
     let enclosing_box_is_aligned: bool = ctx.table_box_is_aligned;
     let enclosing_descent_floor_pt: f64 = ctx.table_bottom_aligned_descent_floor_pt;
     let enclosing_print_scale: Option<f64> = ctx.table_print_scale;
+    let enclosing_line_grid_pitch: Option<f64> = ctx.line_grid_pitch;
+    if !ctx.line_grid_snaps_cell_lines {
+        ctx.line_grid_pitch = None;
+    }
     ctx.table_default_vertical_align = table.default_vertical_align;
     ctx.table_seats_bottom_aligned_text_on_descender = table.seats_bottom_aligned_text_on_descender;
     ctx.table_bottom_aligned_descent_floor_pt = table.bottom_aligned_descent_floor_pt;
@@ -52,6 +56,7 @@ pub(super) fn generate_table(
     ctx.table_seats_bottom_aligned_text_on_descender = enclosing_seats_on_descender;
     ctx.table_bottom_aligned_descent_floor_pt = enclosing_descent_floor_pt;
     ctx.table_print_scale = enclosing_print_scale;
+    ctx.line_grid_pitch = enclosing_line_grid_pitch;
     ctx.table_box_is_aligned = enclosing_box_is_aligned;
     ctx.table_depth -= 1;
     result
@@ -405,9 +410,9 @@ fn generate_table_rows(
         }
 
         // Word sizes a row's lines from the whole row: if any cell holds East
-        // Asian text, every cell in it takes the East Asian line height, and a
-        // snapping grid applies to all of them. Asking each cell separately
-        // split mixed-script rows across two baselines (issue #498).
+        // Asian text, every cell in it takes the East Asian line height. Asking
+        // each cell separately split mixed-script rows across two baselines
+        // (issue #498).
         //
         // The line box itself keys on the face, not the text: a native export
         // with twelve `10_research_report_ko` rows relabelled `2025-01`..
@@ -2767,7 +2772,7 @@ fn auto_row_frame_height_estimate_pt(
 /// What cannot be measured — a line in a face that does not resolve, a list, an
 /// equation — counts for nothing, so the table is at least this high and the
 /// reservation never grows on a guess.
-pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<f64>) -> f64 {
+pub(super) fn word_story_table_height_pt(table: &Table) -> f64 {
     // The same default `generate_table_inner` lays the cells out with.
     let default_cell_padding: Insets = table.default_cell_padding.unwrap_or(Insets {
         top: 5.0,
@@ -2815,7 +2820,6 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
             let content_pt: f64 = word_story_cell_content_height_pt(
                 &cell.content,
                 width_pt - inset.left - inset.right,
-                line_grid_pitch,
                 row_east_asian,
                 cell.vertical_align.or(table.default_vertical_align),
             );
@@ -2857,7 +2861,6 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
 fn word_story_cell_content_height_pt(
     blocks: &[Block],
     text_width_pt: f64,
-    line_grid_pitch: Option<f64>,
     row_east_asian: RowEastAsianMetrics,
     vertical_align: Option<CellVerticalAlign>,
 ) -> f64 {
@@ -2881,7 +2884,7 @@ fn word_story_cell_content_height_pt(
                 continue;
             }
             Block::Table(table) => {
-                height_pt += word_story_table_height_pt(table, line_grid_pitch);
+                height_pt += word_story_table_height_pt(table);
                 continue;
             }
             // TODO(side wrap): a cell is drawn with its text below a box that leaves
@@ -2906,13 +2909,12 @@ fn word_story_cell_content_height_pt(
         };
         let runs: &[Run] = mark_runs.as_deref().unwrap_or(&paragraph.runs);
         height_pt += collapsed_space_before(blocks, index, &paragraph.style).unwrap_or(0.0);
-        if !cell_grid_absorbs_space_after(&paragraph.style, line_grid_pitch, row_east_asian) {
-            height_pt += paragraph.style.space_after.unwrap_or(0.0);
-        }
+        height_pt += paragraph.style.space_after.unwrap_or(0.0);
         let Some(line_box) = word_cell_line_box(
             runs,
             &paragraph.style,
-            line_grid_pitch,
+            // The stories of headers and footers follow no document grid.
+            None,
             row_east_asian,
             vertical_align,
             false,
@@ -3929,6 +3931,12 @@ fn generate_cell_content(
             Block::TextFrame(frame) => generate_cell_content(out, &frame.content, ctx)?,
             Block::FloatingShape(fs) => generate_floating_shape(out, fs, ctx),
             Block::DrawingGroup(group) => generate_drawing_group(out, group, ctx)?,
+            // TODO(#2261 cell clip): Word clips a cell list that hangs past its cell at
+            // the cell's edge. Until cells clip, its indents clamp at the cell's inset,
+            // as cell paragraphs do (issue #2233).
+            Block::List(list) if ctx.line_grid_pitch.is_some() => {
+                generate_word_list(out, list, false, ctx)?;
+            }
             Block::List(list) => {
                 if ctx.table_uses_powerpoint_line_box {
                     generate_slide_list(out, list, None, None);
@@ -3945,10 +3953,7 @@ fn generate_cell_content(
                             breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
                             line_box_em: None,
                             available_measure_pt: ctx.available_measure_pt,
-                            // TODO(#2261 cell clip): Word clips a cell list
-                            // that hangs past its cell at the cell's edge. Until
-                            // cells clip, its indents clamp at the cell's inset,
-                            // as cell paragraphs do (issue #2233).
+                            // As above.
                             hangs_into_margin: false,
                         },
                         ctx,
@@ -4269,6 +4274,9 @@ fn generate_cell_paragraph(
 ) -> Result<(), ConvertError> {
     let style: &ParagraphStyle = &para.style;
     let metric_runs: &[Run] = runs_after_inline_list_number(para);
+    let grid_line_runs: Option<Vec<Run>> =
+        runs_on_word_grid_lines(&para.runs, style, cell.line_grid_pitch);
+    let runs: &[Run] = grid_line_runs.as_deref().unwrap_or(&para.runs);
     let alignment = if cell.uses_powerpoint_line_box {
         slide_paragraph_alignment(style)
     } else {
@@ -4290,10 +4298,10 @@ fn generate_cell_paragraph(
         // (hhea) line as a fixed box: a single-line cell must fill the whole
         // line height Word gives it rather than only the tighter metric box,
         // or auto-height rows come out short (issue #396). A cell whose *row*
-        // holds East Asian text takes 1.3 times that line, like body text, and
-        // a snapping grid's pitch above it — decided once per row so every
-        // cell in it shares a baseline, the numeric ones included
-        // (issues #498, #518).
+        // holds East Asian text takes 1.3 times that line, like body text —
+        // decided once per row so every cell in it shares a baseline, the
+        // numeric ones included (issues #498, #518). On a document grid each
+        // cell takes the grid lines of its own text (issue #2972).
         word_cell_line_box_settings(
             metric_runs,
             style,
@@ -4453,7 +4461,7 @@ fn generate_cell_paragraph(
         })
         .flatten();
     let squeezed_lines: Option<SqueezedLines> =
-        tab_lines.and_then(|lines| SqueezedLines::of(&para.runs, style, lines));
+        tab_lines.and_then(|lines| SqueezedLines::of(runs, style, lines));
     let has_block_wrapper = cell_paragraph_needs_block_wrapper(style)
         || align_str.is_some()
         || line_height_settings.is_some()
@@ -4588,7 +4596,7 @@ fn generate_cell_paragraph(
                     with_hanging_indent_stop(style.tab_stops.as_deref(), tab_lines);
                 generate_cell_runs_with_tabs_context(
                     out,
-                    &para.runs,
+                    runs,
                     style,
                     tab_stops.as_deref(),
                     paragraph_default_tab_width_pt(style, cell.default_tab_width_pt),
@@ -4614,11 +4622,7 @@ fn generate_cell_paragraph(
         out.push(']');
     }
 
-    // Suppressed when the grid-snapped line box already contains it, or the
-    // gap would be counted twice (issues #500, #503).
-    if let Some(space_after) = style.space_after
-        && !cell_grid_absorbs_space_after(style, cell.line_grid_pitch, cell.row_east_asian)
-    {
+    if let Some(space_after) = style.space_after {
         let _ = write!(out, "\n#v({}pt)", format_f64(space_after));
     }
 

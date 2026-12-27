@@ -121,6 +121,9 @@ pub struct ParagraphStyle {
     /// non-justified paragraph. The property overrides the style chain, so it
     /// cannot be inferred from `pStyle` (issue #730).
     pub word_wrap: Option<bool>,
+    /// Word's `w:snapToGrid`: whether the lines follow the section's document
+    /// grid. `None` means they do.
+    pub snap_to_grid: Option<bool>,
     pub indent_left: Option<f64>,
     pub indent_right: Option<f64>,
     pub indent_first_line: Option<f64>,
@@ -621,6 +624,9 @@ impl ParagraphStyle {
         }
         if other.word_wrap.is_some() {
             self.word_wrap = other.word_wrap;
+        }
+        if other.snap_to_grid.is_some() {
+            self.snap_to_grid = other.snap_to_grid;
         }
         if other.indent_left.is_some() {
             self.indent_left = other.indent_left;

@@ -1651,6 +1651,9 @@ mod line_break_tests;
 #[path = "docx_line_end_hyphen_tests.rs"]
 mod line_end_hyphen_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_line_grid_tests.rs"]
+mod line_grid_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_link_content_tests.rs"]
 mod link_content_tests;
 #[path = "docx_list_label_tests.rs"]

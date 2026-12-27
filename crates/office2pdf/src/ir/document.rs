@@ -128,6 +128,9 @@ pub struct FlowPage {
     /// `default` type an omitted attribute implies declares a pitch that Word
     /// then ignores for layout (issue #518).
     pub line_grid_snaps_lines: bool,
+    /// Whether the lines in table cells follow that grid too
+    /// (`w:adjustLineHeightInTable` in the settings).
+    pub line_grid_snaps_cell_lines: bool,
     /// Section page numbering (`w:sectPr/w:pgNumType` and `w:type`): where the
     /// counter restarts, whether the first number is odd or even, and which
     /// numerals a `PAGE` field renders. `None` when the section declares

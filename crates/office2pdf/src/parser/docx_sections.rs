@@ -414,6 +414,8 @@ pub(super) struct SectionOverrides {
     pub(super) vertical_alignment: Option<crate::ir::PageVerticalAlignment>,
     /// Whether the binding gutter lies above the text (`w:gutterAtTop`).
     pub(super) gutter_at_top: bool,
+    /// Whether the lines in table cells follow the section's document grid.
+    pub(super) line_grid_snaps_cell_lines: bool,
 }
 
 /// A section's page numbering with what its `w:type` asks of the first number.
@@ -605,6 +607,7 @@ pub(super) fn build_flow_page_from_section(
             .or_else(|| extract_column_layout_from_section_property(section_prop)),
         line_grid_pitch: extract_line_grid_pitch(section_prop),
         line_grid_snaps_lines: line_grid_snaps_lines(section_prop),
+        line_grid_snaps_cell_lines: overrides.line_grid_snaps_cell_lines,
     };
     (flow_page, linked)
 }

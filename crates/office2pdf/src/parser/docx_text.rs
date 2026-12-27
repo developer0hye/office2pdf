@@ -122,6 +122,7 @@ pub(super) fn extract_paragraph_style(prop: &docx_rs::ParagraphProperty) -> Para
         // unpublishable (issue #1041). The raw-XML word-wrap context supplies
         // the paragraph value; styles take theirs from `scan_style_word_wrap`.
         word_wrap: None,
+        snap_to_grid: prop.snap_to_grid,
         indent_left,
         indent_right,
         indent_first_line,

@@ -207,6 +207,7 @@ fn paragraph_style_merge_from_all_none_source_preserves_target() {
     let mut target = ParagraphStyle {
         alignment: Some(Alignment::Center),
         word_wrap: None,
+        snap_to_grid: Some(false),
         indent_left: Some(10.0),
         indent_right: Some(5.0),
         indent_first_line: Some(20.0),
@@ -252,6 +253,7 @@ fn paragraph_style_merge_from_all_none_source_preserves_target() {
     target.merge_from(&source);
 
     assert_eq!(target.alignment, original.alignment);
+    assert_eq!(target.snap_to_grid, original.snap_to_grid);
     assert_eq!(target.indent_left, original.indent_left);
     assert_eq!(target.indent_right, original.indent_right);
     assert_eq!(target.indent_first_line, original.indent_first_line);
@@ -275,6 +277,7 @@ fn paragraph_style_merge_from_all_some_source_overwrites_target() {
     let source = ParagraphStyle {
         alignment: Some(Alignment::Right),
         word_wrap: Some(false),
+        snap_to_grid: Some(true),
         indent_left: Some(20.0),
         indent_right: Some(15.0),
         indent_first_line: Some(30.0),
@@ -318,6 +321,7 @@ fn paragraph_style_merge_from_all_some_source_overwrites_target() {
     target.merge_from(&source);
 
     assert_eq!(target.alignment, Some(Alignment::Right));
+    assert_eq!(target.snap_to_grid, Some(true));
     assert_eq!(target.indent_left, Some(20.0));
     assert_eq!(target.indent_right, Some(15.0));
     assert_eq!(target.indent_first_line, Some(30.0));

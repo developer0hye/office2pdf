@@ -217,7 +217,7 @@ pub(crate) fn family_cache_key(font_family: &str) -> String {
     key
 }
 
-fn normalized_lookup_key(font_family: &str) -> String {
+pub(crate) fn normalized_lookup_key(font_family: &str) -> String {
     match alias_family(font_family) {
         Some(english_name) => english_name.to_ascii_lowercase(),
         None => font_family.trim().to_ascii_lowercase(),

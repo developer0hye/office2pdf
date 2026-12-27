@@ -359,6 +359,7 @@ fn test_edge_image_only_docx() {
             columns: None,
             line_grid_pitch: None,
             line_grid_snaps_lines: false,
+            line_grid_snaps_cell_lines: false,
             page_numbering: None,
             page_borders: None,
             line_numbering: None,

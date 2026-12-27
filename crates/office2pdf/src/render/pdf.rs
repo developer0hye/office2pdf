@@ -2568,10 +2568,9 @@ fn face_line_metrics_em(font: &typst::text::Font) -> (f64, f64, f64) {
     // normalised (Malgun Gothic's sums to exactly 1.0) and cannot express
     // that, so the split comes from `hhea`.
     //
-    // Safe to change only since #512: the document-grid arms used to derive
-    // their line count from this pair, so altering it silently repaginated.
-    // They now choose between the grid pitch and the natural line without
-    // consulting it.
+    // A document grid takes its count of grid lines from the sum of the pair
+    // and centres the line by the split (`typst_gen_word_line_grid.rs`), so a
+    // change here moves the text of such sections and can repaginate them.
     let top_em: f64 = (f64::from(ttf.ascender()) + f64::from(ttf.line_gap())) / upem;
     (top_em, hhea_pitch_em - top_em, hhea_pitch_em)
 }

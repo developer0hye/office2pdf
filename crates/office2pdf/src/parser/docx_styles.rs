@@ -852,6 +852,9 @@ pub(super) fn merge_paragraph_style(
         word_wrap: explicit
             .word_wrap
             .or(style_paragraph.and_then(|style| style.word_wrap)),
+        snap_to_grid: explicit
+            .snap_to_grid
+            .or(style_paragraph.and_then(|style| style.snap_to_grid)),
         indent_left: explicit
             .indent_left
             .or(style_paragraph.and_then(|style| style.indent_left)),

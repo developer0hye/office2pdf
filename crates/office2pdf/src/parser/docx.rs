@@ -590,6 +590,8 @@ impl Parser for DocxParser {
         let mut linked_stories = LinkedStories::default();
         let even_pages_differ: bool = setting_is_on(data, &[b"settings", b"evenAndOddHeaders"]);
         let gutter_at_top: bool = setting_is_on(data, &[b"settings", b"gutterAtTop"]);
+        let line_grid_snaps_cell_lines: bool =
+            setting_is_on(data, &[b"settings", b"compat", b"adjustLineHeightInTable"]);
         let mut section_layout_index: usize = 0;
         // The body index at which the frame of the last top-margin frame box
         // opened starts, so the frame's later lines join that box.
@@ -827,6 +829,7 @@ impl Parser for DocxParser {
                             .copied()
                             .flatten(),
                         gutter_at_top,
+                        line_grid_snaps_cell_lines,
                     },
                     header_footer_styles,
                     &mut warnings,
@@ -877,6 +880,7 @@ impl Parser for DocxParser {
                     .copied()
                     .flatten(),
                 gutter_at_top,
+                line_grid_snaps_cell_lines,
             },
             header_footer_styles,
             &mut warnings,

@@ -29,6 +29,7 @@ fn make_flow_page(content: Vec<Block>) -> Page {
         columns: None,
         line_grid_pitch: None,
         line_grid_snaps_lines: false,
+        line_grid_snaps_cell_lines: false,
         page_numbering: None,
         page_borders: None,
         line_numbering: None,
@@ -120,6 +121,27 @@ fn assert_line_advance(
     assert!(
         (top - expected_top).abs() < 0.001,
         "baseline should sit {expected_top}em below the box top, not {top}em: {source}"
+    );
+}
+
+/// How far below the top of a line `height_pt` high Word seats the baseline of text in
+/// `family` on a line grid: the natural line stands in the middle (issue #2972).
+fn ascent_on_a_grid_pt(family: &str, font_size: f64, is_east_asian: bool, height_pt: f64) -> f64 {
+    let (ascender, _descender, pitch) =
+        crate::render::pdf::font_line_metrics_em(family).expect("font metrics should resolve");
+    let (excess, factor): (f64, f64) = if is_east_asian {
+        (0.15, 1.3)
+    } else {
+        (0.0, 1.0)
+    };
+    (ascender + excess * pitch) * font_size + (height_pt - factor * pitch * font_size) / 2.0
+}
+
+fn assert_line_box(line_box: Option<(f64, f64)>, expected: (f64, f64), source: &str) {
+    let (top, bottom) = line_box.unwrap_or_else(|| panic!("no line box emitted in: {source}"));
+    assert!(
+        (top - expected.0).abs() < 0.001 && (bottom - expected.1).abs() < 0.001,
+        "the line box is {top}/{bottom}, not {expected:?}: {source}"
     );
 }
 

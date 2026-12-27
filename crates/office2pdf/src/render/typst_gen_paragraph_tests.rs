@@ -708,6 +708,7 @@ fn test_generate_page_setup() {
         columns: None,
         line_grid_pitch: None,
         line_grid_snaps_lines: false,
+        line_grid_snaps_cell_lines: false,
         page_numbering: None,
         page_borders: None,
         line_numbering: None,
@@ -1440,94 +1441,49 @@ fn test_centered_paragraph_with_spacing_keeps_full_width_block() {
     );
 }
 
+/// Word sets the lines of a section with a line grid on whole grid lines, whatever their
+/// script, with the text in the middle (issue #2972). The edges are absolute, so a taller
+/// fallback glyph cannot move the lines off the grid (issue #398).
 #[test]
-fn test_document_grid_pitch_snaps_line_height() {
-    // A Korean Word section whose <w:docGrid> snaps lines puts body lines on
-    // an 18pt grid. The line box is clamped to a fixed em height equal to the
-    // grid pitch (leading 0) so a taller fallback glyph on a line cannot
-    // inflate its advance past the grid (issue #398). The baseline keeps its
-    // constant ascent inside that box: the slot's slack accrues below it, not
-    // around it (issue #518). Uses a font from Typst's embedded set so the
-    // test is environment-free.
-    let Some((_, _, word_pitch_em)) = crate::render::pdf::font_line_metrics_em("Libertinus Serif")
-    else {
-        return; // no font book available (e.g. exotic CI sandbox)
-    };
-    let mut page = match make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle::default(),
-        runs: vec![Run {
-            text: "그리드 정렬 grid snapped".to_string(),
-            style: TextStyle {
-                font_family: Some("Libertinus Serif".to_string()),
-                font_size: Some(10.0),
-                ..TextStyle::default()
-            },
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })]) {
-        Page::Flow(flow) => flow,
-        _ => unreachable!(),
-    };
-    page.line_grid_pitch = Some(18.0);
-    page.line_grid_snaps_lines = true;
-    let doc = make_doc(vec![Page::Flow(page)]);
-    let result = generate_typst(&doc).unwrap().source;
+fn a_line_of_any_script_fills_the_document_grid_line() {
+    for (text, is_east_asian) in [
+        ("그리드 정렬 grid snapped", true),
+        ("latin only body text", false),
+    ] {
+        let mut page = match make_flow_page(vec![Block::Paragraph(Paragraph {
+            style: ParagraphStyle::default(),
+            runs: vec![Run {
+                text: text.to_string(),
+                style: TextStyle {
+                    font_family: Some("Libertinus Serif".to_string()),
+                    font_size: Some(10.0),
+                    ..TextStyle::default()
+                },
+                href: None,
+                footnote: None,
+                inline_box: None,
+            }],
+        })]) {
+            Page::Flow(flow) => flow,
+            _ => unreachable!(),
+        };
+        page.line_grid_pitch = Some(18.0);
+        page.line_grid_snaps_lines = true;
+        let result = generate_typst(&make_doc(vec![Page::Flow(page)]))
+            .unwrap()
+            .source;
 
-    assert_line_advance(
-        &result,
-        "Libertinus Serif",
-        10.0,
-        18.0,
-        0.15 * word_pitch_em,
-    );
-    assert!(
-        result.contains("leading: 0pt"),
-        "the grid advance is carried by the box, not by leading: {result}"
-    );
-}
-
-#[test]
-fn test_latin_paragraph_ignores_document_grid() {
-    // Word leaves Latin-only paragraphs at their metric line height even
-    // when the section carries a document grid; only East Asian text snaps
-    // (issue #354).
-    let mut page = match make_flow_page(vec![Block::Paragraph(Paragraph {
-        style: ParagraphStyle::default(),
-        runs: vec![Run {
-            text: "latin only body text".to_string(),
-            style: TextStyle {
-                font_family: Some("Libertinus Serif".to_string()),
-                font_size: Some(10.0),
-                ..TextStyle::default()
-            },
-            href: None,
-            footnote: None,
-            inline_box: None,
-        }],
-    })]) {
-        Page::Flow(flow) => flow,
-        _ => unreachable!(),
-    };
-    page.line_grid_pitch = Some(18.0);
-    page.line_grid_snaps_lines = true;
-    let doc = make_doc(vec![Page::Flow(page)]);
-    let result = generate_typst(&doc).unwrap().source;
-
-    // The paragraph keeps Word's hhea single-spacing advance; the 18pt grid
-    // pitch must not appear in its line box.
-    let Some((ascender, descender, word_pitch)) =
-        crate::render::pdf::font_line_metrics_em("Libertinus Serif")
-    else {
-        return;
-    };
-    let single_pt: f64 = (word_pitch * 10.0).max((ascender + descender) * 10.0);
-    assert_line_advance(&result, "Libertinus Serif", 10.0, single_pt, 0.0);
-    assert!(
-        (single_pt - 18.0).abs() > 0.01,
-        "the fixture only proves anything if the grid pitch differs from single spacing"
-    );
+        let ascent_pt: f64 = ascent_on_a_grid_pt("Libertinus Serif", 10.0, is_east_asian, 18.0);
+        assert_line_box(
+            emitted_line_box(&result, "pt"),
+            (ascent_pt, 18.0 - ascent_pt),
+            &result,
+        );
+        assert!(
+            result.contains("leading: 0pt"),
+            "the grid advance is carried by the box, not by leading: {result}"
+        );
+    }
 }
 
 #[test]
