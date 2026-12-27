@@ -363,6 +363,9 @@ struct GenCtx {
     /// it, when there is one (issues #2231, #2236). A top-margin frame box
     /// hangs from no flow block, so it never has one.
     flow_anchor_gap_pt: Option<f64>,
+    /// Set for the root picture `generate_block` is about to write: what the
+    /// space before its paragraph adds to the gap above it ([`space_before_beyond_gap`]).
+    picture_space_before_pt: f64,
     /// The text area the previous flow section's floats wrapped in, which a
     /// continuous section in the same area keeps in force.
     carried_float_text_area_pt: Option<(f64, f64)>,
@@ -462,6 +465,7 @@ impl GenCtx {
             float_wrap_pending: false,
             float_wrap_clear: None,
             flow_anchor_gap_pt: None,
+            picture_space_before_pt: 0.0,
             carried_float_text_area_pt: None,
             clears_top_margin_frame_boxes: false,
             top_margin_frame_box_follows: false,
@@ -4494,6 +4498,9 @@ mod page_numbers;
 pub(crate) use page_numbers::OutputPart;
 use page_numbers::{NumberPhase, PageFields};
 
+#[path = "typst_gen_anchor.rs"]
+mod anchor;
+
 #[path = "typst_gen_page_borders.rs"]
 mod page_borders;
 use page_borders::page_border_layer_markup;
@@ -7360,6 +7367,13 @@ fn generate_blocks_with_layout_space_before(
             .then(|| take_joined_paragraph_after_shading_space(&mut block))
             .flatten();
         ctx.flow_anchor_gap_pt = flow_anchor_gap(blocks, index, ctx);
+        ctx.picture_space_before_pt = match &blocks[index] {
+            // A vertically centred section writes its own gaps, below the picture.
+            Block::FloatingImage(_) if !ctx.preserve_page_after_spacing => {
+                space_before_beyond_gap(blocks, index)
+            }
+            _ => 0.0,
+        };
         ctx.top_margin_frame_box_follows = matches!(
             blocks.get(index + 1),
             Some(Block::TextFrame(frame)) if frame.vertical_anchor != FrameAnchor::Text
@@ -7729,6 +7743,12 @@ fn is_zero_size_floating_anchor(block: &Block) -> bool {
             text_box.wrap_mode,
             WrapMode::Behind | WrapMode::InFront | WrapMode::None
         ),
+        Block::DrawingGroup(group) => group.anchor.as_ref().is_some_and(|anchor| {
+            matches!(
+                anchor.wrap_mode,
+                WrapMode::Behind | WrapMode::InFront | WrapMode::None
+            )
+        }),
         _ => false,
     }
 }
@@ -7751,6 +7771,7 @@ fn generate_floating_anchor_group(
             Block::FloatingTextBox(text_box) => {
                 generate_floating_text_box_overlay(out, text_box, ctx, false, text_box.offset_y)?;
             }
+            Block::DrawingGroup(group) => generate_drawing_group_overlay(out, group, ctx)?,
             _ => unreachable!("checked by is_zero_size_floating_anchor"),
         }
         consumed += 1;
@@ -8178,7 +8199,11 @@ fn generate_block_inner(
             Ok(())
         }
         Block::FloatingImage(fi) => {
-            generate_floating_image(out, fi, ctx);
+            if ctx.in_flow_body && ctx.block_depth == 1 {
+                generate_body_picture(out, fi, ctx);
+            } else {
+                generate_floating_image(out, fi, ctx);
+            }
             Ok(())
         }
         Block::FloatingTextBox(ftb) => generate_floating_text_box(out, ftb, ctx),
@@ -8396,6 +8421,54 @@ fn generate_image(out: &mut String, img: &ImageData, ctx: &mut GenCtx) {
     }
 
     out.push_str(")\n");
+}
+
+/// Draw an anchored picture of the page's flow at the place its anchor states.
+fn generate_body_picture(out: &mut String, picture: &FloatingImage, ctx: &mut GenCtx) {
+    let space_before_pt: f64 = std::mem::take(&mut ctx.picture_space_before_pt);
+    match picture.wrap_mode {
+        WrapMode::Behind | WrapMode::InFront | WrapMode::None => {
+            let path = ctx.add_image(&picture.image);
+            let close: String = anchor::open_unwrapped_picture(out, picture, space_before_pt, ctx);
+            generate_floating_image_content(out, &picture.image, &path);
+            out.push_str(&close);
+        }
+        WrapMode::TopAndBottom => {
+            let path = ctx.add_image(&picture.image);
+            out.push_str("#block(width: 100%)[\n");
+            // TODO(#3043): the offset from the paragraph is lost.
+            let place = anchor::AnchoredPlace::of_picture(picture, 0.0);
+            let close: &str = anchor::open_place(out, &place, ctx, false);
+            generate_floating_image_content(out, &picture.image, &path);
+            out.push_str(close);
+            if let Some(height) = picture.image.height {
+                let _ = writeln!(out, "  #v({}pt)", format_f64(height));
+            }
+            out.push_str("]\n");
+        }
+        // TODO(#2353): text beside a picture; it stands at the top of the page.
+        WrapMode::Square | WrapMode::Tight => generate_floating_image(out, picture, ctx),
+    }
+}
+
+/// How much the space before the paragraph that anchors the picture at `index` adds to the
+/// gap after the block above it. Typst leaves the larger of the two between them.
+fn space_before_beyond_gap(blocks: &[Block], index: usize) -> f64 {
+    let takes_room = |block: &&Block| {
+        !matches!(block, Block::FloatingImage(picture)
+            if picture.wrap_mode != WrapMode::TopAndBottom)
+    };
+    let above: Option<&Block> = blocks[..index].iter().rev().find(takes_room);
+    let below: Option<&Block> = blocks[index + 1..].iter().find(takes_room);
+    let (Some(above), Some(below)) = (above, below) else {
+        return 0.0;
+    };
+    if is_layout_break(above) {
+        return 0.0;
+    }
+    let after: f64 = section_alignment::paragraph_edge_spacing(above).map_or(0.0, |gaps| gaps.1);
+    let before: f64 = section_alignment::paragraph_edge_spacing(below).map_or(0.0, |gaps| gaps.0);
+    (before - after).max(0.0)
 }
 
 /// Generate Typst markup for a floating image.
@@ -9033,46 +9106,42 @@ fn generate_drawing_group(
     group: &crate::ir::DrawingGroup,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
-    if let Some(anchor) = &group.anchor {
-        out.push_str("#box(width: 0pt, height: 0pt)[#context [\n");
-        let margins = ctx.active_page_margins.unwrap_or_default();
-        let x_origin = if anchor.horizontal_anchor == FrameAnchor::Margin {
-            margins.left
-        } else {
-            0.0
-        };
-        let y_origin = if anchor.vertical_anchor == FrameAnchor::Margin {
-            margins.top
-        } else {
-            0.0
-        };
-        let x = if anchor.horizontal_anchor == FrameAnchor::Text {
-            format!("{}pt", format_f64(anchor.offset_x))
-        } else {
-            format!(
-                "{}pt - here().position().x",
-                format_f64(x_origin + anchor.offset_x)
-            )
-        };
-        let y = if anchor.vertical_anchor == FrameAnchor::Text {
-            format!("{}pt", format_f64(anchor.offset_y))
-        } else {
-            format!(
-                "{}pt - here().position().y",
-                format_f64(y_origin + anchor.offset_y)
-            )
-        };
-        let _ = write!(out, "#place(top + left, dx: {x}, dy: {y}");
-        if matches!(
-            anchor.wrap_mode,
-            crate::ir::WrapMode::TopAndBottom
-                | crate::ir::WrapMode::Square
-                | crate::ir::WrapMode::Tight
-        ) {
-            out.push_str(", float: true");
-        }
-        out.push_str(")[\n");
+    if group.anchor.is_none() {
+        return generate_drawing_group_content(out, group, ctx);
     }
+    out.push_str("#box(width: 0pt, height: 0pt)[");
+    generate_drawing_group_overlay(out, group, ctx)?;
+    out.push_str("]\n");
+    Ok(())
+}
+
+/// Draw an anchored diagram at its place.
+fn generate_drawing_group_overlay(
+    out: &mut String,
+    group: &crate::ir::DrawingGroup,
+    ctx: &mut GenCtx,
+) -> Result<(), ConvertError> {
+    let Some((place, wrap_mode)) =
+        anchor::AnchoredPlace::of_diagram(group).zip(group.anchor.as_ref().map(|a| a.wrap_mode))
+    else {
+        return Ok(());
+    };
+    let floats: bool = matches!(
+        wrap_mode,
+        WrapMode::TopAndBottom | WrapMode::Square | WrapMode::Tight
+    );
+    let close: &str = anchor::open_place(out, &place, ctx, floats);
+    out.push('\n');
+    generate_drawing_group_content(out, group, ctx)?;
+    out.push_str(close);
+    Ok(())
+}
+
+fn generate_drawing_group_content(
+    out: &mut String,
+    group: &crate::ir::DrawingGroup,
+    ctx: &mut GenCtx,
+) -> Result<(), ConvertError> {
     let _ = writeln!(
         out,
         "#block(width: {}pt, height: {}pt, breakable: false, above: 0pt, below: 0pt)[",
@@ -9087,21 +9156,14 @@ fn generate_drawing_group(
         generate_fixed_element(out, element, group.height, ctx)?;
     }
     out.push_str("]\n");
-    if group.anchor.is_some() {
-        out.push_str("]\n]]\n");
-    }
     Ok(())
 }
 
 fn generate_floating_shape_overlay(out: &mut String, fs: &FloatingShape, ctx: &mut GenCtx) {
-    let _ = write!(
-        out,
-        "#place(top + left, dx: {}pt, dy: {}pt)[",
-        format_f64(fs.offset_x),
-        format_f64(fs.offset_y)
-    );
+    let place = anchor::AnchoredPlace::of_shape(fs);
+    let close: &str = anchor::open_place(out, &place, ctx, false);
     shapes::generate_shape(out, &fs.shape, fs.width, fs.height, ctx);
-    out.push_str("]\n");
+    out.push_str(close);
 }
 
 fn generate_floating_text_box_overlay(
@@ -9111,75 +9173,12 @@ fn generate_floating_text_box_overlay(
     should_float: bool,
     flow_offset_y: f64,
 ) -> Result<(), ConvertError> {
-    let aligned_page_x: Option<f64> = floating_text_box_aligned_page_x(ftb, ctx);
-    let page_y: Option<f64> = floating_text_box_page_y(ftb, ctx);
-    let needs_page_context: bool = aligned_page_x.is_some() || page_y.is_some();
-    if needs_page_context {
-        out.push_str("#context [\n");
-        if aligned_page_x.is_some() {
-            out.push_str("#let anchor_x = here().position().x\n");
-        }
-        if page_y.is_some() {
-            out.push_str("#let anchor_y = here().position().y\n");
-        }
-    }
-    let dx: String = match aligned_page_x {
-        Some(target_x) => format!("{}pt - anchor_x", format_f64(target_x + ftb.offset_x)),
-        None => format!("{}pt", format_f64(ftb.offset_x)),
-    };
-    let dy: String = match page_y {
-        Some(target_y) => format!("{}pt - anchor_y", format_f64(target_y)),
-        None => format!("{}pt", format_f64(flow_offset_y)),
-    };
-    let _ = write!(out, "#place(top + left, dx: {dx}, dy: {dy}");
-    if should_float {
-        out.push_str(", float: true");
-        // The text of a cell follows the box at once, so that the row is as high as the
-        // two. Typst would keep 1.5em between them.
-        if ctx.table_depth > 0 {
-            out.push_str(", clearance: 0pt");
-        }
-    }
-    out.push_str(")[\n");
+    let place = anchor::AnchoredPlace::of_text_box(ftb, flow_offset_y);
+    let close: &str = anchor::open_place(out, &place, ctx, should_float);
+    out.push('\n');
     generate_floating_text_box_content(out, ftb, ctx)?;
-    if needs_page_context {
-        out.push_str("]\n]\n");
-    } else {
-        out.push_str("]\n");
-    }
+    out.push_str(close);
     Ok(())
-}
-
-fn floating_text_box_aligned_page_x(ftb: &FloatingTextBox, ctx: &GenCtx) -> Option<f64> {
-    // Word aligns to a page frame, but Typst places at the anchor paragraph.
-    // The generated context translates that flow location to this page-space x.
-    let alignment: crate::ir::FrameAlign = ftb.horizontal_align?;
-    let page_size: PageSize = ctx.active_page_size?;
-    let margins: Margins = ctx.active_page_margins?;
-    let (origin, available): (f64, f64) =
-        ftb.horizontal_anchor
-            .page_span(page_size.width, margins.left, margins.right);
-    Some(origin + aligned_offset(Some(alignment), available, Some(ftb.width)))
-}
-
-fn floating_text_box_page_y(ftb: &FloatingTextBox, ctx: &GenCtx) -> Option<f64> {
-    let page_size: PageSize = ctx.active_page_size?;
-    let margins: Margins = ctx.active_page_margins?;
-    let alignment: Option<crate::ir::FrameAlign> = ftb.vertical_position_align;
-    let (origin, available): (f64, f64) = match ftb.vertical_anchor {
-        FrameAnchor::Text => return None,
-        anchor => anchor.page_span(page_size.height, margins.top, margins.bottom),
-    };
-    let aligned_y: f64 = aligned_offset(alignment, available, Some(ftb.height));
-    Some(
-        origin
-            + aligned_y
-            + if alignment.is_none() {
-                ftb.offset_y
-            } else {
-                0.0
-            },
-    )
 }
 
 fn generate_floating_text_box_content(

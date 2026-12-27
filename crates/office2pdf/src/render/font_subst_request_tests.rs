@@ -277,7 +277,10 @@ fn picture_documents(image: &ImageData) -> Vec<(&'static str, Document)> {
             flow(Block::FloatingImage(FloatingImage {
                 image: image(),
                 wrap_mode: WrapMode::Square,
+                horizontal_anchor: FrameAnchor::Text,
+                horizontal_align: None,
                 vertical_anchor: FloatingImageVerticalAnchor::Margin,
+                vertical_position_align: None,
                 offset_x: 0.0,
                 offset_y: 0.0,
             })),

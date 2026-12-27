@@ -714,3 +714,50 @@ fn a_story_picture_can_be_a_metafile() {
         }
     }
 }
+
+#[test]
+fn a_header_picture_counts_from_the_same_frames_as_one_of_the_body() {
+    let size: (i64, i64) = (60, 20);
+    let pictures: [Anchor; 3] = [
+        Anchor::new(
+            Position::Offset("leftMargin", 10 * EMU_PER_PT),
+            Position::Offset("topMargin", 12 * EMU_PER_PT),
+            size,
+        ),
+        Anchor::new(
+            Position::Offset("rightMargin", 5 * EMU_PER_PT),
+            Position::Align("topMargin", "bottom"),
+            size,
+        ),
+        Anchor::new(
+            Position::Align("margin", "outside"),
+            Position::Offset("bottomMargin", 15 * EMU_PER_PT),
+            size,
+        ),
+    ];
+    let document = parse(
+        &anchor_paragraph(&[&pictures[0], &pictures[1], &pictures[2]]),
+        &text_paragraph("Footer"),
+    );
+    let header: &HeaderFooter = flow_page(&document).header.as_ref().expect("header");
+
+    let corners: Vec<(f64, f64)> = story_pictures(header)
+        .iter()
+        .map(|picture| picture.0)
+        .collect();
+    assert_eq!(
+        corners,
+        [
+            (10.0, 12.0),
+            (
+                round_to_hundredths(PAGE_WIDTH_PT - MARGIN_PT + 5.0),
+                MARGIN_PT - 20.0
+            ),
+            (
+                round_to_hundredths(PAGE_WIDTH_PT - MARGIN_PT - 60.0),
+                round_to_hundredths(PAGE_HEIGHT_PT - MARGIN_PT + 15.0)
+            ),
+        ]
+    );
+    assert_eq!(inline_picture_count(header), 0);
+}

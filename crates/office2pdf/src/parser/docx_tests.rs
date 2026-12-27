@@ -1605,6 +1605,9 @@ fn build_docx_with_styles_xml(document_xml: &str, styles_xml: &str) -> Vec<u8> {
     zip.finish().unwrap().into_inner()
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_anchor_position_tests.rs"]
+mod anchor_position_tests;
 #[path = "docx_bidi_tests.rs"]
 mod bidi_tests;
 #[path = "docx_chart_metadata_tests.rs"]

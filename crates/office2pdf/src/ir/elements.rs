@@ -153,6 +153,24 @@ pub enum FrameAlign {
     Start,
     Center,
     End,
+    /// The edge at the binding: `Start` on a page with an odd number, `End` on one with an
+    /// even number.
+    Inside,
+    /// The edge away from the binding.
+    Outside,
+}
+
+impl FrameAlign {
+    /// The edge this names on a page with an odd or an even number.
+    pub(crate) fn on_page(self, is_odd: bool) -> Self {
+        match self {
+            Self::Inside if is_odd => Self::Start,
+            Self::Inside => Self::End,
+            Self::Outside if is_odd => Self::End,
+            Self::Outside => Self::Start,
+            edge => edge,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -164,14 +182,31 @@ pub enum FrameAnchor {
     LeadingMargin,
     /// The page margin after it: `rightMargin` or `bottomMargin`.
     TrailingMargin,
+    /// The page margin at the binding: the leading one on a page with an odd number, the
+    /// trailing one on a page with an even number.
+    InsideMargin,
+    /// The page margin away from the binding.
+    OutsideMargin,
     #[default]
     Text,
 }
 
 impl FrameAnchor {
+    /// The reference this names on a page with an odd or an even number.
+    pub(crate) fn on_page(self, is_odd: bool) -> Self {
+        match self {
+            Self::InsideMargin if is_odd => Self::LeadingMargin,
+            Self::InsideMargin => Self::TrailingMargin,
+            Self::OutsideMargin if is_odd => Self::TrailingMargin,
+            Self::OutsideMargin => Self::LeadingMargin,
+            reference => reference,
+        }
+    }
+
     /// Where on the page this reference starts along one axis and how long it
     /// is, in points. [`Self::Text`] takes the area between the margins; a
     /// caller that knows its column or paragraph measures from that instead.
+    /// The page has an odd number unless [`Self::on_page`] settled it before.
     pub(crate) fn page_span(
         self,
         page_extent: f64,
@@ -184,8 +219,10 @@ impl FrameAnchor {
                 leading_margin,
                 (page_extent - leading_margin - trailing_margin).max(0.0),
             ),
-            Self::LeadingMargin => (0.0, leading_margin),
-            Self::TrailingMargin => (page_extent - trailing_margin, trailing_margin),
+            Self::LeadingMargin | Self::InsideMargin => (0.0, leading_margin),
+            Self::TrailingMargin | Self::OutsideMargin => {
+                (page_extent - trailing_margin, trailing_margin)
+            }
         }
     }
 }
@@ -1275,7 +1312,11 @@ pub struct DrawingGroupAnchor {
     pub offset_x: f64,
     pub offset_y: f64,
     pub horizontal_anchor: FrameAnchor,
+    /// `<wp:align>` of the horizontal position, in place of `offset_x`.
+    pub horizontal_align: Option<FrameAlign>,
     pub vertical_anchor: FrameAnchor,
+    /// `<wp:align>` of the vertical position, in place of `offset_y`.
+    pub vertical_position_align: Option<FrameAlign>,
     pub wrap_mode: WrapMode,
 }
 
@@ -1284,8 +1325,14 @@ pub struct DrawingGroupAnchor {
 pub struct FloatingImage {
     pub image: ImageData,
     pub wrap_mode: WrapMode,
+    /// Horizontal reference frame from DrawingML `wp:positionH/@relativeFrom`.
+    pub horizontal_anchor: FrameAnchor,
+    /// `<wp:align>` of the horizontal position, in place of `offset_x`.
+    pub horizontal_align: Option<FrameAlign>,
     /// Vertical reference frame from DrawingML `wp:positionV/@relativeFrom`.
     pub vertical_anchor: FloatingImageVerticalAnchor,
+    /// `<wp:align>` of the vertical position, in place of `offset_y`.
+    pub vertical_position_align: Option<FrameAlign>,
     /// Horizontal offset in points from the anchor reference.
     pub offset_x: f64,
     /// Vertical offset in points from the anchor reference.
@@ -1304,6 +1351,21 @@ pub enum FloatingImageVerticalAnchor {
     Page,
     Paragraph,
     TopMargin,
+}
+
+impl FloatingImageVerticalAnchor {
+    /// The reference frame every other drawing states for the same source.
+    pub(crate) fn frame_anchor(self) -> FrameAnchor {
+        match self {
+            Self::Page => FrameAnchor::Page,
+            Self::Margin => FrameAnchor::Margin,
+            Self::TopMargin => FrameAnchor::LeadingMargin,
+            Self::BottomMargin => FrameAnchor::TrailingMargin,
+            Self::InsideMargin => FrameAnchor::InsideMargin,
+            Self::OutsideMargin => FrameAnchor::OutsideMargin,
+            Self::Line | Self::Paragraph => FrameAnchor::Text,
+        }
+    }
 }
 
 /// A floating text box with positioning, size, and text wrap mode.
@@ -1387,6 +1449,16 @@ pub struct FloatingShape {
     pub width: f64,
     /// On-page bounding-box height in points (from `wp:extent`).
     pub height: f64,
+    /// Reference frame for the source's horizontal position.
+    pub horizontal_anchor: FrameAnchor,
+    /// The edge of `horizontal_anchor` the shape stands at when the source uses
+    /// `<wp:align>`; `offset_x` counts from there.
+    pub horizontal_align: Option<FrameAlign>,
+    /// Reference frame for the source's vertical position.
+    pub vertical_anchor: FrameAnchor,
+    /// The edge of `vertical_anchor` the shape stands at when the source uses
+    /// `<wp:align>`; `offset_y` counts from there.
+    pub vertical_position_align: Option<FrameAlign>,
     /// Horizontal offset in points from the anchor reference.
     pub offset_x: f64,
     /// Vertical offset in points from the anchor reference.

@@ -7,7 +7,11 @@ use quick_xml::name::ResolveResult;
 use crate::ir::{FrameAlign, FrameAnchor, ImageCrop, Insets, WrapMode};
 use crate::parser::xml_util::OOXML_XML_VERSION;
 
+use super::anchor::{frame_align, frame_anchor};
+
 const WORD: &[u8] = b"http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const COMPATIBILITY: &[u8] = b"http://schemas.openxmlformats.org/markup-compatibility/2006";
+const CHART: &[u8] = b"http://schemas.openxmlformats.org/drawingml/2006/chart";
 const PICTURE: &[u8] = b"http://schemas.openxmlformats.org/drawingml/2006/picture";
 const DRAWING: &[u8] = b"http://schemas.openxmlformats.org/drawingml/2006/main";
 const WORD_DRAWING: &[u8] =
@@ -25,9 +29,13 @@ pub(in super::super) struct DrawingMetadata {
     pub(in super::super) hidden: bool,
     /// Where a `wp:anchor` sits and how text makes room for it; `None` for a
     /// `wp:inline` drawing. docx-rs reads an unknown `relativeFrom` as
-    /// `margin` and keeps no wrap, so a story picture is placed from these
-    /// (issue #2327).
+    /// `margin` and keeps no wrap, so story pictures and body drawings are placed from
+    /// these (issues #2327, #2313).
     pub(in super::super) anchor: Option<AnchorPlacement>,
+    /// The width and the height of its `wp:extent`, in points.
+    size_pt: Option<(f64, f64)>,
+    /// The number of the drawing, if a chart is all that its anchor holds.
+    pub(in super::super) chart: Option<usize>,
 }
 
 /// A `wp:anchor`'s position and text wrap, as its own children state them.
@@ -57,19 +65,31 @@ impl AnchorPlacement {
 /// One `wp:positionH` or `wp:positionV`.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(in super::super) struct AnchorAxisPlacement {
-    /// `relativeFrom` when it names the page, its margins or (horizontally)
-    /// the column; `None` for the frames that move with the text (paragraph,
-    /// line, character) and the single-margin or odd/even ones.
+    /// `relativeFrom` when it names the page, one or all of its margins or
+    /// (horizontally) the column; `None` for the frames that move with the
+    /// text (paragraph, line, character).
     pub(in super::super) reference: Option<FrameAnchor>,
+    /// Whether `relativeFrom` is `character`: the place of the anchor in its line.
+    pub(super) counts_from_character: bool,
     /// `wp:posOffset`, in points.
     pub(in super::super) offset_pt: Option<f64>,
-    /// `wp:align`; `inside` and `outside` depend on the page and stay `None`.
+    /// `wp:align`.
     pub(in super::super) align: Option<FrameAlign>,
+}
+
+impl AnchorAxisPlacement {
+    /// The frame the position counts from. One that moves with the text is
+    /// the drawing's place in it.
+    pub(super) fn frame(&self) -> FrameAnchor {
+        self.reference.unwrap_or_default()
+    }
 }
 
 #[derive(Default)]
 struct ScannedDrawing {
     metadata: DrawingMetadata,
+    /// The relationship of that chart.
+    chart_id: Option<String>,
     subtree_end: usize,
 }
 
@@ -88,6 +108,24 @@ impl PictureCropContext {
             drawings: xml.map(scan_drawings).unwrap_or_default(),
             cursor: Cell::new(0),
         }
+    }
+
+    /// The charts that a `wp:anchor` in the flow of the page places and that move no text: the
+    /// number of the drawing, the relationship of the chart, the anchor and the size.
+    pub(super) fn anchored_charts(
+        &self,
+    ) -> impl Iterator<Item = (usize, &str, AnchorPlacement, (f64, f64))> {
+        self.drawings.iter().filter_map(|drawing| {
+            let DrawingMetadata {
+                anchor,
+                chart,
+                size_pt,
+                ..
+            } = drawing.metadata;
+            let anchor: AnchorPlacement =
+                anchor.filter(|a| matches!(a.wrap_mode(), WrapMode::None | WrapMode::Behind))?;
+            Some((chart?, drawing.chart_id.as_deref()?, anchor, size_pt?))
+        })
     }
 
     /// Header text-box children use a separate conversion path;
@@ -182,6 +220,22 @@ fn attribute_value(
         })
 }
 
+/// The `r:id` of an element, whatever prefix the document gives it.
+fn relationship_id(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Option<String> {
+    element
+        .attributes()
+        .flatten()
+        .find(|attribute| {
+            attribute.key.prefix().is_some() && attribute.key.local_name().as_ref() == b"id"
+        })
+        .and_then(|attribute| {
+            attribute
+                .decoded_and_normalized_value(OOXML_XML_VERSION, reader.decoder())
+                .ok()
+                .map(|value| value.into_owned())
+        })
+}
+
 /// What a `wp:anchor` start tag states: `behindDoc` and the wrap distances.
 fn anchor_start(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> AnchorPlacement {
     let distance_pt = |name: &[u8]| -> f64 {
@@ -205,19 +259,8 @@ fn anchor_start(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> AnchorPla
 
 fn anchor_reference(value: &str, horizontal: bool) -> Option<FrameAnchor> {
     match value {
-        "page" => Some(FrameAnchor::Page),
-        "margin" => Some(FrameAnchor::Margin),
         "column" if horizontal => Some(FrameAnchor::Text),
-        _ => None,
-    }
-}
-
-fn anchor_align(value: &str) -> Option<FrameAlign> {
-    match value {
-        "left" | "top" => Some(FrameAlign::Start),
-        "center" => Some(FrameAlign::Center),
-        "right" | "bottom" => Some(FrameAlign::End),
-        _ => None,
+        value => Some(frame_anchor(value)).filter(|frame| *frame != FrameAnchor::Text),
     }
 }
 
@@ -263,7 +306,7 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                     };
                     let value: &str = value.trim();
                     if pending.is_align {
-                        axis.align = anchor_align(value);
+                        axis.align = frame_align(value);
                     } else {
                         axis.offset_pt = value
                             .parse::<f64>()
@@ -303,6 +346,7 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                 let index: usize = drawings.len();
                 drawings.push(ScannedDrawing {
                     metadata: DrawingMetadata::default(),
+                    chart_id: None,
                     subtree_end: index + 1,
                 });
                 if !empty {
@@ -328,6 +372,18 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                 && let Some((index, _)) = open_drawings.last()
             {
                 drawings[*index].metadata.hidden = doc_pr_states_hidden(&element);
+            } else if uri == CHART
+                && local == b"chart"
+                // Not the chart of a group, whose anchor is that of the whole group, nor one
+                // in a table cell or a text box.
+                && path.iter().rev().nth(2).is_some_and(|parent| parent.1 == b"anchor")
+                && !path
+                    .iter()
+                    .any(|(_, parent)| matches!(parent.as_slice(), b"tbl" | b"txbxContent"))
+                && let Some((index, _)) = open_drawings.last()
+            {
+                drawings[*index].metadata.chart = Some(*index);
+                drawings[*index].chart_id = relationship_id(&reader, &element);
             } else if uri == WORD_DRAWING
                 && let Some((index, _)) = open_drawings.last()
             {
@@ -374,15 +430,32 @@ fn scan_anchor_child(
     let Some(anchor) = metadata.anchor.as_mut() else {
         return;
     };
-    if is(1, WORD_DRAWING, b"anchor") && is(2, WORD, b"drawing") {
-        if let Some(wrap_mode) = anchor_wrap_mode(local) {
+    let is_child_of_anchor: bool = is(1, WORD_DRAWING, b"anchor") && is(2, WORD, b"drawing");
+    // Word states a position in percent as an `mc:Choice` and repeats it as an offset in the
+    // `mc:Fallback`, which this scan skips and the scans for the offsets read.
+    let is_choice_of_anchor: bool = is(1, COMPATIBILITY, b"Choice")
+        && is(2, COMPATIBILITY, b"AlternateContent")
+        && is(3, WORD_DRAWING, b"anchor")
+        && is(4, WORD, b"drawing");
+    if is_child_of_anchor || is_choice_of_anchor {
+        if local == b"extent" {
+            let length_pt = |name: &[u8]| -> Option<f64> {
+                let emu: f64 = attribute_value(reader, element, name)?.parse().ok()?;
+                (emu.is_finite() && emu > 0.0).then_some(emu / 12_700.0)
+            };
+            metadata.size_pt = length_pt(b"cx").zip(length_pt(b"cy"));
+        } else if let Some(wrap_mode) = anchor_wrap_mode(local) {
             anchor.wrap = Some(wrap_mode);
         } else if matches!(local, b"positionH" | b"positionV") {
             let horizontal: bool = local == b"positionH";
-            let reference: Option<FrameAnchor> = attribute_value(reader, element, b"relativeFrom")
-                .and_then(|value| anchor_reference(&value, horizontal));
+            let relative_from: Option<String> = attribute_value(reader, element, b"relativeFrom");
+            let reference: Option<FrameAnchor> = relative_from
+                .as_deref()
+                .and_then(|value| anchor_reference(value, horizontal));
             if horizontal {
                 anchor.horizontal.reference = reference;
+                anchor.horizontal.counts_from_character =
+                    relative_from.as_deref() == Some("character");
             } else {
                 anchor.vertical.reference = reference;
             }

@@ -505,6 +505,18 @@ crops and signed stretch rectangles before shape clipping. Unavailable linked ca
 and presets that the standard does not name produce warnings.
 Header and footer diagrams are not yet imported.
 
+Anchored text boxes, shapes, groups, pictures and charts of a DOCX body stand in the frames
+that their `wp:positionH` and `wp:positionV` name. Not covered yet: text boxes, pictures and
+diagrams that text wraps beside, and diagrams with text above and below them, which float at
+the top of the page; the offset from its paragraph of a picture with text above and below it;
+aligned drawings in table cells, which do not align to the cell; and the offset of an anchored
+chart positioned in percent. Inline and wrapped charts, and charts in groups, table cells and
+text boxes, keep a built-in size instead of their own.
+
+Custom `FloatingShape` values use `FrameAnchor::Text` for both anchors and `None` for both
+alignments, custom `FloatingImage` values `horizontal_anchor: FrameAnchor::Text` with both
+alignments `None`, and custom `DrawingGroupAnchor` values `None` for both alignments.
+
 ## Unattended issue runner
 
 With Git, Python 3, authenticated `gh` with repository write access, and the selected

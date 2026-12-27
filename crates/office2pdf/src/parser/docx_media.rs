@@ -1,8 +1,8 @@
 use super::contexts::DocxConversionContext;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
-    HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets, StyleMap,
-    TextBoxVerticalAlign, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks,
+    FrameAnchor, HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets,
+    StyleMap, TextBoxVerticalAlign, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks,
     convert_table, convert_table_in_text_box, withheld_paragraph_block,
 };
 use crate::parser::units::emu_to_pt;
@@ -78,6 +78,9 @@ pub(super) fn extract_drawing_image(
         Some(Block::FloatingImage(FloatingImage {
             image: image_data,
             wrap_mode,
+            horizontal_anchor: FrameAnchor::Text,
+            horizontal_align: None,
+            vertical_position_align: None,
             vertical_anchor: match pic.relative_from_v {
                 docx_rs::RelativeFromVType::BottomMargin => {
                     FloatingImageVerticalAnchor::BottomMargin
@@ -101,7 +104,11 @@ pub(super) fn extract_drawing_image(
         Some(Block::FloatingImage(FloatingImage {
             image: image_data,
             wrap_mode: crate::ir::WrapMode::None,
-            vertical_anchor: FloatingImageVerticalAnchor::Page,
+            horizontal_anchor: FrameAnchor::Text,
+            horizontal_align: None,
+            // The canvas stands on its line.
+            vertical_anchor: FloatingImageVerticalAnchor::Line,
+            vertical_position_align: None,
             offset_x,
             offset_y,
         }))

@@ -15,7 +15,8 @@ use crate::ir::{
 use super::automatic_colors::{resolve_automatic_colors_in, resolve_in_story_paragraph};
 use super::contexts::{
     AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, PictureCropContext,
-    doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
+    anchor_frame, anchor_frame_align, doc_pr_states_hidden, horizontal_rule,
+    scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
 use super::media::{convert_text_box_content, extract_drawing_image, inline_picture_box};
@@ -489,7 +490,19 @@ pub(super) fn build_flow_page_from_section(
     resolve_body_text_frame_positions(&mut content, &size, &margins);
 
     for block in &content {
-        if let Block::Chart(chart) = block {
+        let charts: Vec<&crate::ir::Chart> = match block {
+            Block::Chart(chart) => vec![chart],
+            Block::DrawingGroup(group) => group
+                .elements
+                .iter()
+                .filter_map(|element| match &element.kind {
+                    crate::ir::FixedElementKind::Chart(chart) => Some(chart.as_ref()),
+                    _ => None,
+                })
+                .collect(),
+            _ => Vec::new(),
+        };
+        for chart in charts {
             let title = chart.title.as_deref().unwrap_or("untitled").to_string();
             warnings.push(ConvertWarning::FallbackUsed {
                 format: "DOCX".to_string(),
@@ -1793,9 +1806,12 @@ fn convert_hf_paragraph(
 /// placed against its paragraph or line.
 fn hf_picture_frame(image: &ImageData, anchor: &AnchorPlacement) -> Option<HeaderFooterFrame> {
     let placed = |axis: &AnchorAxisPlacement| -> Option<(FrameAnchor, Option<f64>)> {
-        let reference: FrameAnchor = axis.reference?;
-        let offset: Option<f64> = axis.align.is_none().then(|| axis.offset_pt.unwrap_or(0.0));
-        Some((reference, offset))
+        let reference: FrameAnchor = axis.reference?.on_page(true);
+        if axis.align.is_some() {
+            return Some((reference, None));
+        }
+        // TODO(positions in percent): the scan reads none, and such a picture stays inline.
+        Some((reference, Some(axis.offset_pt?)))
     };
     let (horizontal_anchor, x) = placed(&anchor.horizontal)?;
     let (vertical_anchor, y) = placed(&anchor.vertical)?;
@@ -1809,8 +1825,8 @@ fn hf_picture_frame(image: &ImageData, anchor: &AnchorPlacement) -> Option<Heade
         height: Some(image.height?),
         horizontal_anchor,
         vertical_anchor,
-        horizontal_align: anchor.horizontal.align,
-        vertical_align: anchor.vertical.align,
+        horizontal_align: anchor.horizontal.align.map(|align| align.on_page(true)),
+        vertical_align: anchor.vertical.align.map(|align| align.on_page(true)),
         inset_left: 0.0,
         inset_right: 0.0,
         inset_top: 0.0,
@@ -2002,18 +2018,16 @@ struct HfAnchorAxis {
 impl HfAnchorAxis {
     /// What the position is measured from. Every value resolves to something,
     /// because a drawing with no frame loses its text (issue #2852).
+    ///
+    /// TODO(facing pages): `insideMargin` and `outsideMargin` swap on even
+    /// pages, which a drawing's frame does not tell apart here. Neither does
+    /// it tell an `inside` or `outside` alignment apart.
     fn reference(&self) -> FrameAnchor {
-        match self.relative_from.as_deref() {
-            Some("page") => FrameAnchor::Page,
-            Some("margin") => FrameAnchor::Margin,
-            // TODO(facing pages): `insideMargin` and `outsideMargin` swap on
-            // even pages, which a drawing's frame does not tell apart here.
-            Some("leftMargin" | "topMargin" | "insideMargin") => FrameAnchor::LeadingMargin,
-            Some("rightMargin" | "bottomMargin" | "outsideMargin") => FrameAnchor::TrailingMargin,
-            // TODO(position in the line): `character` and `line` start from
-            // the paragraph too, not from the anchor's place in its text.
-            _ => FrameAnchor::Text,
-        }
+        self.relative_from
+            .as_deref()
+            .map(anchor_frame)
+            .unwrap_or_default()
+            .on_page(true)
     }
 }
 
@@ -2708,12 +2722,8 @@ fn scan_hf_anchors(
                         &mut anchor.vertical
                     };
                     if is_align {
-                        target.align = match text.trim() {
-                            "left" | "top" | "inside" => Some(crate::ir::FrameAlign::Start),
-                            "center" => Some(crate::ir::FrameAlign::Center),
-                            "right" | "bottom" | "outside" => Some(crate::ir::FrameAlign::End),
-                            _ => None,
-                        };
+                        target.align =
+                            anchor_frame_align(text.trim()).map(|align| align.on_page(true));
                     } else if let Ok(emu) = text.trim().parse::<f64>() {
                         target.offset_pt = Some(emu / EMU_PER_POINT);
                     }

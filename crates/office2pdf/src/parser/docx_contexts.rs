@@ -1,3 +1,5 @@
+#[path = "docx_context_anchor.rs"]
+mod anchor;
 #[path = "docx_context_bidi.rs"]
 mod bidi;
 #[path = "docx_context_chart.rs"]
@@ -43,8 +45,11 @@ mod word_wrap;
 #[path = "docx_context_wrap.rs"]
 mod wrap;
 
+pub(super) use anchor::{
+    AnchorRun, frame_align as anchor_frame_align, frame_anchor as anchor_frame, place_drawing,
+};
 pub(super) use bidi::{BidiContext, BidiStyles, scan_story_bidi_paragraphs};
-pub(super) use chart::{ChartContext, build_chart_context_from_xml};
+pub(super) use chart::{AnchoredCharts, ChartContext, build_chart_context_from_xml};
 pub(super) use columns::{extract_column_layout_from_section_property, scan_column_layouts};
 pub(super) use contextual_spacing::{ContextualSpacingContext, ParagraphContextualSpacing};
 pub(super) use docx_context_shape::{DrawingShapeContext, WpgDrawingInfo};
@@ -93,6 +98,7 @@ pub(super) struct DocxConversionContext {
     pub(super) notes: NoteContext,
     pub(super) wraps: WrapContext,
     pub(super) picture_crops: PictureCropContext,
+    pub(super) anchored_charts: AnchoredCharts,
     pub(super) drawing_text_boxes: DrawingTextBoxContext,
     pub(super) drawing_shapes: DrawingShapeContext,
     pub(super) smartart: super::smartart::SmartArtContext,
@@ -153,6 +159,7 @@ impl DocxConversionContext {
             notes: NoteContext::empty(),
             wraps: build_wrap_context_from_xml(story_xml),
             picture_crops: PictureCropContext::from_xml(story_xml),
+            anchored_charts: AnchoredCharts::default(),
             drawing_text_boxes: DrawingTextBoxContext::from_xml_with_theme(story_xml, theme_xml),
             drawing_shapes: DrawingShapeContext::from_xml_with_theme(story_xml, theme_xml),
             table_headers: TableHeaderContext::from_xml(story_xml),

@@ -20,8 +20,8 @@ use docx_rs::FromXML;
 use quick_xml::events::{BytesStart, Event};
 
 use crate::ir::{
-    ArrowHead, BorderLineStyle, BorderSide, Color, FloatingShape, GradientFill, Insets, LineCap,
-    LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign, WrapMode,
+    ArrowHead, BorderLineStyle, BorderSide, Color, FloatingShape, FrameAnchor, GradientFill,
+    Insets, LineCap, LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign, WrapMode,
 };
 use crate::parser::drawingml::{
     ParsedColor, SchemeColors, is_color_element, line_cap, mirror_outline, mirrored_angle,
@@ -52,6 +52,8 @@ pub(in super::super) struct WpgShapeInfo {
 
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct WpgDrawingInfo {
+    /// The width and the height of the group on the page, from `wp:extent`.
+    pub(in super::super) size_pt: (f64, f64),
     pub(in super::super) children: Vec<WpgShapeInfo>,
 }
 
@@ -269,6 +271,10 @@ impl ShapeBuilder {
             },
             width,
             height,
+            horizontal_anchor: FrameAnchor::Text,
+            horizontal_align: None,
+            vertical_anchor: FrameAnchor::Text,
+            vertical_position_align: None,
             offset_x: self.offset_x_pt,
             offset_y: self.offset_y_pt,
             wrap_mode: WrapMode::None,
@@ -484,6 +490,12 @@ struct OpenDrawing {
     in_position_offset: bool,
 }
 
+/// Whether an element holds the offset in points of a position in percent, which stands in
+/// `mc:AlternateContent` before the content of a drawing.
+fn is_position_fallback(element: &BytesStart<'_>, is_before_content: bool) -> bool {
+    is_before_content && element.local_name().as_ref() == b"Fallback"
+}
+
 /// Scan `word/document.xml` for geometry-only `wps:wsp` drawings, with one entry per
 /// `w:drawing` in document order, also for the pictures, charts and text boxes.
 fn scan_drawing_shapes_with_theme(xml: &str, theme: &ShapeTheme) -> Vec<Option<FloatingShape>> {
@@ -495,6 +507,13 @@ fn scan_drawing_shapes_with_theme(xml: &str, theme: &ShapeTheme) -> Vec<Option<F
 
     loop {
         match reader.read_event_into(&mut buffer) {
+            Ok(Event::Start(ref element))
+                if is_position_fallback(
+                    element,
+                    drawings
+                        .last()
+                        .is_some_and(|drawing| !drawing.builder.has_wsp),
+                ) => {}
             Ok(Event::Start(ref element)) if hides_its_drawings(element) => {
                 if reader
                     .read_to_end_into(element.name(), &mut Vec::new())
@@ -999,6 +1018,7 @@ struct WpgChildBuilder {
 struct WpgDrawingBuilder {
     record_index: usize,
     is_wpg: bool,
+    size_pt: (f64, f64),
     anchor_offset_x: f64,
     anchor_offset_y: f64,
     position_axis: PositionAxis,
@@ -1017,6 +1037,7 @@ impl WpgDrawingBuilder {
         Self {
             record_index,
             is_wpg: false,
+            size_pt: (0.0, 0.0),
             anchor_offset_x: 0.0,
             anchor_offset_y: 0.0,
             position_axis: PositionAxis::None,
@@ -1130,6 +1151,11 @@ fn scan_wpg_drawings_with_theme(
 
     loop {
         match reader.read_event_into(&mut buffer) {
+            Ok(Event::Start(ref element))
+                if is_position_fallback(
+                    element,
+                    drawings.last().is_some_and(|drawing| !drawing.is_wpg),
+                ) => {}
             Ok(Event::Start(ref element)) if hides_its_drawings(element) => {
                 if reader
                     .read_to_end_into(element.name(), &mut Vec::new())
@@ -1199,6 +1225,7 @@ fn scan_wpg_drawings_with_theme(
                     drawing.finish_child(theme_line_styles);
                     if drawing.is_wpg {
                         records[drawing.record_index] = Some(WpgDrawingInfo {
+                            size_pt: drawing.size_pt,
                             children: drawing.children,
                         });
                     }
@@ -1433,6 +1460,13 @@ fn handle_wpg_empty(drawing: &mut WpgDrawingBuilder, element: &BytesStart<'_>) {
 fn handle_wpg_geometry_element(drawing: &mut WpgDrawingBuilder, element: &BytesStart<'_>) {
     let element_name = element.local_name();
     let local_name: &[u8] = element_name.as_ref();
+    if local_name == b"extent" {
+        drawing.size_pt = (
+            emu_attr_to_pt(element, b"cx").unwrap_or_default(),
+            emu_attr_to_pt(element, b"cy").unwrap_or_default(),
+        );
+        return;
+    }
     if drawing.group_transform_depth > 0 {
         if let Some(group) = drawing.group_transform_builder.as_mut() {
             match local_name {
