@@ -797,11 +797,6 @@ impl General {
         }
     }
 
-    /// Whether nothing but the number prints.
-    pub(super) fn is_plain(&self) -> bool {
-        self.leading.is_empty() && self.trailing.is_empty()
-    }
-
     /// Read a section that holds the word `General`, in any case.
     pub(super) fn parse(lexemes: &[Lexeme]) -> Option<Self> {
         const NAME: &str = "general";

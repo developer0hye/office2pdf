@@ -186,13 +186,15 @@ fn text_takes_the_section_with_an_at_sign_or_the_fourth() {
     assert_eq!(reserved.trailing_reserve, ")");
 }
 
-/// Only a bare `General` gives up digits for a narrow column.
+/// A `General` number gives up digits for a narrow column, also under a code
+/// for text.
 #[test]
 fn the_fit_follows_the_kind_of_the_section() {
     for (code, value, fit) in [
         ("General", 1.5, Fit::General),
         ("0.00;General", -1.5, Fit::General),
-        ("@", 1.5, Fit::Text),
+        (r#"General" kg""#, 1.5, Fit::General),
+        ("@", 1.5, Fit::General),
         ("0", 1.5, Fit::Fixed),
         ("yyyy", 1.5, Fit::Fixed),
         ("yyyy", 1e9, Fit::Unprintable),

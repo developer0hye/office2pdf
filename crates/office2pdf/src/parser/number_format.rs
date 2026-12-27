@@ -33,7 +33,7 @@ use numerals::Numerals;
 
 /// The characters Excel gives a `General` number in a column wide enough for
 /// it, without its minus sign: `0.333333333`, `1.23457E+11`.
-const GENERAL_CHARACTERS: usize = 11;
+pub(crate) const GENERAL_CHARACTERS: usize = 11;
 
 /// The format codes of one workbook, each read once, and its date system.
 pub(crate) struct NumberFormats {
@@ -51,8 +51,14 @@ impl NumberFormats {
 
     /// The text of a number under `code`.
     pub(crate) fn number(&self, code: &str, value: f64) -> Formatted {
-        self.code(code)
-            .number(value, self.date_1904, GENERAL_CHARACTERS)
+        self.number_in(code, value, GENERAL_CHARACTERS)
+    }
+
+    /// The same with at most `characters` for the digits, the point, and the
+    /// exponent of a `General` number. Where not even its shortest form has
+    /// room, only what stands around the number is left.
+    pub(crate) fn number_in(&self, code: &str, value: f64, characters: usize) -> Formatted {
+        self.code(code).number(value, self.date_1904, characters)
     }
 
     /// The text of a string, or of a boolean's `TRUE` or `FALSE`, under `code`.
@@ -378,7 +384,7 @@ impl FormatCode {
             // `@` alone shows a number as the text that General gives it, and
             // leaves out the literals and the colour of the text section.
             let glyphs: Vec<Glyph> = General::plain().render(value, true, general_characters);
-            return Formatted::new(glyphs, None, Numerals::default(), Fit::Text);
+            return Formatted::new(glyphs, None, Numerals::default(), Fit::General);
         }
         let Some((section, shows_sign)) = self.select(value) else {
             return Formatted::new(Vec::new(), None, Numerals::default(), Fit::Unprintable);
@@ -543,14 +549,12 @@ impl Section {
                     .collect()
             }
             Body::General(general) => {
-                if general.is_plain() {
-                    fit = Fit::General;
-                }
                 let value: f64 = if is_negative { value } else { magnitude };
                 if self.numerals.counts() {
                     let glyphs: Vec<Glyph> = general.render_counted(value, &self.numerals);
                     return Formatted::new(glyphs, self.ink, Numerals::default(), fit);
                 }
+                fit = Fit::General;
                 general.render(value, true, general_characters)
             }
             Body::Number(pattern) => pattern.render(magnitude, is_negative),

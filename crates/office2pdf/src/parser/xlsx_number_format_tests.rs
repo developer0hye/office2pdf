@@ -350,3 +350,26 @@ fn a_workbook_of_the_1904_system_counts_from_1904() {
         ]
     );
 }
+
+/// Issue #2549: a long number loses digits instead of running over the cells
+/// beside it.
+#[test]
+fn a_general_number_stays_in_its_column() {
+    let cells = [
+        ("General", "><v>0.3333333333333333</v>"),
+        ("General", "><v>0.30000000000000004</v>"),
+        ("General", "><v>123456789012</v>"),
+        ("General", "><v>1E-10</v>"),
+    ];
+    assert_eq!(
+        Rows::new(&cells).texts(),
+        ["0.333333333", "0.3", "1.23457E+11", "1E-10"]
+    );
+    let mut rows = Rows::new(&cells);
+    rows.column_width = 6.0;
+    let texts: Vec<String> = rows.texts();
+    assert!(
+        texts.iter().all(|text| text.len() <= 6) && texts[0].starts_with("0.3"),
+        "{texts:?}"
+    );
+}

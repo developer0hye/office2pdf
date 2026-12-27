@@ -7,7 +7,10 @@ use crate::ir::{Block, Paragraph, ParagraphStyle, Run, TableRow};
 use crate::parser::cond_fmt::build_cond_fmt_overrides;
 use crate::parser::number_format::{Fit, Formatted, NumberFormats};
 
-use super::cell_text::{SeatedText, excel_numeric_text_width_pt, formatted_cell, section_color};
+use super::cell_text::{
+    SeatedText, excel_numeric_text_width_pt, formatted_cell, formatted_cell_in, holds_text,
+    section_color,
+};
 use super::xlsx_style::{
     apply_rich_run_font, extract_cell_alignment, extract_cell_background, extract_cell_borders,
     extract_cell_text_style, extract_style_background, resolve_style_color,
@@ -2971,7 +2974,9 @@ const WRAPPED_CELL_ROW_LIFT_PT: f64 = 1.0;
 /// the unwrapped column reproduces every series above exactly, which is the
 /// probe's control. Korean text, bold weight and the cell's own width move
 /// nothing; an empty wrapped cell and a wrapped cell inside a merged range
-/// read the bare unwrapped row.
+/// read the bare unwrapped row. So does a wrapped number, boolean or error,
+/// which never breaks: Excel for Mac 16.118 prints 13pt for it at Arial 10,
+/// and 14pt for text (issue #2549).
 ///
 /// Under a taller Normal font the lift shows only where the face's own row
 /// reaches the default: swept again under Calibri 9, 11 and 12, Arial 11 and
@@ -3000,7 +3005,7 @@ fn wrapped_cell_row_height_pt(
                 .get_alignment()
                 .is_some_and(|alignment| *alignment.get_wrap_text())
         })
-        .filter(|cell| !cell.get_value().trim().is_empty())
+        .filter(|cell| holds_text(cell) && !cell.get_value().trim().is_empty())
         .filter(|cell| {
             let coordinate = cell.get_coordinate();
             !cell_sits_in_a_merged_range(
@@ -3358,10 +3363,21 @@ pub(super) fn build_rows_for_range(
                     formatted,
                     &text_style,
                     ctx.normal_font.as_ref(),
-                    (cell_width_pt - cell_padding.left - cell_padding.right - cell_indent_pt)
-                        .max(0.0),
+                    (cell_width_pt - cell_padding.left - cell_padding.right).max(0.0),
+                    cell_indent_pt,
+                    |characters| {
+                        umya_cell.map_or_else(
+                            || Formatted::verbatim(String::new()),
+                            |cell| formatted_cell_in(cell, &ctx.number_formats, characters),
+                        )
+                    },
                 )
             });
+            let cell_indent_pt: f64 = if seated.is_too_wide {
+                0.0
+            } else {
+                cell_indent_pt
+            };
 
             // Rich-text shared strings carry per-run formatting (bold labels,
             // per-run fonts/colors) that the cell's single xf style loses —
@@ -3462,6 +3478,9 @@ pub(super) fn build_rows_for_range(
             // Text parted by a fill reaches from edge to edge of its own column.
             let spill_width: Option<f64> = if seated.pieces.len() == 2 {
                 None
+            } else if seated.is_number {
+                let is_one_line: bool = !runs.iter().any(|run| run.text.contains('\n'));
+                (is_one_line && (seated.fills_column || col_span > 1)).then_some(cell_width_pt)
             } else {
                 compute_spill_width(
                     sheet,
@@ -3484,19 +3503,20 @@ pub(super) fn build_rows_for_range(
                 sheet_line_extent(
                     &runs,
                     ctx.normal_font.as_ref(),
-                    text_padding.left + ctx.cell_indent_pt(col_idx, row_idx),
+                    text_padding.left + cell_indent_pt,
                 )
             });
 
-            row_wraps_past_one_line |= cell_wraps_past_one_line(
-                ctx,
-                col_idx,
-                row_idx,
-                col_span,
-                &runs,
-                umya_cell,
-                text_padding,
-            );
+            row_wraps_past_one_line |= !seated.is_number
+                && cell_wraps_past_one_line(
+                    ctx,
+                    col_idx,
+                    row_idx,
+                    col_span,
+                    &runs,
+                    umya_cell,
+                    text_padding,
+                );
 
             let content = if runs.is_empty() {
                 Vec::new()
@@ -3808,8 +3828,8 @@ fn spill_reach_max_col(
             continue;
         }
         let formatted: Formatted = formatted_cell(cell, number_formats);
-        // A number with a format of its own turns into `#` instead.
-        if matches!(formatted.fit, Fit::Fixed | Fit::Unprintable) {
+        // A number loses digits or turns into `#` instead.
+        if formatted.fit != Fit::Text {
             continue;
         }
         let text: String = formatted.text;

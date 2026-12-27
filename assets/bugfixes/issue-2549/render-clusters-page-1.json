@@ -1,0 +1,263 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 57.1392,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.04,
+        "x": 184.8,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-80955cf4e542",
+      "region": "top"
+    },
+    {
+      "area_pt2": 53.6832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 459.36,
+        "y": 303.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-5398b9af643d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 429.6,
+        "y": 57.6
+      },
+      "disposition": {
+        "issue": "#2835",
+        "kind": "issue",
+        "note": "The heading '6 wide' does not wrap in Excel. Here it only just overflows its column and breaks into two lines, as it did before."
+      },
+      "id": "p1-f587a77e5d8b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 88.32,
+        "y": 306.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-f30992fa2035",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 438.72,
+        "y": 57.6
+      },
+      "disposition": {
+        "issue": "#2835",
+        "kind": "issue",
+        "note": "The heading '6 wide' does not wrap in Excel. Here it only just overflows its column and breaks into two lines, as it did before."
+      },
+      "id": "p1-c78b343fedd4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 108.48,
+        "y": 306.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-7254604102af",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 421.44,
+        "y": 57.6
+      },
+      "disposition": {
+        "issue": "#2835",
+        "kind": "issue",
+        "note": "The heading '6 wide' does not wrap in Excel. Here it only just overflows its column and breaks into two lines, as it did before."
+      },
+      "id": "p1-bdfcdc293481",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 65.28,
+        "x": 304.8,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-fbe711aacd2d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 420.96,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#2835",
+        "kind": "issue",
+        "note": "The heading '6 wide' does not wrap in Excel. Here it only just overflows its column and breaks into two lines, as it did before."
+      },
+      "id": "p1-1786f3f505fe",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 252.48,
+        "y": 304.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-efdd3529c27b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 447.36,
+        "y": 59.52
+      },
+      "disposition": {
+        "issue": "#2835",
+        "kind": "issue",
+        "note": "The heading '6 wide' does not wrap in Excel. Here it only just overflows its column and breaks into two lines, as it did before."
+      },
+      "id": "p1-fd5e8c5b3b22",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 47.04,
+        "x": 371.04,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-1c120960edd3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 264.48,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-c8f8007de632",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 117.12,
+        "y": 304.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-322118e222f5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 357.12,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Every cell prints the characters of the native export on the same baselines (dy 0.00 pt), and the layout audit finds no text shifted by more than 0.5 pt. The clusters are glyph edges."
+      },
+      "id": "p1-c852526266ed",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 15,
+    "duplicate": 0,
+    "total": 15,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

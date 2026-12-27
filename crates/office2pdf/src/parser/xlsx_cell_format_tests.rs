@@ -2805,6 +2805,18 @@ fn test_an_empty_wrapped_cell_takes_no_wrap_point() {
     assert_eq!(get_sheet_page(&doc, 0).table.rows[0].height, Some(14.0));
 }
 
+/// A wrapped number or boolean stays on its line and re-measures nothing.
+#[test]
+fn test_a_wrapped_number_takes_no_wrap_point() {
+    for value in ["1234.5678", "TRUE"] {
+        assert_eq!(
+            printed_auto_row_height("Malgun Gothic", 10.0, value, true),
+            Some(14.0),
+            "{value}"
+        );
+    }
+}
+
 /// A face with no measured recompute contributes no lift either; the probe
 /// cannot say what Excel does with it, so the row keeps its default rather
 /// than borrowing another face's point.
