@@ -33,7 +33,7 @@ fn placed_pt(body: &str) -> f64 {
     let document: String =
         format!(r#"<w:document xmlns:w="{NAMESPACE}"><w:body>{body}</w:body></w:document>"#);
     let styles: String = format!(
-        r#"<w:styles xmlns:w="{NAMESPACE}"><w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults></w:styles>"#
+        r#"<w:styles xmlns:w="{NAMESPACE}"><w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>"#
     );
     let source: String = typst_of(&build_docx_with_styles_xml(&document, &styles));
     let runs = crate::render::pdf::compiled_text_runs(&source, 0).unwrap();
@@ -208,6 +208,21 @@ fn a_cell_leaves_spaces_out_too() {
     assert_as_high(row_pt(&run(" ", LARGE)), expected_pt, "a large space alone");
 }
 
+/// The outline of the file has nothing to show for such a heading.
+#[test]
+fn an_empty_heading_is_as_high_as_any_empty_paragraph() {
+    const HEADING: &str = r#"<w:pStyle w:val="Heading2"/>"#;
+    for mark in ["", LARGE] {
+        for line in [String::new(), spacing(360, "auto"), spacing(600, "exact")] {
+            assert_as_high(
+                height_pt(&format!("{HEADING}{line}"), mark, ""),
+                height_pt(&line, mark, ""),
+                &format!("{line} with a {mark} mark"),
+            );
+        }
+    }
+}
+
 /// Whether the lines with letters in `docx` have the baselines `word_pt`, those of Word's PDF
 /// of the same file.
 fn assert_lines_as_in_word(docx: &[u8], word_pt: &[f64]) {
@@ -236,6 +251,15 @@ fn lines_with_large_spaces_stand_where_word_has_them() {
             81.36, 92.88, 104.4, 115.92, 127.44, 138.96, 164.4, 176.16, 206.4, 222.0, 268.08,
             279.6, 302.64, 314.16, 325.68, 339.84, 351.36, 362.88, 374.4,
         ],
+    );
+}
+
+/// A paragraph in a heading style keeps its line when it has no text (issue #2439).
+#[test]
+fn lines_below_empty_headings_stand_where_word_has_them() {
+    assert_lines_as_in_word(
+        include_bytes!("../../../../tests/fixtures/docx/issue-2439-empty-headings.docx"),
+        &[81.36, 108.96, 170.64, 206.16, 247.68, 259.2, 286.8, 298.32],
     );
 }
 

@@ -353,7 +353,9 @@ pub(super) fn generate_paragraph(
     // have a copy of this path that gained those settings one issue at a time;
     // the horizontal ones never arrived, and a centred zh-CN Word "Title",
     // which carries `w:outlineLvl 0`, printed flush left.
-    let is_empty_paragraph: bool = para.runs.is_empty() && style.heading_level.is_none();
+    // One without any runs is a blank line at its mark's size, of which the outline has
+    // nothing to show (issue #2439).
+    let is_empty_paragraph: bool = para.runs.is_empty();
     let empty_paragraph_bottom_border_extent_pt: f64 = if is_empty_paragraph {
         paragraph_bottom_border_extent_pt(style)
     } else {
