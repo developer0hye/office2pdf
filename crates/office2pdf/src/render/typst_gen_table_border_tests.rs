@@ -904,6 +904,77 @@ fn word_auto_row_borders_continue_on_every_page_fragment() {
     }
 }
 
+/// Word rules the last row on a page below, though the table goes on (issue #2436). Each
+/// other rule stays the lower row's alone, and the table ends with one rule.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn word_auto_table_is_closed_at_the_end_of_every_page() {
+    use crate::render::pdf::compiled_page_paint_sequences;
+    let border = CellBorder {
+        top: Some(solid_side(0.5)),
+        bottom: Some(solid_side(0.5)),
+        left: Some(solid_side(0.5)),
+        right: Some(solid_side(0.5)),
+    };
+    for header_row_count in [0, 1] {
+        let rows: Vec<TableRow> = (0..40)
+            .map(|_| TableRow {
+                cant_split: false,
+                height: None,
+                minimum_height: None,
+                cells: vec![
+                    bordered_text_cell("Left", border.clone()),
+                    bordered_text_cell("Right", border.clone()),
+                ],
+            })
+            .collect();
+        let table = Table {
+            header_row_count,
+            rows,
+            column_widths: vec![100.0, 100.0],
+            border_paint_model: TableBorderPaintModel::WordPositiveAxisBands,
+            ..Table::default()
+        };
+        let mut page = make_flow_page(vec![Block::Table(table)]);
+        if let Page::Flow(flow) = &mut page {
+            flow.size.height = 240.0;
+            flow.margins.top = 24.0;
+            flow.margins.bottom = 24.0;
+        }
+        let output = generate_typst(&make_doc(vec![page])).unwrap();
+        let pages = compiled_page_paint_sequences(&output.source, &output.images).unwrap();
+        assert!(pages.len() >= 3, "the table must cross several page ends");
+        for (page, paints) in pages.iter().enumerate() {
+            let page: usize = page + 1;
+            assert!(
+                paints.iter().all(|paint| paint.stroke.is_none()),
+                "page {page} keeps a marker line"
+            );
+            let rects = || paints.iter().filter(|paint| paint.rectangle_fill.is_some());
+            // The columns a rule covers, from its top edge down.
+            let mut rules: Vec<(f64, f64, f64)> = rects()
+                .filter(|paint| paint.bounds.2 - paint.bounds.0 > 90.0)
+                .map(|paint| (paint.bounds.1, paint.bounds.0, paint.bounds.2))
+                .collect();
+            rules.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
+            let table_bottom: f64 = rects()
+                .filter(|paint| paint.bounds.2 - paint.bounds.0 < 1.0)
+                .map(|paint| paint.bounds.3)
+                .fold(f64::NEG_INFINITY, f64::max);
+            let last_rule_pt: f64 = rules.last().expect("the page has rules").0;
+            assert!(
+                (last_rule_pt - table_bottom).abs() < 0.01,
+                "page {page} (header rows: {header_row_count}): the last rule stands at {last_rule_pt}, the table ends at {table_bottom}"
+            );
+            for pair in rules.windows(2) {
+                let same_rule_twice: bool =
+                    (pair[0].0 - pair[1].0).abs() < 0.01 && pair[1].1 < pair[0].2 - 1.0;
+                assert!(!same_rule_twice, "page {page} draws a rule twice: {pair:?}");
+            }
+        }
+    }
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn tall_word_auto_rows_keep_every_vertical_border_continuous() {

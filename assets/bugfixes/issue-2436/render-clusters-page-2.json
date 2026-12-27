@@ -1,0 +1,1607 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 477.1584,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 330.72,
+        "x": 72.0,
+        "y": 192.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7fa0b6af6344",
+      "region": "top"
+    },
+    {
+      "area_pt2": 476.2368,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 330.72,
+        "x": 72.0,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c5ce25d60204",
+      "region": "top"
+    },
+    {
+      "area_pt2": 317.0304,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 330.24,
+        "x": 72.0,
+        "y": 192.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-fe93e920d3a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-80b8afd51e44",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 108.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-292341ded239",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-11fee61acdfe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-ff14e0ac8747",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 96.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-986dd57637f1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 84.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c2a0d4827a0b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-78b81fb828a1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-db7434f6a687",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-2f17493ebfc0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-db0840c4ff11",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-ea33ca758c47",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 132.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-30c14fce2685",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-caae3549ef98",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-d2d11d69906d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-fe0282e652d4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-ac983693333a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 120.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-27d3a945aa17",
+      "region": "top"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-d24958cb71ec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 70.0416,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 104.64,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-b65ed9efae53",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 67.2768,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 104.64,
+        "y": 86.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7e932eda8cae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 120.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c8ddbb2877be",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 145.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-53b005ac3583",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 144.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c1b0d154ca01",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-fce73f38612d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c0a472486072",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-1f8bf54c4dd8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 168.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-457975798934",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 84.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-424cf2b04058",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 85.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-53e514e8a503",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 132.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7c442a7ed886",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 180.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-093efdd6db40",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 180.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-a29360bd9d8c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-34df465c6378",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-2f3ccbfcfeac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-07e6fa541c76",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7786d085a9f1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 96.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-36fb8ce0c1db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7febe42694e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-928e7e293dc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-d6cd45877518",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-07c2942d96db",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 156.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-199d88d03f5a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-2a78b4a4cd3b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-5ba28feeb661",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 108.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c382f7ba7dc9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 121.92
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7690030552da",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 108.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-11bdbe5c2165",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-51c1ab127618",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 50.2272,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.6,
+        "x": 104.64,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-8730e8f18338",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 104.64,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-ffaedd156e8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 134.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7b90472af84c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-5900cd7373f5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-1d6245d7de1a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-eebfa0cc6721",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-db7bd94b679c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 86.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-aa0f0a770bd9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-132f04eba461",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-2cae4e76894a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 182.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-1271f981a6a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 74.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-5295e768920f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-56969071069c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-528c7714e2d3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 134.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-e6b516f2cdae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-85ff1d8417f7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 146.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-3f3a83e8aa24",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 74.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-7ea8849bd563",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-a58b163595f9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-3583d3b96646",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-b01cdb498b2d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 134.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-d27df78fdead",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-c877f3ac2f6c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-d56bf328d7a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 136.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-55383b1522fc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 160.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-32988be79aca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-153de0cede1a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-cf27eec54b98",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-f5e1f40afa89",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 88.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-2045df793f6e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-fc9b2aedd62c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 148.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-95356443733d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 128.64,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-53bd2eddccc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 104.16,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-bca0e852e629",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.48,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-789202165e18",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 160.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-0b9323f1056e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 172.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-77bfb69c1b6b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 184.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-45b17b55015f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 76.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-48e4384278ee",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-a14cb4c57d3a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 88.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-1308e182ca9a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 148.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-a1b9894da24a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 112.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-82c68f7cc96c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-0f58dd447a2d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 136.32
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-81fcb80bb4ee",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-9c513fafdeff",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-ddf1efacf827",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 74.4
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word opens the table on this page with its own 1.5pt top rule and lowers all rows by it; ours has the thin rule, so the rows stand 0.9pt higher."
+      },
+      "id": "p2-e5577d765fd1",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 99,
+    "duplicate": 0,
+    "total": 99,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

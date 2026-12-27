@@ -1,19 +1,22 @@
-//! Word automatic vertical borders sized from native zero-width table lines.
+//! Word borders that only the finished layout can place: the automatic vertical
+//! ones, sized from native zero-width table lines, and the rule that closes a table
+//! at the end of a page.
 //!
 //! Replace private line shapes in finished frames with the resolved Word border
 //! paint without changing cell fills, tagged `BackgroundColor` attributes, text
-//! layout, or shared glyph/image data. The zero-width marker vlines remain in
-//! `CellGrid::vlines`, which `typst-pdf` still reads for PDF border tags.
+//! layout, or shared glyph/image data. The zero-width marker lines remain in
+//! `CellGrid::vlines` and `CellGrid::hlines`, which `typst-pdf` still reads for PDF
+//! border tags.
 
 use std::collections::{HashMap, HashSet};
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::Instant;
 use typst::foundations::{FromValue, Resolve, StyleChain, Value};
 use typst::introspection::{MetadataElem, Tag};
-use typst::layout::{Abs, Frame, FrameItem, Point, Size};
+use typst::layout::{Abs, Axis, Frame, FrameItem, Point};
 use typst::model::TableElem;
 use typst::syntax::Span;
-use typst::visualize::{Color, FixedStroke, Geometry, Paint, Stroke};
+use typst::visualize::{Color, FixedStroke, Geometry, LineCap, Paint, Stroke};
 use typst_layout::Page;
 #[cfg(target_arch = "wasm32")]
 use web_time::Instant;
@@ -55,21 +58,29 @@ impl Edge {
             .then(|| Self { mode, stroke })
     }
 
-    fn paints(&self, size: Size, x: Abs) -> Vec<(Point, FrameItem)> {
+    /// The paint of a line of this length from its left or upper end, to the right
+    /// of it or below it.
+    fn paints(&self, axis: Axis, length: Abs) -> Vec<(Point, FrameItem)> {
+        // Lengths along the line and across it, on the page's axes.
+        let oriented = |along: Abs, across: Abs| match axis {
+            Axis::X => Point::new(along, across),
+            Axis::Y => Point::new(across, along),
+        };
         let width = self.stroke.thickness;
         let count = if self.mode == Mode::Double { 2 } else { 1 };
         (0..count)
             .map(|index| {
-                let x = x + width * (2.0 * f64::from(index));
+                let offset = width * (2.0 * f64::from(index));
                 let (position, shape) = if self.mode == Mode::Patterned {
                     (
-                        Point::with_x(x + width / 2.0),
-                        Geometry::Line(Point::with_y(size.y)).stroked(self.stroke.clone()),
+                        oriented(Abs::zero(), offset + width / 2.0),
+                        Geometry::Line(oriented(length, Abs::zero())).stroked(self.stroke.clone()),
                     )
                 } else {
                     (
-                        Point::with_x(x),
-                        Geometry::Rect(Size::new(width, size.y)).filled(self.stroke.paint.clone()),
+                        oriented(Abs::zero(), offset),
+                        Geometry::Rect(oriented(length, width).to_size())
+                            .filled(self.stroke.paint.clone()),
                     )
                 };
                 (position, FrameItem::Shape(shape, Span::detached()))
@@ -135,7 +146,14 @@ fn collect(frame: &Frame, tables: &mut Tables) {
     }
 }
 
-fn marker_edge<'a>(item: &FrameItem, tables: &'a Tables) -> Option<(&'a Edge, Abs)> {
+/// A private line of a table, and the edge that takes its place if one does.
+struct MarkerLine<'a> {
+    axis: Axis,
+    length: Abs,
+    edge: Option<&'a Edge>,
+}
+
+fn marker_line<'a>(item: &FrameItem, tables: &'a Tables) -> Option<MarkerLine<'a>> {
     let FrameItem::Shape(shape, span) = item else {
         return None;
     };
@@ -145,17 +163,29 @@ fn marker_edge<'a>(item: &FrameItem, tables: &'a Tables) -> Option<(&'a Edge, Ab
     let Geometry::Line(end) = shape.geometry else {
         return None;
     };
-    if end.x != Abs::zero() || end.y < Abs::zero() {
-        return None;
-    }
     let stroke = shape.stroke.as_ref()?;
     if stroke.thickness != Abs::zero() {
         return None;
     }
-    let Paint::Solid(marker) = &stroke.paint else {
-        return None;
+    let edge = match &stroke.paint {
+        Paint::Solid(marker) => tables.edges.get(marker),
+        _ => None,
     };
-    tables.edges.get(marker).map(|edge| (edge, end.y))
+    if end.y == Abs::zero() && end.x > Abs::zero() {
+        // A line between two rows closes the table only where the page ends there.
+        // The line below the whole table, which Typst folds over it at that place,
+        // gives it a round cap; everywhere else the cells draw the rule themselves.
+        return Some(MarkerLine {
+            axis: Axis::X,
+            length: end.x,
+            edge: edge.filter(|_| stroke.cap == LineCap::Round),
+        });
+    }
+    (end.x == Abs::zero() && end.y >= Abs::zero() && edge.is_some()).then_some(MarkerLine {
+        axis: Axis::Y,
+        length: end.y,
+        edge,
+    })
 }
 
 fn paint_frame(frame: &mut Frame, tables: &Tables) -> bool {
@@ -176,10 +206,12 @@ fn paint_frame(frame: &mut Frame, tables: &Tables) -> bool {
             && tables.spans.contains(span)
         {
             last_grid_paint.insert(*span, index);
-            if let Some((edge, height)) = marker_edge(item, tables) {
+            if let Some(line) = marker_line(item, tables) {
                 marker_indices.push(index);
-                if height > Abs::zero() {
-                    let mut paints = edge.paints(Size::new(Abs::zero(), height), Abs::zero());
+                if let Some(edge) = line.edge
+                    && line.length > Abs::zero()
+                {
+                    let mut paints = edge.paints(line.axis, line.length);
                     for (at, _) in &mut paints {
                         *at += *position;
                     }

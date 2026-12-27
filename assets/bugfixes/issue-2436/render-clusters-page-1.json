@@ -1,0 +1,3543 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 952.4736,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 330.72,
+        "x": 72.0,
+        "y": 762.24
+      },
+      "disposition": {
+        "issue": "#3060",
+        "kind": "issue",
+        "note": "Read the crop: Word closes the table at the page end with its own 3pt red bottom rule; ours has the thin rule between the rows."
+      },
+      "id": "p1-dbdbf3ee0b9a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 317.952,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 330.72,
+        "x": 72.0,
+        "y": 89.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-9448b11d95c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 462.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-279c78282e62",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 474.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-297a1ec50b3b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 510.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-f19c79238bf4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 714.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-f4e29a833d7a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-e5403f728d7a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 450.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-1069ac52f3f7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 606.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-da3cca1bb3f2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 690.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-9dc1fd803eba",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 654.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-2f979e73e0d6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 342.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-cc95dde82ac9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 558.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-0bee846b482c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 642.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-d3865a82b742",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-bd2fc03bf061",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 582.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-738a4f2694eb",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 678.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-341621457e42",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 546.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-d64e18b0ea5b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 630.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-00e5d8930171",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-98d4caff3658",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 618.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-4fcd1934bd6a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-be9e23f841cc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 498.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-6ade4aba954a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 666.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-57f1cead3fc4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 522.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-35a910026c03",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 594.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-ae7e34b0bd32",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 438.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-45a29ae16894",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 702.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-3556f0ff4227",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 534.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-bb3e0b54dfd6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-1af1801326e1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 201.3696,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 570.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-ed785dff06a9",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 642.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-a2e26ccef053",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 438.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-f69a9cb3ce87",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 534.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-f6122334e92c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 654.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-5ae67a42f95d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 594.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-f53b9c7c98db",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 570.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-dbb8c06a6991",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 510.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-e9b3d807e985",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 690.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-90869141a5f0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 450.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-2e8ef408e371",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 426.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-050a96ab237e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 666.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-971b285eef96",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-99327eeb286c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-3ab5f5ccd09b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 702.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-c5ea5952b91e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 462.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-fbb3accb6f85",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 474.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-703d94321c89",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 714.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-66daf1629603",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 606.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-53ae3c3fe635",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 630.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-239a96560b17",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 546.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-bc4898218dbe",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 558.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-af967279fa9a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 486.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-93922afa3a47",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 342.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-1423b68d0bf3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-a9ddc93bcd6d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 618.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-a5ba8de85afb",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 582.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-d6081023ae58",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 522.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-b4e6a879258c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 498.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-353940c1cb38",
+      "region": "left"
+    },
+    {
+      "area_pt2": 114.7392,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 678.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-02467b8abcfe",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-8a8ed07132c8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 378.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-16c640703655",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 354.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-79fa6ff698f2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-059fea92d478",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 366.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-41fe25156359",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.6848,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 209.76,
+        "x": 192.48,
+        "y": 414.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-aa2568b96923",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-e150eb71af9c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 366.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-1c0735a95031",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-45403fd6618b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 354.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-85e4d956044b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 378.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-1c2beb4dc70a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 119.52,
+        "x": 72.48,
+        "y": 414.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule stands where Word has it, within 0.1pt; only the gray of the line edge differs."
+      },
+      "id": "p1-60ff24d75a92",
+      "region": "left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 164.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f2c686fcbea7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 308.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-be9bd4d9e83d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 440.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f3c5badce421",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 236.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1a7af71c2b54",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 380.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-97a47cbbc896",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 152.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2506b04482b6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b68a7bb4c307",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 296.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-10f7888277d4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 344.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-94d907a2a817",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 200.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2071127b53a0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 128.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8a2c3d140cb6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6801a35bc0c9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 320.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2797a2a59131",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 404.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ec3ff02a2e22",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b0b081a9428b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 332.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-90455c1dddcc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 464.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-129e260e8973",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 476.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-453cb63e51ef",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-08fe94933a5f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 104.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-262db3752155",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 392.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5b2c96f2def9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 428.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-457fc79c257e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 188.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cdb4c17ba421",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 92.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e43e1d75f548",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 272.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e6dea3cff5a5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 416.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a028549b5747",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-dba3f5719bf0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 116.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c66a6da1e7f8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 176.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d52cefd964ea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 452.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f5b9f4b32bdb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 368.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b4c64e000a6e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 140.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2a6c7e6aad49",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.52,
+        "x": 197.76,
+        "y": 224.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-791b54519815",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.56,
+        "x": 104.64,
+        "y": 344.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-21765f311c56",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 368.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-80314a3ef1a1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a67c16289622",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b6544ab4b8d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 164.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9c4bbdc71ca5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-221d5c3c5e4f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 464.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ae31639b9c55",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 272.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-dc8979121698",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 236.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1c7c2344e413",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 224.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-859599f044ef",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 380.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-223be8ab2cb5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 476.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b7f4f061a130",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d6b14e88447b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e769933059bb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 440.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-63f168d31ae5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 284.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-02545eda8b0c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 212.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-764d56b66084",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 356.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d5bb9569217b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-671a2afffea6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 152.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9b837f02b563",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 296.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-21dbb0c04859",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 176.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ee145104fb4e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e3d779fdde94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 416.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a9d183ddb7ca",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 248.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-940e318db528",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 344.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-90736c05e8a1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9de058553220",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 92.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1b205342f05d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cb7e63ce8892",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a9d2fc370e1b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 428.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-03ae47239643",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 332.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-115caabbce7f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 260.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6f6b0ac9b008",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 320.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-96251ac8d17e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 152.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-35a86b3125da",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 466.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-31c675459314",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3c4d943d4758",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 310.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-eb85d37a6275",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-589eb962da15",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-919ba45a6b3a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1d7313fb46c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 358.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3a9c6a3c54e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b9ff0096817c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 106.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8fc14bfabc5a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 226.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-448a8454f876",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 478.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-0f866ff4856a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 322.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-15e5566d2143",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-aa3f63c883f2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-36ae5ea3e3cb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e3813839ba27",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 370.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-264f8a42abf7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f82fe1099c54",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a6e82ee75da6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 430.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f497212adf70",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-48b5b2d1f18a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 382.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b4e9eda0e73b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 298.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e65cafc34839",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 178.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d6dea394781b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 238.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-fd59ff54bdac",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 442.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bae75da0dadb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-64874de98faa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c04e7cbf3053",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 142.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7956e81a2874",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e6a6b33c21f3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 346.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c66d0737f5bd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-51ae28490200",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 454.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2f0740b5dcd5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 154.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-59f212e795c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 272.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-086bbb3c2a87",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a961f3a4f1d2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 464.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-dae09ae6d370",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 224.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7a629905b3d7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 202.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e67cfdf70178",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 142.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f03448f70e6d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 322.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b89d85763965",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 394.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1d742f33c92c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 310.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-dc75c96986df",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-4336da407f00",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6679a115c810",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-27a1830fabfd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 274.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-29df30b91833",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 358.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-443073b4a002",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 154.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d10bc3df7bc8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-76f4aff24066",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 370.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-672a270340e1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7ebe66c62e84",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-53134022a370",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-88248849f735",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 478.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-80468985ebc0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 178.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-4c43f6d9aef2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 226.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-420ab89b17c5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 106.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c56b77766474",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cb6decd5e160",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3fc1505bcb86",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 238.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5d918b2a237b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 466.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-457d00777ded",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 442.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bf9d505cfaaf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 298.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b347da6458dc",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-38e8aa7984d8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 382.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d3ef81efcac0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 346.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c8cbf18cf0c5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 454.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-378958dc13bf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2eaf4e5e2c96",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b26484ca1568",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 209.76,
+        "y": 430.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-368f6c2580b3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-66547504f776",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 428.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-0bc63712581b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 416.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-49682ed9e26b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 380.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-813115804df3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 104.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-4261c4439e84",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 356.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-37ae60ce1c26",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2aa45984008c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 332.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-52477932e600",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 320.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2f2973c8d80d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 368.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same words in the same place as in Word, within 0.1pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6cf9fc7a9655",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 220,
+    "duplicate": 0,
+    "total": 220,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
