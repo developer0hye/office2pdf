@@ -75,7 +75,13 @@ fn run_line_box_pt(run: &Run) -> Option<(f64, f64)> {
     if run.inline_box.is_some() {
         return None;
     }
-    text::word_header_line_box_pt(std::slice::from_ref(run))
+    let edges_pt: (f64, f64) = text::word_header_line_box_pt(std::slice::from_ref(run))?;
+    Some(text::raised_edges(
+        text::line_raise_pt(run),
+        edges_pt,
+        edges_pt,
+        text::RaisedLine::Open,
+    ))
 }
 
 /// The run whose box Word gives a line without anything it counts in a line's height, such
@@ -163,6 +169,10 @@ pub(super) fn hf_paragraph_mixes_line_boxes(paragraph: &HeaderFooterParagraph) -
     let runs: Vec<Run> = hf_paragraph_layout_runs(paragraph);
     if runs.iter().any(|run| text::run_equation(run).is_some()) {
         return false;
+    }
+    // The box of the whole paragraph knows no raised text.
+    if runs.iter().any(|run| text::line_raise_pt(run) != 0.0) {
+        return true;
     }
     runs.into_iter()
         .filter(|run| run.inline_box.is_none() && run.counts_in_line_height())
@@ -560,7 +570,13 @@ impl<'a> BoxedLine<'a> {
             text_box_pt: self.text_box_pt,
         };
         let Some((ascent_pt, descent_pt)) = hf_line_box_pt(self.paragraph, line) else {
-            return text::write_inline_text_box(out, picture, 0.0, None, ctx);
+            return text::write_inline_text_box(
+                out,
+                picture,
+                InlineBoxSeat::default(),
+                InlineBoxLine::default(),
+                ctx,
+            );
         };
         let is_clipped: bool = matches!(
             self.paragraph.style.line_spacing,
@@ -575,7 +591,13 @@ impl<'a> BoxedLine<'a> {
             if is_clipped { ", clip: true" } else { "" },
             format_f64(descent_pt),
         );
-        text::write_inline_text_box(out, picture, 0.0, None, ctx)?;
+        text::write_inline_text_box(
+            out,
+            picture,
+            InlineBoxSeat::default(),
+            InlineBoxLine::default(),
+            ctx,
+        )?;
         out.push_str("]]");
         Ok(())
     }

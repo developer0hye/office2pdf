@@ -95,16 +95,27 @@ fn build_docx_with_custom_media_document(
     zip.finish().unwrap().into_inner()
 }
 
+/// The pictures of the first section's body, on their lines and as blocks of their own.
 fn find_images(doc: &Document) -> Vec<&ImageData> {
     let page = match &doc.pages[0] {
         Page::Flow(flow) => flow,
         _ => panic!("Expected FlowPage"),
     };
-    page.content
+    pictures_of(&page.content)
+}
+
+pub(super) fn pictures_of(blocks: &[Block]) -> Vec<&ImageData> {
+    blocks
         .iter()
-        .filter_map(|block| match block {
-            Block::Image(image) => Some(image),
-            _ => None,
+        .flat_map(|block| match block {
+            Block::Image(image) => vec![image],
+            Block::Paragraph(paragraph) => paragraph
+                .runs
+                .iter()
+                .filter_map(|run| run.inline_box.as_ref())
+                .flat_map(|inline_box| pictures_of(&inline_box.content))
+                .collect(),
+            _ => Vec::new(),
         })
         .collect()
 }
@@ -212,12 +223,9 @@ fn a_body_picture_can_be_any_metafile() {
 fn only_vml_pictures_in_the_line_take_the_paragraph_indent() {
     let cases: [(&str, Option<ImageParagraphIndent>); 4] = [
         (
+            // The paragraph around it has the indent.
             "width:72pt;height:36pt",
-            Some(ImageParagraphIndent {
-                left: 36.0,
-                right: 0.0,
-                first_line: 9.0,
-            }),
+            None,
         ),
         (
             "position:absolute;margin-left:0;margin-top:0;width:72pt;height:36pt",
@@ -258,6 +266,27 @@ fn only_vml_pictures_in_the_line_take_the_paragraph_indent() {
         let images = find_images(&doc);
         assert_eq!(images.len(), 1, "{shape_style}: one VML picture");
         assert_eq!(images[0].paragraph_indent, expected, "{shape_style}");
+        let Page::Flow(page) = &doc.pages[0] else {
+            panic!("a flow page");
+        };
+        let indents: Vec<Option<f64>> = page
+            .content
+            .iter()
+            .filter_map(|block| match block {
+                Block::Paragraph(paragraph) => Some(paragraph.style.indent_left),
+                _ => None,
+            })
+            .collect();
+        let is_on_line: bool = expected.is_none();
+        assert_eq!(
+            indents,
+            if is_on_line {
+                vec![Some(36.0)]
+            } else {
+                Vec::new()
+            },
+            "{shape_style}"
+        );
     }
 }
 
@@ -298,11 +327,7 @@ fn test_docx_image_with_text_paragraphs() {
         _ => panic!("Expected FlowPage"),
     };
 
-    assert!(
-        page.content
-            .iter()
-            .any(|block| matches!(block, Block::Image(_)))
-    );
+    assert_eq!(pictures_of(&page.content).len(), 1);
     assert!(page.content.iter().any(|block| match block {
         Block::Paragraph(paragraph) => paragraph.runs.iter().any(|run| run.text.contains("Before")),
         _ => false,
@@ -655,20 +680,15 @@ fn test_inline_image_inherits_paragraph_center_alignment() {
         Page::Flow(p) => p,
         _ => panic!("Expected FlowPage"),
     };
-    let image = page
-        .content
-        .iter()
-        .find_map(|block| match block {
-            Block::Image(image) => Some(image),
-            _ => None,
-        })
-        .expect("expected an inline image block");
-    assert_eq!(image.alignment, Some(Alignment::Center));
+    let [Block::Paragraph(paragraph)] = &page.content[..] else {
+        panic!("one paragraph: {:?}", page.content);
+    };
+    assert_eq!(paragraph.style.alignment, Some(Alignment::Center));
 }
 
-/// A picture paragraph's `w:ind` reaches its pictures resolved the way a text
-/// paragraph's does: each attribute it states directly over its style's, and a
-/// hanging indent as a negative first line (issue #2201).
+/// A picture paragraph's `w:ind` is resolved the way a text paragraph's is: each
+/// attribute it states directly over its style's, and a hanging indent as a
+/// negative first line (issue #2201).
 #[test]
 fn inline_pictures_carry_their_paragraphs_resolved_indent() {
     use docx_rs::SpecialIndentType::{FirstLine, Hanging};
@@ -678,29 +698,22 @@ fn inline_pictures_carry_their_paragraphs_resolved_indent() {
     let figure_style = docx_rs::Style::new("Figure", docx_rs::StyleType::Paragraph)
         .name("Figure")
         .indent(Some(1440), Some(Hanging(360)), Some(240), None);
-    let indent = |left: f64, right: f64, first_line: f64| {
-        Some(ImageParagraphIndent {
-            left,
-            right,
-            first_line,
-        })
-    };
-    let cases: [(&str, docx_rs::Paragraph, Option<ImageParagraphIndent>); 5] = [
-        ("no indent", docx_rs::Paragraph::new(), None),
+    let cases: [(&str, docx_rs::Paragraph, [f64; 3]); 5] = [
+        ("no indent", docx_rs::Paragraph::new(), [0.0, 0.0, 0.0]),
         (
             "direct first line",
             docx_rs::Paragraph::new().indent(None, Some(FirstLine(709)), None, None),
-            indent(0.0, 0.0, 35.45),
+            [0.0, 0.0, 35.45],
         ),
         (
             "direct left, hanging and right",
             docx_rs::Paragraph::new().indent(Some(720), Some(Hanging(360)), Some(360), None),
-            indent(36.0, 18.0, -18.0),
+            [36.0, 18.0, -18.0],
         ),
         (
             "style indent",
             docx_rs::Paragraph::new().style("Figure"),
-            indent(72.0, 12.0, -18.0),
+            [72.0, 12.0, -18.0],
         ),
         (
             // The builder always writes `w:left` and `w:right`, so all
@@ -712,7 +725,7 @@ fn inline_pictures_carry_their_paragraphs_resolved_indent() {
                 None,
                 None,
             ),
-            indent(18.0, 0.0, 36.0),
+            [18.0, 0.0, 36.0],
         ),
     ];
     for (case, paragraph, expected) in cases {
@@ -731,20 +744,19 @@ fn inline_pictures_carry_their_paragraphs_resolved_indent() {
             let Page::Flow(page) = &doc.pages[0] else {
                 panic!("Expected FlowPage");
             };
-            let indents: Vec<Option<ImageParagraphIndent>> = page
-                .content
-                .iter()
-                .flat_map(|block| match block {
-                    Block::Image(image) => vec![image.paragraph_indent],
-                    Block::InlineImages(images) => {
-                        images.iter().map(|image| image.paragraph_indent).collect()
-                    }
-                    _ => Vec::new(),
-                })
-                .collect();
+            let [Block::Paragraph(paragraph)] = &page.content[..] else {
+                panic!("{case}: one paragraph");
+            };
+            assert_eq!(pictures_of(&page.content).len(), picture_count, "{case}");
+            let style: &ParagraphStyle = &paragraph.style;
             assert_eq!(
-                indents,
-                vec![expected; picture_count],
+                [
+                    style.indent_left,
+                    style.indent_right,
+                    style.indent_first_line
+                ]
+                .map(Option::unwrap_or_default),
+                expected,
                 "{case}, {picture_count} picture(s)"
             );
         }
@@ -935,23 +947,22 @@ fn docx_source_crops_stay_with_shared_pictures_across_story_tables() {
             .iter()
             .flat_map(|row| &row.cells)
             .flat_map(|cell| &cell.content)
-            .find_map(|block| match block {
-                Block::Image(image) => image.crop,
-                Block::InlineImages(images) => images.first().and_then(|image| image.crop),
-                _ => None,
-            })
+            .flat_map(|block| pictures_of(std::slice::from_ref(block)))
+            .find_map(|image| image.crop)
             .expect("table crop");
         assert_eq!(table_crop.left, 0.25);
     }
 }
 
 /// A paragraph's runs in order: a text run as its text, and a picture riding
-/// the line as `[width x height]`, read from both the box and its picture.
+/// the line as `[width x height]`, read from both the box and its picture. The
+/// paragraph mark on a line of pictures is `[mark]`.
 fn line_items(paragraph: &Paragraph) -> Vec<String> {
     paragraph
         .runs
         .iter()
         .map(|run| match run.inline_box.as_deref() {
+            Some(inline_box) if inline_box.is_paragraph_mark() => "[mark]".to_string(),
             Some(inline_box) => match inline_box.content.as_slice() {
                 [Block::Image(image)]
                     if image.width == Some(inline_box.width)
@@ -994,10 +1005,9 @@ fn picture_blocks_and_paragraphs(blocks: &[Block]) -> (usize, Vec<&Paragraph>) {
 /// order as a box of its `wp:extent` (issue #2227). Lifting it out as an image
 /// block drew it above the paragraph and printed text that comes before it
 /// after it. Whitespace is text too: Word keeps leading spaces before the
-/// picture. A paragraph holding only pictures keeps the picture-paragraph path
-/// (issues #499, #2201).
+/// picture.
 #[test]
-fn an_inline_picture_sharing_its_paragraph_with_text_rides_the_runs() {
+fn an_inline_picture_rides_the_runs_of_its_paragraph() {
     let bmp_data = make_test_bmp();
     // 72x36pt, the `wp:extent` of docxide-pdf's `cell-inline-*` cases.
     let pic = || docx_rs::Pic::new(&bmp_data).size(914_400, 457_200);
@@ -1017,7 +1027,7 @@ fn an_inline_picture_sharing_its_paragraph_with_text_rides_the_runs() {
             docx_rs::Paragraph::new()
                 .add_run(text("   "))
                 .add_run(picture()),
-            &["   ", "[72x36]"],
+            &["[mark]", "   ", "[72x36]", "[mark]"],
         ),
         (
             "picture first",
@@ -1067,22 +1077,21 @@ fn an_inline_picture_sharing_its_paragraph_with_text_rides_the_runs() {
         }
     }
 
-    // The controls: a picture alone in its paragraph is still a picture
-    // block, and so is one a page break separates from the paragraph's text,
-    // while a picture beside text past the break rides that text's line.
+    // A picture alone in its paragraph stands on a line as well, whose height
+    // the paragraph mark gives, and so does one that a page break separates
+    // from the paragraph's text (issue #3032).
     let alone = docx_rs::Paragraph::new().add_run(picture());
     let split_by_break = docx_rs::Paragraph::new()
         .add_run(picture())
         .add_run(docx_rs::Run::new().add_break(docx_rs::BreakType::Page))
         .add_run(text("Next "))
         .add_run(picture());
-    for (case, paragraph, expected_picture_blocks, expected_lines) in [
-        ("picture alone", alone, 1, Vec::new()),
+    for (case, paragraph, expected) in [
+        ("picture alone", alone, &[&["[72x36]", "[mark]"][..]][..]),
         (
             "picture split from the text by a page break",
             split_by_break,
-            1,
-            vec![vec!["Next ".to_string(), "[72x36]".to_string()]],
+            &[&["[72x36]", "[mark]"], &["Next ", "[72x36]"]],
         ),
     ] {
         let docx = docx_rs::Docx::new().add_paragraph(paragraph);
@@ -1095,12 +1104,8 @@ fn an_inline_picture_sharing_its_paragraph_with_text_rides_the_runs() {
             panic!("Expected FlowPage");
         };
         let (picture_blocks, paragraphs) = picture_blocks_and_paragraphs(&page.content);
-        let lines: Vec<Vec<String>> = paragraphs
-            .into_iter()
-            .map(line_items)
-            .filter(|line| !line.is_empty())
-            .collect();
-        assert_eq!(picture_blocks, expected_picture_blocks, "{case}: {lines:?}");
-        assert_eq!(lines, expected_lines, "{case}");
+        let lines: Vec<Vec<String>> = paragraphs.into_iter().map(line_items).collect();
+        assert_eq!(picture_blocks, 0, "{case}: {lines:?}");
+        assert_eq!(lines, expected, "{case}");
     }
 }

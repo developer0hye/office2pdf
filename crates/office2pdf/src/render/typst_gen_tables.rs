@@ -2750,12 +2750,7 @@ fn auto_row_frame_height_estimate_pt(
             // keys on a fixed row height — so the estimate must not either,
             // and no shared row line exists for it to resolve against.
             let metric_runs: Option<Cow<'_, [Run]>> = if paragraph.runs.is_empty() {
-                cell_paragraph_mark_metric_runs(
-                    &cell.content,
-                    paragraph_index,
-                    &paragraph.style,
-                    ctx.prefer_sibling_metrics_for_empty_cell_paragraphs,
-                )
+                cell_paragraph_mark_metric_runs(&cell.content, paragraph_index, &paragraph.style)
             } else {
                 None
             };
@@ -2930,10 +2925,8 @@ fn word_story_cell_content_height_pt(
             }
             _ => continue,
         };
-        // A blank paragraph takes the line of the text beside it, as the
-        // header table is drawn (`prefer_sibling_metrics_for_empty_cell_paragraphs`).
         let mark_runs: Option<Cow<'_, [Run]>> = if paragraph.runs.is_empty() {
-            cell_paragraph_mark_metric_runs(blocks, index, &paragraph.style, true)
+            cell_paragraph_mark_metric_runs(blocks, index, &paragraph.style)
         } else {
             None
         };
@@ -4092,14 +4085,7 @@ fn cell_paragraph_context<'a>(
         paragraph_mark_metric_runs: paragraph
             .runs
             .is_empty()
-            .then(|| {
-                cell_paragraph_mark_metric_runs(
-                    blocks,
-                    index,
-                    &paragraph.style,
-                    ctx.prefer_sibling_metrics_for_empty_cell_paragraphs,
-                )
-            })
+            .then(|| cell_paragraph_mark_metric_runs(blocks, index, &paragraph.style))
             .flatten(),
         breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
         available_measure_pt: ctx.available_measure_pt,
@@ -4191,19 +4177,10 @@ fn cell_block_has_flow_extent(block: &Block) -> bool {
 /// The runs an empty `<w:p>` in a cell resolves its line box from.
 ///
 /// Word lays a blank cell paragraph out on a full line, sized from the
-/// paragraph mark's own resolved `w:rPr`. When that is unavailable, sibling
-/// text can stand in for its metrics. The sources are tried in this order:
-///
-/// 1. **A preceding sibling paragraph** — a spacer after text takes the line
-///    metrics of the text it separates (issue #625).
-/// 2. **The mark's own resolved formatting**, carried from the parser as
-///    `paragraph_mark_text_style`. Body tables use it when a leading blank
-///    paragraph differs from the following text (issue #2034); an all-blank
-///    cell also needs it to hold a line (issue #1700).
-/// 3. **A following sibling paragraph**, when the mark has no resolved
-///    formatting. Header/footer story tables preserve their existing sibling
-///    preference ahead of the mark because the height of a blank line moves
-///    the paragraph-relative artwork below it (issue #1994).
+/// paragraph mark's own resolved `w:rPr`, whatever stands beside it (issues
+/// #1700, #2034, #3030). Where the parser resolved no formatting for the mark, the
+/// text of the nearest sibling stands in for it: the one above, which it separates
+/// from what follows (issue #625), before the one below.
 ///
 /// `None` when neither answers — a blank cell in a slide or a worksheet, whose
 /// mark the parser resolves no formatting for, so nothing here invents a line
@@ -4212,16 +4189,7 @@ fn cell_paragraph_mark_metric_runs<'a>(
     blocks: &'a [Block],
     index: usize,
     style: &ParagraphStyle,
-    prefer_sibling_metrics: bool,
 ) -> Option<Cow<'a, [Run]>> {
-    if let Some(preceding_runs) = preceding_cell_paragraph_metric_runs(blocks, index) {
-        return Some(Cow::Borrowed(preceding_runs));
-    }
-    if prefer_sibling_metrics
-        && let Some(following_runs) = following_cell_paragraph_metric_runs(blocks, index)
-    {
-        return Some(Cow::Borrowed(following_runs));
-    }
     // The mark paints no glyph, so the stand-in run carries its formatting and
     // no text: every metric the line box needs is read off the style, and an
     // empty string keeps the run out of the script and width decisions that
@@ -4235,7 +4203,9 @@ fn cell_paragraph_mark_metric_runs<'a>(
             inline_box: None,
         }]));
     }
-    following_cell_paragraph_metric_runs(blocks, index).map(Cow::Borrowed)
+    preceding_cell_paragraph_metric_runs(blocks, index)
+        .or_else(|| following_cell_paragraph_metric_runs(blocks, index))
+        .map(Cow::Borrowed)
 }
 
 /// The nearest nonempty paragraph runs above this blank paragraph, if any.
@@ -4389,11 +4359,10 @@ fn generate_cell_paragraph(
     // An empty `<w:p>` has no runs, so it resolves no line box above and would
     // otherwise emit nothing at all — zero height, where Word gives the
     // paragraph mark a full blank line (issue #625). Its metric runs were
-    // resolved upstream: body blanks prefer a preceding sibling, then the
-    // mark's formatting, then a following sibling; header/footer stories can
-    // retain sibling-first resolution, which keeps the pictures below such a
-    // line in place (issue #1994). Hold the line with a zero-width strut, the same shape the
-    // spill wrapper uses, at the cell's fixed line box instead of a flat 12pt.
+    // resolved upstream by `cell_paragraph_mark_metric_runs`: the mark's
+    // formatting, else the nearest sibling's. Hold the line with a zero-width
+    // strut, the same shape the spill wrapper uses, at the cell's fixed line box
+    // instead of a flat 12pt.
     //
     // The line-height calculation still follows the source format: Word uses
     // hhea metrics, while PowerPoint uses its 1.2em model (issue #663).
@@ -4563,15 +4532,19 @@ fn generate_cell_paragraph(
     if let Some(space_before) = style.space_before {
         let _ = writeln!(out, "#v({}pt)", format_f64(space_before));
     }
-    if let Some(first_line_indent_pt) = first_line_indent_pt {
+    let closes_first_line_indent: bool = first_line_indent_pt.is_some_and(|indent_pt| {
+        if !cell.uses_powerpoint_line_box {
+            return write_first_line_indent_open(out, indent_pt, style);
+        }
         // Typst's hanging-indent moves every later line, while DrawingML's
         // signed offset moves only the first line in either direction.
         let _ = write!(
             out,
             "#par(first-line-indent: (amount: {}pt, all: true))[",
-            format_f64(first_line_indent_pt)
+            format_f64(indent_pt)
         );
-    }
+        true
+    });
     match paragraph_mark_line_pt {
         // TODO(#2251 rules in table cells): a cell paragraph's horizontal
         // rule is not drawn. Word drew those in docxide-pdf's
@@ -4646,6 +4619,8 @@ fn generate_cell_paragraph(
                         line_spacing: None,
                         exact_ascent_pt: exact_line_ascent_pt,
                         equation_line_spacing: style.line_spacing,
+                        width_pt: line_width_pt(style, cell.available_measure_pt, ctx),
+                        grid: GridPictureLine::of(runs, style, cell.line_grid_pitch),
                     },
                     cell.line_grid_pitch,
                     cell.row_east_asian,
@@ -4662,7 +4637,7 @@ fn generate_cell_paragraph(
             }
         }
     }
-    if first_line_indent_pt.is_some() {
+    if closes_first_line_indent {
         out.push(']');
     }
 

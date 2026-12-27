@@ -1,0 +1,343 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 92.3904,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 120.48,
+        "x": 245.76,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-045593f00c2e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 69.3504,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 120.48,
+        "x": 420.0,
+        "y": 159.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-b2b521aac24b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 61.7472,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 80.64,
+        "x": 256.8,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-ea3cd529c6cd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 80.16,
+        "x": 72.48,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-876ce6b64aa4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 60.48,
+        "x": 72.0,
+        "y": 195.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-4f5cd85b098a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 120.48,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-aa2c75e5b5dc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 40.32,
+        "x": 372.48,
+        "y": 83.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-17470ec6afb7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-40df4670182b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 250.08,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-362d33f91f2c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 233.76,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-8cdc56e43c23",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 263.04,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-7d8b04454f6a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 239.52,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-71880bf77d9e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 204.48,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-c0fb15d4b2aa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 156.0,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-cce28adca7d5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 198.72,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-2eb0f429d52c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 134.4,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-7fbb59a03228",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 190.56,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-3ff4d1b79416",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 150.72,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-57262bd32a5f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 172.32,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-532b7d4e2831",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 140.16,
+        "y": 337.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt, and a hairline that the renderer leaves between two adjacent pictures of the reference (tracked in #1874)."
+      },
+      "id": "p1-e98dcbac4406",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 20,
+    "duplicate": 0,
+    "total": 20,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

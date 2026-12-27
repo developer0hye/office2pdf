@@ -129,6 +129,7 @@ pub(super) fn extract_cell_text_style(
         shading: None,
         vertical_align: None,
         baseline_shift: None,
+        raise_pt: None,
         all_caps: None,
         small_caps: None,
         letter_spacing: None,

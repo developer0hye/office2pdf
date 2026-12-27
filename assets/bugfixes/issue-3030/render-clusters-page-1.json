@@ -1,0 +1,439 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 92.16,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-ae27fbefac82",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 92.16,
+        "y": 198.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-e48b25c4750c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 203.52,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-3bf5d4e62fab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 100.32,
+        "y": 265.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-390548f5c123",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 72.48,
+        "y": 251.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-f375bccfbb18",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 72.48,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-49f07b85ed1f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 242.4,
+        "y": 255.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-629bcae5ee0c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 95.04,
+        "y": 267.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-4e3e29bed05c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 237.12,
+        "y": 255.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-3824094556a9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 259.68,
+        "y": 189.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-1477ad82e3b5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 111.36,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-534ac6efcca5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 276.48,
+        "y": 189.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-5573166e239a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 117.12,
+        "y": 220.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-d8dd9b473ae5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 185.28,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-ee6c82ef6fe7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 168.0,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-1ab79311bc02",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 134.88,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-0caa5c8daa8f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 248.16,
+        "y": 255.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-15983f716ac8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 116.64,
+        "y": 267.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-c178f29fa4d4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 267.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-bb5872569655",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 129.6,
+        "y": 212.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-e51dc3c9e17a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 267.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-7762a07c0251",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 154.08,
+        "y": 267.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-68b8f73237b8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 179.52,
+        "y": 210.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-5d6efa3ea125",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 270.24,
+        "y": 255.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-e3f776041851",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 83.52,
+        "y": 198.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-16d79f6f64fe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 83.52,
+        "y": 249.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters at the same place within 0.2pt (tracked in #1874)."
+      },
+      "id": "p1-b029ecf7a78a",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 26,
+    "duplicate": 0,
+    "total": 26,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

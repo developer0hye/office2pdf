@@ -82,12 +82,8 @@ fn docx_damaged_png_header_and_footer_pictures_keep_their_extents() {
 }
 
 fn report_picture(document: &Document) -> &ImageData {
-    all_blocks(document)
-        .iter()
-        .find_map(|block| match block {
-            Block::Image(image) => Some(image),
-            _ => None,
-        })
+    super::image_tests::pictures_of(all_blocks(document))
+        .first()
         .expect("picture layout space retained")
 }
 
@@ -146,13 +142,7 @@ fn docx_damaged_png_retains_a_decodable_picture_and_declared_extent() {
     let (document, warnings) = DocxParser
         .parse(TRUNCATED_REPORT, &ConvertOptions::default())
         .unwrap();
-    let images: Vec<&ImageData> = all_blocks(&document)
-        .iter()
-        .filter_map(|block| match block {
-            Block::Image(image) => Some(image),
-            _ => None,
-        })
-        .collect();
+    let images: Vec<&ImageData> = super::image_tests::pictures_of(all_blocks(&document));
     assert_eq!(images.len(), 1, "the picture must keep its layout space");
     assert_eq!(images[0].width, Some(120.0));
     assert_eq!(images[0].height, Some(60.0));

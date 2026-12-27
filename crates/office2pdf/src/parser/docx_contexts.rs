@@ -89,8 +89,11 @@ pub(super) use word_wrap::{WordWrapContext, scan_style_word_wrap};
 pub(super) use wrap::{WrapContext, build_wrap_context_from_xml};
 
 use super::lists::NumberingContext;
+use super::sections::HeaderFooterStyleContext;
+use super::styles::DOC_DEFAULT_STYLE_ID;
 use super::tables::ColumnsAtTable;
 use super::text::ThemeFonts;
+use crate::ir::WordCompatibilityMode;
 
 /// Bundled conversion contexts threaded through the recursive DOCX call tree.
 ///
@@ -140,6 +143,9 @@ pub(super) struct DocxConversionContext {
     /// Decides the `w:spacing w:after` a paragraph that states none takes:
     /// zero with the element, Word's built-in 8pt without it (issue #1085).
     pub(super) paragraph_property_defaults_are_declared: bool,
+    /// The document's compatibility mode, which decides how high the lines are that hold
+    /// nothing but pictures (issue #3032).
+    pub(super) word_compatibility_mode: WordCompatibilityMode,
 }
 
 impl DocxConversionContext {
@@ -149,16 +155,13 @@ impl DocxConversionContext {
     pub(super) fn for_header_footer_story(
         story_xml: &str,
         styles_xml: Option<&str>,
-        default_paragraph_style_is_defined: bool,
-        paragraph_property_defaults_are_declared: bool,
-        theme_fonts: ThemeFonts,
         theme_xml: Option<&str>,
-        numbering: NumberingContext,
+        styles: HeaderFooterStyleContext<'_>,
     ) -> Self {
         let story_xml: Option<&str> = Some(story_xml);
         Self {
-            theme_fonts,
-            numbering,
+            theme_fonts: styles.theme_fonts.clone(),
+            numbering: styles.numbering.for_new_story(),
             smartart: super::smartart::SmartArtContext::default(),
             notes: NoteContext::empty(),
             wraps: build_wrap_context_from_xml(story_xml),
@@ -181,8 +184,10 @@ impl DocxConversionContext {
             columns_at_table: std::cell::Cell::new(None),
             paragraph_marks: ParagraphMarkContext::from_xml(story_xml),
             fields: FieldContext::for_header_footer_story(),
-            default_paragraph_style_is_defined,
-            paragraph_property_defaults_are_declared,
+            default_paragraph_style_is_defined: styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
+            paragraph_property_defaults_are_declared: styles
+                .paragraph_property_defaults_are_declared,
+            word_compatibility_mode: styles.word_compatibility_mode,
         }
     }
 

@@ -28,12 +28,15 @@ pub(super) use word_line_ends::with_line_ends_of_word;
 #[path = "typst_gen_word_line_grid.rs"]
 mod word_line_grid;
 use word_line_grid::word_grid_line_box_pt;
-pub(super) use word_line_grid::{list_on_word_grid_lines, runs_on_word_grid_lines};
+pub(super) use word_line_grid::{
+    GridPictureLine, list_on_word_grid_lines, runs_on_word_grid_lines,
+};
 
 #[path = "typst_gen_word_script.rs"]
 mod word_script;
 pub(crate) use word_script::drawn_font_size_pt;
-use word_script::{RunScript, run_face_metrics, run_size_pt};
+pub(super) use word_script::{RaisedLine, line_raise_pt, raised_edges};
+use word_script::{RunScript, line_highlight_edges_pt, raise_pt, run_face_metrics, run_size_pt};
 
 #[path = "typst_gen_small_capitals.rs"]
 mod small_capitals;
@@ -350,7 +353,9 @@ pub(super) fn generate_paragraph(
     // have a copy of this path that gained those settings one issue at a time;
     // the horizontal ones never arrived, and a centred zh-CN Word "Title",
     // which carries `w:outlineLvl 0`, printed flush left.
-    let is_empty_paragraph: bool = para.runs.is_empty() && style.heading_level.is_none();
+    // One without any runs is a blank line at its mark's size, of which the outline has
+    // nothing to show (issue #2439).
+    let is_empty_paragraph: bool = para.runs.is_empty();
     let empty_paragraph_bottom_border_extent_pt: f64 = if is_empty_paragraph {
         paragraph_bottom_border_extent_pt(style)
     } else {
@@ -615,13 +620,8 @@ pub(super) fn generate_paragraph(
         );
     }
 
-    if let Some(indent) = first_line_indent {
-        let _ = write!(
-            out,
-            "#par(first-line-indent: (amount: {}pt, all: true))[",
-            format_f64(indent)
-        );
-    }
+    let closes_first_line_indent: bool =
+        first_line_indent.is_some_and(|indent| write_first_line_indent_open(out, indent, style));
 
     // Whichever fixed line box the wrapper above put in force — the computed
     // Word line, or the paragraph's own `LineBox` — is what a framed eojeol
@@ -670,6 +670,8 @@ pub(super) fn generate_paragraph(
                         line_spacing: style.line_spacing,
                         exact_ascent_pt: exact_line_ascent_pt,
                         equation_line_spacing: style.line_spacing,
+                        width_pt: line_width_pt(style, available_measure_pt, ctx),
+                        grid: GridPictureLine::of(runs, style, line_grid_pitch),
                     },
                     ctx,
                 )?,
@@ -695,7 +697,7 @@ pub(super) fn generate_paragraph(
         }
     }
 
-    if first_line_indent.is_some() {
+    if closes_first_line_indent {
         out.push(']');
     }
 
@@ -726,6 +728,35 @@ pub(super) fn generate_paragraph(
 
     out.push('\n');
     Ok(())
+}
+
+/// Write the indent of a paragraph's first line before its runs, and say whether a bracket
+/// ends the paragraph.
+///
+/// Typst has no such indent where the lines do not start at the start of the column. Word
+/// aligns the first line within what the indent leaves of it (Word 16.118.1, issue #2440).
+pub(super) fn write_first_line_indent_open(
+    out: &mut String,
+    indent_pt: f64,
+    style: &ParagraphStyle,
+) -> bool {
+    let indent: String = format_f64(indent_pt);
+    let is_right_to_left: bool = runs_right_to_left(style);
+    let starts_with_column: bool = match style.alignment {
+        Some(Alignment::Center) => false,
+        Some(Alignment::Right) => is_right_to_left,
+        Some(Alignment::Left) => !is_right_to_left,
+        Some(Alignment::Justify) | None => true,
+    };
+    if starts_with_column {
+        let _ = write!(
+            out,
+            "#par(first-line-indent: (amount: {indent}pt, all: true))["
+        );
+    } else {
+        let _ = write!(out, "#h({indent}pt)");
+    }
+    starts_with_column
 }
 
 fn write_terminal_word_paragraph_mark(
@@ -1163,7 +1194,8 @@ fn least_line_extra_em(style: &ParagraphStyle, line_em: f64, font_size_pt: f64) 
 /// or imposing a paragraph-wide maximum on every line (issue #638).
 ///
 /// The same holds for the sizes of a `w:lineRule="atLeast"` paragraph: the least height is
-/// in points, so its em edges differ from size to size.
+/// in points, so its em edges differ from size to size. And it holds for raised and lowered
+/// text, which makes only its own line higher (issue #3036).
 ///
 /// A paragraph on a document grid has none of these ([`runs_on_word_grid_lines`]).
 #[derive(Clone, Copy)]
@@ -1171,6 +1203,15 @@ struct WordRunLineMetrics<'a> {
     paragraph_style: &'a ParagraphStyle,
     /// The row's metrics where the paragraph is in a table cell.
     cell_row: Option<RowEastAsianMetrics>,
+    /// How far the text of a line that holds all the runs reaches below its baseline,
+    /// where the paragraph has raised text and a least line height or a multiple below 1.
+    ///
+    /// Word puts what these add or take away above the text of the line, so the edges of a
+    /// run depend on the text beside it.
+    ///
+    /// TODO(lines that wrap): a line without the lowest text of the paragraph comes out
+    /// lower than the least height, or higher than the multiple makes it.
+    line_depth_pt: Option<f64>,
 }
 
 impl<'a> WordRunLineMetrics<'a> {
@@ -1183,7 +1224,8 @@ impl<'a> WordRunLineMetrics<'a> {
         if word_grid_line_box_pt(runs, paragraph_style, line_grid_pitch).is_some() {
             return None;
         }
-        Self::for_mixed_least_lines(runs, paragraph_style, None)
+        Self::for_raised_runs(runs, paragraph_style, None)
+            .or_else(|| Self::for_mixed_least_lines(runs, paragraph_style, None))
             .or_else(|| Self::for_mixed_declared_families(runs, paragraph_style))
     }
 
@@ -1197,7 +1239,48 @@ impl<'a> WordRunLineMetrics<'a> {
         if word_grid_line_box_pt(runs, paragraph_style, line_grid_pitch).is_some() {
             return None;
         }
-        Self::for_mixed_least_lines(runs, paragraph_style, Some(row))
+        Self::for_raised_runs(runs, paragraph_style, Some(row))
+            .or_else(|| Self::for_mixed_least_lines(runs, paragraph_style, Some(row)))
+    }
+
+    fn for_raised_runs(
+        runs: &[Run],
+        paragraph_style: &'a ParagraphStyle,
+        cell_row: Option<RowEastAsianMetrics>,
+    ) -> Option<Self> {
+        if runs.iter().all(|run| line_raise_pt(run) == 0.0) {
+            return None;
+        }
+        let bottom_pt = |run: &Run| {
+            if run.inline_box.is_some() {
+                return Some((-line_raise_pt(run)).max(0.0));
+            }
+            let (_, bottom_em) = Self::natural_edges_em(run, paragraph_style)?;
+            let size_pt: f64 = paragraph_font_size_pt(std::slice::from_ref(run));
+            Some((bottom_em * size_pt - line_raise_pt(run)).max(0.0))
+        };
+        let depends_on_depth: bool =
+            matches!(paragraph_style.line_spacing, Some(LineSpacing::AtLeast(_)))
+                || tight_line_share(paragraph_style) < 1.0;
+        let line_depth_pt: Option<f64> = depends_on_depth.then(|| {
+            runs.iter()
+                .filter(|run| run.inline_box.is_some() || run.counts_in_line_height())
+                .filter_map(bottom_pt)
+                .fold(0.0, f64::max)
+        });
+        Some(Self {
+            paragraph_style,
+            cell_row,
+            line_depth_pt,
+        })
+    }
+
+    /// What `run` takes above and below its baseline for its face alone.
+    fn natural_edges_em(run: &Run, style: &ParagraphStyle) -> Option<(f64, f64)> {
+        let run: &[Run] = std::slice::from_ref(run);
+        let (ascender_em, descender_em, _) = word_line_box_and_leading(run, style)?;
+        let excess_em: f64 = east_asian_ascent_excess_em(run, ascender_em + descender_em);
+        Some((ascender_em + excess_em, descender_em + excess_em))
     }
 
     fn for_mixed_least_lines(
@@ -1221,6 +1304,7 @@ impl<'a> WordRunLineMetrics<'a> {
         faces.any(|face| face != first_face).then_some(Self {
             paragraph_style,
             cell_row,
+            line_depth_pt: None,
         })
     }
 
@@ -1238,10 +1322,35 @@ impl<'a> WordRunLineMetrics<'a> {
             .then_some(Self {
                 paragraph_style,
                 cell_row: None,
+                line_depth_pt: None,
             })
     }
 
     fn line_box_em(self, run: &Run) -> Option<(f64, f64)> {
+        let edges_em: (f64, f64) = self.line_box_without_raise_em(run)?;
+        let style: &ParagraphStyle = self.paragraph_style;
+        let raise_pt: f64 = line_raise_pt(run);
+        let is_exact: bool =
+            matches!(style.line_spacing, Some(LineSpacing::Exact(points)) if points > 0.0);
+        if is_exact || (raise_pt == 0.0 && self.line_depth_pt.is_none()) {
+            return Some(edges_em);
+        }
+        let size_pt: f64 = paragraph_font_size_pt(std::slice::from_ref(run));
+        let share: f64 = tight_line_share(style);
+        let line: RaisedLine = match self.line_depth_pt.map(|depth_pt| depth_pt / size_pt) {
+            Some(depth) if share < 1.0 => RaisedLine::Tight { share, depth },
+            Some(depth) => RaisedLine::Least { depth },
+            None => RaisedLine::Open,
+        };
+        Some(raised_edges(
+            raise_pt / size_pt,
+            edges_em,
+            Self::natural_edges_em(run, style)?,
+            line,
+        ))
+    }
+
+    fn line_box_without_raise_em(self, run: &Run) -> Option<(f64, f64)> {
         if let Some(row) = self.cell_row {
             return word_cell_line_box(
                 std::slice::from_ref(run),
@@ -1945,9 +2054,9 @@ fn word_line_metrics_em(family: &str, takes_east_asian_metrics: bool) -> Option<
 /// only while `w:eastAsia` was being dropped and the Latin family was the one
 /// actually shaping the Hangul (issue #575).
 fn east_asian_aware_metric_family(runs: &[Run]) -> Option<&str> {
-    let latin = || runs.iter().find_map(|run| run.style.font_family.as_deref());
+    let latin = || runs_with_room(runs).find_map(|run| run.style.font_family.as_deref());
     if has_east_asian_text(runs) {
-        runs.iter()
+        runs_with_room(runs)
             .find_map(|run| run.style.east_asian_font_family.as_deref())
             .or_else(latin)
     } else {
@@ -2031,7 +2140,7 @@ fn sheet_cell_declared_metric_family(runs: &[Run]) -> Option<&str> {
 }
 
 fn has_east_asian_text(runs: &[Run]) -> bool {
-    runs.iter().any(|run| run.text.chars().any(is_cjk_like))
+    runs_with_room(runs).any(|run| run.text.chars().any(is_cjk_like))
 }
 
 /// Whether Word measures this line with its East Asian metrics.
@@ -2359,16 +2468,33 @@ fn word_natural_line_em(runs: &[Run], word_pitch_em: f64) -> f64 {
 }
 
 /// The font size Word resolves a paragraph's line box against: the largest
-/// size among its runs, falling back to the Word default when unset.
+/// size among its runs that take room ([`runs_with_room`]), falling back to the Word
+/// default when unset.
 pub(super) fn paragraph_font_size_pt(runs: &[Run]) -> f64 {
-    largest_font_size_pt(runs.iter().filter_map(|run| run.style.font_size))
+    largest_font_size_pt(runs_with_room(runs).filter_map(|run| run.style.font_size))
+}
+
+/// The runs that can make a line of `runs` higher: all but the spaces that the parser gave no
+/// room, or all of them where there is nothing else.
+fn runs_with_room(runs: &[Run]) -> impl Iterator<Item = &Run> {
+    let has_any: bool = runs.iter().any(takes_room);
+    runs.iter().filter(move |run| !has_any || takes_room(run))
+}
+
+/// Whether the parser left `run` its room in the height of the line.
+fn takes_room(run: &Run) -> bool {
+    run.style.line_box
+        != Some(LineBox {
+            ascent_em: 0.0,
+            descent_em: 0.0,
+        })
 }
 
 /// The same size, but only when a run actually declares one. `None` says the
 /// paragraph inherits its size, so a length derived from it cannot be stated in
 /// absolute points (issue #1115).
 fn declared_paragraph_font_size_pt(runs: &[Run]) -> Option<f64> {
-    runs.iter()
+    runs_with_room(runs)
         .filter_map(|run| run.style.font_size)
         .reduce(f64::max)
 }
@@ -3302,11 +3428,7 @@ pub(super) fn word_line_leading_pt(runs: &[Run], style: &ParagraphStyle) -> Opti
     let family: &str = word_paragraph_metric_family(runs, style)?;
     let (ascender_em, descender_em, word_pitch_em) =
         word_line_metrics_em(family, line_takes_east_asian_metrics(runs))?;
-    let font_size: f64 = runs
-        .iter()
-        .filter_map(|run| run.style.font_size)
-        .fold(f64::NAN, f64::max);
-    let font_size: f64 = if font_size.is_nan() { 11.0 } else { font_size };
+    let font_size: f64 = paragraph_font_size_pt(runs);
     let line_box_pt: f64 = (ascender_em + descender_em) * font_size;
     if line_box_pt <= 0.0 {
         return None;
@@ -4516,6 +4638,8 @@ fn generate_word_runs_with_tabs_in_context(
             line_spacing: style.line_spacing,
             exact_ascent_pt: exact_line_ascent_pt,
             equation_line_spacing: style.line_spacing,
+            width_pt: line_width_pt(style, ctx.available_measure_pt, ctx),
+            grid: GridPictureLine::of(runs, style, line_grid_pitch),
         },
         ctx,
     )
@@ -4577,8 +4701,29 @@ pub(super) struct InlineBoxLine {
     /// How far an exact line reaches above its baseline, from
     /// [`exact_line_ascent_pt`].
     pub(super) exact_ascent_pt: Option<f64>,
-    /// The paragraph's `w:spacing` rule for the equations on the line.
+    /// The paragraph's `w:spacing` rule for the equations and the paragraph mark on
+    /// the line.
     pub(super) equation_line_spacing: Option<LineSpacing>,
+    /// How wide the lines are, where that is known.
+    pub(super) width_pt: Option<f64>,
+    /// How a line without letters stands on the document grid, if the paragraph follows it.
+    pub(super) grid: Option<GridPictureLine>,
+}
+
+/// How wide a paragraph's lines are in a column of `available_pt`, where that does not
+/// depend on the column the paragraph comes to stand in. The indent of the first line counts
+/// for all of them.
+pub(super) fn line_width_pt(
+    style: &ParagraphStyle,
+    available_pt: Option<f64>,
+    ctx: &super::GenCtx,
+) -> Option<f64> {
+    if ctx.unequal_columns.is_some() {
+        return None;
+    }
+    let (left, right) = paragraph_indent_pt(style).unwrap_or_default();
+    let first_line: f64 = style.indent_first_line.unwrap_or(0.0).max(0.0);
+    available_pt.map(|available_pt| available_pt - left - right - first_line)
 }
 
 /// The equation a run stands for (see [`InlineTextBox`]).
@@ -4929,7 +5074,7 @@ pub(super) fn generate_run_with_context(
         return Ok(());
     }
     if let Some(inline_box) = run.inline_box.as_deref() {
-        return write_inline_text_box(out, inline_box, 0.0, None, ctx);
+        return write_inline_box(out, run, inline_box, InlineBoxLine::default(), ctx);
     }
     if let Some(note) = run.footnote.as_deref() {
         return write_note_reference(out, run, note, place, None, ctx);
@@ -4984,13 +5129,7 @@ fn generate_runs_with_metrics_in_context(
                 );
                 ctx.sets_equations = true;
             } else if let Some(inline_box) = run.inline_box.as_deref() {
-                write_inline_text_box(
-                    out,
-                    inline_box,
-                    word_inline_drawing_spacing_pt(run, inline_box_line.line_spacing),
-                    inline_box_line.exact_ascent_pt,
-                    ctx,
-                )?;
+                write_inline_box(out, run, inline_box, inline_box_line, ctx)?;
             } else if let Some(note) = run.footnote.as_deref() {
                 write_note_reference(out, run, note, place, run_line_metrics, ctx)?;
             } else {
@@ -5524,6 +5663,7 @@ fn overlong_latin_metric_shell(runs: &[Run]) -> Option<TextStyle> {
                 .is_some_and(|spacing| spacing != 0.0)
             || run.style.vertical_align.is_some()
             || run.style.baseline_shift.is_some()
+            || raise_pt(&run.style) != 0.0
     }) || visible.iter().any(|run| {
         !same_family(run.style.font_family.as_deref(), Some(first_family))
             || !same_family(
@@ -5600,6 +5740,7 @@ fn split_overlong_latin_token(
         piece.run.footnote.is_some()
             || piece.run.style.vertical_align.is_some()
             || piece.run.style.baseline_shift.is_some()
+            || raise_pt(&piece.run.style) != 0.0
             || piece
                 .run
                 .style
@@ -6439,6 +6580,9 @@ pub(super) struct RunPlace {
     keeps_opening_space: bool,
     /// Whether the underline of the run, a superscript, is that of the text beside it.
     shares_underline: bool,
+    /// The edges, in points from the baseline of the line, of the highlight of the text
+    /// beside the run, spaces that take no room on it.
+    highlight_beside_pt: Option<(f64, f64)>,
     /// The character that follows the run in its line of text.
     next: Option<char>,
     word_ends: WordEnds,
@@ -6457,13 +6601,17 @@ pub(super) fn run_places_among<'a>(runs: impl Iterator<Item = Option<&'a Run>>) 
     opening_spaces_to_keep(runs.iter().map(|run| run.and_then(run_text_on_line)))
         .into_iter()
         .zip(shared_underlines(&runs))
+        .zip(highlights_beside_spaces(&runs))
         .zip(next_characters(&runs))
-        .map(|((keeps_opening_space, shares_underline), next)| RunPlace {
-            keeps_opening_space,
-            shares_underline,
-            next,
-            word_ends: WordEnds::OfTypst,
-        })
+        .map(
+            |(((keeps_opening_space, shares_underline), highlight_beside_pt), next)| RunPlace {
+                keeps_opening_space,
+                shares_underline,
+                highlight_beside_pt,
+                next,
+                word_ends: WordEnds::OfTypst,
+            },
+        )
         .collect()
 }
 
@@ -6485,12 +6633,32 @@ fn next_characters(runs: &[Option<&Run>]) -> Vec<Option<char>> {
     characters
 }
 
+/// [`RunPlace::highlight_beside_pt`] for each of `runs`. A line does not make room for the
+/// size of its spaces ([`takes_room`]), so a highlight as high as they are would cover the
+/// line above.
+fn highlights_beside_spaces(runs: &[Option<&Run>]) -> Vec<Option<(f64, f64)>> {
+    let is_word = |run: &&Run| run.inline_box.is_none() && run.counts_in_line_height();
+    runs.iter()
+        .enumerate()
+        .map(|(place, run)| {
+            run.filter(|run| {
+                let is_moved = raise_pt(&run.style) != 0.0 && !run.counts_in_line_height();
+                run.style.text_background().is_some() && (is_moved || !takes_room(run))
+            })?;
+            let before = runs[..place].iter().rev().copied().flatten().find(is_word);
+            let after = || runs[place + 1..].iter().copied().flatten().find(is_word);
+            line_highlight_edges_pt(before.or_else(after)?)
+        })
+        .collect()
+}
+
 /// For each of `runs`, whether it is a superscript whose underline is that of the text
 /// beside it.
 ///
 /// Word 16.118 for Mac draws one straight rule under text and the superscripts before and
-/// after it, as in an underlined "1st" or a link. A superscript without such text has a
-/// rule of its own below its raised glyphs, and so has every subscript.
+/// after it, as in an underlined "1st" or a link, and also under text that `w:position`
+/// raises. A superscript or raised text without such text beside it has a rule of its own
+/// below its glyphs, and so has every subscript and lowered text.
 fn shared_underlines(runs: &[Option<&Run>]) -> Vec<bool> {
     let mut shares: Vec<bool> = vec![false; runs.len()];
     let mut mark = |indexes: &mut dyn Iterator<Item = usize>| {
@@ -6503,11 +6671,13 @@ fn shared_underlines(runs: &[Option<&Run>]) -> Vec<bool> {
             if run.text.is_empty() {
                 continue;
             }
+            let raise_pt: f64 = raise_pt(&run.style);
             match run.style.vertical_align {
                 _ if run.style.underline != Some(true) => follows_text = false,
-                None => follows_text = !run.text.contains(LINE_BREAKS),
-                Some(VerticalTextAlign::Superscript) => shares[index] |= follows_text,
+                None if raise_pt == 0.0 => follows_text = !run.text.contains(LINE_BREAKS),
+                None if raise_pt < 0.0 => follows_text = false,
                 Some(VerticalTextAlign::Subscript) => follows_text = false,
+                Some(VerticalTextAlign::Superscript) | None => shares[index] |= follows_text,
             }
         }
     };
@@ -6596,6 +6766,90 @@ fn generate_run_at_with_metrics(
     generate_run_seated_with_metrics(out, run, place, None, run_line_metrics);
 }
 
+/// What `mark` holds free above and below the baseline of a line that holds nothing but
+/// pictures or spaces.
+///
+/// Word gives the mark its whole natural line above the baseline, on which the pictures
+/// stand, and adds the share of a spacing multiple below it (Word 16.118.1, issue #3032).
+fn mark_edges_pt(mark: &Run, line_spacing: Option<LineSpacing>) -> (f64, f64) {
+    let natural_pt: f64 = word_line_advance_pt(std::slice::from_ref(mark)).unwrap_or(0.0);
+    match line_spacing {
+        Some(LineSpacing::Exact(line_pt)) if line_pt > 0.0 => word_exact_line_box_pt(line_pt),
+        Some(LineSpacing::AtLeast(least_pt)) => (natural_pt.max(least_pt), 0.0),
+        Some(LineSpacing::Proportional(multiple)) if multiple > 1.0 => {
+            (natural_pt, natural_pt * (multiple - 1.0))
+        }
+        Some(LineSpacing::Proportional(multiple)) => (natural_pt * multiple, 0.0),
+        _ => (natural_pt, 0.0),
+    }
+}
+
+/// Write the mark of a line without letters as a strut of no width.
+///
+/// The joiner, which has no height, keeps the mark on the line of the last picture, also
+/// where that one is wider than the line.
+fn write_mark(out: &mut String, (above_pt, below_pt): (f64, f64)) {
+    let _ = write!(
+        out,
+        "#text(top-edge: 0pt, bottom-edge: 0pt)[#sym.wj]\
+         #box(width: 0pt, height: {}pt, baseline: {}pt)",
+        format_f64(above_pt + below_pt),
+        format_f64(below_pt)
+    );
+}
+
+/// How the box of one run stands on its line.
+#[derive(Clone, Copy, Default)]
+pub(super) struct InlineBoxSeat {
+    /// How far above the baseline the box stands, or below it.
+    pub(super) raise_pt: f64,
+    /// The room below a drawing, on a line of several times its height.
+    pub(super) spacing_below_pt: f64,
+    /// By how much a picture reaches out of the top of its line. Word takes the share of a
+    /// multiple below 1 off there, whatever the height of the picture (Word 16.118.1).
+    ///
+    /// TODO(lines without a mark): in a document older than Word 2013 a line of pictures
+    /// that neither a break nor the end of the paragraph ends keeps its height.
+    pub(super) taken_off_top_pt: f64,
+}
+
+/// Write the box of `run`, on a line of this kind.
+fn write_inline_box(
+    out: &mut String,
+    run: &Run,
+    inline_box: &InlineTextBox,
+    line: InlineBoxLine,
+    ctx: &mut super::GenCtx,
+) -> Result<(), ConvertError> {
+    if inline_box.is_paragraph_mark() {
+        let edges_pt: Option<(f64, f64)> = match line.grid {
+            Some(grid) => grid.mark_edges_pt(run),
+            None => Some(mark_edges_pt(run, line.equation_line_spacing)),
+        };
+        if let Some(edges_pt) = edges_pt {
+            write_mark(out, edges_pt);
+        }
+        return Ok(());
+    }
+    let taken_off_top_pt: f64 = match line.equation_line_spacing {
+        Some(LineSpacing::Proportional(multiple)) if multiple < 1.0 => {
+            word_line_advance_pt(std::slice::from_ref(run)).unwrap_or(0.0) * (1.0 - multiple)
+        }
+        _ => 0.0,
+    };
+    write_inline_text_box(
+        out,
+        inline_box,
+        InlineBoxSeat {
+            raise_pt: raise_pt(&run.style),
+            spacing_below_pt: word_inline_drawing_spacing_pt(run, line.line_spacing),
+            taken_off_top_pt,
+        },
+        line,
+        ctx,
+    )
+}
+
 /// Write an inline DrawingML text box, diagram or picture as one item on its
 /// paragraph's line.
 ///
@@ -6611,28 +6865,49 @@ fn generate_run_at_with_metrics(
 /// anchor baseline. With the content placed, the box's own bottom edge is its
 /// baseline. The anchored text box path uses the same `#place(top + left)`.
 ///
-/// On an exact line the box may reach only `exact_line_ascent_pt` above the
+/// On an exact line the box may reach only `line.exact_ascent_pt` above the
 /// baseline. A taller box keeps its bottom on the baseline inside a clipping
 /// box of that height, so the line keeps its stated height and only the part
 /// inside the line is painted, as in Word (issue #2228). Word paints the whole of a
 /// drawing group on such a line, over what stands above it (issue #3037).
+///
+/// The box stands `seat.raise_pt` above the baseline, or below it. Word raises a picture with
+/// its run, such as the picture of an equation that `w:position` lowers to the height of
+/// the text (issue #3036).
+///
+/// A picture wider than its line starts where the line does, however the paragraph is
+/// aligned, and reaches out of the line at its end (issue #3007).
 pub(super) fn write_inline_text_box(
     out: &mut String,
     inline_box: &InlineTextBox,
-    inline_drawing_spacing_pt: f64,
-    exact_line_ascent_pt: Option<f64>,
+    seat: InlineBoxSeat,
+    line: InlineBoxLine,
     ctx: &mut super::GenCtx,
 ) -> Result<(), ConvertError> {
+    let raise_pt: f64 = seat.raise_pt;
+    let is_picture: bool = matches!(inline_box.content[..], [Block::Image(_)]);
+    let width_pt: f64 = line
+        .width_pt
+        .filter(|line_width_pt| is_picture && *line_width_pt > 0.0)
+        .map_or(inline_box.width, |line_width_pt| {
+            inline_box.width.min(line_width_pt)
+        });
     let padding: &Insets = &inline_box.padding;
     let drawing_spacing_pt: f64 = if inline_box.is_drawing() {
-        inline_drawing_spacing_pt
+        seat.spacing_below_pt
+    } else {
+        0.0
+    };
+    let taken_off_top_pt: f64 = if is_picture {
+        seat.taken_off_top_pt
     } else {
         0.0
     };
     let box_height_pt: f64 = inline_box.height + drawing_spacing_pt;
     let is_group: bool = inline_box.is_drawing_group();
-    let clip_height_pt: Option<f64> =
-        exact_line_ascent_pt.filter(|ascent_pt| is_group || box_height_pt > *ascent_pt);
+    let clip_height_pt: Option<f64> = line
+        .exact_ascent_pt
+        .filter(|ascent_pt| is_group || raise_pt != 0.0 || box_height_pt > *ascent_pt);
     if let Some(ascent_pt) = clip_height_pt
         && is_group
     {
@@ -6642,17 +6917,51 @@ pub(super) fn write_inline_text_box(
         let _ = write!(
             out,
             "#box(width: {}pt, height: {}pt, baseline: {}pt)[#place(bottom + left, dy: -{}pt)[",
-            format_f64(inline_box.width),
+            format_f64(width_pt),
             format_f64(line_pt),
             format_f64(descent_pt),
-            format_f64(descent_pt),
+            format_f64(descent_pt + raise_pt),
         );
     } else if let Some(clip_height_pt) = clip_height_pt {
+        // A lowered box reaches into the share of the line below the baseline.
+        let descent_pt: f64 =
+            clip_height_pt / WORD_EXACT_LINE_ASCENT_SHARE * (1.0 - WORD_EXACT_LINE_ASCENT_SHARE);
+        let below_pt: f64 = (-raise_pt).clamp(0.0, descent_pt);
+        let (baseline, shift): (String, String) = if raise_pt == 0.0 {
+            (String::new(), String::new())
+        } else {
+            (
+                format!("baseline: {}pt, ", format_f64(below_pt)),
+                format!(", dy: {}pt", format_f64(-raise_pt - below_pt)),
+            )
+        };
         let _ = write!(
             out,
-            "#box(width: {}pt, height: {}pt, clip: true)[#place(bottom + left)[",
-            format_f64(inline_box.width),
-            format_f64(clip_height_pt),
+            "#box(width: {}pt, height: {}pt, {baseline}clip: true)[#place(bottom + left{shift})[",
+            format_f64(width_pt),
+            format_f64(clip_height_pt + below_pt),
+        );
+    }
+    // What the line takes above and below its baseline, where that is not the box itself. It
+    // reaches down to the baseline also where it holds nothing but a raised box.
+    let line_edges_pt: Option<(f64, f64)> = if clip_height_pt.is_some() {
+        None
+    } else if let Some(grid) = line.grid.filter(|_| is_picture) {
+        Some(grid.edges_pt((inline_box.height + raise_pt).max(0.0)))
+    } else {
+        (raise_pt > 0.0 || taken_off_top_pt > 0.0).then_some((
+            (inline_box.height + raise_pt - taken_off_top_pt).max(0.0),
+            drawing_spacing_pt + (-raise_pt).max(0.0),
+        ))
+    };
+    if let Some((above_pt, below_pt)) = line_edges_pt {
+        let _ = write!(
+            out,
+            "#box(width: {}pt, height: {}pt, baseline: {}pt)[#place(bottom + left, dy: {}pt)[",
+            format_f64(width_pt),
+            format_f64(above_pt + below_pt),
+            format_f64(below_pt),
+            format_f64(drawing_spacing_pt - below_pt - raise_pt),
         );
     }
     let inner_width: f64 = (inline_box.width - padding.left - padding.right).max(0.0);
@@ -6660,14 +6969,15 @@ pub(super) fn write_inline_text_box(
     let _ = write!(
         out,
         "#box(width: {}pt, height: {}pt, inset: {}",
-        format_f64(inline_box.width),
+        format_f64(width_pt),
         format_f64(box_height_pt),
         super::format_insets(padding),
     );
-    if drawing_spacing_pt > 0.0 {
+    let below_baseline_pt: f64 = drawing_spacing_pt + (-raise_pt).max(0.0);
+    if below_baseline_pt > 0.0 {
         // Keep accompanying text on the frame's original baseline while the
         // extra height participates below it in Typst's line layout.
-        let _ = write!(out, ", baseline: {}pt", format_f64(drawing_spacing_pt));
+        let _ = write!(out, ", baseline: {}pt", format_f64(below_baseline_pt));
     }
     if let Some(fill) = inline_box.fill {
         let _ = write!(out, ", fill: {}", rgb(&fill));
@@ -6682,7 +6992,7 @@ pub(super) fn write_inline_text_box(
         ctx,
     )?;
     out.push(']');
-    if clip_height_pt.is_some() {
+    if clip_height_pt.is_some() || line_edges_pt.is_some() {
         out.push_str("]]");
     }
     Ok(())
@@ -7167,12 +7477,8 @@ fn write_run_segment(
         }
     };
 
-    let wrappers: Vec<String> = collect_formatting_wrappers(
-        run,
-        script.as_ref(),
-        capitals.as_ref(),
-        place.shares_underline,
-    );
+    let wrappers: Vec<String> =
+        collect_formatting_wrappers(run, script.as_ref(), capitals.as_ref(), place);
 
     if has_baseline_displacement {
         // PowerPoint's baseline displacement changes the glyph position but
@@ -7527,7 +7833,7 @@ fn collect_formatting_wrappers(
     run: &Run,
     script: Option<&RunScript>,
     capitals: Option<&SmallCapitals<'_>>,
-    shares_underline: bool,
+    place: RunPlace,
 ) -> Vec<String> {
     let style: &TextStyle = &run.style;
     let mut wrappers: Vec<String> = Vec::new();
@@ -7537,9 +7843,13 @@ fn collect_formatting_wrappers(
     }
     if let Some(ref background) = style.text_background() {
         let edges: Option<(f64, f64)> = drawingml_highlight_edges_em(run);
-        let edges_pt: Option<(f64, f64)> = match script {
-            Some(script) => script.highlight_edges_pt(edges),
-            None => capitals.and_then(SmallCapitals::highlight_edges_pt),
+        let edges_pt: Option<(f64, f64)> = match (place.highlight_beside_pt, script) {
+            (Some((top, bottom)), script) => {
+                let rise_pt: f64 = script.map_or(0.0, RunScript::rise_pt);
+                Some((top - rise_pt, bottom + rise_pt))
+            }
+            (None, Some(script)) => script.highlight_edges_pt(edges),
+            (None, None) => capitals.and_then(SmallCapitals::highlight_edges_pt),
         };
         if let Some((top, bottom)) = edges_pt {
             wrappers.push(format!(
@@ -7576,7 +7886,7 @@ fn collect_formatting_wrappers(
         // letter it emitted three pieces totalling 84.49pt where Word draws
         // one 89.28pt rectangle (issue #641).
         let line_underline: Option<(f64, f64)> = script
-            .filter(|_| shares_underline)
+            .filter(|_| place.shares_underline)
             .and_then(RunScript::line_underline_pt)
             .or_else(|| capitals?.underline_pt());
         wrappers.push(match line_underline {

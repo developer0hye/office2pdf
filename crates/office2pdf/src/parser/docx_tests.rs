@@ -1612,6 +1612,9 @@ fn build_docx_with_styles_xml(document_xml: &str, styles_xml: &str) -> Vec<u8> {
 mod anchor_position_tests;
 #[path = "docx_bidi_tests.rs"]
 mod bidi_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_blank_line_tests.rs"]
+mod blank_line_tests;
 #[path = "docx_chart_metadata_tests.rs"]
 mod chart_metadata_tests;
 #[path = "docx_clearing_break_tests.rs"]
@@ -1688,6 +1691,12 @@ mod paragraph_cursor_tests;
 mod paragraph_tab_tests;
 #[path = "docx_picture_extent_tests.rs"]
 mod picture_extent_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_picture_line_tests.rs"]
+mod picture_line_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_raised_line_tests.rs"]
+mod raised_line_tests;
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_row_height_tests.rs"]
 mod row_height_tests;

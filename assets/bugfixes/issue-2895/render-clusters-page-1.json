@@ -1,0 +1,359 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 505.728,
+      "bbox_pt": {
+        "height": 57.12,
+        "width": 60.48,
+        "x": 108.0,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-657cc660d423",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 68.8896,
+      "bbox_pt": {
+        "height": 25.92,
+        "width": 5.76,
+        "x": 89.76,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-271dd2a6c0d6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 67.0464,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 7.68,
+        "x": 119.52,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-fb7a09b6d2db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 53.9136,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.12,
+        "x": 130.08,
+        "y": 158.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-24a4c5eff139",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 129.6,
+        "y": 169.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-512f94682d6f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 5.28,
+        "x": 153.6,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-7236f5fd82b2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.04,
+        "x": 72.0,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-3b6e797b98e3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 5.28,
+        "x": 110.88,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-a07acbd0fdc8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 8.16,
+        "x": 100.32,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-39d207d9dc44",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-7e77e526b0cd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 113.76,
+        "y": 157.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-6e9380869766",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 116.64,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-1c18a917d8d1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 95.04,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-94b437d7f10e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 161.28,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-db8fa2a7f5ba",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 24.48,
+        "width": 60.48,
+        "x": 108.0,
+        "y": 94.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-6494c663e02a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-01ede181ad08",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 130.08,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-960f4c0b4f36",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 120.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-0275ecec4bed",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 124.32,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-99dfe4856378",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 158.88,
+        "y": 120.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-0efe3a026a6d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 119.52,
+        "y": 122.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "What follows a list item with only a picture stands 2.1pt lower per such item, since the label of the item keeps its room below the baseline (tracked in #1874)."
+      },
+      "id": "p1-dc7306b6162c",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 21,
+    "duplicate": 0,
+    "total": 21,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -143,6 +143,73 @@ fn the_pictures_of_the_letter_are_drawn_at_their_sizes() {
     );
 }
 
+/// The equation of an embedded object stands between its words (issue #2503).
+#[test]
+fn the_picture_of_an_object_stands_on_the_line_of_its_text() {
+    /// The texts of the paragraph, with a picture as "#" and its mark as "|", and the
+    /// pictures below them.
+    fn line(blocks: &[Block]) -> (String, usize) {
+        let line: String = blocks
+            .iter()
+            .filter_map(|block| match block {
+                Block::Paragraph(paragraph) => Some(&paragraph.runs),
+                _ => None,
+            })
+            .flatten()
+            .map(|run| match &run.inline_box {
+                Some(inline_box) if inline_box.is_paragraph_mark() => "|",
+                Some(inline_box) => {
+                    assert_eq!((inline_box.width, inline_box.height), (72.0, 36.0));
+                    "#"
+                }
+                None => &*run.text,
+            })
+            .collect();
+        let pictures: usize = blocks
+            .iter()
+            .filter(|block| matches!(block, Block::Image(_)))
+            .count();
+        (line, pictures)
+    }
+    let object =
+        |name: &str, style: &str| run(&vml(name, style, PICTURE).replace("w:pict>", "w:object>"));
+    let around = |content: &str| {
+        parse_body(&paragraph(&format!(
+            "{}{content}{}",
+            text("Before"),
+            text("after.")
+        )))
+    };
+    for name in ["shape", "rect"] {
+        assert_eq!(
+            line(&around(&object(name, SIZE))),
+            ("Before#after.".to_string(), 0),
+            "{name}"
+        );
+    }
+    assert_eq!(
+        line(&around(&run(&vml("shape", SIZE, PICTURE)))),
+        ("Before#after.".to_string(), 0),
+        "w:pict"
+    );
+    // One that states its place, or no size, is not on the line.
+    for style in [
+        "position:absolute;margin-left:9pt;margin-top:0;width:72pt;height:36pt",
+        "width:72pt",
+    ] {
+        assert_eq!(
+            line(&around(&object("shape", style))),
+            ("Beforeafter.".to_string(), 1),
+            "{style}"
+        );
+    }
+    assert_eq!(
+        line(&parse_body(&paragraph(&object("shape", SIZE)))),
+        ("#|".to_string(), 0),
+        "alone in its paragraph"
+    );
+}
+
 /// The name of a place and the body with a picture there.
 type Place = (&'static str, fn(&str) -> String);
 
@@ -311,7 +378,7 @@ fn the_picture_of_a_horizontal_rule_replaces_the_rule() {
             _ => None,
         })
         .collect();
-    assert_eq!(rules, [true], "{blocks:?}");
+    assert_eq!(rules, [false, true], "{blocks:?}");
 }
 
 /// The size of an element in a `v:group` is not in points.

@@ -1,0 +1,55 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 36.0,
+        "width": 50.4,
+        "x": 184.8,
+        "y": 75.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-bca9b182593f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 433.44,
+        "y": 104.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-0a1b2c9f61a8",
+      "region": "top-right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 2,
+    "duplicate": 0,
+    "total": 2,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

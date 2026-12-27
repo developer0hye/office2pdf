@@ -216,7 +216,7 @@ const UNEQUAL_COLUMNS_BODY: &str = r#"(top, height, opens, offset, note-width, w
     if it.func() == image { true }
     else if it.func() == sequence-of { it.children.any(holds-picture) }
     else if it.func() == styled-of { holds-picture(it.child) }
-    else if it.func() in (..wrappers, box) and it.at("body", default: none) != none { holds-picture(it.body) }
+    else if it.func() in (..wrappers, box, place) and it.at("body", default: none) != none { holds-picture(it.body) }
     else { false }
   }
   let notes-of(it) = {

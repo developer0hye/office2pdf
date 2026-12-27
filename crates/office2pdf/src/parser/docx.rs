@@ -47,7 +47,8 @@ use self::lists::{
 use self::media::{
     DrawingTextBoxPlacement, describe_group, extract_drawing_image,
     extract_drawing_text_box_blocks, extract_shape_image, extract_vml_shape_text_box,
-    group_picture_frame, inline_drawing_box, inline_group_box, inline_picture_box,
+    group_picture_frame, hold_picture_lines, inline_drawing_box, inline_group_box,
+    inline_picture_box, is_inline_shape_picture,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -414,6 +415,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 paragraph_property_defaults_are_declared: styles_xml
                     .as_deref()
                     .is_some_and(styles::scan_declares_paragraph_property_defaults),
+                word_compatibility_mode: extract_compatibility_mode(data),
             };
             ZipPreParseAssets {
                 metadata,
@@ -466,6 +468,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 fields: FieldContext::default(),
                 default_paragraph_style_is_defined: false,
                 paragraph_property_defaults_are_declared: false,
+                word_compatibility_mode: WordCompatibilityMode::Legacy,
             },
             chart_ctx: ChartContext::default(),
             column_layouts: Vec::new(),
@@ -498,7 +501,6 @@ impl Parser for DocxParser {
         let (rewritten, equations) = super::docx_story_parts::rewrite(expanded.as_ref())?;
         let data = rewritten.as_ref();
         let default_tab_stop_pt: Option<f64> = extract_default_tab_stop_pt(data);
-        let word_compatibility_mode: WordCompatibilityMode = extract_compatibility_mode(data);
         let hyphenates_automatically: bool = extract_auto_hyphenation(data);
         let ZipPreParseAssets {
             metadata,
@@ -522,6 +524,7 @@ impl Parser for DocxParser {
         } = build_zip_preparse_assets(data, &mut warnings);
 
         warnings.append(&mut ctx.smartart.warnings);
+        let word_compatibility_mode: WordCompatibilityMode = ctx.word_compatibility_mode;
 
         if section_alignment
             .iter()
@@ -591,6 +594,7 @@ impl Parser for DocxParser {
             style_map: &style_map,
             theme_fonts: &theme_fonts,
             paragraph_property_defaults_are_declared: ctx.paragraph_property_defaults_are_declared,
+            word_compatibility_mode,
         };
 
         // The header and footer parts are converted only now: their paragraphs
@@ -1211,6 +1215,7 @@ fn numbering_label_style(
     style.shading = None;
     style.vertical_align = None;
     style.baseline_shift = None;
+    style.raise_pt = None;
     style.small_caps = None;
     style
 }
@@ -1281,7 +1286,8 @@ fn convert_labelled_paragraph_blocks(
         return;
     }
     let number = ctx.numbering.count(&info);
-    // TODO(#2895): a paragraph of only a picture or a break has no line for its label.
+    // TODO(floating shapes): a paragraph of only an anchored shape or a break has no line
+    // for its label.
     let Some(Block::Paragraph(paragraph)) =
         labelled_block_index(blocks).map(|index| &mut blocks[index])
     else {
@@ -1452,6 +1458,14 @@ fn resolve_run_style(
     merged
 }
 
+/// What of `style` counts for a text box: how far its run is raised.
+fn only_raise(style: &TextStyle) -> TextStyle {
+    TextStyle {
+        raise_pt: style.raise_pt,
+        ..TextStyle::default()
+    }
+}
+
 /// Lay a run's own `w14:ligatures` over its resolved style. A run's direct
 /// formatting outranks every style it inherits from, so this needs no merge
 /// (issue #2205).
@@ -1468,9 +1482,9 @@ struct RunChildrenMedia {
     /// paragraph's own line, so they ride the run rather than becoming flow
     /// blocks beneath it (issue #1690).
     inline_text_boxes: Vec<InlineTextBox>,
-    /// The `wp:inline` pictures this run holds when they share their
-    /// paragraph with text, each boxed at its extent: like the text boxes,
-    /// they ride the line (issue #2227).
+    /// The pictures without a position that this run holds, each boxed at its
+    /// extent. Word sets them on the line like glyphs, as it does the text
+    /// boxes (issues #2227, #2503 and #3032).
     inline_pictures: Vec<InlineTextBox>,
 }
 
@@ -1525,21 +1539,20 @@ fn split_run_at_note_references<'a>(
 
 /// Give each `wp:inline` picture of a content part a part of its own, so a
 /// picture riding its paragraph's line keeps its place among the run's text
-/// (issue #2227). Other parts pass through unchanged.
+/// (issue #2227). The picture of an embedded object without a position is one
+/// too (issue #2503). Other parts pass through unchanged.
 fn split_content_at_inline_pictures(part: RunLayoutPart) -> Vec<RunLayoutPart> {
     let RunLayoutPart::Content(run) = part else {
         return vec![part];
     };
-    let is_inline_picture = |child: &docx_rs::RunChild| {
-        matches!(
-            child,
-            docx_rs::RunChild::Drawing(drawing)
-                if matches!(
-                    &drawing.data,
-                    Some(docx_rs::DrawingData::Pic(pic))
-                        if pic.position_type == docx_rs::DrawingPositionType::Inline
-                )
-        )
+    let is_inline_picture = |child: &docx_rs::RunChild| match child {
+        docx_rs::RunChild::Drawing(drawing) => matches!(
+            &drawing.data,
+            Some(docx_rs::DrawingData::Pic(pic))
+                if pic.position_type == docx_rs::DrawingPositionType::Inline
+        ),
+        docx_rs::RunChild::Shape(shape) => is_inline_shape_picture(shape),
+        _ => false,
     };
     if run.children.len() < 2 || !run.children.iter().any(is_inline_picture) {
         return vec![RunLayoutPart::Content(run)];
@@ -1564,40 +1577,6 @@ fn split_content_at_inline_pictures(part: RunLayoutPart) -> Vec<RunLayoutPart> {
     }
     flush(pending, &mut parts);
     parts
-}
-
-/// For each stretch of the paragraph between page and column breaks, whether
-/// it holds text an inline picture would share a line with: any character,
-/// including a space, or a tab or line break. A drawing group on the line
-/// counts as text, as its pictures stand on the line as well.
-fn line_text_by_layout_fragment(
-    para: &docx_rs::Paragraph,
-    drawing_shapes: &DrawingShapeContext,
-) -> Vec<bool> {
-    let mut fragments: Vec<bool> = vec![false];
-    let mut drawings: usize = 0;
-    for (run, _) in linked_runs(&para.children, &HyperlinkMap::new()) {
-        for child in &run.children {
-            let is_line_text: bool = match child {
-                docx_rs::RunChild::Text(text) => !text.text.is_empty(),
-                docx_rs::RunChild::Tab(_) => true,
-                docx_rs::RunChild::Break(br) if is_page_break(br) || is_column_break(br) => {
-                    fragments.push(false);
-                    false
-                }
-                docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => true,
-                docx_rs::RunChild::Drawing(_) => {
-                    drawings += 1;
-                    drawing_shapes.is_inline_group(drawings - 1)
-                }
-                _ => false,
-            };
-            if is_line_text {
-                *fragments.last_mut().expect("one fragment at least") = true;
-            }
-        }
-    }
-    fragments
 }
 
 /// Split only at page and column breaks so all content on either side keeps the
@@ -1649,9 +1628,8 @@ fn paragraph_has_visible_background(
 
 /// Scan a run segment's children for drawings and VML shapes.
 /// Extracted images are pushed to `inline_images`, except that a sized
-/// `wp:inline` picture is returned in `RunChildrenMedia` when
-/// `pictures_ride_runs`; text boxes are returned there too. `anchor_run` says
-/// where the drawings of the run are anchored.
+/// picture without a position is returned in `RunChildrenMedia`, as are the
+/// text boxes. `anchor_run` says where the drawings of the run are anchored.
 #[allow(clippy::too_many_arguments)]
 fn extract_run_children_media(
     run: &docx_rs::Run,
@@ -1660,7 +1638,6 @@ fn extract_run_children_media(
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
     inline_images: &mut Vec<Block>,
-    pictures_ride_runs: bool,
     anchor_run: AnchorRun,
 ) -> RunChildrenMedia {
     let mut text_box_blocks: Vec<Block> = Vec::new();
@@ -1715,13 +1692,8 @@ fn extract_run_children_media(
                     canvas_image_offset,
                     &metadata,
                 ) {
-                    Some(Block::Image(image)) if pictures_ride_runs => {
-                        match (image.width, image.height) {
-                            (Some(width), Some(height)) => {
-                                inline_pictures.push(inline_picture_box(image, width, height));
-                            }
-                            _ => inline_images.push(Block::Image(image)),
-                        }
+                    Some(Block::Image(image)) => {
+                        put_on_line(image, &mut inline_pictures, inline_images);
                     }
                     Some(img_block) => inline_images.push(img_block),
                     None => {}
@@ -1769,8 +1741,12 @@ fn extract_run_children_media(
                 text_box_blocks.extend(vml_text_box.into_blocks());
             }
 
-            if let Some(img_block) = extract_shape_image(shape, images, description) {
-                inline_images.push(img_block);
+            match extract_shape_image(shape, images, description) {
+                Some(Block::Image(image)) if is_inline_shape_picture(shape) => {
+                    put_on_line(image, &mut inline_pictures, inline_images);
+                }
+                Some(img_block) => inline_images.push(img_block),
+                None => {}
             }
         }
     }
@@ -1779,6 +1755,20 @@ fn extract_run_children_media(
         text_box_blocks,
         inline_text_boxes,
         inline_pictures,
+    }
+}
+
+/// Box a picture for the line of its run. One without a size stays a block.
+fn put_on_line(
+    image: ImageData,
+    inline_pictures: &mut Vec<InlineTextBox>,
+    inline_images: &mut Vec<Block>,
+) {
+    match (image.width, image.height) {
+        (Some(width), Some(height)) => {
+            inline_pictures.push(inline_picture_box(image, width, height));
+        }
+        _ => inline_images.push(Block::Image(image)),
     }
 }
 
@@ -2185,6 +2175,7 @@ struct ParagraphFlow<'a> {
     /// decides the `w:spacing w:after` an unstated gap falls back to
     /// (issue #1085).
     paragraph_property_defaults_are_declared: bool,
+    word_compatibility_mode: WordCompatibilityMode,
     /// The active table-style paragraph after spacing for this cell, before
     /// document defaults are applied.
     table_style_space_after: Option<f64>,
@@ -2208,9 +2199,9 @@ struct ParagraphPlace {
 /// Convert a docx-rs Paragraph to IR blocks, handling page breaks and inline images.
 /// If the paragraph starts a page through `w:pageBreakBefore`, a `Block::PageBreak` is emitted
 /// first.
-/// Consecutive inline images with no text beside them are kept in one wrapping flow
-/// container; an inline picture that shares its line with text rides the paragraph's
-/// runs as `Run::inline_box` instead (issue #2227).
+/// A picture without a position that states a size rides the paragraph's runs as
+/// `Run::inline_box` (issues #2227, #3032). The pictures that stay blocks are kept
+/// in one wrapping flow container where they are consecutive.
 /// Style formatting from the document's style definitions is merged with explicit formatting.
 fn convert_paragraph_blocks(
     para: &docx_rs::Paragraph,
@@ -2239,6 +2230,7 @@ fn convert_paragraph_blocks(
             _ => ctx.default_paragraph_style_is_defined,
         },
         paragraph_property_defaults_are_declared: ctx.paragraph_property_defaults_are_declared,
+        word_compatibility_mode: ctx.word_compatibility_mode,
         table_style_space_after: place.table_style_space_after,
     };
     // A paragraph mark a tracked deletion or move removed is not in the final
@@ -2282,16 +2274,8 @@ fn convert_paragraph_blocks(
     // predecessor's mark was removed opens with that paragraph's surviving
     // runs, because the two are one paragraph in the final view (issue #1710).
     let mut runs: Vec<Run> = ctx.paragraph_marks.take_merged_runs();
-    // Word sets an inline picture on its paragraph's line like a glyph. When
-    // the picture shares a stretch of the paragraph with text, it joins the
-    // runs so it stays in order with that text on a shared line (issue
-    // #2227). Pictures with no text beside them keep the picture-block path,
-    // which carries the paragraph's alignment, spacing and indents (issues
-    // #499, #2201).
-    let mut line_text_fragments: Vec<bool> =
-        line_text_by_layout_fragment(para, &ctx.drawing_shapes);
-    line_text_fragments[0] |= !runs.is_empty();
-    let mut layout_fragment: usize = 0;
+    // The pictures that stay blocks: those with a position, and those without a
+    // size, which cannot stand on a line.
     let mut inline_images: Vec<Block> = Vec::new();
     let mut emitted_paragraph: bool = false;
     let mut emitted_media_blocks: bool = false;
@@ -2412,7 +2396,6 @@ fn convert_paragraph_blocks(
                         }
                     });
                     emitted_layout_break = true;
-                    layout_fragment += 1;
                     run_layout_breaks += 1;
                     horizontal_rules.clear();
                     horizontal_rules.extend(rules_after_break(run_layout_breaks));
@@ -2439,10 +2422,6 @@ fn convert_paragraph_blocks(
                         style_map,
                         ctx,
                         &mut inline_images,
-                        line_text_fragments
-                            .get(layout_fragment)
-                            .copied()
-                            .unwrap_or(false),
                         anchor_run,
                     );
 
@@ -2501,18 +2480,21 @@ fn convert_paragraph_blocks(
                     // An inline text box sits on this paragraph's line, after
                     // whatever text its own `w:r` carried, so it joins the runs
                     // rather than becoming a flow block (issue #1690).
+                    let object_style = || {
+                        resolve_run_style(
+                            &run_segment.run_property,
+                            resolved_style,
+                            style_map,
+                            &ctx.theme_fonts,
+                        )
+                    };
                     for inline_box in media.inline_text_boxes {
                         // A drawing paints no host-run glyphs, but the
                         // resolved font still sizes automatic spacing.
                         let style: TextStyle = if inline_box.is_drawing() {
-                            resolve_run_style(
-                                &run_segment.run_property,
-                                resolved_style,
-                                style_map,
-                                &ctx.theme_fonts,
-                            )
+                            object_style()
                         } else {
-                            TextStyle::default()
+                            only_raise(&object_style())
                         };
                         runs.push(Run {
                             text: String::new(),
@@ -2524,14 +2506,13 @@ fn convert_paragraph_blocks(
                     }
 
                     // A picture on the line is a box of its extent whose
-                    // bottom edge sits on the baseline. Its own run adds
-                    // no text metrics: in Word's `leading-picture-*`
-                    // cases, a line holding the picture and only a
-                    // trailing space has no descent below it.
+                    // bottom edge sits on the baseline. The font of its run
+                    // counts where the line holds no text: see
+                    // `hold_picture_lines`.
                     for picture in media.inline_pictures {
                         runs.push(Run {
                             text: String::new(),
-                            style: TextStyle::default(),
+                            style: object_style(),
                             href: None,
                             footnote: None,
                             inline_box: Some(Box::new(picture)),
@@ -3552,6 +3533,21 @@ fn build_paragraph_block(
             flow.theme_fonts,
         )));
     }
+    let mark_style = || {
+        resolve_run_style(
+            &para.property.run_property,
+            resolved_style,
+            style_map,
+            flow.theme_fonts,
+        )
+    };
+    hold_picture_lines(
+        runs,
+        style.line_spacing,
+        flow.word_compatibility_mode,
+        mark_style,
+    );
+    super::docx_blank_runs::leave_spaces_out_of_line_heights(runs, mark_style);
     let paragraph = Paragraph {
         style,
         runs: std::mem::take(runs),

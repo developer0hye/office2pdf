@@ -14,8 +14,9 @@ use office2pdf::internal::DocxParser;
 use office2pdf::internal::Parser;
 use office2pdf::ir::{
     Alignment, ArrowHead, Block, BorderLineStyle, Color, FlowPage, FrameAnchor, HFInline,
-    HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth, Insets, ListKind, Page, Paragraph,
-    PositionedTabAlignment, PositionedTabRelativeTo, Run, ShapeKind, TextBoxVerticalAlign,
+    HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth, ImageData, Insets, ListKind, Page,
+    Paragraph, PositionedTabAlignment, PositionedTabRelativeTo, Run, ShapeKind,
+    TextBoxVerticalAlign,
 };
 
 // ---------------------------------------------------------------------------
@@ -393,26 +394,31 @@ fn has_table_block(blocks: &[&Block]) -> bool {
         .any(|block| matches!(block, Block::Table(_) | Block::FloatingTable(_)))
 }
 
-fn has_image_block(blocks: &[&Block]) -> bool {
-    blocks.iter().any(|b| matches!(b, Block::Image(_)))
+/// The pictures that stand in the lines of the text, those of tables left out.
+/// Word gives such a picture a line even where it is alone in its paragraph
+/// (issue #3032).
+fn pictures_on_lines<'a>(blocks: &[&'a Block]) -> Vec<&'a ImageData> {
+    blocks
+        .iter()
+        .filter_map(|block| match block {
+            Block::Paragraph(paragraph) => Some(&paragraph.runs),
+            _ => None,
+        })
+        .flatten()
+        .filter_map(|run| match run.inline_box.as_deref()?.content.as_slice() {
+            [Block::Image(image)] => Some(image),
+            _ => None,
+        })
+        .collect()
 }
 
-/// The pictures one block holds: a picture block's own, or those riding a
-/// paragraph's line as inline boxes, as pictures sharing their paragraph with
-/// text do (issue #2227).
+/// The pictures one block holds: a picture block's own, or those on the lines
+/// of a paragraph.
 fn block_picture_count(block: &Block) -> usize {
     match block {
         Block::Image(_) | Block::FloatingImage(_) => 1,
         Block::InlineImages(images) => images.len(),
-        Block::Paragraph(paragraph) => paragraph
-            .runs
-            .iter()
-            .filter(|run| {
-                run.inline_box.as_deref().is_some_and(|inline_box| {
-                    matches!(inline_box.content.as_slice(), [Block::Image(_)])
-                })
-            })
-            .count(),
+        Block::Paragraph(_) => pictures_on_lines(&[block]).len(),
         _ => 0,
     }
 }
@@ -571,19 +577,17 @@ fn smoke_image() {
 fn structure_image() {
     let pages = flow_pages("image.docx");
     let blocks = all_blocks(&pages);
-    assert!(has_image_block(&blocks), "should have Block::Image");
-
-    let image_data_non_empty = blocks.iter().any(|b| match b {
-        Block::Image(img) => !img.data.is_empty(),
-        _ => false,
-    });
-    assert!(image_data_non_empty, "image data should not be empty");
+    let pictures = pictures_on_lines(&blocks);
+    assert_eq!(pictures.len(), 1, "the document holds one picture");
+    assert!(
+        !pictures[0].data.is_empty(),
+        "image data should not be empty"
+    );
 }
 
-/// Word advances a picture-only paragraph by the picture alone — the paragraph
-/// mark is the picture's, not a blank line of its own. Emitting a paragraph
-/// block for the leftover mark adds a full line box and pushes everything below
-/// the picture down by one line (issue #496).
+/// A picture alone in its paragraph stands on that paragraph's line, and the
+/// mark gets no line of its own (issues #496 and #3032). An empty paragraph for
+/// the mark would push everything below the picture down by one line.
 #[test]
 fn picture_only_paragraph_adds_no_empty_line() {
     let pages = flow_pages("image.docx");
@@ -604,7 +608,7 @@ fn picture_only_paragraph_adds_no_empty_line() {
 }
 
 /// Triangulation for [`picture_only_paragraph_adds_no_empty_line`]: the rule is
-/// "the picture consumed the paragraph mark", not "drop every empty paragraph".
+/// "the paragraph of a picture is its line", not "drop every empty paragraph".
 /// This fixture mixes picture-only paragraphs with blank paragraphs that carry
 /// no drawing at all — those are deliberate blank lines and must survive.
 #[test]
@@ -613,7 +617,7 @@ fn blank_paragraphs_without_a_picture_are_kept() {
     let blocks = all_blocks(&pages);
 
     assert!(
-        has_image_block(&blocks),
+        !pictures_on_lines(&blocks).is_empty(),
         "fixture should still yield pictures"
     );
     assert!(
@@ -623,9 +627,9 @@ fn blank_paragraphs_without_a_picture_are_kept() {
         "blank paragraphs carrying no drawing are deliberate blank lines and must survive"
     );
     assert!(
-        blocks.iter().any(
-            |block| matches!(block, Block::Paragraph(paragraph) if !paragraph.runs.is_empty())
-        ),
+        all_runs(&blocks)
+            .iter()
+            .any(|run| !run.text.trim().is_empty()),
         "paragraphs carrying text must survive alongside pictures"
     );
 }
@@ -1705,21 +1709,17 @@ fn structure_groupshape_picture_preserves_one_positioned_choice_image() {
             _ => None,
         })
         .collect::<Vec<_>>();
-    let other_image_count = blocks
-        .iter()
-        .map(|block| match block {
-            Block::Image(_) => 1,
-            Block::InlineImages(images) => images.len(),
-            _ => 0,
-        })
-        .sum::<usize>();
 
     assert_eq!(
         floating_images.len(),
         1,
         "selected choice image should survive"
     );
-    assert_eq!(other_image_count, 0, "VML fallback must not be duplicated");
+    assert_eq!(
+        image_block_count(&blocks),
+        1,
+        "VML fallback must not be duplicated"
+    );
     assert!((floating_images[0].offset_x - 31.423).abs() < 0.01);
     assert!((floating_images[0].offset_y - 74.573).abs() < 0.01);
 }
@@ -1730,17 +1730,10 @@ docx_fixture_tests!(n592908_picture, "libreoffice/n592908-picture.docx");
 fn structure_n592908_picture_preserves_one_legacy_vml_image() {
     let pages = flow_pages("libreoffice/n592908-picture.docx");
     let blocks = all_blocks(&pages);
-    let image_count = blocks
-        .iter()
-        .map(|block| match block {
-            Block::Image(_) | Block::FloatingImage(_) => 1,
-            Block::InlineImages(images) => images.len(),
-            _ => 0,
-        })
-        .sum::<usize>();
 
     assert_eq!(
-        image_count, 1,
+        image_block_count(&blocks),
+        1,
         "legacy w:pict image should survive exactly once"
     );
 }
@@ -1967,10 +1960,7 @@ fn structure_technical_brief_keeps_every_table_and_figure() {
         .count();
     assert_eq!(tables, 33, "every `w:tbl` in the brief survives parsing");
 
-    let images = blocks
-        .iter()
-        .filter(|block| matches!(block, Block::Image(_)))
-        .count();
+    let images = pictures_on_lines(&blocks).len();
     assert_eq!(images, 6, "every `w:drawing` figure survives parsing");
 }
 

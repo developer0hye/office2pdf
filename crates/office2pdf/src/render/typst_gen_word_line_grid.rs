@@ -68,6 +68,15 @@ impl NaturalLine {
         })
     }
 
+    fn of_run(run: &Run, style: &ParagraphStyle) -> Option<Self> {
+        let line: Self = Self::of_face(std::slice::from_ref(run), style)?;
+        let raise_pt: f64 = line_raise_pt(run);
+        Some(Self {
+            ascent_pt: (line.ascent_pt + raise_pt).max(0.0),
+            descent_pt: (line.descent_pt - raise_pt).max(0.0),
+        })
+    }
+
     /// The line that holds all of `runs`, without those whose face has no known metrics.
     fn of_runs(runs: &[Run], style: &ParagraphStyle) -> Option<Self> {
         if !runs.iter().any(sets_line_height) {
@@ -75,7 +84,7 @@ impl NaturalLine {
         }
         runs.iter()
             .filter(|run| sets_line_height(run))
-            .filter_map(|run| Self::of_face(std::slice::from_ref(run), style))
+            .filter_map(|run| Self::of_run(run, style))
             .reduce(Self::joined)
     }
 
@@ -152,7 +161,7 @@ fn followed_pitch_pt(style: &ParagraphStyle, line_grid_pitch: Option<f64>) -> Op
 }
 
 fn sets_line_height(run: &Run) -> bool {
-    run.footnote.is_none() && !run.text.is_empty()
+    run.footnote.is_none() && !run.text.is_empty() && run.style.line_box.is_none()
 }
 
 /// What each line of a paragraph takes above and below its baseline on the grid, as high
@@ -192,7 +201,7 @@ pub(in super::super) fn runs_on_word_grid_lines(
         let mut lines: Vec<(f64, NaturalLine, Vec<usize>)> = Vec::new();
         for (index, run) in between_breaks.iter().enumerate() {
             let natural: Option<NaturalLine> = sets_line_height(run)
-                .then(|| NaturalLine::of_face(std::slice::from_ref(run), style))
+                .then(|| NaturalLine::of_run(run, style))
                 .flatten();
             let Some(natural) = natural else { continue };
             let height_pt: f64 = height_pt(natural.on_grid_pt(style.line_spacing, pitch_pt));
@@ -207,8 +216,18 @@ pub(in super::super) fn runs_on_word_grid_lines(
                 None => lines.push((height_pt, natural, vec![index])),
             }
         }
-        for (_, line, members) in lines {
-            let edges_pt: (f64, f64) = line.on_grid_pt(style.line_spacing, pitch_pt);
+        lines.sort_by(|(a_pt, ..), (b_pt, ..)| a_pt.total_cmp(b_pt));
+        let mut lower_lines: Option<NaturalLine> = None;
+        for (line_pt, line, members) in lines {
+            // The text of the lower lines may stand on this one and reach below raised text.
+            let joined: NaturalLine = lower_lines.map_or(line, |lower| lower.joined(line));
+            lower_lines = Some(joined);
+            let joined_edges_pt: (f64, f64) = joined.on_grid_pt(style.line_spacing, pitch_pt);
+            let edges_pt: (f64, f64) = if same_height(height_pt(joined_edges_pt), line_pt) {
+                joined_edges_pt
+            } else {
+                line.on_grid_pt(style.line_spacing, pitch_pt)
+            };
             takes_other_edges |= !same_height(edges_pt.0, paragraph_edges_pt.0)
                 || !same_height(edges_pt.1, paragraph_edges_pt.1);
             for index in members {
@@ -217,6 +236,72 @@ pub(in super::super) fn runs_on_word_grid_lines(
         }
     }
     takes_other_edges.then_some(runs)
+}
+
+/// How the lines without letters stand on the grid: one with a picture is as many grid lines
+/// high as the picture and the text below its baseline need, and stands in their middle. One
+/// of nothing but spaces is as high as the mark or the break that ends it needs (Word
+/// 16.118.1).
+///
+/// TODO(low text): where the text beside a picture needs more room below the baseline than
+/// is left there, the line is up to a few points higher than its grid lines.
+#[derive(Clone, Copy)]
+pub(in super::super) struct GridPictureLine {
+    pitch_pt: f64,
+    spacing: Option<LineSpacing>,
+    text: Option<NaturalLine>,
+    has_pictures: bool,
+}
+
+impl GridPictureLine {
+    /// The lines of the paragraph that holds `runs`, if it follows the grid.
+    pub(in super::super) fn of(
+        runs: &[Run],
+        style: &ParagraphStyle,
+        line_grid_pitch: Option<f64>,
+    ) -> Option<Self> {
+        let pitch_pt: f64 = followed_pitch_pt(style, line_grid_pitch)?;
+        let text: Option<NaturalLine> = runs
+            .iter()
+            .any(sets_line_height)
+            .then(|| NaturalLine::of_runs(runs, style))
+            .flatten();
+        Some(Self {
+            pitch_pt,
+            spacing: style.line_spacing,
+            text,
+            has_pictures: runs.iter().any(|run| {
+                run.inline_box
+                    .as_ref()
+                    .is_some_and(|inline_box| !inline_box.is_paragraph_mark())
+            }),
+        })
+    }
+
+    /// What `mark` holds free above and below the baseline of its line of spaces. It is
+    /// `None` in a paragraph with a picture or another inline box, as a picture sets the
+    /// height of its line there.
+    ///
+    /// TODO(spaces between pictures): a line of spaces in such a paragraph has no height.
+    pub(in super::super) fn mark_edges_pt(self, mark: &Run) -> Option<(f64, f64)> {
+        if self.has_pictures {
+            return None;
+        }
+        let natural = NaturalLine::of_face(std::slice::from_ref(mark), &ParagraphStyle::default())?;
+        Some(natural.on_grid_pt(self.spacing, self.pitch_pt))
+    }
+
+    /// What the line of a picture that reaches `top_pt` above the baseline takes above and
+    /// below it.
+    pub(in super::super) fn edges_pt(self, top_pt: f64) -> (f64, f64) {
+        let picture = NaturalLine {
+            ascent_pt: top_pt,
+            descent_pt: 0.0,
+        };
+        self.text
+            .map_or(picture, |text| text.joined(picture))
+            .on_grid_pt(self.spacing, self.pitch_pt)
+    }
 }
 
 fn separated_by_hard_break(run: &Run, next: &Run) -> bool {
