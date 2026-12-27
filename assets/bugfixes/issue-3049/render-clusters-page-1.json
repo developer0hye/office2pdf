@@ -1,0 +1,1399 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 234.0864,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 457.92,
+        "x": 68.64,
+        "y": 284.64
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-f7aa590fa9d7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 224.8704,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 455.52,
+        "x": 69.6,
+        "y": 285.6
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-0c42de9f65b3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 219.3408,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 456.96,
+        "x": 69.12,
+        "y": 284.16
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-8bb8096d3f30",
+      "region": "center"
+    },
+    {
+      "area_pt2": 218.4192,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 455.04,
+        "x": 70.08,
+        "y": 285.12
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-ef783da7f759",
+      "region": "center"
+    },
+    {
+      "area_pt2": 217.9584,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-e356177360b1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 217.9584,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-88de5b45fc3e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 217.9584,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 220.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-aa8845ffc624",
+      "region": "top"
+    },
+    {
+      "area_pt2": 217.9584,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 454.08,
+        "x": 70.56,
+        "y": 231.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-cb806b063196",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 112.8,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-fad5b34f1feb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 146.4,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-7ac5c34f95fe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 146.4,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-96ff59645c91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 72.0,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-5a37fe6c10e4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 96.96,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-8c05e17a9c48",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 92.64,
+        "y": 349.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-1f00d842567e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 92.64,
+        "y": 287.52
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-b2950d4f043d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 126.24,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-8ab4cee02d8c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 100.8,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d78c8b6ca69d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 100.8,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-3b83ba72ad8c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 120.48,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-c0d65d6ad54a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 196.32,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-f18d01106cb5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 164.64,
+        "y": 335.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d7607ac4ca4b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.16,
+        "x": 103.68,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-a6cd067b83c8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 159.84,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d5b3c80ce910",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-bb893e0fb738",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 80.16,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-e191531e85d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 137.28,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-627ed78c941a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 93.6,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-8df01c17d937",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 93.6,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-b5beae92b87a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 142.08,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-f4522ad023c5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 112.32,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-83504333a96d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 105.6,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-b67140cf4a51",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 117.12,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-958f34ca7920",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 177.12,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-dbf8f91953e3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 109.92,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-61be1c88d5eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 133.92,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d4b1f6ea22e8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 170.88,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-0d0324cf29ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 186.24,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-ec1c8940d55f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 117.12,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-597fc08534ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 170.88,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d85d203db140",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 186.24,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-df80f8fc2398",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 126.24,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-f0304d4c5b03",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 122.88,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-530911dcb584",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 122.88,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-2404469a9db3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 193.44,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-6cd30ecb4bdf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-079964734466",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 120.96,
+        "y": 352.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-bb4b28e886e1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 152.64,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-564f21f18228",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 117.12,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-e5fa56d6d2aa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 172.32,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-931888797547",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 149.28,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d7e4a6914a16",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-afa475e25e81",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 133.44,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-0d11b7d7e249",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 239.04,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-3d273457cebe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 112.32,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-e870f9627799",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-d7cd265888ff",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 133.44,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-3f1a75af51c9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 120.48,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-537d6b320213",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-394b048dccd4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 114.72,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-e5fe7d2d83aa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 128.64,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-163996b09125",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 132.48,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-86f76f7345cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 138.72,
+        "y": 95.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-b32f44f4674f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 147.84,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-4d4b5e867dd5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 138.72,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-589ac8a35071",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 175.68,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-ea6ddd3c4b45",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 138.72,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-18595cb685bd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 128.16,
+        "y": 335.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-bc32e1ca79ee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 146.4,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-13e36d435f26",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 120.96,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-3b2bef0e2911",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 170.4,
+        "y": 323.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-5b8332d7245f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 158.4,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-7c17de5e6869",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-3ae57b3ebe85",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 144.96,
+        "y": 335.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-62df5c28e2b2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 133.44,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-81d6682af4ee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 141.12,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-5fafd2a6699d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 166.08,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-5c6e5212075e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 204.48,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-6e0a3c79ec47",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 106.08,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-a14c61399db9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 155.52,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-bc2fa2b89822",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 123.36,
+        "y": 335.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-4f5f6f7ca756",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 151.2,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-a85e39d30fff",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 147.84,
+        "y": 81.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-175f2405bccc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 158.88,
+        "y": 335.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-a17db8f7dabe",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 122.88,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#3027",
+        "kind": "issue",
+        "note": "The box around the bordered paragraph has the right colour and no fill, as in Word. Its rules take half their width too little room, so the box and its line stand up to 1pt higher (#3027)."
+      },
+      "id": "p1-9dbb34ad9aee",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.76,
+        "x": 80.64,
+        "y": 306.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-36c26ae762d3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 178.08,
+        "y": 308.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same words in the same lines as in Word, within 1.0pt. The edges of the glyphs differ by antialiasing. Sub-material (#1874)."
+      },
+      "id": "p1-237f20438868",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 86,
+    "duplicate": 0,
+    "total": 86,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
