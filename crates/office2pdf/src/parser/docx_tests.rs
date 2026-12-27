@@ -1669,6 +1669,8 @@ mod paragraph_tab_tests;
 mod picture_extent_tests;
 #[path = "docx_section_mark_tests.rs"]
 mod section_mark_tests;
+#[path = "docx_story_field_tests.rs"]
+mod story_field_tests;
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_story_inline_picture_tests.rs"]
 mod story_inline_picture_tests;

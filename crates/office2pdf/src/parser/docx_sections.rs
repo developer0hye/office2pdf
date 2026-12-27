@@ -1636,14 +1636,15 @@ fn convert_hf_paragraph(
     let overlays_before: usize = overlays.len();
 
     let mut processed_runs: usize = 0;
+    // One for the whole paragraph: a w:fldChar field spans runs.
+    let mut fields = OpenFields::default();
     let mut cached_runs_to_skip: usize = append_simple_fields(
+        &mut fields,
         &mut elements,
         simple_fields,
         processed_runs,
         &TextStyle::default(),
     );
-    // One field state for the whole paragraph: a w:fldChar field spans runs.
-    let mut field_state = HeaderFieldState::default();
     // TODO(links of a story): only the pictures are read from the relationships of a
     // header or footer part, not the link targets, so the text is no link in the PDF.
     let items = flatten_tracked_changes(&paragraph.children)
@@ -1669,69 +1670,67 @@ fn convert_hf_paragraph(
                     styles.style_map,
                     styles.theme_fonts,
                 );
-                extract_hf_run_elements(&run.children, &run_style, &mut elements, &mut field_state);
                 for run_child in &run.children {
-                    if let docx_rs::RunChild::Drawing(drawing) = run_child {
-                        let metadata = context
-                            .map(DocxConversionContext::next_story_drawing)
-                            .unwrap_or_default();
-                        // A hidden picture is not drawn (issue #2299).
-                        if metadata.hidden {
-                            continue;
+                    let docx_rs::RunChild::Drawing(drawing) = run_child else {
+                        read_hf_run_child(run_child, &run_style, &mut fields, &mut elements);
+                        continue;
+                    };
+                    let metadata = context
+                        .map(DocxConversionContext::next_story_drawing)
+                        .unwrap_or_default();
+                    // A hidden picture is not drawn (issue #2299), nor is one that an
+                    // instruction only names.
+                    if metadata.hidden || fields.is_in_instruction() {
+                        continue;
+                    }
+                    let Some(block) =
+                        extract_drawing_image(drawing, images, WrapMode::None, None, metadata.crop)
+                    else {
+                        continue;
+                    };
+                    match block {
+                        Block::Image(image) => {
+                            fields.put(&mut elements, hf_inline_picture(image, &run_style));
                         }
-                        let Some(block) = extract_drawing_image(
-                            drawing,
-                            images,
-                            WrapMode::None,
-                            None,
-                            metadata.crop,
-                        ) else {
-                            continue;
-                        };
-                        match block {
-                            Block::Image(image) => {
-                                elements.push(hf_inline_picture(image, &run_style));
-                            }
-                            Block::FloatingImage(image) => {
-                                match metadata.anchor.as_ref().and_then(|anchor| {
-                                    Some((hf_picture_frame(&image.image, anchor)?, anchor))
-                                }) {
-                                    Some((frame, anchor)) => {
-                                        overlays.push(hf_picture_overlay(
-                                            image.image,
-                                            frame,
-                                            anchor,
-                                        ));
-                                    }
-                                    // TODO(#2414): a picture placed against its
-                                    // paragraph or line is still laid out in the
-                                    // story's lines.
-                                    None => elements.push(HFInline::Image(image.image)),
+                        Block::FloatingImage(image) => {
+                            match metadata.anchor.as_ref().and_then(|anchor| {
+                                Some((hf_picture_frame(&image.image, anchor)?, anchor))
+                            }) {
+                                Some((frame, anchor)) => {
+                                    overlays.push(hf_picture_overlay(image.image, frame, anchor));
                                 }
+                                // TODO(#2414): a picture placed against its
+                                // paragraph or line is still laid out in the
+                                // story's lines.
+                                None => fields.put(&mut elements, HFInline::Image(image.image)),
                             }
-                            _ => {}
                         }
+                        _ => {}
                     }
                 }
                 processed_runs += 1;
-                cached_runs_to_skip +=
-                    append_simple_fields(&mut elements, simple_fields, processed_runs, &run_style);
+                cached_runs_to_skip += append_simple_fields(
+                    &mut fields,
+                    &mut elements,
+                    simple_fields,
+                    processed_runs,
+                    &run_style,
+                );
             }
-            ParagraphItem::PageNum => elements.push(HFInline::PageNumber(TextStyle::default())),
-            ParagraphItem::NumPages => elements.push(HFInline::TotalPages(TextStyle::default())),
+            ParagraphItem::PageNum => {
+                fields.put(&mut elements, HFInline::PageNumber(TextStyle::default()));
+            }
+            ParagraphItem::NumPages => {
+                fields.put(&mut elements, HFInline::TotalPages(TextStyle::default()));
+            }
             // Its runs stand in its place, above.
             ParagraphItem::Hyperlink(_) => {}
         }
     }
 
-    // A field the paragraph never closed. Per-run state used to make this
-    // unreachable — the next run started clean — so leaving it unflushed would
-    // silently drop text that malformed input previously rendered.
-    if field_state.in_field {
-        match field_state.inline.take() {
-            Some(inline) => elements.push(inline),
-            None => elements.extend(field_state.cached_result.drain(..).map(HFInline::Run)),
-        }
+    // The fields that the paragraph never closed, so that their results are not lost.
+    while !fields.0.is_empty() {
+        fields.close(&mut elements);
     }
 
     // Word gives an empty paragraph a line of its own, sized from the
@@ -2742,6 +2741,7 @@ fn frame_anchor(value: Option<&str>) -> FrameAnchor {
 /// surrounding run, which docx-rs does not surface here. The adjacent run's
 /// style is the closest available match and is what these headers declare.
 fn append_simple_fields(
+    fields: &mut OpenFields,
     elements: &mut Vec<HFInline>,
     simple_fields: &[SimpleFieldMarker],
     processed_runs: usize,
@@ -2751,169 +2751,166 @@ fn append_simple_fields(
         .iter()
         .filter(|field| field.preceding_runs == processed_runs)
         .map(|field| {
-            elements.push(match field.kind {
+            let inline: HFInline = match field.kind {
                 SimpleFieldKind::PageNumber => HFInline::PageNumber(style.clone()),
                 SimpleFieldKind::TotalPages => HFInline::TotalPages(style.clone()),
-            });
+            };
+            fields.put(elements, inline);
             field.cached_runs
         })
         .sum()
 }
 
-/// A `w:fldChar` field in flight.
+/// A `w:fldChar` field that is open.
 ///
-/// Word writes one across several `w:r` elements — begin, the instruction,
-/// separate, the cached result, end — so this cannot live inside a single
-/// run's scope. Keeping it per-run meant a split PAGE field never resolved
-/// and its cached number fell out as static text (issue #738).
+/// Word writes one across several `w:r` elements: begin, the instruction, separate, the
+/// stored result, end (issue #738).
 #[derive(Default)]
-struct HeaderFieldState {
-    in_field: bool,
+struct OpenField {
+    /// Whether the first word of the instruction, which names the field, was read.
+    is_named: bool,
+    /// What the field prints, for an instruction that is worked out here.
     inline: Option<HFInline>,
-    past_separate: bool,
-    /// The field's cached result, kept in case the instruction turns out to be
-    /// one we do not model. Word shows that text, and so did this code before
-    /// the state spanned runs — back then `in_field` was false by the time the
-    /// result's own run was read, so it fell through as ordinary text.
-    cached_result: Vec<Run>,
+    is_past_separate: bool,
+    /// The stored result, which stands for an instruction that is not worked out.
+    result: Vec<HFInline>,
 }
 
-/// Extract inline elements from a run's children for header/footer use.
-/// Recognizes text, tabs, line breaks, and PAGE/NUMPAGES field codes. A page
-/// or column break starts a line too: native Word has no other page or column
-/// to go to in a header or footer.
-///
-/// `field` carries the enclosing paragraph's field state, so a field split
-/// across runs resolves as one.
-fn extract_hf_run_elements(
-    children: &[docx_rs::RunChild],
-    style: &TextStyle,
-    elements: &mut Vec<HFInline>,
-    field: &mut HeaderFieldState,
-) {
-    let HeaderFieldState {
-        in_field,
-        inline: field_inline,
-        past_separate,
-        cached_result,
-    } = field;
+/// The open fields of a paragraph, the innermost one last. The instruction and the
+/// result of a field can both hold fields (issue #3026).
+#[derive(Default)]
+struct OpenFields(Vec<OpenField>);
 
-    for child in children {
-        match child {
-            docx_rs::RunChild::FieldChar(field_char) => match field_char.field_char_type {
-                docx_rs::FieldCharType::Begin => {
-                    *in_field = true;
-                    *field_inline = None;
-                    *past_separate = false;
-                    cached_result.clear();
-                }
-                docx_rs::FieldCharType::Separate => {
-                    *past_separate = true;
-                }
-                docx_rs::FieldCharType::End => {
-                    match field_inline.take() {
-                        Some(inline) => elements.push(inline),
-                        // An instruction we do not model: show what Word
-                        // cached, rather than dropping the field's text.
-                        None => elements.extend(cached_result.drain(..).map(HFInline::Run)),
-                    }
-                    cached_result.clear();
-                    *in_field = false;
-                    *past_separate = false;
-                }
-                _ => {}
-            },
-            docx_rs::RunChild::InstrText(instruction) => {
-                if !*in_field {
-                    continue;
-                }
-                *field_inline = match instruction.as_ref() {
-                    docx_rs::InstrText::PAGE(_) => Some(HFInline::PageNumber(style.clone())),
-                    docx_rs::InstrText::NUMPAGES(_) => Some(HFInline::TotalPages(style.clone())),
-                    _ => field_inline.take(),
-                };
-            }
-            docx_rs::RunChild::InstrTextString(value) => {
-                if !*in_field {
-                    continue;
-                }
-                let field_name = value.split_whitespace().next().unwrap_or_default();
-                if field_name.eq_ignore_ascii_case("page") {
-                    *field_inline = Some(HFInline::PageNumber(style.clone()));
-                } else if field_name.eq_ignore_ascii_case("numpages") {
-                    *field_inline = Some(HFInline::TotalPages(style.clone()));
+impl OpenFields {
+    /// Whether what comes next belongs to an instruction, which Word does not print.
+    fn is_in_instruction(&self) -> bool {
+        self.0.iter().any(|field| !field.is_past_separate)
+    }
+
+    /// Add `inline` to `elements`, or to the result it stands in. In an instruction it
+    /// is dropped.
+    fn put(&mut self, elements: &mut Vec<HFInline>, inline: HFInline) {
+        if self.is_in_instruction() {
+            return;
+        }
+        match self.0.last_mut() {
+            Some(field) => field.result.push(inline),
+            None => elements.push(inline),
+        }
+    }
+
+    /// End the innermost field.
+    ///
+    /// TODO(IF in a story): an `IF` that compares `PAGE` with `NUMPAGES` differs from
+    /// page to page. All pages show its stored result.
+    fn close(&mut self, elements: &mut Vec<HFInline>) {
+        let Some(field) = self.0.pop() else {
+            return;
+        };
+        match field.inline {
+            Some(inline) => self.put(elements, inline),
+            None => {
+                for inline in field.result {
+                    self.put(elements, inline);
                 }
             }
-            docx_rs::RunChild::Text(text) => {
-                if *in_field && *past_separate {
-                    if !text.text.is_empty() {
-                        cached_result.push(Run {
-                            text: text.text.clone(),
-                            style: style.clone(),
-                            href: None,
-                            footnote: None,
-                            inline_box: None,
-                        });
-                    }
-                    continue;
-                }
-                if !*in_field && !text.text.is_empty() {
-                    elements.push(HFInline::Run(Run {
-                        text: text.text.clone(),
-                        style: style.clone(),
-                        href: None,
-                        footnote: None,
-                        inline_box: None,
-                    }));
+        }
+    }
+
+    /// Read a piece of an instruction. `inline` is what its first word prints.
+    fn read_instruction(&mut self, inline: Option<HFInline>) {
+        if let Some(field) = self
+            .0
+            .last_mut()
+            .filter(|field| !field.is_past_separate && !field.is_named)
+        {
+            field.is_named = true;
+            field.inline = inline;
+        }
+    }
+}
+
+/// Read a child of a run in a header or footer, except for a drawing: text, tabs, line
+/// breaks and the parts of a field. A page or column break starts a line too, because
+/// Word has no other page or column to go to there.
+fn read_hf_run_child(
+    child: &docx_rs::RunChild,
+    style: &TextStyle,
+    fields: &mut OpenFields,
+    elements: &mut Vec<HFInline>,
+) {
+    let run = |text: &str| {
+        HFInline::Run(Run {
+            text: text.to_string(),
+            style: style.clone(),
+            href: None,
+            footnote: None,
+            inline_box: None,
+        })
+    };
+    match child {
+        docx_rs::RunChild::FieldChar(field_char) => match field_char.field_char_type {
+            docx_rs::FieldCharType::Begin => fields.0.push(OpenField::default()),
+            docx_rs::FieldCharType::Separate => {
+                if let Some(field) = fields.0.last_mut() {
+                    field.is_past_separate = true;
                 }
             }
-            docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => {
-                let line_break = Run {
-                    text: "\n".to_string(),
-                    style: style.clone(),
-                    href: None,
-                    footnote: None,
-                    inline_box: None,
-                };
-                if !*in_field {
-                    elements.push(HFInline::Run(line_break));
-                } else if *past_separate {
-                    cached_result.push(line_break);
-                }
-            }
-            docx_rs::RunChild::Tab(_) if !*in_field => {
-                elements.push(HFInline::Run(Run {
-                    text: "\t".to_string(),
-                    style: style.clone(),
-                    href: None,
-                    footnote: None,
-                    inline_box: None,
-                }));
-            }
-            docx_rs::RunChild::PTab(tab) if !*in_field => {
-                let alignment = match tab.alignment {
-                    docx_rs::PositionalTabAlignmentType::Center => PositionedTabAlignment::Center,
-                    docx_rs::PositionalTabAlignmentType::Right => PositionedTabAlignment::Right,
-                    docx_rs::PositionalTabAlignmentType::Left => PositionedTabAlignment::Left,
-                };
-                let relative_to = match tab.relative_to {
-                    docx_rs::PositionalTabRelativeTo::Indent => PositionedTabRelativeTo::Indent,
-                    docx_rs::PositionalTabRelativeTo::Margin => PositionedTabRelativeTo::Margin,
-                };
-                let leader = match tab.leader {
-                    docx_rs::TabLeaderType::Dot => TabLeader::Dot,
-                    docx_rs::TabLeaderType::Hyphen => TabLeader::Hyphen,
-                    docx_rs::TabLeaderType::Underscore => TabLeader::Underscore,
-                    _ => TabLeader::None,
-                };
-                elements.push(HFInline::PositionedTab(PositionedTab {
+            docx_rs::FieldCharType::End => fields.close(elements),
+            _ => {}
+        },
+        docx_rs::RunChild::InstrText(instruction) => {
+            fields.read_instruction(match instruction.as_ref() {
+                docx_rs::InstrText::PAGE(_) => Some(HFInline::PageNumber(style.clone())),
+                docx_rs::InstrText::NUMPAGES(_) => Some(HFInline::TotalPages(style.clone())),
+                _ => None,
+            });
+        }
+        docx_rs::RunChild::InstrTextString(value) => {
+            let Some(name) = value.split_whitespace().next() else {
+                return;
+            };
+            fields.read_instruction(if name.eq_ignore_ascii_case("page") {
+                Some(HFInline::PageNumber(style.clone()))
+            } else if name.eq_ignore_ascii_case("numpages") {
+                Some(HFInline::TotalPages(style.clone()))
+            } else {
+                None
+            });
+        }
+        docx_rs::RunChild::Text(text) if !text.text.is_empty() => {
+            fields.put(elements, run(&text.text));
+        }
+        docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => {
+            fields.put(elements, run("\n"));
+        }
+        docx_rs::RunChild::Tab(_) => fields.put(elements, run("\t")),
+        docx_rs::RunChild::PTab(tab) => {
+            let alignment = match tab.alignment {
+                docx_rs::PositionalTabAlignmentType::Center => PositionedTabAlignment::Center,
+                docx_rs::PositionalTabAlignmentType::Right => PositionedTabAlignment::Right,
+                docx_rs::PositionalTabAlignmentType::Left => PositionedTabAlignment::Left,
+            };
+            let relative_to = match tab.relative_to {
+                docx_rs::PositionalTabRelativeTo::Indent => PositionedTabRelativeTo::Indent,
+                docx_rs::PositionalTabRelativeTo::Margin => PositionedTabRelativeTo::Margin,
+            };
+            let leader = match tab.leader {
+                docx_rs::TabLeaderType::Dot => TabLeader::Dot,
+                docx_rs::TabLeaderType::Hyphen => TabLeader::Hyphen,
+                docx_rs::TabLeaderType::Underscore => TabLeader::Underscore,
+                _ => TabLeader::None,
+            };
+            fields.put(
+                elements,
+                HFInline::PositionedTab(PositionedTab {
                     alignment,
                     relative_to,
                     leader,
-                }));
-            }
-            _ => {}
+                }),
+            );
         }
+        _ => {}
     }
 }
 
