@@ -2,6 +2,11 @@ use super::*;
 use std::borrow::Cow;
 use std::collections::HashMap;
 
+#[path = "typst_gen_word_row_rules.rs"]
+mod word_row_rules;
+
+use word_row_rules::{WordCellRules, WordRowRules};
+
 pub(super) fn generate_table(
     out: &mut String,
     table: &Table,
@@ -102,11 +107,7 @@ fn generate_table_inner(
         let _ = writeln!(out, "  inset: {},", format_insets(&padding));
     }
 
-    let num_cols = if !table.column_widths.is_empty() {
-        table.column_widths.len()
-    } else {
-        table.rows.iter().map(|r| r.cells.len()).max().unwrap_or(0)
-    };
+    let num_cols: usize = grid_column_count(table);
 
     if !table.column_widths.is_empty() {
         out.push_str("  columns: (");
@@ -119,22 +120,6 @@ fn generate_table_inner(
         out.push_str("),\n");
     } else if num_cols > 1 {
         let _ = writeln!(out, "  columns: {num_cols},");
-    }
-
-    if !table.use_content_driven_row_heights && table.rows.iter().any(|row| row.height.is_some()) {
-        out.push_str("  rows: (");
-        for (i, row) in table.rows.iter().enumerate() {
-            if i > 0 {
-                out.push_str(", ");
-            }
-            match row.height {
-                Some(height) => {
-                    let _ = write!(out, "{}pt", format_f64(height));
-                }
-                None => out.push_str("auto"),
-            }
-        }
-        out.push_str("),\n");
     }
 
     let mut rowspan_remaining = vec![0usize; num_cols];
@@ -194,6 +179,30 @@ fn generate_table_inner(
     };
     let painted_borders: Option<Vec<Vec<Option<CellBorder>>>> = boundary_band_model
         .map(|_| resolve_boundary_painted_borders(table, num_cols, &repeating_header_boundaries));
+    let word_row_rules: Option<WordRowRules> = painted_borders
+        .as_deref()
+        .filter(|_| boundary_band_model == Some(TableBorderPaintModel::WordPositiveAxisBands))
+        .map(|painted_borders| WordRowRules::new(&table.rows, painted_borders, num_cols));
+
+    if !table.use_content_driven_row_heights && table.rows.iter().any(|row| row.height.is_some()) {
+        out.push_str("  rows: (");
+        for (i, row) in table.rows.iter().enumerate() {
+            if i > 0 {
+                out.push_str(", ");
+            }
+            match row.height {
+                Some(height) => {
+                    let rule_below_pt: f64 = word_row_rules
+                        .as_ref()
+                        .map_or(0.0, |rules| rules.of_cell(i, 1).below_pt);
+                    let _ = write!(out, "{}pt", format_f64(height + rule_below_pt));
+                }
+                None => out.push_str("auto"),
+            }
+        }
+        out.push_str("),\n");
+    }
+
     if heading_strip_row_count > 0 {
         // GT prints the column-letter strip on every page (issue #623); the
         // outermost header level repeats above the print-title headers below.
@@ -206,6 +215,7 @@ fn generate_table_inner(
                 .as_deref()
                 .map(|p| &p[..heading_strip_row_count]),
             boundary_band_model,
+            word_row_rules.as_ref(),
             &table.column_widths,
             num_cols,
             &mut rowspan_remaining,
@@ -232,6 +242,7 @@ fn generate_table_inner(
                 .as_deref()
                 .map(|p| &p[lead_start..lead_start + lead_row_count]),
             boundary_band_model,
+            word_row_rules.as_ref(),
             &table.column_widths,
             num_cols,
             &mut rowspan_remaining,
@@ -263,6 +274,7 @@ fn generate_table_inner(
                 .as_deref()
                 .map(|p| &p[title_start..title_start + header_row_count]),
             boundary_band_model,
+            word_row_rules.as_ref(),
             &table.column_widths,
             num_cols,
             &mut rowspan_remaining,
@@ -283,6 +295,7 @@ fn generate_table_inner(
             .as_deref()
             .map(|p| &p[title_start + header_row_count..]),
         boundary_band_model,
+        word_row_rules.as_ref(),
         &table.column_widths,
         num_cols,
         &mut rowspan_remaining,
@@ -327,6 +340,14 @@ fn generate_table_inner(
     Ok(())
 }
 
+fn grid_column_count(table: &Table) -> usize {
+    if table.column_widths.is_empty() {
+        table.rows.iter().map(|r| r.cells.len()).max().unwrap_or(0)
+    } else {
+        table.column_widths.len()
+    }
+}
+
 /// Keep rows touched by a header-originating rowspan in the same Typst header
 /// block. Typst cannot continue a header cell in the body; splitting such a
 /// merge makes cells in the following rows overflow the available columns.
@@ -354,6 +375,7 @@ fn generate_table_rows(
     row_offset: usize,
     painted_borders: Option<&[Vec<Option<CellBorder>>]>,
     boundary_band_model: Option<TableBorderPaintModel>,
+    word_row_rules: Option<&WordRowRules>,
     // The table's declared column widths, in points, so each cell can bound
     // how wide a framed eojeol may be (issue #626). Empty when the table
     // declares none.
@@ -453,9 +475,13 @@ fn generate_table_rows(
             let clamped_colspan = (cell.col_span as usize).min(remaining).max(1) as u32;
             // `Some` selects the boundary-band regime even when this cell
             // paints nothing; `None` keeps the stroke regime.
+            let word_rules: WordCellRules = word_row_rules.map_or_else(Default::default, |rules| {
+                rules.of_cell(row_offset + row_index, cell.row_span as usize)
+            });
             let boundary_band: Option<BoundaryBandCell> =
                 painted_borders.map(|p| BoundaryBandCell {
                     painted_border: &p[row_index][cell_index],
+                    word_rules,
                     paint_model: boundary_band_model
                         .expect("painted borders require a boundary-band model"),
                     vertical_extent: vertical_band_extent(
@@ -465,6 +491,7 @@ fn generate_table_rows(
                         fixed_row_heights,
                         boundary_band_model.expect("painted borders require a paint model"),
                         default_cell_padding,
+                        word_rules,
                         ctx,
                         &mut row_frame_estimate_cache,
                     ),
@@ -1099,6 +1126,9 @@ fn generate_table_cell(
         || cell.background.is_some()
         || cell.vertical_align.is_some()
         || cell.padding.is_some()
+        || boundary_band
+            .as_ref()
+            .is_some_and(|band| band.word_rules != WordCellRules::default())
         || seats_on_row_line;
 
     let enclosing_cell_seats_on_descender: bool = ctx.cell_seats_text_on_descender;
@@ -1143,8 +1173,6 @@ fn generate_table_cell(
         && row_height.is_some();
     ctx.cell_vertical_align = effective_vertical_align;
 
-    let paints_boundary_bands: bool = boundary_band.is_some();
-
     if needs_cell_fn {
         out.push_str(indent);
         out.push_str("table.cell(");
@@ -1153,7 +1181,7 @@ fn generate_table_cell(
             cell,
             clamped_colspan,
             default_cell_padding,
-            paints_boundary_bands,
+            boundary_band.as_ref(),
             ctx.table_uses_powerpoint_line_box,
             seats_on_row_line.then_some(CellVerticalAlign::Center),
         );
@@ -1173,7 +1201,7 @@ fn generate_table_cell(
     }
 
     if let Some(band) = &boundary_band {
-        let inset: Insets = cell_inset_with_border(cell, default_cell_padding);
+        let inset: Insets = cell_layout_inset(cell, default_cell_padding, Some(band));
         if let Some(border) = band.painted_border {
             match band.paint_model {
                 TableBorderPaintModel::ExcelBoundaryBands => {
@@ -1196,6 +1224,7 @@ fn generate_table_cell(
                         out,
                         border,
                         inset,
+                        band.word_rules,
                         &band.vertical_extent,
                     );
                 }
@@ -1765,9 +1794,10 @@ mod sparkline_tests {
 const WRITER_TABLE_CELL_X_ORIGIN_SEAT_PT: f64 = 0.1;
 
 /// The translation from Typst's cell track to Writer's positive-axis content
-/// seat. A resolved boundary owner adds its painted band only to the following
-/// cell, exactly like the band itself; the borderless x seat applies to every
-/// DOCX cell without changing its layout measure.
+/// seat. A resolved boundary owner adds its painted vertical band only to the
+/// following cell, exactly like the band itself; the borderless x seat applies to
+/// every DOCX cell without changing its layout measure. The room of a horizontal
+/// rule is part of the cell's inset ([`cell_layout_inset`]).
 fn word_cell_content_shift(boundary_band: &Option<BoundaryBandCell<'_>>) -> Option<(f64, f64)> {
     let band = boundary_band.as_ref()?;
     if band.paint_model != TableBorderPaintModel::WordPositiveAxisBands {
@@ -1778,12 +1808,7 @@ fn word_cell_content_shift(boundary_band: &Option<BoundaryBandCell<'_>>) -> Opti
         .as_ref()
         .and_then(|border| border.left.as_ref())
         .map_or(0.0, |side| word_pdf_border_side(side).width / 2.0);
-    let dy = band
-        .painted_border
-        .as_ref()
-        .and_then(|border| border.top.as_ref())
-        .map_or(0.0, |side| word_pdf_border_side(side).width);
-    Some((WRITER_TABLE_CELL_X_ORIGIN_SEAT_PT + border_dx, dy))
+    Some((WRITER_TABLE_CELL_X_ORIGIN_SEAT_PT + border_dx, 0.0))
 }
 
 /// Excel centres a filled horizontal merge on the visible positive-axis
@@ -1950,12 +1975,14 @@ pub(super) fn format_geometry(value: f64) -> String {
 
 /// The cell's inset, with the layout space its horizontal borders occupy.
 ///
-/// Typst draws our per-cell strokes without reserving room for them, but Word
-/// counts a border's width in the row height. Each horizontal border is shared
-/// between the rows above and below it, so each cell takes half (issues #500,
-/// #503). PowerPoint table borders sit on row boundaries and do not add to the
+/// Typst draws our per-cell strokes without reserving room for them. Each horizontal
+/// border is shared between the rows above and below it, so each cell takes half
+/// (issues #500, #503). PowerPoint table borders sit on row boundaries and do not add to the
 /// row track; that path emits the cell padding without this border adjustment
 /// (issue #1914).
+///
+/// This holds for the spreadsheet tables. A Word table has its own rule
+/// ([`cell_layout_inset`]).
 fn cell_inset_with_border(cell: &TableCell, default_cell_padding: Insets) -> Insets {
     let padding: Insets = cell.padding.unwrap_or(default_cell_padding);
     let Some(border) = &cell.border else {
@@ -1966,6 +1993,21 @@ fn cell_inset_with_border(cell: &TableCell, default_cell_padding: Insets) -> Ins
         top: padding.top + half(&border.top),
         bottom: padding.bottom + half(&border.bottom),
         ..padding
+    }
+}
+
+/// The inset that a cell is laid out with: that of [`cell_inset_with_border`], or in a
+/// Word table its padding and the whole rules that the cell makes room for.
+fn cell_layout_inset(
+    cell: &TableCell,
+    default_cell_padding: Insets,
+    boundary_band: Option<&BoundaryBandCell<'_>>,
+) -> Insets {
+    match boundary_band {
+        Some(band) if band.paint_model == TableBorderPaintModel::WordPositiveAxisBands => band
+            .word_rules
+            .add_to(cell.padding.unwrap_or(default_cell_padding)),
+        _ => cell_inset_with_border(cell, default_cell_padding),
     }
 }
 
@@ -2517,6 +2559,8 @@ struct BoundaryBandCell<'a> {
     /// The sides this cell paints after shared-boundary resolution. `None`
     /// paints nothing but still selects the band regime (no cell stroke).
     painted_border: &'a Option<CellBorder>,
+    /// The rules of a Word table that the cell makes room for; none elsewhere.
+    word_rules: WordCellRules,
     /// The source application's placement convention for those bands.
     paint_model: TableBorderPaintModel,
     /// How far this cell's vertical bands may extend.
@@ -2577,13 +2621,14 @@ fn vertical_band_extent(
     fixed_row_heights: bool,
     paint_model: TableBorderPaintModel,
     default_cell_padding: Insets,
+    word_rules: WordCellRules,
     ctx: &GenCtx,
     row_frame_estimate_cache: &mut Option<Option<f64>>,
 ) -> VerticalBandExtent {
     if let Some(frame_height_pt) =
         fixed_spanned_row_height(rows, row_index, cell.row_span, fixed_row_heights)
     {
-        return VerticalBandExtent::FrameHeight(frame_height_pt);
+        return VerticalBandExtent::FrameHeight(frame_height_pt + word_rules.below_pt);
     }
     if paint_model == TableBorderPaintModel::WordPositiveAxisBands {
         return VerticalBandExtent::CompletedCell;
@@ -2693,9 +2738,9 @@ fn auto_row_frame_height_estimate_pt(
 
 /// The height a table in a header or footer story's flow takes, in points:
 /// each row's exact height, or the taller of its `atLeast` floor and its
-/// tallest cell (issue #2250), and the whole of its outer borders.
+/// tallest cell (issue #2250) with the rule above it, and the rule below the table.
 ///
-/// A cell is its insets plus what it holds: paragraphs, each on the line box
+/// A cell is its margins plus what it holds: paragraphs, each on the line box
 /// this file draws it in, with as many lines as its words wrap to and its
 /// `w:spacing` gaps, and pictures, drawing groups and nested tables at their own
 /// heights (issue #3031). A docxide-pdf lesson plan's one-row header table of
@@ -2716,6 +2761,12 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
         bottom: 5.0,
         left: 5.0,
     });
+    let num_cols: usize = grid_column_count(table);
+    let word_row_rules = WordRowRules::new(
+        &table.rows,
+        &resolve_boundary_painted_borders(table, num_cols, &[]),
+        num_cols,
+    );
     let mut rows_pt: Vec<f64> = Vec::with_capacity(table.rows.len());
     // For each column the rows that a merged cell above still covers.
     let mut covered_rows: Vec<usize> = vec![0; table.column_widths.len()];
@@ -2728,6 +2779,7 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
             takes_east_asian_metrics: !table.seats_bottom_aligned_text_on_descender
                 && (has_east_asian_text || row_is_set_in_east_asian_face(row)),
         };
+        let rule_above_pt: f64 = word_row_rules.of_cell(row_index, 1).above_pt;
         let mut row_pt: f64 = row.minimum_height.unwrap_or(0.0);
         let mut column: usize = 0;
         for cell in &row.cells {
@@ -2745,7 +2797,7 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
                 .filter(|widths| !widths.is_empty())
                 .map_or(f64::INFINITY, |widths| widths.iter().sum());
             column = columns.end;
-            let inset: Insets = cell_inset_with_border(cell, default_cell_padding);
+            let inset: Insets = cell.padding.unwrap_or(default_cell_padding);
             let content_pt: f64 = word_story_cell_content_height_pt(
                 &cell.content,
                 width_pt - inset.left - inset.right,
@@ -2756,7 +2808,7 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
             let cell_pt: f64 = inset.top + content_pt + inset.bottom;
             if cell.row_span > 1 {
                 let end: usize = (row_index + cell.row_span as usize).min(table.rows.len());
-                merged_cells.push((row_index, end, cell_pt));
+                merged_cells.push((row_index, end, cell_pt + rule_above_pt));
                 if let Some(covered) = covered_rows.get_mut(columns) {
                     covered.fill(cell.row_span as usize);
                 }
@@ -2764,7 +2816,7 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
                 row_pt = row_pt.max(cell_pt);
             }
         }
-        rows_pt.push(row.height.unwrap_or(row_pt));
+        rows_pt.push(row.height.unwrap_or(row_pt + rule_above_pt));
         for (first, end, cell_pt) in &merged_cells {
             if *end != row_index + 1 {
                 continue;
@@ -2783,26 +2835,7 @@ pub(super) fn word_story_table_height_pt(table: &Table, line_grid_pitch: Option<
             *rows = rows.saturating_sub(1);
         }
     }
-    rows_pt.iter().sum::<f64>() + word_story_table_outer_border_pt(table)
-}
-
-/// What the top border of a story table's first row and the bottom border of its
-/// last add to its rows, in points. The rows hold half of each
-/// ([`cell_inset_with_border`]) and Word sets the lines above and below the table
-/// clear of them: around tables of one, two and four rows with 0.5pt borders, and
-/// one of 3pt, native Word for Mac leaves one border more than there are rows
-/// (issue #2411).
-pub(super) fn word_story_table_outer_border_pt(table: &Table) -> f64 {
-    let widest_pt = |row: Option<&TableRow>, side: fn(&CellBorder) -> &Option<BorderSide>| -> f64 {
-        row.into_iter()
-            .flat_map(|row| &row.cells)
-            .filter_map(|cell| side(cell.border.as_ref()?).as_ref())
-            .map(|side| side.width)
-            .fold(0.0, f64::max)
-    };
-    let top_pt: f64 = widest_pt(table.rows.first(), |border| &border.top);
-    let bottom_pt: f64 = widest_pt(table.rows.last(), |border| &border.bottom);
-    (top_pt + bottom_pt) / 2.0
+    rows_pt.iter().sum::<f64>() + word_row_rules.below_table_pt()
 }
 
 /// The height of what a story table's cell holds, as
@@ -2913,6 +2946,7 @@ fn write_word_positive_axis_border_overlays(
     out: &mut String,
     border: &CellBorder,
     inset: Insets,
+    word_rules: WordCellRules,
     vertical_extent: &VerticalBandExtent,
 ) {
     let completed_verticals = matches!(vertical_extent, VerticalBandExtent::CompletedCell);
@@ -2920,7 +2954,12 @@ fn write_word_positive_axis_border_overlays(
         write_word_horizontal_border(out, side, inset, true);
     }
     if let Some(side) = &border.bottom {
-        write_word_horizontal_border(out, side, inset, false);
+        // The rule starts at the boundary, which lies above the room it takes.
+        let to_boundary = Insets {
+            bottom: inset.bottom - word_rules.below_pt,
+            ..inset
+        };
+        write_word_horizontal_border(out, side, to_boundary, false);
     }
     if let Some(side) = &border.left
         && !completed_verticals
@@ -3526,7 +3565,7 @@ fn write_cell_params(
     cell: &TableCell,
     clamped_colspan: u32,
     default_cell_padding: Insets,
-    paints_boundary_bands: bool,
+    boundary_band: Option<&BoundaryBandCell<'_>>,
     uses_powerpoint_table_layout: bool,
     // Emit centering for cells sharing the tight-row seat, including horizontal
     // bottom merges and cells inheriting centering from the table default.
@@ -3555,9 +3594,9 @@ fn write_cell_params(
     let inset: Insets = if uses_powerpoint_table_layout {
         cell.padding.unwrap_or(default_cell_padding)
     } else {
-        cell_inset_with_border(cell, default_cell_padding)
+        cell_layout_inset(cell, default_cell_padding, boundary_band)
     };
-    if cell.padding.is_some() || cell.border.is_some() {
+    if cell.padding.is_some() || cell.border.is_some() || inset != default_cell_padding {
         write_param(
             out,
             &mut first,
@@ -3569,7 +3608,9 @@ fn write_cell_params(
     // Excel's measured bands (#619) or Word's positive-axis rectangles
     // (#724). The
     // `inset` above still reserves the border's layout space either way.
-    if !paints_boundary_bands && let Some(ref border) = cell.border {
+    if boundary_band.is_none()
+        && let Some(ref border) = cell.border
+    {
         let stroke = format_cell_stroke(border);
         if !stroke.is_empty() {
             write_param(out, &mut first, &stroke);

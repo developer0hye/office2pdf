@@ -1,0 +1,1463 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 201.6,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 210.72,
+        "x": 72.0,
+        "y": 653.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-f74773955ad4",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 201.6,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 210.72,
+        "x": 72.0,
+        "y": 521.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-80e55ba27947",
+      "region": "left"
+    },
+    {
+      "area_pt2": 173.7216,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 31.2,
+        "x": 182.88,
+        "y": 177.6
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-d965c7c17ffe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 164.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 31.2,
+        "x": 182.88,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-b018998d89a8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 164.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 31.2,
+        "x": 182.88,
+        "y": 161.76
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-1fc0c5dca04e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 149.2992,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 24.48,
+        "x": 78.72,
+        "y": 177.6
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-1361779858a6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 111.5136,
+      "bbox_pt": {
+        "height": 28.8,
+        "width": 102.24,
+        "x": 74.88,
+        "y": 358.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-fa6f932e930f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 109.2096,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 210.24,
+        "x": 73.44,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-dc056788d38a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 105.0624,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 214.56,
+        "x": 72.0,
+        "y": 206.4
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-26656f3a5918",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 103.4496,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 102.24,
+        "x": 74.88,
+        "y": 89.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-994123c015de",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 102.2976,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 213.12,
+        "x": 72.0,
+        "y": 293.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-9827e28d501a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 100.4544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 104.64,
+        "x": 177.6,
+        "y": 557.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-9a87d1bee9e5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.4544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 104.64,
+        "x": 72.48,
+        "y": 557.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-70b75abf0df5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 90.3168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 16.32,
+        "x": 78.72,
+        "y": 161.76
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-9c79a9a311dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 90.3168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 16.32,
+        "x": 78.72,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-94e55a9537ee",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 28.32,
+        "width": 102.24,
+        "x": 74.88,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-921dc86fd4eb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 25.44,
+        "width": 102.24,
+        "x": 74.88,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-0f636197d82e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 25.44,
+        "width": 102.24,
+        "x": 74.88,
+        "y": 470.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2a828b6757d1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 54.6048,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 102.24,
+        "x": 74.88,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7072789cdc76",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.5312,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 105.12,
+        "x": 177.12,
+        "y": 242.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-3b196b97a36e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 94.56,
+        "y": 161.76
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-8e14daa72e58",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 94.56,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-de6b6951cf0b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 91.68,
+        "y": 298.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f30009aea87e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 91.68,
+        "y": 416.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-93ac0bb82e67",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 91.68,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ec0040bc46db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 118.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-e6a999f24ad6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 89.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-913e841e63d8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 442.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-4e3ca36a3206",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 439.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-cfaa65e94c95",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-838bfa1374a5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 495.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-041919179e8e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 386.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-bde8987dd439",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 358.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-fd691030e222",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-e53bcfed9da0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 102.24,
+        "x": 180.0,
+        "y": 100.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-2b8e235325ed",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 101.76,
+        "x": 75.36,
+        "y": 439.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-b2f45b03dffc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 101.76,
+        "x": 75.36,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the rule has the place, width and color it has in Word, within 0.2pt. Word's export cuts vertical rules at the rows, so the pixels where rules meet differ."
+      },
+      "id": "p1-9cd73c928de6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 76.32,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-47de9d25c81f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 181.44,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-6cb85566e275",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 76.32,
+        "y": 172.8
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-ede02fe7e1bc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 76.32,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-a3249795b140",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 181.44,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-7145e392fc46",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 181.44,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-af8454f5b55f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 181.44,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-250b5e540d8d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 76.32,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-d074dd155502",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 76.32,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-72d3dbfa7187",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 76.32,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-79c5e4121505",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 181.44,
+        "y": 175.68
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-f4eba2136058",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 100.8,
+        "x": 181.44,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-c22cb26a7c45",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 79.2,
+        "y": 416.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-fdd39c24ea88",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 79.2,
+        "y": 298.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-beaccd937ca0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 79.2,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5bc302c29b81",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 260.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6f6b0ac9b008",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 78.24,
+        "y": 248.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-940e318db528",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 196.32,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1c71eba73e93",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 196.32,
+        "y": 299.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-647f3abd2d77",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 196.32,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2e2686cb4371",
+      "region": "center"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 105.12,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-0a10b19010a1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 216.48,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-56daea71c787",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 105.12,
+        "y": 177.6
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-c84b6d8c45dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 216.0,
+        "y": 177.12
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-afd1926968c0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1d7313fb46c8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 84.48,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a6e82ee75da6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 117.6,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ba8c6d6f8de5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 204.96,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d9f6cfc1279f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 204.96,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-474ddeb92f38",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ce8ad105dd6e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 299.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ab9b311fe1e6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.92,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-21901011324b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 206.4,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6dd680dacf20",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 189.6,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b613025b95fa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.92,
+        "y": 299.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e3ad323636e4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.92,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ef4fff055e11",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 189.6,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-16ee32642944",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 216.96,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bc61b7e303ea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 215.52,
+        "y": 248.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5375d8a1c104",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 190.56,
+        "y": 418.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-df13b8709d21",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 190.56,
+        "y": 107.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-eb83cbec27a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 190.56,
+        "y": 299.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a6c79a8e1d88",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 105.6,
+        "y": 105.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-19f1e876950b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 194.88,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e93820ae2655",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 194.88,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-950e3cc55da4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 98.4,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ddd3169b080b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 200.16,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-03129f633d83",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 123.36,
+        "y": 144.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2078f934f5d7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.32,
+        "x": 200.16,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-324374751136",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 105.6,
+        "y": 161.28
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-b6a724bdf6b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 104.64,
+        "y": 248.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7dd26bd4d850",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 150.72,
+        "y": 142.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text stands in its row where Word has it, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5cf20d8345ab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 216.96,
+        "y": 161.76
+      },
+      "disposition": {
+        "issue": "#3083",
+        "kind": "issue",
+        "note": "Read the crop: the double rules stand at the right heights, but cross at the corners where Word closes them around each cell, and the text of the cells starts 1.4pt further left."
+      },
+      "id": "p1-9d3c39d55f89",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 90,
+    "duplicate": 0,
+    "total": 90,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

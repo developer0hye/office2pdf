@@ -505,12 +505,14 @@ fn extract_raw_rows(
                 Some(minimum_height.map_or(picture_floor, |floor| floor.max(picture_floor)));
         }
 
-        align_top_oriented_cells_to_row_vertical_margins(&mut cells, default_cell_padding);
-
+        // Word adds both margins to a least height, and the lower one to an exact height
+        // (measured in Word for Mac 16.118, issue #3079).
+        let (above_pt, below_pt) =
+            share_the_widest_vertical_margins(&mut cells, default_cell_padding);
         raw_rows.push(RawRow {
             cells,
-            height,
-            minimum_height,
+            height: height.map(|height| height + below_pt),
+            minimum_height: minimum_height.map(|floor| floor + above_pt + below_pt),
             cant_split: false,
         });
     }
@@ -584,38 +586,34 @@ fn run_in_cell_floating_picture_height(run: &docx_rs::Run) -> Option<f64> {
         .reduce(f64::max)
 }
 
-fn align_top_oriented_cells_to_row_vertical_margins(
+/// Give every cell of a row the widest upper and the widest lower margin of its cells,
+/// as Word does whatever the alignment of the cells is, and return the two in points.
+/// A margin of the table counts only through a cell that states none for that side
+/// (measured in Word for Mac 16.118, issue #3079). The margins that a region of a table
+/// style states are applied later, and are neither shared nor counted in the row height.
+fn share_the_widest_vertical_margins(
     cells: &mut [RawCell],
     default_cell_padding: Option<Insets>,
-) {
-    let Some(default_cell_padding) = default_cell_padding else {
-        return;
-    };
-
-    let top_oriented =
-        |cell: &&RawCell| matches!(cell.vertical_align, None | Some(CellVerticalAlign::Top));
-    let max_top = cells
+) -> (f64, f64) {
+    let (above_pt, below_pt) = cells
         .iter()
-        .filter(top_oriented)
-        .map(|cell| cell.padding.unwrap_or(default_cell_padding).top)
-        .fold(default_cell_padding.top, f64::max);
-    let max_bottom = cells
-        .iter()
-        .filter(top_oriented)
-        .map(|cell| cell.padding.unwrap_or(default_cell_padding).bottom)
-        .fold(default_cell_padding.bottom, f64::max);
-
-    for cell in cells
-        .iter_mut()
-        .filter(|cell| matches!(cell.vertical_align, None | Some(CellVerticalAlign::Top)))
-    {
-        let mut effective_padding = cell.padding.unwrap_or(default_cell_padding);
-        if effective_padding.top != max_top || effective_padding.bottom != max_bottom {
-            effective_padding.top = max_top;
-            effective_padding.bottom = max_bottom;
-            cell.padding = Some(effective_padding);
+        .filter_map(|cell| cell.padding.or(default_cell_padding))
+        .fold((0.0, 0.0), |(above, below): (f64, f64), margins| {
+            (above.max(margins.top), below.max(margins.bottom))
+        });
+    for cell in cells {
+        let Some(margins) = cell.padding.or(default_cell_padding) else {
+            continue;
+        };
+        if margins.top != above_pt || margins.bottom != below_pt {
+            cell.padding = Some(Insets {
+                top: above_pt,
+                bottom: below_pt,
+                ..margins
+            });
         }
     }
+    (above_pt, below_pt)
 }
 
 fn apply_conditional_table_style(
@@ -642,8 +640,8 @@ fn apply_conditional_table_style(
             // while an unstated side can still inherit the table style.
             cell.border = merge_cell_border_with_direct(&style.border, &cell.border_spec);
             // A conditional region's `w:tcMar` applies only where that region
-            // is active. Direct per-cell margins were resolved before this
-            // pass and keep precedence.
+            // is active. Margins that the cell states itself, or took from its
+            // row, were resolved before this pass and keep precedence.
             if cell.padding.is_none() {
                 cell.padding = style.padding;
             }

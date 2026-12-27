@@ -1281,7 +1281,7 @@ fn test_table_row_uses_largest_effective_vertical_cell_margins() {
             bottom: 15.0,
             left: 10.0,
         }),
-        "Word aligns top-oriented cell content using the row's largest effective vertical margins"
+        "every cell takes the widest upper and lower margin of its row"
     );
 }
 

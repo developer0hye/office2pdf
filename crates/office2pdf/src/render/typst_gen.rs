@@ -5076,10 +5076,7 @@ fn generate_page_anchored_hf_elements(
                         is_footer,
                     );
                     if is_footer {
-                        // Word's table ends below its last border, and the
-                        // drawn one ends above it.
-                        let border_pt: f64 = tables::word_story_table_outer_border_pt(table);
-                        ("bottom", -(distance_pt + border_pt))
+                        ("bottom", -distance_pt)
                     } else {
                         ("top", distance_pt)
                     }

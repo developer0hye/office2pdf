@@ -1737,13 +1737,15 @@ pub enum TableBorderPaintModel {
 pub struct TableRow {
     pub cells: Vec<TableCell>,
     /// The row's fixed height in points, from a `w:trHeight` whose
-    /// `@w:hRule` is `exact`.
+    /// `@w:hRule` is `exact`. In Word the rule above the row is part of it, and the
+    /// widest lower margin of its cells comes on top.
     pub height: Option<f64>,
     /// The row's floor in points. Word supplies it through a `w:trHeight`
     /// whose `@w:hRule` is `atLeast` (the schema default); PowerPoint supplies
     /// the same growable constraint through `a:tr/@h`. The row is at least
     /// this tall and grows past it for taller content, which separates it from
-    /// [`Self::height`] (issues #965 and #1253).
+    /// [`Self::height`] (issues #965 and #1253). The margins of the cells are part of
+    /// it, the rule above a Word row is not.
     pub minimum_height: Option<f64>,
     /// Word's `w:cantSplit`: the row moves whole to the next page rather
     /// than continuing there (issue #2217).
