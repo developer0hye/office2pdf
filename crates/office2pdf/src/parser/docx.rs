@@ -49,6 +49,7 @@ use self::media::{
     DrawingTextBoxPlacement, describe_group, extract_drawing_image,
     extract_drawing_text_box_blocks, extract_shape_image, extract_vml_shape_text_box,
     group_picture_frame, inline_drawing_box, inline_group_box, inline_picture_box,
+    is_inline_shape_picture,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -1478,9 +1479,9 @@ struct RunChildrenMedia {
     /// paragraph's own line, so they ride the run rather than becoming flow
     /// blocks beneath it (issue #1690).
     inline_text_boxes: Vec<InlineTextBox>,
-    /// The `wp:inline` pictures this run holds when they share their
-    /// paragraph with text, each boxed at its extent: like the text boxes,
-    /// they ride the line (issue #2227).
+    /// The pictures without a position that this run holds when they share
+    /// their paragraph with text, each boxed at its extent: like the text
+    /// boxes, they ride the line (issues #2227 and #2503).
     inline_pictures: Vec<InlineTextBox>,
 }
 
@@ -1535,21 +1536,20 @@ fn split_run_at_note_references<'a>(
 
 /// Give each `wp:inline` picture of a content part a part of its own, so a
 /// picture riding its paragraph's line keeps its place among the run's text
-/// (issue #2227). Other parts pass through unchanged.
+/// (issue #2227). The picture of an embedded object without a position is one
+/// too (issue #2503). Other parts pass through unchanged.
 fn split_content_at_inline_pictures(part: RunLayoutPart) -> Vec<RunLayoutPart> {
     let RunLayoutPart::Content(run) = part else {
         return vec![part];
     };
-    let is_inline_picture = |child: &docx_rs::RunChild| {
-        matches!(
-            child,
-            docx_rs::RunChild::Drawing(drawing)
-                if matches!(
-                    &drawing.data,
-                    Some(docx_rs::DrawingData::Pic(pic))
-                        if pic.position_type == docx_rs::DrawingPositionType::Inline
-                )
-        )
+    let is_inline_picture = |child: &docx_rs::RunChild| match child {
+        docx_rs::RunChild::Drawing(drawing) => matches!(
+            &drawing.data,
+            Some(docx_rs::DrawingData::Pic(pic))
+                if pic.position_type == docx_rs::DrawingPositionType::Inline
+        ),
+        docx_rs::RunChild::Shape(shape) => is_inline_shape_picture(shape),
+        _ => false,
     };
     if run.children.len() < 2 || !run.children.iter().any(is_inline_picture) {
         return vec![RunLayoutPart::Content(run)];
@@ -1588,6 +1588,12 @@ fn line_text_by_layout_fragment(
     let mut fragments: Vec<bool> = vec![false];
     let mut drawings: usize = 0;
     for (run, _) in linked_runs(&para.children, &HyperlinkMap::new()) {
+        let is_raised = || {
+            serde_json::to_value(&run.run_property)
+                .ok()
+                .and_then(|properties| docx_raised_text::of_run(&properties))
+                .is_some_and(|raise_pt| raise_pt != 0.0)
+        };
         for child in &run.children {
             let is_line_text: bool = match child {
                 docx_rs::RunChild::Text(text) => !text.text.is_empty(),
@@ -1599,12 +1605,9 @@ fn line_text_by_layout_fragment(
                 docx_rs::RunChild::Break(_) | docx_rs::RunChild::CarriageReturn(_) => true,
                 docx_rs::RunChild::Drawing(_) => {
                     drawings += 1;
-                    drawing_shapes.is_inline_group(drawings - 1)
-                        || serde_json::to_value(&run.run_property)
-                            .ok()
-                            .and_then(|properties| docx_raised_text::of_run(&properties))
-                            .is_some_and(|raise_pt| raise_pt != 0.0)
+                    drawing_shapes.is_inline_group(drawings - 1) || is_raised()
                 }
+                docx_rs::RunChild::Shape(shape) => is_inline_shape_picture(shape) && is_raised(),
                 _ => false,
             };
             if is_line_text {
@@ -1664,7 +1667,7 @@ fn paragraph_has_visible_background(
 
 /// Scan a run segment's children for drawings and VML shapes.
 /// Extracted images are pushed to `inline_images`, except that a sized
-/// `wp:inline` picture is returned in `RunChildrenMedia` when
+/// picture without a position is returned in `RunChildrenMedia` when
 /// `pictures_ride_runs`; text boxes are returned there too. `anchor_run` says
 /// where the drawings of the run are anchored.
 #[allow(clippy::too_many_arguments)]
@@ -1731,12 +1734,7 @@ fn extract_run_children_media(
                     &metadata,
                 ) {
                     Some(Block::Image(image)) if pictures_ride_runs => {
-                        match (image.width, image.height) {
-                            (Some(width), Some(height)) => {
-                                inline_pictures.push(inline_picture_box(image, width, height));
-                            }
-                            _ => inline_images.push(Block::Image(image)),
-                        }
+                        put_on_line(image, &mut inline_pictures, inline_images);
                     }
                     Some(img_block) => inline_images.push(img_block),
                     None => {}
@@ -1784,8 +1782,14 @@ fn extract_run_children_media(
                 text_box_blocks.extend(vml_text_box.into_blocks());
             }
 
-            if let Some(img_block) = extract_shape_image(shape, images, description) {
-                inline_images.push(img_block);
+            match extract_shape_image(shape, images, description) {
+                Some(Block::Image(image))
+                    if pictures_ride_runs && is_inline_shape_picture(shape) =>
+                {
+                    put_on_line(image, &mut inline_pictures, inline_images);
+                }
+                Some(img_block) => inline_images.push(img_block),
+                None => {}
             }
         }
     }
@@ -1794,6 +1798,20 @@ fn extract_run_children_media(
         text_box_blocks,
         inline_text_boxes,
         inline_pictures,
+    }
+}
+
+/// Box a picture for the line of its run. One without a size stays a block.
+fn put_on_line(
+    image: ImageData,
+    inline_pictures: &mut Vec<InlineTextBox>,
+    inline_images: &mut Vec<Block>,
+) {
+    match (image.width, image.height) {
+        (Some(width), Some(height)) => {
+            inline_pictures.push(inline_picture_box(image, width, height));
+        }
+        _ => inline_images.push(Block::Image(image)),
     }
 }
 

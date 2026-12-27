@@ -223,6 +223,12 @@ pub(super) fn extract_drawing_image(
     }
 }
 
+/// Whether a VML shape is a picture that stands on the line of its run, as that of an
+/// embedded object does.
+pub(super) fn is_inline_shape_picture(shape: &docx_rs::Shape) -> bool {
+    shape.image_data.is_some() && !shape.style.as_deref().is_some_and(is_positioned_vml_shape)
+}
+
 pub(super) fn extract_shape_image(
     shape: &docx_rs::Shape,
     images: &ImageMap,
