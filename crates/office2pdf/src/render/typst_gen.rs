@@ -1840,6 +1840,7 @@ fn generate_fixed_page(
     let size = resolve_page_size(&page.size, options);
     ctx.breaks_hangul_at_eojeol = false;
     ctx.available_measure_pt = None;
+    ctx.default_tab_width_pt = SLIDE_DEFAULT_TAB_WIDTH_PT;
     // Slides use zero margins — all positioning is absolute
     if let Some(ref gradient) = page.background_gradient {
         let _ = write!(
@@ -9711,7 +9712,7 @@ fn generate_fixed_text_paragraph(
                 out,
                 &para.runs,
                 tab_stops,
-                paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+                paragraph_default_tab_width_pt(style, SLIDE_DEFAULT_TAB_WIDTH_PT),
             );
         });
     } else {
@@ -9723,7 +9724,7 @@ fn generate_fixed_text_paragraph(
             &para.runs,
             style,
             tab_stops,
-            paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+            paragraph_default_tab_width_pt(style, SLIDE_DEFAULT_TAB_WIDTH_PT),
             // PowerPoint splits Korean mid-word, so a slide's text box already
             // sits on the engine default.
             // TODO(#626): the text of a Word cached diagram lands here too and keeps

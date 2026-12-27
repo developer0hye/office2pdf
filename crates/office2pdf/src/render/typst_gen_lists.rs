@@ -1140,7 +1140,7 @@ fn write_fixed_text_list_item_paragraph(
             out,
             runs,
             tab_stops.as_deref(),
-            paragraph_default_tab_width_pt(style, DEFAULT_TAB_WIDTH_PT),
+            paragraph_default_tab_width_pt(style, SLIDE_DEFAULT_TAB_WIDTH_PT),
             EojeolWrap::Syllable,
         );
     });

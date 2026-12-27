@@ -36,6 +36,9 @@ pub(super) const DEFAULT_TAB_WIDTH_PT: f64 = 36.0;
 /// East Asian Word's default tab stop (800 twips) when settings.xml omits
 /// `w:defaultTabStop`.
 pub(super) const EAST_ASIAN_DEFAULT_TAB_WIDTH_PT: f64 = 40.0;
+/// The interval of a slide whose `a:pPr` and list styles state no `defTabSz`: 914,400 EMU
+/// in PowerPoint (issue #2954).
+pub(super) const SLIDE_DEFAULT_TAB_WIDTH_PT: f64 = 72.0;
 const PPTX_SOFT_LINE_BREAK_CHAR: char = '\u{000B}';
 /// In-text marker the PPTX parser places between a Hangul syllable and
 /// following terminal punctuation (issue #438); never emitted literally.
