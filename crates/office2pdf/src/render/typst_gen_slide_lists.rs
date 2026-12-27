@@ -1,4 +1,4 @@
-//! Lists in the text boxes of a slide.
+//! Lists in the text boxes and table cells of a slide.
 //!
 //! PowerPoint has no lists, only paragraphs that start with a marker. Each has the line box
 //! of its own text and its own indent and alignment, and between two of them stands the
@@ -28,11 +28,13 @@ impl LevelNumbers {
     }
 }
 
+/// Write a list. Without a `baseline_mode`, as in a table cell, its lines stay where the
+/// layout puts them.
 pub(in crate::render::typst_gen) fn generate_slide_list(
     out: &mut String,
     list: &List,
     available_width_pt: Option<f64>,
-    baseline_mode: PowerPointBaselineMode,
+    baseline_mode: Option<PowerPointBaselineMode>,
 ) {
     let paragraphs: Vec<&Paragraph> = list.items.iter().flat_map(|item| &item.content).collect();
     let (Some(first), Some(last)) = (paragraphs.first(), paragraphs.last()) else {
@@ -64,8 +66,8 @@ pub(in crate::render::typst_gen) fn generate_slide_list(
                 fixed_text_list_marker(level_style.kind, &level_style, number, &paragraph.runs)
             };
             let baseline_snap: Option<PowerPointBaselineSnap> = baseline_mode
-                .for_paragraph(&paragraph.runs, &paragraph.style)
-                .filter(|_| !is_blank);
+                .filter(|_| !is_blank)
+                .and_then(|mode| mode.for_paragraph(&paragraph.runs, &paragraph.style));
             if let Some(snap) = baseline_snap {
                 snap.write_open(out);
             }

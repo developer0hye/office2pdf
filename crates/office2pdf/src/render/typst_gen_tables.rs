@@ -3793,7 +3793,13 @@ fn generate_cell_content(
             )
         })
         .count();
-    let stacks_multiple_blocks: bool = rendered_block_count > 1;
+    let slide_cell_end_surplus_pt: f64 = if ctx.table_uses_powerpoint_line_box {
+        slide_cell_end_surplus_pt(blocks)
+    } else {
+        0.0
+    };
+    // The surplus follows the last block as another one.
+    let stacks_multiple_blocks: bool = rendered_block_count > 1 || slide_cell_end_surplus_pt > 0.0;
     let mut pending_floating_images: Vec<&FloatingImage> = Vec::new();
     for (i, block) in blocks.iter().enumerate() {
         if !pending_floating_images.is_empty()
@@ -3857,7 +3863,9 @@ fn generate_cell_content(
             Block::FloatingShape(fs) => generate_floating_shape(out, fs, ctx),
             Block::DrawingGroup(group) => generate_drawing_group(out, group, ctx)?,
             Block::List(list) => {
-                if can_render_fixed_text_list_inline(list) {
+                if ctx.table_uses_powerpoint_line_box {
+                    generate_slide_list(out, list, None, None);
+                } else if can_render_fixed_text_list_inline(list) {
                     generate_fixed_text_list(out, list);
                 } else {
                     // No wrapper settings reach a cell list, so it has no
@@ -3891,7 +3899,24 @@ fn generate_cell_content(
     if !pending_floating_images.is_empty() {
         generate_cell_floating_images(out, &pending_floating_images, ctx);
     }
+    if slide_cell_end_surplus_pt > 0.0 {
+        out.push('\n');
+        write_explicit_vertical_space(out, -slide_cell_end_surplus_pt);
+    }
     Ok(())
+}
+
+/// The [`powerpoint_cell_end_surplus_pt`] of the paragraph that ends a slide's table cell.
+fn slide_cell_end_surplus_pt(blocks: &[Block]) -> f64 {
+    let last: Option<&Paragraph> = match blocks.last() {
+        // The line of an empty paragraph is not spaced out.
+        Some(Block::Paragraph(paragraph)) if !paragraph.runs.is_empty() => Some(paragraph),
+        Some(Block::List(list)) => list.items.last().and_then(|item| item.content.last()),
+        _ => None,
+    };
+    last.map_or(0.0, |paragraph| {
+        powerpoint_cell_end_surplus_pt(runs_after_inline_list_number(paragraph), &paragraph.style)
+    })
 }
 
 /// The space above the paragraph at `index` of a cell that the paragraph above it does
@@ -4192,10 +4217,7 @@ fn generate_cell_paragraph(
         _ => None,
     };
     let line_height_settings: Option<String> = if cell.uses_powerpoint_line_box {
-        // PowerPoint table rows retain the plain line's descent gap as their
-        // horizontal rules sit on track boundaries; slide text boxes scale a
-        // full 1.2em line instead (issues #663 and #1914).
-        powerpoint_table_line_height_settings(metric_runs, style)
+        powerpoint_line_height_settings(metric_runs, style)
     } else {
         // Off-slide, table-cell text occupies the font's full single-spacing
         // (hhea) line as a fixed box: a single-line cell must fill the whole

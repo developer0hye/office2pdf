@@ -1592,41 +1592,29 @@ pub(super) fn powerpoint_line_height_settings(
     ))
 }
 
-/// PowerPoint table rows grow by the expanded paragraph ascent plus the
-/// plain line's below-baseline gap, with a 1.2em floor. Its horizontal rules
-/// sit on row boundaries and do not consume that line box. Native probes of
-/// Calibri and Arial table cells across 105–125% spacing establish this row
-/// model; slide text boxes retain their separate 1.2em-scaled line.
-pub(super) fn powerpoint_table_line_height_settings(
-    runs: &[Run],
-    style: &ParagraphStyle,
-) -> Option<String> {
-    let line_box: Option<(f64, f64)> = match style.line_spacing {
-        Some(LineSpacing::Proportional(factor)) if powerpoint_whole_percent(factor) > 1.0 => {
-            let families: Vec<&str> = powerpoint_line_families(runs, style);
-            let (_, plain_bottom_em) =
-                crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
-            let font_size_pt: f64 = paragraph_font_size_pt(runs);
-            let percent: f64 = powerpoint_whole_percent(factor);
-            let advance_em: f64 = (POWERPOINT_EXPANDED_PERCENTAGE_ASCENT_EM * percent
-                + plain_bottom_em)
-                .max(crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR);
-            let advance_pt: f64 = advance_em * font_size_pt;
-            let ascent_pt: f64 =
-                (POWERPOINT_EXPANDED_PERCENTAGE_ASCENT_EM * percent * font_size_pt)
-                    .round()
-                    .clamp(0.0, advance_pt);
-            Some((
-                ascent_pt / font_size_pt,
-                (advance_pt - ascent_pt) / font_size_pt,
-            ))
-        }
-        _ => powerpoint_paragraph_line_box_em(runs, style),
+/// The points that a slide's table cell leaves out of the box of its last line, where
+/// `style` spaces that line out.
+///
+/// PowerPoint keeps below it only what a plain line has below its baseline, and at least
+/// 1.2em for the line. The lines above it, of the same or another paragraph, have their
+/// full boxes. Measured in PowerPoint for Mac 16.118 at 120, 130, 150 and 200% (issue
+/// #2987), and in single lines of Calibri and Arial at 105-125% (issue #1914).
+pub(super) fn powerpoint_cell_end_surplus_pt(runs: &[Run], style: &ParagraphStyle) -> f64 {
+    let Some((_, percent)) = powerpoint_paragraph_line_model(runs, style) else {
+        return 0.0;
     };
-    let (ascent_em, descent_em) = line_box?;
-    Some(powerpoint_line_height_settings_for_box(
-        runs, ascent_em, descent_em,
-    ))
+    let percent: f64 = powerpoint_whole_percent(percent);
+    let families: Vec<&str> = powerpoint_line_families(runs, style);
+    let Some((_, plain_bottom_em)) =
+        crate::render::pdf::powerpoint_line_box_em_for_families(&families)
+            .filter(|_| percent > 1.0)
+    else {
+        return 0.0;
+    };
+    let plain_advance_em: f64 = crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR;
+    let kept_em: f64 = (POWERPOINT_EXPANDED_PERCENTAGE_ASCENT_EM * percent + plain_bottom_em)
+        .max(plain_advance_em);
+    (plain_advance_em * percent - kept_em).max(0.0) * paragraph_font_size_pt(runs)
 }
 
 fn powerpoint_line_height_settings_for_box(

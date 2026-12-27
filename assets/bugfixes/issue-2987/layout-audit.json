@@ -1,0 +1,352 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 22,
+    "out": 22,
+    "matched": 22,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 12,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 0.25660712000001185,
+    "worst_dy": 0.9599999999999795,
+    "worst_dy_signed": 0.9599999999999795,
+    "worst_line": "3.Takeonwater"
+   },
+   "dx0": {
+    "mean_abs": 0.0038999999999987265,
+    "worst": 0.09749999999996817
+   },
+   "width": {
+    "mean_abs_pct": 0.02625723363887177,
+    "worst_pct": 0.07483296100978512
+   },
+   "instances": {
+    "compared": 25,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 5,
+    "fine_shifts": [
+     {
+      "label": "officeonarrival",
+      "gt_x": 495.2,
+      "gt_y": 94.55999999999995,
+      "out_x": 495.2,
+      "out_y": 95.16,
+      "dx": 0.0,
+      "dy": 0.6000000000000512,
+      "width_pct": -0.06011252785238291
+     },
+     {
+      "label": "3.Takeonwater",
+      "gt_x": 477.2,
+      "gt_y": 114.48000000000002,
+      "out_x": 477.2,
+      "out_y": 115.44,
+      "dx": 0.0,
+      "dy": 0.9599999999999795,
+      "width_pct": 0.03523105456135063
+     },
+     {
+      "label": "lateAugust",
+      "gt_x": 82.2,
+      "gt_y": 117.60000000000002,
+      "out_x": 82.2,
+      "out_y": 118.399997,
+      "dx": 0.0,
+      "dy": 0.7999969999999763,
+      "width_pct": -0.03615089419901902
+     },
+     {
+      "label": "ThegateisshutonSunday.",
+      "gt_x": 257.2,
+      "gt_y": 132.48000000000002,
+      "out_x": 257.2,
+      "out_y": 133.20001,
+      "dx": 0.0,
+      "dy": 0.7200099999999736,
+      "width_pct": 0.019214445143177664
+     },
+     {
+      "label": "\u2022Fuelbarge",
+      "gt_x": 37.2,
+      "gt_y": 144.48000000000002,
+      "out_x": 37.2,
+      "out_y": 145.20001,
+      "dx": 0.0,
+      "dy": 0.7200099999999736,
+      "width_pct": -0.013191068398108722
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 21,
+    "worst_delta": 0.720010000000002
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 10,
+    "out_count": 9,
+    "canonical_gt_count": 9,
+    "canonical_out_count": 9,
+    "matched": 9,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.0008686102500077039,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [
+     {
+      "kind": "stroke",
+      "geometry_kind": "line",
+      "gt_indices": [
+       2
+      ],
+      "out_indices": [
+       2
+      ],
+      "gt_bbox": [
+       250.00000704,
+       39.499999984,
+       250.00000704,
+       279.74000767168
+      ],
+      "out_bbox": [
+       250.0,
+       39.5,
+       250.0,
+       279.74196
+      ],
+      "dx": -7.040000014058023e-06,
+      "dy": 1.6000001323845936e-08,
+      "dwidth": 0.0,
+      "dheight": 0.0019523123199860493,
+      "edges": {
+       "left": -7.040000014058023e-06,
+       "top": 1.6000001323845936e-08,
+       "right": -7.040000014058023e-06,
+       "bottom": 0.001952328319987373
+      },
+      "center_dx": -7.040000014058023e-06,
+      "center_dy": 0.0009761721599943485,
+      "max_abs_delta": 0.001952328319987373
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "line",
+      "gt_indices": [
+       3
+      ],
+      "out_indices": [
+       3
+      ],
+      "gt_bbox": [
+       470.00001408,
+       39.499999984,
+       470.00001408,
+       279.74000767168
+      ],
+      "out_bbox": [
+       470.0,
+       39.5,
+       470.0,
+       279.74196
+      ],
+      "dx": -1.4080000028116046e-05,
+      "dy": 1.6000001323845936e-08,
+      "dwidth": 0.0,
+      "dheight": 0.0019523123199860493,
+      "edges": {
+       "left": -1.4080000028116046e-05,
+       "top": 1.6000001323845936e-08,
+       "right": -1.4080000028116046e-05,
+       "bottom": 0.001952328319987373
+      },
+      "center_dx": -1.4080000028116046e-05,
+      "center_dy": 0.0009761721599943485,
+      "max_abs_delta": 0.001952328319987373
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "line",
+      "gt_indices": [
+       6
+      ],
+      "out_indices": [
+       1
+      ],
+      "gt_bbox": [
+       30.0,
+       39.499999984,
+       30.0,
+       279.74000767168
+      ],
+      "out_bbox": [
+       30.0,
+       39.5,
+       30.0,
+       279.74196
+      ],
+      "dx": 0.0,
+      "dy": 1.6000001323845936e-08,
+      "dwidth": 0.0,
+      "dheight": 0.0019523123199860493,
+      "edges": {
+       "left": 0.0,
+       "top": 1.6000001323845936e-08,
+       "right": 0.0,
+       "bottom": 0.001952328319987373
+      },
+      "center_dx": 0.0,
+      "center_dy": 0.0009761721599943485,
+      "max_abs_delta": 0.001952328319987373
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "line",
+      "gt_indices": [
+       7
+      ],
+      "out_indices": [
+       4
+      ],
+      "gt_bbox": [
+       690.00002112,
+       39.499999984,
+       690.00002112,
+       279.74000767168
+      ],
+      "out_bbox": [
+       690.0,
+       39.5,
+       690.0,
+       279.74196
+      ],
+      "dx": -2.112000004217407e-05,
+      "dy": 1.6000001323845936e-08,
+      "dwidth": 0.0,
+      "dheight": 0.0019523123199860493,
+      "edges": {
+       "left": -2.112000004217407e-05,
+       "top": 1.6000001323845936e-08,
+       "right": -2.112000004217407e-05,
+       "bottom": 0.001952328319987373
+      },
+      "center_dx": -2.112000004217407e-05,
+      "center_dy": 0.0009761721599943485,
+      "max_abs_delta": 0.001952328319987373
+     },
+     {
+      "kind": "stroke",
+      "geometry_kind": "line",
+      "gt_indices": [
+       5
+      ],
+      "out_indices": [
+       7
+      ],
+      "gt_bbox": [
+       29.499999984,
+       249.24000669568002,
+       690.5000211360001,
+       249.24000669568002
+      ],
+      "out_bbox": [
+       29.5,
+       249.24195,
+       690.5,
+       249.24195
+      ],
+      "dx": 1.6000001323845936e-08,
+      "dy": 0.0019433043199796884,
+      "dwidth": -2.115200004482176e-05,
+      "dheight": 0.0,
+      "edges": {
+       "left": 1.6000001323845936e-08,
+       "top": 0.0019433043199796884,
+       "right": -2.1136000100341334e-05,
+       "bottom": 0.0019433043199796884
+      },
+      "center_dx": -1.0560000077930454e-05,
+      "center_dy": 0.0019433043199796884,
+      "max_abs_delta": 0.0019433043199796884
+     }
+    ],
+    "x": {
+     "mean_abs": 4.700444454404836e-06,
+     "worst": -2.112000004217407e-05
+    },
+    "y": {
+     "mean_abs": 0.0004321440711060455,
+     "worst": 0.0019433043199796884
+    },
+    "width": {
+     "mean_abs": 9.400888908809671e-06,
+     "worst": -2.115200004482176e-05
+    },
+    "height": {
+     "mean_abs": 0.0008690354688825311,
+     "worst": 0.0019523123199860493
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 4.700444454404836e-06,
+      "worst": -2.112000004217407e-05
+     },
+     "top": {
+      "mean_abs": 0.0004321440711060455,
+      "worst": 0.0019433043199796884
+     },
+     "right": {
+      "mean_abs": 1.4087111165079275e-05,
+      "worst": -2.1136000100341334e-05
+     },
+     "bottom": {
+      "mean_abs": 0.0013011795399885766,
+      "worst": 0.001952328319987373
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}

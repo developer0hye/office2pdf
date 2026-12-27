@@ -304,9 +304,9 @@ struct GenCtx {
     /// `None` outside a sheet table cell.
     sheet_cell_box: Option<SheetCellBox>,
     /// Whether the table being generated is a slide's, and so paces its cell
-    /// text on PowerPoint's line box rather than Word's hhea one. Plain slide
-    /// table lines use 1.2em; explicit proportional lines use the table's
-    /// measured descent-gap rule (issue #1914).
+    /// text on PowerPoint's line box rather than Word's hhea one. Its lines have the
+    /// boxes of the slide's text boxes, and the cell leaves out the surplus of its
+    /// last one ([`powerpoint_cell_end_surplus_pt`](self::text::powerpoint_cell_end_surplus_pt)).
     ///
     /// A slide's own text boxes already route through
     /// [`powerpoint_line_height_settings`], but a `<a:tbl>` reaches the shared
@@ -9563,7 +9563,7 @@ fn generate_fixed_text_box_block(
 ) -> Result<(), ConvertError> {
     match block {
         Block::List(list) => {
-            generate_slide_list(out, list, available_width_pt, baseline_mode);
+            generate_slide_list(out, list, available_width_pt, Some(baseline_mode));
             Ok(())
         }
         Block::Paragraph(para) => {

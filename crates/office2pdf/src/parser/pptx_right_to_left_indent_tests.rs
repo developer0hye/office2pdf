@@ -70,7 +70,7 @@ const LINES_PT: [(f64, &str, Edge); 39] = [
 ];
 
 /// The places on the line at `baseline_pt` where `text` stands, as its left and right ends.
-fn places_of(runs: &[PlacedTextRun], baseline_pt: f64, text: &str) -> Vec<(f64, f64)> {
+pub(super) fn places_of(runs: &[PlacedTextRun], baseline_pt: f64, text: &str) -> Vec<(f64, f64)> {
     let mut line: Vec<&PlacedTextRun> = runs
         .iter()
         .filter(|run| (run.baseline_pt - baseline_pt).abs() < 2.0 && !run.text.trim().is_empty())
