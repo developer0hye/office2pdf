@@ -80,8 +80,6 @@ pub(in super::super) struct ScannedNoteReference {
     pub(in super::super) reference: NoteReference,
     /// How much of the run precedes it, in the units of [`content_length`].
     pub(in super::super) position: usize,
-    /// `w:customMarkFollows`: the run's own text is the mark.
-    pub(in super::super) has_custom_mark: bool,
 }
 
 /// What the scan read for one converted run.
@@ -353,10 +351,6 @@ impl RunScanContext {
                         run.note_references.push(ScannedNoteReference {
                             reference,
                             position: run.text_key.chars().count() + run.mark_count,
-                            has_custom_mark: matches!(
-                                attribute_value(&reader, &element, b"customMarkFollows").as_deref(),
-                                Some("1" | "true" | "on")
-                            ),
                         });
                     }
                 }

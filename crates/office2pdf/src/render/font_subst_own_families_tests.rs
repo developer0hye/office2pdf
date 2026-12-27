@@ -144,7 +144,7 @@ fn the_alternate_name_of_a_missing_font_can_be_a_localized_one() {
         alternate_font_names: [("楷体_gb2312".to_string(), "游明朝".to_string())].into(),
         ..StyleSheet::default()
     };
-    with_document_fonts(&styles, || {
+    with_document_fonts(Application::Word, &styles, || {
         assert_eq!(
             first_installed("楷体_GB2312", KANJI).as_deref(),
             Some("Yu Mincho")

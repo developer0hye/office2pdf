@@ -434,6 +434,53 @@ fn test_scan_chart_references() {
 }
 
 #[test]
+fn test_scan_chart_references_counts_every_block_of_the_body() {
+    let chart = |id: &str| {
+        format!(
+            r#"<w:r><w:drawing><wp:inline><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="{id}"/></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"#
+        )
+    };
+    let xml: String = format!(
+        r#"<w:document xmlns:w="w" xmlns:wp="wp" xmlns:a="a" xmlns:c="c" xmlns:r="r"><w:body><w:p>{}</w:p><w:p/><w:bookmarkStart w:id="0"/><w:p>{}{}</w:p><w:ins><w:p/></w:ins><w:tbl><w:tr><w:tc><w:p/><w:p>{}</w:p></w:tc></w:tr></w:tbl><w:sdt><w:sdtContent><w:p>{}</w:p></w:sdtContent></w:sdt></w:body></w:document>"#,
+        chart("a"),
+        chart("b"),
+        chart("c"),
+        chart("d"),
+        chart("e"),
+    );
+    let places: Vec<(usize, String)> = scan_chart_references(&xml)
+        .into_iter()
+        .map(|(index, id, _)| (index, id))
+        .collect();
+    let expected = [(0, "a"), (2, "b"), (2, "c"), (4, "d"), (5, "e")];
+    assert_eq!(places, expected.map(|(index, id)| (index, id.to_string())));
+}
+
+#[test]
+fn test_scan_chart_references_leaves_out_copies_and_removed_charts() {
+    let chart = |id: &str| {
+        format!(
+            r#"<w:r><w:drawing><wp:anchor><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="{id}"/></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#
+        )
+    };
+    let xml: String = format!(
+        r#"<w:document xmlns:w="w" xmlns:mc="mc" xmlns:wp="wp" xmlns:a="a" xmlns:c="c" xmlns:r="r"><w:body><w:p><mc:AlternateContent><mc:Choice Requires="wps">{}</mc:Choice><mc:Fallback>{}</mc:Fallback></mc:AlternateContent></w:p><w:p><w:del>{}</w:del><w:moveFrom>{}</w:moveFrom><w:ins>{}</w:ins></w:p><w:p>{}</w:p></w:body></w:document>"#,
+        chart("a"),
+        chart("a"),
+        chart("b"),
+        chart("c"),
+        chart("d"),
+        chart("e"),
+    );
+    let places: Vec<(usize, String)> = scan_chart_references(&xml)
+        .into_iter()
+        .map(|(index, id, _)| (index, id))
+        .collect();
+    let expected = [(0, "a"), (1, "d"), (2, "e")];
+    assert_eq!(places, expected.map(|(index, id)| (index, id.to_string())));
+}
+
+#[test]
 fn test_scan_chart_rels() {
     let rels_xml = r#"<?xml version="1.0" encoding="UTF-8"?>
         <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">

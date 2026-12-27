@@ -1235,6 +1235,7 @@ impl XlsxParser {
         let mut table_styles = tables::extract_table_styles(data);
         let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
         let indexed_colors = extract_indexed_colors(data);
+        let declared_fonts: StyleSheet = extract_declared_fonts(data);
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
@@ -1275,7 +1276,7 @@ impl XlsxParser {
                 chunks.push(Document {
                     metadata: metadata.clone(),
                     pages: vec![Page::Sheet(chartsheet_page(sheet_name, setup, raw_charts))],
-                    styles: StyleSheet::default(),
+                    styles: declared_fonts.clone(),
                 });
                 continue;
             }
@@ -1408,7 +1409,7 @@ impl XlsxParser {
                             .into_iter()
                             .map(Page::Sheet)
                             .collect(),
-                            styles: StyleSheet::default(),
+                            styles: declared_fonts.clone(),
                         });
                     }
                 }
@@ -1642,7 +1643,7 @@ impl XlsxParser {
                     .into_iter()
                     .map(Page::Sheet)
                     .collect(),
-                    styles: StyleSheet::default(),
+                    styles: declared_fonts.clone(),
                 };
 
                 chunks.push(doc);
@@ -1662,7 +1663,7 @@ impl XlsxParser {
             chunks.push(Document {
                 metadata,
                 pages: vec![Page::Sheet(page)],
-                styles: StyleSheet::default(),
+                styles: declared_fonts.clone(),
             });
         }
 
@@ -1707,6 +1708,7 @@ impl Parser for XlsxParser {
         let mut table_styles = tables::extract_table_styles(data);
         let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
         let indexed_colors = extract_indexed_colors(data);
+        let declared_fonts: StyleSheet = extract_declared_fonts(data);
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
@@ -2254,7 +2256,7 @@ impl Parser for XlsxParser {
             Document {
                 metadata,
                 pages,
-                styles: StyleSheet::default(),
+                styles: declared_fonts.clone(),
             },
             warnings,
         ))

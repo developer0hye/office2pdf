@@ -266,6 +266,7 @@ fn note_pieces(document: &Document) -> Vec<Piece> {
         .iter()
         .find_map(|run| run.footnote.as_ref())
         .unwrap()
+        .content
         .iter()
         .map(|run| (run.text.clone(), run.style.clone()))
         .collect()

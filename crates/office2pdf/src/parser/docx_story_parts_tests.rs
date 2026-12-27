@@ -61,8 +61,10 @@ fn hyphens_and_symbols_reach_every_place_that_text_does() {
     for block in &page.content {
         match block {
             Block::Paragraph(paragraph) => {
-                let note: Option<&Vec<Run>> =
-                    paragraph.runs.iter().find_map(|run| run.footnote.as_ref());
+                let note: Option<&Vec<Run>> = paragraph
+                    .runs
+                    .iter()
+                    .find_map(|run| Some(&run.footnote.as_ref()?.content));
                 places.push(texts(note.unwrap_or(&paragraph.runs)));
             }
             Block::Table(table) => {

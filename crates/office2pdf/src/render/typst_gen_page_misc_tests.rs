@@ -664,6 +664,13 @@ fn note_run(text: &str) -> Run {
     }
 }
 
+fn note_of(text: &str) -> Footnote {
+    Footnote {
+        content: vec![note_run(text)],
+        ..Footnote::default()
+    }
+}
+
 #[test]
 fn test_footnote_generates_typst_footnote() {
     let doc = make_doc(vec![make_flow_page(vec![Block::Paragraph(Paragraph {
@@ -680,14 +687,14 @@ fn test_footnote_generates_typst_footnote() {
                 text: String::new(),
                 style: TextStyle::default(),
                 href: None,
-                footnote: Some(vec![note_run("This is a footnote.")]),
+                footnote: Some(Box::new(note_of("This is a footnote."))),
                 inline_box: None,
             },
         ],
     })])]);
 
     let output = generate_typst(&doc).unwrap();
-    assert!(output.source.contains("#footnote[This is a footnote.]"));
+    assert!(output.source.contains("#footnote[#[This is a footnote.]"));
 }
 
 #[test]
@@ -698,7 +705,7 @@ fn test_footnote_with_special_chars() {
             text: String::new(),
             style: TextStyle::default(),
             href: None,
-            footnote: Some(vec![note_run("Note with #special *chars*")]),
+            footnote: Some(Box::new(note_of("Note with #special *chars*"))),
             inline_box: None,
         }],
     })])]);
@@ -707,8 +714,18 @@ fn test_footnote_with_special_chars() {
     assert!(
         output
             .source
-            .contains(r"#footnote[Note with \#special \*chars\*]")
+            .contains(r"#footnote[#[Note with \#special \*chars\*]")
     );
+}
+
+#[test]
+fn a_document_without_notes_has_no_rules_for_their_marks() {
+    let doc = make_doc(vec![make_flow_page(vec![make_paragraph(
+        "Not a #footnote[1]",
+    )])]);
+
+    let output = generate_typst(&doc).unwrap();
+    assert!(!output.source.contains("footnote.entry"));
 }
 
 #[test]

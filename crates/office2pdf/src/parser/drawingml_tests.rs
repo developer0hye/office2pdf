@@ -632,8 +632,9 @@ fn the_font_class_sweep_skips_theme_slots() {
         <a:latin typeface="Posterama" panose="020B0502" pitchFamily="34"/>
         <a:latin typeface="Posterama" panose="02020603" pitchFamily="18"/>
     </a:t>"#;
-    let mut out: HashMap<String, DeclaredFontClass> = HashMap::new();
-    scan_declared_font_classes(xml, &mut out);
+    let mut fonts = DeclaredFonts::default();
+    scan_declared_fonts(xml, &mut fonts);
+    let out = fonts.classes;
 
     // Keyed by the normalized spelling, which is what the substitution chain
     // looks the family up with.
@@ -641,4 +642,35 @@ fn the_font_class_sweep_skips_theme_slots() {
     assert!(!out.contains_key("+mj-lt"));
     // First declaration wins, so a later contradictory one cannot flip it.
     assert_eq!(out.len(), 1);
+}
+
+/// The faces of PowerPoint for Mac 16.118 in place of missing fonts.
+#[test]
+fn a_font_that_states_an_east_asian_character_set_gets_the_face_of_powerpoint() {
+    let xml = r#"<a:t xmlns:a="x">
+        <a:latin typeface="Harbour K" pitchFamily="18" charset="-127"/>
+        <a:ea typeface="Harbour J" charset="-128"/>
+        <a:ea typeface="Harbour C" charset="-122"/>
+        <a:cs typeface="Harbour T" charset="-120"/>
+        <a:cs typeface="Harbour A" charset="-78"/>
+        <a:latin typeface="Harbour L" charset="0"/>
+        <a:ea typeface="+mn-ea" charset="-127"/>
+        <a:ea typeface="Harbour K" charset="-128"/>
+    </a:t>"#;
+    let mut fonts = DeclaredFonts::default();
+    scan_declared_fonts(xml, &mut fonts);
+    let expected = [
+        ("harbour k", "Malgun Gothic"),
+        ("harbour j", "Yu Gothic"),
+        ("harbour c", "Microsoft YaHei"),
+        ("harbour t", "Microsoft JhengHei"),
+        ("harbour a", "Arial"),
+    ]
+    .map(|(family, face)| (family.to_string(), face.to_string()));
+    assert_eq!(fonts.alternate_names, HashMap::from(expected));
+    // Only a Latin slot tells the class.
+    assert_eq!(
+        fonts.classes,
+        HashMap::from([("harbour k".to_string(), DeclaredFontClass::Serif)])
+    );
 }

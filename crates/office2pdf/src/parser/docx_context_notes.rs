@@ -12,9 +12,13 @@ use super::super::text::{
     RunFontFamilies, ThemeFonts, parse_vertical_align, resolve_highlight_color,
 };
 use super::super::{ImageMap, extract_run_text};
+use super::note_numbers::{CountedReference, attribute, number_references};
 use super::picture::source_rectangle;
 use crate::error::ConvertWarning;
-use crate::ir::{DrawingDescription, ImageCrop, ImageData, InlineTextBox, TextStyle};
+use crate::ir::{
+    DrawingDescription, FootnoteMark, ImageCrop, ImageData, InlineTextBox, NOTE_NUMBER_CHAR,
+    TextStyle,
+};
 use crate::parser::docx_small_capitals;
 use crate::parser::drawing_description::read_property;
 use crate::parser::units::{emu_to_pt, half_points_to_pt, twips_to_pt};
@@ -31,7 +35,7 @@ pub(super) enum NoteKind {
 /// The note a `w:footnoteReference` or `w:endnoteReference` names.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in super::super) struct NoteReference {
-    kind: NoteKind,
+    pub(super) kind: NoteKind,
     id: usize,
 }
 
@@ -44,14 +48,7 @@ impl NoteReference {
             b"endnoteReference" => NoteKind::Endnote,
             _ => return None,
         };
-        let id: usize = element
-            .attributes()
-            .flatten()
-            .find(|attribute| attribute.key.local_name().as_ref() == b"id")?
-            .normalized_value(OOXML_XML_VERSION)
-            .ok()?
-            .parse()
-            .ok()?;
+        let id: usize = attribute(element, b"id")?.parse().ok()?;
         Some(Self { kind, id })
     }
 }
@@ -65,6 +62,8 @@ impl NoteReference {
 pub(in super::super) struct NoteRun {
     pub(in super::super) text: String,
     pub(in super::super) explicit: TextStyle,
+    /// The style of its paragraph (`w:pStyle`).
+    pub(in super::super) paragraph_style_id: Option<String>,
     /// The character style the run names (`w:rStyle`).
     pub(in super::super) character_style_id: Option<String>,
     /// `w:vertAlign w:val="baseline"`, against a style that raises or lowers the text.
@@ -122,11 +121,18 @@ fn extent_pt(value: Option<String>) -> Option<f64> {
     (emu > 0).then(|| emu_to_pt(emu))
 }
 
-/// A note's content: the paragraph style it names, and its runs.
+/// A note's content: the runs of its paragraphs.
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct NoteContent {
-    pub(in super::super) style_id: Option<String>,
     pub(in super::super) runs: Vec<NoteRun>,
+}
+
+/// A note with what its reference says of it.
+#[derive(Debug, Clone)]
+pub(in super::super) struct ReferencedNote {
+    pub(in super::super) content: NoteContent,
+    pub(in super::super) has_custom_mark: bool,
+    pub(in super::super) number: FootnoteMark,
 }
 
 /// Context for resolving footnote/endnote references during parsing.
@@ -134,7 +140,7 @@ pub(in super::super) struct NoteContent {
 pub(in super::super) struct NoteContext {
     footnote_content: HashMap<usize, NoteContent>,
     endnote_content: HashMap<usize, NoteContent>,
-    note_refs: Vec<NoteReference>,
+    note_refs: Vec<CountedReference>,
     cursor: Cell<usize>,
     note_style_ids: HashSet<String>,
 }
@@ -156,24 +162,38 @@ impl NoteContext {
 
     /// The note the next reference in document order names, for a reference
     /// run the run scan cannot vouch for.
-    pub(in super::super) fn consume_next(&self) -> Option<NoteContent> {
-        let reference: NoteReference = *self.note_refs.get(self.cursor.get())?;
-        self.consume(reference)
+    pub(in super::super) fn consume_next(&self) -> Option<ReferencedNote> {
+        self.consume(self.note_refs.get(self.cursor.get())?.reference)
     }
 
     /// The note `reference` names. The references in front of it count as
     /// converted too, so [`Self::consume_next`] goes on behind it.
-    pub(in super::super) fn consume(&self, reference: NoteReference) -> Option<NoteContent> {
+    pub(in super::super) fn consume(&self, reference: NoteReference) -> Option<ReferencedNote> {
         let start: usize = self.cursor.get();
-        if let Some(offset) = self.note_refs[start..]
-            .iter()
-            .position(|candidate| *candidate == reference)
-        {
-            self.cursor.set(start + offset + 1);
-        }
+        let place = |references: &[CountedReference]| {
+            references
+                .iter()
+                .position(|candidate| candidate.reference == reference)
+        };
+        let index: usize = match place(&self.note_refs[start..]) {
+            Some(offset) => {
+                self.cursor.set(start + offset + 1);
+                start + offset
+            }
+            None => place(&self.note_refs)?,
+        };
+        let counted: &CountedReference = &self.note_refs[index];
+        Some(ReferencedNote {
+            content: self.content(reference)?.clone(),
+            has_custom_mark: counted.has_custom_mark,
+            number: counted.number.clone(),
+        })
+    }
+
+    fn content(&self, reference: NoteReference) -> Option<&NoteContent> {
         match reference.kind {
-            NoteKind::Footnote => self.footnote_content.get(&reference.id).cloned(),
-            NoteKind::Endnote => self.endnote_content.get(&reference.id).cloned(),
+            NoteKind::Footnote => self.footnote_content.get(&reference.id),
+            NoteKind::Endnote => self.endnote_content.get(&reference.id),
         }
     }
 
@@ -208,7 +228,9 @@ pub(in super::super) fn build_note_context_from_xml(
 
     note_context.footnote_content = read_notes("word/footnotes.xml");
     note_context.endnote_content = read_notes("word/endnotes.xml");
-    note_context.note_refs = doc_xml.map(scan_note_refs).unwrap_or_default();
+    note_context.note_refs = doc_xml
+        .map(|xml| number_references(xml, |reference| note_context.content(reference).is_some()))
+        .unwrap_or_default();
 
     note_context
 }
@@ -225,14 +247,15 @@ pub(in super::super) fn read_zip_text(
 
 /// Read `footnotes.xml` or `endnotes.xml` into per-note styled runs.
 ///
-/// The note's `w:pStyle` and each run's `w:rPr` are what Word styles the text
+/// Each paragraph's `w:pStyle` and each run's `w:rPr` are what Word styles the text
 /// with; flattening the part to one unstyled string left every note at the
 /// rendering engine's own footnote size and face — 9.35pt Libertinus Serif
 /// against the 8pt Calibri the document asks for (issue #580).
 ///
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
 /// properties the cascade needs — weight, slant, lines, highlight, shading, capitals, spacing, size,
-/// colour, family, and script — and leaves the rest to the styles the note and the run name.
+/// colour, family, and script — and leaves the rest to the styles the paragraph and the run
+/// name.
 /// Small capitals come from the marks of [`docx_small_capitals`], which knows the styles.
 /// It also reads each `wp:inline` picture.
 fn parse_notes_xml(
@@ -245,6 +268,9 @@ fn parse_notes_xml(
     let mut current_id: Option<usize> = None;
     let mut current: NoteContent = NoteContent::default();
     let mut run: NoteRun = NoteRun::default();
+    let mut paragraph_style_id: Option<String> = None;
+    // What the text of a table row, for which a note has no box, has between two cells.
+    let mut between_paragraphs: &str = "\n";
     let mut in_text = false;
     let mut in_run_property = false;
     let mut picture: Option<NotePicture> = None;
@@ -303,13 +329,28 @@ fn parse_notes_xml(
                             })
                             .and_then(|value| value.parse::<usize>().ok());
                     }
-                    b"pStyle" => {
-                        if current.style_id.is_none() {
-                            current.style_id = attribute_value(element, b"val");
+                    // TODO(#2138): a paragraph of a note has no indents, tab stops, spacing
+                    // and alignment.
+                    b"p" => {
+                        paragraph_style_id = None;
+                        if let Some(last) = current.runs.last() {
+                            let paragraph_style_id = last.paragraph_style_id.clone();
+                            current.runs.push(NoteRun {
+                                text: between_paragraphs.to_string(),
+                                paragraph_style_id,
+                                ..NoteRun::default()
+                            });
+                        }
+                        between_paragraphs = "\n";
+                    }
+                    b"pStyle" => paragraph_style_id = attribute_value(element, b"val"),
+                    // A `w:rPr` before it is that of the paragraph mark.
+                    b"r" => {
+                        run = NoteRun {
+                            paragraph_style_id: paragraph_style_id.clone(),
+                            ..NoteRun::default()
                         }
                     }
-                    // A `w:rPr` before it is that of the paragraph mark.
-                    b"r" => run = NoteRun::default(),
                     b"rPr" => in_run_property = true,
                     b"rStyle" if in_run_property => {
                         run.character_style_id = attribute_value(element, b"val");
@@ -416,12 +457,17 @@ fn parse_notes_xml(
                     }
                     b"t" => in_text = true,
                     b"br" | b"cr" => run.text.push('\n'),
+                    // The tab stops of `w:pPr` come here too, but `w:r` starts a new run.
+                    b"tab" => run.text.push(' '),
+                    b"footnoteRef" | b"endnoteRef" => run.text.push(NOTE_NUMBER_CHAR),
                     _ => {}
                 }
             }
             Ok(quick_xml::events::Event::End(ref element)) => match element.local_name().as_ref() {
                 b"t" => in_text = false,
                 b"rPr" => in_run_property = false,
+                b"tc" => between_paragraphs = " ",
+                b"tr" => between_paragraphs = "\n",
                 b"inline" => {
                     if let Some(inline_box) =
                         picture.take().and_then(|picture| picture.boxed(images))
@@ -470,41 +516,24 @@ fn parse_notes_xml(
     map
 }
 
-/// Record a note without the blanks around its text.
+/// Record a note without the blanks behind its text.
 ///
 /// A note without any text is recorded too: Word prints its number at the
 /// reference and in the note area, and the notes behind it count on (issue
 /// #2136).
 fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: NoteContent) {
-    if let Some(last) = content.runs.last_mut() {
-        last.text = last.text.trim_end().to_string();
-    }
-    if let Some(first) = content.runs.first_mut() {
-        first.text = first.text.trim_start().to_string();
-    }
-    content
+    while let Some(last) = content
         .runs
-        .retain(|run| !run.text.is_empty() || run.inline_box.is_some());
-    map.insert(id, content);
-}
-
-fn scan_note_refs(xml: &str) -> Vec<NoteReference> {
-    let mut refs: Vec<NoteReference> = Vec::new();
-    let mut reader = quick_xml::Reader::from_str(xml);
-
-    loop {
-        match reader.read_event() {
-            Ok(quick_xml::events::Event::Start(ref element))
-            | Ok(quick_xml::events::Event::Empty(ref element)) => {
-                refs.extend(NoteReference::from_element(element));
-            }
-            Ok(quick_xml::events::Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
+        .last_mut()
+        .filter(|run| run.inline_box.is_none())
+    {
+        last.text.truncate(last.text.trim_end().len());
+        if !last.text.is_empty() {
+            break;
         }
+        content.runs.pop();
     }
-
-    refs
+    map.insert(id, content);
 }
 
 /// Whether the style of `run` and its lack of text make it a note reference.

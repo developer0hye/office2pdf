@@ -6,8 +6,8 @@
 //! that family, then — failing that — the name itself, read either as a class
 //! token or, for a short list of brands that carry no such token, as a
 //! known-brand match on its first word. A monospace answer gets a fixed-pitch
-//! chain and a sans-serif one a sans chain, so a missing face does not land on
-//! the document's default serif. The requested family remains first.
+//! chain and a sans-serif one a sans chain, so a missing face keeps its class.
+//! The requested family remains first.
 //!
 //! Every name in the table is itself a font a host may not have, so each
 //! listed family also states its own class, and the list Typst paints from
@@ -17,10 +17,15 @@
 //! #1213).
 //!
 //! PPTX and DOCX populate the declared-class map. A DOCX adds the alternate
-//! names of its font table, which come right after a requested family that the
-//! table here does not list. A family without an entry there, and whose name
-//! suggests no class, is a serif one (issue #2363). So it is for Word, except for
-//! a few names (see the TODO in `parser/docx_font_table.rs`).
+//! names of its font table, and a PPTX or XLSX the face that the Office
+//! application takes for the character set of a font. These come right after a
+//! requested family that the table here does not list.
+//!
+//! A family without any of this, and whose name suggests no class, gets what the
+//! [`Application`] of the document prints: a serif face in Word (issue #2363,
+//! except for a few names, see the TODO in `parser/docx_font_table.rs`) and in
+//! Excel, and Calibri in PowerPoint. Without a list Typst takes any installed
+//! face, such as Abadi Condensed Extra Bold.
 
 // The substitution index also serves document- and caller-provided in-memory
 // fonts. Filesystem-facing fallback paths remain compiled on WASM but unused.
@@ -65,10 +70,15 @@ const SANS_SERIF_SUBSTITUTES: &[&str] = &[
     "Helvetica",
 ];
 
-/// Where a family that is known to be serif lands when it is missing. A
-/// family with no class signal at all still falls through to the document's
-/// default face, which is itself a serif (issue #891).
-const SERIF_SUBSTITUTES: &[&str] = &["Liberation Serif", "Tinos", "DejaVu Serif"];
+/// Where a family that is known to be serif lands when it is missing. Times New
+/// Roman has the widths of the first two, and is the one that macOS and Windows
+/// come with.
+const SERIF_SUBSTITUTES: &[&str] = &[
+    "Liberation Serif",
+    "Tinos",
+    "Times New Roman",
+    "DejaVu Serif",
+];
 
 /// What Word for Mac 16.118 paints for a missing face that is not a serif one:
 /// Calibri, whatever the theme names. Carlito has its metrics.
@@ -82,11 +92,13 @@ const WORD_SANS_SERIF_SUBSTITUTES: &[&str] = &[
 ];
 
 /// The same for a serif face: Cambria, whose widths Caladea has.
+/// PowerPoint for Mac 16.118 takes [`WORD_SANS_SERIF_SUBSTITUTES`] for this class too.
 const WORD_SERIF_SUBSTITUTES: &[&str] = &[
     "Cambria",
     "Caladea",
     "Liberation Serif",
     "Tinos",
+    "Times New Roman",
     "DejaVu Serif",
 ];
 
@@ -118,12 +130,55 @@ impl FamilyClass {
         }
     }
 
-    /// The same for a family of a Word document that the table does not list.
-    fn word_substitutes(self) -> &'static [&'static str] {
+    /// The faces that `application` itself takes for a missing family of this
+    /// class, where they were measured.
+    fn substitutes_of(self, application: Application) -> Option<&'static [&'static str]> {
+        match (application, self) {
+            (Application::Word, Self::SansSerif) => Some(WORD_SANS_SERIF_SUBSTITUTES),
+            (Application::Word, Self::Serif) => Some(WORD_SERIF_SUBSTITUTES),
+            (Application::Word, Self::Monospace) => Some(WORD_MONOSPACE_SUBSTITUTES),
+            // PowerPoint prints even a fixed-pitch family in Calibri. Here it
+            // stays fixed-pitch, so that columns of code stay aligned.
+            (Application::PowerPoint, Self::SansSerif | Self::Serif) => {
+                Some(WORD_SANS_SERIF_SUBSTITUTES)
+            }
+            _ => None,
+        }
+    }
+}
+
+/// The Office application a document belongs to.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum Application {
+    Word,
+    PowerPoint,
+    Excel,
+    /// A document without a page, or a flow document without the compatibility
+    /// mode that the DOCX parser states.
+    #[default]
+    Unknown,
+}
+
+impl Application {
+    fn of(document: &Document) -> Self {
+        if document.styles.word_compatibility_mode.is_some() {
+            return Self::Word;
+        }
+        match document.pages.first() {
+            Some(Page::Fixed(_)) => Self::PowerPoint,
+            Some(Page::Sheet(_)) => Self::Excel,
+            _ => Self::Unknown,
+        }
+    }
+
+    /// The class of a missing family that neither the document nor the name of
+    /// the family tells. Excel for Mac 16.118 prints Times New Roman for plain
+    /// text in it, and Helvetica Bold for bold text.
+    fn default_class(self) -> Option<FamilyClass> {
         match self {
-            Self::SansSerif => WORD_SANS_SERIF_SUBSTITUTES,
-            Self::Serif => WORD_SERIF_SUBSTITUTES,
-            Self::Monospace => WORD_MONOSPACE_SUBSTITUTES,
+            Self::Word | Self::Excel => Some(FamilyClass::Serif),
+            Self::PowerPoint => Some(FamilyClass::SansSerif),
+            Self::Unknown => None,
         }
     }
 }
@@ -151,11 +206,21 @@ struct DocumentFonts {
     /// (issue #891).
     classes: HashMap<String, DeclaredFontClass>,
     alternate_names: HashMap<String, String>,
-    is_word_document: bool,
+    application: Application,
 }
 
-/// Run `operation` with what the document of `styles` says about its fonts.
-pub(crate) fn with_document_fonts<T>(styles: &StyleSheet, operation: impl FnOnce() -> T) -> T {
+/// Run `operation` with what `document` says about its fonts.
+pub(crate) fn with_fonts_of<T>(document: &Document, operation: impl FnOnce() -> T) -> T {
+    with_document_fonts(Application::of(document), &document.styles, operation)
+}
+
+/// Run `operation` with what the `styles` of a document of `application` say about
+/// its fonts.
+fn with_document_fonts<T>(
+    application: Application,
+    styles: &StyleSheet,
+    operation: impl FnOnce() -> T,
+) -> T {
     /// Puts the fonts of the document around a nested render back, also after
     /// a panic.
     struct Restore(DocumentFonts);
@@ -168,7 +233,7 @@ pub(crate) fn with_document_fonts<T>(styles: &StyleSheet, operation: impl FnOnce
     let _restore = Restore(DOCUMENT_FONTS.replace(DocumentFonts {
         classes: styles.declared_font_classes.clone(),
         alternate_names: styles.alternate_font_names.clone(),
-        is_word_document: styles.word_compatibility_mode.is_some(),
+        application,
     }));
     operation()
 }
@@ -184,8 +249,8 @@ fn declared_class(normalized_family: &str) -> Option<FamilyClass> {
     })
 }
 
-fn is_word_document() -> bool {
-    DOCUMENT_FONTS.with_borrow(|fonts| fonts.is_word_document)
+fn application() -> Application {
+    DOCUMENT_FONTS.with_borrow(|fonts| fonts.application)
 }
 
 /// The other name the document gives for `font_family`, if any.
@@ -207,10 +272,11 @@ pub(crate) fn family_cache_key(font_family: &str) -> String {
         let stated: String = family.to_ascii_lowercase();
         let alternate_name: Option<&String> = fonts.alternate_names.get(&stated);
         let class: Option<&DeclaredFontClass> = fonts.classes.get(&stated);
-        if fonts.is_word_document || alternate_name.is_some() || class.is_some() {
+        if fonts.application != Application::Unknown || alternate_name.is_some() || class.is_some()
+        {
             key.push_str(&format!(
-                "\n{} {class:?} {alternate_name:?}",
-                fonts.is_word_document
+                "\n{:?} {class:?} {alternate_name:?}",
+                fonts.application
             ));
         }
     });
@@ -724,7 +790,7 @@ fn width_member_base_family(font_family: &str) -> Option<&str> {
 ///
 /// The two answers differ only in the generic class tail. Painting wants it:
 /// Typst walks the list per glyph, so a face of the family's own class beats
-/// falling through to the engine's default serif. Reading a family's *metrics*
+/// whatever face Typst would take by itself. Reading a family's *metrics*
 /// does not — [`family_candidates`] takes the numbers of the first candidate
 /// that resolves, whole, and a generic class face's numbers are not the
 /// family's. A fit-to-page sheet whose Normal font is `Trebuchet MS` re-scaled
@@ -827,8 +893,8 @@ fn fallback_candidates(
         push_alternate_name(&mut candidates);
     } else {
         push_alternate_name(&mut candidates);
-        // Word's own order, wherever the files came from.
-        let group_size: usize = if is_word_document() {
+        // The application's own order, wherever the files came from.
+        let group_size: usize = if has_measured_substitutes(&normalized_family) {
             1
         } else {
             own_substitutes.len().max(1)
@@ -1148,8 +1214,8 @@ fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'stat
 /// known-brand match on its first word.
 ///
 /// The document's own declaration outranks anything read off the name (issue
-/// #891). Word takes a family without any of these for a serif one, and so
-/// does a Word document here.
+/// #891). A family without any of these has the class that the application of
+/// the document takes for it.
 fn inferred_class(normalized_family: &str) -> Option<FamilyClass> {
     declared_class(normalized_family)
         // Monospace first: a name carrying both tokens, as "… Sans Mono"
@@ -1162,12 +1228,19 @@ fn inferred_class(normalized_family: &str) -> Option<FamilyClass> {
                 || family_name_is_known_sans_serif_brand(normalized_family))
             .then_some(FamilyClass::SansSerif)
         })
-        .or_else(|| is_word_document().then_some(FamilyClass::Serif))
+        .or_else(|| application().default_class())
+}
+
+/// Whether a family that the table does not list gets the faces that the
+/// application of the document was seen to take.
+fn has_measured_substitutes(normalized_family: &str) -> bool {
+    inferred_class(normalized_family)
+        .is_some_and(|class| class.substitutes_of(application()).is_some())
 }
 
 /// The generic chain a family's own substitutes end on when Typst paints with
 /// them, so a family that exhausts them lands on its own class instead of on
-/// the engine's default face — a serif, whatever the family was (issue #1213).
+/// whatever face the engine takes by itself (issue #1213).
 ///
 /// Only a family the table lists has a tail to add. One the table does not
 /// list is already answered with its class chain and nothing else, so there is
@@ -1183,28 +1256,31 @@ fn class_tail(normalized_family: &str) -> &'static [&'static str] {
 /// Return metric- or family-class-compatible substitutes for a font family.
 ///
 /// Returns `None` if no substitution is defined and the name provides no
-/// reliable family-class signal. While a Word document is rendered, a family
-/// without such a signal counts as a serif one, and the class-derived lists
-/// start with the faces Word itself takes.
+/// reliable family-class signal. While a document of an Office application is
+/// rendered, a family without such a signal gets the class that the application
+/// takes for it, and the class-derived lists of a Word document, and those of a
+/// PowerPoint one that are not fixed-pitch, start with the faces the application
+/// takes itself.
 ///
 /// The returned slice is ordered by preference. Explicit mappings preserve the
 /// known family's intent; class-derived mappings preserve the class the
 /// document declared for the family, or failing that the one its own name
-/// suggests, fixed pitch or sans-serif. The generic tail a listed family
-/// falls back on once these are exhausted is [`class_tail`], which the chain
-/// builders append; it stands in for the class rather than for the family, so
-/// it is not reported here.
+/// suggests, except that a PowerPoint document gives a serif family the faces of
+/// a sans-serif one, as PowerPoint does. The generic tail a listed family falls
+/// back on once these are exhausted is [`class_tail`], which the chain builders
+/// append; it stands in for the class rather than for the family, so it is not
+/// reported here.
 pub fn substitutes(font_family: &str) -> Option<&'static [&'static str]> {
     let normalized_family = normalized_lookup_key(font_family);
     if let Some((_, families)) = table_entry(&normalized_family) {
         return Some(families);
     }
     let class: FamilyClass = inferred_class(&normalized_family)?;
-    Some(if is_word_document() {
-        class.word_substitutes()
-    } else {
-        class.substitutes()
-    })
+    Some(
+        class
+            .substitutes_of(application())
+            .unwrap_or_else(|| class.substitutes()),
+    )
 }
 
 /// OOXML may provide no usable family class beyond the requested name. A
@@ -2408,7 +2484,7 @@ fn visit_runs_fonts(runs: &[Run], visitor: &mut impl FnMut(Option<&str>, &str) -
             && run
                 .footnote
                 .as_ref()
-                .is_none_or(|note| visit_runs_fonts(note, visitor))
+                .is_none_or(|note| visit_runs_fonts(&note.content, visitor))
             && run
                 .inline_box
                 .as_ref()
@@ -2654,7 +2730,7 @@ pub(crate) fn detect_missing_font_fallbacks_with_context(
     // A family resolving differently per script yields one warning per
     // resolution; a family used over several scripts that all land on the same
     // face yields one, hence the set rather than a plain map.
-    with_document_fonts(&doc.styles, || {
+    with_fonts_of(doc, || {
         requested_fonts
             .into_iter()
             .filter_map(|(font, script)| {

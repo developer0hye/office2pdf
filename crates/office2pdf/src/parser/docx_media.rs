@@ -5,10 +5,10 @@ use super::inline_picture::seat_inline_picture;
 use super::{
     Block, DrawingTextBoxInfo, FloatingImage, FloatingImageVerticalAnchor, FloatingTextBox,
     FrameAnchor, HyperlinkMap, ImageData, ImageMap, ImageParagraphIndent, InlineTextBox, Insets,
-    StyleMap, TextBoxVerticalAlign, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks,
-    convert_table, convert_table_in_text_box, withheld_paragraph_block,
+    StyleMap, VmlTextBoxInfo, WrapMode, convert_labelled_paragraph_blocks, convert_table,
+    convert_table_in_text_box, withheld_paragraph_block,
 };
-use crate::ir::DrawingDescription;
+use crate::ir::{DrawingDescription, DrawingGroup, TextBoxVerticalAlign};
 use crate::parser::drawing_description::share_out;
 use crate::parser::units::emu_to_pt;
 
@@ -45,6 +45,17 @@ pub(super) fn inline_group_box(extent: InlineGroupExtent, content: Vec<Block>) -
         stroke: None,
         fill: None,
     }
+}
+
+/// The box that a diagram or a chart takes on its line: Word seats it on the baseline of its
+/// paragraph and reserves its effect extents around it.
+pub(super) fn inline_drawing_box(drawing: DrawingGroup) -> InlineTextBox {
+    let extent = InlineGroupExtent {
+        width: drawing.width,
+        height: drawing.height,
+        effect: drawing.effect_extent,
+    };
+    inline_group_box(extent, vec![Block::DrawingGroup(Box::new(drawing))])
 }
 
 /// Give the shapes and pictures of a drawing group the description of the group.

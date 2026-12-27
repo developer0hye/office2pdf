@@ -1719,7 +1719,8 @@ fn test_footnote_text_resolves_its_paragraph_style_and_run_properties() {
         })
         .flat_map(|paragraph| paragraph.runs.iter())
         .filter_map(|run| run.footnote.as_ref())
-        .flatten()
+        .flat_map(|note| &note.content)
+        .filter(|run| run.text != NOTE_NUMBER_CHAR.to_string())
         .collect();
 
     assert!(!note_runs.is_empty(), "the brief carries footnotes");
@@ -1789,7 +1790,7 @@ fn test_footnote_run_properties_override_the_notes_style() {
             _ => None,
         })
         .flat_map(|paragraph| paragraph.runs.iter())
-        .find_map(|run| run.footnote.as_ref())
+        .find_map(|run| Some(&run.footnote.as_ref()?.content))
         .expect("a footnote");
 
     assert_eq!(note.len(), 2, "both runs survive: {note:?}");
@@ -1825,9 +1826,10 @@ fn a_footnote_run_has_the_format_of_its_character_style_and_its_lines() {
         .content
         .iter()
         .find_map(|block| match block {
-            Block::Paragraph(paragraph) => {
-                paragraph.runs.iter().find_map(|run| run.footnote.as_ref())
-            }
+            Block::Paragraph(paragraph) => paragraph
+                .runs
+                .iter()
+                .find_map(|run| Some(&run.footnote.as_ref()?.content)),
             _ => None,
         })
         .expect("a footnote");
@@ -1880,9 +1882,10 @@ fn a_picture_of_a_footnote_stands_between_the_text_around_it() {
         .content
         .iter()
         .find_map(|block| match block {
-            Block::Paragraph(paragraph) => {
-                paragraph.runs.iter().find_map(|run| run.footnote.as_ref())
-            }
+            Block::Paragraph(paragraph) => paragraph
+                .runs
+                .iter()
+                .find_map(|run| Some(&run.footnote.as_ref()?.content)),
             _ => None,
         })
         .expect("a footnote");

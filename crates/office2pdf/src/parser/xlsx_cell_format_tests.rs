@@ -2918,3 +2918,52 @@ fn test_the_quotation_mocks_rows_take_the_lift_only_where_a_wrapped_cell_sits_un
         "rows 11-13, got {heights:?}"
     );
 }
+
+/// The faces that Excel for Mac 16.118 prints in place of missing fonts.
+#[test]
+fn a_font_that_states_an_east_asian_character_set_gets_the_face_of_excel() {
+    let fonts: String = [
+        ("Harbour K", 129),
+        ("Harbour J", 128),
+        ("Harbour C", 134),
+        ("Harbour T", 136),
+        ("Harbour L", 0),
+        ("Harbour K", 128),
+    ]
+    .map(|(name, charset)| {
+        format!(r#"<font><sz val="11"/><name val="{name}"/><charset val="{charset}"/></font>"#)
+    })
+    .concat();
+    let styles_xml = format!(
+        r#"<?xml version="1.0" encoding="UTF-8"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="7"><font><sz val="11"/><name val="Arial"/></font>{fonts}</fonts>
+<fills count="1"><fill><patternFill patternType="none"/></fill></fills>
+<borders count="1"><border/></borders>
+<cellStyleXfs count="1"><xf/></cellStyleXfs>
+<cellXfs count="2"><xf xfId="0"/><xf fontId="1" xfId="0" applyFont="1"/></cellXfs>
+</styleSheet>"#
+    );
+    let cell_xml = r#"<c r="A1" s="1" t="inlineStr"><is><t>Pier 4</t></is></c>"#;
+    let data = build_xlsx_with_style_xfs(&styles_xml, cell_xml);
+    let (document, _) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let expected = [
+        ("harbour k", "Malgun Gothic"),
+        ("harbour j", "MS Mincho"),
+        ("harbour c", "SimSun"),
+        ("harbour t", "PMingLiU"),
+    ]
+    .map(|(family, face)| (family.to_string(), face.to_string()));
+    assert_eq!(document.styles.alternate_font_names, expected.into());
+
+    let (chunks, _) = XlsxParser
+        .parse_streaming(&data, &ConvertOptions::default(), 10)
+        .unwrap();
+    assert!(!chunks.is_empty());
+    for chunk in chunks {
+        assert_eq!(
+            chunk.styles.alternate_font_names,
+            document.styles.alternate_font_names
+        );
+    }
+}

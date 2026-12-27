@@ -14,6 +14,8 @@ mod docx_context_shape;
 mod drawing;
 #[path = "docx_context_fields.rs"]
 mod fields;
+#[path = "docx_context_note_numbers.rs"]
+mod note_numbers;
 #[path = "docx_context_notes.rs"]
 mod notes;
 #[path = "docx_context_page_borders.rs"]
@@ -49,7 +51,7 @@ pub(super) use anchor::{
     AnchorRun, frame_align as anchor_frame_align, frame_anchor as anchor_frame, place_drawing,
 };
 pub(super) use bidi::{BidiContext, BidiStyles, scan_story_bidi_paragraphs};
-pub(super) use chart::{AnchoredCharts, ChartContext, build_chart_context_from_xml};
+pub(super) use chart::{ChartContext, PlacedCharts, build_chart_context_from_xml};
 pub(super) use columns::{extract_column_layout_from_section_property, scan_column_layouts};
 pub(super) use contextual_spacing::{ContextualSpacingContext, ParagraphContextualSpacing};
 pub(super) use docx_context_shape::{
@@ -61,8 +63,8 @@ pub(super) use fields::{
     toc_heading_depth,
 };
 pub(super) use notes::{
-    NoteContent, NoteContext, NoteReference, build_note_context_from_xml, is_note_reference_run,
-    read_zip_text,
+    NoteContent, NoteContext, NoteReference, ReferencedNote, build_note_context_from_xml,
+    is_note_reference_run, read_zip_text,
 };
 pub(super) use page_borders::scan_page_borders;
 pub(super) use page_break_before::PageBreakBeforeContext;
@@ -100,7 +102,7 @@ pub(super) struct DocxConversionContext {
     pub(super) notes: NoteContext,
     pub(super) wraps: WrapContext,
     pub(super) picture_crops: PictureCropContext,
-    pub(super) anchored_charts: AnchoredCharts,
+    pub(super) placed_charts: PlacedCharts,
     pub(super) drawing_text_boxes: DrawingTextBoxContext,
     pub(super) drawing_shapes: DrawingShapeContext,
     pub(super) smartart: super::smartart::SmartArtContext,
@@ -161,7 +163,7 @@ impl DocxConversionContext {
             notes: NoteContext::empty(),
             wraps: build_wrap_context_from_xml(story_xml),
             picture_crops: PictureCropContext::from_xml(story_xml),
-            anchored_charts: AnchoredCharts::default(),
+            placed_charts: PlacedCharts::default(),
             drawing_text_boxes: DrawingTextBoxContext::from_xml_with_theme(story_xml, theme_xml),
             drawing_shapes: DrawingShapeContext::from_xml_with_theme(story_xml, theme_xml),
             table_headers: TableHeaderContext::from_xml(story_xml),

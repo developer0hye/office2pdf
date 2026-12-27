@@ -338,7 +338,7 @@ fn collect(blocks: &[Block], places: &mut Vec<String>) {
             Block::Paragraph(paragraph) => {
                 for run in &paragraph.runs {
                     if let Some(note) = &run.footnote {
-                        places.push(describe(note));
+                        places.push(describe(&note.content));
                     }
                     if let Some(inline_box) = &run.inline_box {
                         collect(&inline_box.content, places);

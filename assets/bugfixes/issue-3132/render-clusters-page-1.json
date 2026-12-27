@@ -1,0 +1,599 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 5737.4208,
+      "bbox_pt": {
+        "height": 94.08,
+        "width": 272.64,
+        "x": 66.72,
+        "y": 67.68
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-995b3dc0d855",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 3100.4928,
+      "bbox_pt": {
+        "height": 54.24,
+        "width": 172.32,
+        "x": 214.56,
+        "y": 199.2
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-a051ee4fb221",
+      "region": "top"
+    },
+    {
+      "area_pt2": 2013.9264,
+      "bbox_pt": {
+        "height": 34.08,
+        "width": 132.48,
+        "x": 76.8,
+        "y": 374.4
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-e0199fd0cbb7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 1879.8336,
+      "bbox_pt": {
+        "height": 44.16,
+        "width": 121.92,
+        "x": 267.84,
+        "y": 444.96
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-a9fd16487e24",
+      "region": "center"
+    },
+    {
+      "area_pt2": 1328.0256,
+      "bbox_pt": {
+        "height": 34.08,
+        "width": 92.16,
+        "x": 168.0,
+        "y": 290.88
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-8d264a365f63",
+      "region": "center"
+    },
+    {
+      "area_pt2": 63.36,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.96,
+        "x": 138.72,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-aa99be985356",
+      "region": "left"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 13.44,
+        "x": 232.8,
+        "y": 330.24
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-a384ab7023fd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 13.44,
+        "x": 133.44,
+        "y": 440.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-1dc6328aa15c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.1392,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.48,
+        "x": 364.8,
+        "y": 493.44
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-1e9af3f5bc9d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 12.96,
+        "x": 181.92,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-d7358ee0d264",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.6832,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.48,
+        "x": 353.28,
+        "y": 257.76
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-fb5fc0cd9a86",
+      "region": "top"
+    },
+    {
+      "area_pt2": 53.6832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 12.48,
+        "x": 329.76,
+        "y": 493.92
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-68390d94e241",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.0704,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 59.04,
+        "y": 439.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-b53dfc054b39",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 104.16,
+        "x": 285.6,
+        "y": 447.84
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-b6a33be84034",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 301.44,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-c2af86c2babb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.4816,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 111.36,
+        "y": 440.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-a9cf824ed97e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 149.76,
+        "y": 441.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-ee49f404268f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 288.96,
+        "y": 166.56
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-623b197ef128",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.6,
+        "x": 108.48,
+        "y": 414.24
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-2dce1e8eac16",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.6,
+        "x": 252.96,
+        "y": 258.24
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-a7c330b8f2c6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.6,
+        "x": 239.04,
+        "y": 258.72
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-568fb01a192f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 73.44,
+        "y": 440.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-063e1522d950",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 324.48,
+        "y": 494.4
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-52726acc8298",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 198.72,
+        "y": 167.04
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-2b21f14133f8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 119.52,
+        "y": 441.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-c7e2f75f89f4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 83.52,
+        "y": 441.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-096b0192eada",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 296.64,
+        "y": 258.72
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-e337463eaa2c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 207.36,
+        "y": 167.04
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-64d116093b32",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 51.36,
+        "y": 440.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-0198633a883e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 89.28,
+        "y": 440.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-498edbc645d9",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 204.0,
+        "y": 200.16
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-d7659a0866cf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 157.44,
+        "y": 291.84
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-959906257ccd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 257.28,
+        "y": 445.92
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-123f4cca0ab1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 49.92,
+        "y": 336.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters in the same face: a line of text stands at most 0.6pt off (tracked in #1874)."
+      },
+      "id": "p1-8a95bca716ba",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 3.84,
+        "x": 66.72,
+        "y": 375.36
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-0b1f1ddbd3ce",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 3.84,
+        "x": 56.64,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#3133",
+        "kind": "issue",
+        "note": "Inside of a chart. Its frame stands where Word has it, but the left edge of the plot is 17pt further right and its labels are up to 14pt off, the lines of the grid are gray instead of black and the plot area is not white (tracked in #3133)."
+      },
+      "id": "p1-a40b9d136f25",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 36,
+    "duplicate": 0,
+    "total": 36,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

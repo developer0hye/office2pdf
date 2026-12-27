@@ -1671,6 +1671,9 @@ mod line_grid_tests;
 mod link_content_tests;
 #[path = "docx_list_label_tests.rs"]
 mod list_label_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_note_mark_tests.rs"]
+mod note_mark_tests;
 #[path = "docx_note_reference_tests.rs"]
 mod note_reference_tests;
 #[cfg(not(target_arch = "wasm32"))]

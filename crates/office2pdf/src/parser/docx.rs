@@ -12,12 +12,12 @@ const MAX_TABLE_DEPTH: usize = 64;
 use crate::ir::{
     Alignment, Block, BorderLineStyle, BorderSide, Caption, CellBorder, CellVerticalAlign, Color,
     ColumnLayout, Document, DocumentLanguage, FloatingImage, FloatingImageVerticalAnchor,
-    FloatingShape, FloatingTable, FloatingTextBox, FrameAnchor, HorizontalRule, ImageData,
-    ImageFormat, ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, Ligatures,
-    LineCap, LineJoin, LineSpacing, LinkTarget, Page, PageNumbering, PairKerning, Paragraph,
-    ParagraphStyle, Run, StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableCell,
-    TableOfContents, TableRow, TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle,
-    VerticalTextAlign, WordCompatibilityMode, WrapMode,
+    FloatingShape, FloatingTable, FloatingTextBox, Footnote, FootnoteMark, FrameAnchor,
+    HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
+    InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing, LinkTarget, NOTE_NUMBER_CHAR,
+    Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet, TabAlignment,
+    TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow, TextDirection, TextFrame,
+    TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
@@ -26,13 +26,13 @@ use self::body_frames::{BodyFrames, FlowChild};
 #[cfg(test)]
 use self::contexts::scan_table_headers;
 use self::contexts::{
-    AnchorRun, AnchoredCharts, BidiContext, ChartContext, ContextualSpacingContext,
-    DocxConversionContext, DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo,
-    FieldContent, FieldContext, NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan,
-    ParagraphContextualSpacing, ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext,
-    PictureCropContext, RunScan, RunScanContext, ScannedNoteReference, TableHeaderContext,
-    TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo,
-    WrapContext, build_chart_context_from_xml, build_note_context_from_xml,
+    AnchorRun, BidiContext, ChartContext, ContextualSpacingContext, DocxConversionContext,
+    DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
+    NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan, ParagraphContextualSpacing,
+    ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext,
+    PlacedCharts, ReferencedNote, RunScan, RunScanContext, ScannedNoteReference,
+    TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext,
+    WpgDrawingInfo, WrapContext, build_chart_context_from_xml, build_note_context_from_xml,
     build_wrap_context_from_xml, content_length, extract_column_layout_from_section_property,
     is_note_reference_run, place_drawing, read_zip_text, scan_column_layouts, scan_line_numbering,
     scan_page_borders, scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
@@ -47,7 +47,7 @@ use self::lists::{
 use self::media::{
     DrawingTextBoxPlacement, describe_group, extract_drawing_image,
     extract_drawing_text_box_blocks, extract_shape_image, extract_vml_shape_text_box,
-    group_picture_frame, inline_group_box, inline_picture_box,
+    group_picture_frame, inline_drawing_box, inline_group_box, inline_picture_box,
 };
 #[cfg(test)]
 use self::sections::extract_page_size;
@@ -347,7 +347,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 .with_upright_turned_extents(turned_extents_stay_upright(
                     declared_compatibility_mode(data),
                 ));
-            let anchored_charts = chart_ctx.take_anchored(&picture_crops);
+            let placed_charts = chart_ctx.take_placed(&picture_crops);
             let column_layouts = doc_xml
                 .as_deref()
                 .map(scan_column_layouts)
@@ -382,7 +382,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 notes,
                 wraps,
                 picture_crops,
-                anchored_charts,
+                placed_charts,
                 drawing_text_boxes,
                 drawing_shapes,
                 table_headers,
@@ -447,7 +447,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 notes: NoteContext::empty(),
                 wraps: WrapContext::empty(),
                 picture_crops: PictureCropContext::default(),
-                anchored_charts: AnchoredCharts::default(),
+                placed_charts: PlacedCharts::default(),
                 drawing_text_boxes: DrawingTextBoxContext::from_xml(None),
                 drawing_shapes: DrawingShapeContext::from_xml(None),
                 table_headers: TableHeaderContext::from_xml(None),
@@ -467,7 +467,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 default_paragraph_style_is_defined: false,
                 paragraph_property_defaults_are_declared: false,
             },
-            chart_ctx: ChartContext::empty(),
+            chart_ctx: ChartContext::default(),
             column_layouts: Vec::new(),
             page_numbering: Vec::new(),
             page_borders: Vec::new(),
@@ -616,6 +616,8 @@ impl Parser for DocxParser {
         let mut section_layout_index: usize = 0;
         // The body index the current section's first child sits at.
         let mut section_start: usize = 0;
+        // The paragraphs, tables and content controls before the child.
+        let mut block_index: usize = 0;
         // The `w:after` of an empty section mark that took no line before a
         // continuous section, until that section's first block takes it.
         let mut section_mark_after: Option<f64> = None;
@@ -658,6 +660,16 @@ impl Parser for DocxParser {
                     &docx.document.section_property,
                 );
             let is_at_page_top: bool = stands_at_page_top(&elements, !section_starts_continuously);
+            let mut charts_below: Vec<TaggedElement> = Vec::new();
+            if is_body_block(child) {
+                charts_below.extend(
+                    chart_ctx
+                        .take(block_index)
+                        .into_iter()
+                        .map(|chart| TaggedElement::Plain(vec![Block::Chart(Box::new(chart))])),
+                );
+                block_index += 1;
+            }
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| match child {
                 docx_rs::DocumentChild::Paragraph(para) => {
                     let mut tagged: Vec<TaggedElement> = convert_paragraph_element(
@@ -670,11 +682,7 @@ impl Parser for DocxParser {
                     );
                     let flow_index: usize = body_frames.flow_range(idx).start;
                     tagged = body_frames.place_paragraph(&mut elements, para, tagged, flow_index);
-                    // Inject charts for this body child
-                    let chs = chart_ctx.take(idx);
-                    for ch in chs {
-                        tagged.push(TaggedElement::Plain(vec![Block::Chart(Box::new(ch))]));
-                    }
+                    tagged.append(&mut charts_below);
                     if para.property.section_property.is_some()
                         && !body_frames.is_framed(flow_index)
                         && is_blank_paragraph_output(&tagged)
@@ -716,7 +724,10 @@ impl Parser for DocxParser {
                             &ctx,
                         )])];
                     let flow_index: usize = body_frames.flow_range(idx).start;
-                    body_frames.place_table(&mut elements, tagged, flow_index)
+                    let mut placed: Vec<TaggedElement> =
+                        body_frames.place_table(&mut elements, tagged, flow_index);
+                    placed.append(&mut charts_below);
+                    placed
                 }
                 docx_rs::DocumentChild::StructuredDataTag(_) => {
                     for flow_index in body_frames.flow_range(idx) {
@@ -754,7 +765,7 @@ impl Parser for DocxParser {
                         // while that frame is the last element.
                         elements.extend(placed);
                     }
-                    vec![]
+                    charts_below
                 }
                 docx_rs::DocumentChild::BookmarkStart(_)
                 | docx_rs::DocumentChild::BookmarkEnd(_)
@@ -1677,21 +1688,14 @@ fn extract_run_children_media(
                     anchor.wrap_mode = wrap_mode;
                     text_box_blocks.push(Block::DrawingGroup(Box::new(group)));
                 } else {
-                    // Word seats an inline diagram on its paragraph's baseline,
-                    // reserving its effect extents outside the drawing itself.
-                    let padding: crate::ir::Insets = group.effect_extent;
-                    inline_text_boxes.push(InlineTextBox {
-                        width: group.width + padding.left + padding.right,
-                        height: group.height + padding.top + padding.bottom,
-                        content: vec![Block::DrawingGroup(Box::new(group))],
-                        padding,
-                        vertical_align: TextBoxVerticalAlign::Top,
-                        stroke: None,
-                        fill: None,
-                    });
+                    inline_text_boxes.push(inline_drawing_box(group));
                 }
-            } else if let Some(chart) = ctx.anchored_charts.take(metadata.chart) {
-                text_box_blocks.push(Block::DrawingGroup(Box::new(chart)));
+            } else if let Some(chart) = ctx.placed_charts.take(metadata.chart) {
+                if chart.anchor.is_some() {
+                    text_box_blocks.push(Block::DrawingGroup(Box::new(chart)));
+                } else {
+                    inline_text_boxes.push(inline_drawing_box(chart));
+                }
             } else if let Some(wpg_drawing) = wpg_drawing {
                 // docx-rs represents only one child from a WPG group. Use the
                 // complete raw-XML group instead to avoid dropping its siblings.
@@ -1941,25 +1945,24 @@ fn field_instructions(para: &docx_rs::Paragraph) -> Vec<String> {
     instructions
 }
 
-/// Resolve a note's runs against the style it names.
+/// Resolve a note's runs against the styles that its paragraphs name.
 ///
 /// A note is read from `footnotes.xml` before the stylesheet is, so its runs
 /// arrive carrying only their own `w:rPr`. Word resolves them through the same
-/// cascade as the body: the note's `w:pStyle` — `FootnoteText` and friends —
+/// cascade as the body: the `w:pStyle` — `FootnoteText` and friends —
 /// supplies the size, colour, and family the runs leave unstated, and falls
 /// back to the document defaults when the note names no style (issue #580). A
 /// character style stands between the two (issue #3044).
 fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
-    let note_style = content
-        .style_id
-        .as_deref()
-        .and_then(|style_id| style_map.get(style_id))
-        .or_else(|| style_map.get(DOC_DEFAULT_STYLE_ID));
-
     content
         .runs
         .iter()
         .map(|note_run| {
+            let paragraph_style = note_run
+                .paragraph_style_id
+                .as_deref()
+                .and_then(|style_id| style_map.get(style_id))
+                .or_else(|| style_map.get(DOC_DEFAULT_STYLE_ID));
             let mut stated: TextStyle = note_run
                 .character_style_id
                 .as_deref()
@@ -1967,7 +1970,7 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
                 .map(|character_style| character_style.text.clone())
                 .unwrap_or_default();
             stated.merge_from(&note_run.explicit);
-            let mut style: TextStyle = merge_text_style(&stated, note_style);
+            let mut style: TextStyle = merge_text_style(&stated, paragraph_style);
             if note_run.is_set_on_baseline {
                 style.vertical_align = None;
             }
@@ -2083,38 +2086,73 @@ fn linked_runs<'a>(
         .collect()
 }
 
-/// The run that prints the note `note` references at its place in `run`, if
-/// there is one to print.
-///
-/// TODO(#2143): a reference whose own mark is text of the run prints that mark
-/// only, because a note always gets a number.
+/// The run that carries `note` to the renderer, for the reference in `run`. Its number has
+/// the format of `run`, as in Word (issue #2137). That of a hidden one is invisible.
 fn note_run(
     run: &docx_rs::Run,
-    note: ScannedNoteReference,
+    note: &ReferencedNote,
+    resolved_style: Option<&ResolvedStyle>,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
-) -> Option<Run> {
-    let content: NoteContent = ctx.notes.consume(note.reference)?;
-    if note.has_custom_mark && !extract_run_text(run).is_empty() {
-        tracing::debug!("note with its own mark in the run; printing the mark only");
-        return None;
+) -> Run {
+    let mut style: TextStyle = resolve_run_style(
+        &run.run_property,
+        resolved_style,
+        style_map,
+        &ctx.theme_fonts,
+    );
+    if run.run_property.vanish.is_some() {
+        style.color_alpha = Some(0.0);
     }
-    Some(footnote_run(run, &content, style_map))
-}
-
-/// The run that carries a note's content to the renderer, for the reference in `run`. The
-/// mark of a hidden one is invisible.
-fn footnote_run(run: &docx_rs::Run, content: &NoteContent, style_map: &StyleMap) -> Run {
+    let mut content: Vec<Run> = resolve_note_runs(&note.content, style_map);
+    let mark: FootnoteMark = if note.has_custom_mark {
+        if let FootnoteMark::Number(number) = &note.number {
+            for run in &mut content {
+                run.text = run.text.replace(NOTE_NUMBER_CHAR, number);
+            }
+        }
+        FootnoteMark::Custom(String::new())
+    } else {
+        note.number.clone()
+    };
     Run {
         text: String::new(),
-        style: TextStyle {
-            color_alpha: run.run_property.vanish.is_some().then_some(0.0),
-            ..TextStyle::default()
-        },
+        style,
         href: None,
-        footnote: Some(resolve_note_runs(content, style_map)),
+        footnote: Some(Box::new(Footnote { content, mark })),
         inline_box: None,
     }
+}
+
+/// How much of the text behind a reference can be its mark. The rest of a longer one is
+/// ordinary text, which looks the same but does not lead to the note.
+const CUSTOM_MARK_CHARACTERS: usize = 10;
+
+/// Move the mark from the start of `text`, the run behind the last of `runs`, to that run if
+/// it references a note without a number. The mark ends at a blank, since other text can
+/// stand in its run (issue #2143).
+///
+/// The text of a hidden reference is gone, so what follows one is no mark.
+fn take_custom_mark(runs: &mut [Run], text: &mut Run) {
+    let Some(reference) = runs.last_mut() else {
+        return;
+    };
+    let Some(note) = &mut reference.footnote else {
+        return;
+    };
+    if note.mark != FootnoteMark::Custom(String::new()) || reference.style.color_alpha == Some(0.0)
+    {
+        return;
+    }
+    let mark: String = text
+        .text
+        .chars()
+        .take_while(|character| !character.is_whitespace())
+        .take(CUSTOM_MARK_CHARACTERS)
+        .collect();
+    text.text.drain(..mark.len());
+    reference.style = text.style.clone();
+    note.mark = FootnoteMark::Custom(mark);
 }
 
 /// Context shared by the output blocks generated from one source `<w:p>`:
@@ -2291,8 +2329,8 @@ fn convert_paragraph_blocks(
         let mut line_break_clears = scanned.line_break_clears.iter().copied();
 
         if scanned.note_references.is_none() && is_note_reference_run(run, &ctx.notes) {
-            if let Some(content) = ctx.notes.consume_next() {
-                runs.push(footnote_run(run, &content, style_map));
+            if let Some(note) = ctx.notes.consume_next() {
+                runs.push(note_run(run, &note, resolved_style, style_map, ctx));
             }
             continue;
         }
@@ -2381,7 +2419,9 @@ fn convert_paragraph_blocks(
                     stretch_block_start = out.len();
                 }
                 RunLayoutPart::Note(note) => {
-                    runs.extend(note_run(run, note, style_map, ctx));
+                    if let Some(note) = ctx.notes.consume(note.reference) {
+                        runs.push(note_run(run, &note, resolved_style, style_map, ctx));
+                    }
                 }
                 RunLayoutPart::Content(run_segment) => {
                     let anchor_run = AnchorRun {
@@ -2452,7 +2492,10 @@ fn convert_paragraph_blocks(
                         href.clone(),
                     ) {
                         apply_direct_ligatures(&mut ir_run.style, scanned.ligatures);
-                        runs.push(ir_run);
+                        take_custom_mark(&mut runs, &mut ir_run);
+                        if !ir_run.text.is_empty() {
+                            runs.push(ir_run);
+                        }
                     }
 
                     // An inline text box sits on this paragraph's line, after

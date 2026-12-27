@@ -10,17 +10,17 @@ use crate::ir::{
     BorderSide, BreakClear, CHECKED_BOX_CHAR, CellBorder, CellVerticalAlign, Chart, ChartGrouping,
     ChartType, Color, ColumnLayout, Document, EMPTY_BOX_CHAR, FixedElement, FixedElementKind,
     FixedPage, FloatingImage, FloatingImageVerticalAnchor, FloatingShape, FloatingTable,
-    FloatingTextBox, FlowPage, FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame,
-    HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule, HorizontalRulePaint,
-    HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent,
-    ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin,
-    LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation, Metadata,
-    PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph,
-    ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo,
-    Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR,
-    TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel, TableCell, TableOfContents,
-    TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle,
-    VerticalTextAlign, WrapMode,
+    FloatingTextBox, FlowPage, Footnote, FootnoteMark, FrameAnchor, HFInline, HeaderFooter,
+    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule,
+    HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
+    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
+    LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
+    Metadata, NOTE_NUMBER_CHAR, NoteNumberFormat, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat,
+    PageSize, PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset,
+    PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage,
+    SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table,
+    TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign,
+    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
@@ -813,7 +813,7 @@ pub(crate) fn generate_typst_for_output_part(
     let justification = text::WordJustification::of(&doc.styles);
     // What the source says about its fonts travels with it, so a face that states
     // itself sans is not guessed at by name (issue #891).
-    super::font_subst::with_document_fonts(&doc.styles, || {
+    super::font_subst::with_fonts_of(doc, || {
         super::font_subst::with_font_search_context(font_context, || {
             text::with_word_justification(justification, || {
                 let first_pass: TypstOutput =
@@ -899,6 +899,9 @@ fn generate_pages(
         page_numbers::write_document_end(&mut out);
     }
     let mut helpers = String::new();
+    if text::source_has_notes(&out[preamble_end..]) {
+        text::write_note_preamble(&mut helpers, &out[preamble_end..]);
+    }
     descriptions::write_described_function(&mut helpers, &ctx);
     out.insert_str(preamble_end, &helpers);
     if ctx.sets_equations || ctx.sets_word_tabs || ctx.sets_unequal_columns {

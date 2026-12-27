@@ -1,0 +1,1815 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 82.0224,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 12.96,
+        "x": 309.12,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-29de704f9f4c",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 79.7184,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 13.44,
+        "x": 126.24,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6f8199ee740e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 72.3456,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 287.04,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-e2c378d32a76",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 684.48
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-709d5b86d5b3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 68.6592,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.12,
+        "x": 139.2,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-640bbef6c5b9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 67.0464,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 108.96,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-ff730df0f083",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 64.9728,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 135.36,
+        "x": 72.0,
+        "y": 681.12
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-84fb4c6b0773",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 64.512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.08,
+        "x": 209.28,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-aa7103351edb",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.56,
+        "x": 246.24,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-bfe0c99d59fa",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 177.6,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-4200ad2cd1c8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 245.76,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-c0f6a1a6de1e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 55.296,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 194.88,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-e368e0d23c78",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 53.4528,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 135.84,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-558edf82931b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 180.0,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-b43949db1ffa",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 103.68,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-9dfe37238046",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 8.16,
+        "x": 186.24,
+        "y": 698.88
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-e2bf19d93492",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 91.68,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-353127cdbc84",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 46.7712,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 136.8,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-ec9df1d5d66e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 160.32,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-8d9da3ecdf25",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 232.32,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6d55f9b04d3b",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.72,
+        "x": 77.28,
+        "y": 699.36
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-ea34bddceb67",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-52fac88916f8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 153.6,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-a4571f63789f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 193.44,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-e1cbd86ab350",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 144.96,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-81e4a61da403",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 41.9328,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 98.88,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-4aeeb3a1f723",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 41.7024,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 109.44,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-9c859c38f062",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 131.52,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-316ea1efaa1e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 195.84,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-7bf4d936e173",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 215.04,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6655963c49fe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 155.52,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-159d6bb81198",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 125.28,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-132ee991bc8d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 139.2,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-2eaa1ee6a987",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 247.2,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-ba3290f0006b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 104.64,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6e6a1b0a664c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 168.96,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-24c6c073dedb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 142.56,
+        "y": 762.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-655dd6d13461",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 204.48,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-8ebf7346f094",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 128.16,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6649551e124b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 276.0,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-78a8f6119a21",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 112.8,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-54a3dbfc243c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-b1059feed92a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 78.24,
+        "y": 724.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-2ba03754a414",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-dace345ade0e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 174.24,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-42b8f92af272",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 209.76,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-90f12196c00d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-75dec3a4b6be",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 193.44,
+        "y": 724.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-32d66028e165",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 87.84,
+        "y": 724.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-32994c2911c6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 196.8,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-c1bc481c17ce",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.8,
+        "x": 188.16,
+        "y": 686.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-1263094542db",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 143.52,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-f08397e0619a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 117.6,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-24bb68d5a70e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 122.88,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-4951f2175f64",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 285.12,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-e37a24bd35f2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 191.52,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-cd79aef508ff",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 225.12,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-1b69956f157a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 84.96,
+        "y": 686.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-3dee6aeeb3ab",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 4.8,
+        "x": 152.16,
+        "y": 686.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-8bc3cedd61ac",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 204.48,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-415381debe62",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 174.72,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-2f903bd90b5e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 232.32,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-7a2ec87dd8fe",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 156.96,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-27e6d39fab07",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 163.2,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-2f2758b36fec",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-58449a8f3efb",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 184.8,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-620bb02a4029",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 176.16,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-59a3f7a4e134",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 100.32,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-5969c4871389",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 238.08,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-c86a4e174500",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 110.4,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-5c641cef0f4c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 196.8,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-88f3d269f67c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 197.76,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-c276a980056b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 84.96,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-5a0bd780f4c7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.32,
+        "x": 169.92,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-820be8bcb1b5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 84.96,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-1346468538c1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 103.68,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-3c866458609d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 191.52,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-92a8c5f63519",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 4.8,
+        "x": 86.88,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-4a82eeede70b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 273.12,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-f21baf80cbb5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 120.96,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-4f1707b93b8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 173.76,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-ea6721632b91",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 115.2,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-eb35b9ddf8b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 107.52,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-925ef379c9d3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 213.12,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-abd819c294a6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 93.6,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6b435d462b20",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 183.36,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-87f823d1493b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 106.56,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-8e57c666c284",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 85.92,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-d67c136426ad",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 127.2,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-7a230da104af",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 94.08,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-2da47e761def",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 278.88,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-c5bfb10cfe16",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 176.16,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-da60228a7920",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 303.36,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-58d6db951714",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 240.0,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-7ced7474dc72",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 177.6,
+        "y": 762.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-dc001c1edc56",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 99.36,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-ab59345b8a50",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 145.44,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-6a3089368479",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.32,
+        "x": 168.96,
+        "y": 688.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-cbd7225db658",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 111.36,
+        "y": 701.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-d850c42d3b8e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 116.16,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-839984c92b4b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 176.16,
+        "y": 135.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-5875e6e144b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 138.24,
+        "y": 724.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-860cffc256db",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 98.4,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-e473ba60b0e6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 4.32,
+        "x": 98.4,
+        "y": 685.92
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-f6279d06d3ca",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 190.56,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-dc019d26f72c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 297.6,
+        "y": 713.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-a304b32428d9",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 169.44,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-c540a0c85421",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 240.96,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-dc36bf68db05",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 188.16,
+        "y": 726.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-fa3474d115ab",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 203.52,
+        "y": 133.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-03a49628c267",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-16f045c8eb8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 223.68,
+        "y": 711.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are 12.66pt apart instead of 11.52pt and the rule above them is shorter; the marks, their fonts and their places in the text are the same."
+      },
+      "id": "p1-e4804d51c503",
+      "region": "bottom"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 112,
+    "duplicate": 0,
+    "total": 112,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

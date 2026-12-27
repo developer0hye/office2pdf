@@ -38,9 +38,10 @@ pub struct StyleSheet {
     /// name. A face that states its class outranks any guess drawn from its
     /// name when a substitute has to be chosen (issue #891).
     pub declared_font_classes: std::collections::HashMap<String, DeclaredFontClass>,
-    /// Other names the source gives for its fonts (`w:altName` in a DOCX), keyed by
-    /// lowercased family name. A host without the font takes this one if it has it,
-    /// except where the renderer knows a closer substitute.
+    /// Other names the source gives for its fonts, keyed by lowercased family name:
+    /// `w:altName` in a DOCX, and in a PPTX or XLSX the face that Office takes for
+    /// the character set of the font. A host without the font takes this one if it
+    /// has it, except where the renderer knows a closer substitute.
     pub alternate_font_names: std::collections::HashMap<String, String>,
     /// Document default tab stop interval in points (`w:defaultTabStop`
     /// from `word/settings.xml`). `None` when the document does not

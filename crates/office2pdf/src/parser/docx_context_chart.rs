@@ -3,79 +3,80 @@ use std::collections::HashMap;
 
 use crate::ir::{
     Chart, DrawingDescription, DrawingGroup, DrawingGroupAnchor, FixedElement, FixedElementKind,
-    Insets,
 };
 use crate::parser::chart;
 
 use super::notes::read_zip_text;
-use super::picture::{AnchorPlacement, PictureCropContext};
+use super::picture::{PictureCropContext, PlacedChart};
 
+#[derive(Default)]
 pub(in super::super) struct ChartContext {
-    /// The charts of each body child with their relationship ids.
-    charts: HashMap<usize, Vec<(String, Chart)>>,
+    /// In the order of the document.
+    charts: Vec<BodyChart>,
+}
+
+struct BodyChart {
+    /// The paragraph, table or content control of the body that holds it, counted from 0.
+    block: usize,
+    relationship_id: String,
+    chart: Chart,
 }
 
 impl ChartContext {
-    pub(in super::super) fn empty() -> Self {
-        Self {
-            charts: HashMap::new(),
-        }
+    /// The charts of a block that have no place of their own. They follow it.
+    pub(in super::super) fn take(&mut self, block: usize) -> Vec<Chart> {
+        let (of_block, others): (Vec<BodyChart>, Vec<BodyChart>) = std::mem::take(&mut self.charts)
+            .into_iter()
+            .partition(|chart| chart.block == block);
+        self.charts = others;
+        of_block.into_iter().map(|chart| chart.chart).collect()
     }
 
-    pub(in super::super) fn take(&mut self, index: usize) -> Vec<Chart> {
-        let charts: Vec<(String, Chart)> = self.charts.remove(&index).unwrap_or_default();
-        charts.into_iter().map(|(_, chart)| chart).collect()
-    }
-
-    /// Takes the charts out that stand at the place of an anchor instead of below their
-    /// paragraph (issue #2313).
+    /// Takes the charts out that stand on their line or at the place of an anchor instead of
+    /// below their paragraph (issue #2313).
     ///
-    /// TODO(charts in the flow): an inline chart, one that text wraps around and one in a group,
-    /// a table cell or a text box keep the size the renderer gives every chart instead of their
-    /// own.
+    /// TODO(charts below their paragraph): a chart that text wraps around, one in a group and an
+    /// anchored one in a table cell or a text box keep the size the renderer gives a chart
+    /// without a frame instead of their own.
     ///
     /// TODO(positions in percent): the offset that Word repeats beside them is not read, so such
     /// a chart stands at the start of its frame.
-    pub(in super::super) fn take_anchored(
-        &mut self,
-        drawings: &PictureCropContext,
-    ) -> AnchoredCharts {
+    pub(in super::super) fn take_placed(&mut self, drawings: &PictureCropContext) -> PlacedCharts {
         let placed: HashMap<usize, DrawingGroup> = drawings
-            .anchored_charts()
-            .filter_map(|(drawing, relationship_id, anchor, size_pt)| {
-                let chart: Chart = self.take_related(relationship_id)?;
-                Some((drawing, chart_at_anchor(chart, &anchor, size_pt)))
+            .placed_charts()
+            .filter_map(|placed| {
+                let chart: Chart = self.take_related(placed.relationship_id)?;
+                Some((placed.drawing, chart_in_frame(chart, &placed)))
             })
             .collect();
-        AnchoredCharts(RefCell::new(placed))
+        PlacedCharts(RefCell::new(placed))
     }
 
     fn take_related(&mut self, relationship_id: &str) -> Option<Chart> {
-        self.charts.values_mut().find_map(|charts| {
-            let index: usize = charts.iter().position(|(id, _)| id == relationship_id)?;
-            Some(charts.remove(index).1)
-        })
+        let index: usize = self
+            .charts
+            .iter()
+            .position(|chart| chart.relationship_id == relationship_id)?;
+        Some(self.charts.remove(index).chart)
     }
 }
 
-/// The charts that stand at the place of an anchor, by the number of their drawing.
+/// The charts that stand on their line or at the place of an anchor, by the number of their
+/// drawing.
 #[derive(Default)]
-pub(in super::super) struct AnchoredCharts(RefCell<HashMap<usize, DrawingGroup>>);
+pub(in super::super) struct PlacedCharts(RefCell<HashMap<usize, DrawingGroup>>);
 
-impl AnchoredCharts {
+impl PlacedCharts {
     /// The chart of a drawing, which `DrawingMetadata::chart` numbers.
     pub(in super::super) fn take(&self, drawing: Option<usize>) -> Option<DrawingGroup> {
         self.0.borrow_mut().remove(&drawing?)
     }
 }
 
-/// A chart that fills a frame at the offsets of its anchor. `place_drawing` names what they
-/// count from.
-fn chart_at_anchor(
-    chart: Chart,
-    anchor: &AnchorPlacement,
-    (width, height): (f64, f64),
-) -> DrawingGroup {
+/// A chart that fills a frame at the offsets of its anchor, or on its line without one.
+/// `place_drawing` names what the offsets count from.
+fn chart_in_frame(chart: Chart, placed: &PlacedChart<'_>) -> DrawingGroup {
+    let (width, height): (f64, f64) = placed.size_pt;
     DrawingGroup {
         width,
         height,
@@ -86,7 +87,7 @@ fn chart_at_anchor(
             height,
             kind: FixedElementKind::Chart(Box::new(chart)),
         }],
-        anchor: Some(DrawingGroupAnchor {
+        anchor: placed.anchor.map(|anchor| DrawingGroupAnchor {
             offset_x: anchor.horizontal.offset_pt.unwrap_or(0.0),
             offset_y: anchor.vertical.offset_pt.unwrap_or(0.0),
             horizontal_anchor: anchor.horizontal.frame(),
@@ -95,7 +96,7 @@ fn chart_at_anchor(
             vertical_position_align: None,
             wrap_mode: anchor.wrap_mode(),
         }),
-        effect_extent: Insets::default(),
+        effect_extent: placed.effect_extent,
         // The chart in it has its own.
         description: DrawingDescription::default(),
     }
@@ -105,7 +106,7 @@ pub(in super::super) fn build_chart_context_from_xml(
     doc_xml: Option<&str>,
     archive: &mut zip::ZipArchive<std::io::Cursor<&[u8]>>,
 ) -> ChartContext {
-    let mut charts: HashMap<usize, Vec<(String, Chart)>> = HashMap::new();
+    let mut charts: Vec<BodyChart> = Vec::new();
 
     let Some(doc_xml) = doc_xml else {
         return ChartContext { charts };
@@ -146,7 +147,7 @@ pub(in super::super) fn build_chart_context_from_xml(
         .map(crate::parser::pptx::parse_theme_line_styles)
         .unwrap_or_default();
 
-    for (body_index, relationship_id, description) in chart_references {
+    for (block, relationship_id, description) in chart_references {
         if let Some(chart_path) = chart_relationships.get(&relationship_id)
             && let Some(chart_xml) = read_zip_text(archive, chart_path)
             && let Some(mut chart) = crate::parser::chart_style::parse_chart_with_style(
@@ -167,10 +168,11 @@ pub(in super::super) fn build_chart_context_from_xml(
                 &theme_fonts,
                 &theme_line_styles,
             );
-            charts
-                .entry(body_index)
-                .or_default()
-                .push((relationship_id, chart));
+            charts.push(BodyChart {
+                block,
+                relationship_id,
+                chart,
+            });
         }
     }
 

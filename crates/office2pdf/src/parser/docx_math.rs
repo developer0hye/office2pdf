@@ -258,8 +258,8 @@ impl Equations {
     fn set_in_runs(&self, runs: &mut Vec<Run>) {
         for run in runs.iter_mut() {
             if let Some(note) = &mut run.footnote {
-                self.set_in_runs(note);
-                set_equation_style(note);
+                self.set_in_runs(&mut note.content);
+                set_equation_style(&mut note.content);
             }
             if let Some(inline_box) = &mut run.inline_box {
                 self.set_in_blocks(&mut inline_box.content);

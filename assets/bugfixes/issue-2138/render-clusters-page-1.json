@@ -1,0 +1,2087 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 184.32,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 31.68,
+        "x": 137.28,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-ed59c31eaf33",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 146.5344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 27.84,
+        "x": 258.72,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-b20a7baad0dc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 139.1616,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 25.44,
+        "x": 109.44,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-d06ddecef55c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 129.9456,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 135.36,
+        "x": 72.0,
+        "y": 647.04
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-8726d2fbe4e6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 97.6896,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.76,
+        "x": 102.72,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-0c3f99a8afd3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 95.8464,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 16.32,
+        "x": 195.36,
+        "y": 738.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-9361e3bd0bc6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 92.8512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 18.72,
+        "x": 228.0,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-310e32742dbb",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 89.3952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 15.36,
+        "x": 176.16,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-6dcd6b6690c8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 85.9392,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 13.92,
+        "x": 100.32,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-f96c70f7dea9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 82.0224,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 15.84,
+        "x": 179.52,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-6abee38379ee",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 130.08,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-a34d9056cbe3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 71.6544,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 13.92,
+        "x": 72.48,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-ceb9841647cd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 648.48
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-20863c40fd06",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 64.0512,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.0,
+        "x": 170.88,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-98720134e4f7",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 61.9776,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.96,
+        "x": 191.52,
+        "y": 679.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-a6da5541ef1c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 60.1344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 152.64,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-1b74e3de7935",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 58.2912,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.08,
+        "x": 247.68,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-dc3d6cafc8d1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 56.6784,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.2,
+        "x": 79.68,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-6ad73461eb91",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 254.4,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-7f31a94b237e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 169.92,
+        "y": 738.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-b225b65df825",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 103.68,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-82e2b0c65a74",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 291.36,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-e017446641fe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 140.64,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-9ea0b086762d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 278.4,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-720ac84533ff",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 113.28,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-d95d14d80716",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 82.08,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-cf9fb260b295",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 122.88,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-44192ffd5215",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 110.4,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-d7d0431ce443",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 72.48,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-955c235e6aae",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 119.52,
+        "y": 727.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-601f254fa3b8",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.2,
+        "x": 182.88,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-509077ecb800",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 204.96,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-27cc32985b0a",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-7aec549cdda9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 128.64,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-2178a28d9e85",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 171.36,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-30465143a94e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-821e74512fe6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 252.96,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-f2d033b72ea9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 169.44,
+        "y": 679.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-cab08cb5c7e1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 162.24,
+        "y": 664.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-196a64f2ae1b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 78.72,
+        "y": 725.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-49e0823d26fe",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 95.04,
+        "y": 739.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-b07d5d32b684",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 148.8,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-1f4c2003b697",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 90.72,
+        "y": 725.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-00a9791a4e39",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 240.48,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-a58b1bc796ad",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 142.08,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-8617fd2d87c6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 187.68,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-0b37669e2a05",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 198.24,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-9e6dffdbe961",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 87.84,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-862791d6eb12",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 204.48,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-fa4a0e1297b4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 197.28,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-ed540acbd780",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 147.36,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-da494294fea9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 252.0,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-be763d2f8e40",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 4.8,
+        "x": 117.6,
+        "y": 652.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-280976c06720",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.56,
+        "x": 120.0,
+        "y": 750.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-07fb7b1cfcac",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 285.12,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-aa3da5496aa7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 179.04,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-4aff4464f952",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 121.44,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-18aaa34400ca",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-089d662e7e58",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 167.04,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-6e6be2bfa1b0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 128.64,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-28bdd1131f2d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 104.16,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-ffd5678e0606",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 11.04,
+        "x": 72.0,
+        "y": 664.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-72d7e3ef08ec",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 182.4,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-882c519679fe",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 107.04,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-b80b632e7db6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 300.48,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-d011dd1d01be",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 269.76,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-5452cc394c6b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 198.72,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-7783cb13786d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 94.56,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-341532e0377d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 186.24,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-2dbaf782b1d3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 300.96,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-e81875f8fe64",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 87.36,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-0eca8e4470c9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 84.96,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-1346468538c1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 185.28,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-533ead538af1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 84.96,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-5a0bd780f4c7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 209.76,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-763cb6603ba8",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 185.28,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-8bf580e2584b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 110.88,
+        "y": 727.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-248e6e50de8b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-776875b5b28c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 249.12,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-8723032ad059",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 219.36,
+        "y": 679.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-058e1cf62ddf",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 84.96,
+        "y": 727.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-d1147e7bccb0",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 240.48,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-98a40e02f229",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 163.68,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-68162a89e66a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 102.24,
+        "y": 727.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-c719b26ffd5e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 219.84,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-6f2120cb7ee8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 160.8,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-3075a58b4d1f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 173.28,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-f3c132b9085f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 178.56,
+        "y": 664.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-45fb74ce0fec",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 128.16,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-7c6d6c45118a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 132.48,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-0aa29cdc7d51",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 122.4,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-6a870fe5e8f9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 106.56,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-8e57c666c284",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 126.72,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-7b571d011c7b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 255.36,
+        "y": 736.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-d7505722cb74",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 190.56,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-e04d35785507",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 135.36,
+        "y": 727.2
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-e8f3181ca539",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 310.56,
+        "y": 678.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-ce3155ca30f2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 99.84,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-65fc71aba63c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 167.52,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-2a6284e9e733",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 116.16,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-be32e73f7d54",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 246.24,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-dc45e0f4b013",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 96.96,
+        "y": 118.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-a64add7059d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.6,
+        "x": 203.04,
+        "y": 678.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-6341b6cdc475",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 265.44,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-156cec3b7768",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 224.16,
+        "y": 666.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-e143dfb995bc",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 215.52,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-96d1829c66cd",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 224.64,
+        "y": 137.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-243c7f1a437e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 186.24,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-5d227b3b820f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 214.08,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-324fffd9185f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 147.36,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-fe03b2f448f5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 192.96,
+        "y": 654.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-c18a5308e067",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 156.48,
+        "y": 740.64
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-f661e0e84e46",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 78.24,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-669ba034a337",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 256.8,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-6b2bcf267d8f",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 120.0,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-a0e5aba34bb6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-fe370288b902",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 157.92,
+        "y": 752.64
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-48a25cb193e2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 179.52,
+        "y": 135.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-cd3d580ee3ab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 191.52,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-eae2c20177e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.76,
+        "x": 179.52,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-97a2c147ed50",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 203.52,
+        "y": 691.68
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-9cb354354ce4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 250.08,
+        "y": 738.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-fea17d4424c1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 239.52,
+        "y": 738.72
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-51ff70e2a113",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 304.8,
+        "y": 680.16
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-86efcb6eac94",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 147.84,
+        "y": 137.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-3251e7fc9cb8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 96.48,
+        "y": 677.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-4dde9e5899af",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 120.96,
+        "y": 137.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-f10caab4d109",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 205.92,
+        "y": 137.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The same letters and marks at the same places within 0.7pt: Word writes 11.04pt for 11pt and 6.96pt for 7pt, so a line drifts by up to 3pt over its length."
+      },
+      "id": "p1-c40d8a4dd696",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 242.88,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "The lines of the notes are up to 12.7pt apart instead of 11.52pt, the text behind the tab starts at 78pt instead of 112pt, the cells of the table are one blank apart instead of in columns, and the rule above the notes is shorter. The lines, their text and its format are the same."
+      },
+      "id": "p1-fd6b9a4f9629",
+      "region": "bottom"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 129,
+    "duplicate": 0,
+    "total": 129,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

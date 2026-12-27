@@ -1312,7 +1312,7 @@ pub enum WrapMode {
     None,
 }
 
-/// Fixed-position shapes, pictures and searchable text within a flow frame.
+/// Fixed-position shapes, pictures, charts and searchable text within a flow frame.
 #[derive(Debug, Clone)]
 pub struct DrawingGroup {
     pub width: f64,
@@ -1429,8 +1429,8 @@ pub struct FloatingTextBox {
 /// box's own paragraphs, tables, and pictures flow inside it. Emitting those
 /// blocks into the body instead gives the box's content its own flow and loses
 /// the outline, so the box travels with the run it was anchored to (issues
-/// #1690, #1889). An inline cached diagram, and an inline picture that shares
-/// its paragraph with text, ride the line in the same box (issue #2227), as does
+/// #1690, #1889). An inline cached diagram or chart, and an inline picture that
+/// shares its paragraph with text, ride the line in the same box (issue #2227), as does
 /// every inline picture of a stated size in a header or footer (issue #2164).
 /// So does an inline drawing group: the content of its box is the group's
 /// children, [`Block::FloatingShape`] and [`Block::FloatingTextBox`], at their
@@ -1443,14 +1443,14 @@ pub struct FloatingTextBox {
 pub struct InlineTextBox {
     /// The box's own flow, including paragraphs, tables, and pictures.
     pub content: Vec<Block>,
-    /// On-page width in points, from `wp:extent`. A drawing group and a turned
-    /// picture add their `wp:effectExtent` to it.
+    /// On-page width in points, from `wp:extent`. A drawing group, a diagram, a
+    /// chart and a turned picture add their `wp:effectExtent` to it.
     pub width: f64,
     /// On-page height in points, from `wp:extent`, as the width.
     pub height: f64,
     /// Distance from the box's edges to its text: the insets of `wps:bodyPr`
     /// (`lIns`/`tIns`/`rIns`/`bIns`) and the inner half of the outline. For a
-    /// drawing group, its `wp:effectExtent`.
+    /// drawing group, a diagram and a chart, its `wp:effectExtent`.
     pub padding: Insets,
     /// Where the text stands in the box when it does not fill it, from the
     /// `anchor` of `wps:bodyPr`.
@@ -1462,8 +1462,8 @@ pub struct InlineTextBox {
 }
 
 impl InlineTextBox {
-    /// Whether the box is a drawing on its line, a cached diagram or a drawing
-    /// group, and not a text box or a picture.
+    /// Whether the box is a drawing on its line, a cached diagram, a chart or a
+    /// drawing group, and not a text box or a picture.
     pub(crate) fn is_drawing(&self) -> bool {
         self.is_drawing_group()
             || self
@@ -1738,10 +1738,10 @@ pub struct Run {
     pub style: TextStyle,
     /// Optional hyperlink. When present, the run is rendered as a clickable link.
     pub href: Option<LinkTarget>,
-    /// Optional footnote/endnote content. When present, a footnote marker is emitted and
-    /// the content is rendered at the bottom of the page. A `style` with a `color_alpha`
-    /// of 0.0 leaves the marker out, not the content.
-    pub footnote: Option<Vec<Run>>,
+    /// The footnote or endnote that the run references, rendered at the bottom of the page.
+    /// Its mark stands in the place of the run, whose `text` is empty, in its `style`; a
+    /// `color_alpha` of 0.0 leaves the mark out, not the note.
+    pub footnote: Option<Box<Footnote>>,
     /// A DrawingML text box, diagram or picture anchored inline at this run
     /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because
     /// every run carries the field while almost none carries a box.
@@ -1767,6 +1767,82 @@ pub(crate) fn text_counts_in_line_height(text: &str) -> bool {
         .any(|character| !character.is_whitespace() || character == NO_BREAK_SPACE)
 }
 
+/// A footnote or endnote.
+#[derive(Debug, Clone, Default)]
+pub struct Footnote {
+    /// The text of the note. It has the number of the note wherever a run has the character
+    /// U+0013.
+    pub content: Vec<Run>,
+    pub mark: FootnoteMark,
+}
+
+/// What stands for a [`Footnote`] in the text that references it.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum FootnoteMark {
+    /// The number of the note among all notes of the document.
+    #[default]
+    Automatic,
+    /// A number that the source gives the note.
+    Number(String),
+    /// The number of the note among those of its page that have such a mark.
+    NumberOnPage(NoteNumberFormat),
+    /// A mark in place of a number, which may be empty. The content of such a note has its
+    /// mark, if any, as ordinary text.
+    Custom(String),
+}
+
+/// The characters of a note number.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum NoteNumberFormat {
+    #[default]
+    Decimal,
+    /// `a` to `z`, then `aa`, `bb` and so on.
+    LowerLetter,
+    UpperLetter,
+    LowerRoman,
+    UpperRoman,
+    /// `*`, `†`, `‡` and `§`, then each of them twice and so on.
+    Symbols,
+    /// `①` to `⑲`, then decimal numbers.
+    EnclosedCircle,
+    /// The syllables `가` to `하` in turn.
+    Ganada,
+    /// The consonants `ㄱ` to `ㅎ` in turn.
+    Chosung,
+}
+
+impl NoteNumberFormat {
+    /// `number` in this format.
+    pub(crate) fn format(self, number: u32) -> String {
+        use crate::numbering::{
+            LARGEST_SPELLED_NUMBER, format_roman_counter, format_word_alphabetic_counter,
+        };
+
+        let Some(index) = number.checked_sub(1).map(|index| index as usize) else {
+            return number.to_string();
+        };
+        let in_turn = |characters: &str| -> String {
+            let count: usize = characters.chars().count();
+            characters.chars().skip(index % count).take(1).collect()
+        };
+        match self {
+            Self::Decimal => number.to_string(),
+            Self::LowerLetter => format_word_alphabetic_counter(number, false),
+            Self::UpperLetter => format_word_alphabetic_counter(number, true),
+            Self::LowerRoman => format_roman_counter(number, false),
+            Self::UpperRoman => format_roman_counter(number, true),
+            Self::Symbols if number <= LARGEST_SPELLED_NUMBER => {
+                in_turn("*†‡§").repeat(index / 4 + 1)
+            }
+            Self::Symbols => number.to_string(),
+            Self::EnclosedCircle if number < 20 => in_turn("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲"),
+            Self::EnclosedCircle => number.to_string(),
+            Self::Ganada => in_turn("가나다라마바사아자차카타파하"),
+            Self::Chosung => in_turn("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"),
+        }
+    }
+}
+
 /// In-text marker for a `PAGE` field's result in [`Run::text`]: the renderer
 /// draws the number of the page the run lands on in its place, in the run's
 /// style. A header or footer table cell holds ordinary runs rather than
@@ -1777,6 +1853,10 @@ pub(crate) const PAGE_NUMBER_FIELD_CHAR: char = '\u{11}';
 /// As [`PAGE_NUMBER_FIELD_CHAR`], for a `NUMPAGES` field's result: the
 /// document's page count.
 pub(crate) const TOTAL_PAGES_FIELD_CHAR: char = '\u{12}';
+
+/// In-text marker for the number of a note in the text of its own content: the renderer
+/// prints it in the style of the run (issue #2137).
+pub(crate) const NOTE_NUMBER_CHAR: char = '\u{13}';
 
 /// In-text marker for a check box of a legacy form field that is not checked: the
 /// renderer draws a square in its place, as large as the text of its run (issue

@@ -1,0 +1,307 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 22,
+    "out": 22,
+    "matched": 22,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 17,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 1.0844302499999998,
+    "worst_dy": 2.9540700000000015,
+    "worst_dy_signed": -2.9540700000000015,
+    "worst_line": "Thefirstboatleavesatseven."
+   },
+   "dx0": {
+    "mean_abs": 5.713050037500001,
+    "worst": -52.205557999999996
+   },
+   "width": {
+    "mean_abs_pct": 0.1740552823881777,
+    "worst_pct": 0.5747126436784479
+   },
+   "instances": {
+    "compared": 24,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 3,
+    "large_shifts": [
+     {
+      "label": "Atabstandsbetweenthenumberandthistext.",
+      "gt_x": 112.000008,
+      "gt_y": 686.1599699999999,
+      "out_x": 78.39331,
+      "out_y": 684.6671,
+      "dx": -33.606697999999994,
+      "dy": -1.4928699999999253,
+      "width_pct": -0.01623678145410813
+     },
+     {
+      "label": "sixstonestotheleft",
+      "gt_x": 172.560048,
+      "gt_y": 744.71997,
+      "out_x": 122.57617,
+      "out_y": 746.2238,
+      "dx": -49.98387799999999,
+      "dy": 1.5038299999999936,
+      "width_pct": -0.06996912380811665
+     },
+     {
+      "label": "twostonestotheright",
+      "gt_x": 172.560048,
+      "gt_y": 756.23997,
+      "out_x": 120.35449,
+      "out_y": 758.0619,
+      "dx": -52.205557999999996,
+      "dy": 1.8219300000000658,
+      "width_pct": -0.008758308037227837
+     }
+    ],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 15,
+    "fine_shifts": [
+     {
+      "label": "2 [1/2]",
+      "gt_x": 261.59999999999997,
+      "gt_y": 120.71997,
+      "out_x": 261.562,
+      "out_y": 121.365238,
+      "dx": -0.03799999999995407,
+      "dy": 0.6452680000000015,
+      "width_pct": 0.5747126436784479
+     },
+     {
+      "label": "3 [1/2]",
+      "gt_x": 217.44,
+      "gt_y": 139.43997,
+      "out_x": 217.52979,
+      "out_y": 140.01416,
+      "dx": 0.0897899999999936,
+      "dy": 0.5741900000000157,
+      "width_pct": 0.5747126436784438
+     },
+     {
+      "label": "4 [1/2]",
+      "gt_x": 205.2,
+      "gt_y": 158.15997,
+      "out_x": 205.2998,
+      "out_y": 158.66309,
+      "dx": 0.0998000000000161,
+      "dy": 0.503120000000024,
+      "width_pct": 0.5747126436784438
+     },
+     {
+      "label": "1 [2/2]",
+      "gt_x": 72.0,
+      "gt_y": 659.5199700000001,
+      "out_x": 72.0,
+      "out_y": 656.6659,
+      "dx": 0.0,
+      "dy": -2.8540700000000925,
+      "width_pct": 0.3086419753087941
+     },
+     {
+      "label": "Thefirstboatleavesatseven.",
+      "gt_x": 78.37843199999999,
+      "gt_y": 663.11997,
+      "out_x": 78.3949903,
+      "out_y": 660.1659,
+      "dx": 0.016558300000014015,
+      "dy": -2.9540700000000015,
+      "width_pct": -0.059470095571469095
+     },
+     {
+      "label": "Thelastonecomesbackateightintheevening.",
+      "gt_x": 72.0,
+      "gt_y": 674.63997,
+      "out_x": 72.0,
+      "out_y": 672.004,
+      "dx": 0.0,
+      "dy": -2.6359699999999293,
+      "width_pct": -0.0576541104889454
+     },
+     {
+      "label": "2 [2/2]",
+      "gt_x": 72.0,
+      "gt_y": 682.55997,
+      "out_x": 72.0,
+      "out_y": 681.1671,
+      "dx": 0.0,
+      "dy": -1.3928700000000163,
+      "width_pct": 0.3086419753087941
+     },
+     {
+      "label": "Atabstandsbetweenthenumberandthistext.",
+      "gt_x": 112.000008,
+      "gt_y": 686.1599699999999,
+      "out_x": 78.39331,
+      "out_y": 684.6671,
+      "dx": -33.606697999999994,
+      "dy": -1.4928699999999253,
+      "width_pct": -0.01623678145410813
+     },
+     {
+      "label": "4 [2/2]",
+      "gt_x": 72.0,
+      "gt_y": 729.59997,
+      "out_x": 72.0,
+      "out_y": 730.88577,
+      "dx": 0.0,
+      "dy": 1.2857999999999947,
+      "width_pct": 0.3086419753087941
+     },
+     {
+      "label": "Beforeatable.",
+      "gt_x": 78.37843199999999,
+      "gt_y": 733.19997,
+      "out_x": 78.3949903,
+      "out_y": 734.38577,
+      "dx": 0.016558300000014015,
+      "dy": 1.185799999999972,
+      "width_pct": -0.052961332092503144
+     },
+     {
+      "label": "Highwater",
+      "gt_x": 72.47997600000001,
+      "gt_y": 744.71997,
+      "out_x": 72.0,
+      "out_y": 746.2238,
+      "dx": -0.47997600000000773,
+      "dy": 1.5038299999999936,
+      "width_pct": -0.03220723964726318
+     },
+     {
+      "label": "sixstonestotheleft",
+      "gt_x": 172.560048,
+      "gt_y": 744.71997,
+      "out_x": 122.57617,
+      "out_y": 746.2238,
+      "dx": -49.98387799999999,
+      "dy": 1.5038299999999936,
+      "width_pct": -0.06996912380811665
+     },
+     {
+      "label": "Lowwater",
+      "gt_x": 72.47997600000001,
+      "gt_y": 756.23997,
+      "out_x": 72.0,
+      "out_y": 758.0619,
+      "dx": -0.47997600000000773,
+      "dy": 1.8219300000000658,
+      "width_pct": -0.08324903667285492
+     },
+     {
+      "label": "twostonestotheright",
+      "gt_x": 172.560048,
+      "gt_y": 756.23997,
+      "out_x": 120.35449,
+      "out_y": 758.0619,
+      "dx": -52.205557999999996,
+      "dy": 1.8219300000000658,
+      "width_pct": -0.008758308037227837
+     },
+     {
+      "label": "Afterthetable.",
+      "gt_x": 72.0,
+      "gt_y": 767.75997,
+      "out_x": 72.0,
+      "out_y": 769.9,
+      "dx": 0.0,
+      "dy": 2.1400300000000243,
+      "width_pct": -0.04830537483913943
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 21,
+    "worst_delta": 2.797190000000114
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 1,
+    "out_count": 1,
+    "canonical_gt_count": 1,
+    "canonical_out_count": 1,
+    "matched": 0,
+    "unmatched_gt": 1,
+    "unmatched_out": 1,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}
