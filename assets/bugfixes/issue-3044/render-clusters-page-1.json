@@ -1,0 +1,1127 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 972.7488,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 172.32,
+        "x": 101.28,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-179f948121f9",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 571.392,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 78.72,
+        "x": 342.72,
+        "y": 735.84
+      },
+      "disposition": {
+        "issue": "#2444",
+        "kind": "issue",
+        "note": "Read the crop: the same word is highlighted in the same yellow. The coloured box is 9.4pt high, Word's 11.5pt, and stands 6.2pt further right with the text of its note."
+      },
+      "id": "p1-98ff927ded94",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 201.1392,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 48.48,
+        "x": 274.08,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-7b5825ff0135",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 199.0656,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 144.0,
+        "x": 72.0,
+        "y": 731.04
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-0be8c4c85471",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 145.152,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 29.28,
+        "x": 135.36,
+        "y": 759.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-c998b457bd46",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 134.0928,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 24.48,
+        "x": 311.04,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-c8ad316d71dd",
+      "region": "top"
+    },
+    {
+      "area_pt2": 130.6368,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 26.4,
+        "x": 212.16,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-16a0d55c6107",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 129.9456,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 22.08,
+        "x": 78.72,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-2642ff8884a1",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 122.8032,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 19.2,
+        "x": 89.28,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-e064eaef5fb3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 115.2,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 22.08,
+        "x": 152.16,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-f55c56b6a7fc",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 112.896,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 17.76,
+        "x": 174.24,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-ff8f2ff9801b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 108.288,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 18.72,
+        "x": 266.88,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-d483b32123f7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 102.528,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 15.84,
+        "x": 84.96,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-30011b882c9f",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 97.6896,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 18.72,
+        "x": 195.36,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-8870f68318d2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 91.4688,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 16.8,
+        "x": 247.2,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-144b8ef50338",
+      "region": "top"
+    },
+    {
+      "area_pt2": 86.4,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 15.84,
+        "x": 247.2,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-7de5ba29bb15",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 84.096,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 13.44,
+        "x": 280.32,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-36ac26c6619d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 83.6352,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 16.8,
+        "x": 302.4,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-83a3bfc7d5a3",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 76.7232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 19.68,
+        "x": 108.0,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-5377a18a3614",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 75.1104,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 16.32,
+        "x": 302.4,
+        "y": 759.36
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-19cf266782f8",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 70.0416,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 14.88,
+        "x": 193.44,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-0b76ce32bb9b",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 220.8,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-8745d7c0f7e0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 56.6784,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.16,
+        "x": 137.76,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-ece043c3bffd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 14.88,
+        "x": 162.72,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-2d5cd54482c5",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 51.84,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 11.04,
+        "x": 268.8,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-987c5eb60dd6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 49.7664,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.56,
+        "x": 200.64,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-8e795d14ab04",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 10.08,
+        "x": 101.28,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-5962039c949b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 19.68,
+        "x": 323.04,
+        "y": 737.28
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-1d766ca2e8c1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.52,
+        "x": 78.72,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-287f883b1d7a",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 176.16,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-eedf38ac8842",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.72,
+        "x": 221.76,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-2ce8b5c1c072",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 300.48,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-d58d13acf3ec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 273.12,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-d09f856362c1",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.68,
+        "x": 192.48,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-d4ccefacdd5c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.2,
+        "x": 239.52,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-ee87fbad5c1b",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 130.08,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-44d42c752f13",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 286.08,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-47d3108de309",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 177.12,
+        "y": 759.84
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-0486fb4b2547",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 265.44,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-a16ea8476dc5",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 79.68,
+        "x": 158.4,
+        "y": 746.4
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-961dd5de05d3",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 18.72,
+        "x": 314.4,
+        "y": 742.56
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-a9f783510262",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 118.08,
+        "y": 749.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-6aaf281ee32d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.72,
+        "x": 111.84,
+        "y": 748.8
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-1a7e75287eb6",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 101.28,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-d146576a282e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 18.24,
+        "x": 260.16,
+        "y": 742.56
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-26fc057aa169",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 145.92,
+        "y": 749.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-8c141c59860d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 159.36,
+        "y": 73.92
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-7354a9eeea55",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 183.36,
+        "y": 762.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-9ad0228a44b2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 148.32,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-7dc9e6c85ff3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 186.72,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-d70b5b482120",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 78.72,
+        "y": 748.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-90eda2e3f5db",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 167.52,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-652ea925d268",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 263.52,
+        "y": 750.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-e1b7f9500cb9",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 95.52,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-1c8de2ff5a34",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 280.32,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-f30825eefff4",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 235.68,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-6441a8c34b7f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 84.0,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-7471d78e39fb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 229.44,
+        "y": 762.24
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-010da7da0e0d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 137.28,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-e4f813ed0aeb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 241.44,
+        "y": 760.32
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-db97d3c84459",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 247.2,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-fa170f46c856",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 111.36,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-9784228b9f39",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 78.24,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-32a92f7a20ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 12.48,
+        "x": 333.12,
+        "y": 742.56
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-4e987bee7501",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 258.72,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-6f5033fddf89",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 215.52,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-488a40f55f83",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 154.08,
+        "y": 75.36
+      },
+      "disposition": {
+        "issue": "#2137",
+        "kind": "issue",
+        "note": "Read the crop: the same line of text, 0.9pt lower than in Word because the engine's superscript marks of the notes are smaller (the line ends 0.7pt further left) and seated in another way."
+      },
+      "id": "p1-5d2b2f86e2f9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.32,
+        "x": 235.2,
+        "y": 761.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-38d2233d7ae2",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 294.24,
+        "y": 749.76
+      },
+      "disposition": {
+        "issue": "#2138",
+        "kind": "issue",
+        "note": "Read the crop: every note has the letters, lines, colours and the highlight that Word paints. The notes begin 9.3pt from the margin instead of at it, without the space behind the mark, and stand 0.3pt higher to 2.2pt lower; the separator is 1.5pt lower and 8.6pt shorter."
+      },
+      "id": "p1-436900dd388b",
+      "region": "bottom"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 69,
+    "duplicate": 0,
+    "total": 69,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

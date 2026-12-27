@@ -3,12 +3,18 @@ use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::io::{Read, Seek};
 
-use super::super::extract_run_text;
+use super::super::media::inline_picture_box;
+use super::super::sections::build_part_image_map;
 #[cfg(test)]
 use super::super::text::parse_theme_fonts;
-use super::super::text::{RunFontFamilies, ThemeFonts, parse_vertical_align};
-use crate::ir::TextStyle;
-use crate::parser::units::half_points_to_pt;
+use super::super::text::{
+    RunFontFamilies, ThemeFonts, parse_vertical_align, resolve_highlight_color,
+};
+use super::super::{ImageMap, extract_run_text};
+use super::picture::source_rectangle;
+use crate::error::ConvertWarning;
+use crate::ir::{ImageCrop, ImageData, InlineTextBox, TextStyle};
+use crate::parser::units::{emu_to_pt, half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util::{event_text, parse_hex_color};
 
 // ── Footnote / Endnote support ──────────────────────────────────────────
@@ -47,7 +53,8 @@ impl NoteReference {
     }
 }
 
-/// One run of a note's text, carrying only what its own `w:rPr` states.
+/// One run of a note's text, or one of its inline pictures, with only what its own `w:rPr`
+/// states.
 ///
 /// The style it resolves against is not known here: notes are read from the
 /// archive before the stylesheet is, so the cascade runs at reference time.
@@ -55,6 +62,56 @@ impl NoteReference {
 pub(in super::super) struct NoteRun {
     pub(in super::super) text: String,
     pub(in super::super) explicit: TextStyle,
+    /// The character style the run names (`w:rStyle`).
+    pub(in super::super) character_style_id: Option<String>,
+    /// `w:vertAlign w:val="baseline"`, against a style that raises or lowers the text.
+    pub(in super::super) is_set_on_baseline: bool,
+    /// The picture that stands in the line in place of any text.
+    pub(in super::super) inline_box: Option<Box<InlineTextBox>>,
+}
+
+/// What a `wp:inline` in a note states, as far as it has been read.
+#[derive(Default)]
+struct NotePicture {
+    width_pt: Option<f64>,
+    height_pt: Option<f64>,
+    /// Whether the drawing is one picture, and no group, shape or chart.
+    is_single: bool,
+    relationship_id: Option<String>,
+    crop: Option<ImageCrop>,
+}
+
+impl NotePicture {
+    /// The box the picture takes in its line, or `None` where it cannot be drawn.
+    fn boxed(self, images: &ImageMap) -> Option<InlineTextBox> {
+        let (width, height) = (self.width_pt?, self.height_pt?);
+        let asset = images.get(&self.relationship_id.filter(|_| self.is_single)?)?;
+        let image = ImageData {
+            data: asset.data.clone(),
+            format: asset.format,
+            width: Some(width),
+            height: Some(height),
+            crop: self.crop,
+            rotation_deg: None,
+            flip_h: false,
+            flip_v: false,
+            stroke: None,
+            stroke_outline: None,
+            alignment: None,
+            clip_shape: None,
+            fill_rect: None,
+            shadow: None,
+            paragraph_spacing: None,
+            paragraph_indent: None,
+        };
+        Some(inline_picture_box(image, width, height))
+    }
+}
+
+/// An attribute of a `wp:extent` in points. An extent of nothing draws nothing.
+fn extent_pt(value: Option<String>) -> Option<f64> {
+    let emu: i64 = value?.trim().parse().ok()?;
+    (emu > 0).then(|| emu_to_pt(emu))
 }
 
 /// A note's content: the paragraph style it names, and its runs.
@@ -130,15 +187,19 @@ pub(in super::super) fn build_note_context_from_xml(
     doc_xml: Option<&str>,
     archive: &mut zip::ZipArchive<std::io::Cursor<&[u8]>>,
     theme_fonts: &ThemeFonts,
+    warnings: &mut Vec<ConvertWarning>,
 ) -> NoteContext {
     let mut note_context = NoteContext::empty();
+    let mut read_notes = |path: &str| -> HashMap<usize, NoteContent> {
+        let Some(xml) = read_zip_text(archive, path) else {
+            return HashMap::new();
+        };
+        let images: ImageMap = build_part_image_map(archive, path, warnings);
+        parse_notes_xml(&xml, theme_fonts, &images)
+    };
 
-    if let Some(xml) = read_zip_text(archive, "word/footnotes.xml") {
-        note_context.footnote_content = parse_notes_xml(&xml, theme_fonts);
-    }
-    if let Some(xml) = read_zip_text(archive, "word/endnotes.xml") {
-        note_context.endnote_content = parse_notes_xml(&xml, theme_fonts);
-    }
+    note_context.footnote_content = read_notes("word/footnotes.xml");
+    note_context.endnote_content = read_notes("word/endnotes.xml");
     note_context.note_refs = doc_xml.map(scan_note_refs).unwrap_or_default();
 
     note_context
@@ -162,16 +223,22 @@ pub(in super::super) fn read_zip_text(
 /// against the 8pt Calibri the document asks for (issue #580).
 ///
 /// docx-rs does not read these parts, so this stays a scan; it reads the run
-/// properties the cascade needs — weight, slant, size, colour, family, and
-/// script — and leaves the rest to the style the note names.
-fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteContent> {
+/// properties the cascade needs — weight, slant, lines, highlight, capitals, spacing, size,
+/// colour, family, and script — and leaves the rest to the styles the note and the run name.
+/// It also reads each `wp:inline` picture.
+fn parse_notes_xml(
+    xml: &str,
+    theme_fonts: &ThemeFonts,
+    images: &ImageMap,
+) -> HashMap<usize, NoteContent> {
     let mut map: HashMap<usize, NoteContent> = HashMap::new();
-    let mut reader = quick_xml::Reader::from_str(xml);
+    let mut reader = quick_xml::NsReader::from_str(xml);
     let mut current_id: Option<usize> = None;
     let mut current: NoteContent = NoteContent::default();
     let mut run: NoteRun = NoteRun::default();
     let mut in_text = false;
     let mut in_run_property = false;
+    let mut picture: Option<NotePicture> = None;
 
     let attribute_value =
         |element: &quick_xml::events::BytesStart, name: &[u8]| -> Option<String> {
@@ -196,6 +263,18 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
 
     loop {
         match reader.read_event() {
+            // What a tracked change has replaced, and what stands for a drawing in a
+            // program that cannot read it.
+            Ok(quick_xml::events::Event::Start(ref element))
+                if matches!(
+                    element.local_name().as_ref(),
+                    b"rPrChange" | b"pPrChange" | b"del" | b"moveFrom" | b"Fallback"
+                ) =>
+            {
+                if reader.read_to_end(element.name()).is_err() {
+                    break;
+                }
+            }
             Ok(quick_xml::events::Event::Start(ref element))
             | Ok(quick_xml::events::Event::Empty(ref element)) => {
                 match element.local_name().as_ref() {
@@ -223,12 +302,40 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                     // A `w:rPr` before it is that of the paragraph mark.
                     b"r" => run = NoteRun::default(),
                     b"rPr" => in_run_property = true,
+                    b"rStyle" if in_run_property => {
+                        run.character_style_id = attribute_value(element, b"val");
+                    }
                     b"b" if in_run_property => run.explicit.bold = Some(toggle_on(element)),
                     b"i" if in_run_property => run.explicit.italic = Some(toggle_on(element)),
-                    b"vertAlign" if in_run_property => {
-                        run.explicit.vertical_align = attribute_value(element, b"val")
+                    b"u" if in_run_property => {
+                        run.explicit.underline = attribute_value(element, b"val")
+                            .filter(|value| value != "none")
+                            .map(|_| true);
+                    }
+                    b"strike" | b"dstrike" if in_run_property => {
+                        run.explicit.strikethrough = Some(toggle_on(element));
+                    }
+                    b"highlight" if in_run_property => {
+                        run.explicit.highlight = attribute_value(element, b"val")
                             .as_deref()
-                            .and_then(parse_vertical_align);
+                            .and_then(resolve_highlight_color);
+                    }
+                    b"caps" if in_run_property => {
+                        run.explicit.all_caps = Some(toggle_on(element));
+                    }
+                    b"smallCaps" if in_run_property => {
+                        run.explicit.small_caps = Some(toggle_on(element));
+                    }
+                    b"spacing" if in_run_property => {
+                        run.explicit.letter_spacing = attribute_value(element, b"val")
+                            .and_then(|value| value.parse::<f64>().ok())
+                            .map(twips_to_pt);
+                    }
+                    b"vertAlign" if in_run_property => {
+                        let value: Option<String> = attribute_value(element, b"val");
+                        run.explicit.vertical_align =
+                            value.as_deref().and_then(parse_vertical_align);
+                        run.is_set_on_baseline = value.as_deref() == Some("baseline");
                     }
                     b"sz" if in_run_property => {
                         run.explicit.font_size = attribute_value(element, b"val")
@@ -259,6 +366,30 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
                         run.explicit.font_family = families.latin;
                         run.explicit.east_asian_font_family = families.east_asian;
                     }
+                    // TODO(floating pictures of a note): only a `wp:inline` one is drawn.
+                    b"inline" => picture = Some(NotePicture::default()),
+                    b"extent" => {
+                        if let Some(picture) = picture.as_mut() {
+                            picture.width_pt = extent_pt(attribute_value(element, b"cx"));
+                            picture.height_pt = extent_pt(attribute_value(element, b"cy"));
+                        }
+                    }
+                    b"graphicData" => {
+                        if let Some(picture) = picture.as_mut() {
+                            picture.is_single = attribute_value(element, b"uri")
+                                .is_some_and(|uri| uri.ends_with("/picture"));
+                        }
+                    }
+                    b"blip" => {
+                        if let Some(picture) = picture.as_mut() {
+                            picture.relationship_id = attribute_value(element, b"embed");
+                        }
+                    }
+                    b"srcRect" => {
+                        if let Some(picture) = picture.as_mut() {
+                            picture.crop = source_rectangle(&reader, element);
+                        }
+                    }
                     b"t" => in_text = true,
                     b"br" | b"cr" => run.text.push('\n'),
                     _ => {}
@@ -267,6 +398,23 @@ fn parse_notes_xml(xml: &str, theme_fonts: &ThemeFonts) -> HashMap<usize, NoteCo
             Ok(quick_xml::events::Event::End(ref element)) => match element.local_name().as_ref() {
                 b"t" => in_text = false,
                 b"rPr" => in_run_property = false,
+                b"inline" => {
+                    if let Some(inline_box) =
+                        picture.take().and_then(|picture| picture.boxed(images))
+                    {
+                        // The text before the picture and the text after it are runs of
+                        // their own, in one format.
+                        let before: NoteRun = run.clone();
+                        run.text.clear();
+                        if !before.text.is_empty() {
+                            current.runs.push(before);
+                        }
+                        current.runs.push(NoteRun {
+                            inline_box: Some(Box::new(inline_box)),
+                            ..run.clone()
+                        });
+                    }
+                }
                 b"r" => {
                     let finished = std::mem::take(&mut run);
                     if !finished.text.is_empty() {
@@ -310,7 +458,9 @@ fn finish_note(map: &mut HashMap<usize, NoteContent>, id: usize, mut content: No
     if let Some(first) = content.runs.first_mut() {
         first.text = first.text.trim_start().to_string();
     }
-    content.runs.retain(|run| !run.text.is_empty());
+    content
+        .runs
+        .retain(|run| !run.text.is_empty() || run.inline_box.is_some());
     map.insert(id, content);
 }
 
@@ -356,6 +506,7 @@ mod tests {
         let notes = parse_notes_xml(
             r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:r><w:t>one</w:t><w:br/><w:t>two</w:t><w:cr/><w:t>three</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
             &parse_theme_fonts("<a:theme/>", None),
+            &ImageMap::new(),
         );
         assert_eq!(notes[&2].runs[0].text, "one\ntwo\nthree");
     }
@@ -366,6 +517,7 @@ mod tests {
         let notes = parse_notes_xml(
             r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:pPr><w:rPr><w:vertAlign w:val="subscript"/></w:rPr></w:pPr><w:r><w:t>x</w:t></w:r><w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>2</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
             &parse_theme_fonts("<a:theme/>", None),
+            &ImageMap::new(),
         );
         let scripts: Vec<Option<VerticalTextAlign>> = notes[&2]
             .runs
@@ -373,6 +525,18 @@ mod tests {
             .map(|run| run.explicit.vertical_align)
             .collect();
         assert_eq!(scripts, [None, Some(VerticalTextAlign::Superscript)]);
+    }
+
+    /// Word prints the format after a tracked change of it.
+    #[test]
+    fn a_note_run_does_not_take_the_format_before_a_tracked_change() {
+        let notes = parse_notes_xml(
+            r#"<w:footnotes xmlns:w="urn:w"><w:footnote w:id="2"><w:p><w:r><w:rPr><w:u w:val="single"/><w:rPrChange w:id="1" w:author="A"><w:rPr><w:b/><w:u w:val="none"/></w:rPr></w:rPrChange></w:rPr><w:t>x</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
+            &parse_theme_fonts("<a:theme/>", None),
+            &ImageMap::new(),
+        );
+        let format: &TextStyle = &notes[&2].runs[0].explicit;
+        assert_eq!((format.underline, format.bold), (Some(true), None));
     }
 
     #[test]
@@ -384,6 +548,7 @@ mod tests {
         let notes = parse_notes_xml(
             r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:footnote w:id="2"><w:p><w:r><w:rPr><w:rFonts w:asciiTheme="minorHAnsi"/></w:rPr><w:t>note text</w:t></w:r></w:p></w:footnote></w:footnotes>"#,
             &theme_fonts,
+            &ImageMap::new(),
         );
 
         assert_eq!(

@@ -542,6 +542,24 @@ fn a_drawing_relationship_the_sheet_never_names_resolves_to_nothing() {
     );
 }
 
+/// A part has the kind of metafile that its content says (issue #2981).
+#[test]
+fn a_sheet_picture_can_be_any_metafile() {
+    use crate::parser::metafile::tests::{emf_with_rectangle, wmf_with_rectangle};
+
+    for (path, media, view_box) in [
+        ("xl/media/image1.wmf", wmf_with_rectangle(), "0 0 200 100"),
+        ("xl/media/image1.WMF", emf_with_rectangle(), "0 0 50 40"),
+        ("xl/media/image1.emf", emf_with_rectangle(), "0 0 50 40"),
+    ] {
+        let (svg, format) = super::decode_media(path, media).expect("a picture");
+        assert_eq!(format, crate::ir::ImageFormat::Svg);
+        let svg = String::from_utf8_lossy(&svg);
+        assert!(svg.contains(&format!("viewBox=\"{view_box}\"")), "{svg}");
+    }
+    assert!(super::decode_media("xl/media/image1.wmf", b"neither".to_vec()).is_none());
+}
+
 /// `drawingHF` and `vmlDrawing` both contain `drawing` in their relationship
 /// type. Neither is a grid drawing, and each is named by an element of its own.
 #[test]

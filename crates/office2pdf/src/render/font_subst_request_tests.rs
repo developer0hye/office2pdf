@@ -4,9 +4,10 @@ use std::collections::BTreeMap;
 
 use super::*;
 use crate::ir::{
-    FixedElement, FixedPage, FlowPage, FrameAnchor, HeaderFooterFrame, HeaderFooterParagraph,
-    HeaderFooterShape, List, ListItem, ListKind, ListLevelStyle, Margins, Metadata,
-    NumberingPattern, PageSize, ParagraphStyle, SmartArt, SmartArtNode, TableCell, TableRow,
+    FixedElement, FixedPage, FloatingImage, FloatingImageVerticalAnchor, FlowPage, FrameAnchor,
+    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterPicture, HeaderFooterShape, Insets, List,
+    ListItem, ListKind, ListLevelStyle, Margins, Metadata, NumberingPattern, PageSize,
+    ParagraphStyle, SheetImage, SheetPage, SmartArt, SmartArtNode, TableCell, TableRow, WrapMode,
 };
 
 const LATIN: &str = "Pier 4";
@@ -128,12 +129,16 @@ fn numbers(pattern: &str, family: &str) -> Document {
 }
 
 fn page_number_in_header(family: &str) -> Document {
+    header(HFInline::PageNumber(style(Some(family), None)))
+}
+
+fn header(inline: HFInline) -> Document {
     flow_document(
         Vec::new(),
         Some(HeaderFooter {
             paragraphs: vec![HeaderFooterParagraph {
                 style: ParagraphStyle::default(),
-                elements: vec![HFInline::PageNumber(style(Some(family), None))],
+                elements: vec![inline],
                 border: None,
                 border_space: None,
                 frame: None,
@@ -145,11 +150,15 @@ fn page_number_in_header(family: &str) -> Document {
 }
 
 fn floating_header_table(run: Run) -> Document {
+    floating_in_header(HeaderFooterShapeContent::Table(table(vec![run])))
+}
+
+fn floating_in_header(content: HeaderFooterShapeContent) -> Document {
     flow_document(
         Vec::new(),
         Some(HeaderFooter {
             shapes: vec![HeaderFooterShape {
-                content: HeaderFooterShapeContent::Table(table(vec![run])),
+                content,
                 frame: HeaderFooterFrame {
                     x: Some(0.0),
                     y: Some(0.0),
@@ -177,6 +186,15 @@ fn floating_header_table(run: Run) -> Document {
 }
 
 fn smart_art(text: &str) -> Document {
+    slide(FixedElementKind::SmartArt(SmartArt {
+        items: vec![SmartArtNode {
+            text: text.to_string(),
+            depth: 0,
+        }],
+    }))
+}
+
+fn slide(kind: FixedElementKind) -> Document {
     document(vec![Page::Fixed(FixedPage {
         size: PageSize::default(),
         elements: vec![FixedElement {
@@ -184,17 +202,114 @@ fn smart_art(text: &str) -> Document {
             y: 0.0,
             width: 100.0,
             height: 100.0,
-            kind: FixedElementKind::SmartArt(SmartArt {
-                items: vec![SmartArtNode {
-                    text: text.to_string(),
-                    depth: 0,
-                }],
-            }),
+            kind,
         }],
         background_color: None,
         background_gradient: None,
         links: Vec::new(),
     })])
+}
+
+/// A picture as the metafile converters write it.
+fn picture(families: &str, text: &str) -> ImageData {
+    ImageData {
+        data: format!(
+            "<svg><path d=\"M0 0\"/><text y=\"9\" font-family=\"{families}\" x=\"0\">\
+             <tspan x=\"0\">{text}</tspan></text></svg>"
+        )
+        .into_bytes(),
+        rotation_deg: None,
+        flip_h: false,
+        flip_v: false,
+        format: ImageFormat::Svg,
+        width: Some(10.0),
+        height: Some(10.0),
+        crop: None,
+        stroke: None,
+        stroke_outline: None,
+        alignment: None,
+        clip_shape: None,
+        fill_rect: None,
+        shadow: None,
+        paragraph_spacing: None,
+        paragraph_indent: None,
+    }
+}
+
+/// A document of nothing but `image`, for each place that a picture can have.
+fn picture_documents(image: &ImageData) -> Vec<(&'static str, Document)> {
+    let image = || image.clone();
+    let flow = |block: Block| flow_document(vec![block], None);
+    let sheet = SheetPage {
+        name: String::new(),
+        size: PageSize::default(),
+        margins: Margins::default(),
+        table: Table::default(),
+        header: None,
+        footer: None,
+        charts: Vec::new(),
+        images: vec![SheetImage {
+            anchor_row: 1,
+            x_offset_pt: 0.0,
+            y_offset_pt: 0.0,
+            image: image(),
+            clip_width_pt: None,
+        }],
+        text_boxes: Vec::new(),
+        shapes: Vec::new(),
+        paper_map: None,
+    };
+    vec![
+        ("a block", flow(Block::Image(image()))),
+        ("a line", flow(Block::InlineImages(vec![image()]))),
+        (
+            "a floating picture",
+            flow(Block::FloatingImage(FloatingImage {
+                image: image(),
+                wrap_mode: WrapMode::Square,
+                vertical_anchor: FloatingImageVerticalAnchor::Margin,
+                offset_x: 0.0,
+                offset_y: 0.0,
+            })),
+        ),
+        ("a header", header(HFInline::Image(image()))),
+        (
+            "a floating picture of a header",
+            floating_in_header(HeaderFooterShapeContent::Picture(HeaderFooterPicture {
+                image: image(),
+                wrap_mode: WrapMode::Square,
+                wrap_distance: Insets::default(),
+            })),
+        ),
+        ("a slide", slide(FixedElementKind::Image(image()))),
+        ("a sheet", document(vec![Page::Sheet(sheet)])),
+    ]
+}
+
+/// The converters choose the characters of a symbol font by the installed one, so
+/// a document of pictures alone needs the search as well (issue #2981).
+#[test]
+fn text_of_a_picture_requests_its_fonts() {
+    for (name, document) in picture_documents(&picture("'Symbol', 'Arial'", "\u{F0B4}")) {
+        assert!(document_requests_font_families(&document), "{name}");
+        assert_eq!(
+            collect_document_font_requests(&document),
+            BTreeSet::from([("Symbol".to_string(), TextScript::Latin)]),
+            "{name}"
+        );
+    }
+    for (name, document) in picture_documents(&picture("'Arial', 'Helvetica'", LATIN)) {
+        assert!(!document_requests_font_families(&document), "{name}");
+    }
+    for (name, document) in picture_documents(&picture("'Arial', 'Helvetica'", HANGUL)) {
+        assert!(document_requests_font_families(&document), "{name}");
+    }
+    for (name, document) in picture_documents(&ImageData {
+        format: ImageFormat::Png,
+        ..picture("'Symbol'", LATIN)
+    }) {
+        assert!(!document_requests_font_families(&document), "{name}");
+    }
 }
 
 #[test]

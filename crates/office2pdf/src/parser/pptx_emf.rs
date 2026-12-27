@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::fmt::Write;
 
 #[path = "pptx_emf_text.rs"]
-mod text;
+pub(super) mod text;
 
 const EMR_HEADER: u32 = 1;
 const EMR_SETWINDOWEXTEX: u32 = 9;
@@ -710,10 +710,9 @@ impl EmfSvgConverter {
         let polygon_count: usize = read_u32(body, 16)? as usize;
         let point_count: usize = read_u32(body, 20)? as usize;
         let counts_offset: usize = 24;
-        let mut counts = Vec::with_capacity(polygon_count);
-        for index in 0..polygon_count {
-            counts.push(read_u32(body, counts_offset + index * 4)? as usize);
-        }
+        let counts: Vec<usize> = (0..polygon_count)
+            .map(|index| Some(read_u32(body, counts_offset + index * 4)? as usize))
+            .collect::<Option<_>>()?;
 
         let points_offset: usize = counts_offset + polygon_count * 4;
         let points: Vec<Point> = parse_points16(body, points_offset, point_count)?;
@@ -959,7 +958,7 @@ fn read_pair(body: &[u8]) -> Option<(i32, i32)> {
 }
 
 /// A coordinate for SVG markup: whole numbers bare, others to 1/1000 unit.
-fn format_number(value: f64) -> String {
+pub(super) fn format_number(value: f64) -> String {
     let rounded: f64 = (value * 1000.0).round() / 1000.0;
     if rounded.fract() == 0.0 {
         format!("{}", rounded as i64)
@@ -1002,16 +1001,18 @@ fn append_move_to(out: &mut String, point: Point) {
     let _ = write!(out, "M {} {}", point.x, point.y);
 }
 
+/// Read `count` points. A wrong count can be up to 2^32, so no memory is reserved for it
+/// before the points are there.
 fn parse_points16(data: &[u8], offset: usize, count: usize) -> Option<Vec<Point>> {
-    let mut points = Vec::with_capacity(count);
-    for index in 0..count {
-        let point_offset: usize = offset.checked_add(index.checked_mul(4)?)?;
-        points.push(Point {
-            x: read_i16(data, point_offset)? as i32,
-            y: read_i16(data, point_offset + 2)? as i32,
-        });
-    }
-    Some(points)
+    (0..count)
+        .map(|index| {
+            let point_offset: usize = offset.checked_add(index.checked_mul(4)?)?;
+            Some(Point {
+                x: read_i16(data, point_offset)? as i32,
+                y: read_i16(data, point_offset + 2)? as i32,
+            })
+        })
+        .collect()
 }
 
 fn read_u32(data: &[u8], offset: usize) -> Option<u32> {

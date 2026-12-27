@@ -169,6 +169,31 @@ fn scans_line_with_tail_arrowhead() {
     );
 }
 
+/// Issue #2366: Word writes both elements for a line without arrows.
+#[test]
+fn line_ends_without_a_type_are_plain() {
+    let arrow = r#"<a:tailEnd len="med" type="triangle" w="med"/>"#;
+    assert!(LINE_DRAWING.contains(arrow));
+    for ends in [
+        "<a:headEnd/><a:tailEnd/>",
+        r#"<a:headEnd type="none"/><a:tailEnd type="none"/>"#,
+    ] {
+        let shapes = scan_drawing_shapes(&body(&LINE_DRAWING.replace(arrow, ends)));
+        assert!(
+            matches!(
+                shapes[0].shape.kind,
+                ShapeKind::Line {
+                    head_end: ArrowHead::None,
+                    tail_end: ArrowHead::None,
+                    ..
+                }
+            ),
+            "{ends}: {:?}",
+            shapes[0].shape.kind
+        );
+    }
+}
+
 #[test]
 fn shape_outline_keeps_explicit_drawingml_cap_and_join() {
     let drawing: String = RECT_DRAWING
@@ -258,6 +283,175 @@ fn text_box_frame_inherits_cap_and_join_from_its_theme_line_reference() {
 
     assert_eq!(stroke.cap, LineCap::Round);
     assert_eq!(stroke.join, LineJoin::Miter);
+}
+
+/// A theme with an accent colour, and line styles of 0.5pt and 2pt.
+const SHAPE_THEME: &str = r#"<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:themeElements><a:clrScheme name="Main"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1><a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:accent1><a:srgbClr val="4F81BD"/></a:accent1></a:clrScheme><a:fmtScheme name="Main"><a:lnStyleLst><a:ln w="6350"/><a:ln w="25400"/></a:lnStyleLst></a:fmtScheme></a:themeElements></a:theme>"#;
+
+/// The rectangle of [`RECT_DRAWING`] with `paints` in place of its own, and a `wps:style`.
+fn themed_rectangle(paints: &str, style: &str) -> Option<FloatingShape> {
+    let start: usize = RECT_DRAWING.find("<a:solidFill>").unwrap();
+    let end: usize = RECT_DRAWING.find("</wps:spPr>").unwrap();
+    let drawing = format!(
+        "{}{paints}</wps:spPr><wps:style>{style}</wps:style>{}",
+        &RECT_DRAWING[..start],
+        &RECT_DRAWING[end + "</wps:spPr>".len()..]
+    );
+    DrawingShapeContext::from_xml_with_theme(Some(&body(&drawing)), Some(SHAPE_THEME))
+        .consume_next()
+}
+
+/// Issue #2170: Word's own shapes state no paint; their style refers to the theme.
+#[test]
+fn a_shape_without_paints_of_its_own_takes_those_of_its_style() {
+    let shape = themed_rectangle(
+        "",
+        r#"<a:lnRef idx="2"><a:schemeClr val="accent1"><a:shade val="50000"/></a:schemeClr></a:lnRef><a:fillRef idx="1"><a:schemeClr val="accent1"/></a:fillRef>"#,
+    )
+    .expect("the style paints the shape");
+
+    assert_eq!(shape.shape.fill, Some(Color::new(0x4F, 0x81, 0xBD)));
+    let stroke = shape.shape.stroke.expect("the style draws an outline");
+    // Word paints 4F81BD in a shade of 50% as 385D8A (issue #2303).
+    assert_eq!(stroke.color, Color::new(0x38, 0x5D, 0x8A));
+    approx(stroke.width, 2.0);
+}
+
+#[test]
+fn a_style_index_of_zero_paints_nothing() {
+    assert!(
+        themed_rectangle(
+            "",
+            r#"<a:lnRef idx="0"><a:schemeClr val="accent1"/></a:lnRef><a:fillRef idx="0"><a:schemeClr val="accent1"/></a:fillRef>"#,
+        )
+        .is_none()
+    );
+}
+
+/// Issues #2165, #2303 and #2367.
+#[test]
+fn the_paints_of_a_shape_win_over_those_of_its_style() {
+    let style = r#"<a:lnRef idx="2"><a:schemeClr val="accent1"/></a:lnRef><a:fillRef idx="1"><a:schemeClr val="accent1"/></a:fillRef>"#;
+    let shape = themed_rectangle(
+        r#"<a:solidFill><a:srgbClr val="FF0000"><a:alpha val="40000"/></a:srgbClr></a:solidFill><a:ln><a:solidFill><a:schemeClr val="bg1"><a:lumMod val="50000"/></a:schemeClr></a:solidFill></a:ln>"#,
+        style,
+    )
+    .expect("a painted shape");
+    assert_eq!(shape.shape.fill, Some(Color::new(0xFF, 0, 0)));
+    assert_eq!(shape.shape.opacity, Some(0.4));
+    let stroke = shape.shape.stroke.expect("an outline");
+    // Half of the luminance of white, as Word writes it into the fallback of such a shape.
+    let grey = i32::from(stroke.color.r);
+    assert!((grey - 0x7F).abs() <= 1, "{:?}", stroke.color);
+    assert_eq!(
+        (stroke.color.g, stroke.color.b),
+        (stroke.color.r, stroke.color.r)
+    );
+    // The outline states no width, so it has that of the style.
+    approx(stroke.width, 2.0);
+
+    let hollow = themed_rectangle("<a:noFill/>", style).expect("the outline of the style");
+    assert_eq!(hollow.shape.fill, None);
+    assert!(hollow.shape.stroke.is_some());
+
+    let borderless = themed_rectangle("<a:ln><a:noFill/></a:ln>", style).expect("a fill");
+    assert!(borderless.shape.fill.is_some());
+    assert!(borderless.shape.stroke.is_none());
+}
+
+#[test]
+fn the_color_of_a_shadow_does_not_fill_a_shape() {
+    let shape = themed_rectangle(
+        r#"<a:ln w="12700"><a:solidFill><a:srgbClr val="3465A4"/></a:solidFill></a:ln><a:effectLst><a:outerShdw blurRad="40000"><a:srgbClr val="FF0000"/></a:outerShdw></a:effectLst>"#,
+        "",
+    )
+    .expect("an outlined shape");
+
+    assert_eq!(shape.shape.fill, None);
+    assert_eq!(
+        shape.shape.stroke.expect("an outline").color,
+        Color::new(0x34, 0x65, 0xA4)
+    );
+}
+
+/// Issue #2170: a shape that states a picture as its fill does not take the colour of its style.
+#[test]
+fn a_picture_fill_keeps_the_fill_of_the_style_out() {
+    let style = r#"<a:lnRef idx="1"><a:schemeClr val="accent1"/></a:lnRef><a:fillRef idx="1"><a:schemeClr val="accent1"/></a:fillRef>"#;
+    for fill in [
+        r#"<a:blipFill><a:blip r:embed="rId4"><a:duotone><a:srgbClr val="FF0000"/><a:srgbClr val="FFFFFF"/></a:duotone></a:blip><a:stretch><a:fillRect/></a:stretch></a:blipFill>"#,
+        "<a:grpFill/>",
+    ] {
+        let shape = themed_rectangle(fill, style).expect("the style draws an outline");
+
+        assert_eq!(shape.shape.fill, None, "{fill}");
+        assert!(shape.shape.stroke.is_some(), "{fill}");
+    }
+}
+
+#[test]
+fn a_gradient_of_a_shape_keeps_its_stops() {
+    let shape = themed_rectangle(
+        r#"<a:gradFill><a:gsLst><a:gs pos="0"><a:schemeClr val="accent1"/></a:gs><a:gs pos="100000"><a:srgbClr val="FFFFFF"/></a:gs></a:gsLst><a:lin ang="5400000"/></a:gradFill>"#,
+        "",
+    )
+    .expect("a painted shape");
+
+    let gradient = shape.shape.gradient_fill.expect("a gradient");
+    let stops: Vec<(f64, Color)> = gradient
+        .stops
+        .iter()
+        .map(|stop| (stop.position, stop.color))
+        .collect();
+    assert_eq!(
+        stops,
+        [(0.0, Color::new(0x4F, 0x81, 0xBD)), (1.0, Color::white())]
+    );
+    approx(gradient.angle, 90.0);
+}
+
+#[test]
+fn a_freeform_shape_keeps_its_outline() {
+    let freeform = RECT_DRAWING.replace(
+        r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#,
+        r#"<a:custGeom><a:avLst/><a:pathLst><a:path w="100" h="50"><a:moveTo><a:pt x="0" y="50"/></a:moveTo><a:lnTo><a:pt x="50" y="0"/></a:lnTo><a:lnTo><a:pt x="100" y="50"/></a:lnTo><a:close/></a:path></a:pathLst></a:custGeom>"#,
+    );
+    let shapes = scan_drawing_shapes(&body(&freeform));
+    let ShapeKind::Path { subpaths } = &shapes[0].shape.kind else {
+        panic!("expected a path, got {:?}", shapes[0].shape.kind);
+    };
+    assert_eq!(subpaths[0].vertices, [(0.0, 1.0), (0.5, 0.0), (1.0, 1.0)]);
+    assert!(subpaths[0].closed);
+    // The colours after the geometry are read as before.
+    assert_eq!(shapes[0].shape.fill, Some(Color::new(0x72, 0x9F, 0xCF)));
+}
+
+/// The walk takes one entry for every drawing, so one that is no shape must have one too.
+#[test]
+fn every_drawing_has_its_own_entry() {
+    let drawings = format!("{PIC_DRAWING}{RECT_DRAWING}{TEXTBOX_DRAWING}{LINE_DRAWING}");
+    let context = DrawingShapeContext::from_xml(Some(&body(&drawings)));
+    let is_shape: Vec<bool> = (0..4).map(|_| context.consume_next().is_some()).collect();
+    assert_eq!(is_shape, [false, true, false, true]);
+}
+
+#[test]
+fn a_text_box_without_paints_of_its_own_takes_those_of_its_style() {
+    let drawing: String = TEXTBOX_DRAWING.replace(
+        r#"<a:noFill/><a:ln w="0"><a:noFill/></a:ln>
+</wps:spPr>"#,
+        r#"</wps:spPr><wps:style><a:lnRef idx="2"><a:schemeClr val="accent1"/></a:lnRef><a:fillRef idx="1"><a:schemeClr val="bg1"/></a:fillRef></wps:style>"#,
+    );
+    assert_ne!(drawing, TEXTBOX_DRAWING);
+    let context = super::super::drawing::DrawingTextBoxContext::from_xml_with_theme(
+        Some(&body(&drawing)),
+        Some(SHAPE_THEME),
+    );
+    let text_box = context.consume_next();
+    assert_eq!(text_box.fill, Some(Color::white()));
+    let stroke = text_box.stroke.expect("an outline");
+    assert_eq!(stroke.color, Color::new(0x4F, 0x81, 0xBD));
+    approx(stroke.width, 2.0);
 }
 
 #[test]

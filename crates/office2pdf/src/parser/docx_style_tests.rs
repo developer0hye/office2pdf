@@ -949,9 +949,10 @@ const STYLES_WITHOUT_DOC_DEFAULTS: &str = r#"<?xml version="1.0" encoding="UTF-8
 
 /// Word fills a package with no styles part from its own built-in defaults:
 /// every docxide-pdf reference of that shape embeds `Aptos` at 12pt for a run
-/// that states no `w:rFonts` or `w:sz` (issue #2215). A styles part that
-/// states nothing keeps #1196's serif at #2234's 10pt instead, and direct
-/// formatting still wins over the built-in defaults.
+/// that states no `w:rFonts` or `w:sz` (issue #2215). A styles part keeps
+/// #1196's serif instead, at #3009's 11pt without a `w:rPrDefault` and at #2234's
+/// 10pt with an empty one, and direct formatting still wins over the built-in
+/// defaults.
 #[test]
 fn a_package_without_a_styles_part_takes_words_built_in_run_defaults() {
     let body_xml = r#"<w:p><w:r><w:t>Plain words</w:t></w:r></w:p>
@@ -975,20 +976,28 @@ fn a_package_without_a_styles_part_takes_words_built_in_run_defaults() {
         );
     }
 
-    let styled = super::page_feature_tests::build_docx_with_raw_styles(
-        STYLES_WITHOUT_DOC_DEFAULTS,
-        body_xml,
-    );
-    let (doc, _warnings) = DocxParser
-        .parse(&styled, &ConvertOptions::default())
-        .expect("the package with an empty styles part parses");
-    let style = &parsed_paragraph_with_text(&doc, "Plain words").runs[0].style;
-    assert_eq!(
-        (style.font_family.as_deref(), style.font_size),
-        (Some("Times New Roman"), Some(10.0)),
-        "a styles part that states no defaults keeps Word's serif fallback and \
-         its 10pt for an unstated size (issue #2234)"
-    );
+    for (defaults, size) in [
+        ("", 11.0),
+        ("<w:docDefaults/>", 11.0),
+        ("<w:docDefaults><w:pPrDefault/></w:docDefaults>", 11.0),
+        (
+            "<w:docDefaults><w:rPrDefault/><w:pPrDefault/></w:docDefaults>",
+            10.0,
+        ),
+    ] {
+        let styles_xml =
+            STYLES_WITHOUT_DOC_DEFAULTS.replace("<w:style ", &format!("{defaults}<w:style "));
+        let styled = super::page_feature_tests::build_docx_with_raw_styles(&styles_xml, body_xml);
+        let (doc, _warnings) = DocxParser
+            .parse(&styled, &ConvertOptions::default())
+            .expect("the package with a styles part parses");
+        let style = &parsed_paragraph_with_text(&doc, "Plain words").runs[0].style;
+        assert_eq!(
+            (style.font_family.as_deref(), style.font_size),
+            (Some("Times New Roman"), Some(size)),
+            "a styles part with {defaults:?} keeps Word's serif fallback"
+        );
+    }
 }
 
 /// Word's built-in defaults name the theme's minor font, so a package that has
@@ -1793,6 +1802,105 @@ fn test_footnote_run_properties_override_the_notes_style() {
         "the run's own size wins"
     );
     assert_eq!(note[1].style.bold, Some(true), "the run's own weight wins");
+}
+
+#[test]
+fn a_footnote_run_has_the_format_of_its_character_style_and_its_lines() {
+    let document_xml = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:footnoteReference w:id="2"/></w:r></w:p></w:body></w:document>"#;
+    let footnotes_xml = r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:footnote w:id="2"><w:p><w:pPr><w:pStyle w:val="Note"/></w:pPr>
+        <w:r><w:rPr><w:rStyle w:val="Title"/></w:rPr><w:t>Harbour rules</w:t></w:r>
+        <w:r><w:rPr><w:rStyle w:val="Title"/><w:i w:val="0"/><w:vertAlign w:val="baseline"/><w:u w:val="single"/></w:rPr><w:t>, page 4</w:t></w:r>
+        <w:r><w:rPr><w:strike/><w:highlight w:val="yellow"/><w:caps/><w:spacing w:val="20"/></w:rPr><w:t>, 1998</w:t></w:r>
+    </w:p></w:footnote></w:footnotes>"#;
+    let styles_xml = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+        <w:style w:type="paragraph" w:styleId="Note"><w:name w:val="Note"/><w:rPr><w:sz w:val="16"/></w:rPr></w:style>
+        <w:style w:type="character" w:styleId="Title"><w:name w:val="Title Cited"/><w:rPr><w:i/><w:color w:val="804000"/><w:vertAlign w:val="superscript"/></w:rPr></w:style>
+    </w:styles>"#;
+    let data = build_docx_with_notes_xml(document_xml, styles_xml, footnotes_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let Page::Flow(flow) = &doc.pages[0] else {
+        panic!("expected flow page");
+    };
+    let note: &Vec<Run> = flow
+        .content
+        .iter()
+        .find_map(|block| match block {
+            Block::Paragraph(paragraph) => {
+                paragraph.runs.iter().find_map(|run| run.footnote.as_ref())
+            }
+            _ => None,
+        })
+        .expect("a footnote");
+    let [title, page, year] = note.as_slice() else {
+        panic!("three runs, got {note:?}");
+    };
+
+    let brown = Some(Color::new(0x80, 0x40, 0));
+    assert_eq!((title.style.italic, title.style.color), (Some(true), brown));
+    assert!(title.style.vertical_align.is_some());
+    assert_eq!((page.style.italic, page.style.color), (Some(false), brown));
+    assert_eq!(page.style.underline, Some(true));
+    assert_eq!(page.style.vertical_align, None);
+    assert_eq!(year.style.strikethrough, Some(true));
+    assert_eq!(year.style.highlight, Some(Color::new(255, 255, 0)));
+    assert_eq!(year.style.all_caps, Some(true));
+    assert_eq!(year.style.letter_spacing, Some(1.0));
+    assert!(note.iter().all(|run| run.style.font_size == Some(8.0)));
+}
+
+/// Word draws an inline picture of a note in its line (issue #3045).
+#[test]
+fn a_picture_of_a_footnote_stands_between_the_text_around_it() {
+    let document_xml = r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:footnoteReference w:id="2"/></w:r></w:p></w:body></w:document>"#;
+    let drawing = |uri: &str| -> String {
+        format!(
+            r#"<w:drawing><wp:inline><wp:extent cx="762000" cy="381000"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/{uri}"><pic:pic><pic:blipFill><a:blip r:embed="rId7"/><a:srcRect l="25000"/></pic:blipFill></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>"#
+        )
+    };
+    let footnotes_xml: String = format!(
+        r#"<w:footnotes xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:footnote w:id="2"><w:p><w:del w:id="1" w:author="A"><w:r>{picture}</w:r></w:del><w:r><w:t xml:space="preserve">Seal </w:t>{picture}<w:t xml:space="preserve"> of 1998</w:t></w:r><w:r>{group}</w:r></w:p></w:footnote></w:footnotes>"#,
+        picture = drawing("picture"),
+        group = drawing("wordprocessingGroup"),
+    );
+    let relationships = br#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/seal.bmp"/></Relationships>"#;
+    let data = build_docx_with_notes_and_parts(
+        document_xml,
+        r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>"#,
+        &footnotes_xml,
+        &[
+            ("word/_rels/footnotes.xml.rels", relationships),
+            ("word/media/seal.bmp", &super::image_tests::make_test_bmp()),
+        ],
+    );
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let Page::Flow(flow) = &doc.pages[0] else {
+        panic!("expected flow page");
+    };
+    let note: &Vec<Run> = flow
+        .content
+        .iter()
+        .find_map(|block| match block {
+            Block::Paragraph(paragraph) => {
+                paragraph.runs.iter().find_map(|run| run.footnote.as_ref())
+            }
+            _ => None,
+        })
+        .expect("a footnote");
+
+    let [before, picture, after] = note.as_slice() else {
+        panic!("text, picture and text, got {note:?}");
+    };
+    assert_eq!(
+        (before.text.as_str(), after.text.as_str()),
+        ("Seal ", " of 1998")
+    );
+    let seal = picture.inline_box.as_deref().expect("a picture");
+    assert_eq!((seal.width, seal.height), (60.0, 30.0));
+    let [Block::Image(image)] = seal.content.as_slice() else {
+        panic!("one picture, got {:?}", seal.content);
+    };
+    assert_eq!(image.format, crate::ir::ImageFormat::Png);
+    assert_eq!(image.crop.map(|crop| crop.left), Some(0.25));
 }
 
 #[test]

@@ -217,89 +217,6 @@ fn import(
     html_to_wordml(&html)
 }
 
-/// Word suppresses HTML auto-before spacing at the document/cell opening.
-/// Explicit spacing stays unchanged; all scanners then consume this same XML.
-fn suppress_opening_auto_spacing(xml: &[u8]) -> Result<Vec<u8>, ConvertError> {
-    let mut reader = NsReader::from_reader(xml);
-    let mut writer = Writer::new(Vec::new());
-    let mut stack: Vec<String> = Vec::new();
-    let mut scopes: Vec<(usize, bool)> = Vec::new();
-    let mut first_paragraph: Option<usize> = None;
-    loop {
-        let event = reader.read_event().map_err(crate::parser::parse_err)?;
-        match &event {
-            Event::Start(element) | Event::Empty(element) => {
-                let (ns, local) = reader.resolver().resolve_element(element.name());
-                let word = bound(ns, WORD);
-                let name = String::from_utf8_lossy(local.as_ref()).into_owned();
-                let depth = stack.len();
-                if word
-                    && (name == "p" || name == "tbl")
-                    && let Some((scope, occupied)) = scopes.last_mut()
-                    && depth == *scope + 1
-                {
-                    first_paragraph = (name == "p" && !*occupied).then_some(depth);
-                    *occupied = true;
-                }
-                if word && name == "spacing" && first_paragraph.is_some_and(|p| depth == p + 2) {
-                    let auto = element.attributes().flatten().any(|a| {
-                        let (ns, name) = reader.resolver().resolve_attribute(a.key);
-                        bound(ns, WORD)
-                            && name.as_ref() == b"beforeAutospacing"
-                            && a.normalized_value(super::xml_util::OOXML_XML_VERSION)
-                                .is_ok_and(|value| matches!(value.as_ref(), "1" | "true" | "on"))
-                    });
-                    if auto {
-                        let mut fixed = element.to_owned();
-                        fixed.clear_attributes();
-                        for a in element.attributes().flatten() {
-                            let (ns, name) = reader.resolver().resolve_attribute(a.key);
-                            if bound(ns, WORD) && name.as_ref() == b"before" {
-                                fixed.push_attribute((a.key.as_ref(), b"0".as_slice()));
-                            } else {
-                                fixed.push_attribute(a);
-                            }
-                        }
-                        writer
-                            .write_event(if matches!(event, Event::Start(_)) {
-                                Event::Start(fixed)
-                            } else {
-                                Event::Empty(fixed)
-                            })
-                            .map_err(crate::parser::parse_err)?;
-                        if matches!(event, Event::Start(_)) {
-                            stack.push(name);
-                        }
-                        continue;
-                    }
-                }
-                if matches!(event, Event::Start(_)) {
-                    if word && matches!(name.as_str(), "body" | "tc") {
-                        scopes.push((depth, false));
-                    }
-                    stack.push(if word { name } else { String::new() });
-                }
-            }
-            Event::End(_) => {
-                stack.pop();
-                let depth = stack.len();
-                if scopes.last().is_some_and(|(scope, _)| *scope == depth) {
-                    scopes.pop();
-                }
-                if first_paragraph == Some(depth) {
-                    first_paragraph = None;
-                }
-            }
-            Event::Eof => break,
-            _ => {}
-        }
-        writer
-            .write_event(event)
-            .map_err(crate::parser::parse_err)?;
-    }
-    Ok(writer.into_inner())
-}
-
 pub(super) fn expand(data: &[u8]) -> Result<(Cow<'_, [u8]>, Vec<ConvertWarning>), ConvertError> {
     let Ok(mut archive) = crate::parser::open_zip(data) else {
         return Ok((Cow::Borrowed(data), Vec::new()));
@@ -393,7 +310,7 @@ pub(super) fn expand(data: &[u8]) -> Result<(Cow<'_, [u8]>, Vec<ConvertWarning>)
     if !changed {
         return Ok((Cow::Borrowed(data), warnings));
     }
-    let document = suppress_opening_auto_spacing(&writer.into_inner())?;
+    let document: Vec<u8> = writer.into_inner();
     let expanded: Vec<u8> = super::replace_zip_parts(
         &mut archive,
         &HashMap::from([("word/document.xml".to_string(), document)]),

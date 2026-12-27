@@ -75,9 +75,14 @@ impl SqueezedLines {
 
     /// Write the paragraph's runs, those of a squeezed line with narrower spaces.
     pub(super) fn write(&self, out: &mut String, run_line_metrics: Option<RunLineMetrics<'_>>) {
+        // `fill_lines` found that every word fits its line.
         let mut places =
             run_places_among(self.0.iter().flat_map(|group| group.runs.iter().map(Some)))
-                .into_iter();
+                .into_iter()
+                .map(|place| RunPlace {
+                    word_ends: WordEnds::OfWord,
+                    ..place
+                });
         for group in &self.0 {
             if let Some(percent) = group.spacing_percent {
                 let _ = write!(out, "#text(spacing: {percent:.3}%)[");
@@ -237,8 +242,19 @@ impl BreakClass {
     }
 }
 
-/// Whether Typst may end a line before `classes[at]`, which is not blank and does not
-/// start the paragraph: the rules of UAX #14 for these classes.
+/// Whether Typst may end a line before `glyphs[at]`, which is not blank and does not start
+/// the paragraph.
+fn breaks_before(glyphs: &[Glyph], classes: &[BreakClass], at: usize) -> bool {
+    let [before, after] = [at - 1, at].map(|index| glyphs[index].ch);
+    if is_hyphen(before) {
+        word_line_ends::ends_after_hyphen(before, after)
+    } else {
+        typst_breaks_before(classes, at) && !word_line_ends::is_joined_by_word(before, after)
+    }
+}
+
+/// [`breaks_before`] where no mark of `word_line_ends` stands: the rules of UAX #14 for
+/// these classes.
 fn typst_breaks_before(classes: &[BreakClass], at: usize) -> bool {
     use BreakClass::*;
     let next: BreakClass = classes[at];
@@ -368,7 +384,7 @@ fn split_words(glyphs: &[Glyph]) -> Option<Vec<Word>> {
             continue;
         }
         if let Some(from) = start
-            && typst_breaks_before(&classes, index)
+            && breaks_before(glyphs, &classes, index)
         {
             close(from..end, blank_from);
             blank_from = end;
@@ -385,10 +401,18 @@ fn split_words(glyphs: &[Glyph]) -> Option<Vec<Word>> {
 }
 
 /// Whether Word may end a line before the glyph at `at`, which follows no space: after a
-/// hyphen or a dash inside a word (measured in Word 16.118.1 for Mac).
+/// hyphen, or after a dash inside a word (measured in Word 16.118.1 for Mac).
 fn word_breaks_before(glyphs: &[Glyph], at: usize) -> bool {
-    let is_dash = |glyph: &Glyph| matches!(glyph.ch, '-' | '–' | '—');
-    at >= 2 && is_dash(&glyphs[at - 1]) && !is_dash(&glyphs[at]) && !glyphs[at - 2].class.is_blank()
+    let is_dash = |glyph: &Glyph| matches!(glyph.ch, '–' | '—');
+    let follows_hyphen: bool = at
+        .checked_sub(1)
+        .is_some_and(|before| word_line_ends::ends_after_hyphen(glyphs[before].ch, glyphs[at].ch));
+    follows_hyphen
+        || (at >= 2
+            && is_dash(&glyphs[at - 1])
+            && !is_dash(&glyphs[at])
+            && glyphs[at].ch != '-'
+            && !glyphs[at - 2].class.is_blank())
 }
 
 #[derive(Debug)]
@@ -572,7 +596,8 @@ fn slice_runs(runs: &[Run], start: (usize, usize), end: (usize, usize)) -> Vec<R
 
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
-    use super::{BreakClass, typst_breaks_before};
+    use super::super::word_line_ends::{WordEnds, with_line_ends_of_word, with_marks};
+    use super::{BreakClass, Glyph, breaks_before};
     use crate::ir::EMPTY_BOX_CHAR;
     use crate::render::pdf::compiled_text_runs;
 
@@ -602,7 +627,9 @@ mod tests {
              #set par(linebreaks: \"simple\", justify: true)\n",
         );
         for text in &texts {
-            let escaped: String = text.replace('"', "\\\"");
+            let marked: String =
+                with_line_ends_of_word(|| with_marks(text, None, WordEnds::OfWord));
+            let escaped: String = marked.replace('"', "\\\"");
             // A letter in a frame, so that its line can be read.
             const FRAME: &str = "\") + box(width: 9pt)[□] + text(\"";
             let framed: String = escaped.replace(EMPTY_BOX_CHAR, FRAME);
@@ -631,11 +658,20 @@ mod tests {
             }
         };
         for text in &texts {
-            let classes: Vec<BreakClass> =
-                text.chars().map(|ch| BreakClass::of(ch).unwrap()).collect();
+            let glyphs: Vec<Glyph> = text
+                .chars()
+                .map(|ch| Glyph {
+                    run: 0,
+                    offset: 0,
+                    ch,
+                    class: BreakClass::of(ch).unwrap(),
+                    advance_pt: 0.0,
+                })
+                .collect();
+            let classes: Vec<BreakClass> = glyphs.iter().map(|glyph| glyph.class).collect();
             let mut expected: Vec<String> = vec![String::new()];
             for (at, ch) in text.chars().enumerate() {
-                if at > 0 && ch != ' ' && typst_breaks_before(&classes, at) {
+                if at > 0 && ch != ' ' && breaks_before(&glyphs, &classes, at) {
                     expected.push(String::new());
                 }
                 let shown: char = if ch == EMPTY_BOX_CHAR { '□' } else { ch };
@@ -643,7 +679,9 @@ mod tests {
             }
             for part in expected {
                 assert_eq!(
-                    next_line().trim_matches(' '),
+                    next_line()
+                        .replace(['\u{200B}', '\u{2060}'], "")
+                        .trim_matches(' '),
                     part.trim_matches(' '),
                     "{text:?}"
                 );

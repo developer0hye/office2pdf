@@ -12,14 +12,15 @@ const MAX_TABLE_DEPTH: usize = 64;
 use crate::ir::{
     Alignment, Block, BorderLineStyle, BorderSide, Caption, CellBorder, CellVerticalAlign, Color,
     ColumnLayout, Document, DocumentLanguage, FloatingImage, FloatingImageVerticalAnchor,
-    FloatingTable, FloatingTextBox, HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent,
-    ImageParagraphSpacing, InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing,
-    LinkTarget, Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet,
-    TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
+    FloatingShape, FloatingTable, FloatingTextBox, HorizontalRule, ImageData, ImageFormat,
+    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, Ligatures, LineCap,
+    LineJoin, LineSpacing, LinkTarget, Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle,
+    Run, StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
     TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle, VerticalTextAlign,
-    WordCompatibilityMode,
+    WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
+use crate::parser::metafile::{decode_metafile, has_metafile_extension};
 
 #[cfg(test)]
 use self::contexts::scan_table_headers;
@@ -66,12 +67,13 @@ use self::text::{
     RunFontFamilies, extract_pair_kerning, extract_tab_stops, resolve_highlight_color,
 };
 use self::text::{
-    ThemeFonts, WORD_UNSTATED_FONT_SIZE_PT, extract_doc_default_paragraph_style,
-    extract_doc_default_text_style_with_theme, extract_indent, extract_paragraph_style,
-    extract_run_style, extract_run_style_id, extract_run_text, extract_run_text_reading_fields,
-    extract_tab_stop_overrides, insert_east_asian_auto_space, is_column_break, is_page_break,
-    is_set_on_baseline, pair_kerning_from_half_points, parse_hex_color, parse_theme_fonts,
-    resolve_hyperlink_url, take_clearing_break_markers, word_built_in_doc_defaults,
+    ThemeFonts, WORD_SIZE_WITHOUT_RUN_DEFAULTS_HALF_POINTS, WORD_UNSTATED_FONT_SIZE_PT,
+    extract_doc_default_paragraph_style, extract_doc_default_text_style_with_theme, extract_indent,
+    extract_paragraph_style, extract_run_style, extract_run_style_id, extract_run_text,
+    extract_run_text_reading_fields, extract_tab_stop_overrides, insert_east_asian_auto_space,
+    is_column_break, is_page_break, is_set_on_baseline, pair_kerning_from_half_points,
+    parse_hex_color, parse_theme_fonts, resolve_hyperlink_url, take_clearing_break_markers,
+    word_built_in_doc_defaults,
 };
 
 #[path = "docx_cell_decimal_tabs.rs"]
@@ -222,11 +224,11 @@ fn build_document_metafile_image_map<R: Read + std::io::Seek>(
                         _ => {}
                     }
                 }
-                if is_image && let (Some(id), Some(target)) = (id, target) {
-                    let lowercase_target: String = target.to_ascii_lowercase();
-                    if lowercase_target.ends_with(".emf") || lowercase_target.ends_with(".wmf") {
-                        relationships.push((id, target));
-                    }
+                if is_image
+                    && let (Some(id), Some(target)) = (id, target)
+                    && has_metafile_extension(&target)
+                {
+                    relationships.push((id, target));
                 }
             }
             Ok(quick_xml::events::Event::Eof) | Err(_) => break,
@@ -240,18 +242,8 @@ fn build_document_metafile_image_map<R: Read + std::io::Seek>(
             let path = format!("word/{}", target.trim_start_matches('/'));
             let mut data: Vec<u8> = Vec::new();
             archive.by_name(&path).ok()?.read_to_end(&mut data).ok()?;
-            let svg: Vec<u8> = if target.to_ascii_lowercase().ends_with(".wmf") {
-                crate::parser::wmf::convert_wmf_to_svg(&data)?
-            } else {
-                crate::parser::emf::convert_emf_to_svg(&data)?
-            };
-            Some((
-                id,
-                DocxImageAsset {
-                    data: svg,
-                    format: ImageFormat::Svg,
-                },
-            ))
+            let (data, format) = decode_metafile(&data)?;
+            Some((id, DocxImageAsset { data, format }))
         })
         .collect()
 }
@@ -283,12 +275,14 @@ struct ZipPreParseAssets {
     /// Whether the package has a `word/styles.xml`; one without it takes
     /// Word's built-in document defaults (issue #2215).
     styles_part_is_present: bool,
+    /// Whether `word/styles.xml` exists and declares no `w:rPrDefault`.
+    run_defaults_are_missing: bool,
 }
 
 /// Build all pre-parse contexts from the DOCX ZIP in a single pass.
 /// Falls back to empty contexts if the ZIP cannot be opened, letting
 /// docx-rs produce a proper parse error downstream.
-fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
+fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) -> ZipPreParseAssets {
     match crate::parser::open_zip(data) {
         Ok(mut archive) => {
             let metadata = crate::parser::metadata::extract_metadata_from_zip(&mut archive);
@@ -318,7 +312,12 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 .as_deref()
                 .map(|theme_xml| parse_theme_fonts(theme_xml, theme_language.as_deref()))
                 .unwrap_or_default();
-            let notes = build_note_context_from_xml(doc_xml.as_deref(), &mut archive, &theme_fonts);
+            let notes = build_note_context_from_xml(
+                doc_xml.as_deref(),
+                &mut archive,
+                &theme_fonts,
+                warnings,
+            );
             let wraps = build_wrap_context_from_xml(doc_xml.as_deref());
             let drawing_text_boxes = DrawingTextBoxContext::from_xml_with_theme(
                 doc_xml.as_deref(),
@@ -415,6 +414,9 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
                 ligatures: LigatureRules::from_styles_xml(styles_xml.as_deref()),
                 default_language,
                 styles_part_is_present: styles_xml.is_some(),
+                run_defaults_are_missing: styles_xml
+                    .as_deref()
+                    .is_some_and(|xml| !styles::scan_declares_run_property_defaults(xml)),
             }
         }
         Err(_) => ZipPreParseAssets {
@@ -460,6 +462,7 @@ fn build_zip_preparse_assets(data: &[u8]) -> ZipPreParseAssets {
             default_language: None,
             // docx-rs rejects a package that is not a ZIP, so nothing reads it.
             styles_part_is_present: true,
+            run_defaults_are_missing: false,
         },
     }
 }
@@ -494,7 +497,8 @@ impl Parser for DocxParser {
             ligatures,
             default_language,
             styles_part_is_present,
-        } = build_zip_preparse_assets(data);
+            run_defaults_are_missing,
+        } = build_zip_preparse_assets(data, &mut warnings);
 
         warnings.append(&mut ctx.smartart.warnings);
 
@@ -526,6 +530,12 @@ impl Parser for DocxParser {
                 "No styles part; applying Word's built-in document defaults"
             );
             docx.styles.doc_defaults = word_built_in_doc_defaults(&theme_fonts);
+        }
+        if run_defaults_are_missing {
+            docx.styles.doc_defaults = docx
+                .styles
+                .doc_defaults
+                .size(WORD_SIZE_WITHOUT_RUN_DEFAULTS_HALF_POINTS);
         }
 
         let numbering_xml = zip::ZipArchive::new(std::io::Cursor::new(data))
@@ -579,6 +589,7 @@ impl Parser for DocxParser {
         // show, such as a `first` one without `w:titlePg` (issue #2224).
         let mut linked_stories = LinkedStories::default();
         let even_pages_differ: bool = setting_is_on(data, &[b"settings", b"evenAndOddHeaders"]);
+        let gutter_at_top: bool = setting_is_on(data, &[b"settings", b"gutterAtTop"]);
         let mut section_layout_index: usize = 0;
         // The body index at which the frame of the last top-margin frame box
         // opened starts, so the frame's later lines join that box.
@@ -815,6 +826,7 @@ impl Parser for DocxParser {
                             .get(section_layout_index)
                             .copied()
                             .flatten(),
+                        gutter_at_top,
                     },
                     header_footer_styles,
                     &mut warnings,
@@ -864,6 +876,7 @@ impl Parser for DocxParser {
                     .get(section_layout_index)
                     .copied()
                     .flatten(),
+                gutter_at_top,
             },
             header_footer_styles,
             &mut warnings,
@@ -1680,11 +1693,13 @@ fn extract_run_children_media(
 
     for run_child in &run.children {
         if let docx_rs::RunChild::Drawing(drawing) = run_child {
+            let geometry_shape: Option<FloatingShape> = ctx.drawing_shapes.consume_next();
             let wpg_drawing: Option<WpgDrawingInfo> = ctx.drawing_shapes.consume_wpg_drawing();
             let canvas_image_offset: Option<(f64, f64)> =
                 ctx.drawing_shapes.consume_canvas_image_offset();
             let metadata = ctx.picture_crops.next_drawing(false);
             let crop = metadata.crop;
+            let wrap_mode: WrapMode = ctx.wraps.consume_next();
             let emitted: [usize; 4] = [
                 text_box_blocks.len(),
                 inline_text_boxes.len(),
@@ -1693,7 +1708,7 @@ fn extract_run_children_media(
             ];
             if let Some(mut group) = ctx.smartart.consume_next() {
                 if let Some(anchor) = group.anchor.as_mut() {
-                    anchor.wrap_mode = ctx.wraps.consume_next();
+                    anchor.wrap_mode = wrap_mode;
                     text_box_blocks.push(Block::DrawingGroup(Box::new(group)));
                 } else {
                     // Word seats an inline diagram on its paragraph's baseline,
@@ -1720,8 +1735,7 @@ fn extract_run_children_media(
                     ctx,
                 ));
             } else {
-                match extract_drawing_image(drawing, images, &ctx.wraps, canvas_image_offset, crop)
-                {
+                match extract_drawing_image(drawing, images, wrap_mode, canvas_image_offset, crop) {
                     Some(Block::Image(image)) if pictures_ride_runs => {
                         match (image.width, image.height) {
                             (Some(width), Some(height)) => {
@@ -1733,7 +1747,9 @@ fn extract_run_children_media(
                     Some(img_block) => inline_images.push(img_block),
                     None => {}
                 }
-                match extract_drawing_text_box_blocks(drawing, images, hyperlinks, style_map, ctx) {
+                match extract_drawing_text_box_blocks(
+                    drawing, images, hyperlinks, style_map, wrap_mode, ctx,
+                ) {
                     DrawingTextBoxPlacement::Absent => {}
                     DrawingTextBoxPlacement::Floating(blocks) => {
                         text_box_blocks.extend(blocks);
@@ -1743,7 +1759,7 @@ fn extract_run_children_media(
                     }
                 }
                 if drawing.data.is_none()
-                    && let Some(shape) = ctx.drawing_shapes.consume_next()
+                    && let Some(shape) = geometry_shape
                 {
                     // docx-rs leaves geometry-only `wps:wsp` drawings unclassified.
                     text_box_blocks.push(Block::FloatingShape(shape));
@@ -1942,7 +1958,8 @@ fn field_instructions(para: &docx_rs::Paragraph) -> Vec<String> {
 /// arrive carrying only their own `w:rPr`. Word resolves them through the same
 /// cascade as the body: the note's `w:pStyle` — `FootnoteText` and friends —
 /// supplies the size, colour, and family the runs leave unstated, and falls
-/// back to the document defaults when the note names no style (issue #580).
+/// back to the document defaults when the note names no style (issue #580). A
+/// character style stands between the two (issue #3044).
 fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
     let note_style = content
         .style_id
@@ -1953,12 +1970,25 @@ fn resolve_note_runs(content: &NoteContent, style_map: &StyleMap) -> Vec<Run> {
     content
         .runs
         .iter()
-        .map(|note_run| Run {
-            text: note_run.text.clone(),
-            style: merge_text_style(&note_run.explicit, note_style),
-            href: None,
-            footnote: None,
-            inline_box: None,
+        .map(|note_run| {
+            let mut stated: TextStyle = note_run
+                .character_style_id
+                .as_deref()
+                .and_then(|id| style_map.get(id))
+                .map(|character_style| character_style.text.clone())
+                .unwrap_or_default();
+            stated.merge_from(&note_run.explicit);
+            let mut style: TextStyle = merge_text_style(&stated, note_style);
+            if note_run.is_set_on_baseline {
+                style.vertical_align = None;
+            }
+            Run {
+                text: note_run.text.clone(),
+                style,
+                href: None,
+                footnote: None,
+                inline_box: note_run.inline_box.clone(),
+            }
         })
         .collect()
 }

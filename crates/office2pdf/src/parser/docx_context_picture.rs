@@ -90,6 +90,11 @@ impl PictureCropContext {
         }
     }
 
+    /// How many drawings have gone by.
+    pub(in super::super) fn position(&self) -> usize {
+        self.cursor.get()
+    }
+
     /// Header text-box children use a separate conversion path;
     /// skip their nested drawing entries when the ordinary path does not visit them.
     pub(in super::super) fn next_drawing(&self, skip_nested: bool) -> DrawingMetadata {
@@ -113,7 +118,10 @@ fn namespace(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Vec<u8> {
     }
 }
 
-fn source_rectangle(reader: &NsReader<&[u8]>, element: &BytesStart<'_>) -> Option<ImageCrop> {
+pub(super) fn source_rectangle(
+    reader: &NsReader<&[u8]>,
+    element: &BytesStart<'_>,
+) -> Option<ImageCrop> {
     let mut crop: ImageCrop = ImageCrop::default();
     for attribute in element.attributes().flatten() {
         // Source-rectangle attributes are unqualified; alien namespaced
@@ -291,8 +299,7 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
         };
         let uri: Vec<u8> = namespace(&reader, &element);
         let local: Vec<u8> = element.local_name().as_ref().to_vec();
-        let skip: bool = super::paragraph_cursor::is_skipped_subtree(&local)
-            || (uri == WORD && matches!(local.as_slice(), b"del" | b"moveFrom"));
+        let skip: bool = super::paragraph_cursor::hides_its_drawings(&element);
         if skipped_depth.is_none() && skip && !empty {
             skipped_depth = Some(path.len() + 1);
         }

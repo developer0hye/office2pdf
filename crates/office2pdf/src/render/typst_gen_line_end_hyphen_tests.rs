@@ -179,7 +179,7 @@ fn the_markup_is_that_of_an_english_text() {
         generate_typst(&document(language, blocks)).unwrap().source
     };
     let croatian: String = source("hr-HR");
-    assert!(croatian.contains("Obalno\\-\u{FE00}planinski put 2021\\-2027"));
+    assert!(croatian.contains("Obalno\\-\u{FE00}planinski put 2021\\-\u{200B}2027"));
     assert_eq!(
         croatian.replace('\u{FE00}', "").replace(
             "lang: \"hr\", region: \"HR\"",

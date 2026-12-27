@@ -1091,6 +1091,53 @@ fn test_docx_floating_text_box_square_wrap() {
     assert_eq!(texts, vec!["Inside anchored box".to_string()]);
 }
 
+/// Issue #2315: the box took the wrap of the line before it, which docx-rs leaves empty. A
+/// drawing that a tracked deletion removed is not converted at all, so it leaves nothing to
+/// the next one either.
+#[test]
+fn a_text_box_after_a_shape_without_text_keeps_its_own_wrap() {
+    let drawing = |id: usize, wrap: &str, content: &str| {
+        format!(
+            r#"<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" allowOverlap="1" behindDoc="0" locked="0" layoutInCell="1" relativeHeight="{id}"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="margin"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="margin"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="1270000" cy="635000"/>{wrap}<wp:docPr id="{id}" name="Drawing {id}"/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:spPr><a:prstGeom prst="rect"/><a:ln w="12700"><a:solidFill><a:srgbClr val="000000"/></a:solidFill></a:ln></wps:spPr>{content}<wps:bodyPr/></wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>"#
+        )
+    };
+    let box_text = |text: &str| {
+        format!(
+            "<wps:txbx><w:txbxContent><w:p><w:r><w:t>{text}</w:t></w:r></w:p></w:txbxContent></wps:txbx>"
+        )
+    };
+    let deleted = |content: &str| {
+        format!(r#"<w:del w:id="9" w:author="A" w:date="2026-01-01T00:00:00Z">{content}</w:del>"#)
+    };
+    let line: String = drawing(1, "<wp:wrapNone/>", "");
+    let wide_box: String = drawing(1, "<wp:wrapNone/>", &box_text("Old caption"))
+        .replace(r#"cx="1270000""#, r#"cx="2540000""#);
+    for before in [line.clone(), deleted(&line), deleted(&wide_box)] {
+        let document_xml = format!(
+            r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+    <w:body><w:p>{before}{}</w:p><w:sectPr/></w:body>
+</w:document>"#,
+            drawing(2, "<wp:wrapTopAndBottom/>", &box_text("Caption"),)
+        );
+
+        let data = build_docx_with_columns(&document_xml);
+        let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+        let floating = find_floating_text_boxes(&doc);
+        assert_eq!(floating.len(), 1, "after {before}");
+        assert_eq!(
+            floating[0].wrap_mode,
+            WrapMode::TopAndBottom,
+            "after {before}"
+        );
+        assert_eq!(floating[0].width, 100.0, "after {before}");
+    }
+}
+
 #[test]
 fn test_docx_floating_text_box_top_and_bottom_wrap() {
     let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>

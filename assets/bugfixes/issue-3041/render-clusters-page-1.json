@@ -1,0 +1,1319 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 330.8544,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 345.6,
+        "x": 72.0,
+        "y": 89.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, and their right ends are 0.6pt shorter."
+      },
+      "id": "p1-8639b5ad7de4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 129.024,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 134.4,
+        "x": 282.72,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, and their right ends are 0.6pt shorter."
+      },
+      "id": "p1-6035556ddbbe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 129.024,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 134.4,
+        "x": 282.72,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, and their right ends are 0.6pt shorter."
+      },
+      "id": "p1-f58a97074cf1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 110.1312,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 114.72,
+        "x": 167.52,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-776bd2d705b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 110.1312,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 114.72,
+        "x": 167.52,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, and their right ends are 0.6pt shorter."
+      },
+      "id": "p1-ecba45b3d08e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 90.7776,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 94.56,
+        "x": 72.48,
+        "y": 159.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, and their right ends are 0.6pt shorter."
+      },
+      "id": "p1-980f4d1fd612",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 90.7776,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 94.56,
+        "x": 72.48,
+        "y": 124.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, and their right ends are 0.6pt shorter."
+      },
+      "id": "p1-5453ac727aaf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 77.8752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 21.6,
+        "x": 72.0,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a7ae2f3bc36d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 242.4,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ed08b0515870",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 13.44,
+        "x": 245.76,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-08222853b57d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.56,
+        "x": 101.76,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d575954783bc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 288.0,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d7887cae1734",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 172.8,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3140d8531736",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 486.24,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e137fd56eb91",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 228.48,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-aa59c6b2acd8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 142.56,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c66635fa942c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 118.08,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8fae574c6f3a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 135.36,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-100ac38960d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.64,
+        "x": 400.8,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-82287d783760",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 79.2,
+        "y": 161.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-72fe87e97adf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 240.0,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a43f1c094e5d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 91.68,
+        "y": 264.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-74a203d44b85",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 212.16,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-60b22371fff7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 226.08,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-70124605a28d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 264.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-30efecf0fb50",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 392.16,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-002dc8989aa6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 96.48,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-247f34036fae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 107.04,
+        "y": 264.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a78d50214117",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 391.68,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-714394afdda1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 450.72,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-15501ff90850",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 128.64,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c743889e2e5d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 318.72,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c69a4c5ae2d2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 179.52,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-423472adc52c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 97.44,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-668485aacd72",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 472.8,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-916164e3da7a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 301.44,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d8ff2945be5a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 353.76,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8313aab6eaae",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 346.56,
+        "y": 229.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1fc21bcca92d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 143.52,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5be6b2220feb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 376.8,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bc17c14a88c0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 312.96,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-56345c759835",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 265.92,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1a61826beb46",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 254.88,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-538b9955d40e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 462.24,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ca7a244fa12e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 447.84,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f90a038f4c5a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 331.2,
+        "y": 91.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bfa4aeb0d2d9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 321.6,
+        "y": 227.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c813bcc619ca",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 112.8,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b498318026d5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 280.32,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6bdbc5223c65",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 473.28,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7a1f681880ab",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 84.0,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3c09be655bb9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 108.48,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3ef81d1bd84f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 137.28,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3ac66f8c382c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 89.76,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5dff624bb6a4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 428.64,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d40c8f88614d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 112.32,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a8e341cac0c6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 291.84,
+        "y": 251.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6ef4d54901ee",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 374.88,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c3f1449381eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 353.76,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-acd73eff7eff",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 367.2,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-71751021f456",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 145.92,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3960161e0533",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 378.24,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5f306f95fee1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 467.52,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2f9a56c7ab56",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 436.8,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-07a7992d46eb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 333.12,
+        "y": 228.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-38d890b70c4c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 314.4,
+        "y": 93.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-4f0e35127b87",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 186.72,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-31acfb33c214",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 194.88,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-69398039de13",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 219.36,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3cf4819e6f4d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 271.68,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-0e761ddc2bd1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 254.4,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2480e4265536",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 159.84,
+        "y": 252.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8e215fa66d06",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 359.52,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-323cbe1f0afb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 92.16,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-41566357c529",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 222.24,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cafb937caa83",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 215.52,
+        "y": 196.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1ba23f0af62f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 233.28,
+        "y": 138.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a900ca224f20",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 3.84,
+        "x": 199.68,
+        "y": 208.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9af1fb218d0c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 384.96,
+        "y": 252.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-acb667741873",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 220.8,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-68df3b48f325",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 234.72,
+        "y": 91.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: every line ends at the same letter as in Word and stands within 0.2pt of its place; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-549e0d364242",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 81,
+    "duplicate": 0,
+    "total": 81,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1,0 +1,375 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 262.08,
+        "y": 121.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-9e295ee72a10",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.68,
+        "x": 245.76,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-bfdcca1eaa9f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 180.96,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-dc5f434d7ee1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 161.28,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-fa3a44d66f1f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 122.88,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-56281ec3f39e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.48,
+        "x": 109.92,
+        "y": 65.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-9d939f7ded72",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 91.68,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-d0d89d558d4c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 192.96,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-3ce456180f2d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 144.48,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-3629cd4eca64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 256.8,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-fc433701199e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 273.6,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-1048554c81a5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 87.36,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-685af8a8f6c5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 95.04,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-9c16f9d2af8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 135.84,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-6c29f6365ccd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 156.96,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-8d451019a1ea",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 144.48,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-490d9d44d916",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 122.4,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-c53a828fe5fd",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 165.6,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-add8e1be0594",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 79.68,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-4a3e39417b9e",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 107.52,
+        "y": 122.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-2b9559905e43",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 116.16,
+        "y": 782.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-69c9ac0da4d2",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 72.48,
+        "y": 64.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the 150 DPI crop of this area in both pages: the same words in the same places, with baselines at most 0.16pt apart; only the grey edge pixels of the letters differ, which Word seats on whole device pixels."
+      },
+      "id": "p3-d18b69459493",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 3,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 22,
+    "duplicate": 0,
+    "total": 22,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

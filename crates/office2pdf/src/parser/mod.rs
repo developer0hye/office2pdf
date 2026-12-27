@@ -5,6 +5,7 @@ pub(crate) mod chart_style;
 pub(crate) mod cond_fmt;
 pub mod docx;
 mod docx_alt_chunk;
+mod docx_auto_spacing;
 mod docx_contents_links;
 mod docx_form_fields;
 mod docx_hidden_text;
@@ -20,13 +21,14 @@ mod docx_vml_pictures;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;
 #[path = "pptx_emf.rs"]
-pub(crate) mod emf;
+mod emf;
 pub(crate) mod metadata;
+pub(crate) mod metafile;
 pub(crate) mod omml;
 pub mod pptx;
 pub(crate) mod smartart;
 pub(crate) mod units;
-pub(crate) mod wmf;
+mod wmf;
 pub mod xlsx;
 #[path = "xlsx_formula.rs"]
 pub(crate) mod xlsx_formula;

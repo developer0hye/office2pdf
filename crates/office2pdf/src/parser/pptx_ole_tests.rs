@@ -282,7 +282,7 @@ fn an_ole_preview_keeps_its_crop_outline_and_shape() {
 }
 
 #[test]
-fn an_emf_preview_is_drawn_and_a_wmf_preview_is_reported() {
+fn an_emf_preview_is_drawn_and_a_broken_wmf_preview_is_reported() {
     let frame = ole_frame(
         Wrapper::AlternateContent { spid: "" },
         "",

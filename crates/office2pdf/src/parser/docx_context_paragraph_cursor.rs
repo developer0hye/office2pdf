@@ -56,6 +56,18 @@ pub(in super::super) fn is_skipped_subtree(local_name: &[u8]) -> bool {
     )
 }
 
+/// Whether a scan of a story's drawings walks past this element: no drawing in it
+/// reaches the conversion, so an entry of its own would go to the drawing after it.
+///
+/// docx-rs reads through `w:pict` and `w:object` and takes only a `v:shape` in them
+/// whole, so a drawing beside that shape does reach the conversion.
+pub(in super::super) fn hides_its_drawings(element: &quick_xml::events::BytesStart<'_>) -> bool {
+    matches!(
+        element.local_name().as_ref(),
+        b"shape" | b"Fallback" | b"del" | b"moveFrom" | b"pPrChange" | b"rPrChange" | b"sectPr"
+    )
+}
+
 /// A `w:p` as a paragraph scan saw it.
 pub(in super::super) struct ScannedParagraph<T> {
     /// The paragraph's own `w:pStyle`, unresolved, to check the converter is

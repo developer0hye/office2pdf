@@ -1,0 +1,1127 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 316.8,
+      "bbox_pt": {
+        "height": 0.96,
+        "width": 330.72,
+        "x": 72.0,
+        "y": 147.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the table rules stand where Word has them, within 0.2pt; the gray of the hairline falls on the pixel row beside Word's."
+      },
+      "id": "p1-8f12be378d50",
+      "region": "top"
+    },
+    {
+      "area_pt2": 174.8736,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 36.48,
+        "x": 216.96,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a1afcef00966",
+      "region": "top"
+    },
+    {
+      "area_pt2": 156.2112,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 29.28,
+        "x": 137.76,
+        "y": 111.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-046279e07e41",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 145.6128,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 32.16,
+        "x": 317.28,
+        "y": 112.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-0b06179e7427",
+      "region": "top"
+    },
+    {
+      "area_pt2": 114.2784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 24.0,
+        "x": 268.8,
+        "y": 112.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3007469ab510",
+      "region": "top"
+    },
+    {
+      "area_pt2": 110.3616,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 20.64,
+        "x": 193.44,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-85ad2dbab29b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 109.2096,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 19.2,
+        "x": 387.84,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b11689d56957",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 13.44,
+        "x": 216.48,
+        "y": 149.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8fd6096aa6a8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 12.0,
+        "x": 360.96,
+        "y": 112.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c96dbbfd6329",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.9968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 13.92,
+        "x": 409.44,
+        "y": 112.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-03dcee1243de",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 48.8448,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 375.84,
+        "y": 111.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-296f1ffc2fab",
+      "region": "top"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.08,
+        "x": 256.32,
+        "y": 111.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c16f2c8bb672",
+      "region": "top"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 14.4,
+        "x": 204.48,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-acf6f48e2642",
+      "region": "top"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 451.2,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6d9a01264e33",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 173.28,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-36412d8d2ebe",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.64,
+        "x": 105.12,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-92728c668ff8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.68,
+        "x": 182.4,
+        "y": 112.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9659ff051efb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 295.68,
+        "y": 111.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cfaf600ccc22",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 436.32,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e79feb38c6a7",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 375.84,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-eda11ca8bbd4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 72.0,
+        "y": 181.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b68fcc08cf12",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 224.64,
+        "y": 164.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-de05b04959b0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 317.76,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f02c62bab609",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 339.84,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6af30daa9223",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 187.2,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a4d972ac87e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 122.88,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-fb93991d2142",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.4,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-110d74f938de",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 280.32,
+        "y": 164.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-334ecf0ab2b7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 297.12,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c59411177d6f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 134.4,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6beec199dafb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 394.08,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7b3f2acb0e30",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 107.52,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-104f59bdf59d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 218.88,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9ee3dccfe75c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 402.72,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-407eceae3479",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 427.2,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bd0f67c17a97",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 271.68,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-8056d9c67c53",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 178.08,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-87437dd9ebd1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 346.08,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1a4578c70c09",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 164.64,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f0bed7f9ca55",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 280.8,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6a4c137ec507",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 85.92,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-e94b70ab8699",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.24,
+        "x": 286.08,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b7519432ea94",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 228.96,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2622798a2105",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 466.08,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b3dd72687e8a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 303.36,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-0094da53e406",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 116.64,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-fb7f7ea9c634",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-bc0964cd2bdc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 87.36,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b0ed0e6c48fd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 140.64,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-2f346ba1921a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 120.0,
+        "y": 183.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3405ded7721b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 240.96,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d61fb806f7a2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 422.4,
+        "y": 112.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-83a0ef508d17",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 324.48,
+        "y": 98.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b943ec68fefa",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.24,
+        "x": 308.16,
+        "y": 113.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-632ba95a0fbb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 248.16,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-12fefc979493",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 312.0,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-32f31eff1f15",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 443.04,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-742c935c9a46",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 360.48,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7228d57bf6a0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 386.4,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f9f92f1bb11a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 155.04,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-abf06ac694a3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 213.12,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-efd65a998048",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 370.08,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a34ca9598410",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 421.44,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5300c1d48c22",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 199.2,
+        "y": 162.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-aa4222d50955",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 205.44,
+        "y": 165.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-209b0d8900ee",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 172.32,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-800445c1fd1d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 409.44,
+        "y": 99.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7c5209e16d58",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 484.8,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3bd521535d4f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 2.88,
+        "x": 349.92,
+        "y": 110.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the same letters at the same size and in the same place as in Word, within 0.2pt. Only the gray edges of the glyphs differ."
+      },
+      "id": "p1-76d5f2a23610",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 69,
+    "duplicate": 0,
+    "total": 69,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

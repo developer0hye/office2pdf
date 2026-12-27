@@ -2500,3 +2500,12 @@ fn test_font_feature_caller_fonts_compile_without_discovered_fonts() {
     let text = pdf_extract::extract_text_from_mem(&pdf).unwrap();
     assert!(text.contains("Office report: Revenue 2026"));
 }
+
+/// The Wingdings of macOS has its characters in a symbol subtable alone.
+#[cfg(target_os = "macos")]
+#[test]
+fn an_installed_symbol_font_has_its_private_characters() {
+    assert!(installed_font_has_symbol("Wingdings", '\u{F0FC}'));
+    assert!(!installed_font_has_symbol("Wingdings", '\u{E000}'));
+    assert!(!installed_font_has_symbol("No Such Font", '\u{F0FC}'));
+}

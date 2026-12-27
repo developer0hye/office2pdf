@@ -727,8 +727,7 @@ fn decode_media(path: &str, bytes: Vec<u8>) -> Option<(Vec<u8>, crate::ir::Image
             crate::parser::drawingml::validated_raster_format(&bytes).map(|format| (bytes, format))
         }
         "svg" => Some((bytes, ImageFormat::Svg)),
-        "emf" => crate::parser::emf::convert_emf_to_svg(&bytes).map(|svg| (svg, ImageFormat::Svg)),
-        "wmf" => crate::parser::wmf::convert_wmf_to_svg(&bytes).map(|svg| (svg, ImageFormat::Svg)),
+        "emf" | "wmf" => crate::parser::metafile::decode_metafile(&bytes),
         _ => None,
     }
 }

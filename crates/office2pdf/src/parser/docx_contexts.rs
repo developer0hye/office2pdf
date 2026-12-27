@@ -62,11 +62,11 @@ pub(super) use notes::{
 pub(super) use page_borders::scan_page_borders;
 pub(super) use page_break_before::PageBreakBeforeContext;
 pub(super) use page_numbers::scan_page_numbering;
-pub(super) use paragraph_cursor::is_skipped_subtree;
+pub(super) use paragraph_cursor::hides_its_drawings;
 pub(super) use paragraph_mark::ParagraphMarkContext;
 pub(super) use paragraph_shading::{ParagraphShadingContext, scan_style_paragraph_shading};
 pub(super) use picture::{
-    AnchorAxisPlacement, AnchorPlacement, PictureCropContext, doc_pr_states_hidden,
+    AnchorAxisPlacement, AnchorPlacement, DrawingMetadata, PictureCropContext, doc_pr_states_hidden,
 };
 pub(super) use run_scan::{
     ParagraphRunScan, RunScan, RunScanContext, ScannedNoteReference, content_length,
@@ -167,6 +167,21 @@ impl DocxConversionContext {
             default_paragraph_style_is_defined,
             paragraph_property_defaults_are_declared,
         }
+    }
+
+    /// Crop, anchor and visibility of the next drawing of a header or footer paragraph.
+    ///
+    /// Those paragraphs have a converter of their own, which reads no other scan of the
+    /// drawings. The tables of the story go through the body's converter, so the other
+    /// cursors have to step past the same drawings, or a table's drawing takes the entry
+    /// of a picture above it.
+    pub(super) fn next_story_drawing(&self) -> DrawingMetadata {
+        let start: usize = self.picture_crops.position();
+        let metadata: DrawingMetadata = self.picture_crops.next_drawing(true);
+        let passed: usize = self.picture_crops.position() - start;
+        self.wraps.skip(passed);
+        self.drawing_shapes.skip(passed);
+        metadata
     }
 }
 

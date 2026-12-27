@@ -292,6 +292,19 @@ fn generate_table_inner(
         &mut word_borders,
         ctx,
     )?;
+    if boundary_band_model == Some(TableBorderPaintModel::WordPositiveAxisBands)
+        && let Some(painted_borders) = painted_borders.as_deref()
+    {
+        write_word_page_end_rules(
+            out,
+            &table.rows,
+            painted_borders,
+            title_start + header_row_count,
+            num_cols,
+            &mut word_borders,
+            ctx,
+        )?;
+    }
 
     out.push(')');
     if let Some(label) = fill_label {
@@ -2036,6 +2049,59 @@ fn boundary_conflict_rank(side: &BorderSide) -> BoundaryConflictRank {
     }
 }
 
+/// Grid footprint of one emitted cell.
+struct CellPlacement {
+    row_index: usize,
+    cell_index: usize,
+    first_col: usize,
+    row_span: usize,
+    col_span: usize,
+}
+
+/// Where each cell of `rows` stands in the grid.
+///
+/// Mirrors the emission walk in `generate_table_rows` exactly, so whatever is
+/// resolved from it stays parallel to what actually renders.
+fn table_cell_placements(rows: &[TableRow], num_cols: usize) -> Vec<CellPlacement> {
+    let mut placements: Vec<CellPlacement> = Vec::new();
+    let mut rowspan_remaining: Vec<usize> = vec![0usize; num_cols];
+    for (row_index, row) in rows.iter().enumerate() {
+        for rs in rowspan_remaining.iter_mut() {
+            if *rs > 0 {
+                *rs -= 1;
+            }
+        }
+        let mut col_pos: usize = 0;
+        for (cell_index, cell) in row.cells.iter().enumerate() {
+            if cell.col_span == 0 || cell.row_span == 0 {
+                continue;
+            }
+            while col_pos < num_cols && rowspan_remaining[col_pos] > 0 {
+                col_pos += 1;
+            }
+            if col_pos >= num_cols {
+                break;
+            }
+            let remaining: usize = num_cols - col_pos;
+            let col_span: usize = (cell.col_span as usize).min(remaining).max(1);
+            placements.push(CellPlacement {
+                row_index,
+                cell_index,
+                first_col: col_pos,
+                row_span: (cell.row_span as usize).max(1),
+                col_span,
+            });
+            if cell.row_span > 1 {
+                for rs in rowspan_remaining.iter_mut().skip(col_pos).take(col_span) {
+                    *rs = cell.row_span as usize;
+                }
+            }
+            col_pos += col_span;
+        }
+    }
+    placements
+}
+
 /// Which border sides each cell paints in the boundary-band regime, parallel
 /// to `table.rows[r].cells[c]`.
 ///
@@ -2076,54 +2142,7 @@ pub(super) fn resolve_boundary_painted_borders(
 ) -> Vec<Vec<Option<CellBorder>>> {
     use std::collections::{HashMap, HashSet};
 
-    /// Grid footprint of one emitted cell.
-    struct CellPlacement {
-        row_index: usize,
-        cell_index: usize,
-        first_col: usize,
-        row_span: usize,
-        col_span: usize,
-    }
-
-    // Mirror the emission walk in `generate_table_rows` exactly, so the
-    // painted set stays parallel to what actually renders.
-    let mut placements: Vec<CellPlacement> = Vec::new();
-    let mut rowspan_remaining: Vec<usize> = vec![0usize; num_cols];
-    for (row_index, row) in table.rows.iter().enumerate() {
-        for rs in rowspan_remaining.iter_mut() {
-            if *rs > 0 {
-                *rs -= 1;
-            }
-        }
-        let mut col_pos: usize = 0;
-        for (cell_index, cell) in row.cells.iter().enumerate() {
-            if cell.col_span == 0 || cell.row_span == 0 {
-                continue;
-            }
-            while col_pos < num_cols && rowspan_remaining[col_pos] > 0 {
-                col_pos += 1;
-            }
-            if col_pos >= num_cols {
-                break;
-            }
-            let remaining: usize = num_cols - col_pos;
-            let col_span: usize = (cell.col_span as usize).min(remaining).max(1);
-            placements.push(CellPlacement {
-                row_index,
-                cell_index,
-                first_col: col_pos,
-                row_span: (cell.row_span as usize).max(1),
-                col_span,
-            });
-            if cell.row_span > 1 {
-                for rs in rowspan_remaining.iter_mut().skip(col_pos).take(col_span) {
-                    *rs = cell.row_span as usize;
-                }
-            }
-            col_pos += col_span;
-        }
-    }
-
+    let placements: Vec<CellPlacement> = table_cell_placements(&table.rows, num_cols);
     let cell_of = |placement: &CellPlacement| -> &TableCell {
         &table.rows[placement.row_index].cells[placement.cell_index]
     };
@@ -2956,6 +2975,76 @@ fn write_word_auto_vline(
         out,
         "{indent}table.vline(x: {x}, start: {start}, end: {end}, stroke: (paint: {marker}, thickness: 0pt)),"
     );
+}
+
+/// Marks where a page that ends between two rows of a Word table has to close it.
+///
+/// The rule between two rows is drawn once, by the lower row unless the upper one
+/// declares the heavier rule. Codegen cannot see the page breaks Typst chooses, so
+/// a page that ends between the rows lost the rule with the lower row, where Word
+/// draws it below the last row on the page as well (issue #2436).
+///
+/// Each boundary between body rows therefore also gets a zero-width marker line of
+/// the winning rule. Typst draws the line of the boundary below the last row of a
+/// page at the end of that page, and folds the line below the whole table over it.
+/// That line states nothing but a round cap, so a marker with a round cap stands at
+/// a page end: `word_table_border_paint` paints those and drops all others.
+fn write_word_page_end_rules(
+    out: &mut String,
+    rows: &[TableRow],
+    painted_borders: &[Vec<Option<CellBorder>>],
+    first_body_row: usize,
+    num_cols: usize,
+    word_borders: &mut WordAutoBorderEmitter,
+    ctx: &mut GenCtx,
+) -> Result<(), ConvertError> {
+    // One slot for each column of each boundary; boundary `n` lies above row `n`.
+    let mut rules: Vec<Option<&BorderSide>> = vec![None; rows.len() * num_cols];
+    for placement in table_cell_placements(rows, num_cols) {
+        let Some(border) = &painted_borders[placement.row_index][placement.cell_index] else {
+            continue;
+        };
+        for (boundary, side) in [
+            (placement.row_index, &border.top),
+            (placement.row_index + placement.row_span, &border.bottom),
+        ] {
+            let Some(side) = side else { continue };
+            if boundary <= first_body_row || boundary >= rows.len() {
+                continue;
+            }
+            let first_slot: usize = boundary * num_cols + placement.first_col;
+            for slot in &mut rules[first_slot..first_slot + placement.col_span] {
+                if slot.is_none_or(|current| {
+                    boundary_conflict_rank(side) > boundary_conflict_rank(current)
+                }) {
+                    *slot = Some(side);
+                }
+            }
+        }
+    }
+    if rules.iter().all(Option::is_none) {
+        return Ok(());
+    }
+    for (boundary, columns) in rules.chunks(num_cols).enumerate() {
+        let mut start: usize = 0;
+        for run in columns.chunk_by(|left, right| left == right) {
+            let end: usize = start + run.len();
+            if let Some(side) = run[0] {
+                let marker: String = word_border_marker(word_borders.marker_id(side, ctx)?);
+                let _ = writeln!(
+                    out,
+                    "  table.hline(y: {boundary}, start: {start}, end: {end}, stroke: (paint: {marker}, thickness: 0pt)),"
+                );
+            }
+            start = end;
+        }
+    }
+    let _ = writeln!(
+        out,
+        "  table.hline(y: {}, stroke: (cap: \"round\", thickness: 0pt)),",
+        rows.len()
+    );
+    Ok(())
 }
 
 fn word_completed_border_value(side: &BorderSide) -> String {

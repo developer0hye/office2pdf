@@ -591,37 +591,45 @@ fn replace_svg_length(text: &str, name: &str, value: f64) -> String {
     )
 }
 
+/// The picture with its crop applied, in a format that Typst reads: a BMP or a TIFF
+/// becomes a PNG, because either would end the conversion with an error (issue #3059).
 fn preprocess_image_asset(image: &ImageData) -> (Vec<u8>, ImageFormat) {
-    let Some(crop) = image.crop.filter(|crop| !crop.is_empty()) else {
-        return (image.data.clone(), image.format);
-    };
-    if image.format == ImageFormat::Svg {
-        return match crop_svg_view_box(&image.data, crop) {
+    let crop: Option<ImageCrop> = image.crop.filter(|crop| !crop.is_empty());
+    let Some(raster_format) = raster_image_format(image.format) else {
+        return match crop.and_then(|crop| crop_svg_view_box(&image.data, crop)) {
             Some(cropped) => (cropped, ImageFormat::Svg),
             None => (image.data.clone(), image.format),
         };
-    }
-    let Some(raster_format) = raster_image_format(image.format) else {
-        return (image.data.clone(), image.format);
     };
+    let is_readable: bool = !matches!(image.format, ImageFormat::Bmp | ImageFormat::Tiff);
+    if crop.is_none() && is_readable {
+        return (image.data.clone(), image.format);
+    }
     let Ok(decoded) = image::load_from_memory_with_format(&image.data, raster_format) else {
         return (image.data.clone(), image.format);
     };
     let (width, height) = decoded.dimensions();
-    let Some((left, top, crop_width, crop_height)) = crop_to_pixels(crop, width, height) else {
-        return (image.data.clone(), image.format);
+    let pixels = match crop.and_then(|crop| crop_to_pixels(crop, width, height)) {
+        Some((left, top, width, height)) => decoded.crop_imm(left, top, width, height),
+        None if is_readable => return (image.data.clone(), image.format),
+        None => decoded,
     };
-
-    let cropped = decoded.crop_imm(left, top, crop_width, crop_height);
-    let mut encoded = Cursor::new(Vec::new());
-    if cropped
-        .write_to(&mut encoded, RasterImageFormat::Png)
-        .is_ok()
-    {
-        (encoded.into_inner(), ImageFormat::Png)
-    } else {
-        (image.data.clone(), image.format)
+    match encode_png(&pixels) {
+        Some(png) => (png, ImageFormat::Png),
+        None => (image.data.clone(), image.format),
     }
+}
+
+fn encode_png(pixels: &image::DynamicImage) -> Option<Vec<u8>> {
+    let mut png = Cursor::new(Vec::new());
+    if pixels.write_to(&mut png, RasterImageFormat::Png).is_err() {
+        // PNG has no floating-point samples, which a TIFF can have.
+        png = Cursor::new(Vec::new());
+        image::DynamicImage::from(pixels.to_rgba16())
+            .write_to(&mut png, RasterImageFormat::Png)
+            .ok()?;
+    }
+    Some(png.into_inner())
 }
 
 /// Resolve the effective page size, applying paper_size and landscape overrides.
@@ -902,15 +910,17 @@ fn generate_page_sequence(
                         }
                         _ => false,
                     });
-                generate_flow_page(
-                    out,
-                    flow,
-                    begins_continuously && index > 0,
-                    ends_continuously,
-                    &alignment_plan[index],
-                    ctx,
-                    options,
-                )?;
+                text::with_line_ends_of_word(|| {
+                    generate_flow_page(
+                        out,
+                        flow,
+                        begins_continuously && index > 0,
+                        ends_continuously,
+                        &alignment_plan[index],
+                        ctx,
+                        options,
+                    )
+                })?;
                 ctx.flow_section_index += 1;
             }
             Page::Fixed(fixed) => generate_fixed_page(out, fixed, ctx, options)?,

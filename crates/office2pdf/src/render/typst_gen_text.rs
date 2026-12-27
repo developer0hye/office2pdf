@@ -4,6 +4,7 @@ use unicode_normalization::UnicodeNormalization;
 
 use crate::parser::omml::{EQUATION_LEADING_EM, EQUATION_LINE_ASCENT_EM, EQUATION_LINE_DESCENT_EM};
 use crate::render::font_subst;
+use crate::render::word_text_layer::is_hyphen;
 use crate::symbol_fonts::{is_symbol_character, is_symbol_font};
 
 use super::*;
@@ -19,6 +20,11 @@ pub(super) use word_justify::SqueezedLines;
 #[path = "typst_gen_line_end_hyphens.rs"]
 mod line_end_hyphens;
 pub(super) use line_end_hyphens::with_hyphens_guarded_in;
+
+#[path = "typst_gen_word_line_ends.rs"]
+mod word_line_ends;
+use word_line_ends::WordEnds;
+pub(super) use word_line_ends::with_line_ends_of_word;
 
 #[path = "typst_gen_word_script.rs"]
 mod word_script;
@@ -788,7 +794,9 @@ fn write_heading_contents_entry(out: &mut String, level: u8, runs: &[Run]) {
     let _ = writeln!(
         out,
         "#metadata((level: {level}, text: \"{}\", font: {}))<{}>",
-        escape_typst_string(&line_end_hyphens::guard_hyphens_of_string(&plain)),
+        escape_typst_string(&line_end_hyphens::guard_hyphens_of_string(
+            &word_line_ends::with_marks(&plain, None, WordEnds::OfTypst)
+        )),
         crate::render::font_subst::font_with_fallbacks_for_text(
             first_run_family(runs).unwrap_or("Calibri"),
             &plain,
@@ -5451,23 +5459,40 @@ fn generate_runs_with_metrics(
     // coalesced and spliced back into whole runs before it is emitted, so a
     // paragraph whose tokens all fit keeps byte-identical markup.
     let mut units: Vec<WordUnit> = Vec::new();
+    let mut word_ends: WordEnds = WordEnds::OfWord;
+    let mut is_in_address: bool = false;
     for token in split_runs_into_eojeol_tokens(runs) {
+        is_in_address = !is_delimiter_token(&token)
+            && (is_in_address
+                || token
+                    .iter()
+                    .any(|piece| word_line_ends::holds_address(&piece.run.text)));
         if is_framed_eojeol(&token, measure_pt) {
             units.push(WordUnit::FramedEojeol(token));
-        } else if let Some(chunks) = split_overlong_latin_token(
-            match units.last() {
-                Some(WordUnit::Plain(before)) => before,
-                _ => &[],
-            },
-            &token,
-            measure_pt,
-        ) {
+            continue;
+        }
+        let before: &[EojeolPiece] = match units.last() {
+            Some(WordUnit::Plain(before)) => before,
+            _ => &[],
+        };
+        if let Some(chunks) = split_overlong_latin_token(before, &token, measure_pt) {
             units.push(WordUnit::OverlongLatin(chunks));
-        } else if let Some(WordUnit::Plain(unframed)) = units.last_mut() {
+            continue;
+        }
+        let characters = token.iter().flat_map(|piece| piece.run.text.chars());
+        if (is_in_address || word_line_ends::loses_line_ends(characters))
+            && !fits_line(before, &token, measure_pt)
+        {
+            word_ends = WordEnds::OfTypst;
+        }
+        if let Some(WordUnit::Plain(unframed)) = units.last_mut() {
             unframed.extend(token);
         } else {
             units.push(WordUnit::Plain(token));
         }
+    }
+    for place in &mut places {
+        place.word_ends = word_ends;
     }
 
     let has_overlong_latin: bool = units
@@ -5483,10 +5508,14 @@ fn generate_runs_with_metrics(
         out.push_str(")[");
     }
 
-    for unit in &units {
+    for (index, unit) in units.iter().enumerate() {
+        let next: Option<char> = units.get(index + 1).and_then(|unit| match unit {
+            WordUnit::Plain(pieces) | WordUnit::FramedEojeol(pieces) => first_character(pieces),
+            WordUnit::OverlongLatin(chunks) => first_character(chunks.first()?),
+        });
         match unit {
             WordUnit::Plain(pieces) => {
-                write_eojeol_pieces(out, pieces, &mut places, None, run_line_metrics);
+                write_eojeol_pieces(out, pieces, next, &mut places, None, run_line_metrics);
             }
             WordUnit::FramedEojeol(pieces) => {
                 // A framed eojeol restores the paragraph's edges inside
@@ -5494,13 +5523,22 @@ fn generate_runs_with_metrics(
                 // the same descent or the frame's baseline shift
                 // over-corrects by exactly that much.
                 let seat_bottom_pt = write_eojeol_frame_open(out, pieces, line_box_em);
-                write_eojeol_pieces(out, pieces, &mut places, seat_bottom_pt, run_line_metrics);
+                write_eojeol_pieces(
+                    out,
+                    pieces,
+                    next,
+                    &mut places,
+                    seat_bottom_pt,
+                    run_line_metrics,
+                );
                 write_eojeol_frame_close(out, line_box_em);
             }
             WordUnit::OverlongLatin(chunks) => {
                 for (index, chunk) in chunks.iter().enumerate() {
-                    write_eojeol_pieces(out, chunk, &mut places, None, run_line_metrics);
-                    if index + 1 < chunks.len() {
+                    let is_last: bool = index + 1 == chunks.len();
+                    let next: Option<char> = next.filter(|_| is_last);
+                    write_eojeol_pieces(out, chunk, next, &mut places, None, run_line_metrics);
+                    if !is_last {
                         // The boundary was already measured against the real
                         // line, so force it without adding a character to the
                         // PDF text layer. Where the paragraph has a metric
@@ -5592,7 +5630,8 @@ struct EojeolPiece {
 /// Typst keeps a Latin word unbroken even when it is wider than its container;
 /// Word instead moves the token to a fresh line, unless it cannot start one,
 /// and then breaks it at a character boundary. `before` is the text that ends
-/// at the token.
+/// at the token. A hyphen ends a token, so only a part between two hyphens that is
+/// wider than a line is cut (issue #3042).
 ///
 /// Only a token proven wider than the paragraph's real measure, together with
 /// the word it cannot leave ([`glued_word_advance_pt`]), reaches this path.
@@ -5684,16 +5723,42 @@ fn split_overlong_latin_token(
     (chunks.len() > 1).then_some(chunks)
 }
 
+/// Whether `token`, with what it cannot leave at the end of `before`, is known to fit a
+/// line of `measure_pt`.
+fn fits_line(before: &[EojeolPiece], token: &[EojeolPiece], measure_pt: Option<f64>) -> bool {
+    let is_measured = |style: &TextStyle| {
+        style.letter_spacing.is_none_or(|spacing| spacing == 0.0)
+            && style.all_caps != Some(true)
+            && style.small_caps != Some(true)
+    };
+    let advance_pt: Option<f64> = token
+        .iter()
+        .map(|piece| {
+            is_measured(&piece.run.style)
+                .then(|| run_advance_with_typst_fallback_pt(&piece.run))
+                .flatten()
+        })
+        .sum();
+    measure_pt
+        .zip(advance_pt)
+        .is_some_and(|(measure, advance)| glued_word_advance_pt(before, token) + advance <= measure)
+}
+
 /// The width of the last word and the spaces of `before`, when `token` cannot
 /// start a line of its own.
 ///
-/// Typst breaks no line in front of a period or other closing punctuation, also
+/// Typst breaks no line in front of a period, other closing punctuation or `/`, also
 /// not after a space, so `Name: ........` stays together. Word 16.118.1 for Mac
 /// keeps the same characters with the word before them (probed with rows of
-/// each), except `/`, which starts a line there.
+/// each), except `/`, which starts a line in Word; it is counted all the same, because
+/// Typst does not end a line before it. Nothing is glued after a hyphen, where a line
+/// may end.
 fn glued_word_advance_pt(before: &[EojeolPiece], token: &[EojeolPiece]) -> f64 {
     let first: Option<char> = token.iter().find_map(|piece| piece.run.text.chars().next());
-    if !first.is_some_and(|first| "!),./:;?]}".contains(first)) {
+    let follows_hyphen: bool = before
+        .last()
+        .is_some_and(|piece| piece.run.text.ends_with(is_hyphen));
+    if follows_hyphen || !first.is_some_and(|first| "!),./:;?]}".contains(first)) {
         return 0.0;
     }
     let mut advance_pt: f64 = 0.0;
@@ -5770,43 +5835,46 @@ fn push_overlong_character(chunk: &mut Vec<EojeolPiece>, source: &EojeolPiece, c
     });
 }
 
-/// Emits pieces, re-joining every neighbouring pair cut from the same run.
+/// The first character of the text of `pieces`.
+fn first_character(pieces: &[EojeolPiece]) -> Option<char> {
+    pieces
+        .iter()
+        .find_map(|piece| piece.run.text.chars().next())
+}
+
+/// Emits pieces, re-joining every neighbouring pair cut from the same run. `next` is the
+/// character after them.
 fn write_eojeol_pieces(
     out: &mut String,
     pieces: &[EojeolPiece],
+    next: Option<char>,
     places: &mut [RunPlace],
     seat_bottom_pt: Option<f64>,
     run_line_metrics: Option<RunLineMetrics<'_>>,
 ) {
-    let mut write_piece = |run_index: usize, run: &Run| {
+    let mut joined: Vec<(usize, Run)> = Vec::new();
+    for piece in pieces {
+        match joined.last_mut() {
+            Some((run_index, previous)) if *run_index == piece.run_index => {
+                previous.text.push_str(&piece.run.text);
+            }
+            _ => joined.push((piece.run_index, piece.run.clone())),
+        }
+    }
+    let runs: Vec<Option<&Run>> = joined.iter().map(|(_, run)| Some(run)).collect();
+    for ((run_index, run), next_in_pieces) in joined.iter().zip(next_characters(&runs)) {
         generate_run_seated_with_metrics(
             out,
             run,
             // Only the first piece of a run holds the space that opens it.
             RunPlace {
-                keeps_opening_space: std::mem::take(&mut places[run_index].keeps_opening_space),
-                ..places[run_index]
+                keeps_opening_space: std::mem::take(&mut places[*run_index].keeps_opening_space),
+                next: next_in_pieces.or(next),
+                ..places[*run_index]
             },
             seat_bottom_pt,
             run_line_metrics,
         );
-    };
-    let mut pending: Option<(usize, Run)> = None;
-    for piece in pieces {
-        match pending {
-            Some((run_index, ref mut previous)) if run_index == piece.run_index => {
-                previous.text.push_str(&piece.run.text);
-            }
-            _ => {
-                if let Some((run_index, previous)) = pending.take() {
-                    write_piece(run_index, &previous);
-                }
-                pending = Some((piece.run_index, piece.run.clone()));
-            }
-        }
-    }
-    if let Some((run_index, previous)) = pending {
-        write_piece(run_index, &previous);
     }
 }
 
@@ -5839,9 +5907,17 @@ pub(super) fn is_hangul(ch: char) -> bool {
     matches!(ch as u32, 0x1100..=0x11FF | 0x3130..=0x318F | 0xAC00..=0xD7A3)
 }
 
+/// Whether `token` is not a part of a word.
+fn is_delimiter_token(token: &[EojeolPiece]) -> bool {
+    token
+        .iter()
+        .find_map(|piece| piece.run.text.chars().next())
+        .is_none_or(is_eojeol_delimiter)
+}
+
 /// Splits a run list into the tokens Word may break between: maximal stretches
-/// of delimiter-free text, each possibly spanning several runs, alternating
-/// with the delimiters themselves.
+/// of delimiter-free text, each possibly spanning several runs, and the delimiters
+/// themselves. A hyphen after which Word may end a line closes a token too.
 ///
 /// Grouping happens here, structurally, rather than through a marker pair in
 /// the text: [`extract_decimal_anchor_runs`] slices a run sub-list for a
@@ -5883,19 +5959,32 @@ fn split_runs_into_eojeol_tokens(runs: &[Run]) -> Vec<Vec<EojeolPiece>> {
                 .next()
                 .expect("a non-empty run has a first char"),
         );
+        let mut before: Option<char> = token
+            .iter()
+            .rev()
+            .find_map(|piece| piece.run.text.chars().next_back());
         for (offset, ch) in run.text.char_indices() {
             let ch_is_delimiter: bool = is_eojeol_delimiter(ch);
-            if ch_is_delimiter == piece_is_delimiter {
+            let follows_hyphen: bool = before
+                .replace(ch)
+                .is_some_and(|before| word_line_ends::ends_after_hyphen(before, ch));
+            if ch_is_delimiter == piece_is_delimiter && !follows_hyphen {
                 continue;
             }
-            push_eojeol_piece(
-                &mut tokens,
-                &mut token,
-                run_index,
-                run,
-                &run.text[piece_start..offset],
-                piece_is_delimiter,
-            );
+            // The hyphen can stand at the end of the run before.
+            if offset > piece_start {
+                push_eojeol_piece(
+                    &mut tokens,
+                    &mut token,
+                    run_index,
+                    run,
+                    &run.text[piece_start..offset],
+                    piece_is_delimiter,
+                );
+            }
+            if follows_hyphen && !token.is_empty() {
+                tokens.push(std::mem::take(&mut token));
+            }
             piece_start = offset;
             piece_is_delimiter = ch_is_delimiter;
         }
@@ -6401,6 +6490,9 @@ pub(super) struct RunPlace {
     keeps_opening_space: bool,
     /// Whether the underline of the run, a superscript, is that of the text beside it.
     shares_underline: bool,
+    /// The character that follows the run in its line of text.
+    next: Option<char>,
+    word_ends: WordEnds,
 }
 
 /// The place of each of `runs`, which are written together (a paragraph's, or those of
@@ -6416,11 +6508,32 @@ pub(super) fn run_places_among<'a>(runs: impl Iterator<Item = Option<&'a Run>>) 
     opening_spaces_to_keep(runs.iter().map(|run| run.and_then(run_text_on_line)))
         .into_iter()
         .zip(shared_underlines(&runs))
-        .map(|(keeps_opening_space, shares_underline)| RunPlace {
+        .zip(next_characters(&runs))
+        .map(|((keeps_opening_space, shares_underline), next)| RunPlace {
             keeps_opening_space,
             shares_underline,
+            next,
+            word_ends: WordEnds::OfTypst,
         })
         .collect()
+}
+
+/// For each of `runs`, the first character of the text after it.
+fn next_characters(runs: &[Option<&Run>]) -> Vec<Option<char>> {
+    let mut next: Option<char> = None;
+    let mut characters: Vec<Option<char>> = runs
+        .iter()
+        .rev()
+        .map(|run| {
+            let after: Option<char> = next;
+            next = run
+                .and_then(run_text_on_line)
+                .and_then(|text| text.chars().next().or(after));
+            after
+        })
+        .collect();
+    characters.reverse();
+    characters
 }
 
 /// For each of `runs`, whether it is a superscript whose underline is that of the text
@@ -6911,7 +7024,10 @@ fn write_run_with_break_markers(
                 out,
                 run,
                 &run.text[segment_start..offset],
-                place,
+                RunPlace {
+                    next: Some(ch),
+                    ..place
+                },
                 seat_bottom_pt,
             );
         }
@@ -7055,15 +7171,16 @@ fn write_run_segment(
     } else {
         text.to_string()
     };
+    let marked: String = word_line_ends::with_marks(&source, place.next, place.word_ends);
     // A lone space that markup would drop has to become a code-mode string here,
     // inside the run's own `#text(...)`, so it takes the run's font and size —
     // emitted outside the wrapper it would be set in the ambient face and come
     // out the wrong width (issue #752).
-    let escaped: String = match source.strip_prefix(' ') {
+    let escaped: String = match marked.strip_prefix(' ') {
         Some(rest) if keeps_opening_space && !rest.starts_with(' ') => {
             format!("#\" \";{}", escape_typst(rest))
         }
-        _ => escape_typst(&source),
+        _ => escape_typst(&marked),
     };
 
     let wrappers: Vec<String> =

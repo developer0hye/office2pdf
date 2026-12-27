@@ -146,13 +146,25 @@ fn sized_anchor_paragraph(anchors: &[&Anchor], half_points: u32) -> String {
 /// A one-page package whose default header and footer parts are
 /// `header`/`footer`, with relationship `rIdImage1` naming one BMP from each.
 fn build_package(header: &str, footer: &str) -> Vec<u8> {
-    let image: Vec<u8> = super::image_tests::make_test_bmp();
+    build_package_with_image(header, footer, "bmp", super::image_tests::make_test_bmp())
+}
+
+/// [`build_package`] with another `image`, a part with this `extension`.
+fn build_package_with_image(
+    header: &str,
+    footer: &str,
+    extension: &str,
+    image: Vec<u8>,
+) -> Vec<u8> {
     let document: String = format!(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document {NAMESPACES}><w:body>{body}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader1"/><w:footerReference w:type="default" r:id="rIdFooter1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>"#,
         body = text_paragraph("Body text"),
     );
-    let image_relationship: &str = r#"<Relationship Id="rIdImage1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.bmp"/>"#;
+    let image_part: String = format!("word/media/image1.{extension}");
+    let image_relationship: String = format!(
+        r#"<Relationship Id="rIdImage1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.{extension}"/>"#
+    );
     let story_relationships: String = format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{image_relationship}</Relationships>"#
@@ -165,6 +177,8 @@ fn build_package(header: &str, footer: &str) -> Vec<u8> {
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Default Extension="bmp" ContentType="image/bmp"/>
+  <Default Extension="emf" ContentType="image/x-emf"/>
+  <Default Extension="wmf" ContentType="image/x-wmf"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>
   <Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
@@ -188,7 +202,7 @@ fn build_package(header: &str, footer: &str) -> Vec<u8> {
             .into_bytes(),
         ),
         ("word/document.xml", document.into_bytes()),
-        ("word/media/image1.bmp", image),
+        (&image_part, image),
         (
             "word/header1.xml",
             format!(
@@ -661,5 +675,42 @@ fn a_text_box_keeps_its_place_after_other_drawings() {
                 crate::ir::FrameAnchor::TrailingMargin
             )
         );
+    }
+}
+
+/// Metafiles were read for the body alone (issue #2981).
+#[test]
+fn a_story_picture_can_be_a_metafile() {
+    use crate::parser::metafile::tests::{emf_with_rectangle, wmf_with_rectangle};
+
+    let logo = Anchor::new(
+        Position::Offset("page", 50 * EMU_PER_PT),
+        Position::Offset("page", 20 * EMU_PER_PT),
+        (100, 50),
+    );
+    // Office goes by the content, not by the extension.
+    for (extension, image, view_box) in [
+        ("wmf", wmf_with_rectangle(), "0 0 200 100"),
+        ("emf", emf_with_rectangle(), "0 0 50 40"),
+        ("wmf", emf_with_rectangle(), "0 0 50 40"),
+    ] {
+        let story: String = anchor_paragraph(&[&logo]);
+        let data: Vec<u8> = build_package_with_image(&story, &story, extension, image);
+        let (document, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let page: &FlowPage = flow_page(&document);
+        for story in [&page.header, &page.footer] {
+            let story: &HeaderFooter = story.as_ref().expect("a story");
+            let [HeaderFooterShapeContent::Picture(picture)] = &story
+                .shapes
+                .iter()
+                .map(|shape| shape.content.clone())
+                .collect::<Vec<_>>()[..]
+            else {
+                panic!("one picture in {story:?}");
+            };
+            assert_eq!(picture.image.format, ImageFormat::Svg);
+            let svg = String::from_utf8_lossy(&picture.image.data);
+            assert!(svg.contains(&format!("viewBox=\"{view_box}\"")), "{svg}");
+        }
     }
 }

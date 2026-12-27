@@ -1,0 +1,727 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 11.04,
+        "x": 368.64,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ac94c0e58a3d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 10.08,
+        "x": 291.84,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c5e66247fd83",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 235.2,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5cef7d974b06",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.68,
+        "x": 324.96,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-124433ff5ec5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 316.32,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-d51dab2a21ae",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 424.32,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-23a2ea516acb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 288.0,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-aaed0ffd527c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 281.76,
+        "y": 249.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f3cf8d3f59a1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 313.92,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-15f332832518",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 188.16,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1d13ae7c9d62",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 346.56,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-258d7eb147dc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 310.56,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-b891fc8e7588",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 343.2,
+        "y": 250.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ff68d865187d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 234.72,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ee983bc16230",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 297.12,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-ad16cdca711d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 416.16,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-101dee2c8e1a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 165.6,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9c73c1ff603a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 381.12,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6be785b8a21e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 468.0,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-554fb98b4d93",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 321.6,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5c393e60d596",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 330.24,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-c63cae60ecc1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 441.12,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-677e840eed7c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 352.32,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-37aed72f95f2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 131.04,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-dc48d4f6c068",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 141.6,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f5cb7b9c1e9c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 264.48,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-f7e821ea1a69",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 157.44,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-005dbf3151f2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 246.72,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-1274f54cc0e2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 144.48,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-dd331abb59e8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 149.76,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-011c6fe163bd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 108.0,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-43f60ee4a3c6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 245.28,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-6cc523b810b7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 210.24,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7bbc6f7ba0d3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 268.8,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-98209561719f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 223.68,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-7d3dda61b476",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-a068205c4f8b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 454.56,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-9e2bdf025d5f",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 121.44,
+        "y": 202.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-19186d3d6d65",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 293.76,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-5e99aca5d6e3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 308.64,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-4a3390bdb3de",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 344.16,
+        "y": 201.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-cc3b677a4943",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.24,
+        "x": 228.0,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-3d30a0dc8f41",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 389.76,
+        "y": 189.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-005f01ac2446",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 252.96,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Read the crop: the text starts at the same indent and wraps at the same words as in Word, within 0.2pt; only the gray edges of the glyphs differ."
+      },
+      "id": "p1-fa95fba44844",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 44,
+    "duplicate": 0,
+    "total": 44,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

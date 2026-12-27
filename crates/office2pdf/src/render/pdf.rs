@@ -2937,6 +2937,27 @@ fn select_typst_font_advances(
     font_glyph_advances_em(&fallback, text)
 }
 
+/// Whether the installed symbol font `family` has a glyph for its private
+/// character `symbol`. The Symbol font of Office has them, that of macOS has not.
+///
+/// The Wingdings of macOS has its characters only in a symbol subtable, which
+/// counts for shaping but not as coverage in the font book.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn installed_font_has_symbol(family: &str, symbol: char) -> bool {
+    let data = get_fonts_for_extra_paths(super::font_context::default_font_search_paths());
+    data.book
+        .select(&family.trim().to_lowercase(), chain_variant(family, None))
+        .and_then(|index| data.fonts.get(index)?.get())
+        .is_some_and(|font| {
+            let instance = measured_instance(&font);
+            instance.ttf().tables().cmap.is_some_and(|cmap| {
+                cmap.subtables
+                    .into_iter()
+                    .any(|subtable| subtable.glyph_index(u32::from(symbol)).is_some())
+            })
+        })
+}
+
 fn font_glyph_advances_em(font: &typst::text::Font, text: &str) -> Option<Vec<f64>> {
     let instance = measured_instance(font);
     let ttf = instance.ttf();
@@ -2965,6 +2986,11 @@ pub(crate) fn text_advance_em(_family: &str, _bold: bool, _text: &str) -> Option
 #[cfg(target_arch = "wasm32")]
 pub(crate) fn glyph_advances_em(_family: &str, _bold: bool, _text: &str) -> Option<Vec<f64>> {
     None
+}
+
+#[cfg(target_arch = "wasm32")]
+pub(crate) fn installed_font_has_symbol(_family: &str, _symbol: char) -> bool {
+    false
 }
 
 /// PowerPoint's line height factor: it gives every line 1.2 times the font

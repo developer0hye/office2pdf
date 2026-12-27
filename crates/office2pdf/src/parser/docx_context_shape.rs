@@ -31,9 +31,9 @@ use crate::parser::pptx::custom_geometry::parse_custom_geometry;
 use crate::parser::pptx::geometry_guides::ShapeExtent;
 use crate::parser::pptx::{self, ThemeLineStyle, drawingml_line_join};
 use crate::parser::units::emu_to_pt;
-use crate::parser::xml_util::parse_hex_color;
 
 use super::super::parse_docx_shape_gradient;
+use super::paragraph_cursor::hides_its_drawings;
 
 #[derive(Debug, Clone)]
 pub(in super::super) struct WpgShapeInfo {
@@ -69,11 +69,40 @@ const EMU_PER_POINT: f64 = 12700.0;
 const DEFAULT_TEXT_BOX_INSET_HORIZONTAL_PT: f64 = 91440.0 / EMU_PER_POINT;
 const DEFAULT_TEXT_BOX_INSET_VERTICAL_PT: f64 = 45720.0 / EMU_PER_POINT;
 
+/// What the shapes of a document can refer to in its theme.
+#[derive(Default)]
+pub(super) struct ShapeTheme {
+    colors: HashMap<String, Color>,
+    /// Empty: `w:clrSchemeMapping` of `word/settings.xml` is not read, so `bg1` and `tx1`
+    /// take their usual slots.
+    aliases: HashMap<String, String>,
+    pub(super) line_styles: Vec<ThemeLineStyle>,
+}
+
+impl ShapeTheme {
+    pub(super) fn from_xml(theme_xml: Option<&str>) -> Self {
+        theme_xml.map_or_else(Self::default, |xml| Self {
+            colors: parse_theme_color_scheme(xml),
+            aliases: HashMap::new(),
+            line_styles: pptx::parse_theme_line_styles(xml),
+        })
+    }
+
+    fn scheme(&self) -> SchemeColors<'_> {
+        SchemeColors {
+            colors: &self.colors,
+            aliases: &self.aliases,
+        }
+    }
+}
+
 /// Raw drawing metadata scanned from `word/document.xml`, consumed in document
 /// order alongside the docx-rs element walk.
 #[derive(Debug, Clone)]
 pub(in super::super) struct DrawingShapeContext {
-    shapes: Vec<FloatingShape>,
+    /// One entry per `w:drawing`, empty for one that is no geometry-only shape or paints
+    /// nothing.
+    shapes: Vec<Option<FloatingShape>>,
     cursor: Cell<usize>,
     wpg_drawings: Vec<Option<WpgDrawingInfo>>,
     wpg_cursor: Cell<usize>,
@@ -90,16 +119,14 @@ impl DrawingShapeContext {
         xml: Option<&str>,
         theme_xml: Option<&str>,
     ) -> Self {
-        let theme_line_styles: Vec<ThemeLineStyle> = theme_xml
-            .map(pptx::parse_theme_line_styles)
-            .unwrap_or_default();
+        let theme = ShapeTheme::from_xml(theme_xml);
         Self {
             shapes: xml
-                .map(|xml| scan_drawing_shapes_with_theme(xml, &theme_line_styles))
+                .map(|xml| scan_drawing_shapes_with_theme(xml, &theme))
                 .unwrap_or_default(),
             cursor: Cell::new(0),
             wpg_drawings: xml
-                .map(|xml| scan_wpg_drawings_with_theme(xml, theme_xml, &theme_line_styles))
+                .map(|xml| scan_wpg_drawings_with_theme(xml, theme_xml, &theme.line_styles))
                 .unwrap_or_default(),
             wpg_cursor: Cell::new(0),
             canvas_image_offsets: xml.map(scan_canvas_image_offsets).unwrap_or_default(),
@@ -107,13 +134,12 @@ impl DrawingShapeContext {
         }
     }
 
-    /// Return the next scanned shape, advancing the cursor. Returns `None` once
-    /// the scanned shapes are exhausted so a mismatched walk degrades to "no
-    /// shape" rather than panicking.
+    /// Advance once for every docx-rs `Drawing`, returning its shape when it is a
+    /// geometry-only one.
     pub(in super::super) fn consume_next(&self) -> Option<FloatingShape> {
         let index: usize = self.cursor.get();
         self.cursor.set(index + 1);
-        self.shapes.get(index).cloned()
+        self.shapes.get(index).cloned().flatten()
     }
 
     /// Advance once for every docx-rs `Drawing`, returning WPG children only
@@ -124,9 +150,16 @@ impl DrawingShapeContext {
         self.wpg_drawings.get(index).cloned().flatten()
     }
 
+    /// Step past drawings that another path converts.
+    pub(in super::super) fn skip(&self, drawings: usize) {
+        for cursor in [&self.cursor, &self.wpg_cursor, &self.canvas_cursor] {
+            cursor.set(cursor.get() + drawings);
+        }
+    }
+
     /// Return the selected picture's offset inside a WordprocessingCanvas.
-    /// The cursor advances for every docx-rs drawing so AlternateContent
-    /// fallbacks remain metadata-only and are never rendered a second time.
+    /// The cursor advances for every docx-rs drawing. The scan passes over what never becomes
+    /// one, such as the copy in an AlternateContent fallback.
     pub(in super::super) fn consume_canvas_image_offset(&self) -> Option<(f64, f64)> {
         let index: usize = self.canvas_cursor.get();
         self.canvas_cursor.set(index + 1);
@@ -161,8 +194,11 @@ pub(super) struct ShapeBuilder {
     fill_opacity: Option<f64>,
     fill_none: bool,
     line_color: Option<Color>,
+    line_opacity: Option<f64>,
     line_width_pt: Option<f64>,
     line_none: bool,
+    /// The shape has a paint for its outline, or a line style of the theme. An `a:ln` that
+    /// states neither draws nothing in Word.
     has_line: bool,
     line_cap: Option<LineCap>,
     line_join: Option<LineJoin>,
@@ -234,7 +270,7 @@ impl ShapeBuilder {
                 stroke,
                 rotation_deg: self.rotation_deg,
                 opacity: self.fill_opacity,
-                stroke_opacity: None,
+                stroke_opacity: self.line_opacity,
                 shadow: None,
                 top_bevel: None,
             },
@@ -313,7 +349,12 @@ impl ShapeBuilder {
         let fill: Option<Color> = if self.fill_none {
             None
         } else {
-            self.fill_color
+            // TODO(gradients of text boxes): the box is painted in the first colour.
+            self.gradient_fill
+                .as_ref()
+                .and_then(|gradient| gradient.stops.first())
+                .map(|stop| stop.color)
+                .or(self.fill_color)
         };
         (self.resolve_stroke(theme_line_styles), fill)
     }
@@ -356,19 +397,30 @@ impl ShapeBuilder {
         };
     }
 
+    /// Give the outline a colour. The first one wins: that of the shape comes before that of
+    /// its style.
+    fn paint_line(&mut self, color: Color, alpha: Option<f64>) {
+        self.has_line = true;
+        if self.line_color.is_none() {
+            self.line_color = Some(color);
+            self.line_opacity = alpha;
+        }
+    }
+
     fn resolve_stroke(&self, theme_line_styles: &[ThemeLineStyle]) -> Option<BorderSide> {
         if self.line_none || !self.has_line {
             return None;
         }
-        let width: f64 = match self.line_width_pt {
-            Some(width) if width > 0.0 => width,
-            _ => DEFAULT_STROKE_WIDTH_PT,
-        };
         let theme_style: Option<&ThemeLineStyle> = self.line_reference_index.and_then(|index| {
             index
                 .checked_sub(1)
                 .and_then(|index| theme_line_styles.get(index))
         });
+        let width: f64 = self
+            .line_width_pt
+            .or_else(|| theme_style.map(|style| emu_to_pt(style.width_emu)))
+            .filter(|width| *width > 0.0)
+            .unwrap_or(DEFAULT_STROKE_WIDTH_PT);
         Some(BorderSide {
             width,
             color: self.line_color.unwrap_or(Color { r: 0, g: 0, b: 0 }),
@@ -456,78 +508,105 @@ fn rotation_attr_degrees(element: &BytesStart<'_>) -> Option<f64> {
         .filter(|degrees| degrees.abs() > f64::EPSILON)
 }
 
-/// Scan `word/document.xml`, returning one [`FloatingShape`] per geometry-only
-/// `wps:wsp` drawing, in document order.
+/// The shapes of [`scan_drawing_shapes_with_theme`] without a theme.
 #[cfg(test)]
 fn scan_drawing_shapes(xml: &str) -> Vec<FloatingShape> {
-    scan_drawing_shapes_with_theme(xml, &[])
+    scan_drawing_shapes_with_theme(xml, &ShapeTheme::default())
+        .into_iter()
+        .flatten()
+        .collect()
 }
 
-fn scan_drawing_shapes_with_theme(
-    xml: &str,
-    theme_line_styles: &[ThemeLineStyle],
-) -> Vec<FloatingShape> {
+/// One open `w:drawing` of [`scan_drawing_shapes_with_theme`].
+struct OpenDrawing {
+    /// Its place among the drawings of the document.
+    index: usize,
+    builder: ShapeBuilder,
+    state: ShapeScanState,
+    axis: PositionAxis,
+    in_position_offset: bool,
+}
+
+/// Scan `word/document.xml` for geometry-only `wps:wsp` drawings, with one entry per
+/// `w:drawing` in document order, also for the pictures, charts and text boxes.
+fn scan_drawing_shapes_with_theme(xml: &str, theme: &ShapeTheme) -> Vec<Option<FloatingShape>> {
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut buffer: Vec<u8> = Vec::new();
-    let mut result: Vec<FloatingShape> = Vec::new();
-
-    let mut drawing_depth: usize = 0;
-    let mut state: ShapeScanState = ShapeScanState::default();
-    let mut axis: PositionAxis = PositionAxis::None;
-    let mut in_position_offset: bool = false;
-    let mut builder: Option<ShapeBuilder> = None;
+    let mut result: Vec<Option<FloatingShape>> = Vec::new();
+    // A text box can hold drawings of its own.
+    let mut drawings: Vec<OpenDrawing> = Vec::new();
 
     loop {
         match reader.read_event_into(&mut buffer) {
-            Ok(Event::Start(ref element)) => match element.local_name().as_ref() {
-                b"drawing" => {
-                    drawing_depth += 1;
-                    if drawing_depth == 1 {
-                        builder = Some(ShapeBuilder::default());
-                        state.reset();
-                        axis = PositionAxis::None;
-                        in_position_offset = false;
+            Ok(Event::Start(ref element)) if hides_its_drawings(element) => {
+                if reader
+                    .read_to_end_into(element.name(), &mut Vec::new())
+                    .is_err()
+                {
+                    break;
+                }
+            }
+            Ok(Event::Start(ref element)) if element.local_name().as_ref() == b"drawing" => {
+                drawings.push(OpenDrawing {
+                    index: result.len(),
+                    builder: ShapeBuilder::default(),
+                    state: ShapeScanState::default(),
+                    axis: PositionAxis::None,
+                    in_position_offset: false,
+                });
+                result.push(None);
+            }
+            Ok(Event::Start(ref element)) => {
+                if let Some(drawing) = drawings.last_mut() {
+                    match element.local_name().as_ref() {
+                        b"positionH" => drawing.axis = PositionAxis::Horizontal,
+                        b"positionV" => drawing.axis = PositionAxis::Vertical,
+                        b"posOffset" => drawing.in_position_offset = true,
+                        _ => drawing.state.start(
+                            Some(&mut drawing.builder),
+                            element,
+                            &mut reader,
+                            theme,
+                        ),
                     }
                 }
-                b"positionH" => axis = PositionAxis::Horizontal,
-                b"positionV" => axis = PositionAxis::Vertical,
-                b"posOffset" => in_position_offset = true,
-                _ => state.start(builder.as_mut(), element),
-            },
+            }
             Ok(Event::Empty(ref element)) => {
-                state.empty(builder.as_mut(), element);
+                if let Some(drawing) = drawings.last_mut() {
+                    drawing
+                        .state
+                        .empty(Some(&mut drawing.builder), element, theme);
+                }
             }
             Ok(Event::Text(ref text)) => {
-                if in_position_offset
-                    && let Some(builder) = builder.as_mut()
+                if let Some(drawing) = drawings.last_mut()
+                    && drawing.in_position_offset
                     && let Ok(raw) = text.xml_content(OOXML_XML_VERSION)
                     && let Ok(emu) = raw.trim().parse::<i64>()
                 {
                     let pt: f64 = (emu as f64) / EMU_PER_POINT;
-                    match axis {
-                        PositionAxis::Horizontal => builder.offset_x_pt = pt,
-                        PositionAxis::Vertical => builder.offset_y_pt = pt,
+                    match drawing.axis {
+                        PositionAxis::Horizontal => drawing.builder.offset_x_pt = pt,
+                        PositionAxis::Vertical => drawing.builder.offset_y_pt = pt,
                         PositionAxis::None => {}
                     }
                 }
             }
-            Ok(Event::End(ref element)) => match element.local_name().as_ref() {
-                b"posOffset" => in_position_offset = false,
-                b"positionH" | b"positionV" => axis = PositionAxis::None,
-                b"drawing" if drawing_depth > 0 => {
-                    drawing_depth -= 1;
-                    if drawing_depth == 0
-                        && let Some(shape) = builder
-                            .take()
-                            .and_then(|builder| builder.finish(theme_line_styles))
-                    {
-                        result.push(shape);
+            Ok(Event::End(ref element)) if element.local_name().as_ref() == b"drawing" => {
+                if let Some(drawing) = drawings.pop() {
+                    result[drawing.index] = drawing.builder.finish(&theme.line_styles);
+                }
+            }
+            Ok(Event::End(ref element)) => {
+                if let Some(drawing) = drawings.last_mut() {
+                    match element.local_name().as_ref() {
+                        b"posOffset" => drawing.in_position_offset = false,
+                        b"positionH" | b"positionV" => drawing.axis = PositionAxis::None,
+                        other => drawing.state.end(other),
                     }
                 }
-                other => state.end(other),
-            },
-            Ok(Event::Eof) => break,
-            Err(_) => break,
+            }
+            Ok(Event::Eof) | Err(_) => break,
             _ => {}
         }
         buffer.clear();
@@ -547,27 +626,73 @@ fn scan_drawing_shapes_with_theme(
 pub(super) struct ShapeScanState {
     sppr_depth: usize,
     line_depth: usize,
+    /// The `a:lnRef` or `a:fillRef` of the shape's `wps:style` that is open.
+    reference: Option<StyleReference>,
+}
+
+/// What a reference to the styles of the theme gives a shape.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum StyleReference {
+    Line,
+    Fill,
 }
 
 impl ShapeScanState {
-    /// Feed a start element to the builder, tracking `spPr`/`ln` nesting.
-    pub(super) fn start(&mut self, builder: Option<&mut ShapeBuilder>, element: &BytesStart<'_>) {
+    /// Feed a start element to the builder, tracking `spPr`/`ln` nesting. A colour, a
+    /// gradient or a custom geometry is read from `reader` up to its end.
+    pub(super) fn start(
+        &mut self,
+        builder: Option<&mut ShapeBuilder>,
+        element: &BytesStart<'_>,
+        reader: &mut quick_xml::Reader<&[u8]>,
+        theme: &ShapeTheme,
+    ) {
         match element.local_name().as_ref() {
+            b"srgbClr" | b"schemeClr" | b"sysClr" if self.takes_colors() => {
+                let parsed: ParsedColor = parse_color_from_start(reader, element, &theme.scheme());
+                self.paint(builder, parsed);
+            }
+            b"gradFill" if self.sppr_depth > 0 && self.line_depth == 0 => {
+                let gradient = parse_docx_shape_gradient(reader, &theme.colors);
+                if let Some(builder) = builder {
+                    builder.gradient_fill = gradient;
+                }
+            }
+            b"custGeom" if self.sppr_depth > 0 => {
+                let (width, height) = builder
+                    .as_ref()
+                    .map(|builder| builder.box_size_pt())
+                    .unwrap_or_default();
+                let extent =
+                    ShapeExtent::new(width.unwrap_or_default(), height.unwrap_or_default());
+                let subpaths: Vec<Subpath> = parse_custom_geometry(reader, extent);
+                if let Some(builder) = builder {
+                    builder.custom_subpaths = subpaths;
+                }
+            }
+            // The colours in here are those of shadows and bevels, and of paints that are
+            // turned off.
+            b"effectLst" | b"effectDag" | b"scene3d" | b"sp3d" | b"extLst"
+                if self.sppr_depth > 0 =>
+            {
+                let _ = reader.read_to_end(element.name());
+            }
+            b"fillRef" if builder.is_some() => {
+                self.reference = style_index(element).map(|_| StyleReference::Fill);
+            }
             b"spPr" if builder.is_some() => self.sppr_depth += 1,
             b"ln" if builder.is_some() => {
                 self.line_depth += 1;
                 if let Some(builder) = builder {
-                    builder.has_line = true;
                     builder.line_width_pt = emu_attr_to_pt(element, b"w").or(builder.line_width_pt);
                     builder.line_cap = line_cap(element).or(builder.line_cap);
                 }
             }
             b"lnRef" if builder.is_some() => {
-                if let Some(index) = attribute_value(element, b"idx")
-                    .and_then(|value| value.parse::<usize>().ok())
-                    .filter(|index| *index > 0)
+                if let Some(index) = style_index(element)
                     && let Some(builder) = builder
                 {
+                    self.reference = Some(StyleReference::Line);
                     builder.line_reference_index = Some(index);
                 }
             }
@@ -577,20 +702,54 @@ impl ShapeScanState {
         }
     }
 
+    /// Whether a colour that starts here paints the shape.
+    fn takes_colors(&self) -> bool {
+        self.sppr_depth > 0 || self.reference.is_some()
+    }
+
+    /// Give the shape a colour. Its own paints come before those of its style, and win.
+    ///
+    /// TODO(fill styles of the theme): a reference to one that is a gradient paints the plain
+    /// colour.
+    ///
+    /// A reference to a line style draws an outline only with a colour that is known.
+    fn paint(&self, builder: Option<&mut ShapeBuilder>, parsed: ParsedColor) {
+        let (Some(builder), Some(color)) = (builder, parsed.color) else {
+            return;
+        };
+        if self.line_depth > 0 || self.reference == Some(StyleReference::Line) {
+            builder.paint_line(color, parsed.alpha);
+        } else if builder.fill_color.is_none() {
+            builder.fill_color = Some(color);
+            builder.fill_opacity = parsed.alpha;
+        }
+    }
+
     /// Feed an empty element to the builder.
-    pub(super) fn empty(&mut self, builder: Option<&mut ShapeBuilder>, element: &BytesStart<'_>) {
+    pub(super) fn empty(
+        &mut self,
+        builder: Option<&mut ShapeBuilder>,
+        element: &BytesStart<'_>,
+        theme: &ShapeTheme,
+    ) {
+        if matches!(
+            element.local_name().as_ref(),
+            b"srgbClr" | b"schemeClr" | b"sysClr"
+        ) {
+            if self.takes_colors() {
+                self.paint(builder, parse_color_from_empty(element, &theme.scheme()));
+            }
+            return;
+        }
         if element.local_name().as_ref() == b"ln" {
             if let Some(builder) = builder {
-                builder.has_line = true;
                 builder.line_width_pt = emu_attr_to_pt(element, b"w").or(builder.line_width_pt);
                 builder.line_cap = line_cap(element).or(builder.line_cap);
             }
             return;
         }
         if element.local_name().as_ref() == b"lnRef" {
-            if let Some(index) = attribute_value(element, b"idx")
-                .and_then(|value| value.parse::<usize>().ok())
-                .filter(|index| *index > 0)
+            if let Some(index) = style_index(element)
                 && let Some(builder) = builder
             {
                 builder.line_reference_index = Some(index);
@@ -611,19 +770,26 @@ impl ShapeScanState {
         match local_name {
             b"spPr" if self.sppr_depth > 0 => self.sppr_depth -= 1,
             b"ln" if self.line_depth > 0 => self.line_depth -= 1,
+            b"lnRef" | b"fillRef" => self.reference = None,
             _ => {}
         }
     }
 
     /// Reset at the start of a new top-level `<w:drawing>`.
     pub(super) fn reset(&mut self) {
-        self.sppr_depth = 0;
-        self.line_depth = 0;
+        *self = Self::default();
     }
 }
 
+/// The `idx` of an `a:lnRef` or `a:fillRef`. Zero names no style.
+fn style_index(element: &BytesStart<'_>) -> Option<usize> {
+    attribute_value(element, b"idx")
+        .and_then(|value| value.parse::<usize>().ok())
+        .filter(|index| *index > 0)
+}
+
 /// Apply a geometry/fill/stroke element (`wsp`, `txbx`, `extent`, `prstGeom`,
-/// `xfrm`, `srgbClr`, `noFill`, `tailEnd`, `headEnd`) to the current builder.
+/// `xfrm`, `noFill`, `blipFill`, `tailEnd`, `headEnd`) to the current builder.
 pub(super) fn handle_geometry_element(
     builder: Option<&mut ShapeBuilder>,
     local_name: &[u8],
@@ -658,16 +824,6 @@ pub(super) fn handle_geometry_element(
             builder.flip_v = bool_attr(element, b"flipV");
             builder.rotation_deg = rotation_attr_degrees(element);
         }
-        b"srgbClr" if sppr_depth > 0 => {
-            if let Some(color) = attribute_value(element, b"val").and_then(|v| parse_hex_color(&v))
-            {
-                if line_depth > 0 {
-                    builder.line_color = builder.line_color.or(Some(color));
-                } else {
-                    builder.fill_color = builder.fill_color.or(Some(color));
-                }
-            }
-        }
         b"noFill" if sppr_depth > 0 => {
             if line_depth > 0 {
                 builder.line_none = true;
@@ -675,9 +831,13 @@ pub(super) fn handle_geometry_element(
                 builder.fill_none = true;
             }
         }
+        // TODO(picture fills and fills of the group): they are not painted. They still keep the
+        // fill of the style out.
+        b"blipFill" | b"grpFill" if sppr_depth > 0 && line_depth == 0 => builder.fill_none = true,
         // A geometry-only shape has no text to inset, but the same `wps:wsp`
         // element states where a text box's paragraphs start (#1690).
         b"bodyPr" => builder.read_body_properties(element),
+        b"solidFill" | b"gradFill" | b"pattFill" if line_depth > 0 => builder.has_line = true,
         b"tailEnd" if line_depth > 0 => builder.tail_arrow = arrow_type_present(element),
         b"headEnd" if line_depth > 0 => builder.head_arrow = arrow_type_present(element),
         name if line_depth > 0 => {
@@ -687,8 +847,10 @@ pub(super) fn handle_geometry_element(
     }
 }
 
+/// Whether an `a:headEnd` or `a:tailEnd` draws an arrow. Without a type it is a plain end
+/// (ECMA-376, `ST_LineEndType`).
 fn arrow_type_present(element: &BytesStart<'_>) -> bool {
-    !matches!(attribute_value(element, b"type").as_deref(), Some("none"))
+    attribute_value(element, b"type").is_some_and(|kind| kind != "none")
 }
 
 #[derive(Default)]
@@ -709,6 +871,14 @@ fn scan_canvas_image_offsets(xml: &str) -> Vec<Option<(f64, f64)>> {
 
     loop {
         match reader.read_event_into(&mut buffer) {
+            Ok(Event::Start(ref element)) if hides_its_drawings(element) => {
+                if reader
+                    .read_to_end_into(element.name(), &mut Vec::new())
+                    .is_err()
+                {
+                    break;
+                }
+            }
             Ok(Event::Start(ref element)) if element.local_name().as_ref() == b"drawing" => {
                 let record_index: usize = records.len();
                 records.push(None);
@@ -1006,6 +1176,14 @@ fn scan_wpg_drawings_with_theme(
 
     loop {
         match reader.read_event_into(&mut buffer) {
+            Ok(Event::Start(ref element)) if hides_its_drawings(element) => {
+                if reader
+                    .read_to_end_into(element.name(), &mut Vec::new())
+                    .is_err()
+                {
+                    break;
+                }
+            }
             Ok(Event::Start(ref element)) if element.local_name().as_ref() == b"drawing" => {
                 let record_index: usize = records.len();
                 records.push(None);
@@ -1155,8 +1333,7 @@ fn apply_wpg_color(drawing: &mut WpgDrawingBuilder, parsed: ParsedColor) {
     if child.font_reference_depth > 0 {
         child.text_color = Some(color);
     } else if child.line_reference_depth > 0 || child.line_depth > 0 {
-        child.shape.line_color.get_or_insert(color);
-        child.shape.has_line = true;
+        child.shape.paint_line(color, parsed.alpha);
     } else if (child.fill_reference_depth > 0 || child.shape_properties_depth > 0)
         && child.shape.fill_color.is_none()
     {
@@ -1222,26 +1399,25 @@ fn handle_wpg_start(
         b"ln" if drawing.child.is_some() => {
             if let Some(child) = drawing.child.as_mut() {
                 child.line_depth += 1;
-                child.shape.has_line = true;
                 child.shape.line_width_pt =
                     emu_attr_to_pt(element, b"w").or(child.shape.line_width_pt);
                 child.shape.line_cap = line_cap(element).or(child.shape.line_cap);
             }
         }
         b"fillRef" if drawing.child.is_some() => {
-            if let Some(child) = drawing.child.as_mut() {
+            if let Some(child) = drawing.child.as_mut()
+                && style_index(element).is_some()
+            {
                 child.fill_reference_depth += 1;
             }
         }
         b"lnRef" if drawing.child.is_some() => {
-            if let Some(child) = drawing.child.as_mut() {
+            if let Some(child) = drawing.child.as_mut()
+                && let Some(index) = style_index(element)
+            {
                 child.line_reference_depth += 1;
-                if numeric_attr(element, b"idx").unwrap_or_default() > 0.0 {
-                    child.shape.has_line = true;
-                    child.shape.line_reference_index = attribute_value(element, b"idx")
-                        .and_then(|value| value.parse::<usize>().ok())
-                        .filter(|index| *index > 0);
-                }
+                child.shape.has_line = true;
+                child.shape.line_reference_index = Some(index);
             }
         }
         b"fontRef" if drawing.child.is_some() => {
@@ -1278,7 +1454,6 @@ fn handle_wpg_empty(drawing: &mut WpgDrawingBuilder, element: &BytesStart<'_>) {
         }
         b"ln" => {
             if let Some(child) = drawing.child.as_mut() {
-                child.shape.has_line = true;
                 child.shape.line_width_pt =
                     emu_attr_to_pt(element, b"w").or(child.shape.line_width_pt);
                 child.shape.line_cap = line_cap(element).or(child.shape.line_cap);
@@ -1287,9 +1462,7 @@ fn handle_wpg_empty(drawing: &mut WpgDrawingBuilder, element: &BytesStart<'_>) {
         }
         b"lnRef" => {
             if let Some(child) = drawing.child.as_mut()
-                && let Some(index) = attribute_value(element, b"idx")
-                    .and_then(|value| value.parse::<usize>().ok())
-                    .filter(|index| *index > 0)
+                && let Some(index) = style_index(element)
             {
                 child.shape.has_line = true;
                 child.shape.line_reference_index = Some(index);
@@ -1470,6 +1643,14 @@ fn scan_wpg_text_box_contents(xml: &str) -> Vec<Vec<docx_rs::DocumentChild>> {
         }
 
         match &event {
+            Event::Start(element) if hides_its_drawings(element) => {
+                if reader
+                    .read_to_end_into(element.name(), &mut Vec::new())
+                    .is_err()
+                {
+                    break;
+                }
+            }
             Event::Start(element) if element.local_name().as_ref() == b"wgp" => wpg_depth += 1,
             Event::End(element) if element.local_name().as_ref() == b"wgp" && wpg_depth > 0 => {
                 wpg_depth -= 1;
