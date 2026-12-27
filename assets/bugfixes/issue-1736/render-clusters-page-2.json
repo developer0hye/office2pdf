@@ -1,0 +1,2295 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 266.5728,
+      "bbox_pt": {
+        "height": 185.76,
+        "width": 74.4,
+        "x": 767.04,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-db63efec3249",
+      "region": "right"
+    },
+    {
+      "area_pt2": 245.1456,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 40.8,
+        "x": 211.68,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-42d9338ace5c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 205.9776,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 35.04,
+        "x": 232.32,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b522569be1b0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 177.408,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 33.12,
+        "x": 196.32,
+        "y": 314.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-c883cec52d0a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 160.8192,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 28.32,
+        "x": 171.36,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-52d371e59af2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 147.6864,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 26.4,
+        "x": 203.52,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-a9d9fa4bb589",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 143.3088,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 25.44,
+        "x": 183.36,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-2f3fb85b3a94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 125.1072,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 21.12,
+        "x": 273.12,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-741b441d535e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 123.4944,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 23.04,
+        "x": 161.28,
+        "y": 253.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-6a1e2c608bf8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 119.3472,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 29.28,
+        "x": 87.36,
+        "y": 811.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-5c500116c118",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 119.3472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 19.2,
+        "x": 270.24,
+        "y": 253.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-d1458078e14b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 112.2048,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 15.84,
+        "x": 246.24,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-51d0c4aeb7b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 105.5232,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 20.16,
+        "x": 149.28,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e073817e105c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 103.2192,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 21.12,
+        "x": 140.16,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-92b488d9ee88",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 101.376,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 13.92,
+        "x": 264.0,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-87c15cc0571e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 95.3856,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 17.76,
+        "x": 267.84,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-8b34cf7c69dd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 92.8512,
+      "bbox_pt": {
+        "height": 134.88,
+        "width": 48.0,
+        "x": 761.28,
+        "y": 204.96
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-af4bb54bfb14",
+      "region": "top"
+    },
+    {
+      "area_pt2": 92.3904,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 18.24,
+        "x": 248.64,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-fed73a4ee0dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 86.1696,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 19.2,
+        "x": 281.28,
+        "y": 209.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-bf6f25a6ea8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 81.3312,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 14.88,
+        "x": 135.84,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-bdbc894a59f8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 79.9488,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 13.92,
+        "x": 238.08,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-0b43e46d4fe4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 76.032,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 13.44,
+        "x": 597.6,
+        "y": 520.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-2716cb26b402",
+      "region": "center"
+    },
+    {
+      "area_pt2": 75.5712,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 16.32,
+        "x": 132.48,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b468323b9ff3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 73.0368,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 13.92,
+        "x": 215.52,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-f8874e0a02ff",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 70.9632,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 12.96,
+        "x": 167.04,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-76c6bfadac1c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 69.12,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 12.48,
+        "x": 258.24,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-04886435aaa3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 68.8896,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 14.88,
+        "x": 203.52,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-2531fa38e19a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 66.816,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.52,
+        "x": 233.28,
+        "y": 253.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-6e1b24f7c695",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.0,
+        "x": 225.6,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-0f1be88607e4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 13.92,
+        "width": 8.64,
+        "x": 178.08,
+        "y": 208.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-f9b5f1c33af0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 216.96,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-5f53a8718eaf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.96,
+        "x": 232.8,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-1690c591c692",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 13.44,
+        "x": 209.28,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7cc5c3737e8c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.6832,
+      "bbox_pt": {
+        "height": 41.28,
+        "width": 26.4,
+        "x": 809.76,
+        "y": 164.64
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-1381480ccf7a",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 53.6832,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 66.72,
+        "x": 647.04,
+        "y": 362.88
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-b06ff2e8a43d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.0704,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 187.2,
+        "y": 313.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-93f44653b785",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.96,
+        "x": 173.28,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-8cc3e2b91f85",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 145.44,
+        "y": 250.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-768e3b532b94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 177.12,
+        "y": 313.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-c4fa63a53155",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 244.32,
+        "y": 208.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-64c7a9cfb6dc",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 169.44,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-853619c96819",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 260.64,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-706606dadb3d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 9.12,
+        "x": 159.36,
+        "y": 187.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-43af80e76586",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 15.36,
+        "x": 136.32,
+        "y": 813.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-80a6254c408d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 246.24,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-9882b7bae534",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.4672,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.12,
+        "x": 163.68,
+        "y": 313.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-10db2c1d1bae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 205.92,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-88424b15aaf8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 231.84,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e9abf78faf64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 12.0,
+        "x": 181.92,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e6a0bb3484eb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.3936,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 12.0,
+        "x": 280.32,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-fbb72fb709ec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 15.84,
+        "x": 198.24,
+        "y": 120.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7e593d1752cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 280.8,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-ee0975d3629f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 118.56,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-2393b377748a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.2416,
+      "bbox_pt": {
+        "height": 38.4,
+        "width": 24.0,
+        "x": 811.2,
+        "y": 170.4
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-e63db49b1e6d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 221.76,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-4a71f839591e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 24.96,
+        "width": 33.6,
+        "x": 403.68,
+        "y": 365.76
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-ba242ed454f8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 9.6,
+        "x": 596.16,
+        "y": 507.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-ac9714130b4b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 197.76,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-38ccbee323d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 262.56,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-131474dd0d71",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 274.08,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-caf4bd3afd58",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 120.0,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-cdaf19bea4ae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 22.56,
+        "width": 12.0,
+        "x": 221.28,
+        "y": 81.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-a8cc1f3f2c03",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 1080.48,
+        "y": 262.08
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-6364a02fb225",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 272.64,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-715eed1bae7e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 236.64,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-019520b4f8bd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 255.84,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7721d649453e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 246.72,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-787ccfe6e108",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 116.64,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-f22f001b2939",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.6384,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.6,
+        "x": 937.44,
+        "y": 523.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-c4ab3c978ccb",
+      "region": "right"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 12.0,
+        "x": 207.84,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-8e3d731f0519",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.68,
+        "x": 190.08,
+        "y": 274.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-58661881b519",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 8.64,
+        "x": 168.96,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b760315c2b75",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 362.4,
+        "y": 263.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $140 stands 0.59pt off and the others less."
+      },
+      "id": "p2-a1f282955b89",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 252.48,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b5e7db9a624a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 182.4,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-254985dd5573",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 152.16,
+        "y": 316.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-5c731441dc73",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 131.04,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7429a4fe031f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 97.92,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-5ecce0bf7fec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 154.08,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-0c876adc3b3c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 189.6,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-0e5c3de4b198",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 190.08,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-86e9541315b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 130.56,
+        "y": 253.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-2d6154dabd8d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.2,
+        "x": 188.64,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b098e32789b7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 1.44,
+        "x": 200.16,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-6b0b7ac2b652",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 67.68,
+        "y": 809.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-38c6c201fd79",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 1.44,
+        "x": 163.2,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-bc82559262db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 361.44,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $140 stands 0.59pt off and the others less."
+      },
+      "id": "p2-f38d1d5fa58a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 363.84,
+        "y": 139.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $140 stands 0.59pt off and the others less."
+      },
+      "id": "p2-ff31f27a0b57",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.24,
+        "x": 590.88,
+        "y": 523.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-6750052fdac8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 10.08,
+        "x": 223.68,
+        "y": 83.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-9f37e9074010",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 16.32,
+        "x": 528.0,
+        "y": 79.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-c099b8a21593",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 19.68,
+        "width": 1.44,
+        "x": 269.28,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-48474d97e8b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 719.52,
+        "y": 421.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Month labels stand 0.24pt and legend labels 0.19pt below native."
+      },
+      "id": "p2-943c7d8da1b4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 9.12,
+        "x": 621.6,
+        "y": 523.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-974c37778a39",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 155.52,
+        "y": 169.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7c8b36f7e480",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 165.12,
+        "y": 211.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-6ecc7d1077dd",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 19.2,
+        "x": 221.28,
+        "y": 119.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-164da2312f6c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 178.08,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-fc6880489914",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 239.04,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-346aada142e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 17.28,
+        "width": 9.6,
+        "x": 207.84,
+        "y": 84.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e419ab92cef8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 19.2,
+        "width": 26.4,
+        "x": 676.32,
+        "y": 371.52
+      },
+      "disposition": {
+        "issue": "#1804",
+        "kind": "issue",
+        "note": "Excel 16.118.1 leaves the round markers of the Amount Spent line out of its PDF and paints a stray one near Sep at $100. We paint one marker on each point. The line, the columns and the gridlines are where native has them."
+      },
+      "id": "p2-90547d906540",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 940.32,
+        "y": 423.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Month labels stand 0.24pt and legend labels 0.19pt below native."
+      },
+      "id": "p2-daea0ca95f20",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.5744,
+      "bbox_pt": {
+        "height": 17.76,
+        "width": 1.44,
+        "x": 202.08,
+        "y": 84.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-bcb674ed0017",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 188.64,
+        "y": 293.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-21193dcb3dad",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 156.96,
+        "y": 251.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b06d06b903d4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 8.16,
+        "x": 667.68,
+        "y": 504.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-4824d0db58b1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.84,
+        "x": 108.48,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-5ab2b671325e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.84,
+        "x": 94.56,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-b3f107f8ee65",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.84,
+        "x": 105.6,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7f700aa1d6cd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 7.2,
+        "x": 363.84,
+        "y": 164.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $140 stands 0.59pt off and the others less."
+      },
+      "id": "p2-1859784ffe28",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.84,
+        "x": 102.24,
+        "y": 313.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-7068fbba8ee8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.84,
+        "x": 167.52,
+        "y": 295.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-acc77494d64f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 178.08,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-a0912c0fcdf3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 209.28,
+        "y": 208.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-66e1af58b500",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 1026.24,
+        "y": 421.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Month labels stand 0.24pt and legend labels 0.19pt below native."
+      },
+      "id": "p2-853247b984a5",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.64,
+        "x": 360.96,
+        "y": 214.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $140 stands 0.59pt off and the others less."
+      },
+      "id": "p2-0eb5531a3d00",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 105.6,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-d060d81828aa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 6.24,
+        "x": 127.68,
+        "y": 811.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-c6a9c9dc82ca",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 14.88,
+        "x": 223.68,
+        "y": 121.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-2f68d19eccb4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 289.44,
+        "y": 253.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e0fb8be5ce45",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 708.48,
+        "y": 423.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Month labels stand 0.24pt and legend labels 0.19pt below native."
+      },
+      "id": "p2-ca93c81b734c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 2.4,
+        "x": 184.8,
+        "y": 271.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-97bd904575c1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 366.24,
+        "y": 238.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Value-axis labels: Excel 16.118.1 draws text on a 0.24pt raster, so $140 stands 0.59pt off and the others less."
+      },
+      "id": "p2-121c68385160",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 272.64,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-5bd716bf5c80",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 152.16,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-66da949a9717",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 205.44,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-99ba61c9c580",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 6.72,
+        "x": 611.52,
+        "y": 523.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-09b5830207e1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.48,
+        "x": 529.92,
+        "y": 79.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-f2176dce6126",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 3.36,
+        "x": 245.28,
+        "y": 253.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-73f749c0e5f2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 127.2,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-4e04ecbf8535",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 0.96,
+        "x": 122.88,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-0796160c9e89",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 0.96,
+        "x": 120.48,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-4097d9135cab",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 21.6,
+        "width": 0.96,
+        "x": 248.64,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e555267e783c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 3.36,
+        "x": 584.16,
+        "y": 520.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-a28e9e8ae8af",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 3.36,
+        "x": 680.16,
+        "y": 523.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-e5f074f74b19",
+      "region": "center"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 156.48,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-00f86d33acfd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 278.88,
+        "y": 208.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-bbf18cb4e9f4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 168.48,
+        "y": 334.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-6e6cd8c7b25c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 110.4,
+        "y": 313.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-4119f4b5c005",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 175.68,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-610b0bb0dd64",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 1.92,
+        "x": 103.68,
+        "y": 166.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-91522845b4ce",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 21.12,
+        "width": 3.84,
+        "x": 180.48,
+        "y": 82.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Cell, title and footer glyphs stand on Excel's own advances. In the instruction cell words start up to 1.76pt and end up to 2.73pt away from native on the same baselines, in the table cells up to 0.91pt. Hidden chart text does not paint, so this change moves nothing."
+      },
+      "id": "p2-65b9eaffdb5d",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 142,
+    "duplicate": 0,
+    "total": 142,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -8057,6 +8057,69 @@ fn gift_budget_compiled_bottom_legend_seats_labels_and_keys_like_native() {
     }
 }
 
+/// The public workbook printed unscaled, so its chart crosses two pages.
+/// Native Excel writes the axis and legend text on the page that shows it and
+/// the last three months on the next one; the clip alone left all of it in
+/// the text of both (#1736).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn the_unfitted_gift_chart_writes_each_page_only_the_text_it_shows() {
+    let package: Vec<u8> = repackaged_with_part(
+        include_bytes!("../../../../tests/fixtures/xlsx/issue_1603_gift_budget.xlsx"),
+        "xl/worksheets/sheet2.xml",
+        |xml| {
+            assert_eq!(xml.matches("fitToPage=\"true\"").count(), 1);
+            xml.replacen("fitToPage=\"true\"", "fitToPage=\"false\"", 1)
+        },
+    );
+    let (doc, _) = crate::parser::Parser::parse(
+        &crate::parser::xlsx::XlsxParser,
+        &package,
+        &crate::config::ConvertOptions::default(),
+    )
+    .expect("the controlled package parses");
+    let output = generate_typst(&doc).unwrap();
+    let chart_text = |page: usize| -> Vec<String> {
+        const LEGEND: [&str; 4] = [
+            "Birthday Budget",
+            "Holiday Budget",
+            "Other Gift Budget",
+            "Amount Spent",
+        ];
+        const MONTHS: [&str; 12] = [
+            "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+        ];
+        crate::render::pdf::compiled_text_runs_with_images(&output.source, &output.images, page)
+            .expect("the controlled package compiles")
+            .into_iter()
+            .map(|run| run.text)
+            .filter(|text| {
+                text == "$200" || LEGEND.contains(&text.as_str()) || MONTHS.contains(&text.as_str())
+            })
+            .collect()
+    };
+    assert_eq!(
+        chart_text(1),
+        [
+            "$200",
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Birthday Budget",
+            "Holiday Budget",
+            "Other Gift Budget",
+            "Amount Spent",
+        ]
+    );
+    assert_eq!(chart_text(2), ["Oct", "Nov", "Dec"]);
+}
+
 /// The data-table fallback prints each value through the format its series
 /// declares, so a ratio stored as a fraction reads as the percentage the
 /// source shows (issue #865).
