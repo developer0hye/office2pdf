@@ -30,7 +30,7 @@ use self::fmt::*;
 use self::lists::{
     ListEojeolWrap, can_render_fixed_text_list_inline, common_text_style,
     fixed_text_paragraph_hanging_indent_pt, fixed_text_paragraph_inset, generate_fixed_text_list,
-    generate_list, generate_list_with_spacing_model, write_common_text_settings,
+    generate_list, generate_slide_list, with_added_paragraph_gaps, write_common_text_settings,
     write_fixed_text_default_par_settings,
 };
 use self::shapes::{
@@ -3068,7 +3068,10 @@ fn generate_fixed_text_box(
             );
         }
         write_powerpoint_relative_baseline_scope_open(out);
-        for (index, block) in text_box.content.iter().enumerate() {
+        for (index, block) in with_added_paragraph_gaps(&text_box.content)
+            .iter()
+            .enumerate()
+        {
             if index > 0 {
                 out.push('\n');
             }
@@ -8228,7 +8231,6 @@ fn generate_block_inner(
                     breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
                     line_box_em,
                     available_measure_pt: ctx.available_measure_pt,
-                    baseline_snap: None,
                     // A Word list hangs into the margin like its paragraphs.
                     hangs_into_margin: ctx.breaks_hangul_at_eojeol,
                 },
@@ -9550,23 +9552,6 @@ fn fixed_text_box_alignment_name(alignment: Option<Alignment>) -> Option<&'stati
     }
 }
 
-fn common_powerpoint_list_baseline_snap(
-    list: &List,
-    mode: PowerPointBaselineMode,
-) -> Option<PowerPointBaselineSnap> {
-    let root_level: u32 = list.items.first()?.level;
-    let mut snaps = list.items.iter().map(|item| {
-        let [paragraph] = item.content.as_slice() else {
-            return None;
-        };
-        (item.level == root_level)
-            .then(|| mode.for_paragraph(&paragraph.runs, &paragraph.style))
-            .flatten()
-    });
-    let first: PowerPointBaselineSnap = snaps.next()??;
-    snaps.all(|snap| snap == Some(first)).then_some(first)
-}
-
 fn generate_fixed_text_box_block(
     out: &mut String,
     block: &Block,
@@ -9576,36 +9561,12 @@ fn generate_fixed_text_box_block(
     baseline_mode: PowerPointBaselineMode,
 ) -> Result<(), ConvertError> {
     match block {
-        Block::List(list) if can_render_fixed_text_list_inline(list) => {
-            generate_fixed_text_list(out, list, true, available_width_pt, true, baseline_mode)
+        Block::List(list) => {
+            generate_slide_list(out, list, available_width_pt, baseline_mode);
+            Ok(())
         }
         Block::Paragraph(para) => {
             generate_fixed_text_paragraph(out, para, available_width_pt, no_wrap, baseline_mode)
-        }
-        // A slide's bullet list paces on PowerPoint's line, not Word's. Routing
-        // it through `generate_block` gave it the font's hhea pitch, which is up
-        // to 4% short per line and accumulates down the list (issue #513).
-        Block::List(list) => {
-            let settings: Option<String> = list
-                .items
-                .first()
-                .and_then(|item| item.content.first())
-                .and_then(|paragraph| {
-                    powerpoint_line_height_settings(&paragraph.runs, &paragraph.style)
-                });
-            // A slide's own breaking; PowerPoint splits Korean mid-word.
-            let baseline_snap = common_powerpoint_list_baseline_snap(list, baseline_mode);
-            generate_list_with_spacing_model(
-                out,
-                list,
-                settings.as_deref(),
-                true,
-                ListEojeolWrap {
-                    baseline_snap,
-                    ..ListEojeolWrap::default()
-                },
-                ctx,
-            )
         }
         _ => generate_block(out, block, ctx),
     }

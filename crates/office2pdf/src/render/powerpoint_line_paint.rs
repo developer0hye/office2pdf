@@ -3,7 +3,6 @@
 //! Typst supplies the shaping, wrapping, and line boxes. Moving its completed
 //! line paint keeps those decisions intact, including decorations and links.
 
-use std::collections::VecDeque;
 use typst::foundations::Value;
 use typst::introspection::{MetadataElem, Tag};
 use typst::layout::{Abs, Frame, FrameItem, Point, Transform};
@@ -11,9 +10,6 @@ use typst_layout::Page;
 
 const START: &str = "office2pdf-pptx-paragraph-mark";
 const END: &str = "office2pdf-pptx-paragraph-end";
-const MARKER: &str = "office2pdf-pptx-list-marker";
-const LIST_START: &str = "office2pdf-pptx-list-start";
-const LIST_END: &str = "office2pdf-pptx-list-end";
 const LINE_EPSILON_PT: f64 = 0.001;
 
 pub(super) fn adjust_paragraph_marks(pages: &mut [Page]) {
@@ -62,7 +58,6 @@ struct PhysicalLine {
 
 struct Seating {
     nonfinal_delta: f64,
-    marker: bool,
     grid: Option<LineGrid>,
     size_seats: Option<SizeSeats>,
 }
@@ -150,7 +145,7 @@ fn start_seating(item: &FrameItem) -> Option<Seating> {
     let [Value::Str(name), delta, options @ ..] = values.as_slice() else {
         return None;
     };
-    if ![START, MARKER].contains(&name.as_str()) || options.len() > 2 {
+    if name.as_str() != START || options.len() > 2 {
         return None;
     }
     let nonfinal_delta = finite_number(delta)?;
@@ -191,18 +186,13 @@ fn start_seating(item: &FrameItem) -> Option<Seating> {
     };
     Some(Seating {
         nonfinal_delta,
-        marker: name.as_str() == MARKER,
         grid,
         size_seats,
     })
 }
 
 fn is_end(item: &FrameItem) -> bool {
-    named_tag(item, END)
-}
-
-fn named_tag(item: &FrameItem, expected: &str) -> bool {
-    matches!(metadata(item), Some(Value::Str(name)) if name.as_str() == expected)
+    matches!(metadata(item), Some(Value::Str(name)) if name.as_str() == END)
 }
 
 fn contains_mark_scope(frame: &Frame) -> bool {
@@ -213,38 +203,13 @@ fn contains_mark_scope(frame: &Frame) -> bool {
 }
 
 fn adjust_frame(frame: &mut Frame) {
-    adjust_frame_with_markers(frame, &mut VecDeque::new());
-}
-
-fn adjust_frame_with_markers(frame: &mut Frame, markers: &mut VecDeque<f64>) {
     if !contains_mark_scope(frame) {
         return;
     }
     let mut items: Vec<(Point, FrameItem)> = frame.items().cloned().collect();
-    adjust_items(&mut items, markers);
+    adjust_items(&mut items);
     frame.clear();
     frame.push_multiple(items);
-}
-
-fn body_deltas(items: &[(Point, FrameItem)], deltas: &mut VecDeque<f64>) {
-    let mut index = 0;
-    while index < items.len() {
-        if let Some(seating) = start_seating(&items[index].1)
-            && let Some(end) = (index + 1..items.len()).find(|&i| is_end(&items[i].1))
-        {
-            if !seating.marker {
-                let lines = scope_lines(&items[index + 1..end]);
-                deltas.push_back(seating.line_deltas(&lines).first().copied().unwrap_or(0.0));
-            }
-            index = end + 1;
-            continue;
-        }
-        if let FrameItem::Group(group) = &items[index].1 {
-            let children: Vec<_> = group.frame.items().cloned().collect();
-            body_deltas(&children, deltas);
-        }
-        index += 1;
-    }
 }
 
 fn scope_lines(items: &[(Point, FrameItem)]) -> Vec<PhysicalLine> {
@@ -290,33 +255,15 @@ fn scope_lines(items: &[(Point, FrameItem)]) -> Vec<PhysicalLine> {
     lines
 }
 
-fn adjust_items(items: &mut [(Point, FrameItem)], markers: &mut VecDeque<f64>) {
+fn adjust_items(items: &mut [(Point, FrameItem)]) {
     let mut index = 0;
     while index < items.len() {
-        if named_tag(&items[index].1, LIST_START)
-            && let Some(end) = (index + 1..items.len()).find(|&i| named_tag(&items[i].1, LIST_END))
-        {
-            let slice = &mut items[index + 1..end];
-            let mut list_markers = VecDeque::new();
-            body_deltas(slice, &mut list_markers);
-            adjust_items(slice, &mut list_markers);
-            index = end + 1;
-            continue;
-        }
         if let Some(seating) = start_seating(&items[index].1)
             && let Some(end) = (index + 1..items.len()).find(|&i| is_end(&items[i].1))
         {
             let slice = &mut items[index + 1..end];
             let lines = scope_lines(slice);
-            if seating.marker {
-                let delta = markers.pop_front().unwrap_or(0.0);
-                // Flat list marker and body scopes retain Typst's item order.
-                // A one-line marker receives its body's first-line movement,
-                // including zero for an unwrapped body.
-                for (position, _) in slice {
-                    position.y += Abs::pt(delta);
-                }
-            } else if lines.len() > 1 {
+            if lines.len() > 1 {
                 let deltas = seating.line_deltas(&lines);
                 let baselines: Vec<f64> = lines.iter().map(|line| line.baseline).collect();
                 for (position, item) in slice {
@@ -327,7 +274,7 @@ fn adjust_items(items: &mut [(Point, FrameItem)], markers: &mut VecDeque<f64>) {
             continue;
         }
         if let FrameItem::Group(group) = &mut items[index].1 {
-            adjust_frame_with_markers(&mut group.frame, markers);
+            adjust_frame(&mut group.frame);
         }
         index += 1;
     }

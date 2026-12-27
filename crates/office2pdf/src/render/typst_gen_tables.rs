@@ -3858,14 +3858,7 @@ fn generate_cell_content(
             Block::DrawingGroup(group) => generate_drawing_group(out, group, ctx)?,
             Block::List(list) => {
                 if can_render_fixed_text_list_inline(list) {
-                    generate_fixed_text_list(
-                        out,
-                        list,
-                        true,
-                        None,
-                        false,
-                        PowerPointBaselineMode::Disabled,
-                    )?;
+                    generate_fixed_text_list(out, list);
                 } else {
                     // No wrapper settings reach a cell list, so it has no
                     // fixed text edges of its own to restore (issue #626).
@@ -3877,7 +3870,6 @@ fn generate_cell_content(
                             breaks_hangul_at_eojeol: ctx.breaks_hangul_at_eojeol,
                             line_box_em: None,
                             available_measure_pt: ctx.available_measure_pt,
-                            baseline_snap: None,
                             // TODO(#2261 cell clip): Word clips a cell list
                             // that hangs past its cell at the cell's edge. Until
                             // cells clip, its indents clamp at the cell's inset,

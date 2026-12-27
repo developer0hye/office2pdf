@@ -168,7 +168,7 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
   let pair-delta = measure(left + " " + right).width - measure(left).width - natural - measure(right).width
   [#" "; #h(target - natural + pair-delta, weak: true)]
 }}
-#let o2p-pptx-snap-baseline(raw-seat, layout-seat, body, nonfinal-seat: none, round-position: true, round-lines: false, size-seats: none, origin: 0pt, marker: false) = context {{
+#let o2p-pptx-snap-baseline(raw-seat, layout-seat, body, nonfinal-seat: none, round-position: true, round-lines: false, size-seats: none, origin: 0pt) = context {{
   let top = here().position().y
   let target = if round-position {{ origin + calc.round((top - origin + raw-seat) / 1pt) * 1pt }} else {{ top + layout-seat }}
   let paint = move(dy: target - (top + layout-seat), body)
@@ -176,8 +176,7 @@ pub(super) fn write_powerpoint_advance_grid_helpers(out: &mut String) {
     let nonfinal = if nonfinal-seat == none {{ raw-seat }} else {{ nonfinal-seat }}
     let delta = (origin + calc.round((top - origin + nonfinal) / 1pt) * 1pt - target) / 1pt
     let grid = if round-lines {{ ((top - origin + raw-seat) / 1pt, (target - origin) / 1pt, (top - origin + nonfinal) / 1pt) }} else {{ none }}
-    let kind = if marker {{ "office2pdf-pptx-list-marker" }} else {{ "office2pdf-pptx-paragraph-mark" }}
-    metadata((kind, delta, grid, size-seats)) + paint + metadata("office2pdf-pptx-paragraph-end")
+    metadata(("office2pdf-pptx-paragraph-mark", delta, grid, size-seats)) + paint + metadata("office2pdf-pptx-paragraph-end")
   }}
 }}"#
     );
@@ -1680,11 +1679,9 @@ pub(super) fn write_powerpoint_relative_baseline_scope_open(out: &mut String) {
 }
 
 /// Top-anchored slide text rounds paragraph positions within the story;
-/// centered/bottom text keeps its existing layout seats. Floating Word
-/// text boxes share the generator but must not inherit the slide paint pass.
+/// centered/bottom text keeps its existing layout seats.
 #[derive(Clone, Copy)]
 pub(super) enum PowerPointBaselineMode {
-    Disabled,
     Top,
     Relative,
 }
@@ -1696,7 +1693,6 @@ impl PowerPointBaselineMode {
         style: &ParagraphStyle,
     ) -> Option<PowerPointBaselineSnap> {
         match self {
-            Self::Disabled => None,
             Self::Top => powerpoint_baseline_snap(runs, style),
             Self::Relative => {
                 let mut snap = powerpoint_baseline_snap(runs, style)?;
@@ -1733,18 +1729,6 @@ pub(super) struct PowerPointBaselineSnap {
 
 impl PowerPointBaselineSnap {
     pub(super) fn write_open(self, out: &mut String) {
-        self.write_scope_open(out, false);
-    }
-
-    pub(super) fn write_marker_open(self, out: &mut String) {
-        self.write_scope_open(out, true);
-    }
-
-    pub(super) fn adjusts_physical_lines(self) -> bool {
-        self.round_lines || self.nonfinal_seat_pt.is_some()
-    }
-
-    fn write_scope_open(self, out: &mut String, marker: bool) {
         let _ = write!(
             out,
             "#o2p-pptx-snap-baseline({}pt, {}pt",
@@ -1774,9 +1758,6 @@ impl PowerPointBaselineSnap {
                 format_f64(self.raw_seat_pt),
                 format_f64(nonfinal),
             );
-        }
-        if marker {
-            out.push_str(", marker: true");
         }
         out.push_str(")[");
     }
@@ -2357,7 +2338,7 @@ fn word_natural_line_em(runs: &[Run], word_pitch_em: f64) -> f64 {
 
 /// The font size Word resolves a paragraph's line box against: the largest
 /// size among its runs, falling back to the Word default when unset.
-fn paragraph_font_size_pt(runs: &[Run]) -> f64 {
+pub(super) fn paragraph_font_size_pt(runs: &[Run]) -> f64 {
     largest_font_size_pt(runs.iter().filter_map(|run| run.style.font_size))
 }
 

@@ -1389,8 +1389,10 @@ fn test_escape_typst_escapes_leading_dash_list_prefix() {
     assert_eq!(escape_typst("- bullet"), "\\- bullet");
 }
 
+/// Typst would read a dash at the start of a line as a list of its own.
+#[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn test_fixed_page_text_box_dash_bullets_use_generic_list_path() {
+fn test_fixed_page_text_box_dash_bullets_are_text_and_an_empty_item_has_none() {
     use crate::ir::List;
 
     let doc = make_doc(vec![make_fixed_page(
@@ -1502,14 +1504,27 @@ fn test_fixed_page_text_box_dash_bullets_use_generic_list_path() {
     )]);
     let output = generate_typst(&doc).unwrap();
 
-    assert!(output.source.contains("#list("));
-    assert!(output.source.contains("marker: ["));
-    assert!(!output.source.contains("tab_advance_1"));
     assert!(!output.source.contains("\u{E000}\u{E001}"));
-    assert_eq!(
-        output.source.matches("list.item").count(),
-        2,
-        "the empty paragraph must add height without becoming a marked item: {}",
+    let runs = crate::render::pdf::compiled_text_runs(&output.source, 0).unwrap();
+    let dashes: Vec<f64> = runs
+        .iter()
+        .filter(|run| run.text == "-")
+        .map(|run| run.baseline_pt)
+        .collect();
+    let texts: Vec<f64> = ["First", "Second"]
+        .into_iter()
+        .map(|word| {
+            runs.iter()
+                .find(|run| run.text.starts_with(word))
+                .unwrap()
+                .baseline_pt
+        })
+        .collect();
+    assert_eq!(dashes, texts, "{runs:?}");
+    // The empty paragraph is a line of 16.8pt between them.
+    assert!(
+        (texts[1] - texts[0] - 2.0 * 16.8).abs() < 1.0,
+        "{texts:?} in {}",
         output.source
     );
 }
@@ -3867,7 +3882,7 @@ fn marketing_report_bullets_snap_each_absolute_baseline() {
 }
 
 #[test]
-fn flat_slide_list_with_different_baseline_seats_declines_a_shared_snap() {
+fn items_of_different_sizes_in_one_slide_list_have_their_own_baseline_seats() {
     let item = |text: &str, font_size: f64, space_after: Option<f64>| ListItem {
         content: vec![Paragraph {
             style: ParagraphStyle {
@@ -3909,10 +3924,17 @@ fn flat_slide_list_with_different_baseline_seats_declines_a_shared_snap() {
     )]);
     let source = generate_typst(&doc).unwrap().source;
 
-    assert_eq!(
-        source.matches("#o2p-pptx-snap-baseline(").count(),
-        0,
-        "a shared list marker function cannot apply two different baseline seats:\n{source}"
+    let seats: Vec<&str> = source
+        .match_indices("#o2p-pptx-snap-baseline(")
+        .map(|(index, call)| {
+            let arguments: &str = &source[index + call.len()..];
+            &arguments[..arguments.find(',').unwrap()]
+        })
+        .collect();
+    assert_eq!(seats.len(), 2, "{source}");
+    assert_ne!(
+        seats[0], seats[1],
+        "17pt and 18pt text have different seats:\n{source}"
     );
 }
 

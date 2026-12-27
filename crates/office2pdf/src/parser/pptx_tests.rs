@@ -532,6 +532,10 @@ mod connector_tests;
 #[path = "pptx_indented_line_break_tests.rs"]
 mod indented_line_break_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_outline_spacing_tests.rs"]
+mod outline_spacing_tests;
+
 #[path = "pptx_placeholder_geometry_tests.rs"]
 mod placeholder_geometry_tests;
 
