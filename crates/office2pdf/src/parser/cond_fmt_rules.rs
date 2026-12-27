@@ -12,6 +12,7 @@ use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 use umya_spreadsheet::structs::drawing::Theme;
 
+use super::bars::{BarStyle, join_extension_bars};
 use crate::ir::Color;
 use crate::parser::xlsx::cond_fmt_raw::{read_zip_text, worksheets_map};
 use crate::parser::xlsx::xlsx_style::resolve_style_color;
@@ -43,6 +44,11 @@ pub(super) struct CondFmtRule {
     pub(super) colors: Vec<RawColor>,
     pub(super) min_length: Option<u32>,
     pub(super) max_length: Option<u32>,
+    /// What joins a data bar to its part in the extension.
+    pub(super) id: String,
+    pub(super) bar: Option<BarStyle>,
+    /// Whether a bar or an icon stands in the cell without its value.
+    pub(super) hides_value: bool,
     pub(super) icon_set: String,
 }
 
@@ -66,7 +72,7 @@ pub(super) struct RawColor {
 }
 
 impl RawColor {
-    fn read(element: &BytesStart<'_>) -> Self {
+    pub(super) fn read(element: &BytesStart<'_>) -> Self {
         let number = |name: &[u8]| get_attr_str(element, name).and_then(|value| value.parse().ok());
         Self {
             is_automatic: get_attr_str(element, b"auto").is_some_and(|value| is_true(&value)),
@@ -137,7 +143,7 @@ fn is_on(element: &BytesStart<'_>) -> bool {
     get_attr_str(element, b"val").is_none_or(|value| is_true(&value))
 }
 
-fn is_true(value: &str) -> bool {
+pub(super) fn is_true(value: &str) -> bool {
     matches!(value, "1" | "true")
 }
 
@@ -258,6 +264,8 @@ pub(super) fn parse_sqref(sqref: &str) -> Vec<CellRange> {
 /// `<x14:conditionalFormatting>` as an `<xm:sqref>` behind its rules.
 fn read_rules(worksheet_xml: &str, formats: &[DifferentialFormat]) -> Vec<CondFmtRule> {
     let mut rules: Vec<CondFmtRule> = Vec::new();
+    let mut extension: Vec<CondFmtRule> = Vec::new();
+    let mut is_extension: bool = false;
     let mut block: Vec<CondFmtRule> = Vec::new();
     let mut ranges: Vec<CellRange> = Vec::new();
     let mut reader = Reader::from_str(worksheet_xml);
@@ -270,17 +278,18 @@ fn read_rules(worksheet_xml: &str, formats: &[DifferentialFormat]) -> Vec<CondFm
                 b"conditionalFormatting" => {
                     block.clear();
                     // Only the main part states the ranges here.
-                    ranges = get_attr_str(&element, b"sqref")
-                        .map(|sqref| parse_sqref(&sqref))
-                        .unwrap_or_default();
+                    let sqref: Option<String> = get_attr_str(&element, b"sqref");
+                    is_extension = sqref.is_none();
+                    ranges = sqref.map(|sqref| parse_sqref(&sqref)).unwrap_or_default();
                 }
                 b"cfRule" => {
                     let mut rule: CondFmtRule = rule_attributes(&element, formats);
                     read_rule_content(&mut reader, &mut rule);
-                    // TODO(#2704, #2753): the bars and icons of the extension
-                    // have properties that nothing draws yet.
-                    let is_extension: bool = ranges.is_empty();
-                    if !(is_extension && matches!(rule.kind.as_str(), "dataBar" | "iconSet")) {
+                    if !is_extension {
+                        rule.bar = None;
+                    }
+                    // TODO(#2753): the icons of the extension are not drawn.
+                    if !(is_extension && rule.kind == "iconSet") {
                         block.push(rule);
                     }
                 }
@@ -297,12 +306,17 @@ fn read_rules(worksheet_xml: &str, formats: &[DifferentialFormat]) -> Vec<CondFm
             Ok(Event::End(element))
                 if element.local_name().as_ref() == b"conditionalFormatting" =>
             {
-                rules.extend(block.drain(..).map(|rule| CondFmtRule {
+                let part = if is_extension {
+                    &mut extension
+                } else {
+                    &mut rules
+                };
+                part.extend(block.drain(..).map(|rule| CondFmtRule {
                     ranges: ranges.clone(),
                     ..rule
                 }));
             }
-            Ok(Event::Eof) | Err(_) => return rules,
+            Ok(Event::Eof) | Err(_) => return join_extension_bars(rules, extension),
             _ => {}
         }
     }
@@ -312,6 +326,7 @@ fn rule_attributes(element: &BytesStart<'_>, formats: &[DifferentialFormat]) -> 
     let flag = |name: &[u8]| get_attr_str(element, name).is_some_and(|value| is_true(&value));
     CondFmtRule {
         kind: get_attr_str(element, b"type").unwrap_or_default(),
+        id: get_attr_str(element, b"id").unwrap_or_default(),
         // A rule without a priority comes after all others.
         priority: get_attr_str(element, b"priority")
             .and_then(|value| value.parse().ok())
@@ -352,6 +367,7 @@ fn read_rule_content(reader: &mut Reader<&[u8]>, rule: &mut CondFmtRule) {
                         _ => rule.formulas.push(text),
                     }
                 }
+                b"id" => rule.id = element_text(reader, &element).unwrap_or_default(),
                 b"dxf" => rule.format = DifferentialFormat::read(reader),
                 name => {
                     is_in_threshold = name == b"cfvo";
@@ -381,12 +397,22 @@ fn read_rule_element(element: &BytesStart<'_>, rule: &mut CondFmtRule) {
             let length = |name: &[u8]| get_attr_str(element, name)?.parse().ok();
             rule.min_length = length(b"minLength");
             rule.max_length = length(b"maxLength");
+            rule.hides_value = hides_value(element);
+            rule.bar = Some(BarStyle::read(element));
         }
         b"iconSet" => {
             rule.icon_set = get_attr_str(element, b"iconSet").unwrap_or_default();
         }
-        _ => {}
+        _ => {
+            if let Some(bar) = &mut rule.bar {
+                bar.read_color(element);
+            }
+        }
     }
+}
+
+fn hides_value(element: &BytesStart<'_>) -> bool {
+    get_attr_str(element, b"showValue").is_some_and(|value| !is_true(&value))
 }
 
 /// The text of an element whose start tag has just been read, with its entity

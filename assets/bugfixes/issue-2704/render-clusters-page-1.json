@@ -1,0 +1,807 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 57.12,
+        "x": 337.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-61718cc8d86c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 57.12,
+        "x": 97.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-c0a726ec0c90",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 50.88,
+        "x": 37.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-58a06cead16c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 217.92,
+        "y": 425.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-ccaaa3ab49f4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 217.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-f7bd1d08f8a8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 277.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-942bf6b97ebf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 97.92,
+        "y": 425.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-6be9ea001d89",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 37.92,
+        "y": 425.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-0983f6cc52ae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 337.92,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-d693b0d6bbc6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 397.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-9a62947ec997",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 457.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-371c827202fb",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 277.92,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-e58b541ae5ed",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 217.92,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-75bf9bf48482",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 157.92,
+        "y": 155.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-c5fc3aba33d6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 277.92,
+        "y": 425.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-16b298f06e7f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 337.92,
+        "y": 425.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-f35626586fd8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 97.92,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-2292952e132f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 337.92,
+        "y": 284.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-f2b9e6a7e600",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 337.92,
+        "y": 296.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-b88877e24da2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 397.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-051975bc0875",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 57.12,
+        "x": 37.92,
+        "y": 413.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-78eac96e481b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 50.88,
+        "x": 397.92,
+        "y": 490.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-ef9485dbacb8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 50.88,
+        "x": 397.92,
+        "y": 478.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-626a12c048da",
+      "region": "right"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 48.0,
+        "x": 340.8,
+        "y": 478.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-b12212de71e6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 48.0,
+        "x": 340.8,
+        "y": 490.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-00ec1696eb89",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 47.04,
+        "x": 277.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-f77ba917ad28",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 47.04,
+        "x": 157.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-936fb3bc2566",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 47.04,
+        "x": 217.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-13673bc0723e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 47.04,
+        "x": 457.92,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-c95b9633d8c6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 218.88,
+        "y": 166.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-ce60b5463acf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 157.92,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-dec5c7bf076a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 278.88,
+        "y": 166.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-c0eb434373f3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 397.92,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-0ccb967d2579",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 277.92,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-eb14b432b4f3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 217.92,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-cf71f9edf5ec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 157.92,
+        "y": 151.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-7dfc1bd961f7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 34.08,
+        "x": 97.92,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-eb7b42896d8a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 34.08,
+        "x": 360.96,
+        "y": 123.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-447979dcdd2b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 397.92,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-d5bf25841d33",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 277.92,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-485c51411806",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 46.08,
+        "x": 217.92,
+        "y": 139.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-1273dec06bec",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 44.16,
+        "x": 278.88,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-caa46dad1242",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 44.16,
+        "x": 278.88,
+        "y": 150.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-dd7de8a7471f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 44.16,
+        "x": 218.88,
+        "y": 150.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-bcee41c75f90",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 44.16,
+        "x": 218.88,
+        "y": 140.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-26f4a2a2836c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 43.2,
+        "x": 411.84,
+        "y": 365.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-d393b8821ef2",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 43.2,
+        "x": 411.84,
+        "y": 377.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Numbers over the bars."
+      },
+      "id": "p1-23a89431aec0",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 42.24,
+        "x": 37.92,
+        "y": 538.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-be89e409bfb4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 42.24,
+        "x": 37.92,
+        "y": 526.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Outline corners and the phase of the dashed axis, which Excel counts from the top of the page."
+      },
+      "id": "p1-aef1e626794f",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 49,
+    "duplicate": 0,
+    "total": 49,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -3,6 +3,8 @@ use super::*;
 use std::borrow::Cow;
 use std::collections::HashMap;
 
+#[path = "typst_gen_data_bars.rs"]
+mod data_bars;
 #[path = "typst_gen_word_cell_diagonals.rs"]
 mod word_cell_diagonals;
 #[path = "typst_gen_word_row_rules.rs"]
@@ -810,29 +812,13 @@ fn row_font_size_pt(row: &TableRow) -> f64 {
     if largest.is_nan() { 11.0 } else { largest }
 }
 
-/// Excel does not fill the cell with a data bar: it insets the bar from the
-/// row's top and bottom edges. Native Excel PDF exports of the business corpus
-/// print a 10 pt bar in every 14 pt row, which is 2 pt of clearance per side.
-const DATA_BAR_VERTICAL_INSET_PT: f64 = 2.0;
-
-/// Floor for rows shorter than the inset, so a bar never vanishes or inverts.
-const DATA_BAR_MIN_HEIGHT_PT: f64 = 1.0;
-
-/// Horizontal clearance between an Excel data bar and its cell boundaries.
-///
-/// This is independent of the text inset. Native Excel exports start the bars
-/// about 2pt inside the left boundary and leave about 1pt on the right. With a
-/// 3pt/side text inset, resolving the percentage against the text box made the
-/// track 3pt too narrow and started it 1pt too far right (issue #655).
-const DATA_BAR_LEFT_INSET_PT: f64 = 2.0;
-const DATA_BAR_RIGHT_INSET_PT: f64 = 1.0;
 /// Where an icon-set icon starts, measured from its cell's left boundary.
 ///
 /// Excel anchors the icon itself, not the text: in the native export of
 /// `10_kpi_tracker_en` column E spans x 384-456pt and every `3Arrows` sprite
 /// is placed `transform="11 0 0 11 386 …"` — 2pt in — while the column is
 /// centred, so the alignment moves the value and leaves the icon alone. That
-/// 2pt matches `DATA_BAR_LEFT_INSET_PT` but is a separate measurement of a
+/// 2pt matches the inset of a data bar but is a separate measurement of a
 /// separate feature; they are kept apart so a later correction to one does
 /// not silently move the other (issue #1087).
 ///
@@ -1269,64 +1255,13 @@ fn generate_table_cell(
         write_double_border_overlays(out, border, cell.padding.unwrap_or(default_cell_padding));
     }
 
-    if let Some(ref db) = cell.data_bar {
-        // Excel draws the bar behind the value on the same line (no track),
-        // with a horizontal fade of the bar color; #place keeps it out of
-        // layout so the value renders on top at its normal position. The bar
-        // height must be concrete: in auto-height rows a relative height has
-        // no cell frame to resolve against and blows up to the page height,
-        // smearing over neighboring rows (issue #362).
-        //
-        // Where Excel's fade ends was read off its own export of
-        // `06_sales_dashboard_en` rather than picked (issue #654). Sampling
-        // along two bars and fitting gives a straight ramp to 0.84 of the way
-        // to white, worst residual under 1.2%.
-        //
-        // 83 rather than 84 because the fit is of the *rendered* page, and our
-        // own rendering reads a little light: the 70% this replaced measured
-        // 0.706 back. 84% was tried and landed about three levels past Excel
-        // at the bar's tail; 83% reproduces every sampled pixel on both bars
-        // to within one level. The earlier 70% stopped short of Excel
-        // altogether and left brief bars reading near-solid.
-        let pct = db.fill_pct.clamp(0.0, 100.0);
-        let cell_inset: Insets = cell_inset_with_border(cell, default_cell_padding);
-        let (bar_dx, bar_width): (f64, String) = match ctx.available_measure_pt {
-            Some(content_width) => {
-                // `available_measure_pt` is the column span less the text
-                // inset. Restore the full span, apply Excel's independent bar
-                // inset, then quantise the painted width to whole PDF points.
-                // This reproduces all 5 bars in `06_sales_dashboard_en` and
-                // all 45 page-1 bars in `03_inventory_en` exactly (#655).
-                let track_width = (content_width + cell_inset.left + cell_inset.right
-                    - DATA_BAR_LEFT_INSET_PT
-                    - DATA_BAR_RIGHT_INSET_PT)
-                    .max(0.0);
-                let painted_width = (track_width * pct / 100.0).round();
-                (
-                    DATA_BAR_LEFT_INSET_PT - cell_inset.left,
-                    format!("{}pt", format_f64(painted_width)),
-                )
-            }
-            None => (0.0, format!("{}%", format_f64(pct))),
-        };
-        let bar_height: String = match row_height {
-            Some(height) => {
-                let inset_height =
-                    (height - 2.0 * DATA_BAR_VERTICAL_INSET_PT).max(DATA_BAR_MIN_HEIGHT_PT);
-                format!("{}pt", format_f64(inset_height))
-            }
-            // Excel sizes default rows to the font's line box; 1.2em tracks
-            // that for single-line numeric cells, less the same inset.
-            None => format!("1.2em - {}pt", format_f64(2.0 * DATA_BAR_VERTICAL_INSET_PT)),
-        };
-        let _ = write!(
+    if let Some(bar) = &cell.data_bar {
+        data_bars::write_data_bar(
             out,
-            "#place(left + horizon, dx: {}pt, box(width: {}, height: {}, fill: gradient.linear({}, {}.lighten(83%), space: rgb)))",
-            format_geometry(bar_dx),
-            bar_width,
-            bar_height,
-            rgb(&db.color),
-            rgb(&db.color),
+            bar,
+            cell_inset_with_border(cell, default_cell_padding),
+            ctx.available_measure_pt,
+            row_height,
         );
     }
 

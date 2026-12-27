@@ -16,11 +16,14 @@ use crate::parser::xlsx::xlsx_style::{
 use crate::parser::xlsx::{CellPos, CellRange};
 use crate::parser::xlsx_formula::{self, EvalContext, Value};
 
+#[path = "cond_fmt_bars.rs"]
+mod bars;
 #[path = "cond_fmt_match.rs"]
 mod matching;
 #[path = "cond_fmt_rules.rs"]
 mod rules;
 
+use bars::BarPainter;
 use matching::{SheetCells, Test};
 use rules::{CondFmtRule, DifferentialFormat, PatternFill, RawColor, Threshold};
 pub(crate) use rules::{SheetCondFmts, read_cond_fmts};
@@ -40,6 +43,8 @@ pub(crate) struct CondFmtOverride {
     pub number_format: Option<String>,
     pub border: StatedBorder,
     pub data_bar: Option<DataBarInfo>,
+    /// Whether a bar or an icon stands in the cell without its value.
+    pub hides_value: bool,
     pub icon_text: Option<String>,
     pub icon_color: Option<Color>,
     pub icon_shading: Option<IconShading>,
@@ -79,6 +84,7 @@ impl CondFmtOverride {
         self.number_format = self.number_format.take().or(later.number_format);
         self.border.fill_in(later.border);
         self.data_bar = self.data_bar.take().or(later.data_bar);
+        self.hides_value |= later.hides_value;
         // The three parts of an icon come from one rule.
         if self.icon_text.is_none() {
             self.icon_text = later.icon_text;
@@ -124,7 +130,12 @@ pub(crate) fn with_number_format(
     cell: &umya_spreadsheet::Cell,
     rules: &CondFmtOverride,
 ) -> Option<umya_spreadsheet::Cell> {
-    let code: &String = rules.number_format.as_ref()?;
+    // A format of empty sections shows nothing, whatever the value is.
+    let code: &str = if rules.hides_value {
+        ";;;"
+    } else {
+        rules.number_format.as_deref()?
+    };
     let mut cell = cell.clone();
     cell.get_style_mut()
         .get_number_format_mut()
@@ -296,11 +307,8 @@ enum Painter<'r> {
         colors: Vec<Color>,
     },
     DataBar {
-        color: Color,
-        /// The values at the shortest and at the longest bar.
-        axis: (f64, f64),
-        /// The lengths of those two bars, in percent of the cell.
-        lengths: (f64, f64),
+        bars: BarPainter,
+        hides_value: bool,
     },
     IconSet {
         thresholds: Vec<f64>,
@@ -344,17 +352,8 @@ impl<'r> Painter<'r> {
                     .then_some(Self::ColorScale { anchors, colors })
             }
             "dataBar" => Some(Self::DataBar {
-                color: rule
-                    .colors
-                    .first()
-                    .and_then(|color| color.resolve(theme))
-                    .unwrap_or(Color::new(0x63, 0x8E, 0xC6)),
-                axis: (*thresholds.first()?, *thresholds.get(1)?),
-                // The shortest bar still shows, and the longest leaves room.
-                lengths: (
-                    f64::from(rule.min_length.unwrap_or(10)),
-                    f64::from(rule.max_length.unwrap_or(90)),
-                ),
+                bars: BarPainter::of(rule, &thresholds, theme)?,
+                hides_value: rule.hides_value,
             }),
             _ => Some(Self::IconSet {
                 icons: icon_set_glyphs(&rule.icon_set, thresholds.len()),
@@ -378,24 +377,11 @@ impl<'r> Painter<'r> {
                 background: Some(Some(color_on_scale(number, anchors, colors))),
                 ..CondFmtOverride::default()
             }),
-            Self::DataBar {
-                color,
-                axis: (low, high),
-                lengths: (shortest, longest),
-            } => {
-                let fraction: f64 = if (high - low).abs() < f64::EPSILON {
-                    0.5
-                } else {
-                    ((number - low) / (high - low)).clamp(0.0, 1.0)
-                };
-                Some(CondFmtOverride {
-                    data_bar: Some(DataBarInfo {
-                        color: *color,
-                        fill_pct: shortest + (longest - shortest) * fraction,
-                    }),
-                    ..CondFmtOverride::default()
-                })
-            }
+            Self::DataBar { bars, hides_value } => Some(CondFmtOverride {
+                data_bar: bars.paint(number),
+                hides_value: *hides_value,
+                ..CondFmtOverride::default()
+            }),
             Self::IconSet { thresholds, icons } => {
                 let band: usize = evaluate_icon_index(number, thresholds, icons.len());
                 let (glyph, color, shading) = icons.get(band)?;
@@ -425,6 +411,8 @@ fn resolve_threshold(threshold: &Threshold, numbers: &[f64], ctx: &EvalContext<'
     match threshold.kind.as_str() {
         "min" => Some(smallest),
         "max" => Some(largest),
+        "autoMin" => Some(smallest.min(0.0)),
+        "autoMax" => Some(largest.max(0.0)),
         "num" | "formula" => stated(),
         "percent" => Some(smallest + (largest - smallest) * stated()? / 100.0),
         "percentile" => Some(percentile(numbers, stated()?)),

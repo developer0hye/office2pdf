@@ -2037,12 +2037,48 @@ pub struct IconShading {
 }
 
 /// A data bar rendering within a cell (conditional formatting).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct DataBarInfo {
     /// Bar color.
     pub color: Color,
     /// Fill percentage in percentage points from 0.0 to 100.0.
     pub fill_pct: f64,
+    /// Whether the color fades towards the end of the bar.
+    pub is_gradient: bool,
+    /// The line around the bar.
+    pub border_color: Option<Color>,
+    /// Whether bars start from the right edge of the cell.
+    pub is_right_to_left: bool,
+    /// Whether this bar runs against the direction: from the axis, or without
+    /// one from the far edge, back towards the edge where bars start.
+    pub is_reversed: bool,
+    /// The line between the bars of negative and of positive values.
+    pub axis: Option<DataBarAxis>,
+}
+
+impl DataBarInfo {
+    /// A bar that fades from the left edge of its cell to the right.
+    pub fn new(color: Color, fill_pct: f64) -> Self {
+        Self {
+            color,
+            fill_pct,
+            is_gradient: true,
+            border_color: None,
+            is_right_to_left: false,
+            is_reversed: false,
+            axis: None,
+        }
+    }
+}
+
+/// The axis that negative and positive data bars share.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DataBarAxis {
+    /// How far the axis is from the edge where bars start, in percentage
+    /// points from 0.0 to 100.0.
+    pub position_pct: f64,
+    /// `None` for an axis that takes its place without being drawn.
+    pub color: Option<Color>,
 }
 
 /// A line sparkline painted inside a spreadsheet cell.
