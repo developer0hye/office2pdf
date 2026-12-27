@@ -3,8 +3,10 @@ use std::collections::{HashMap, HashSet};
 use std::io::Cursor;
 
 use crate::ir::Chart;
+use crate::ir::DrawingDescription;
 use crate::ir::LineCap;
 use crate::parser::chart_style::parse_chart_with_style;
+use crate::parser::drawing_description::AnchoredDescription;
 use crate::parser::drawingml::ThemeFontScheme;
 use crate::parser::xml_util;
 
@@ -109,6 +111,7 @@ pub(super) fn extract_charts_with_anchors(data: &[u8]) -> HashMap<String, Vec<Ra
                 {
                     chart.theme_accent_colors = theme_accents.clone();
                     chart.host = crate::ir::ChartHost::Spreadsheet;
+                    chart.description = geometry.description.clone();
                     theme_fonts.resolve_chart_text_fonts(&mut chart);
                     chart.user_shapes = crate::parser::chart_drawing::load_chart_user_shapes(
                         &mut archive,
@@ -467,9 +470,14 @@ pub(super) fn parse_drawing_chart_anchors(xml: &str) -> Vec<(ImageAnchorGeometry
     let mut to: Option<Corner> = None;
     let mut ext_emu: Option<(i64, i64)> = None;
     let mut chart_rid: Option<String> = None;
+    let mut description = AnchoredDescription::of(&[b"nvGraphicFramePr"]);
 
     loop {
-        match reader.read_event() {
+        let event = reader.read_event();
+        if let Ok(event) = &event {
+            description.observe(event);
+        }
+        match event {
             Ok(quick_xml::events::Event::Start(ref e)) => match e.local_name().as_ref() {
                 b"twoCellAnchor" | b"oneCellAnchor" | b"absoluteAnchor" => {
                     in_anchor = true;
@@ -568,6 +576,7 @@ pub(super) fn parse_drawing_chart_anchors(xml: &str) -> Vec<(ImageAnchorGeometry
                                 from_row_off_emu: from.row_off,
                                 to: to.map(|c| (c.col, c.col_off, c.row, c.row_off)),
                                 ext_emu,
+                                description: description.get(),
                             },
                             rid,
                         ));
@@ -607,6 +616,7 @@ pub(super) struct RawImageAnchor {
     pub(super) ext_emu: Option<(i64, i64)>,
     pub(super) data: Vec<u8>,
     pub(super) format: crate::ir::ImageFormat,
+    pub(super) description: DrawingDescription,
 }
 
 /// Extract anchored pictures per sheet from worksheet drawings.
@@ -698,6 +708,7 @@ pub(super) fn extract_images_with_anchors(
                         ext_emu: geometry.ext_emu,
                         data,
                         format,
+                        description: geometry.description,
                     });
             }
         }
@@ -732,7 +743,7 @@ fn decode_media(path: &str, bytes: Vec<u8>) -> Option<(Vec<u8>, crate::ir::Image
     }
 }
 
-/// Geometry captured from a single pic anchor before media resolution.
+/// What an anchor states of its drawing before media resolution.
 pub(super) struct ImageAnchorGeometry {
     pub(super) from_row: u32,
     pub(super) from_col: u32,
@@ -740,6 +751,7 @@ pub(super) struct ImageAnchorGeometry {
     pub(super) from_row_off_emu: i64,
     pub(super) to: Option<(u32, i64, u32, i64)>,
     pub(super) ext_emu: Option<(i64, i64)>,
+    pub(super) description: DrawingDescription,
 }
 
 /// The size that a oneCellAnchor or an absoluteAnchor states in `element`, its
@@ -812,9 +824,14 @@ pub(super) fn parse_drawing_image_anchors(xml: &str) -> Vec<(ImageAnchorGeometry
     // rule `blip_embed_rid` follows for `r:embed`.
     let mut in_blip = false;
     let mut ext_lst_depth: u32 = 0;
+    let mut description = AnchoredDescription::of(&[b"nvPicPr"]);
 
     loop {
-        match reader.read_event() {
+        let event = reader.read_event();
+        if let Ok(event) = &event {
+            description.observe(event);
+        }
+        match event {
             Ok(quick_xml::events::Event::Start(ref e)) => match e.local_name().as_ref() {
                 b"twoCellAnchor" | b"oneCellAnchor" | b"absoluteAnchor" => {
                     in_anchor = true;
@@ -910,6 +927,7 @@ pub(super) fn parse_drawing_image_anchors(xml: &str) -> Vec<(ImageAnchorGeometry
                                 from_row_off_emu: from.row_off,
                                 to: to.map(|c| (c.col, c.col_off, c.row, c.row_off)),
                                 ext_emu,
+                                description: description.get(),
                             },
                             PictureBlip {
                                 rid,
@@ -1379,6 +1397,7 @@ fn parse_drawing_text_boxes_with_theme_lines(
                                     from_row_off_emu: from.row_off,
                                     to: to.map(|c| (c.col, c.col_off, c.row, c.row_off)),
                                     ext_emu,
+                                    description: DrawingDescription::default(),
                                 },
                                 paragraphs: std::mem::take(&mut paragraphs),
                                 fill,
@@ -1595,9 +1614,14 @@ fn parse_drawing_line_shapes_with_theme_lines(
     let mut to: Option<Corner> = None;
     let mut ext_emu: Option<(i64, i64)> = None;
     let mut pending = PendingLine::default();
+    let mut description = AnchoredDescription::of(&[b"nvSpPr", b"nvCxnSpPr"]);
 
     loop {
-        match reader.read_event() {
+        let event = reader.read_event();
+        if let Ok(event) = &event {
+            description.observe(event);
+        }
+        match event {
             Ok(quick_xml::events::Event::Start(ref e)) => {
                 let local = e.local_name();
                 match local.as_ref() {
@@ -1759,6 +1783,7 @@ fn parse_drawing_line_shapes_with_theme_lines(
                                     from_row_off_emu: from.row_off,
                                     to: to.map(|c| (c.col, c.col_off, c.row, c.row_off)),
                                     ext_emu,
+                                    description: description.get(),
                                 },
                                 stroke: BorderSide {
                                     width: pending.width_pt,

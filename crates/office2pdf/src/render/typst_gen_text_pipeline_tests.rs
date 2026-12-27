@@ -394,6 +394,7 @@ fn test_generate_shape_shadow_all_kinds() {
                     shadow: Some(shadow.clone()),
                     top_bevel: None,
                     rotation_deg: None,
+                    description: Default::default(),
                 }),
             }],
             background_color: None,

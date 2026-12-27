@@ -101,7 +101,9 @@ tagged: boolean,
 /**
  * Enable PDF/UA (Universal Accessibility) compliance. Implies `tagged: true`.
  * Combines tagged PDF with the PDF/UA-1 standard for full accessibility compliance.
- * PDF/UA-1 requires a title: see `fallback_title`.
+ * PDF/UA-1 requires a title: see `fallback_title`. It also requires a description
+ * of every picture: one that the document does not describe gets its name there, or
+ * "Picture", and a [`crate::error::ConvertWarning`] names it.
  */
 pdf_ua: boolean, 
 /**

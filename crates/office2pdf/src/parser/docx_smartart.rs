@@ -290,6 +290,8 @@ fn load_frame<R: Read + Seek>(
             effect_extent: frame.effect_extent,
             elements,
             anchor: frame.anchor,
+            // The scan of the pictures reads it, with that of every other drawing.
+            description: Default::default(),
         })
     })();
     if recovered.is_none() {

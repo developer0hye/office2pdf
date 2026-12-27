@@ -21,6 +21,7 @@ mod docx_story_parts;
 mod docx_story_scans;
 mod docx_toggles;
 mod docx_vml_pictures;
+mod drawing_description;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;
 #[path = "pptx_emf.rs"]

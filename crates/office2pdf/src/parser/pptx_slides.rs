@@ -8,6 +8,8 @@ use super::package::{
 use super::placeholders::PlaceholderGeometryMap;
 use super::preset_geometry::{is_preset, preset_geometry};
 use super::*;
+use crate::ir::DrawingDescription;
+use crate::parser::drawing_description::{DrawingDescriptions, describe_parts, read_property};
 use crate::parser::drawingml::{mirror_outline, mirrored_angle};
 use crate::parser::xml_util::OOXML_XML_VERSION;
 
@@ -143,7 +145,7 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
     for sa_ref in &smartart_refs {
         // Prefer the pre-rendered drawing cache (the real shapes PowerPoint
         // laid out); fall back to a structured node list when absent.
-        let drawing_elems: Vec<FixedElement> =
+        let mut drawing_elems: Vec<FixedElement> =
             load_smartart_drawing(slide_path, archive, &sa_ref.data_rid)
                 .map(|(xml, images)| {
                     parse_smartart_drawing(
@@ -157,6 +159,7 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
                 })
                 .unwrap_or_default();
         if !drawing_elems.is_empty() {
+            describe_parts(&mut drawing_elems, 0, &sa_ref.description);
             elements.extend(drawing_elems);
         } else if let Some(items) = smartart_data.get(&sa_ref.data_rid) {
             elements.push(FixedElement {
@@ -166,6 +169,7 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
                 height: emu_to_pt(sa_ref.cy),
                 kind: FixedElementKind::SmartArt(SmartArt {
                     items: items.clone(),
+                    description: sa_ref.description.clone(),
                 }),
             });
         }
@@ -375,6 +379,7 @@ fn collect_chart_elements<R: Read + std::io::Seek>(
                 let mut chart: Chart = chart.clone();
                 chart.theme_accent_colors = theme_accents.clone();
                 chart.host = crate::ir::ChartHost::Presentation;
+                chart.description = c_ref.description.clone();
                 theme_fonts.resolve_chart_text_fonts(&mut chart);
                 FixedElement {
                     x: emu_to_pt(c_ref.x),
@@ -500,6 +505,11 @@ fn build_background_image_element<R: Read + std::io::Seek>(
             shadow: None,
             paragraph_spacing: None,
             paragraph_indent: None,
+            // A background says nothing, and the document has no place to describe it.
+            description: DrawingDescription {
+                is_decorative: true,
+                ..DrawingDescription::default()
+            },
         }),
     })
 }
@@ -1298,6 +1308,7 @@ fn finalize_shape(
                     stroke_opacity: effective_ln_alpha,
                     shadow: shape.shadow.take(),
                     top_bevel: shape.top_bevel.take(),
+                    description: Default::default(),
                 };
                 elements.extend(outline_elements(shape, outlines, paint));
             }
@@ -1413,6 +1424,7 @@ fn finalize_shape(
             stroke_opacity: effective_ln_alpha,
             shadow: shape.shadow.take(),
             top_bevel: shape.top_bevel.take(),
+            description: Default::default(),
         };
         outline_elements(shape, shape_outlines(shape), paint)
     }
@@ -1781,6 +1793,7 @@ fn finalize_picture(
                     shadow: pic.shadow.clone(),
                     paragraph_spacing: None,
                     paragraph_indent: None,
+                    description: Default::default(),
                 }),
             }
         })
@@ -4053,13 +4066,7 @@ fn group_click_action(
     group_body_start: usize,
 ) -> Option<crate::ir::LinkTarget> {
     ctx.links?;
-    let rest: &str = xml.get(group_body_start..)?;
-    // The group's first child is `p:nvGrpSpPr`; read up to its end tag, the
-    // second `nvGrpSpPr` after the opening one.
-    let opening: usize = rest.find("nvGrpSpPr")?;
-    let closing: usize = opening + 1 + rest[opening + 1..].find("nvGrpSpPr>")?;
-    let non_visual: &str = &rest[..closing];
-    let mut reader = Reader::from_str(non_visual);
+    let mut reader = Reader::from_str(group_properties(xml, group_body_start)?);
     loop {
         match reader.read_event() {
             Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e))
@@ -4071,6 +4078,30 @@ fn group_click_action(
             _ => {}
         }
     }
+}
+
+/// The `p:nvGrpSpPr` of a group, whose content starts at `group_body_start`.
+fn group_properties(xml: &str, group_body_start: usize) -> Option<&str> {
+    let rest: &str = xml.get(group_body_start..)?;
+    // It is the first child; read up to its end tag, the second `nvGrpSpPr` after the
+    // opening one.
+    let opening: usize = rest.find("nvGrpSpPr")?;
+    let closing: usize = opening + 1 + rest[opening + 1..].find("nvGrpSpPr>")?;
+    Some(&rest[..closing])
+}
+
+/// What a group about to be consumed whole by its handler says about its shapes.
+fn group_description(xml: &str, group_body_start: usize) -> DrawingDescription {
+    let mut description = DrawingDescription::default();
+    let mut reader = Reader::from_str(group_properties(xml, group_body_start).unwrap_or_default());
+    while let Ok(event) = reader.read_event() {
+        match event {
+            Event::Start(ref e) | Event::Empty(ref e) => read_property(&mut description, e),
+            Event::Eof => break,
+            _ => {}
+        }
+    }
+    description
 }
 
 /// Parse content whose alternate branches were already selected in the full
@@ -4086,6 +4117,7 @@ pub(super) fn parse_slide_xml_inner<'a>(
     parser.skip_placeholders = skip_placeholders;
     parser.placeholder_geometry = placeholder_geometry;
     let mut shape_links = ShapeLinkTracker::default();
+    let mut descriptions = DrawingDescriptions::default();
 
     loop {
         match reader.read_event() {
@@ -4096,15 +4128,23 @@ pub(super) fn parse_slide_xml_inner<'a>(
                     // The group handler consumes the whole subtree, so its
                     // action is read ahead and its area is what it produced.
                     let start: usize = parser.elements.len();
-                    let action = group_click_action(ctx, xml, reader.buffer_position() as usize);
+                    let body_start: usize = reader.buffer_position() as usize;
+                    let action = group_click_action(ctx, xml, body_start);
                     parser.handle_start(&mut reader, e);
+                    describe_parts(
+                        &mut parser.elements,
+                        start,
+                        &group_description(xml, body_start),
+                    );
                     if let Some(target) = action {
                         shape_links.add_area(&parser.elements[start..], target);
                     }
                     continue;
                 }
+                descriptions.read(e);
                 if is_linkable_shape(local) {
                     shape_links.open_shape(&parser.elements);
+                    descriptions.open(&parser.elements);
                 } else if local == b"cNvPr" && !shape_links.open.is_empty() {
                     shape_links.in_non_visual_props += 1;
                 } else if local == b"hlinkClick" {
@@ -4115,6 +4155,7 @@ pub(super) fn parse_slide_xml_inner<'a>(
                 parser.handle_start(&mut reader, e);
             }
             Ok(Event::Empty(ref e)) => {
+                descriptions.read(e);
                 if e.local_name().as_ref() == b"hlinkClick" {
                     observe_click_action(ctx, e, &mut parser, &mut shape_links);
                 }
@@ -4136,6 +4177,7 @@ pub(super) fn parse_slide_xml_inner<'a>(
                 parser.handle_end(local);
                 if is_linkable_shape(local) {
                     shape_links.close_shape(&parser.elements);
+                    descriptions.close(&mut parser.elements);
                 } else if local == b"cNvPr" && shape_links.in_non_visual_props > 0 {
                     shape_links.in_non_visual_props -= 1;
                 }

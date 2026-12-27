@@ -285,6 +285,7 @@ fn test_render_document_with_image() {
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             })],
             header: None,
             footer: None,
@@ -342,6 +343,7 @@ fn test_render_document_image_mixed_with_text() {
                     shadow: None,
                     paragraph_spacing: None,
                     paragraph_indent: None,
+                    description: Default::default(),
                 }),
                 Block::Paragraph(Paragraph {
                     style: ParagraphStyle::default(),

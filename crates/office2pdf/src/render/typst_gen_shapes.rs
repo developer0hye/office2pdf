@@ -12,6 +12,17 @@ pub(super) fn generate_shape(
     height: f64,
     ctx: &mut GenCtx,
 ) {
+    if shape.description.is_decorative {
+        // A reader passes over a shape anyway.
+        write_shape(out, shape, width, height, ctx);
+    } else {
+        descriptions::write_described(out, &shape.description, ctx, |out, ctx| {
+            write_shape(out, shape, width, height, ctx);
+        });
+    }
+}
+
+fn write_shape(out: &mut String, shape: &Shape, width: f64, height: f64, ctx: &mut GenCtx) {
     // Render shadow as offset duplicate before main shape
     if let Some(shadow) = &shape.shadow {
         write_shadow_shape(out, shape, width, height, shadow, ctx);
@@ -638,6 +649,7 @@ fn write_crisp_outline_shadow(
         stroke_opacity: Some(shadow.opacity.clamp(0.0, 1.0) * source.stroke_alpha),
         shadow: None,
         top_bevel: None,
+        description: Default::default(),
     };
     let _ = write!(
         out,

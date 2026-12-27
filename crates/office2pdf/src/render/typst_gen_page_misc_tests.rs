@@ -1362,6 +1362,7 @@ fn multiline_sheet_footer_keeps_text_clear_of_inline_picture() {
             shadow: None,
             paragraph_spacing: None,
             paragraph_indent: None,
+            description: Default::default(),
         }));
     let output = generate_typst(&make_doc(vec![page])).unwrap();
     let painted = compiled_paint_sequence(&output.source, &output.images, 0).unwrap();
@@ -2120,6 +2121,7 @@ fn sales_bar_chart() -> crate::ir::Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -2413,6 +2415,7 @@ fn sheet_page_with_chart_print_scale(print_scale: f64) -> SheetPage {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
 
     SheetPage {
@@ -2503,6 +2506,7 @@ fn test_table_page_with_chart_at_end() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
 
     let page = Page::Sheet(SheetPage {
@@ -6874,6 +6878,7 @@ fn a_page_anchored_header_shape_reserves_space_without_measurable_text_metrics()
                 stroke_opacity: None,
                 shadow: None,
                 top_bevel: None,
+                description: Default::default(),
             }),
             frame: HeaderFooterFrame {
                 x: Some(0.0),
@@ -7382,6 +7387,7 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
         // Wider than the 595.28pt page, centred, so it hangs off both edges.
         width: 609.12,
@@ -7499,6 +7505,7 @@ fn a_page_setup_clears_what_the_one_before_it_drew() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         }),
         width: 100.0,
         height: 20.0,
@@ -8130,6 +8137,7 @@ fn test_sheet_line_shape_paints_as_a_stroked_line_in_the_drawing_layer() {
             stroke_opacity: None,
             shadow: None,
             top_bevel: None,
+            description: Default::default(),
         },
     });
     let source = generate_typst(&make_doc(vec![Page::Sheet(sheet)]))
@@ -8220,6 +8228,7 @@ fn sheet_with_a_picture_over_a_filled_panel() -> Page {
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             },
         }],
         text_boxes: Vec::new(),

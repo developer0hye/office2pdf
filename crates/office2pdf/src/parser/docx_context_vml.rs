@@ -1,3 +1,4 @@
+use crate::parser::drawing_description::stated;
 use crate::parser::xml_util::{event_text, parse_hex_color};
 use std::cell::Cell;
 
@@ -5,8 +6,8 @@ use quick_xml::Reader;
 use quick_xml::events::BytesStart;
 
 use crate::ir::{
-    Alignment, Block, Color, HorizontalRule, HorizontalRulePaint, HorizontalRuleWidth, Paragraph,
-    ParagraphStyle, Run, TextStyle, WrapMode,
+    Alignment, Block, Color, DrawingDescription, HorizontalRule, HorizontalRulePaint,
+    HorizontalRuleWidth, Paragraph, ParagraphStyle, Run, TextStyle, WrapMode,
 };
 
 use super::super::media::{extract_vml_style_dimension, extract_vml_style_value};
@@ -126,6 +127,8 @@ fn vml_color(value: &str) -> Option<Color> {
 pub(in super::super) struct VmlTextBoxInfo {
     pub(in super::super) paragraphs: Vec<String>,
     pub(in super::super) wrap_mode: Option<WrapMode>,
+    /// What the `v:shape` says about itself.
+    pub(in super::super) description: DrawingDescription,
 }
 
 impl VmlTextBoxInfo {
@@ -169,6 +172,15 @@ impl VmlTextBoxContext {
     }
 }
 
+/// The `alt` of a `v:shape` and its `id`, which is the name unless Word made it up.
+fn shape_description(shape: &quick_xml::events::BytesStart<'_>) -> DrawingDescription {
+    DrawingDescription {
+        alt_text: stated(shape, b"alt"),
+        name: stated(shape, b"id").filter(|id| !id.starts_with("_x0000_")),
+        is_decorative: false,
+    }
+}
+
 /// One entry for every `v:shape` that the converter reaches, in the order it reaches
 /// them, with the text box that the shape holds, if any.
 fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
@@ -185,6 +197,7 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
     let mut current_picture_shapes: Vec<VmlTextBoxInfo> = Vec::new();
     let mut current_picture_wrap: Option<WrapMode> = None;
     let mut current_shape_paragraphs: Vec<String> = Vec::new();
+    let mut current_description = DrawingDescription::default();
     let mut current_paragraph_text: String = String::new();
 
     loop {
@@ -213,6 +226,7 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
                 }
                 b"shape" if pict_depth > 0 => {
                     if shape_depth == 0 {
+                        current_description = shape_description(element);
                         current_shape_paragraphs.clear();
                     }
                     shape_depth += 1;
@@ -232,7 +246,10 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
                 b"tab" if in_paragraph => current_paragraph_text.push('\t'),
                 b"br" if in_paragraph => current_paragraph_text.push('\n'),
                 b"shape" if pict_depth > 0 && shape_depth == 0 => {
-                    current_picture_shapes.push(VmlTextBoxInfo::default());
+                    current_picture_shapes.push(VmlTextBoxInfo {
+                        description: shape_description(element),
+                        ..VmlTextBoxInfo::default()
+                    });
                 }
                 b"wrap" if pict_depth > 0 => {
                     current_picture_wrap = extract_vml_wrap_mode_from_element(element);
@@ -262,6 +279,7 @@ fn scan_vml_text_boxes(xml: &str) -> Vec<VmlTextBoxInfo> {
                         current_picture_shapes.push(VmlTextBoxInfo {
                             paragraphs: std::mem::take(&mut current_shape_paragraphs),
                             wrap_mode: None,
+                            description: std::mem::take(&mut current_description),
                         });
                         in_text_box_content = false;
                         in_paragraph = false;

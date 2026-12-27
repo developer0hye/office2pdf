@@ -283,7 +283,9 @@ pub struct ConvertOptions {
     pub tagged: bool,
     /// Enable PDF/UA (Universal Accessibility) compliance. Implies `tagged: true`.
     /// Combines tagged PDF with the PDF/UA-1 standard for full accessibility compliance.
-    /// PDF/UA-1 requires a title: see `fallback_title`.
+    /// PDF/UA-1 requires a title: see `fallback_title`. It also requires a description
+    /// of every picture: one that the document does not describe gets its name there, or
+    /// "Picture", and a [`crate::error::ConvertWarning`] names it.
     pub pdf_ua: bool,
     /// Title of the PDF when the document states none, or only spaces. With `pdf_ua`,
     /// [`crate::convert_with_options`] uses the file name without its extension if this
@@ -341,10 +343,18 @@ impl ConvertOptions {
     /// out would break the table's structure (PDF/UA rejects it); a tagged
     /// PDF keeps every page.
     pub(crate) fn drops_blank_sheet_pages(&self) -> bool {
-        self.skip_empty_pages
-            && !self.tagged
-            && !self.pdf_ua
-            && !self.pdf_standard.is_some_and(PdfStandard::requires_tagging)
+        self.skip_empty_pages && !self.writes_tags()
+    }
+
+    /// Whether the PDF has structure tags, asked for or required.
+    pub(crate) fn writes_tags(&self) -> bool {
+        self.tagged || self.requires_descriptions()
+    }
+
+    /// Whether the output must describe every picture and equation: PDF/UA and the
+    /// accessible PDF/A levels do not allow one without.
+    pub(crate) fn requires_descriptions(&self) -> bool {
+        self.pdf_ua || self.pdf_standard.is_some_and(PdfStandard::requires_tagging)
     }
 
     /// The page-column cap to apply: `None` when every column prints.

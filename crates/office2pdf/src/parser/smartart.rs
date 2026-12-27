@@ -224,6 +224,8 @@ pub(crate) struct SmartArtRef {
     pub cy: i64,
     /// Relationship ID for the data model (r:dm from dgm:relIds).
     pub data_rid: String,
+    /// What the frame says about the diagram.
+    pub description: crate::ir::DrawingDescription,
 }
 
 /// Scan slide XML for SmartArt references within graphicFrame elements.
@@ -240,13 +242,19 @@ pub(crate) fn scan_smartart_refs(slide_xml: &str) -> Vec<SmartArtRef> {
     let mut gf_cx: i64 = 0;
     let mut gf_cy: i64 = 0;
     let mut in_gf_xfrm = false;
+    let mut description = crate::ir::DrawingDescription::default();
 
     loop {
-        match reader.read_event() {
+        let event = reader.read_event();
+        if let Ok(Event::Start(element) | Event::Empty(element)) = &event {
+            super::drawing_description::read_property(&mut description, element);
+        }
+        match event {
             Ok(Event::Start(ref e)) => {
                 let local = e.local_name();
                 match local.as_ref() {
                     b"graphicFrame" if !in_graphic_frame => {
+                        description = crate::ir::DrawingDescription::default();
                         in_graphic_frame = true;
                         gf_x = 0;
                         gf_y = 0;
@@ -315,6 +323,7 @@ pub(crate) fn scan_smartart_refs(slide_xml: &str) -> Vec<SmartArtRef> {
                                 cx: gf_cx,
                                 cy: gf_cy,
                                 data_rid: rid,
+                                description: description.clone(),
                             });
                         }
                     }

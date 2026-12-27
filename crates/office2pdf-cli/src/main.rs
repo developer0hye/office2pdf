@@ -165,7 +165,8 @@ struct Cli {
     tagged: bool,
 
     /// Produce PDF/UA-1 compliant output for universal accessibility (implies --tagged);
-    /// a document without a title gets its file name without the extension as the title
+    /// a document without a title gets its file name without the extension as the title,
+    /// and a picture without a description gets its name, with a warning
     #[arg(long = "pdf-ua")]
     pdf_ua: bool,
 

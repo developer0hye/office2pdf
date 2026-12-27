@@ -353,6 +353,7 @@ fn test_edge_image_only_docx() {
                 shadow: None,
                 paragraph_spacing: None,
                 paragraph_indent: None,
+                description: Default::default(),
             })],
             header: None,
             footer: None,

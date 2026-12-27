@@ -74,6 +74,7 @@ fn test_codegen_chart_bar_visual_bars() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -166,6 +167,7 @@ fn test_codegen_chart_axis_ticks_and_no_raw_floats() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -246,6 +248,7 @@ fn test_codegen_chart_pie_draws_a_pie() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -331,6 +334,7 @@ fn test_codegen_chart_line_trend_indicators() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -398,6 +402,7 @@ fn test_codegen_chart_empty_series() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -507,6 +512,7 @@ fn an_axis_chart_that_does_not_fit_moves_to_the_next_page_whole() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     })));
     let doc = make_doc(vec![make_flow_page(content)]);
 
@@ -585,6 +591,7 @@ fn a_bordered_chart_box_that_does_not_fit_moves_to_the_next_page_whole() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     })));
     let doc = make_doc(vec![make_flow_page(content)]);
 
@@ -620,6 +627,7 @@ fn test_smartart_codegen_flat_numbered_steps() {
                     sa_node("Step 2", 0),
                     sa_node("Step 3", 0),
                 ],
+                description: Default::default(),
             }),
         }],
     )]);
@@ -669,6 +677,7 @@ fn test_smartart_codegen_hierarchy_indented_tree() {
                     sa_node("VP Sales", 1),
                     sa_node("Dev Lead", 2),
                 ],
+                description: Default::default(),
             }),
         }],
     )]);
@@ -706,7 +715,10 @@ fn test_smartart_codegen_empty_items() {
             y: 0.0,
             width: 200.0,
             height: 100.0,
-            kind: FixedElementKind::SmartArt(SmartArt { items: vec![] }),
+            kind: FixedElementKind::SmartArt(SmartArt {
+                items: vec![],
+                description: Default::default(),
+            }),
         }],
     )]);
 
@@ -729,6 +741,7 @@ fn test_smartart_codegen_special_chars() {
             height: 100.0,
             kind: FixedElementKind::SmartArt(SmartArt {
                 items: vec![sa_node("Item #1", 0), sa_node("Price $10", 0)],
+                description: Default::default(),
             }),
         }],
     )]);
@@ -824,6 +837,7 @@ fn test_codegen_chart_line_plot() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let output = generate_typst(&doc).unwrap();
@@ -907,6 +921,7 @@ fn a_chart_too_tall_for_a_page_still_breaks_rather_than_overflowing() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let pages = page_texts(&doc);
@@ -1042,6 +1057,7 @@ fn stacked_support_chart(grouping: ChartGrouping) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -1228,6 +1244,7 @@ fn legend_chart(position: LegendPosition) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -1453,6 +1470,7 @@ fn a_declared_series_fill_reaches_the_bars() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
 
     let source = chart_source(chart);
@@ -1529,6 +1547,7 @@ fn a_series_without_a_fill_still_takes_the_palette() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
 
     let source = chart_source(chart);
@@ -1603,6 +1622,7 @@ fn per_point_fills_colour_each_bar_separately() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
 
     let source = chart_source(chart);
@@ -1676,6 +1696,7 @@ fn axis_titled_chart(category: Option<&str>, value: Option<&str>) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -1799,6 +1820,7 @@ fn labelled_chart(labels: DataLabels) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -1917,6 +1939,7 @@ fn pie_chart(values: Vec<f64>) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -2124,6 +2147,7 @@ fn test_chart_default_gridline_matches_powerpoint() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }))])]);
 
     let source = generate_typst(&doc).unwrap().source;
@@ -2303,6 +2327,7 @@ fn tick_mark_chart(
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -3035,6 +3060,7 @@ fn band_layout_chart(
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -3346,6 +3372,7 @@ fn two_series_bar_chart(theme_accent_colors: Vec<crate::ir::Color>) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -7906,6 +7933,7 @@ fn test_data_table_prints_a_series_number_format() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
     let source = chart_source(chart);
 
@@ -7981,6 +8009,7 @@ fn test_data_table_prints_a_declared_thousands_format() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
     let source = chart_source(chart);
 
@@ -8054,6 +8083,7 @@ fn test_data_table_without_a_number_format_prints_plainly() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
     let source = chart_source(chart);
 
@@ -8126,6 +8156,7 @@ fn test_a_currency_axis_label_is_escaped() {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     };
     let source = chart_source(chart);
 
@@ -8200,6 +8231,7 @@ fn single_series_chart(auto_title_deleted: bool) -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -8296,6 +8328,7 @@ fn automatic_title_chart(series_names: &[Option<&str>], auto_title_deleted: bool
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -9363,6 +9396,7 @@ fn combo_budget_chart() -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 
@@ -9628,6 +9662,7 @@ fn combo_line_and_scatter_chart() -> Chart {
         title_layout: None,
         plot_area_layout: None,
         user_shapes: Vec::new(),
+        description: Default::default(),
     }
 }
 

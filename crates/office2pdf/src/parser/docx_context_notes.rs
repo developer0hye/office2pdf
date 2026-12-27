@@ -14,8 +14,9 @@ use super::super::text::{
 use super::super::{ImageMap, extract_run_text};
 use super::picture::source_rectangle;
 use crate::error::ConvertWarning;
-use crate::ir::{ImageCrop, ImageData, InlineTextBox, TextStyle};
+use crate::ir::{DrawingDescription, ImageCrop, ImageData, InlineTextBox, TextStyle};
 use crate::parser::docx_small_capitals;
+use crate::parser::drawing_description::read_property;
 use crate::parser::units::{emu_to_pt, half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util::{event_text, parse_hex_color};
 
@@ -83,6 +84,8 @@ struct NotePicture {
     is_single: bool,
     relationship_id: Option<String>,
     crop: Option<ImageCrop>,
+    /// From its `wp:docPr`.
+    description: DrawingDescription,
 }
 
 impl NotePicture {
@@ -107,6 +110,7 @@ impl NotePicture {
             shadow: None,
             paragraph_spacing: None,
             paragraph_indent: None,
+            description: self.description,
         };
         Some(inline_picture_box(image, width, height))
     }
@@ -387,6 +391,11 @@ fn parse_notes_xml(
                         if let Some(picture) = picture.as_mut() {
                             picture.width_pt = extent_pt(attribute_value(element, b"cx"));
                             picture.height_pt = extent_pt(attribute_value(element, b"cy"));
+                        }
+                    }
+                    b"docPr" | b"decorative" => {
+                        if let Some(picture) = picture.as_mut() {
+                            read_property(&mut picture.description, element);
                         }
                     }
                     b"graphicData" => {
