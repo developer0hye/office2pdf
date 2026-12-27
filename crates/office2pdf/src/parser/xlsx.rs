@@ -1224,7 +1224,7 @@ impl XlsxParser {
         number_format_codes::restore_format_codes(&mut book, data);
 
         let metadata = extract_xlsx_metadata(&book);
-        let cond_fmt_hints = cond_fmt_raw::extract_cond_fmt_hints(data);
+        let cond_fmts = crate::parser::cond_fmt::read_cond_fmts(data, &book);
         let sparkline_groups = sparklines::extract_sparkline_groups(data);
         let sparklines_by_sheet = sparklines::resolve_sparklines(&book, &sparkline_groups);
         // umya drops `<alignment indent="N"/>`, so the levels come from the
@@ -1301,7 +1301,7 @@ impl XlsxParser {
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
                 normal_font.as_ref(),
-                cond_fmt_hints.get(sheet.get_name()),
+                cond_fmts.get(sheet.get_name()),
                 &defined_names,
                 table_styles.remove(sheet.get_name()).unwrap_or_default(),
                 Some(book.get_theme()),
@@ -1700,7 +1700,7 @@ impl Parser for XlsxParser {
 
         // Extract metadata from umya-spreadsheet properties
         let metadata = extract_xlsx_metadata(&book);
-        let cond_fmt_hints = cond_fmt_raw::extract_cond_fmt_hints(data);
+        let cond_fmts = crate::parser::cond_fmt::read_cond_fmts(data, &book);
         let sparkline_groups = sparklines::extract_sparkline_groups(data);
         let sparklines_by_sheet = sparklines::resolve_sparklines(&book, &sparkline_groups);
         // umya drops `<alignment indent="N"/>`, so the levels come from the
@@ -1775,7 +1775,7 @@ impl Parser for XlsxParser {
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
                 normal_font.as_ref(),
-                cond_fmt_hints.get(sheet.get_name()),
+                cond_fmts.get(sheet.get_name()),
                 &defined_names,
                 table_styles.remove(sheet.get_name()).unwrap_or_default(),
                 Some(book.get_theme()),

@@ -4,7 +4,7 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use crate::ir::{Block, Paragraph, ParagraphStyle, Run, TableRow};
-use crate::parser::cond_fmt::build_cond_fmt_overrides;
+use crate::parser::cond_fmt::{SheetCondFmts, build_cond_fmt_overrides};
 use crate::parser::number_format::{Fit, Formatted, NumberFormats};
 
 use super::cell_text::{
@@ -3629,13 +3629,13 @@ pub(super) fn resolve_column_unit_pt(
 /// in the native export (issue #1229).
 ///
 /// A value-less cell that paints a fill or border remains part of the printed
-/// grid. The same applies to visible conditional formatting and a table style
-/// whose band or rules cover otherwise empty cells.
+/// grid. The same applies to a table style whose band or rules cover otherwise
+/// empty cells, but not to conditional formatting: a rule that fills blank
+/// cells past the last value prints no more columns or rows.
 fn inferred_printed_max_col(
     sheet: &umya_spreadsheet::Worksheet,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
-    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
 ) -> u32 {
     let cell_max: u32 = sheet
         .get_cell_collection()
@@ -3653,16 +3653,8 @@ fn inferred_printed_max_col(
         .filter_map(|style| style.painted_end_col())
         .max()
         .unwrap_or(0);
-    let conditional_max: u32 = cond_fmt_overrides
-        .iter()
-        .filter(|(_, ovr)| {
-            ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some()
-        })
-        .map(|(&(col, _), _)| col)
-        .max()
-        .unwrap_or(0);
 
-    cell_max.max(table_max).max(conditional_max)
+    cell_max.max(table_max)
 }
 
 /// Last row that contributes visible sheet ink, by the same test
@@ -3681,7 +3673,6 @@ fn inferred_printed_max_row(
     sheet: &umya_spreadsheet::Worksheet,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
-    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
 ) -> u32 {
     let cell_max: u32 = sheet
         .get_cell_collection()
@@ -3695,16 +3686,8 @@ fn inferred_printed_max_row(
         .filter_map(|style| style.painted_end_row())
         .max()
         .unwrap_or(0);
-    let conditional_max: u32 = cond_fmt_overrides
-        .iter()
-        .filter(|(_, ovr)| {
-            ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some()
-        })
-        .map(|(&(_, row), _)| row)
-        .max()
-        .unwrap_or(0);
 
-    cell_max.max(table_max).max(conditional_max)
+    cell_max.max(table_max)
 }
 
 /// The cell test of [`inferred_printed_max_row`].
@@ -3729,7 +3712,6 @@ fn any_printed_cell_shows(
     sheet: &umya_spreadsheet::Worksheet,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
-    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
     sparklines: &HashMap<(u32, u32), crate::ir::SparklineInfo>,
     merge_tops: &HashMap<(u32, u32), MergeInfo>,
     hidden: &HiddenTracks,
@@ -3753,10 +3735,6 @@ fn any_printed_cell_shows(
         || table_styles
             .iter()
             .any(|style| style.paints_where(shows_column, shows_row))
-        || cond_fmt_overrides.iter().any(|(&at, ovr)| {
-            shows(at)
-                && (ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some())
-        })
         || sparklines.keys().any(|&at| shows(at))
 }
 
@@ -3901,7 +3879,7 @@ fn spill_reach_max_col(
 pub(super) fn prepare_sheet_context(
     sheet: &umya_spreadsheet::Worksheet,
     normal_font: Option<&NormalFont>,
-    raw_cond_fmt_hints: Option<&super::cond_fmt_raw::RawCondFmtHints>,
+    cond_fmts: Option<&SheetCondFmts<'_>>,
     defined_names: &HashMap<String, String>,
     table_styles: Vec<crate::parser::xlsx::tables::TableStyleRange>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
@@ -3924,17 +3902,10 @@ pub(super) fn prepare_sheet_context(
     }
 
     let print_area = find_print_area(sheet);
-    let cond_fmt_overrides = build_cond_fmt_overrides(
-        sheet,
-        raw_cond_fmt_hints,
-        defined_names,
-        theme,
-        number_formats,
-    );
     let mut max_col: u32 = if print_area.is_some() {
         worksheet_max_col
     } else {
-        inferred_printed_max_col(sheet, theme, &table_styles, &cond_fmt_overrides)
+        inferred_printed_max_col(sheet, theme, &table_styles)
     }
     .max(sparkline_max_col);
     if max_col == 0 && print_area.is_none() {
@@ -3945,8 +3916,7 @@ pub(super) fn prepare_sheet_context(
     // the dimension's rows. TODO(#2479): bound those rows by the drawings'
     // bottom edge as well.
     if print_area.is_none() && !has_drawings {
-        max_row = inferred_printed_max_row(sheet, theme, &table_styles, &cond_fmt_overrides)
-            .max(sparkline_max_row);
+        max_row = inferred_printed_max_row(sheet, theme, &table_styles).max(sparkline_max_row);
     }
 
     // Expand grid to include the extent of all merged ranges
@@ -3983,7 +3953,6 @@ pub(super) fn prepare_sheet_context(
             sheet,
             theme,
             &table_styles,
-            &cond_fmt_overrides,
             &sparklines,
             &merge_tops,
             &hidden,
@@ -4013,6 +3982,18 @@ pub(super) fn prepare_sheet_context(
         );
         (1, max_col, 1, max_row)
     };
+    let cond_fmt_overrides = build_cond_fmt_overrides(
+        sheet,
+        cond_fmts,
+        defined_names,
+        theme,
+        CellRange {
+            start_col: col_start,
+            start_row: row_start,
+            end_col: col_end,
+            end_row: row_end,
+        },
+    );
 
     let column_widths: Vec<f64> = (col_start..=col_end)
         .map(|col| {
