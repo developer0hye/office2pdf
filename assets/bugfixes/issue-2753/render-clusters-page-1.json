@@ -1,0 +1,1767 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 111.5136,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 110.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-be4647888b44",
+      "region": "top"
+    },
+    {
+      "area_pt2": 105.2928,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 126.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-ff61a7382927",
+      "region": "top"
+    },
+    {
+      "area_pt2": 103.68,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.04,
+        "x": 218.4,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-730b2124a810",
+      "region": "top"
+    },
+    {
+      "area_pt2": 103.4496,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 15.36,
+        "x": 398.88,
+        "y": 451.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-c6fac101193c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 101.1456,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 480.96,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f250cb556805",
+      "region": "right"
+    },
+    {
+      "area_pt2": 101.1456,
+      "bbox_pt": {
+        "height": 15.36,
+        "width": 14.4,
+        "x": 337.92,
+        "y": 452.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f5fa7d1b2b9c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 100.9152,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 93.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-215c3e6bcb62",
+      "region": "top"
+    },
+    {
+      "area_pt2": 97.6896,
+      "bbox_pt": {
+        "height": 14.88,
+        "width": 15.36,
+        "x": 337.92,
+        "y": 476.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-a56427a4b8f9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 96.9984,
+      "bbox_pt": {
+        "height": 16.32,
+        "width": 15.36,
+        "x": 398.88,
+        "y": 499.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-5901a47a63b6",
+      "region": "right"
+    },
+    {
+      "area_pt2": 96.0768,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 16.32,
+        "x": 398.88,
+        "y": 475.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-795b69641bd9",
+      "region": "right"
+    },
+    {
+      "area_pt2": 94.9248,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-540e77c4ee6b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 89.1648,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.56,
+        "x": 480.96,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-0914e7848d22",
+      "region": "right"
+    },
+    {
+      "area_pt2": 88.704,
+      "bbox_pt": {
+        "height": 15.84,
+        "width": 14.4,
+        "x": 337.92,
+        "y": 500.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-1d1b056c150b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 80.64,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-39f84292702f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 80.64,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 397.92,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-c056a0b5cf01",
+      "region": "right"
+    },
+    {
+      "area_pt2": 80.4096,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 9.6,
+        "x": 400.8,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-38503bcaf007",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 80.1792,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 480.96,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-51270719185f",
+      "region": "right"
+    },
+    {
+      "area_pt2": 79.488,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 398.4,
+        "y": 94.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-25216a82599e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 78.5664,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.52,
+        "x": 501.6,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-b0e52b68ae6a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 77.6448,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.52,
+        "x": 97.92,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-17a6f576ea34",
+      "region": "left"
+    },
+    {
+      "area_pt2": 77.6448,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.52,
+        "x": 157.92,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-9530628a7c39",
+      "region": "left"
+    },
+    {
+      "area_pt2": 77.6448,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 11.52,
+        "x": 37.92,
+        "y": 480.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-6d01c731c6c0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 77.184,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 9.6,
+        "x": 160.8,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-24cd32b09dd2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 72.3456,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 158.4,
+        "y": 384.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-83bc05fb08a7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 71.424,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 277.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-680c06030212",
+      "region": "top"
+    },
+    {
+      "area_pt2": 68.8896,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 10.56,
+        "x": 501.6,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-91c896ae4069",
+      "region": "right"
+    },
+    {
+      "area_pt2": 66.816,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-38dc053b4ad3",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 66.1248,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.56,
+        "x": 38.4,
+        "y": 353.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-a4905fd54fb0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 64.7424,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 277.92,
+        "y": 93.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-17f4fa5b3915",
+      "region": "top"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.56,
+        "x": 501.6,
+        "y": 456.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-93b5cbdb855d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 63.5904,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 397.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-05a9fbac325b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 10.56,
+        "x": 37.92,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-ac505f7e1606",
+      "region": "left"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f50d34df3399",
+      "region": "left"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 10.56,
+        "x": 157.92,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-e549ed2a1f96",
+      "region": "left"
+    },
+    {
+      "area_pt2": 60.3648,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-ff791993632e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 397.92,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-2d7a81a8f2c8",
+      "region": "right"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 277.92,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-684194ed3ec2",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 93.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-277d16e04058",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 59.2128,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-c4068cb27541",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 58.9824,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-1cd278c473dc",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 58.9824,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-d6bed5baa26e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-93b1182f3195",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 58.5216,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.56,
+        "x": 38.4,
+        "y": 337.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-faa9e0cbc441",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 37.92,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-734b5ae0af0b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 157.92,
+        "y": 93.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-e695b389e419",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 157.92,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-7029822d6dc3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 456.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-026946183be6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.56,
+        "x": 37.92,
+        "y": 456.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-5fc29a37edf0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 57.3696,
+      "bbox_pt": {
+        "height": 12.0,
+        "width": 10.56,
+        "x": 157.92,
+        "y": 456.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-5fea7e23472f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 277.92,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-82fa75295faf",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.56,
+        "x": 277.92,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-6cfceba25ca9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-c6370554c6b0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-542dd3afba17",
+      "region": "top"
+    },
+    {
+      "area_pt2": 55.9872,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 337.92,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-0410cafdc6ea",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.8352,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-94ac94f39006",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.6048,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 277.92,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-65ecf85c6706",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.6048,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-efd3f50f4055",
+      "region": "top"
+    },
+    {
+      "area_pt2": 53.6832,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 277.92,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-8f72412447e9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.992,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 157.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-cdc654eef838",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 51.6096,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 9.12,
+        "x": 276.96,
+        "y": 481.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-fe22a12409cd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 50.2272,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.52,
+        "x": 217.92,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-209b46038cce",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 400.8,
+        "y": 240.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-fdeb2a9c5754",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 160.8,
+        "y": 224.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f547900fd03c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 277.92,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f3259b740476",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.3056,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 11.52,
+        "x": 37.92,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-d32a9984f81a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.08,
+        "x": 158.4,
+        "y": 368.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-e1d128baf881",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 37.92,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-946ea1bc2954",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 277.92,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-246631af5ed4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 450.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-33b5fa78b0c6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.6192,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 37.92,
+        "y": 93.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-6c39e91e1d85",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 45.3888,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 8.64,
+        "x": 276.96,
+        "y": 505.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-5278dcb470e5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 277.92,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-dfeadae02fa4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 217.92,
+        "y": 474.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-a40a6b965690",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.928,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-fa2e7c28636d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-4caec8617924",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 498.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-6398d5155bfd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.64,
+        "x": 276.96,
+        "y": 457.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-13a785f56005",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 367.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f86acba244af",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.624,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 217.92,
+        "y": 319.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-458fa5cd401a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 42.1632,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-43cfaf57effa",
+      "region": "center"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-4ce989b9bc92",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 10.56,
+        "x": 38.4,
+        "y": 321.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-cd684b1d5d69",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.0112,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-aafc04c8c553",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 37.92,
+        "y": 238.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-0038f044fcb2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 37.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-f2ef2db646da",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.52,
+        "x": 337.92,
+        "y": 351.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-1d935ae6ff0b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 125.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-098ab1698a45",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.168,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 337.92,
+        "y": 206.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-2d55278de66c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 10.56,
+        "x": 277.92,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-50e51e2ff142",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 457.92,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-fa60dd76c36b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 11.04,
+        "x": 37.92,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-8f101be13adf",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 9.6,
+        "x": 158.4,
+        "y": 357.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-aba19d6b78b4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.7904,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 340.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-5eded0082a69",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.8688,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-283a376a7203",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 10.08,
+        "x": 98.4,
+        "y": 354.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-bb356ae84392",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-419231c7d26f",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.256,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.52,
+        "x": 337.92,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-6b62e1853a9e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 3.36,
+        "x": 402.24,
+        "y": 109.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-1b52f4464029",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.56,
+        "x": 97.92,
+        "y": 93.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-88731ec9d81d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 188.64,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of glyph edges, the cut descenders of the headings, and the small numbers of the last block, which stand 1pt lower than in Excel because Excel raises the baseline of a row that holds a larger font."
+      },
+      "id": "p1-f466fd04086d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.5648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 98.4,
+        "y": 324.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-33817f6bff28",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.56,
+        "x": 337.92,
+        "y": 190.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-327a5c19b663",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 49.92,
+        "y": 482.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of glyph edges, the cut descenders of the headings, and the small numbers of the last block, which stand 1pt lower than in Excel because Excel raises the baseline of a row that holds a larger font."
+      },
+      "id": "p1-065f9213702a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 124.32,
+        "y": 482.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of glyph edges, the cut descenders of the headings, and the small numbers of the last block, which stand 1pt lower than in Excel because Excel raises the baseline of a row that holds a larger font."
+      },
+      "id": "p1-963fae3f6612",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 50.4,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of glyph edges, the cut descenders of the headings, and the small numbers of the last block, which stand 1pt lower than in Excel because Excel raises the baseline of a row that holds a larger font."
+      },
+      "id": "p1-0c8ef1f4efb4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 124.32,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of glyph edges, the cut descenders of the headings, and the small numbers of the last block, which stand 1pt lower than in Excel because Excel raises the baseline of a row that holds a larger font."
+      },
+      "id": "p1-cb020ff3fd03",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 3.36,
+        "x": 400.8,
+        "y": 227.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-6b31eed744b0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 3.36,
+        "x": 160.8,
+        "y": 211.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Icons: Excel stretches bitmaps of 12 by 12 pixels, which blur or show steps at their edges; the same shapes are drawn here as vectors."
+      },
+      "id": "p1-632ccdaa3bd4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.1968,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 3.84,
+        "x": 331.2,
+        "y": 483.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of glyph edges, the cut descenders of the headings, and the small numbers of the last block, which stand 1pt lower than in Excel because Excel raises the baseline of a row that holds a larger font."
+      },
+      "id": "p1-55e1ae7ab611",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 109,
+    "duplicate": 0,
+    "total": 109,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1081,12 +1081,14 @@ fn bottom_aligned_spill_cell_anchors_its_line_box_at_the_bottom() {
     let result = generate_typst(&doc).unwrap().source;
     assert!(
         result.contains(&format!(
-            "place(left + bottom, dx: 0pt, dy: {}pt, box(width: 195pt, height: {}pt, clip: true)",
+            "place(left + bottom, dx: 0pt, dy: {}pt, box(width: 195pt, height: {}pt, outset: (bottom: {}pt), clip: true)",
             crate::render::typst_gen::tables::format_geometry(seat_shortfall_pt),
-            format_f64(line_box_height_pt)
+            format_f64(line_box_height_pt),
+            crate::render::typst_gen::tables::format_geometry(5.0 - seat_shortfall_pt)
         )),
         "bottom cell's spill box must anchor at the bottom, sized to its own line and \
-         dropped by the seat's remainder: {result}"
+         dropped by the seat's remainder, with a clip that lets the descenders reach the \
+         gridline: {result}"
     );
     assert!(
         result.contains(&format!(
@@ -1155,7 +1157,7 @@ fn center_aligned_spill_cell_sizes_its_clip_box_from_its_own_font() {
         let result = generate_typst(&doc).unwrap().source;
         assert!(
             result.contains(&format!(
-                "place(left + horizon, box(width: 195pt, height: {}pt, clip: true)",
+                "place(left + horizon, box(width: 195pt, height: {}pt, outset: (bottom: 5pt), clip: true)",
                 format_f64(line_box_height_pt)
             )),
             "a centred spill cell stays centred but is sized to its own line \
@@ -1187,7 +1189,7 @@ fn a_spill_clip_box_stops_at_the_cell_edge_its_anchor_faces() {
     let cases: [(Option<Alignment>, Insets, &str, f64); 4] = [
         // A symmetric synthetic pair, which is what exercises the rule: the
         // real sheet box is 3pt left against 2pt right (issue #1157), and the
-        // asymmetric case is the icon-set one below.
+        // far from symmetric case is the one below.
         (None, xlsx_test_padding(3.0), "left", 197.0),
         (Some(Alignment::Left), xlsx_test_padding(3.0), "left", 197.0),
         (
@@ -1202,8 +1204,8 @@ fn a_spill_clip_box_stops_at_the_cell_edge_its_anchor_faces() {
             "center",
             200.0,
         ),
-        // An icon-set cell reserves the icon's advance on the left, so its
-        // centre is 9.6pt right of the cell's (issue #652).
+        // A far from symmetric pair: with 12.6pt on the left and 3pt on the
+        // right, the centre of the text is 4.8pt right of the cell's.
     ];
     let icon_set_case: (Option<Alignment>, Insets, &str, f64) = (
         Some(Alignment::Center),

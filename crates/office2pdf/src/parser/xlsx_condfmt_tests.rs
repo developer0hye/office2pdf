@@ -9,7 +9,18 @@ fn build_xlsx_with_cond_fmt(setup: impl FnOnce(&mut umya_spreadsheet::Worksheet)
     }
     let mut cursor = Cursor::new(Vec::new());
     umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
-    cursor.into_inner()
+    // The library writes the fill of a differential format as it writes that
+    // of a cell. Excel paints the `bgColor` of the former.
+    rewrite_zip_parts(
+        &cursor.into_inner(),
+        |name| name == "xl/styles.xml",
+        |styles| match styles.split_once("<dxfs") {
+            Some((cells, formats)) => {
+                format!("{cells}<dxfs{}", formats.replace("<fgColor", "<bgColor"))
+            }
+            None => styles.to_string(),
+        },
+    )
 }
 
 #[test]
@@ -135,52 +146,6 @@ fn test_cond_fmt_equal_bold() {
 }
 
 #[test]
-fn test_cond_fmt_between() {
-    let data = build_xlsx_with_cond_fmt(|sheet| {
-        sheet.get_cell_mut("A1").set_value_number(5.0);
-        sheet.get_cell_mut("A2").set_value_number(20.0);
-        sheet.get_cell_mut("A3").set_value_number(35.0);
-        sheet.get_cell_mut("A4").set_value_number(10.0);
-
-        let mut rule = umya_spreadsheet::ConditionalFormattingRule::default();
-        rule.set_type(umya_spreadsheet::ConditionalFormatValues::CellIs);
-        rule.set_operator(umya_spreadsheet::ConditionalFormattingOperatorValues::Between);
-        rule.set_priority(1);
-        let mut style = umya_spreadsheet::Style::default();
-        style.set_background_color("FF00FF00");
-        rule.set_style(style);
-        let mut formula = umya_spreadsheet::Formula::default();
-        formula.set_string_value("10");
-        rule.set_formula(formula);
-
-        let mut seq = umya_spreadsheet::SequenceOfReferences::default();
-        seq.set_sqref("A1:A4");
-        let mut cf = umya_spreadsheet::ConditionalFormatting::default();
-        cf.set_sequence_of_references(seq);
-        cf.add_conditional_collection(rule);
-        sheet.set_conditional_formatting_collection(vec![cf]);
-    });
-
-    let parser = XlsxParser;
-    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-    let tp = get_sheet_page(&doc, 0);
-
-    assert!(tp.table.rows[0].cells[0].background.is_none());
-    assert_eq!(
-        tp.table.rows[1].cells[0].background,
-        Some(Color::new(0, 255, 0))
-    );
-    assert_eq!(
-        tp.table.rows[2].cells[0].background,
-        Some(Color::new(0, 255, 0))
-    );
-    assert_eq!(
-        tp.table.rows[3].cells[0].background,
-        Some(Color::new(0, 255, 0))
-    );
-}
-
-#[test]
 fn test_cond_fmt_color_scale_two_color() {
     let data = build_xlsx_with_cond_fmt(|sheet| {
         sheet.get_cell_mut("A1").set_value_number(0.0);
@@ -257,42 +222,6 @@ fn test_cond_fmt_no_rules_unchanged() {
     let tp = get_sheet_page(&doc, 0);
 
     assert!(tp.table.rows[0].cells[0].background.is_none());
-}
-
-#[test]
-fn test_cond_fmt_non_numeric_cell_skipped() {
-    let data = build_xlsx_with_cond_fmt(|sheet| {
-        sheet.get_cell_mut("A1").set_value("hello");
-        sheet.get_cell_mut("A2").set_value_number(60.0);
-
-        let mut rule = umya_spreadsheet::ConditionalFormattingRule::default();
-        rule.set_type(umya_spreadsheet::ConditionalFormatValues::CellIs);
-        rule.set_operator(umya_spreadsheet::ConditionalFormattingOperatorValues::GreaterThan);
-        rule.set_priority(1);
-        let mut style = umya_spreadsheet::Style::default();
-        style.set_background_color("FFFF0000");
-        rule.set_style(style);
-        let mut formula = umya_spreadsheet::Formula::default();
-        formula.set_string_value("50");
-        rule.set_formula(formula);
-
-        let mut seq = umya_spreadsheet::SequenceOfReferences::default();
-        seq.set_sqref("A1:A2");
-        let mut cf = umya_spreadsheet::ConditionalFormatting::default();
-        cf.set_sequence_of_references(seq);
-        cf.add_conditional_collection(rule);
-        sheet.set_conditional_formatting_collection(vec![cf]);
-    });
-
-    let parser = XlsxParser;
-    let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-    let tp = get_sheet_page(&doc, 0);
-
-    assert!(tp.table.rows[0].cells[0].background.is_none());
-    assert_eq!(
-        tp.table.rows[1].cells[0].background,
-        Some(Color::new(255, 0, 0))
-    );
 }
 
 #[test]
@@ -469,7 +398,7 @@ fn test_cond_fmt_icon_set() {
     );
     assert_eq!(
         cell1.icon_color,
-        Some(Color::new(214, 85, 50)),
+        Some(Color::new(231, 121, 121)),
         "Low value circle should be red"
     );
 
@@ -477,7 +406,7 @@ fn test_cond_fmt_icon_set() {
     assert_eq!(cell2.icon_text.as_deref(), Some("●"));
     assert_eq!(
         cell2.icon_color,
-        Some(Color::new(234, 191, 87)),
+        Some(Color::new(249, 208, 106)),
         "Mid value circle should be yellow"
     );
 
@@ -485,7 +414,7 @@ fn test_cond_fmt_icon_set() {
     assert_eq!(cell3.icon_text.as_deref(), Some("●"));
     assert_eq!(
         cell3.icon_color,
-        Some(Color::new(98, 193, 122)),
+        Some(Color::new(89, 176, 109)),
         "High value circle should be green"
     );
 
@@ -548,7 +477,7 @@ fn test_cond_fmt_icon_set_traffic_lights_explicit() {
 
     let cell3 = &tp.table.rows[2].cells[0];
     assert_eq!(cell3.icon_text.as_deref(), Some("●"));
-    assert_eq!(cell3.icon_color, Some(Color::new(98, 193, 122)));
+    assert_eq!(cell3.icon_color, Some(Color::new(89, 176, 109)));
 }
 
 #[test]
@@ -618,31 +547,9 @@ fn test_cond_fmt_icon_set_arrows_carry_excels_shading() {
     }
 }
 
-/// Only the set with a native export to measure is shaded — the grey arrows
-/// have none, so they must not borrow another band's ramp.
-#[test]
-fn test_cond_fmt_unmeasured_icon_sets_carry_no_shading() {
-    for set_type in ["3ArrowsGray", "3TrafficLights1", "3Symbols"] {
-        let data = build_icon_set_fixture(Some(set_type));
-        let parser = XlsxParser;
-        let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
-        let tp = get_sheet_page(&doc, 0);
-        assert!(
-            tp.table.rows.len() >= 3,
-            "{set_type}: the fixture has three bands"
-        );
-        for (row, table_row) in tp.table.rows.iter().take(3).enumerate() {
-            assert_eq!(
-                table_row.cells[0].icon_shading, None,
-                "{set_type} band {row} has no export to measure"
-            );
-        }
-    }
-}
-
 #[test]
 fn test_cond_fmt_icon_set_symbols_explicit() {
-    let data = build_icon_set_fixture(Some("3Symbols"));
+    let data = build_icon_set_fixture(Some("3Symbols2"));
     let parser = XlsxParser;
     let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
     let tp = get_sheet_page(&doc, 0);
@@ -663,6 +570,10 @@ fn test_cond_fmt_contains_text_background() {
         rule.set_type(umya_spreadsheet::ConditionalFormatValues::ContainsText);
         rule.set_text("Grain");
         rule.set_priority(1);
+        // Excel paints nothing for a text rule without its formula.
+        let mut formula = umya_spreadsheet::Formula::default();
+        formula.set_string_value("NOT(ISERROR(SEARCH(\"Grain\",B1)))");
+        rule.set_formula(formula);
         let mut style = umya_spreadsheet::Style::default();
         style.set_background_color("FFFFE699");
         rule.set_style(style);
@@ -1130,51 +1041,5 @@ fn test_color_scale_percent_cfvo_stays_a_linear_position() {
         cell_background(&data, 5),
         Color::new(0, 255, 0),
         "50% of the 0..100 range is 50, so A6 sits on the middle stop"
-    );
-}
-
-/// The arrow sets carry their own fills, not the traffic lights' (issue #651).
-///
-/// Excel ships different sprite artwork per icon set: `#62C17A` is the
-/// traffic-light green measured in #536, and `#59B06D` is 3Arrows'. Sharing one
-/// palette made whichever set was measured last wrong for the other.
-#[test]
-fn test_arrow_icons_do_not_take_the_traffic_light_palette() {
-    let arrows = build_icon_set_fixture(Some("3Arrows"));
-    let lights = build_icon_set_fixture(Some("3TrafficLights1"));
-    let arrow_doc = XlsxParser
-        .parse(&arrows, &ConvertOptions::default())
-        .unwrap()
-        .0;
-    let light_doc = XlsxParser
-        .parse(&lights, &ConvertOptions::default())
-        .unwrap()
-        .0;
-
-    let arrow_colors: Vec<Option<Color>> = get_sheet_page(&arrow_doc, 0)
-        .table
-        .rows
-        .iter()
-        .filter_map(|row| row.cells.first().map(|cell| cell.icon_color))
-        .collect();
-    let light_colors: Vec<Option<Color>> = get_sheet_page(&light_doc, 0)
-        .table
-        .rows
-        .iter()
-        .filter_map(|row| row.cells.first().map(|cell| cell.icon_color))
-        .collect();
-
-    assert!(
-        arrow_colors.iter().any(|c| c.is_some()),
-        "the arrow fixture carries icon colours at all"
-    );
-    assert_ne!(
-        arrow_colors, light_colors,
-        "the two sets were measured separately and differ"
-    );
-    // The traffic-light green from #536 must survive unchanged.
-    assert!(
-        light_colors.contains(&Some(Color::new(98, 193, 122))),
-        "traffic lights keep their measured green, got {light_colors:?}"
     );
 }

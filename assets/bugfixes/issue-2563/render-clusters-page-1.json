@@ -1,0 +1,295 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 363.8016,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 54.72,
+        "x": 40.8,
+        "y": 96.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-414d7db65bd0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 66.5856,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.96,
+        "x": 411.36,
+        "y": 409.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-3e6b66655dcd",
+      "region": "right"
+    },
+    {
+      "area_pt2": 60.3648,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 12.96,
+        "x": 411.36,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-7a2d02a29130",
+      "region": "right"
+    },
+    {
+      "area_pt2": 47.0016,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 6.72,
+        "x": 427.68,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line joins of the cell borders, below half a point."
+      },
+      "id": "p1-5a515705b25c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 44.2368,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 425.28,
+        "y": 409.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-06db652fd8a0",
+      "region": "right"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.24,
+        "x": 419.52,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line joins of the cell borders, below half a point."
+      },
+      "id": "p1-75f5146d2ae6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.4768,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.76,
+        "x": 460.8,
+        "y": 219.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line joins of the cell borders, below half a point."
+      },
+      "id": "p1-6195f8295bb8",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.1728,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 433.92,
+        "y": 409.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-451bb71c5e17",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 4.8,
+        "x": 440.16,
+        "y": 408.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-015625b002d3",
+      "region": "right"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 433.92,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-eb1aaed68240",
+      "region": "right"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 451.68,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line joins of the cell borders, below half a point."
+      },
+      "id": "p1-52d99a85bf4e",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 4.8,
+        "x": 440.16,
+        "y": 485.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-0eaa7c527d3a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 275.52,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-d8e5a4a4803a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 269.76,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-2ce6cf6cf346",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 7.68,
+        "x": 425.28,
+        "y": 487.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-f85aa16306d7",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.72,
+        "x": 151.2,
+        "y": 222.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-62381d34731e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 428.16,
+        "y": 491.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Text of a cell whose rule states Courier New 13 stands about 2pt higher than in Excel, and the text of the two merged cells 1.6 and 2.6pt higher."
+      },
+      "id": "p1-52841dbda957",
+      "region": "right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 17,
+    "duplicate": 0,
+    "total": 17,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

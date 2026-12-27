@@ -1,16 +1,45 @@
 use super::*;
 
-/// Build a context whose sheet is a closure over `(column, row)`.
+/// A closure over `(column, row)` is a workbook whose sheets are all alike,
+/// but for the one called `Missing`.
+impl<F: Fn(u32, u32) -> Value> CellSource for F {
+    fn value(&self, sheet: Option<&str>, column: u32, row: u32) -> Option<Value> {
+        (sheet != Some("Missing")).then(|| self(column, row))
+    }
+
+    fn area(&self, area: &Area, _is_fixed: bool) -> Option<Rc<AreaValues>> {
+        let cells: Vec<Value> = (area.start.1..=area.end.1)
+            .flat_map(|row| (area.start.0..=area.end.0).map(move |column| self(column, row)))
+            .collect();
+        let count: usize = cells.len();
+        let values: Vec<Value> = cells
+            .into_iter()
+            .filter(|value| *value != Value::Blank)
+            .collect();
+        let blanks: u64 = (count - values.len()) as u64;
+        Some(Rc::new(AreaValues::new(values, blanks)))
+    }
+
+    /// One table, whose column `Net amount` fills `B2:B4`.
+    fn table_column(&self, table: &str, column: &str) -> Option<Area> {
+        ((table, column) == ("Sales", "Net amount")).then_some(Area {
+            sheet: None,
+            start: (2, 2),
+            end: (2, 4),
+        })
+    }
+}
+
 fn context<'a>(
     cell: (u32, u32),
     names: &'a HashMap<String, String>,
-    value_at: &'a dyn Fn(u32, u32) -> Value,
+    cells: &'a dyn CellSource,
 ) -> EvalContext<'a> {
     EvalContext {
         cell,
         base: (1, 1),
         names,
-        value_at,
+        cells,
     }
 }
 
@@ -30,9 +59,11 @@ fn arithmetic_and_precedence() {
     assert_eq!(evaluate("(1+2)*3", &ctx), Some(Value::Number(9.0)));
     assert_eq!(evaluate("-2+5", &ctx), Some(Value::Number(3.0)));
     assert_eq!(evaluate("10/4", &ctx), Some(Value::Number(2.5)));
-    // A division by zero is `#DIV/0!`, which this evaluator reports as "no
-    // answer" rather than painting the cell.
-    assert_eq!(evaluate("1/0", &ctx), None);
+    assert_eq!(evaluate("50%*2", &ctx), Some(Value::Number(1.0)));
+    assert_eq!(evaluate("1.5E+2", &ctx), Some(Value::Number(150.0)));
+    // An error is an answer, but not one that paints a cell.
+    assert_eq!(evaluate("1/0", &ctx), Some(Value::error("#DIV/0!")));
+    assert!(!evaluate("1/0", &ctx).is_some_and(|value| value.is_truthy()));
 }
 
 /// Excel scores a comparison as TRUE/FALSE and multiplies it as 1/0, which is
@@ -140,10 +171,11 @@ fn an_unmodelled_formula_answers_none() {
     let ctx = context((1, 1), &names, &blank);
     assert_eq!(evaluate("VLOOKUP(A1,B:C,2,FALSE)", &ctx), None);
     assert_eq!(evaluate("1+", &ctx), None);
+    assert_eq!(evaluate("Missing!A1=0", &ctx), None);
     assert_eq!(
-        evaluate("SUM(A1:A9)", &ctx),
+        evaluate("A1:A9=1", &ctx),
         None,
-        "ranges are not modelled"
+        "an area is no single value"
     );
 }
 
@@ -201,7 +233,7 @@ fn the_gantt_bar_rules_paint_the_task_span() {
             cell: (column, 5),
             base: (8, 5), // the sqref H5:BO30
             names: &names,
-            value_at: &gantt_sheet,
+            cells: &gantt_sheet,
         };
         evaluate(formula, &ctx)
             .unwrap_or_else(|| panic!("{formula} evaluates at column {column}"))
@@ -228,4 +260,144 @@ fn the_gantt_bar_rules_paint_the_task_span() {
     // as a name, so its relative `H` rebases from the sqref's own corner.
     assert!(truth("H$4=period_selected", 8), "column H is period 1");
     assert!(!truth("H$4=period_selected", 9), "column I is period 2");
+}
+
+/// A column of values for the rules that read other cells: numbers, a text, a
+/// text that spells a number, a boolean, an error and an empty text.
+fn column_of_values(column: u32, row: u32) -> Value {
+    match (column, row) {
+        (1, 1) => Value::Number(4.0),
+        (1, 2) => Value::Number(-2.0),
+        (1, 3) => Value::Text("Apple pie".to_string()),
+        (1, 4) => Value::Text("4".to_string()),
+        (1, 5) => Value::Bool(true),
+        (1, 6) => Value::error("#N/A"),
+        (1, 7) => Value::Text(String::new()),
+        (2, 1..=3) => Value::Number(f64::from(row)),
+        _ => Value::Blank,
+    }
+}
+
+#[test]
+fn values_compare_by_kind_before_they_compare_by_size() {
+    let names = empty_names();
+    let ctx = context((1, 1), &names, &column_of_values);
+    for formula in [
+        "A3>A1",            // any text is greater than any number
+        "A5>A3",            // and any boolean greater than any text
+        "A3=\"APPLE PIE\"", // case does not count
+        "A8=0",             // a blank cell is 0 beside a number
+        "A8=\"\"",          // and empty beside a text
+        "A7<>0",            // an empty text is no blank cell
+        "0.1+0.2=0.3",      // the last bits of a sum do not count
+    ] {
+        assert_eq!(
+            evaluate(formula, &ctx),
+            Some(Value::Bool(true)),
+            "{formula}"
+        );
+    }
+    assert_eq!(evaluate("A6=A6", &ctx), Some(Value::error("#N/A")));
+}
+
+#[test]
+fn a_formula_can_ask_what_a_cell_holds() {
+    let names = empty_names();
+    let ctx = context((1, 1), &names, &column_of_values);
+    for (formula, expected) in [
+        ("ISBLANK(A8)", true),
+        ("ISBLANK(A7)", false),
+        ("ISERROR(A6)", true),
+        ("ISERROR(1/0)", true),
+        ("ISERROR(A1)", false),
+        ("ISNUMBER(A1)", true),
+        ("ISNUMBER(A4)", false),
+        ("ISTEXT(A4)", true),
+        ("ISEVEN(A8)", true),
+        ("ISODD(3)", true),
+        ("NOT(ISERROR(SEARCH(\"PIE\",A3)))", true),
+        ("ISERROR(SEARCH(\"cake\",A3))", true),
+        ("ISERROR(FIND(\"PIE\",A3))", true),
+        ("SEARCH(\"p?e\",A3)=3", true),
+        ("LEFT(A3,3)=\"app\"", true),
+        ("RIGHT(A3)=\"e\"", true),
+        ("LEN(TRIM(A7))=0", true),
+        ("LEN(TRIM(\"  a  b \"))=3", true),
+        ("A1&\"x\"=\"4x\"", true),
+    ] {
+        assert_eq!(
+            evaluate(formula, &ctx),
+            Some(Value::Bool(expected)),
+            "{formula}"
+        );
+    }
+}
+
+#[test]
+fn aggregates_read_the_numbers_of_an_area() {
+    let names = empty_names();
+    let ctx = context((1, 1), &names, &column_of_values);
+    for (formula, expected) in [
+        ("SUM($B$1:$B$9)", 6.0),
+        ("AVERAGE('Other sheet'!B1:B9)", 2.0),
+        ("MAX(B:B)", 3.0),
+        ("MIN(A1:A5)", -2.0),
+        ("COUNT(A1:A9)", 2.0),
+        ("COUNTA(A1:A9)", 7.0),
+        ("COUNTBLANK(A1:A9)", 3.0),
+        ("COUNTIF(A1:A9,4)", 2.0),
+        ("COUNTIF(A1:A9,\"<0\")", 1.0),
+        ("COUNTIF(A1:A9,\"app*\")", 1.0),
+        ("COUNTIF(A1:A9,\"apple pie\")", 1.0),
+        ("COUNTIF(B1:B9,\"<>2\")", 8.0),
+    ] {
+        assert_eq!(
+            evaluate(formula, &ctx),
+            Some(Value::Number(expected)),
+            "{formula}"
+        );
+    }
+    assert_eq!(
+        evaluate("SUM(A1:A9)", &ctx),
+        Some(Value::error("#N/A")),
+        "an error in the area is the answer"
+    );
+}
+
+/// `$A$1:A3` is a running range: its end moves with the cell.
+#[test]
+fn each_corner_of_an_area_rebases_on_its_own() {
+    let names = empty_names();
+    let ctx = context((2, 3), &names, &column_of_values);
+    assert_eq!(evaluate("SUM(B$1:A1)", &ctx), Some(Value::Number(6.0)));
+}
+
+#[test]
+fn a_pattern_with_many_stars_ends() {
+    let names = empty_names();
+    let ctx = context((1, 1), &names, &blank);
+    let formula: String = format!("SEARCH(\"{}b\",\"{}\")", "a*".repeat(40), "a".repeat(400));
+    assert_eq!(evaluate(&formula, &ctx), Some(Value::error("#VALUE!")));
+}
+
+#[test]
+fn a_column_of_a_table_is_an_area() {
+    let names: HashMap<String, String> =
+        HashMap::from([("TOTAL".to_string(), "SUM(Sales[Net amount])".to_string())]);
+    let cells = |_column: u32, row: u32| Value::Number(f64::from(row));
+    let ctx = context((1, 1), &names, &cells);
+    assert_eq!(evaluate("Total", &ctx), Some(Value::Number(9.0)));
+    assert_eq!(
+        evaluate("MAX(Sales[Net amount])*2", &ctx),
+        Some(Value::Number(8.0))
+    );
+    for unknown in [
+        "SUM(Sales[Gross])",
+        "SUM(Sales[Net amount)",
+        "SUM(Sales[[#Totals],[Net amount]])",
+        "SUM(Sales[@Net])",
+        "SUM(Sales[])",
+    ] {
+        assert_eq!(evaluate(unknown, &ctx), None, "{unknown}");
+    }
 }

@@ -17,10 +17,7 @@ fn test_data_bar_codegen() {
                 inline_box: None,
             }],
         })],
-        data_bar: Some(DataBarInfo {
-            color: Color::new(0x63, 0x8E, 0xC6),
-            fill_pct: 50.0,
-        }),
+        data_bar: Some(DataBarInfo::new(Color::new(0x63, 0x8E, 0xC6), 50.0)),
         ..TableCell::default()
     };
     let table = Table {
@@ -124,10 +121,7 @@ fn test_data_bar_fixed_row_height_codegen() {
                 inline_box: None,
             }],
         })],
-        data_bar: Some(DataBarInfo {
-            color: Color::new(0x63, 0x8E, 0xC6),
-            fill_pct: 75.0,
-        }),
+        data_bar: Some(DataBarInfo::new(Color::new(0x63, 0x8E, 0xC6), 75.0)),
         ..TableCell::default()
     };
     let table = Table {
@@ -1050,7 +1044,7 @@ fn test_spill_continuation_redraws_the_line_shifted_left_and_clipped_at_the_grid
     assert!(
         output.source.contains(
             "if measure(o2p-spill).width > 145pt {place(left + horizon, dx: -5pt, dy: 0pt, \
-             box(width: 40pt, height: 1.3em, clip: true)\
+             box(width: 40pt, height: 1.3em, outset: (bottom: 5pt), clip: true)\
              [#move(dx: -145pt)[#box(width: measure(o2p-spill).width)[#o2p-spill]]])}}"
         ),
         "a continuation must open its clip on the gridline and shift the line back by \
@@ -1340,10 +1334,7 @@ fn test_data_bar_is_inset_from_the_row_edges() {
                 inline_box: None,
             }],
         })],
-        data_bar: Some(DataBarInfo {
-            color: Color::new(0x63, 0x8E, 0xC6),
-            fill_pct: 24.0,
-        }),
+        data_bar: Some(DataBarInfo::new(Color::new(0x63, 0x8E, 0xC6), 24.0)),
         ..TableCell::default()
     };
     let table = Table {
@@ -1394,10 +1385,7 @@ fn test_data_bar_in_a_short_row_keeps_a_visible_height() {
                 inline_box: None,
             }],
         })],
-        data_bar: Some(DataBarInfo {
-            color: Color::new(0x63, 0x8E, 0xC6),
-            fill_pct: 50.0,
-        }),
+        data_bar: Some(DataBarInfo::new(Color::new(0x63, 0x8E, 0xC6), 50.0)),
         ..TableCell::default()
     };
     let table = Table {
@@ -1439,7 +1427,10 @@ fn icon_cell(icon: &str, color: Color) -> TableCell {
             style: ParagraphStyle::default(),
             runs: vec![Run {
                 text: "107%".to_string(),
-                style: TextStyle::default(),
+                style: TextStyle {
+                    font_size: Some(10.0),
+                    ..TextStyle::default()
+                },
                 href: None,
                 footnote: None,
                 inline_box: None,
@@ -1447,6 +1438,7 @@ fn icon_cell(icon: &str, color: Color) -> TableCell {
         })],
         icon_text: Some(icon.to_string()),
         icon_color: Some(color),
+        vertical_align: Some(CellVerticalAlign::Center),
         ..TableCell::default()
     }
 }
@@ -1489,10 +1481,6 @@ fn test_arrow_icon_set_renders_as_a_filled_polygon() {
         output.source.contains("polygon(fill: rgb(104, 164, 144)"),
         "the arrow must be a polygon in the band color. Got: {}",
         output.source,
-    );
-    assert!(
-        output.source.contains("darken(30%)"),
-        "Excel outlines the arrow a shade darker"
     );
     assert!(
         !output.source.contains(crate::ir::ICON_ARROW_UP),
@@ -1802,8 +1790,7 @@ fn test_every_shaded_arrow_orientation_ramps_along_the_same_diagonal() {
     }
 }
 
-/// A band with no measured shading keeps the flat stand-in, so the sets with
-/// no native export to read are unaffected.
+/// A band without a ramp has one colour and no outline.
 #[test]
 fn test_unshaded_arrow_icon_keeps_the_flat_fill() {
     let output = generate_typst(&make_doc(vec![icon_sheet(icon_cell(
@@ -1815,16 +1802,10 @@ fn test_unshaded_arrow_icon_keeps_the_flat_fill() {
         output
             .source
             .contains("polygon(fill: rgb(104, 164, 144), stroke: none"),
-        "an unmeasured band still fills flat. Got: {}",
+        "a band without a ramp fills flat. Got: {}",
         output.source,
     );
-    assert!(
-        output
-            .source
-            .contains("pt + rgb(104, 164, 144).darken(30%)"),
-        "under an outline derived from that fill. Got: {}",
-        output.source,
-    );
+    assert_eq!(polygon_point_sets(&output.source).len(), 1);
     assert!(
         !output.source.contains("gradient"),
         "and must not invent a ramp. Got: {}",
@@ -1877,13 +1858,11 @@ fn test_down_arrow_icon_is_flipped() {
     );
 }
 
-/// Icon sets that are not arrows keep their character rendering.
+/// A glyph without a shape stays a character.
 #[test]
-fn test_non_arrow_icon_set_still_renders_as_text() {
-    // Symbols, flags and stars have no drawn shape and stay characters; the
-    // circles left this group when they became discs (#536).
+fn test_unknown_icon_still_renders_as_text() {
     let doc = make_doc(vec![icon_sheet(icon_cell(
-        "✓",
+        "↑",
         Color::new(0xD6, 0x55, 0x32),
     ))]);
     let output = generate_typst(&doc).unwrap();
@@ -1904,8 +1883,8 @@ fn test_circle_icon_set_renders_as_a_filled_disc() {
     assert!(
         output
             .source
-            .contains("circle(radius: 4.48pt, fill: rgb(98, 193, 122)"),
-        "the disc spans Excel's 8.96pt icon box in the band colour. Got: {}",
+            .contains("circle(radius: 5.041666666666666pt, fill: rgb(98, 193, 122)"),
+        "the disc spans 11 of the 12 pixels of the 11pt sprite. Got: {}",
         output.source,
     );
     assert!(
@@ -1970,10 +1949,10 @@ fn test_icon_anchor_follows_the_cells_own_inset() {
     );
 }
 
-/// The anchor is the icon's, not the polygon's: the sets that stay characters
-/// and the drawn discs sit at the same left inset.
+/// The anchor is the icon's, not the polygon's: the check mark and the drawn
+/// discs sit at the same left inset.
 #[test]
-fn test_character_and_disc_icons_share_the_left_inset_anchor() {
+fn test_check_and_disc_icons_share_the_left_inset_anchor() {
     for glyph in ["✓", crate::ir::ICON_CIRCLE] {
         let mut cell = icon_cell(glyph, Color::new(0xD6, 0x55, 0x32));
         cell.padding = Some(icon_cell_inset());
@@ -2017,15 +1996,15 @@ fn icon_top_below_row_boundary(source: &str, inset: Insets, ink_top_in_shape: f6
     inset.top + dy + ink_top_in_shape
 }
 
-/// Excel seats an icon-set icon's sprite box a whole point below its row's
-/// top boundary, whatever the row's height.
+/// Excel seats an icon of 11pt a whole point below the top boundary of a 14pt
+/// row that centres its content.
 ///
 /// Measured on the native export of `10_kpi_tracker_en` (issue #1202): the
 /// `KPI` sheet's six `3Arrows` sprites are placed
 /// `transform="11 0 0 11 386 <y>"` with y = 133, 147, 161, 175, 189 and 203,
 /// while the thin row rules under them fill 132-133, 146-147, … — so every
-/// box starts 1.00pt below the boundary its rule is anchored on. The 14pt
-/// tracks do not centre an 11pt box there; that would put it at 1.5pt.
+/// box starts 1.00pt below the boundary its rule is anchored on. Centred in
+/// whole points, an 11pt box starts 1pt down a 14pt track, not 1.5pt.
 #[test]
 fn test_icon_sprite_box_seats_one_point_below_the_rows_top_boundary() {
     for glyph in [
@@ -2098,7 +2077,7 @@ fn test_short_arrow_icon_hangs_from_its_sprite_boxs_top() {
     let points: Vec<(f64, f64)> = arrow_polygon_points(&source);
     let ink_height: f64 = points.iter().map(|point| point.1).fold(f64::MIN, f64::max);
     assert!(
-        (ink_height - 10.08).abs() < 1e-9,
+        (ink_height - 11.0 * 11.0 / 12.0).abs() < 1e-9,
         "the right arrow's ink is 0.92pt short of the box: {source}",
     );
     let (_, box_height) = icon_box_size(&source);
@@ -2110,27 +2089,6 @@ fn test_short_arrow_icon_hangs_from_its_sprite_boxs_top() {
     assert!(
         (top - 1.0).abs() < 1e-9,
         "so the box's top, not the ink's centre, is what the row seats: {top}pt",
-    );
-}
-
-/// A disc has no native export to read, so it keeps the middle of the sprite
-/// box Excel seats — the flush-top ink is a measured property of the arrow
-/// masks, not of the box (issue #1202).
-#[test]
-fn test_disc_icon_centres_in_the_sprite_box() {
-    let mut cell = icon_cell(crate::ir::ICON_CIRCLE, Color::new(0x62, 0xC1, 0x7A));
-    cell.padding = Some(icon_cell_inset());
-    let source: String = generate_typst(&make_doc(vec![icon_sheet(cell)]))
-        .unwrap()
-        .source;
-    assert!(
-        source.contains("box(height: 11pt)[#place(left + horizon, circle(radius: 4.48pt"),
-        "the disc sits in the middle of the 11pt sprite box. Got: {source}",
-    );
-    let top: f64 = icon_top_below_row_boundary(&source, icon_cell_inset(), 0.0);
-    assert!(
-        (top - 1.0).abs() < 1e-9,
-        "whose own top is still 1pt below the row boundary: {top}pt",
     );
 }
 

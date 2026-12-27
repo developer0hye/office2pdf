@@ -169,6 +169,8 @@ fn workbook_with_cell_font_and_alignment(
     let mut book = umya_spreadsheet::new_file();
     {
         let sheet = book.get_sheet_mut(&0).unwrap();
+        // Room for the number: `#` would stand in the middle of the column.
+        sheet.get_column_dimension_mut("B").set_width(40.0);
         let cell = sheet.get_cell_mut("B3");
         cell.set_value("2026");
         let style = cell.get_style_mut();
@@ -197,6 +199,8 @@ fn workbook_with_cell_font_and_weight(family: &str, size_pt: f64, bold: bool) ->
     let mut book = umya_spreadsheet::new_file();
     {
         let sheet = book.get_sheet_mut(&0).unwrap();
+        // Room for the number: `#` would stand in the middle of the column.
+        sheet.get_column_dimension_mut("B").set_width(40.0);
         let cell = sheet.get_cell_mut("B3");
         cell.set_value("2026");
         let style = cell.get_style_mut();

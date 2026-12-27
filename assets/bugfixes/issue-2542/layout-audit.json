@@ -1,0 +1,151 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 33,
+    "out": 33,
+    "matched": 32,
+    "missing": 1,
+    "extra": 1,
+    "deviant": 0,
+    "missing_text": [
+     "[$-3000401]0\u0661\u0662\u0663HH:MM18:00"
+    ],
+    "extra_text": [
+     "[$-3000401]0\u06f1\u06f2\u06f3HH:MM18:00"
+    ]
+   },
+   "baseline": {
+    "mean_abs_dy": 0.0,
+    "worst_dy": 0.0,
+    "worst_dy_signed": 0.0,
+    "worst_line": "Formatcode"
+   },
+   "dx0": {
+    "mean_abs": 0.11225695312500017,
+    "worst": -13.684559999999976
+   },
+   "width": {
+    "mean_abs_pct": 0.21930075838878643,
+    "worst_pct": 20.124352941176436
+   },
+   "instances": {
+    "compared": 128,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 1,
+    "large_shifts": [
+     {
+      "label": "\u4ee4\u548c6\u5e741\u67089\u65e5",
+      "gt_x": 486.0,
+      "gt_y": 481.0,
+      "out_x": 472.31544,
+      "out_y": 481.0,
+      "dx": -13.684559999999976,
+      "dy": 0.0,
+      "width_pct": 20.124352941176436
+     }
+    ],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 1,
+    "fine_shifts": [
+     {
+      "label": "\u4ee4\u548c6\u5e741\u67089\u65e5",
+      "gt_x": 486.0,
+      "gt_y": 481.0,
+      "out_x": 472.31544,
+      "out_y": 481.0,
+      "dx": -13.684559999999976,
+      "dy": 0.0,
+      "width_pct": 20.124352941176436
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 31,
+    "worst_delta": 0.0
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 70,
+    "out_count": 194,
+    "canonical_gt_count": 70,
+    "canonical_out_count": 194,
+    "matched": 0,
+    "unmatched_gt": 70,
+    "unmatched_out": 194,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}

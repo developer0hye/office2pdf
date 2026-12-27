@@ -33,7 +33,11 @@ pub(crate) type CellIndentLevels = HashMap<CellPos, u32>;
 /// Every sheet's indent levels, keyed by worksheet name.
 pub(crate) type SheetCellIndents = HashMap<String, CellIndentLevels>;
 
-fn attr_value(reader: &Reader<&[u8]>, element: &BytesStart<'_>, name: &[u8]) -> Option<String> {
+pub(super) fn attr_value(
+    reader: &Reader<&[u8]>,
+    element: &BytesStart<'_>,
+    name: &[u8],
+) -> Option<String> {
     element
         .attributes()
         .flatten()
@@ -46,7 +50,7 @@ fn attr_value(reader: &Reader<&[u8]>, element: &BytesStart<'_>, name: &[u8]) -> 
         })
 }
 
-fn attr_number<T: std::str::FromStr>(
+pub(super) fn attr_number<T: std::str::FromStr>(
     reader: &Reader<&[u8]>,
     element: &BytesStart<'_>,
     name: &[u8],
@@ -58,8 +62,8 @@ fn attr_number<T: std::str::FromStr>(
 ///
 /// `cellStyleXfs` carries the same element names ahead of it in the part, so
 /// the walk only records entries inside `<cellXfs>`.
-fn parse_style_indents(xml: &str) -> Vec<u32> {
-    let mut indents: Vec<u32> = Vec::new();
+fn parse_style_indents(xml: &str) -> Vec<Option<u32>> {
+    let mut indents: Vec<Option<u32>> = Vec::new();
     let mut in_cell_xfs = false;
     let mut reader = Reader::from_str(xml);
     reader.config_mut().trim_text(true);
@@ -73,7 +77,7 @@ fn parse_style_indents(xml: &str) -> Vec<u32> {
             Ok(Event::Start(element) | Event::Empty(element))
                 if in_cell_xfs && element.local_name().as_ref() == b"xf" =>
             {
-                indents.push(0);
+                indents.push(None);
             }
             Ok(Event::Start(element) | Event::Empty(element))
                 if in_cell_xfs && element.local_name().as_ref() == b"alignment" =>
@@ -82,7 +86,7 @@ fn parse_style_indents(xml: &str) -> Vec<u32> {
                     indents.last_mut(),
                     attr_number::<u32>(&reader, &element, b"indent"),
                 ) {
-                    *entry = indent;
+                    *entry = Some(indent).filter(|indent| *indent > 0);
                 }
             }
             Ok(Event::Eof) | Err(_) => break,
@@ -100,13 +104,14 @@ struct ColumnStyleRun {
     style: usize,
 }
 
-/// The indent level of every cell in one worksheet that has one.
+/// The value of every cell in one worksheet whose `cellXfs` entry has one in
+/// `xf_values`.
 ///
 /// A `<c>` with no `s` of its own resolves through its row's format and then
-/// its column's, which is how a whole indented band is written when every
-/// cell in it shares one style.
-fn parse_worksheet_indents(xml: &str, xf_indents: &[u32]) -> CellIndentLevels {
-    let mut levels: CellIndentLevels = HashMap::new();
+/// its column's, which is how a whole band is written when every cell in it
+/// shares one style.
+fn parse_worksheet_values<T: Clone>(xml: &str, xf_values: &[Option<T>]) -> HashMap<CellPos, T> {
+    let mut values: HashMap<CellPos, T> = HashMap::new();
     let mut column_runs: Vec<ColumnStyleRun> = Vec::new();
     let mut row_style: Option<usize> = None;
     let mut reader = Reader::from_str(xml);
@@ -157,11 +162,9 @@ fn parse_worksheet_indents(xml: &str, xf_indents: &[u32]) -> CellIndentLevels {
                             .find(|run| (run.first_col..=run.last_col).contains(&position.0))
                             .map(|run| run.style)
                     });
-                let indent: u32 = style
-                    .and_then(|index| xf_indents.get(index).copied())
-                    .unwrap_or(0);
-                if indent > 0 {
-                    levels.insert(position, indent);
+                if let Some(value) = style.and_then(|index| xf_values.get(index).cloned().flatten())
+                {
+                    values.insert(position, value);
                 }
             }
             Ok(Event::Eof) | Err(_) => break,
@@ -169,7 +172,7 @@ fn parse_worksheet_indents(xml: &str, xf_indents: &[u32]) -> CellIndentLevels {
         }
     }
 
-    levels
+    values
 }
 
 /// Every sheet's cell indent levels, keyed by worksheet name so the result
@@ -181,30 +184,39 @@ pub(crate) fn extract_cell_indents(data: &[u8]) -> SheetCellIndents {
     let Some(styles_xml) = read_zip_text(&mut archive, "xl/styles.xml") else {
         return HashMap::new();
     };
-    let xf_indents: Vec<u32> = parse_style_indents(&styles_xml);
-    if xf_indents.iter().all(|indent| *indent == 0) {
+    values_by_cell_style(&mut archive, &parse_style_indents(&styles_xml))
+}
+
+/// The values that `xf_values` holds for the entries of `cellXfs`, given to
+/// the cells of every sheet, keyed by worksheet name. No worksheet is read
+/// when there are none.
+pub(super) fn values_by_cell_style<T: Clone>(
+    archive: &mut zip::ZipArchive<std::io::Cursor<&[u8]>>,
+    xf_values: &[Option<T>],
+) -> HashMap<String, HashMap<CellPos, T>> {
+    if xf_values.iter().all(Option::is_none) {
         return HashMap::new();
     }
 
-    let Some(workbook_xml) = read_zip_text(&mut archive, "xl/workbook.xml") else {
+    let Some(workbook_xml) = read_zip_text(archive, "xl/workbook.xml") else {
         return HashMap::new();
     };
-    let Some(relationships_xml) = read_zip_text(&mut archive, "xl/_rels/workbook.xml.rels") else {
+    let Some(relationships_xml) = read_zip_text(archive, "xl/_rels/workbook.xml.rels") else {
         return HashMap::new();
     };
     let relationships = parse_relationships(&relationships_xml);
 
-    let mut result: SheetCellIndents = HashMap::new();
+    let mut result: HashMap<String, HashMap<CellPos, T>> = HashMap::new();
     for (sheet_name, relationship_id) in parse_sheet_relationships(&workbook_xml) {
         let Some(target) = relationships.get(&relationship_id) else {
             continue;
         };
-        let Some(worksheet_xml) = read_zip_text(&mut archive, &worksheet_path(target)) else {
+        let Some(worksheet_xml) = read_zip_text(archive, &worksheet_path(target)) else {
             continue;
         };
-        let levels = parse_worksheet_indents(&worksheet_xml, &xf_indents);
-        if !levels.is_empty() {
-            result.insert(sheet_name, levels);
+        let values = parse_worksheet_values(&worksheet_xml, xf_values);
+        if !values.is_empty() {
+            result.insert(sheet_name, values);
         }
     }
     result

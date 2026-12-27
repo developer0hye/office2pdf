@@ -2178,7 +2178,7 @@ fn test_explicit_alignment_wins_over_rtl_text() {
 }
 
 #[test]
-fn test_native_digit_locale_format_renders_arabic_indic_digits() {
+fn test_native_digit_locale_format_renders_extended_arabic_indic_digits() {
     let data = build_xlsx_formatted(|sheet| {
         let cell = sheet.get_cell_mut("A1");
         cell.set_value_number(123.0);
@@ -2193,8 +2193,8 @@ fn test_native_digit_locale_format_renders_arabic_indic_digits() {
         panic!("expected paragraph");
     };
     assert_eq!(
-        p.runs[0].text, "١٢٣",
-        "native-digit locale prefix must map to Arabic-Indic digits"
+        p.runs[0].text, "۱۲۳",
+        "the first byte of the locale names the digits: 03 is extended Arabic-Indic"
     );
 }
 
@@ -2567,10 +2567,11 @@ fn test_builtin_two_decimal_percent_resolves_through_its_own_xf() {
     assert_eq!(cell_text(&tp.table.rows[0].cells[0]), "50.00%");
 }
 
-/// A cell that really does point at the Normal style keeps taking its veto,
-/// so the fix cannot be "ignore applyNumberFormat".
+/// The veto of the Normal style has no effect on a cell that points at it
+/// either: Excel for Mac 16.118 prints the `numFmtId` of the cell's own entry
+/// (issue #2556).
 #[test]
-fn test_a_cell_pointing_at_the_normal_style_still_takes_its_veto() {
+fn test_a_cell_pointing_at_the_normal_style_keeps_its_own_format() {
     let styles = STYLES_WITH_APPLY_NUMBER_FORMAT_OFF.replace(
         r#"<xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="1" applyFont="1"/>"#,
         r#"<xf numFmtId="9" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1"/>"#,
@@ -2579,7 +2580,7 @@ fn test_a_cell_pointing_at_the_normal_style_still_takes_its_veto() {
     let (doc, _warnings) = XlsxParser.parse(&data, &ConvertOptions::default()).unwrap();
     let tp = get_sheet_page(&doc, 0);
 
-    assert_eq!(cell_text(&tp.table.rows[0].cells[0]), "0.25");
+    assert_eq!(cell_text(&tp.table.rows[0].cells[0]), "25%");
 }
 
 /// Excel composes a merged range's outline from the cells on each edge — the
@@ -2803,6 +2804,18 @@ fn test_an_empty_wrapped_cell_takes_no_wrap_point() {
     let parser = XlsxParser;
     let (doc, _warnings) = parser.parse(&data, &ConvertOptions::default()).unwrap();
     assert_eq!(get_sheet_page(&doc, 0).table.rows[0].height, Some(14.0));
+}
+
+/// A wrapped number or boolean stays on its line and re-measures nothing.
+#[test]
+fn test_a_wrapped_number_takes_no_wrap_point() {
+    for value in ["1234.5678", "TRUE"] {
+        assert_eq!(
+            printed_auto_row_height("Malgun Gothic", 10.0, value, true),
+            Some(14.0),
+            "{value}"
+        );
+    }
 }
 
 /// A face with no measured recompute contributes no lift either; the probe

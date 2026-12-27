@@ -13,7 +13,7 @@ No LibreOffice, no Chromium, no Docker — just a single binary powered by [Typs
 
 - **DOCX** — paragraphs, inline formatting (bold/italic/underline/color), tables (including floating tables), Word body-flow inline text boxes with paragraphs/tables/pictures, images, drawing shapes, ordered/nested lists, syntax-highlighted code, headers/footers, page setup; hidden text (`w:vanish`) is left out, as Word prints it
 - **PPTX** — slides, text boxes, shapes, tables (with theme-based table styles), images, slide masters, speaker notes, gradient backgrounds, shadow/reflection effects, clickable hyperlinks (URLs and slide jumps on text runs and shapes, including those inherited from layouts and masters); objects hidden in the selection pane are not drawn; hidden slides are omitted by default and can be included explicitly
-- **XLSX** — sheets (hidden ones skipped, as Excel does), chartsheets (one page-sized chart each), cell formatting including accounting currency alignment, merged cells, column widths, row heights, print scaling, Excel tables (built-in style banding, header/foot rules, bold header), conditional formatting (DataBar, IconSet, and formula rules)
+- **XLSX** — sheets (hidden ones skipped, as Excel does), chartsheets (one page-sized chart each), cell formatting including accounting currency alignment, merged cells, column widths, row heights, print scaling, Excel tables (built-in style banding, header/foot rules, bold header), conditional formatting (value, rank, average, duplicate, text, and formula rules, color scales, data bars, and icon sets)
 - **PDF/A** — archival-compliant output via `--pdf-a` (PDF/A-2b) or `--pdf-a=<LEVEL>` for PDF/A-1, -2, -3 and -4 levels (`ConvertOptions::pdf_standard` in the library)
 - **Embedded font extraction** — fonts embedded in PPTX/DOCX are automatically extracted, deobfuscated, and used during conversion
 - **macOS Office font auto-discovery** — PowerPoint/Word/Excel bundled fonts are searched automatically; mutable per-user Office cloud caches require an explicit font path
@@ -536,6 +536,8 @@ alignments `None`, and custom `DrawingGroupAnchor` values `None` for both alignm
 Custom `ImageData`, `Chart`, `Shape`, `SmartArt` and `DrawingGroup` values use
 `description: Default::default()`, and custom `MathEquation` values use `text: String::new()`,
 which a tagged PDF reads as "Equation".
+Custom `DataBarInfo` values take their other fields from `..DataBarInfo::new(color, fill_pct)`,
+and custom `SparklineInfo` values from `..SparklineInfo::line(values, color)`.
 
 ## Unattended issue runner
 

@@ -2004,9 +2004,9 @@ pub struct TableRow {
     pub cant_split: bool,
 }
 
-/// Glyphs the parser records in [`TableCell::icon_text`] for Excel's arrow
-/// icon sets. The renderer recognizes them to draw Excel's filled arrow shapes
-/// instead of a character.
+/// Glyphs the parser records in [`TableCell::icon_text`] for the icons of
+/// Excel's icon sets. The renderer draws the shape that each one stands for
+/// and not the character.
 pub const ICON_ARROW_UP: &str = "\u{25B2}"; // ▲ black up-pointing triangle
 pub const ICON_ARROW_DOWN: &str = "\u{25BC}"; // ▼ black down-pointing triangle
 pub const ICON_ARROW_RIGHT: &str = "\u{25B6}"; // ▶ black right-pointing triangle
@@ -2017,6 +2017,62 @@ pub const ICON_ARROW_DOWN_RIGHT: &str = "\u{25E2}"; // ◢ black lower-right tri
 /// signs. Excel draws these as filled discs rather than characters, so the
 /// renderer recognizes this marker the same way it does the arrows (#536).
 pub const ICON_CIRCLE: &str = "\u{25CF}"; // ● black circle
+
+pub(crate) const ICON_LIGHT: &str = "\u{25C9}"; // ◉ a light in a black case
+pub(crate) const ICON_DIAMOND: &str = "\u{25C6}"; // ◆
+pub(crate) const ICON_WARNING: &str = "\u{26A0}"; // ⚠ a triangle without a mark
+pub(crate) const ICON_CROSS: &str = "\u{2717}"; // ✗
+pub(crate) const ICON_MARK: &str = "!";
+pub(crate) const ICON_CHECK: &str = "\u{2713}"; // ✓
+pub(crate) const ICON_DISC_CROSS: &str = "\u{2297}"; // ⊗ white on a disc
+pub(crate) const ICON_DISC_MARK: &str = "\u{2757}"; // ❗ white on a disc
+pub(crate) const ICON_DISC_CHECK: &str = "\u{2611}"; // ☑ white on a disc
+pub(crate) const ICON_FLAG: &str = "\u{2691}"; // ⚑
+pub(crate) const ICON_STAR: &str = "\u{2605}"; // ★
+pub(crate) const ICON_HALF_STAR: &str = "\u{2BEA}"; // ⯪
+pub(crate) const ICON_TRIANGLE_DOWN: &str = "\u{25BE}"; // ▾
+pub(crate) const ICON_DASH: &str = "\u{25AC}"; // ▬
+pub(crate) const ICON_TRIANGLE_UP: &str = "\u{25B4}"; // ▴
+/// Four bars, of which none up to all are filled.
+pub(crate) const ICON_RATINGS: [&str; 5] =
+    ["\u{2581}", "\u{2582}", "\u{2583}", "\u{2585}", "\u{2587}"]; // ▁▂▃▅▇
+/// A disc, of which none up to four quarters are filled.
+pub(crate) const ICON_QUARTERS: [&str; 5] =
+    ["\u{25CB}", "\u{25D4}", "\u{25D1}", "\u{25D5}", "\u{2B24}"]; // ○◔◑◕⬤
+/// Four boxes, of which none up to all are filled.
+pub(crate) const ICON_BOXES: [&str; 5] =
+    ["\u{25A1}", "\u{2596}", "\u{2584}", "\u{2599}", "\u{2588}"]; // □▖▄▙█
+
+/// The side of an icon in points, up to each size of the cell's font. The face
+/// makes no difference.
+const ICON_SIZES: [(f64, f64); 17] = [
+    (6.0, 6.0),
+    (7.0, 7.0),
+    (8.0, 9.0),
+    (9.0, 10.0),
+    (10.0, 11.0),
+    (13.0, 12.0),
+    (15.0, 15.0),
+    (17.0, 16.0),
+    (18.0, 18.0),
+    (19.0, 20.0),
+    (20.0, 21.0),
+    (22.0, 22.0),
+    (24.0, 24.0),
+    (26.0, 27.0),
+    (28.0, 29.0),
+    (32.0, 33.0),
+    (36.0, 37.0),
+];
+
+/// How large Excel prints the icon of a cell, read from exports of Excel for
+/// Mac 16.118.
+pub(crate) fn icon_size_pt(font_size: f64) -> f64 {
+    ICON_SIZES
+        .iter()
+        .find(|(largest, _)| font_size <= *largest)
+        .map_or(font_size.round() + 1.0, |(_, size)| *size)
+}
 
 /// The paint Excel gives one icon-set icon that it prints as a shaded sprite.
 ///
@@ -2037,21 +2093,112 @@ pub struct IconShading {
 }
 
 /// A data bar rendering within a cell (conditional formatting).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct DataBarInfo {
     /// Bar color.
     pub color: Color,
     /// Fill percentage in percentage points from 0.0 to 100.0.
     pub fill_pct: f64,
+    /// Whether the color fades towards the end of the bar.
+    pub is_gradient: bool,
+    /// The line around the bar.
+    pub border_color: Option<Color>,
+    /// Whether bars start from the right edge of the cell.
+    pub is_right_to_left: bool,
+    /// Whether this bar runs against the direction: from the axis, or without
+    /// one from the far edge, back towards the edge where bars start.
+    pub is_reversed: bool,
+    /// The line between the bars of negative and of positive values.
+    pub axis: Option<DataBarAxis>,
 }
 
-/// A line sparkline painted inside a spreadsheet cell.
+impl DataBarInfo {
+    /// A bar that fades from the left edge of its cell to the right.
+    pub fn new(color: Color, fill_pct: f64) -> Self {
+        Self {
+            color,
+            fill_pct,
+            is_gradient: true,
+            border_color: None,
+            is_right_to_left: false,
+            is_reversed: false,
+            axis: None,
+        }
+    }
+}
+
+/// The axis that negative and positive data bars share.
+#[derive(Debug, Clone, PartialEq)]
+pub struct DataBarAxis {
+    /// How far the axis is from the edge where bars start, in percentage
+    /// points from 0.0 to 100.0.
+    pub position_pct: f64,
+    /// `None` for an axis that takes its place without being drawn.
+    pub color: Option<Color>,
+}
+
+/// What a sparkline draws for its values.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SparklineKind {
+    Line,
+    /// A column for each value, up or down from zero.
+    Column,
+    /// Blocks of one size, up for a positive and down for a negative value.
+    WinLoss,
+}
+
+/// The value at the lower or at the upper edge of a sparkline.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum SparklineEdge {
+    /// The lowest or the highest value of the sparkline itself.
+    OwnValues,
+    /// That of all sparklines that share the scale.
+    Group(f64),
+    /// A value that the author chose, whatever the data are.
+    Stated(f64),
+}
+
+/// A sparkline painted inside a spreadsheet cell.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SparklineInfo {
+    pub kind: SparklineKind,
     /// Source values in display order. `None` leaves a gap.
     pub values: Vec<Option<f64>>,
-    /// Series stroke colour after workbook-theme resolution.
+    /// Series colour after workbook-theme resolution.
     pub color: Color,
+    /// The colours of the points that are marked: of a marker on a line, or
+    /// of the column itself. Points beyond the end of the list are not marked.
+    pub point_colors: Vec<Option<Color>>,
+    /// The thickness of a line in points.
+    pub line_weight_pt: f64,
+    pub lower_edge: SparklineEdge,
+    pub upper_edge: SparklineEdge,
+    /// The line along zero.
+    pub axis_color: Option<Color>,
+    /// Whether a line goes on over the places without a value.
+    pub joins_gaps: bool,
+}
+
+impl SparklineInfo {
+    /// A bare line.
+    pub fn line(values: Vec<Option<f64>>, color: Color) -> Self {
+        Self {
+            kind: SparklineKind::Line,
+            values,
+            color,
+            point_colors: Vec::new(),
+            line_weight_pt: 0.75,
+            lower_edge: SparklineEdge::OwnValues,
+            upper_edge: SparklineEdge::OwnValues,
+            axis_color: None,
+            joins_gaps: false,
+        }
+    }
+
+    /// The colour of a marked point.
+    pub fn point_color(&self, index: usize) -> Option<Color> {
+        self.point_colors.get(index).copied().flatten()
+    }
 }
 
 /// Vertical alignment within a table cell.
@@ -2133,9 +2280,9 @@ pub struct TableCell {
     pub background_alpha: Option<f64>,
     /// DataBar conditional formatting render info.
     pub data_bar: Option<DataBarInfo>,
-    /// Excel x14 line sparkline painted over the cell without affecting layout.
+    /// Excel x14 sparkline painted over the cell without affecting layout.
     pub sparkline: Option<SparklineInfo>,
-    /// IconSet text symbol prepended to cell content.
+    /// The glyph that stands for the cell's icon of an icon set.
     pub icon_text: Option<String>,
     /// Fill color of the IconSet symbol (Excel draws icons in band colors).
     ///

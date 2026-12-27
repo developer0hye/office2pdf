@@ -1,0 +1,87 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 51.3792,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 107.04,
+        "x": 160.8,
+        "y": 173.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-25669609a919",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.04,
+        "x": 352.8,
+        "y": 173.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-cf4d6f631616",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.04,
+        "x": 436.8,
+        "y": 173.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-1b99d2adb962",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 83.04,
+        "x": 268.8,
+        "y": 173.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of cell rules, a fraction of a point."
+      },
+      "id": "p1-e86799af7a3e",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 4,
+    "duplicate": 0,
+    "total": 4,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

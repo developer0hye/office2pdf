@@ -1,5 +1,6 @@
 use super::*;
 use crate::ir::{ChartAreaFill, ChartAreaOutline, DataLabelPosition, MarkerSymbol};
+use crate::parser::number_format;
 use crate::render::font_subst;
 
 /// How a chart is drawn. Selecting the variant once lets the atomicity decision
@@ -900,14 +901,11 @@ const CHART_CATEGORY_COLORS: [&str; 6] = [
 /// A chart stores a ratio as a fraction and says `0.00%` beside it in
 /// `<c:numCache><c:formatCode>`, so a value axis and its data labels printed
 /// `0.2` and `0.024` where the source, and every other renderer, show `20%`
-/// and `2.4%` (issue #865). The formatter is the one the XLSX path already
-/// uses, so a code means the same thing in both.
+/// and `2.4%` (issue #865). The formatter is the one of the worksheet cells,
+/// so a code means the same thing in both.
 pub(super) fn chart_value_label_formatted(value: f64, number_format: Option<&str>) -> String {
     match number_format {
-        Some(format_code) => umya_spreadsheet::helper::number_format::to_formatted_string(
-            value.to_string(),
-            format_code,
-        ),
+        Some(format_code) => number_format::chart_label(format_code, value),
         None => chart_value_label(value),
     }
 }
@@ -917,15 +915,10 @@ pub(super) fn chart_value_label_formatted(value: f64, number_format: Option<&str
 /// ink without deleting the axis or changing its layout band (#1267).
 fn formatted_category_axis_label(chart: &Chart, category: &str) -> String {
     match chart.category_axis_number_format.as_deref() {
-        Some(format) => {
-            if let Ok(value) = category.parse::<f64>()
-                && let Some(literal) =
-                    crate::parser::xlsx::literal_number_format_text(format, value)
-            {
-                return literal;
-            }
-            umya_spreadsheet::helper::number_format::to_formatted_string(category, format)
-        }
+        Some(format) => match category.parse::<f64>() {
+            Ok(value) => number_format::chart_label(format, value),
+            Err(_) => number_format::chart_text_label(format, category),
+        },
         None => category.to_string(),
     }
 }

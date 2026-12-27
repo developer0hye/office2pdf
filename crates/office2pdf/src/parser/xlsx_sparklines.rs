@@ -5,6 +5,8 @@ use std::io::Read;
 use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
+use crate::ir::{SparklineEdge, SparklineInfo, SparklineKind};
+
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct RawSparklineColor {
     pub(crate) rgb: Option<String>,
@@ -18,12 +20,122 @@ pub(crate) struct RawSparkline {
     pub(crate) destination: String,
 }
 
+/// Where an edge of the scale comes from, before the values are read.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) enum RawAxisEnd {
+    Individual,
+    Group,
+    Custom(f64),
+}
+
+/// The points that a group can mark: the attribute that turns the mark on and
+/// the element that names its colour. Where several apply to one point, the
+/// first one shows.
+const MARKS: [(&[u8], &[u8]); 6] = [
+    (b"low", b"colorLow"),
+    (b"high", b"colorHigh"),
+    (b"first", b"colorFirst"),
+    (b"last", b"colorLast"),
+    (b"negative", b"colorNegative"),
+    (b"markers", b"colorMarkers"),
+];
+
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct RawSparklineGroup {
     pub(crate) kind: String,
     pub(crate) display_empty_cells_as: String,
     pub(crate) color: RawSparklineColor,
+    pub(crate) line_weight_pt: f64,
+    pub(crate) is_right_to_left: bool,
+    pub(crate) shows_hidden_cells: bool,
+    pub(crate) minimum: RawAxisEnd,
+    pub(crate) maximum: RawAxisEnd,
+    pub(crate) shows_axis: bool,
+    pub(crate) axis_color: Option<RawSparklineColor>,
+    /// For each of [`MARKS`], whether it is on, and its colour.
+    pub(crate) marks: [(bool, Option<RawSparklineColor>); 6],
     pub(crate) sparklines: Vec<RawSparkline>,
+}
+
+impl RawSparklineGroup {
+    fn read(reader: &Reader<&[u8]>, element: &BytesStart<'_>) -> Self {
+        let text = |name: &[u8]| attr_value(reader, element, name);
+        let number = |name: &[u8]| text(name)?.parse::<f64>().ok();
+        let flag = |name: &[u8]| matches!(text(name).as_deref(), Some("1" | "true"));
+        let axis_end = |kind: &[u8], manual: &[u8]| match text(kind).as_deref() {
+            Some("group") => RawAxisEnd::Group,
+            Some("custom") => number(manual).map_or(RawAxisEnd::Individual, RawAxisEnd::Custom),
+            _ => RawAxisEnd::Individual,
+        };
+        Self {
+            kind: text(b"type").unwrap_or_else(|| "line".to_string()),
+            display_empty_cells_as: text(b"displayEmptyCellsAs")
+                .unwrap_or_else(|| "zero".to_string()),
+            color: RawSparklineColor {
+                rgb: None,
+                theme: None,
+                tint: 0.0,
+            },
+            line_weight_pt: number(b"lineWeight").unwrap_or(0.75),
+            is_right_to_left: flag(b"rightToLeft"),
+            shows_hidden_cells: flag(b"displayHidden"),
+            minimum: axis_end(b"minAxisType", b"manualMin"),
+            maximum: axis_end(b"maxAxisType", b"manualMax"),
+            shows_axis: flag(b"displayXAxis"),
+            axis_color: None,
+            marks: MARKS.map(|(attribute, _)| (flag(attribute), None)),
+            sparklines: Vec::new(),
+        }
+    }
+
+    /// Take the colour of the series, the axis or a mark.
+    fn read_color(&mut self, reader: &Reader<&[u8]>, element: &BytesStart<'_>) {
+        let name = element.local_name();
+        match name.as_ref() {
+            b"colorSeries" => self.color = raw_color(reader, element),
+            b"colorAxis" => self.axis_color = Some(raw_color(reader, element)),
+            name => {
+                if let Some(index) = MARKS.iter().position(|(_, color)| *color == name) {
+                    self.marks[index].1 = Some(raw_color(reader, element));
+                }
+            }
+        }
+    }
+
+    /// The colour of each value that is marked.
+    fn point_colors(
+        &self,
+        values: &[Option<f64>],
+        theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    ) -> Vec<Option<crate::ir::Color>> {
+        let present = || values.iter().flatten().copied();
+        let lowest: Option<f64> = present().reduce(f64::min);
+        let highest: Option<f64> = present().reduce(f64::max);
+        let first: Option<usize> = values.iter().position(Option::is_some);
+        let last: Option<usize> = values.iter().rposition(Option::is_some);
+        // Only a line has markers for all of its points.
+        let has_markers: bool = self.kind == "line";
+        values
+            .iter()
+            .enumerate()
+            .map(|(index, value)| {
+                let value: f64 = (*value)?;
+                let applies: [bool; 6] = [
+                    Some(value) == lowest,
+                    Some(value) == highest,
+                    Some(index) == first,
+                    Some(index) == last,
+                    value < 0.0,
+                    has_markers,
+                ];
+                let (_, (_, color)) = applies
+                    .iter()
+                    .zip(&self.marks)
+                    .find(|(applies, (is_on, _))| **applies && *is_on)?;
+                Some(resolved_color(color.as_ref().unwrap_or(&self.color), theme))
+            })
+            .collect()
+    }
 }
 
 pub(crate) type SheetSparklineGroups = HashMap<String, Vec<RawSparklineGroup>>;
@@ -63,23 +175,14 @@ fn parse_worksheet_groups(xml: &str) -> Vec<RawSparklineGroup> {
     loop {
         match reader.read_event() {
             Ok(Event::Start(element)) if element.local_name().as_ref() == b"sparklineGroup" => {
-                group = Some(RawSparklineGroup {
-                    kind: attr_value(&reader, &element, b"type")
-                        .unwrap_or_else(|| "line".to_string()),
-                    display_empty_cells_as: attr_value(&reader, &element, b"displayEmptyCellsAs")
-                        .unwrap_or_else(|| "zero".to_string()),
-                    color: RawSparklineColor {
-                        rgb: None,
-                        theme: None,
-                        tint: 0.0,
-                    },
-                    sparklines: Vec::new(),
-                });
+                group = Some(RawSparklineGroup::read(&reader, &element));
             }
             Ok(Event::Start(element) | Event::Empty(element))
-                if element.local_name().as_ref() == b"colorSeries" && group.is_some() =>
+                if element.local_name().as_ref().starts_with(b"color") =>
             {
-                group.as_mut().expect("checked above").color = raw_color(&reader, &element);
+                if let Some(group) = &mut group {
+                    group.read_color(&reader, &element);
+                }
             }
             Ok(Event::Start(element))
                 if element.local_name().as_ref() == b"sparkline" && group.is_some() =>
@@ -210,11 +313,16 @@ fn resolved_color(
         .unwrap_or_else(|| crate::ir::Color::new(0x5B, 0x9B, 0xD5))
 }
 
+/// The cells of a whole column. Excel takes one row or one column of cells for a
+/// sparkline, so a longer source is a damaged one.
+const MAX_SOURCE_CELLS: u64 = super::EXCEL_MAX_ROWS as u64;
+
 fn source_values(
     book: &umya_spreadsheet::Spreadsheet,
     source_sheet: &str,
     start: super::CellPos,
     end: super::CellPos,
+    hidden: &super::HiddenTracks,
     empty_mode: &str,
 ) -> Option<Vec<Option<f64>>> {
     let sheet = book.get_sheet_by_name(source_sheet)?;
@@ -228,9 +336,17 @@ fn source_values(
     } else {
         (end.1, start.1)
     };
+    let cells: u64 = u64::from(end_col - start_col + 1) * u64::from(end_row - start_row + 1);
+    if cells > MAX_SOURCE_CELLS {
+        tracing::warn!(
+            cells,
+            "a sparkline has too many source cells and is left out"
+        );
+        return None;
+    }
     let mut values = Vec::new();
-    for row in start_row..=end_row {
-        for col in start_col..=end_col {
+    for row in (start_row..=end_row).filter(|row| !hidden.rows.contains(row)) {
+        for col in (start_col..=end_col).filter(|col| !hidden.columns.contains(col)) {
             values.push(
                 sheet
                     .get_cell((col, row))
@@ -238,16 +354,10 @@ fn source_values(
             );
         }
     }
-    match empty_mode {
-        "zero" => {
-            for value in &mut values {
-                value.get_or_insert(0.0);
-            }
+    if empty_mode == "zero" {
+        for value in &mut values {
+            value.get_or_insert(0.0);
         }
-        // "span" connects the values on either side of an empty cell.
-        "span" => values.retain(Option::is_some),
-        // "gap" and unknown future spellings preserve missing points.
-        _ => {}
     }
     Some(values)
 }
@@ -257,10 +367,20 @@ pub(crate) fn resolve_sparklines(
     groups_by_sheet: &SheetSparklineGroups,
 ) -> ResolvedSparklines {
     let mut result = HashMap::new();
+    // A hidden cell is left out together with its place.
+    let everything = super::HiddenTracks::default();
+    let mut hidden_by_sheet: HashMap<String, super::HiddenTracks> = HashMap::new();
     for (destination_sheet, groups) in groups_by_sheet {
         let mut sheet_sparklines = HashMap::new();
-        for group in groups.iter().filter(|group| group.kind == "line") {
-            let color = resolved_color(&group.color, Some(book.get_theme()));
+        for group in groups {
+            let kind = match group.kind.as_str() {
+                "line" => SparklineKind::Line,
+                "column" => SparklineKind::Column,
+                "stacked" => SparklineKind::WinLoss,
+                _ => continue,
+            };
+            let theme = Some(book.get_theme());
+            let mut resolved: Vec<(super::CellPos, Vec<Option<f64>>)> = Vec::new();
             for raw in &group.sparklines {
                 let Some(destination) = super::parse_cell_ref(&raw.destination) else {
                     continue;
@@ -270,19 +390,65 @@ pub(crate) fn resolve_sparklines(
                 else {
                     continue;
                 };
+                let hidden: &super::HiddenTracks = if group.shows_hidden_cells {
+                    &everything
+                } else {
+                    hidden_by_sheet
+                        .entry(source_sheet.clone())
+                        .or_insert_with(|| {
+                            book.get_sheet_by_name(&source_sheet)
+                                .map(|sheet| super::HiddenTracks::of(sheet, false, false))
+                                .unwrap_or_default()
+                        })
+                };
                 let Some(values) = source_values(
                     book,
                     &source_sheet,
                     start,
                     end,
+                    hidden,
                     &group.display_empty_cells_as,
                 ) else {
                     continue;
                 };
-                if values.iter().filter(|value| value.is_some()).count() < 2 {
-                    continue;
+                resolved.push((destination, values));
+            }
+            let in_group = |choose: fn(f64, f64) -> f64| {
+                let values = resolved.iter().flat_map(|(_, values)| values);
+                values.flatten().copied().reduce(choose)
+            };
+            let end = |end: RawAxisEnd, choose: fn(f64, f64) -> f64| match end {
+                RawAxisEnd::Individual => SparklineEdge::OwnValues,
+                RawAxisEnd::Group => {
+                    in_group(choose).map_or(SparklineEdge::OwnValues, SparklineEdge::Group)
                 }
-                sheet_sparklines.insert(destination, crate::ir::SparklineInfo { values, color });
+                RawAxisEnd::Custom(value) => SparklineEdge::Stated(value),
+            };
+            let common = SparklineInfo {
+                kind,
+                line_weight_pt: group.line_weight_pt,
+                lower_edge: end(group.minimum, f64::min),
+                upper_edge: end(group.maximum, f64::max),
+                axis_color: group.shows_axis.then(|| {
+                    resolved_color(group.axis_color.as_ref().unwrap_or(&group.color), theme)
+                }),
+                joins_gaps: group.display_empty_cells_as == "span",
+                ..SparklineInfo::line(Vec::new(), resolved_color(&group.color, theme))
+            };
+            for (destination, mut values) in resolved {
+                let mut point_colors = group.point_colors(&values, theme);
+                if group.is_right_to_left {
+                    values.reverse();
+                    point_colors.reverse();
+                }
+                sheet_sparklines.insert(
+                    destination,
+                    SparklineInfo {
+                        values,
+                        point_colors,
+                        ..common.clone()
+                    },
+                );
             }
         }
         if !sheet_sparklines.is_empty() {

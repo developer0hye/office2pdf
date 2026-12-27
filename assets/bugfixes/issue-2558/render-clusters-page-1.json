@@ -1,0 +1,39 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 74.4192,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 155.04,
+        "x": 256.8,
+        "y": 197.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One small cluster at an edge of a cell rule or glyph. The layout audit matches all 15 lines of the page, finds none shifted by more than 0.5 pt, and the baselines agree (dy 0.00 pt)."
+      },
+      "id": "p1-76237a918964",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 1,
+    "duplicate": 0,
+    "total": 1,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

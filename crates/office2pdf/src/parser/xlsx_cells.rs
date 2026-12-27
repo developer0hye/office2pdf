@@ -1,13 +1,22 @@
 use crate::config::XlsxUiScript;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 use crate::ir::{Block, Paragraph, ParagraphStyle, Run, TableRow};
-use crate::parser::cond_fmt::build_cond_fmt_overrides;
+use crate::parser::cond_fmt::{
+    SheetCondFmts, border_with_rules, build_cond_fmt_overrides, icon_value_inset,
+    with_number_format,
+};
+use crate::parser::number_format::{Fit, Formatted, NumberFormats};
 
+use super::cell_text::{
+    SeatedText, excel_numeric_text_width_pt, formatted_cell, formatted_cell_in, general_alignment,
+    holds_text, section_color,
+};
 use super::xlsx_style::{
-    apply_rich_run_font, extract_cell_alignment, extract_cell_background, extract_cell_borders,
-    extract_cell_text_style, extract_style_background, resolve_style_color,
+    apply_rich_run_font, centers_across_cells, extract_cell_alignment, extract_cell_background,
+    extract_cell_borders, extract_cell_text_style, extract_style_background, resolve_style_color,
 };
 use crate::ir::{
     BorderSide, CellBorder, Color, Insets, SheetLineExtent, StyleSheet, TableCell, TextStyle,
@@ -16,684 +25,6 @@ use crate::ir::{
 /// The last addressable spreadsheet column (XFD), bounding how far a text
 /// overflow may extend the printed range.
 const MAX_XLSX_COLUMNS: u32 = 16384;
-
-/// Return a cell's displayed text, correcting a few narrow number-format
-/// differences in `umya-spreadsheet`.
-///
-/// The workspace patch can select `\-\ \ ` instead of falling back to the
-/// positive section, but its width-independent string formatter returns `-`.
-/// Excel keeps both escaped spaces; they matter when the text is right-aligned.
-/// Keep this narrow compatibility layer until a released dependency carries
-/// the complete behavior (issue #1262).
-///
-/// For a single-section format, Excel prefixes a negative sign to the whole
-/// formatted result. `umya-spreadsheet` places that sign beside the digits,
-/// after a leading quoted literal (issue #1925).
-fn formatted_cell_value(cell: &umya_spreadsheet::Cell) -> String {
-    if cell.get_value_number().is_some_and(|value| value == 0.0)
-        && let Some(number_format) = cell.get_style().get_number_format()
-        && let Some(literal) = literal_zero_section_text(number_format.get_format_code())
-    {
-        return literal;
-    }
-
-    let formatted: String = cell.get_formatted_value();
-    if let Some(value) = cell.get_value_number()
-        && let Some(number_format) = cell.get_style().get_number_format()
-        && let Some(corrected) = single_section_negative_sign_before_literal(
-            &formatted,
-            number_format.get_format_code(),
-            value,
-        )
-    {
-        return corrected;
-    }
-    if let Some(value) = cell.get_value_number()
-        && let Some(number_format) = cell.get_style().get_number_format()
-        && let Some(corrected) =
-            selected_section_leading_literal(&formatted, number_format.get_format_code(), value)
-    {
-        return corrected;
-    }
-    formatted
-}
-
-/// Split a number format into its one-to-four value sections.
-///
-/// Semicolons inside quoted literals and escaped/control arguments are not
-/// separators. Returning `None` for an unterminated construct keeps callers
-/// from guessing which section Excel would select.
-fn number_format_sections(format: &str) -> Option<Vec<&str>> {
-    let mut sections: Vec<&str> = Vec::with_capacity(4);
-    let mut section_start: usize = 0;
-    let mut in_quotes = false;
-    let mut skips_next = false;
-
-    for (index, ch) in format.char_indices() {
-        if skips_next {
-            skips_next = false;
-            continue;
-        }
-        match ch {
-            '\\' | '_' | '*' if !in_quotes => skips_next = true,
-            '"' => in_quotes = !in_quotes,
-            ';' if !in_quotes => {
-                sections.push(&format[section_start..index]);
-                section_start = index + ch.len_utf8();
-            }
-            _ => {}
-        }
-    }
-    if in_quotes || skips_next {
-        return None;
-    }
-    sections.push(&format[section_start..]);
-    (sections.len() <= 4).then_some(sections)
-}
-
-/// The ordinary positive/negative/zero section Excel uses for `value`.
-/// Conditional formats are left to the dependency because selecting their
-/// first matching predicate needs a complete number-format evaluator.
-fn selected_number_format_section(format: &str, value: f64) -> Option<&str> {
-    let sections = number_format_sections(format)?;
-    if sections
-        .iter()
-        .any(|section| section_has_condition(section))
-    {
-        return None;
-    }
-    match sections.len() {
-        1 => sections.first().copied(),
-        2 => sections.get(usize::from(value < 0.0)).copied(),
-        3 | 4 if value > 0.0 => sections.first().copied(),
-        3 | 4 if value < 0.0 => sections.get(1).copied(),
-        3 | 4 => sections.get(2).copied(),
-        _ => None,
-    }
-}
-
-/// Relocate the sign before a leading literal when a one-section number
-/// format applies the same section to a negative value.
-fn single_section_negative_sign_before_literal(
-    formatted: &str,
-    format: &str,
-    value: f64,
-) -> Option<String> {
-    if value >= 0.0 || number_format_sections(format)?.len() != 1 {
-        return None;
-    }
-    let section: &str = selected_number_format_section(format, value)?;
-    let prefix: String = number_format_leading_literal(section)?;
-    if prefix.is_empty() {
-        return None;
-    }
-
-    let after_prefix: &str = formatted.strip_prefix(&prefix)?;
-    let unsigned_value: &str = after_prefix.strip_prefix('-')?;
-    unsigned_value
-        .chars()
-        .next()
-        .is_some_and(|character| character.is_ascii_digit())
-        .then(|| format!("-{prefix}{unsigned_value}"))
-}
-
-/// Read a quoted or escaped literal prefix before the first numeric
-/// placeholder. Other section shapes stay with the dependency formatter.
-fn number_format_leading_literal(section: &str) -> Option<String> {
-    let mut characters: std::iter::Peekable<std::str::Chars<'_>> = section.chars().peekable();
-    let mut literal: String = String::new();
-    loop {
-        match characters.peek().copied()? {
-            '"' => {
-                characters.next();
-                let mut closed: bool = false;
-                for character in characters.by_ref() {
-                    if character == '"' {
-                        closed = true;
-                        break;
-                    }
-                    literal.push(character);
-                }
-                if !closed {
-                    return None;
-                }
-            }
-            '\\' => {
-                characters.next();
-                literal.push(characters.next()?);
-            }
-            '0' | '#' | '?' => return (!literal.is_empty()).then_some(literal),
-            _ => return None,
-        }
-    }
-}
-
-/// Restore a leading quoted or escaped literal omitted from the selected
-/// section's formatted value by `umya-spreadsheet` (issue #1924).
-fn selected_section_leading_literal(formatted: &str, format: &str, value: f64) -> Option<String> {
-    let section: &str = selected_number_format_section(format, value)?;
-    let prefix: String = number_format_leading_literal(section)?;
-    let value_after_sign: &str = formatted.strip_prefix('-').unwrap_or(formatted);
-    (!prefix.is_empty() && !value_after_sign.starts_with(&prefix))
-        .then(|| format!("{prefix}{formatted}"))
-}
-
-/// Glyphs whose advance an Excel `_x` number-format control reserves.
-///
-/// The formatter intentionally drops this paint-free width: built-in format
-/// 38's positive section is `#,##0_)`, but its returned string is just
-/// `19,150`. Excel still measures the hidden closing parenthesis before it
-/// decides whether the value fits (issue #1263).
-fn number_format_skip_width_glyphs(section: &str) -> String {
-    let mut reserved = String::new();
-    let mut chars = section.chars();
-    let mut in_quotes = false;
-    while let Some(ch) = chars.next() {
-        if in_quotes {
-            if ch == '"' {
-                in_quotes = false;
-            }
-            continue;
-        }
-        match ch {
-            '"' => in_quotes = true,
-            '\\' | '*' => {
-                chars.next();
-            }
-            '_' => {
-                if let Some(glyph) = chars.next() {
-                    reserved.push(glyph);
-                }
-            }
-            '[' => {
-                for control in chars.by_ref() {
-                    if control == ']' {
-                        break;
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
-    reserved
-}
-
-/// The glyphs a right-aligned cell's selected number-format section reserves
-/// without painting them, or `None` when the section carries no underscore
-/// padding control.
-///
-/// Excel seats the visible text left of this reserve — a `_)` positive
-/// section holds room for the closing parenthesis its paired negative section
-/// prints, without printing one itself (issue #1631). The caller must not
-/// apply this to a cell [`numeric_overflow_replacement`] already replaced
-/// with hashes: that replacement already fills the cell's usable width.
-fn right_aligned_number_format_reserve_glyphs(format_code: &str, value: f64) -> Option<String> {
-    let section = selected_number_format_section(format_code, value)?;
-    let reserved = number_format_skip_width_glyphs(section);
-    (!reserved.is_empty()).then_some(reserved)
-}
-
-/// The left prefix and hidden edge advances of a whitespace-filled accounting
-/// section such as `_("$"* #,##0.00_)`.
-#[derive(Debug, Clone, PartialEq, Eq)]
-struct AccountingNumberFormatFill {
-    prefix: String,
-    fill_character: char,
-    leading_reserved_glyphs: String,
-    trailing_reserved_glyphs: String,
-}
-
-/// Recognize a prefix, space repeat-fill, and numeric placeholder in one
-/// selected number-format section. Other repeat-fill patterns stay on the
-/// existing formatter path because their repeated glyphs are visible.
-fn accounting_number_format_fill(section: &str) -> Option<AccountingNumberFormatFill> {
-    let mut prefix: String = String::new();
-    let mut leading_reserved_glyphs: String = String::new();
-    let mut trailing_reserved_glyphs: String = String::new();
-    let mut fill_character: Option<char> = None;
-    let mut has_numeric_placeholder: bool = false;
-    let mut is_inside_quoted_literal: bool = false;
-    let mut characters: std::iter::Peekable<std::str::Chars<'_>> = section.chars().peekable();
-
-    while let Some(character) = characters.next() {
-        if is_inside_quoted_literal {
-            if character == '"' {
-                is_inside_quoted_literal = false;
-            } else if fill_character.is_none() {
-                prefix.push(character);
-            }
-            continue;
-        }
-
-        match character {
-            '"' => is_inside_quoted_literal = true,
-            '\\' => {
-                let literal: char = characters.next()?;
-                if fill_character.is_none() {
-                    prefix.push(literal);
-                }
-            }
-            '_' => {
-                let reserved_glyph: char = characters.next()?;
-                if fill_character.is_some() {
-                    trailing_reserved_glyphs.push(reserved_glyph);
-                } else {
-                    leading_reserved_glyphs.push(reserved_glyph);
-                }
-            }
-            '*' => {
-                let repeated_glyph: char = characters.next()?;
-                if fill_character.is_some()
-                    || has_numeric_placeholder
-                    || repeated_glyph != ' '
-                    || prefix.trim().is_empty()
-                {
-                    return None;
-                }
-                fill_character = Some(repeated_glyph);
-            }
-            '[' => {
-                for control_character in characters.by_ref() {
-                    if control_character == ']' {
-                        break;
-                    }
-                }
-            }
-            '0' | '#' | '?' => {
-                fill_character?;
-                has_numeric_placeholder = true;
-            }
-            _ if fill_character.is_none() => prefix.push(character),
-            _ => {}
-        }
-    }
-
-    if is_inside_quoted_literal || !has_numeric_placeholder {
-        return None;
-    }
-    Some(AccountingNumberFormatFill {
-        prefix,
-        fill_character: fill_character?,
-        leading_reserved_glyphs,
-        trailing_reserved_glyphs,
-    })
-}
-
-/// Return the selected section's accounting fill when it matches the narrow
-/// left-prefix/right-value shape handled by the worksheet renderer.
-fn selected_accounting_number_format_fill(
-    format_code: &str,
-    value: f64,
-) -> Option<AccountingNumberFormatFill> {
-    let section: &str = selected_number_format_section(format_code, value)?;
-    accounting_number_format_fill(section)
-}
-
-/// Split the dependency's width-independent result at its one retained fill
-/// character, leaving the repeat-fill gap to the cell's full width.
-fn split_accounting_formatted_value(
-    formatted: &str,
-    fill: &AccountingNumberFormatFill,
-) -> Option<(String, String)> {
-    let after_prefix: &str = formatted.strip_prefix(&fill.prefix)?;
-    let value: &str = after_prefix.strip_prefix(fill.fill_character)?;
-    (!value.is_empty()).then(|| (fill.prefix.clone(), value.to_string()))
-}
-
-/// Reference advances for the issue #1263 face, from the macOS-shipped
-/// Trebuchet MS `hmtx` tables. This keeps the width gate deterministic on
-/// wasm and hosts without that Office face; other strings use the resolved
-/// rendering face when available, then the existing width estimator.
-fn reference_numeric_glyph_advance_em(family: &str, bold: bool, glyph: char) -> Option<f64> {
-    if !family.eq_ignore_ascii_case("Trebuchet MS") {
-        return None;
-    }
-    match glyph {
-        '0'..='9' | '#' => Some(if bold {
-            1200.0 / 2048.0
-        } else {
-            1074.0 / 2048.0
-        }),
-        ',' | '(' | ')' => Some(752.0 / 2048.0),
-        ' ' => Some(617.0 / 2048.0),
-        _ => None,
-    }
-}
-
-/// Width Excel assigns a formatted numeric run before deciding whether it
-/// fits. Each glyph advance is snapped to a whole unscaled sheet point: the
-/// native #1263 trace advances Trebuchet MS Bold 10 digits and hashes by 6pt,
-/// and commas/parentheses by 4pt.
-fn excel_numeric_text_width_pt(
-    text: &str,
-    style: &TextStyle,
-    normal_font: Option<&NormalFont>,
-) -> f64 {
-    let family: &str = style
-        .font_family
-        .as_deref()
-        .or_else(|| normal_font.map(NormalFont::resolved_family))
-        .unwrap_or("Calibri");
-    let size_pt: f64 = style
-        .font_size
-        .or_else(|| normal_font.map(|font| font.size_pt))
-        .unwrap_or(11.0);
-    let bold: bool = style.bold.unwrap_or(false);
-    let reference_advances: Option<Vec<f64>> = text
-        .chars()
-        .map(|glyph| reference_numeric_glyph_advance_em(family, bold, glyph))
-        .collect();
-    let advances =
-        reference_advances.or_else(|| crate::render::pdf::glyph_advances_em(family, bold, text));
-    advances.map_or_else(
-        || estimate_line_width_pt(text, Some(family), size_pt),
-        |advances| {
-            advances
-                .into_iter()
-                .map(|advance| round_half_up_pt(advance * size_pt))
-                .sum()
-        },
-    )
-}
-
-/// Replacement hashes for a fixed-format numeric value that does not fit its
-/// usable cell width. `General` and text formats stay on Excel's adaptive/text
-/// behavior rather than this fixed-format gate.
-#[allow(clippy::too_many_arguments)]
-fn numeric_overflow_replacement(
-    formatted: &str,
-    value: f64,
-    format_code: &str,
-    style: &TextStyle,
-    normal_font: Option<&NormalFont>,
-    cell_width_pt: f64,
-    cell_padding: Insets,
-    indent_pt: f64,
-) -> Option<String> {
-    if formatted.is_empty()
-        || format_code.eq_ignore_ascii_case(umya_spreadsheet::NumberingFormat::FORMAT_GENERAL)
-        || format_code == umya_spreadsheet::NumberingFormat::FORMAT_TEXT
-    {
-        return None;
-    }
-    let section = selected_number_format_section(format_code, value)?;
-    let mut measured = formatted.to_string();
-    measured.push_str(&number_format_skip_width_glyphs(section));
-    let usable_width_pt =
-        (cell_width_pt - cell_padding.left - cell_padding.right - indent_pt).max(0.0);
-    if excel_numeric_text_width_pt(&measured, style, normal_font) <= usable_width_pt {
-        return None;
-    }
-
-    // Native Excel fills the same usable box with whole hash advances: the
-    // 35pt issue cell therefore holds five 6pt hashes, not a clipped value.
-    let hash_width_pt = excel_numeric_text_width_pt("#", style, normal_font).max(0.01);
-    let count = (usable_width_pt / hash_width_pt).floor().max(1.0) as usize;
-    Some("#".repeat(count))
-}
-
-/// Decode a conventional three- or four-section format's zero section when it
-/// contains only quoted or escaped literal text (plus bracketed controls).
-/// Value-dependent sections stay on the dependency's normal formatter path.
-fn literal_zero_section_text(format: &str) -> Option<String> {
-    let sections = number_format_sections(format)?;
-    if !matches!(sections.len(), 3 | 4) {
-        return None;
-    }
-    literal_number_format_text(format, 0.0)
-}
-
-/// Decode a literal-only numeric section without relying on unreleased
-/// umya-spreadsheet fixes (upstream #361). Cells and chart axes share Excel's
-/// section selection; a blank section means no label, not the raw number.
-pub(crate) fn literal_number_format_text(format: &str, value: f64) -> Option<String> {
-    let section = selected_number_format_section(format, value)?;
-    let mut literal = String::with_capacity(section.len());
-    let mut chars = section.chars();
-    let mut in_quotes = false;
-    while let Some(ch) = chars.next() {
-        if in_quotes {
-            if ch == '"' {
-                in_quotes = false;
-            } else {
-                literal.push(ch);
-            }
-            continue;
-        }
-
-        match ch {
-            '"' => in_quotes = true,
-            '\\' => literal.push(chars.next()?),
-            '[' => {
-                let mut control = String::new();
-                let mut closed = false;
-                for control_char in chars.by_ref() {
-                    if control_char == ']' {
-                        closed = true;
-                        break;
-                    }
-                    control.push(control_char);
-                }
-                if !closed || !is_non_rendering_number_format_control(&control) {
-                    return None;
-                }
-            }
-            ch if ch.is_whitespace() => literal.push(ch),
-            _ => return None,
-        }
-    }
-
-    (!in_quotes).then_some(literal)
-}
-
-/// The ink a number-format section's bracketed colour control names.
-///
-/// Excel's number-format grammar lets each section name one of eight colours,
-/// or select a legacy palette entry with `Color N`; either wins over the
-/// colour the cell's own font declares. Measured on
-/// a native Excel 16 for Mac export (2026-09-28) of a one-factor probe
-/// workbook — ten cells differing only in their selected section's colour
-/// control — whose traces print every name as the fully saturated primary and
-/// not a palette tint: Red `1 0 0`, Green `0 1 0`, Blue `0 0 1`, Cyan
-/// `0 1 1`, Magenta `1 0 1`, Yellow `1 1 0`, White `1 1 1`, Black `0 0 0`.
-/// The same probe prints `[Red]` over an explicit `FF0000FF` font as `1 0 0`
-/// and `[Black]` over it as `0 0 0`, so `[Black]` sets black outright rather
-/// than deferring to the font (issue #1776).
-///
-/// Quoted text and escaped/skip-width arguments are literal, matching
-/// [`number_format_skip_width_glyphs`]: a `"[Red]"` section prints the name
-/// and names no colour. Excel also accepts `[Color N]`, which indexes the
-/// legacy palette at `N + 7`; Apache POI documents that a modified workbook
-/// palette replaces the whole implicit default table.
-fn number_format_section_color(
-    section: &str,
-    indexed_colors: Option<&[Option<Color>]>,
-) -> Option<Color> {
-    let mut chars = section.chars();
-    let mut in_quotes = false;
-    while let Some(ch) = chars.next() {
-        if in_quotes {
-            if ch == '"' {
-                in_quotes = false;
-            }
-            continue;
-        }
-        match ch {
-            '"' => in_quotes = true,
-            '\\' | '_' | '*' => {
-                chars.next();
-            }
-            '[' => {
-                let control: String = chars.by_ref().take_while(|ch| *ch != ']').collect();
-                if let Some(color) = named_number_format_color(&control)
-                    .or_else(|| indexed_number_format_color(&control, indexed_colors))
-                {
-                    return Some(color);
-                }
-            }
-            _ => {}
-        }
-    }
-    None
-}
-
-/// Resolve a `Color1`–`Color56` control through the workbook palette, or the
-/// implied Office palette when the workbook has no custom table.
-fn indexed_number_format_color(
-    control: &str,
-    indexed_colors: Option<&[Option<Color>]>,
-) -> Option<Color> {
-    let control = control.trim().to_ascii_lowercase();
-    let number: usize = control.strip_prefix("color")?.trim().parse().ok()?;
-    if !(1..=56).contains(&number) {
-        return None;
-    }
-
-    match indexed_colors {
-        Some(colors) => colors.get(number + 7).copied().flatten(),
-        None => DEFAULT_INDEXED_COLORS
-            .get(number - 1)
-            .map(|(red, green, blue)| Color::new(*red, *green, *blue)),
-    }
-}
-
-/// Default OOXML indexed palette entries 8–63. Entries 0–7 duplicate the
-/// eight compatibility colors; `Color N` starts at entry 8 (issue #1923).
-/// The zero-based slots match Apache POI's compatibility table, the RGB values
-/// follow openpyxl's `COLOR_INDEX`, and indexes 10, 17, 53, and 63 were also
-/// measured against native Excel.
-const DEFAULT_INDEXED_COLORS: [(u8, u8, u8); 56] = [
-    (0, 0, 0),
-    (255, 255, 255),
-    (255, 0, 0),
-    (0, 255, 0),
-    (0, 0, 255),
-    (255, 255, 0),
-    (255, 0, 255),
-    (0, 255, 255),
-    (128, 0, 0),
-    (0, 128, 0),
-    (0, 0, 128),
-    (128, 128, 0),
-    (128, 0, 128),
-    (0, 128, 128),
-    (192, 192, 192),
-    (128, 128, 128),
-    (153, 153, 255),
-    (153, 51, 102),
-    (255, 255, 204),
-    (204, 255, 255),
-    (102, 0, 102),
-    (255, 128, 128),
-    (0, 102, 204),
-    (204, 204, 255),
-    (0, 0, 128),
-    (255, 0, 255),
-    (255, 255, 0),
-    (0, 255, 255),
-    (128, 0, 128),
-    (128, 0, 0),
-    (0, 128, 128),
-    (0, 0, 255),
-    (0, 204, 255),
-    (204, 255, 255),
-    (204, 255, 204),
-    (255, 255, 153),
-    (153, 204, 255),
-    (255, 153, 204),
-    (204, 153, 255),
-    (255, 204, 153),
-    (51, 102, 255),
-    (51, 204, 204),
-    (153, 204, 0),
-    (255, 204, 0),
-    (255, 153, 0),
-    (255, 102, 0),
-    (102, 102, 153),
-    (150, 150, 150),
-    (0, 51, 102),
-    (51, 153, 102),
-    (0, 51, 0),
-    (51, 51, 0),
-    (153, 51, 0),
-    (153, 51, 102),
-    (51, 51, 153),
-    (51, 51, 51),
-];
-
-/// The primary a number-format colour name paints, or `None` for any other
-/// bracketed control (a locale, a condition, an elapsed-time unit).
-fn named_number_format_color(control: &str) -> Option<Color> {
-    match control.to_ascii_lowercase().as_str() {
-        "black" => Some(Color::new(0, 0, 0)),
-        "blue" => Some(Color::new(0, 0, 255)),
-        "cyan" => Some(Color::new(0, 255, 255)),
-        "green" => Some(Color::new(0, 255, 0)),
-        "magenta" => Some(Color::new(255, 0, 255)),
-        "red" => Some(Color::new(255, 0, 0)),
-        "white" => Some(Color::new(255, 255, 255)),
-        "yellow" => Some(Color::new(255, 255, 0)),
-        _ => None,
-    }
-}
-
-/// The ink the section Excel selects for `value` paints, or `None` when that
-/// section names no colour.
-///
-/// A format carrying a conditional section stays on the cell's own ink:
-/// [`selected_number_format_section`] cannot pick one without a complete
-/// predicate evaluator, and guessing the wrong section would paint the wrong
-/// colour rather than merely mis-measure a width.
-#[cfg(test)]
-fn number_format_text_color(format_code: &str, value: f64) -> Option<Color> {
-    number_format_text_color_with_palette(format_code, value, None)
-}
-
-fn number_format_text_color_with_palette(
-    format_code: &str,
-    value: f64,
-    indexed_colors: Option<&[Option<Color>]>,
-) -> Option<Color> {
-    number_format_section_color(
-        selected_number_format_section(format_code, value)?,
-        indexed_colors,
-    )
-}
-
-fn section_has_condition(section: &str) -> bool {
-    let mut chars = section.chars();
-    let mut in_quotes = false;
-    while let Some(ch) = chars.next() {
-        match ch {
-            '"' => in_quotes = !in_quotes,
-            '\\' | '_' | '*' if !in_quotes => {
-                chars.next();
-            }
-            '[' if !in_quotes => {
-                let control: String = chars.by_ref().take_while(|ch| *ch != ']').collect();
-                if matches!(control.chars().next(), Some('<' | '>' | '=')) {
-                    return true;
-                }
-            }
-            _ => {}
-        }
-    }
-    false
-}
-
-fn is_non_rendering_number_format_control(control: &str) -> bool {
-    const COLORS: &[&str] = &[
-        "black", "blue", "cyan", "green", "magenta", "red", "white", "yellow",
-    ];
-    let lowercase = control.to_ascii_lowercase();
-    COLORS.contains(&lowercase.as_str())
-        || lowercase
-            .strip_prefix("color")
-            .is_some_and(|index| !index.is_empty() && index.chars().all(|ch| ch.is_ascii_digit()))
-        || lowercase
-            .strip_prefix("$-")
-            .is_some_and(|locale| !locale.is_empty())
-}
 
 /// A cell range within a sheet (1-indexed, inclusive).
 #[derive(Debug, Clone, Copy)]
@@ -726,7 +57,7 @@ pub(super) fn column_width_to_pt(char_width: f64, column_unit_pt: f64) -> f64 {
 /// Round to the nearest integer point, halves upward. Excel's column metric
 /// rounds half UP, not half-even: the Times New Roman 13 probe lands exactly
 /// on 6.500pt and prints a 7pt unit (issue #621). Inputs are non-negative.
-fn round_half_up_pt(value: f64) -> f64 {
+pub(super) fn round_half_up_pt(value: f64) -> f64 {
     (value + 0.5).floor()
 }
 
@@ -1929,7 +1260,7 @@ pub(super) struct SheetContext {
     pub(super) merge_tops: HashMap<(u32, u32), MergeInfo>,
     pub(super) merge_skips: HashSet<(u32, u32)>,
     pub(super) cond_fmt_overrides: HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
-    /// Render-ready x14 line sparklines keyed by their destination cell.
+    /// Render-ready x14 sparklines keyed by their destination cell.
     pub(super) sparklines: HashMap<(u32, u32), crate::ir::SparklineInfo>,
     /// The workbook Normal font, which every cell without its own font
     /// inherits (issue #462). `None` when `styles.xml` is unreadable.
@@ -1957,6 +1288,8 @@ pub(super) struct SheetContext {
     pub(super) indent_unit_pt: f64,
     /// The rows and columns the sheet hides and the caller leaves out.
     pub(super) hidden: HiddenTracks,
+    /// The number formats of the workbook, shared by its sheets.
+    pub(super) number_formats: Rc<NumberFormats>,
 }
 
 /// The 1-based rows and columns a sheet hides (`<row hidden="1">`,
@@ -2165,39 +1498,6 @@ fn strong_direction(c: char) -> Option<bool> {
         _ if c.is_alphabetic() => Some(false),
         _ => None,
     }
-}
-
-/// Map ASCII digits (and separators) to Arabic-Indic digits, as Excel does
-/// for number formats carrying a native-digit locale prefix like
-/// `[$-3000401]`.
-fn to_arabic_indic_digits(value: &str) -> String {
-    value
-        .chars()
-        .map(|c| match c {
-            '0'..='9' => char::from_u32(0x0660 + (c as u32 - '0' as u32)).unwrap_or(c),
-            '.' => '\u{066B}',
-            ',' => '\u{066C}',
-            _ => c,
-        })
-        .collect()
-}
-
-/// Excel number formats may carry a locale prefix `[$-XXXXXXXX]` whose high
-/// byte selects digit shaping (>= 2 substitutes national digits). Arabic
-/// primary language (low byte 0x01) then prints Arabic-Indic digits.
-fn uses_native_arabic_digits(format_code: &str) -> bool {
-    let Some(rest) = format_code.strip_prefix("[$-") else {
-        return false;
-    };
-    let Some(end) = rest.find(']') else {
-        return false;
-    };
-    let Ok(locale) = u64::from_str_radix(&rest[..end], 16) else {
-        return false;
-    };
-    let digit_substitution: u64 = locale >> 24;
-    let language_id: u64 = locale & 0xFF;
-    digit_substitution >= 2 && language_id == 0x01
 }
 
 /// Advance of each printable ASCII character, in multiples of its face's own
@@ -2612,7 +1912,7 @@ fn compute_spill_width(
         }
         let neighbor_is_empty: bool = sheet
             .get_cell((neighbor_col, row_idx))
-            .map(|cell| formatted_cell_value(cell).is_empty())
+            .map(|cell| formatted_cell(cell, &ctx.number_formats).text.is_empty())
             .unwrap_or(true);
         if !neighbor_is_empty {
             blocked = true;
@@ -3391,24 +2691,6 @@ pub(super) fn bottom_aligned_descent_floor_pt(normal_font: Option<&NormalFont>) 
     }
 }
 
-/// Horizontal space an icon-set icon takes before its cell's value.
-///
-/// Excel reserves the icon's advance and then aligns the value in what is left
-/// to its right; the icon itself is drawn out of layout here, so without this
-/// a centred value centres in the whole cell and lands left of Excel's (#652).
-///
-/// Fitted, not derived. `10_kpi_tracker_en` is the only workbook in the corpus
-/// with icon sets *and* a ground-truth Excel export to measure against: every
-/// value in its icon column sat 4.79-5.01pt left of Excel's, and this reserve
-/// closes that to within 0.4pt.
-///
-/// Its icons are `3Arrows`. Other tracked fixtures carry `3TrafficLights1`,
-/// `3Flags`, `3Symbols`, `4Rating`, `5ArrowsGray` and more, none of which has
-/// a ground truth here, so none was used to derive or check this. A set whose
-/// icons are a different width will want a different advance — the honest
-/// shape of this is per-icon-set, once there is something to measure it on.
-const ICON_SET_VALUE_RESERVE_PT: f64 = 9.6;
-
 /// Cell insets for spreadsheet tables. Excel's native single-line track is
 /// asymmetric around bottom-aligned text: 1pt above and 1.5pt below. Typst's
 /// default 5pt vertical inset overflowed auto-height rows (issue #396), while
@@ -3677,7 +2959,9 @@ const WRAPPED_CELL_ROW_LIFT_PT: f64 = 1.0;
 /// the unwrapped column reproduces every series above exactly, which is the
 /// probe's control. Korean text, bold weight and the cell's own width move
 /// nothing; an empty wrapped cell and a wrapped cell inside a merged range
-/// read the bare unwrapped row.
+/// read the bare unwrapped row. So does a wrapped number, boolean or error,
+/// which never breaks: Excel for Mac 16.118 prints 13pt for it at Arial 10,
+/// and 14pt for text (issue #2549).
 ///
 /// Under a taller Normal font the lift shows only where the face's own row
 /// reaches the default: swept again under Calibri 9, 11 and 12, Arial 11 and
@@ -3706,7 +2990,7 @@ fn wrapped_cell_row_height_pt(
                 .get_alignment()
                 .is_some_and(|alignment| *alignment.get_wrap_text())
         })
-        .filter(|cell| !cell.get_value().trim().is_empty())
+        .filter(|cell| holds_text(cell) && !cell.get_value().trim().is_empty())
         .filter(|cell| {
             let coordinate = cell.get_coordinate();
             !cell_sits_in_a_merged_range(
@@ -3950,14 +3234,14 @@ pub(super) fn build_rows_for_range(
 
             // umya-spreadsheet tuple is (column, row), both 1-indexed
             let umya_cell = sheet.get_cell((col_idx, row_idx));
+            // A number format that a rule states takes the place of the
+            // cell's before anything reads it.
+            let cond_fmt = ctx.cond_fmt_overrides.get(&(col_idx, row_idx));
+            let reformatted_cell = umya_cell.and_then(|cell| with_number_format(cell, cond_fmt?));
+            let umya_cell = reformatted_cell.as_ref().or(umya_cell);
             let cell_indent_pt: f64 = ctx.cell_indent_pt(col_idx, row_idx);
-            let mut value = umya_cell.map(formatted_cell_value).unwrap_or_default();
-            if let Some(cell) = umya_cell
-                && let Some(number_format) = cell.get_style().get_number_format()
-                && uses_native_arabic_digits(number_format.get_format_code())
-            {
-                value = to_arabic_indic_digits(&value);
-            }
+            let formatted: Option<Formatted> =
+                umya_cell.map(|cell| formatted_cell(cell, &ctx.number_formats));
 
             // Extract formatting from the cell
             let mut text_style = umya_cell
@@ -3993,14 +3277,10 @@ pub(super) fn build_rows_for_range(
             // the `[Red]` negative section of built-in format 8 reddens a
             // negative currency value whatever the font says (issue #1776).
             // Conditional formatting below still overrides it, as Excel does.
-            if let Some(cell) = umya_cell
-                && let Some(number) = cell.get_value_number()
-                && let Some(number_format) = cell.get_style().get_number_format()
-                && let Some(section_ink) = number_format_text_color_with_palette(
-                    number_format.get_format_code(),
-                    number,
-                    ctx.indexed_colors.as_deref(),
-                )
+            if let Some(section_ink) = formatted
+                .as_ref()
+                .and_then(|formatted| formatted.ink)
+                .and_then(|ink| section_color(ink, ctx.indexed_colors.as_deref()))
             {
                 text_style.color = Some(section_ink);
             }
@@ -4033,22 +3313,29 @@ pub(super) fn build_rows_for_range(
                 None => umya_cell.and_then(|cell| extract_cell_borders(cell, ctx.theme.as_ref())),
             };
             let border: Option<CellBorder> = add_table_style_rules(border, ctx, col_idx, row_idx);
+            let (cols, rows_spanned) = ctx
+                .merge_tops
+                .get(&(col_idx, row_idx))
+                .map_or((1, 1), |info| (info.col_span, info.row_span));
+            let border: Option<CellBorder> = border_with_rules(
+                border,
+                &ctx.cond_fmt_overrides,
+                CellRange {
+                    start_col: col_idx,
+                    start_row: row_idx,
+                    end_col: col_idx + cols.saturating_sub(1),
+                    end_row: row_idx + rows_spanned.saturating_sub(1),
+                },
+            );
 
             // Apply conditional formatting overrides
             let mut data_bar = None;
             let mut icon_text = None;
             let mut icon_color = None;
             let mut icon_shading = None;
-            if let Some(ovr) = ctx.cond_fmt_overrides.get(&(col_idx, row_idx)) {
-                if ovr.background.is_some() {
-                    background = ovr.background;
-                }
-                if ovr.font_color.is_some() {
-                    text_style.color = ovr.font_color;
-                }
-                if let Some(bold) = ovr.bold {
-                    text_style.bold = Some(bold);
-                }
+            if let Some(ovr) = cond_fmt {
+                background = ovr.background.unwrap_or(background);
+                ovr.restyle_text(&mut text_style);
                 data_bar = ovr.data_bar.clone();
                 icon_text = ovr.icon_text.clone();
                 icon_color = ovr.icon_color;
@@ -4056,11 +3343,48 @@ pub(super) fn build_rows_for_range(
             }
             let sparkline = ctx.sparklines.get(&(col_idx, row_idx)).cloned();
 
+            let (col_span, row_span) = if let Some(info) = ctx.merge_tops.get(&(col_idx, row_idx)) {
+                (info.col_span, info.row_span)
+            } else {
+                (1, 1)
+            };
+            let cell_width_pt: f64 = (col_idx..col_idx + col_span)
+                .filter_map(|col| {
+                    ctx.column_widths
+                        .get((col - ctx.col_start) as usize)
+                        .copied()
+                })
+                .sum();
+            let seated: SeatedText = formatted.map_or_else(SeatedText::default, |formatted| {
+                SeatedText::new(
+                    formatted,
+                    &text_style,
+                    ctx.normal_font.as_ref(),
+                    (cell_width_pt - cell_padding.left - cell_padding.right).max(0.0),
+                    cell_indent_pt,
+                    |characters| {
+                        umya_cell.map_or_else(
+                            || Formatted::verbatim(String::new()),
+                            |cell| formatted_cell_in(cell, &ctx.number_formats, characters),
+                        )
+                    },
+                )
+            });
+            let cell_indent_pt: f64 = if seated.is_too_wide {
+                0.0
+            } else {
+                cell_indent_pt
+            };
+
             // Rich-text shared strings carry per-run formatting (bold labels,
             // per-run fonts/colors) that the cell's single xf style loses —
-            // emit one IR run per rich run instead of flattening.
-            let rich_text: Option<umya_spreadsheet::RichText> =
-                umya_cell.and_then(|cell| cell.get_cell_value().get_raw_value().get_rich_text());
+            // emit one IR run per rich run instead of flattening. A format may
+            // hide the text (`;;;`).
+            // TODO(rich text): the literals of a text section such as `"x"@`
+            // are left out here.
+            let rich_text: Option<umya_spreadsheet::RichText> = umya_cell
+                .filter(|_| !seated.pieces.is_empty())
+                .and_then(|cell| cell.get_cell_value().get_raw_value().get_rich_text());
             let mut runs: Vec<Run> = if let Some(rich_text) = rich_text {
                 rich_text
                     .get_rich_text_elements()
@@ -4084,16 +3408,27 @@ pub(super) fn build_rows_for_range(
                         inline_box: None,
                     })
                     .collect()
-            } else if value.is_empty() {
-                Vec::new()
-            } else {
+            } else if seated.pieces.is_empty() && icon_text.is_some() {
+                // The line of an icon without its number.
                 vec![Run {
-                    text: value.clone(),
+                    text: String::new(),
                     style: text_style.clone(),
                     href: None,
                     footnote: None,
                     inline_box: None,
                 }]
+            } else {
+                seated
+                    .pieces
+                    .iter()
+                    .map(|piece| Run {
+                        text: piece.clone(),
+                        style: text_style.clone(),
+                        href: None,
+                        footnote: None,
+                        inline_box: None,
+                    })
+                    .collect()
             };
 
             // Excel's "general" horizontal alignment follows the text
@@ -4106,11 +3441,20 @@ pub(super) fn build_rows_for_range(
                     .filter(|is_rtl| *is_rtl)
                     .map(|_| crate::ir::Alignment::Right)
             });
-            let paragraph_alignment = cell_alignment.or_else(|| {
-                umya_cell
-                    .and_then(|cell| cell.get_value_number())
-                    .map(|_| crate::ir::Alignment::Right)
-            });
+            let hides_its_number: bool = icon_text.is_some() && seated.pieces.is_empty();
+            let own_alignment = if hides_its_number {
+                // An icon that hides its number stays at the left like text,
+                // also where the cell centres across its neighbours.
+                cell_alignment.filter(|_| !umya_cell.is_some_and(centers_across_cells))
+            } else {
+                cell_alignment.or_else(|| {
+                    umya_cell.and_then(|cell| general_alignment(cell, &ctx.number_formats))
+                })
+            };
+            let paragraph_alignment = seated
+                .alignment
+                .filter(|_| !hides_its_number)
+                .or(own_alignment);
 
             if matches!(
                 paragraph_alignment,
@@ -4119,77 +3463,52 @@ pub(super) fn build_rows_for_range(
                 super::line_end_spaces::drop_hanging_line_end_spaces(&mut runs, umya_cell);
             }
 
-            let (col_span, row_span) = if let Some(info) = ctx.merge_tops.get(&(col_idx, row_idx)) {
-                (info.col_span, info.row_span)
+            // What the format keeps empty beside the text moves it off the edge
+            // or the centre it is aligned to. The renderer does so for a
+            // right-aligned line, which ends on whole advances.
+            let mut reserves: Insets = Insets::default();
+            let mut sheet_number_format_reserved_glyphs: Option<Box<str>> = None;
+            if matches!(paragraph_alignment, Some(crate::ir::Alignment::Right)) {
+                sheet_number_format_reserved_glyphs = (!seated.trailing_reserve.is_empty())
+                    .then(|| seated.trailing_reserve.into_boxed_str());
             } else {
-                (1, 1)
-            };
-
-            let mut sheet_number_format_reserved_glyphs: Option<String> = None;
-            let mut sheet_number_format_accounting_leading_reserved_glyphs: Option<String> = None;
-            if let Some(cell) = umya_cell
-                && let Some(number) = cell.get_value_number()
-                && let Some(number_format) = cell.get_style().get_number_format()
-            {
-                let format_code: &str = number_format.get_format_code();
-                let cell_width_pt: f64 = (col_idx..col_idx + col_span)
-                    .filter_map(|col| {
-                        ctx.column_widths
-                            .get((col - ctx.col_start) as usize)
-                            .copied()
-                    })
-                    .sum();
-                let overflow_replacement = numeric_overflow_replacement(
-                    &value,
-                    number,
-                    format_code,
-                    &text_style,
-                    ctx.normal_font.as_ref(),
-                    cell_width_pt,
-                    cell_padding,
-                    cell_indent_pt,
-                );
-                if let Some(replacement) = &overflow_replacement
-                    && let Some(run) = runs.first_mut()
-                {
-                    run.text = replacement.clone();
-                } else if overflow_replacement.is_none()
-                    && matches!(paragraph_alignment, Some(crate::ir::Alignment::Right))
-                {
-                    let accounting_fill: Option<AccountingNumberFormatFill> =
-                        selected_accounting_number_format_fill(format_code, number);
-                    if let Some(fill) = accounting_fill
-                        && runs.len() == 1
-                        && let Some((prefix, numeric_value)) =
-                            split_accounting_formatted_value(&value, &fill)
-                    {
-                        let mut prefix_run: Run = runs[0].clone();
-                        prefix_run.text = prefix;
-                        runs[0].text = numeric_value;
-                        runs.insert(0, prefix_run);
-                        sheet_number_format_accounting_leading_reserved_glyphs =
-                            Some(fill.leading_reserved_glyphs);
-                        sheet_number_format_reserved_glyphs =
-                            (!fill.trailing_reserved_glyphs.is_empty())
-                                .then_some(fill.trailing_reserved_glyphs);
-                    } else {
-                        sheet_number_format_reserved_glyphs =
-                            right_aligned_number_format_reserve_glyphs(format_code, number);
+                let width_of = |reserve: &str| match reserve {
+                    "" => 0.0,
+                    _ => {
+                        excel_numeric_text_width_pt(reserve, &text_style, ctx.normal_font.as_ref())
                     }
-                }
+                };
+                reserves.left = width_of(&seated.leading_reserve);
+                reserves.right = width_of(&seated.trailing_reserve);
             }
+            let text_padding = Insets {
+                left: cell_padding.left + reserves.left,
+                right: cell_padding.right + reserves.right,
+                ..cell_padding
+            };
+            let sheet_number_format_accounting_leading_reserved_glyphs: Option<Box<str>> =
+                (seated.pieces.len() == 2).then(|| seated.leading_reserve.into_boxed_str());
 
-            let spill_width: Option<f64> = compute_spill_width(
-                sheet,
-                ctx,
-                col_idx,
-                row_idx,
-                &runs,
-                paragraph_alignment,
-                col_span,
-                umya_cell,
-                cell_padding,
-            );
+            // Text parted by a fill reaches from edge to edge of its own column.
+            let spill_width: Option<f64> = if seated.pieces.len() == 2 {
+                None
+            } else if seated.is_number {
+                let is_one_line: bool = !runs.iter().any(|run| run.text.contains('\n'));
+                (is_one_line && (seated.fills_column || col_span > 1)).then_some(cell_width_pt)
+            } else {
+                compute_spill_width(
+                    sheet,
+                    ctx,
+                    col_idx,
+                    row_idx,
+                    &runs,
+                    paragraph_alignment,
+                    col_span,
+                    umya_cell,
+                    text_padding,
+                )
+                .or_else(|| seated.fills_column.then_some(cell_width_pt))
+            };
             // The line's own extent from the cell's left gridline, so
             // pagination can tell a line that crosses a page-column boundary
             // from one that merely has the reach to (issue #1714), priced on
@@ -4198,19 +3517,20 @@ pub(super) fn build_rows_for_range(
                 sheet_line_extent(
                     &runs,
                     ctx.normal_font.as_ref(),
-                    cell_padding.left + ctx.cell_indent_pt(col_idx, row_idx),
+                    text_padding.left + cell_indent_pt,
                 )
             });
 
-            row_wraps_past_one_line |= cell_wraps_past_one_line(
-                ctx,
-                col_idx,
-                row_idx,
-                col_span,
-                &runs,
-                umya_cell,
-                cell_padding,
-            );
+            row_wraps_past_one_line |= !seated.is_number
+                && cell_wraps_past_one_line(
+                    ctx,
+                    col_idx,
+                    row_idx,
+                    col_span,
+                    &runs,
+                    umya_cell,
+                    text_padding,
+                );
 
             let content = if runs.is_empty() {
                 Vec::new()
@@ -4218,11 +3538,8 @@ pub(super) fn build_rows_for_range(
                 vec![Block::Paragraph(Paragraph {
                     style: ParagraphStyle {
                         alignment: paragraph_alignment,
-                        sheet_number_format_reserved_glyphs: sheet_number_format_reserved_glyphs
-                            .map(String::into_boxed_str),
-                        sheet_number_format_accounting_leading_reserved_glyphs:
-                            sheet_number_format_accounting_leading_reserved_glyphs
-                                .map(String::into_boxed_str),
+                        sheet_number_format_reserved_glyphs,
+                        sheet_number_format_accounting_leading_reserved_glyphs,
                         ..ParagraphStyle::default()
                     },
                     runs,
@@ -4230,29 +3547,39 @@ pub(super) fn build_rows_for_range(
             };
 
             // An explicit cell fill wins; the table's banding only shows
-            // through where the cell declares none (issue #532).
+            // through where the cell declares none (issue #532) and no rule
+            // takes the fill away.
             let background: Option<Color> = background.or_else(|| {
+                if cond_fmt.is_some_and(|rules| rules.background.is_some()) {
+                    return None;
+                }
                 ctx.table_styles
                     .iter()
                     .find_map(|stripes| stripes.fill_at(col_idx, row_idx))
             });
 
-            // An icon is drawn out of layout at the cell's left edge, so
-            // it consumes no width and a centred value centres in the
-            // whole cell. Excel reserves the icon's advance first and
-            // aligns the value in what remains to its right, which is
-            // where the extra left inset comes from (issue #652).
+            // An icon is drawn out of layout at the cell's left edge, so the
+            // room it takes from the value is an inset (issue #652).
             let padding: Option<Insets> = {
                 let aligned: Insets = aligned_cell_padding(cell_padding, paragraph_alignment);
                 let base: Insets = match icon_text {
                     Some(_) => Insets {
-                        left: aligned.left + ICON_SET_VALUE_RESERVE_PT,
+                        left: aligned.left
+                            + icon_value_inset(
+                                text_style.font_size.unwrap_or(11.0),
+                                paragraph_alignment == Some(crate::ir::Alignment::Center),
+                                cell_wraps_text(umya_cell),
+                            ),
                         ..aligned
                     },
                     None => aligned,
                 };
-                let indented: Insets =
-                    indented_cell_padding(base, cell_indent_pt, paragraph_alignment);
+                let base = Insets {
+                    left: base.left + reserves.left,
+                    right: base.right + reserves.right,
+                    ..base
+                };
+                let indented: Insets = indented_cell_padding(base, cell_indent_pt, own_alignment);
                 (indented != default_cell_padding(ctx.normal_font.as_ref())).then_some(indented)
             };
 
@@ -4324,13 +3651,13 @@ pub(super) fn resolve_column_unit_pt(
 /// in the native export (issue #1229).
 ///
 /// A value-less cell that paints a fill or border remains part of the printed
-/// grid. The same applies to visible conditional formatting and a table style
-/// whose band or rules cover otherwise empty cells.
+/// grid. The same applies to a table style whose band or rules cover otherwise
+/// empty cells, but not to conditional formatting: a rule that fills blank
+/// cells past the last value prints no more columns or rows.
 fn inferred_printed_max_col(
     sheet: &umya_spreadsheet::Worksheet,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
-    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
 ) -> u32 {
     let cell_max: u32 = sheet
         .get_cell_collection()
@@ -4348,16 +3675,8 @@ fn inferred_printed_max_col(
         .filter_map(|style| style.painted_end_col())
         .max()
         .unwrap_or(0);
-    let conditional_max: u32 = cond_fmt_overrides
-        .iter()
-        .filter(|(_, ovr)| {
-            ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some()
-        })
-        .map(|(&(col, _), _)| col)
-        .max()
-        .unwrap_or(0);
 
-    cell_max.max(table_max).max(conditional_max)
+    cell_max.max(table_max)
 }
 
 /// Last row that contributes visible sheet ink, by the same test
@@ -4376,7 +3695,6 @@ fn inferred_printed_max_row(
     sheet: &umya_spreadsheet::Worksheet,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
-    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
 ) -> u32 {
     let cell_max: u32 = sheet
         .get_cell_collection()
@@ -4390,16 +3708,8 @@ fn inferred_printed_max_row(
         .filter_map(|style| style.painted_end_row())
         .max()
         .unwrap_or(0);
-    let conditional_max: u32 = cond_fmt_overrides
-        .iter()
-        .filter(|(_, ovr)| {
-            ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some()
-        })
-        .map(|(&(_, row), _)| row)
-        .max()
-        .unwrap_or(0);
 
-    cell_max.max(table_max).max(conditional_max)
+    cell_max.max(table_max)
 }
 
 /// The cell test of [`inferred_printed_max_row`].
@@ -4424,7 +3734,6 @@ fn any_printed_cell_shows(
     sheet: &umya_spreadsheet::Worksheet,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     table_styles: &[crate::parser::xlsx::tables::TableStyleRange],
-    cond_fmt_overrides: &HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
     sparklines: &HashMap<(u32, u32), crate::ir::SparklineInfo>,
     merge_tops: &HashMap<(u32, u32), MergeInfo>,
     hidden: &HiddenTracks,
@@ -4448,10 +3757,6 @@ fn any_printed_cell_shows(
         || table_styles
             .iter()
             .any(|style| style.paints_where(shows_column, shows_row))
-        || cond_fmt_overrides.iter().any(|(&at, ovr)| {
-            shows(at)
-                && (ovr.background.is_some() || ovr.data_bar.is_some() || ovr.icon_text.is_some())
-        })
         || sparklines.keys().any(|&at| shows(at))
 }
 
@@ -4482,6 +3787,7 @@ fn spill_reach_max_col(
     unit_pt: f64,
     default_width_pt: f64,
     hidden: &HiddenTracks,
+    number_formats: &NumberFormats,
 ) -> u32 {
     let column_width_pt = |col: u32| -> f64 {
         if hidden.columns.contains(&col) {
@@ -4519,7 +3825,12 @@ fn spill_reach_max_col(
         if merge_tops.contains_key(&(col, row)) || merge_skips.contains(&(col, row)) {
             continue;
         }
-        let text: String = formatted_cell_value(cell);
+        let formatted: Formatted = formatted_cell(cell, number_formats);
+        // A number loses digits or turns into `#` instead.
+        if formatted.fit != Fit::Text {
+            continue;
+        }
+        let text: String = formatted.text;
         if text.is_empty() || text.contains('\n') {
             continue;
         }
@@ -4532,17 +3843,15 @@ fn spill_reach_max_col(
             continue;
         }
         // The same alignment resolution the cell loop applies: explicit
-        // horizontal alignment, else RTL text prints right-aligned, else
-        // numbers print right-aligned — and only general/left spills right.
-        let alignment: Option<crate::ir::Alignment> = extract_cell_alignment(cell)
-            .0
-            .or_else(|| {
+        // horizontal alignment, else RTL text prints right-aligned — and only
+        // general/left spills right.
+        let alignment: Option<crate::ir::Alignment> =
+            extract_cell_alignment(cell).0.or_else(|| {
                 text.chars()
                     .find_map(strong_direction)
                     .filter(|is_rtl| *is_rtl)
                     .map(|_| crate::ir::Alignment::Right)
-            })
-            .or_else(|| cell.get_value_number().map(|_| crate::ir::Alignment::Right));
+            });
         if !matches!(alignment, None | Some(crate::ir::Alignment::Left)) {
             continue;
         }
@@ -4592,7 +3901,7 @@ fn spill_reach_max_col(
 pub(super) fn prepare_sheet_context(
     sheet: &umya_spreadsheet::Worksheet,
     normal_font: Option<&NormalFont>,
-    raw_cond_fmt_hints: Option<&super::cond_fmt_raw::RawCondFmtHints>,
+    cond_fmts: Option<&SheetCondFmts<'_>>,
     defined_names: &HashMap<String, String>,
     table_styles: Vec<crate::parser::xlsx::tables::TableStyleRange>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
@@ -4603,6 +3912,7 @@ pub(super) fn prepare_sheet_context(
     has_sheet_format_properties: bool,
     has_drawings: bool,
     hidden: HiddenTracks,
+    number_formats: &Rc<NumberFormats>,
 ) -> Option<(SheetContext, u32, u32)> {
     let (worksheet_max_col, mut max_row) = sheet.get_highest_column_and_row();
     let sparklines = sparklines.cloned().unwrap_or_default();
@@ -4614,12 +3924,10 @@ pub(super) fn prepare_sheet_context(
     }
 
     let print_area = find_print_area(sheet);
-    let cond_fmt_overrides =
-        build_cond_fmt_overrides(sheet, raw_cond_fmt_hints, defined_names, theme);
     let mut max_col: u32 = if print_area.is_some() {
         worksheet_max_col
     } else {
-        inferred_printed_max_col(sheet, theme, &table_styles, &cond_fmt_overrides)
+        inferred_printed_max_col(sheet, theme, &table_styles)
     }
     .max(sparkline_max_col);
     if max_col == 0 && print_area.is_none() {
@@ -4630,8 +3938,7 @@ pub(super) fn prepare_sheet_context(
     // the dimension's rows. TODO(#2479): bound those rows by the drawings'
     // bottom edge as well.
     if print_area.is_none() && !has_drawings {
-        max_row = inferred_printed_max_row(sheet, theme, &table_styles, &cond_fmt_overrides)
-            .max(sparkline_max_row);
+        max_row = inferred_printed_max_row(sheet, theme, &table_styles).max(sparkline_max_row);
     }
 
     // Expand grid to include the extent of all merged ranges
@@ -4668,7 +3975,6 @@ pub(super) fn prepare_sheet_context(
             sheet,
             theme,
             &table_styles,
-            &cond_fmt_overrides,
             &sparklines,
             &merge_tops,
             &hidden,
@@ -4694,9 +4000,22 @@ pub(super) fn prepare_sheet_context(
             unit_pt,
             default_width_pt,
             &hidden,
+            number_formats,
         );
         (1, max_col, 1, max_row)
     };
+    let cond_fmt_overrides = build_cond_fmt_overrides(
+        sheet,
+        cond_fmts,
+        defined_names,
+        theme,
+        CellRange {
+            start_col: col_start,
+            start_row: row_start,
+            end_col: col_end,
+            end_row: row_end,
+        },
+    );
 
     let column_widths: Vec<f64> = (col_start..=col_end)
         .map(|col| {
@@ -4731,243 +4050,9 @@ pub(super) fn prepare_sheet_context(
             row_boundary_points,
             indent_unit_pt,
             hidden,
+            number_formats: Rc::clone(number_formats),
         },
         row_start,
         row_end,
     ))
-}
-
-#[cfg(test)]
-mod number_format_tests {
-    use super::{
-        literal_zero_section_text, number_format_text_color, number_format_text_color_with_palette,
-        numeric_overflow_replacement, right_aligned_number_format_reserve_glyphs,
-    };
-    use crate::ir::{Color, Insets, TextStyle};
-
-    /// A colour name only counts as a control where Excel reads one: outside
-    /// quotes and not consumed as an escape or skip-width argument. The
-    /// built-in currency formats put a locale control ahead of the colour, so
-    /// the scan must keep looking past a bracket it does not recognise
-    /// (issue #1776).
-    #[test]
-    fn a_colour_control_is_read_only_where_excel_reads_one() {
-        let red = Some(Color::new(255, 0, 0));
-        // The reported built-in format 8, and `picture.xlsx`'s locale-prefixed
-        // negative section.
-        assert_eq!(
-            number_format_text_color(r##""$"#,##0.00_);[Red]\("$"#,##0.00\)"##, -123.0),
-            red
-        );
-        assert_eq!(
-            number_format_text_color("[$$-409]#,##0.00;[$$-409][Red]-#,##0.00", -123.0),
-            red
-        );
-        // The same formats leave a positive value on the cell's own ink.
-        assert_eq!(
-            number_format_text_color(r##""$"#,##0.00_);[Red]\("$"#,##0.00\)"##, 123.0),
-            None
-        );
-        // A quoted name is literal text, and an escaped bracket is a literal
-        // bracket, so neither names a colour.
-        assert_eq!(
-            number_format_text_color(r#"0.00;"[Red]"0.00"#, -123.0),
-            None
-        );
-        assert_eq!(number_format_text_color(r"0.00;\[Red\]0.00", -123.0), None);
-        // A skip-width argument consumes the character after it, so the
-        // bracket it swallows opens no control.
-        assert_eq!(number_format_text_color("0.00;_[Red]0.00", -123.0), None);
-        // A conditional format stays on the cell's own ink: the section a
-        // predicate selects is not resolved here.
-        assert_eq!(
-            number_format_text_color("[>100][Red]0.00;0.00", -123.0),
-            None
-        );
-    }
-
-    #[test]
-    fn indexed_colour_controls_use_custom_or_default_palette_entries() {
-        assert_eq!(
-            number_format_text_color("[Color3]0.00", -123.0),
-            Some(Color::new(255, 0, 0))
-        );
-        assert_eq!(
-            number_format_text_color("[color 10]0.00", 123.0),
-            Some(Color::new(0, 128, 0))
-        );
-        assert_eq!(
-            number_format_text_color("[Color0]0.00", 123.0),
-            None,
-            "Excel's indexed color controls begin at 1"
-        );
-        assert_eq!(
-            number_format_text_color("[Color57]0.00", 123.0),
-            None,
-            "Excel's indexed color controls end at 56"
-        );
-
-        let mut custom_palette: Vec<Option<Color>> = vec![None; 64];
-        custom_palette[10] = Some(Color::new(18, 52, 86));
-        assert_eq!(
-            number_format_text_color_with_palette("[Color3]0.00", -123.0, Some(&custom_palette),),
-            Some(Color::new(18, 52, 86))
-        );
-        custom_palette[10] = None;
-        assert_eq!(
-            number_format_text_color_with_palette("[Color3]0.00", -123.0, Some(&custom_palette),),
-            None,
-            "a present custom table does not silently fall back to defaults"
-        );
-        assert_eq!(
-            number_format_text_color_with_palette(
-                r#""[Color3]"0.00"#,
-                -123.0,
-                Some(&custom_palette),
-            ),
-            None,
-            "quoted bracket text is not a palette control"
-        );
-    }
-
-    fn issue_1263_style() -> TextStyle {
-        TextStyle {
-            font_family: Some("Trebuchet MS".to_string()),
-            font_size: Some(10.0),
-            bold: Some(true),
-            ..Default::default()
-        }
-    }
-
-    fn issue_1263_padding() -> Insets {
-        Insets {
-            top: 0.0,
-            right: 2.0,
-            bottom: 0.0,
-            left: 3.0,
-        }
-    }
-
-    #[test]
-    fn fixed_numeric_overflow_matches_excel_width_boundaries() {
-        let style = issue_1263_style();
-        let padding = issue_1263_padding();
-        let format = "#,##0_);[Red](#,##0)";
-
-        assert_eq!(
-            numeric_overflow_replacement(
-                "9,999", 9_999.0, format, &style, None, 40.0, padding, 0.0,
-            ),
-            None,
-        );
-        assert_eq!(
-            numeric_overflow_replacement(
-                "10,000", 10_000.0, format, &style, None, 40.0, padding, 0.0,
-            ),
-            Some("#####".to_string()),
-        );
-        assert_eq!(
-            numeric_overflow_replacement(
-                "19,150", 19_150.0, format, &style, None, 40.0, padding, 0.0,
-            ),
-            Some("#####".to_string()),
-        );
-        assert_eq!(
-            numeric_overflow_replacement(
-                "19,150", 19_150.0, format, &style, None, 42.0, padding, 0.0,
-            ),
-            Some("######".to_string()),
-        );
-        assert_eq!(
-            numeric_overflow_replacement(
-                "19,150", 19_150.0, format, &style, None, 43.0, padding, 0.0,
-            ),
-            None,
-        );
-    }
-
-    #[test]
-    fn decodes_all_escaped_whitespace_from_the_zero_section() {
-        assert_eq!(
-            literal_zero_section_text(r"#,##0_);[Red]\(#,##0\);\-\ \ "),
-            Some("-  ".to_string())
-        );
-    }
-
-    #[test]
-    fn supports_quoted_and_empty_zero_sections() {
-        assert_eq!(
-            literal_zero_section_text(r#""TRUE";"TRUE";"FALSE""#),
-            Some("FALSE".to_string())
-        );
-        assert_eq!(literal_zero_section_text("0;-0;"), Some(String::new()));
-    }
-
-    #[test]
-    fn leaves_value_dependent_and_non_zero_specific_formats_to_umya() {
-        assert_eq!(literal_zero_section_text("#,##0.00"), None);
-        assert_eq!(literal_zero_section_text("0;-0;0"), None);
-        assert_eq!(
-            literal_zero_section_text(r#"0;[Red]-0;"unterminated"#),
-            None
-        );
-        assert_eq!(
-            literal_zero_section_text(r#"[=0]"zero";[>0]"positive";"negative""#),
-            None
-        );
-        assert_eq!(literal_zero_section_text(r#"0;-0;[h]" hours""#), None);
-    }
-
-    /// Issue #1631: a `_)` positive section reserves the closing parenthesis
-    /// its paired negative section prints, without painting one itself.
-    #[test]
-    fn a_padded_positive_section_reserves_its_hidden_glyph() {
-        assert_eq!(
-            right_aligned_number_format_reserve_glyphs("#,##0_);[Red](#,##0)", 1_225.0),
-            Some(")".to_string()),
-        );
-    }
-
-    /// The reserved glyph is whatever character follows the `_`, not always
-    /// `)` — a `_-` control reserves a hyphen-minus.
-    #[test]
-    fn the_reserved_glyph_follows_whichever_character_the_section_names() {
-        assert_eq!(
-            right_aligned_number_format_reserve_glyphs("#,##0_-;[Red](#,##0)", 1_225.0),
-            Some("-".to_string()),
-        );
-    }
-
-    /// A section with no underscore control reserves nothing: the built-in
-    /// 38 format's own negative and zero sections already print every glyph
-    /// they need (the parenthesised negative, the escaped literal dash), so
-    /// they must not also carry the positive section's reserve.
-    #[test]
-    fn a_section_without_underscore_padding_reserves_nothing() {
-        let format = r"#,##0_);[Red]\(#,##0\);\-\ \ ";
-        assert_eq!(
-            right_aligned_number_format_reserve_glyphs(format, -771.0),
-            None,
-            "the parenthesised negative section already prints its own )",
-        );
-        assert_eq!(
-            right_aligned_number_format_reserve_glyphs(format, 0.0),
-            None,
-            "the escaped literal zero section prints every glyph it needs",
-        );
-        assert_eq!(
-            right_aligned_number_format_reserve_glyphs("#,##0", 1_225.0),
-            None,
-        );
-    }
-
-    /// A `*` fill control repeats a character to stretch across the column;
-    /// it is not a hidden-glyph reserve and must not be conflated with `_`.
-    #[test]
-    fn an_asterisk_fill_control_reserves_nothing() {
-        assert_eq!(
-            right_aligned_number_format_reserve_glyphs("#,##0*x", 1_225.0),
-            None,
-        );
-    }
 }
