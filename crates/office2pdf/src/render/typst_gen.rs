@@ -10,23 +10,24 @@ use crate::ir::{
     BorderSide, BreakClear, CHECKED_BOX_CHAR, CellBorder, CellVerticalAlign, Chart, ChartGrouping,
     ChartType, Color, ColumnLayout, Document, EMPTY_BOX_CHAR, FixedElement, FixedElementKind,
     FixedPage, FloatingImage, FloatingImageVerticalAnchor, FloatingShape, FloatingTable,
-    FloatingTextBox, FlowPage, FrameAnchor, GradientFill, HFInline, HeaderFooter,
-    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule,
-    HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
-    ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
-    LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
-    Metadata, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap,
-    Paragraph, ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment,
-    PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo,
-    TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
-    TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection,
-    TextFrame, TextStyle, VerticalTextAlign, WrapMode,
+    FloatingTextBox, FlowPage, FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame,
+    HeaderFooterParagraph, HeaderFooterShapeContent, HorizontalRule, HorizontalRulePaint,
+    HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat, ImageParagraphIndent,
+    ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox, LineCap, LineJoin,
+    LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation, Metadata,
+    PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize, PairKerning, PaperMap, Paragraph,
+    ParagraphStyle, PatternFill, PatternPreset, PositionedTabAlignment, PositionedTabRelativeTo,
+    Run, Shadow, Shape, ShapeKind, SheetPage, SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR,
+    TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel, TableCell, TableOfContents,
+    TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextFrame, TextStyle,
+    VerticalTextAlign, WrapMode,
 };
 
 use self::diagrams::{
     generate_chart, generate_chart_in, generate_sheet_chart_in, generate_smartart,
 };
 use self::fmt::*;
+use self::gradient::write_gradient_fill;
 use self::lists::{
     ListEojeolWrap, can_render_fixed_text_list_inline, common_text_style,
     fixed_text_inset_from_start, fixed_text_paragraph_hanging_indent_pt,
@@ -36,7 +37,7 @@ use self::lists::{
 };
 use self::shapes::{
     clamp_ring_corner_radius, generate_shape, shadow_alpha, shadow_outline_outset,
-    shadow_silhouette_corner_radius, write_fill_color, write_gradient_fill, write_shape_stroke,
+    shadow_silhouette_corner_radius, write_fill_color, write_shape_stroke,
     write_text_box_shape_background,
 };
 use self::story_lines::{
@@ -52,6 +53,8 @@ use super::font_context::FontSearchContext;
 mod diagrams;
 #[path = "typst_gen_fmt.rs"]
 mod fmt;
+#[path = "typst_gen_gradient.rs"]
+mod gradient;
 #[path = "typst_gen_lists.rs"]
 mod lists;
 #[path = "typst_gen_shadow_outline.rs"]

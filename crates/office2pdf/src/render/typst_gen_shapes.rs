@@ -1,5 +1,6 @@
 use std::fmt::Write;
 
+use super::gradient::{GradientSpread, write_gradient_fill, write_spread_gradient_fill};
 use super::shadow_outline::{CornerReach, OffsetCorner, arc_beziers, offset_ring};
 use super::*;
 use crate::ir::{Subpath, TopBevel};
@@ -1193,7 +1194,7 @@ fn write_translucent_shape_stroke(
 }
 
 /// An opacity from 0.0 to 1.0 as the 0-255 alpha Typst's `rgb` takes.
-fn opacity_byte(opacity: f64) -> u8 {
+pub(super) fn opacity_byte(opacity: f64) -> u8 {
     (opacity.clamp(0.0, 1.0) * 255.0).round() as u8
 }
 
@@ -1419,79 +1420,6 @@ fn write_polygon(
     }
     write_translucent_shape_stroke(out, &shape.stroke, shape.stroke_opacity);
     out.push_str(")\n");
-}
-
-/// Write a Typst `gradient.linear(...)` expression.
-///
-/// Stops are sorted by position before rendering because Typst requires
-/// gradient stop offsets to be in monotonic (non-decreasing) order.
-/// The first stop is clamped to 0% and the last to 100% as Typst requires.
-///
-/// `opacity` scales every stop alike, the way a shape's fill opacity masks its
-/// whole resolved gradient (issue #2159).
-pub(super) fn write_gradient_fill(out: &mut String, gradient: &GradientFill, opacity: Option<f64>) {
-    write_spread_gradient_fill(out, gradient, opacity, GradientSpread::Outline);
-}
-
-/// What a gradient runs over: the outline that it fills, or the box around that.
-#[derive(Clone, Copy, PartialEq)]
-enum GradientSpread {
-    Outline,
-    Parent,
-}
-
-fn write_spread_gradient_fill(
-    out: &mut String,
-    gradient: &GradientFill,
-    opacity: Option<f64>,
-    spread: GradientSpread,
-) {
-    let paint = |color: &Color| -> String {
-        match opacity {
-            Some(opacity) => rgb_with_alpha(color, opacity_byte(opacity)),
-            None => rgb(color),
-        }
-    };
-    // Typst requires at least 2 stops for gradient.linear().
-    // Fall back to solid fill if fewer than 2 stops.
-    if gradient.stops.len() < 2 {
-        if let Some(stop) = gradient.stops.first() {
-            out.push_str(&paint(&stop.color));
-        }
-        return;
-    }
-    let mut sorted_stops = gradient.stops.clone();
-    sorted_stops.sort_by(|a, b| {
-        a.position
-            .partial_cmp(&b.position)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
-    // Typst requires first stop at 0% and last stop at 100%.
-    if let Some(first) = sorted_stops.first_mut() {
-        first.position = 0.0;
-    }
-    if let Some(last) = sorted_stops.last_mut() {
-        last.position = 1.0;
-    }
-    out.push_str("gradient.linear(");
-    for (i, stop) in sorted_stops.iter().enumerate() {
-        if i > 0 {
-            out.push_str(", ");
-        }
-        let pos_pct = (stop.position * 100.0).round() as i64;
-        let _ = write!(out, "({}, {}%)", paint(&stop.color), pos_pct);
-    }
-    if gradient.angle.abs() > 0.001 {
-        let _ = write!(out, ", angle: {}deg", format_f64(gradient.angle));
-    }
-    // typst 0.14 ignored the Oklab default in PDF and blended every gradient in
-    // sRGB; typst 0.15 honours it, moving a red-to-green midpoint from
-    // (127,128,0) to (208,168,0). Pinning sRGB keeps fills from recolouring.
-    out.push_str(", space: rgb");
-    if spread == GradientSpread::Parent {
-        out.push_str(", relative: \"parent\"");
-    }
-    out.push(')');
 }
 
 /// Write a Typst tiling that approximates a DrawingML preset-pattern fill.
