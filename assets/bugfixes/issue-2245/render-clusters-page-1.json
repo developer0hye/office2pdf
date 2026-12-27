@@ -1,0 +1,519 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 219.1104,
+      "bbox_pt": {
+        "height": 72.96,
+        "width": 384.0,
+        "x": 72.0,
+        "y": 255.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-5c402b80c4a1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 184.0896,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 383.52,
+        "x": 72.0,
+        "y": 255.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Horizontal rules of the table: 255.47, 291.47 and 327.47pt from the top, Word 255.60, 291.60 and 327.60pt. The distance of 0.13pt moves the edge by one row of pixels at 150 DPI. The rules have the same colour and thickness."
+      },
+      "id": "p1-759256f29c75",
+      "region": "top"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 126.72,
+        "x": 200.64,
+        "y": 292.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-e7773763df23",
+      "region": "center"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 126.72,
+        "x": 328.32,
+        "y": 256.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-f55c927873ce",
+      "region": "center"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 126.72,
+        "x": 200.64,
+        "y": 256.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-4fc657fba5da",
+      "region": "center"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 126.72,
+        "x": 327.84,
+        "y": 256.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-207625970cba",
+      "region": "top"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 126.72,
+        "x": 327.84,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-80c437848d4d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 126.72,
+        "x": 328.32,
+        "y": 292.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-e001bdf1516d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.8256,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 126.72,
+        "x": 72.96,
+        "y": 327.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Horizontal rules of the table: 255.47, 291.47 and 327.47pt from the top, Word 255.60, 291.60 and 327.60pt. The distance of 0.13pt moves the edge by one row of pixels at 150 DPI. The rules have the same colour and thickness."
+      },
+      "id": "p1-1164d37f4957",
+      "region": "left"
+    },
+    {
+      "area_pt2": 60.8256,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 126.72,
+        "x": 72.96,
+        "y": 256.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Horizontal rules of the table: 255.47, 291.47 and 327.47pt from the top, Word 255.60, 291.60 and 327.60pt. The distance of 0.13pt moves the edge by one row of pixels at 150 DPI. The rules have the same colour and thickness."
+      },
+      "id": "p1-f3fcdcdb8fb0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 60.5952,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 126.24,
+        "x": 200.64,
+        "y": 292.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Horizontal rules of the table: 255.47, 291.47 and 327.47pt from the top, Word 255.60, 291.60 and 327.60pt. The distance of 0.13pt moves the edge by one row of pixels at 150 DPI. The rules have the same colour and thickness."
+      },
+      "id": "p1-c4c94707bd86",
+      "region": "center"
+    },
+    {
+      "area_pt2": 60.5952,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 126.24,
+        "x": 200.64,
+        "y": 256.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Horizontal rules of the table: 255.47, 291.47 and 327.47pt from the top, Word 255.60, 291.60 and 327.60pt. The distance of 0.13pt moves the edge by one row of pixels at 150 DPI. The rules have the same colour and thickness."
+      },
+      "id": "p1-d02febc82e8e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 118.08,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-aa5b9095de03",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 6.72,
+        "x": 92.64,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-740c39aa2d72",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 7.68,
+        "x": 80.16,
+        "y": 229.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-c026c79d6ea7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 342.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-d86b4337ad88",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.496,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 163.68,
+        "y": 234.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-fc93149304c3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 219.36,
+        "y": 317.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-07378e00e850",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 104.64,
+        "y": 344.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-dcd29e8671f4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 129.12,
+        "y": 344.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-4e86bb7545d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 109.44,
+        "y": 288.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-34cc2abd9787",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 84.48,
+        "y": 344.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-978273e2922b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 104.16,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-7e8926ec4eb3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 89.76,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-72336f299920",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 171.36,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-31cc60f1f8ec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 134.88,
+        "y": 234.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-daed86648a12",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 149.28,
+        "y": 234.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-68a0d648b93d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 7.2,
+        "x": 81.6,
+        "y": 289.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-9d1afa47061c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 115.2,
+        "y": 234.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-8f211f852d9e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 344.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-3e92c75bca29",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 344.64,
+        "y": 260.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All 12 lines match Word's: the largest vertical distance is 0.09pt and the widths differ by at most 0.4%. The clusters in the table are the edges of its fills and rules around the text, which lie up to 0.15pt left of and 0.13pt above Word's (inner column rule at 327.07pt, Word 327.12pt; right rule at 454.65pt, Word 454.80pt; top rule at 255.47pt, Word 255.60pt)."
+      },
+      "id": "p1-086cbf7ef484",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 31,
+    "duplicate": 0,
+    "total": 31,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

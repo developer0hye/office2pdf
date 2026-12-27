@@ -44,20 +44,22 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
             parts.insert(name.clone(), rewritten.into_bytes());
         }
     }
-    let styles: String = read_part(&mut archive, "word/styles.xml").unwrap_or_default();
-    let settings: String = read_part(&mut archive, "word/settings.xml").unwrap_or_default();
+    let styles: String =
+        read_plain_part(&mut archive, "word/styles.xml", &mut parts).unwrap_or_default();
+    let settings: String =
+        read_plain_part(&mut archive, "word/settings.xml", &mut parts).unwrap_or_default();
     let hidden_text = HiddenText::new(&styles);
     let auto_spacing = AutoSpacing::new(&styles, &settings);
     let small_capitals = SmallCapitals::new(&styles);
     let link_styles: Vec<String> = docx_contents_links::link_style_ids(&styles);
     let numbering: &str = "word/numbering.xml";
-    if let Some(rewritten) =
-        read_part(&mut archive, numbering).and_then(|xml| docx_hidden_text::remove_labels(&xml))
+    if let Some(rewritten) = read_plain_part(&mut archive, numbering, &mut parts)
+        .and_then(|xml| docx_hidden_text::remove_labels(&xml))
     {
         parts.insert(numbering.to_string(), rewritten.into_bytes());
     }
     for name in names.into_iter().filter(|name| holds_story_text(name)) {
-        let Some(xml) = read_part(&mut archive, &name) else {
+        let Some(xml) = read_plain_part(&mut archive, &name, &mut parts) else {
             continue;
         };
         let is_document: bool = name == "word/document.xml";
@@ -123,6 +125,21 @@ fn read_part(archive: &mut ZipArchive<Cursor<&[u8]>>, name: &str) -> Option<Stri
     let mut xml = String::new();
     archive.by_name(name).ok()?.read_to_string(&mut xml).ok()?;
     Some(xml)
+}
+
+/// The part `name` with the values that the rest of the parser knows, which go into `parts`
+/// where the package has others.
+fn read_plain_part(
+    archive: &mut ZipArchive<Cursor<&[u8]>>,
+    name: &str,
+    parts: &mut HashMap<String, Vec<u8>>,
+) -> Option<String> {
+    let xml: String = read_part(archive, name)?;
+    let Some(plain) = docx_strict_forms::with_plain_values(&xml) else {
+        return Some(xml);
+    };
+    parts.insert(name.to_string(), plain.clone().into_bytes());
+    Some(plain)
 }
 
 /// Whether the part `name` holds paragraphs that this converter reads.
