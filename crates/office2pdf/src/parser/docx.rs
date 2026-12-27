@@ -2103,12 +2103,14 @@ fn note_run(
     }
     let mut content: Vec<Run> = resolve_note_runs(&note.content, style_map);
     let mark: FootnoteMark = if note.has_custom_mark {
-        for run in &mut content {
-            run.text = run.text.replace(NOTE_NUMBER_CHAR, &note.number);
+        if let FootnoteMark::Number(number) = &note.number {
+            for run in &mut content {
+                run.text = run.text.replace(NOTE_NUMBER_CHAR, number);
+            }
         }
         FootnoteMark::Custom(String::new())
     } else {
-        FootnoteMark::Number(note.number.clone())
+        note.number.clone()
     };
     Run {
         text: String::new(),

@@ -1784,9 +1784,63 @@ pub enum FootnoteMark {
     Automatic,
     /// A number that the source gives the note.
     Number(String),
+    /// The number of the note among those of its page that have such a mark.
+    NumberOnPage(NoteNumberFormat),
     /// A mark in place of a number, which may be empty. The content of such a note has its
     /// mark, if any, as ordinary text.
     Custom(String),
+}
+
+/// The characters of a note number.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum NoteNumberFormat {
+    #[default]
+    Decimal,
+    /// `a` to `z`, then `aa`, `bb` and so on.
+    LowerLetter,
+    UpperLetter,
+    LowerRoman,
+    UpperRoman,
+    /// `*`, `†`, `‡` and `§`, then each of them twice and so on.
+    Symbols,
+    /// `①` to `⑲`, then decimal numbers.
+    EnclosedCircle,
+    /// The syllables `가` to `하` in turn.
+    Ganada,
+    /// The consonants `ㄱ` to `ㅎ` in turn.
+    Chosung,
+}
+
+impl NoteNumberFormat {
+    /// `number` in this format.
+    pub(crate) fn format(self, number: u32) -> String {
+        use crate::numbering::{
+            LARGEST_SPELLED_NUMBER, format_roman_counter, format_word_alphabetic_counter,
+        };
+
+        let Some(index) = number.checked_sub(1).map(|index| index as usize) else {
+            return number.to_string();
+        };
+        let in_turn = |characters: &str| -> String {
+            let count: usize = characters.chars().count();
+            characters.chars().skip(index % count).take(1).collect()
+        };
+        match self {
+            Self::Decimal => number.to_string(),
+            Self::LowerLetter => format_word_alphabetic_counter(number, false),
+            Self::UpperLetter => format_word_alphabetic_counter(number, true),
+            Self::LowerRoman => format_roman_counter(number, false),
+            Self::UpperRoman => format_roman_counter(number, true),
+            Self::Symbols if number <= LARGEST_SPELLED_NUMBER => {
+                in_turn("*†‡§").repeat(index / 4 + 1)
+            }
+            Self::Symbols => number.to_string(),
+            Self::EnclosedCircle if number < 20 => in_turn("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲"),
+            Self::EnclosedCircle => number.to_string(),
+            Self::Ganada => in_turn("가나다라마바사아자차카타파하"),
+            Self::Chosung => in_turn("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ"),
+        }
+    }
 }
 
 /// In-text marker for a `PAGE` field's result in [`Run::text`]: the renderer

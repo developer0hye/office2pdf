@@ -15,8 +15,8 @@ use crate::ir::{
     HorizontalRulePaint, HorizontalRuleWidth, IconShading, ImageCrop, ImageData, ImageFormat,
     ImageParagraphIndent, ImageParagraphSpacing, InlineTextBox, Insets, LegendPosition, LineBox,
     LineCap, LineJoin, LineSpacing, LinkArea, LinkTarget, List, ListKind, Margins, MathEquation,
-    Metadata, NOTE_NUMBER_CHAR, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat, PageSize,
-    PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset,
+    Metadata, NOTE_NUMBER_CHAR, NoteNumberFormat, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat,
+    PageSize, PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset,
     PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage,
     SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table,
     TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign,
@@ -900,7 +900,7 @@ fn generate_pages(
     }
     let mut helpers = String::new();
     if text::source_has_notes(&out[preamble_end..]) {
-        text::write_note_preamble(&mut helpers);
+        text::write_note_preamble(&mut helpers, &out[preamble_end..]);
     }
     descriptions::write_described_function(&mut helpers, &ctx);
     out.insert_str(preamble_end, &helpers);

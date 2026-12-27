@@ -19,22 +19,29 @@ const NUMBER: &str = "<w:footnoteRef/>";
 
 /// A document of `body` whose notes 1, 2 and so on have the runs `notes`.
 fn document(body: &str, notes: &[String]) -> Vec<u8> {
+    document_with_parts(&format!("{body}<w:sectPr/>"), notes, &[])
+}
+
+/// The document of `body`, which states its last section, with more `parts`.
+fn document_with_parts(body: &str, notes: &[String], parts: &[(&str, &[u8])]) -> Vec<u8> {
+    build_docx_with_notes_and_parts(
+        &format!("<w:document {NAMESPACE}><w:body>{body}</w:body></w:document>"),
+        &format!("<w:styles {NAMESPACE}>{STYLES}</w:styles>"),
+        &notes_part("footnote", notes),
+        parts,
+    )
+}
+
+fn notes_part(kind: &str, notes: &[String]) -> String {
     let notes: String = notes
         .iter()
         .enumerate()
         .map(|(index, runs)| {
             let paragraph: String = paragraph(r#"<w:pStyle w:val="FootnoteText"/>"#, runs);
-            format!(
-                r#"<w:footnote w:id="{}">{paragraph}</w:footnote>"#,
-                index + 1
-            )
+            format!(r#"<w:{kind} w:id="{}">{paragraph}</w:{kind}>"#, index + 1)
         })
         .collect();
-    build_docx_with_notes_xml(
-        &format!("<w:document {NAMESPACE}><w:body>{body}<w:sectPr/></w:body></w:document>"),
-        &format!("<w:styles {NAMESPACE}>{STYLES}</w:styles>"),
-        &format!("<w:footnotes {NAMESPACE}>{notes}</w:footnotes>"),
-    )
+    format!("<w:{kind}s {NAMESPACE}>{notes}</w:{kind}s>")
 }
 
 fn paragraph(properties: &str, runs: &str) -> String {
@@ -66,12 +73,16 @@ fn reference(id: usize) -> String {
 
 /// The text of the first page in lines, which stand at the same height.
 fn placed_lines(data: &[u8]) -> Vec<Vec<PlacedTextRun>> {
+    placed_lines_of_page(data, 0)
+}
+
+fn placed_lines_of_page(data: &[u8], page: usize) -> Vec<Vec<PlacedTextRun>> {
     let (document, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
     let source: String = crate::render::typst_gen::generate_typst(&document)
         .unwrap()
         .source;
     let mut lines: Vec<Vec<PlacedTextRun>> = Vec::new();
-    for run in compiled_text_runs(&source, 0).unwrap() {
+    for run in compiled_text_runs(&source, page).unwrap() {
         match lines.last_mut() {
             Some(line)
                 if (line[0].baseline_pt - run.baseline_pt).abs() < 9.0
@@ -86,7 +97,11 @@ fn placed_lines(data: &[u8]) -> Vec<Vec<PlacedTextRun>> {
 }
 
 fn line_texts(data: &[u8]) -> Vec<String> {
-    placed_lines(data)
+    line_texts_of_page(data, 0)
+}
+
+fn line_texts_of_page(data: &[u8], page: usize) -> Vec<String> {
+    placed_lines_of_page(data, page)
         .iter()
         .map(|line| line.iter().map(|run| run.text.as_str()).collect())
         .collect()
@@ -384,5 +399,158 @@ fn a_mark_of_its_own_leads_to_its_note() {
             panic!("one link, got {links:?}");
         };
         assert!(from_x - to_x > 5.0 && from_y - to_y > 100.0, "{links:?}");
+    }
+}
+
+fn property(name: &str, value: &str) -> String {
+    format!(r#"<w:{name} w:val="{value}"/>"#)
+}
+
+/// The properties of notes with a format, a first number and a place to start again, each if
+/// it is not empty.
+fn number_properties(kind: &str, format: &str, start: &str, restart: &str) -> String {
+    let properties: String = [
+        ("numFmt", format),
+        ("numStart", start),
+        ("numRestart", restart),
+    ]
+    .iter()
+    .filter(|(_, value)| !value.is_empty())
+    .map(|(name, value)| property(name, value))
+    .collect();
+    format!("<w:{kind}Pr>{properties}</w:{kind}Pr>")
+}
+
+/// The properties of a section with a high page and the numbers of notes in `notes`.
+fn section(notes: &str, break_type: &str) -> String {
+    let break_type: String = property("type", break_type);
+    format!(r#"<w:sectPr>{notes}{break_type}<w:pgSz w:w="11906" w:h="31680"/></w:sectPr>"#)
+}
+
+/// `count` notes of a number and a text.
+fn numbered_notes(count: usize) -> Vec<String> {
+    vec![run(REFERENCE, NUMBER) + &text(" n"); count]
+}
+
+/// Word numbers the notes of each section as its `w:footnotePr` says (issue #2873).
+#[test]
+fn a_section_numbers_its_notes_as_its_properties_say() {
+    let numbers = |format: &str, start: &str, restart: &str| {
+        number_properties("footnote", format, start, restart)
+    };
+    let sections: [(String, [&str; 2]); 10] = [
+        (String::new(), ["1", "2"]),
+        // Word adds the first number to the count of the document.
+        (numbers("", "5", ""), ["7", "8"]),
+        (numbers("", "", "eachSect"), ["1", "2"]),
+        (numbers("", "3", "eachSect"), ["3", "4"]),
+        // A section does not take the properties of the last one.
+        (String::new(), ["9", "10"]),
+        (numbers("upperRoman", "", ""), ["XI", "XII"]),
+        (numbers("lowerLetter", "14", ""), ["z", "aa"]),
+        (numbers("chicago", "4", "eachSect"), ["§", "**"]),
+        (String::new(), ["17", "18"]),
+        (numbers("lowerRoman", "", "eachSect"), ["i", "ii"]),
+    ];
+    let mut body = String::new();
+    for (index, (properties, _)) in sections.iter().enumerate() {
+        // What a tracked change has replaced does not count.
+        let replaced: String = format!(
+            r#"<w:sectPrChange w:id="1" w:author="A"><w:sectPr>{}</w:sectPr></w:sectPrChange></w:sectPr>"#,
+            numbers("upperRoman", "7", "")
+        );
+        let section: String = section(properties, "continuous").replace("</w:sectPr>", &replaced);
+        let line = |id: usize| text("Line ") + &reference(id);
+        body += &paragraph("", &line(2 * index + 1));
+        // The last paragraph of a section states its properties in front of its text.
+        body += &if index + 1 < sections.len() {
+            paragraph(&section, &line(2 * index + 2))
+        } else {
+            paragraph("", &line(2 * index + 2)) + &section
+        };
+    }
+    // Word for Mac does not print the numbers that these properties of the document ask for.
+    let settings: String = format!(
+        "<w:settings {NAMESPACE}>{}</w:settings>",
+        numbers("upperLetter", "9", "")
+    );
+    let data: Vec<u8> = document_with_parts(
+        &body,
+        &numbered_notes(20),
+        &[("word/settings.xml", settings.as_bytes())],
+    );
+    let marks: Vec<&str> = sections.iter().flat_map(|(_, marks)| *marks).collect();
+    let expected: Vec<String> = marks
+        .iter()
+        .map(|mark| format!("Line {mark}"))
+        .chain(marks.iter().map(|mark| format!("{mark} n")))
+        .collect();
+    assert_eq!(line_texts(&data), expected);
+}
+
+/// The first note of each page has the first number, and a note with a mark of its own is
+/// not counted (issue #2873).
+#[test]
+fn notes_can_count_from_the_start_of_their_page() {
+    for (format, [first, second]) in [("", ["1", "2"]), ("chicago", ["*", "†"])] {
+        let line = |properties: &str, id: usize| {
+            paragraph(
+                properties,
+                &(text("Line ") + &reference(id) + &text(" end")),
+            )
+        };
+        let numbers: String = number_properties("footnote", format, "5", "eachPage");
+        let body: String = line("", 1)
+            + &paragraph("", &marked_reference(2, "<w:t>x</w:t>"))
+            + &line("", 3)
+            + &line("<w:pageBreakBefore/>", 4)
+            + &line("", 5)
+            + &section(&numbers, "nextPage");
+        let mut notes: Vec<String> = numbered_notes(5);
+        notes[1] = text_in(REFERENCE, "x") + &text(" n");
+        let data: Vec<u8> = document_with_parts(&body, &notes, &[]);
+        let line = |mark: &str| format!("Line {mark} end");
+        let note = |mark: &str| format!("{mark} n");
+        assert_eq!(
+            line_texts_of_page(&data, 0),
+            [
+                line(first),
+                "x".to_string(),
+                line(second),
+                note(first),
+                note("x"),
+                note(second)
+            ]
+        );
+        assert_eq!(
+            line_texts_of_page(&data, 1),
+            [line(first), line(second), note(first), note(second)]
+        );
+    }
+}
+
+/// Endnotes have their own count, in small Roman numbers if their section states no format.
+#[test]
+fn endnotes_and_footnotes_count_for_themselves() {
+    let endnote = |id: usize| reference(id).replace("footnoteReference", "endnoteReference");
+    let line = |content: String| paragraph("", &(text("Line ") + &content));
+    for (properties, [first, second]) in [
+        (String::new(), ["i", "ii"]),
+        (number_properties("endnote", "", "3", ""), ["iii", "iv"]),
+        (number_properties("endnote", "decimal", "3", ""), ["3", "4"]),
+    ] {
+        let body: String = line(endnote(1))
+            + &line(reference(1))
+            + &line(endnote(2))
+            + &line(reference(2))
+            + &section(&properties, "nextPage");
+        let notes: Vec<String> = numbered_notes(2);
+        let endnotes: String = notes_part("endnote", &notes).replace("footnoteRef/", "endnoteRef/");
+        let data: Vec<u8> =
+            document_with_parts(&body, &notes, &[("word/endnotes.xml", endnotes.as_bytes())]);
+        assert_eq!(
+            line_texts(&data)[..4],
+            [first, "1", second, "2"].map(|mark| format!("Line {mark}"))
+        );
     }
 }

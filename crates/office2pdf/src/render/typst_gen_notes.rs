@@ -21,7 +21,9 @@ pub(in super::super) fn source_has_notes(source: &str) -> bool {
 
 /// Write the rules that take from the marks of Typst their format, a superscript of the text
 /// around them, and their gaps. The gap before a reference would take a space with it.
-pub(in super::super) fn write_note_preamble(out: &mut String) {
+///
+/// `source` is the markup that follows them.
+pub(in super::super) fn write_note_preamble(out: &mut String, source: &str) {
     out.push_str(
         r#"#show footnote: reference => {
   show h: none
@@ -40,6 +42,52 @@ pub(in super::super) fn write_note_preamble(out: &mut String) {
 }
 "#,
     );
+    if source.contains(NOTE_ON_PAGE) {
+        // The notes of a page are few, those of the document can be many.
+        let _ = writeln!(
+            out,
+            "#let o2p-number-on-page(numbers) = {{
+  let page = here().page()
+  let notes = query(selector({NOTE_ON_PAGE}).before(here()))
+  let number = 0
+  while number < notes.len() and notes.at(-1 - number).location().page() == page {{ number += 1 }}
+  numbers.at(calc.max(number, 1) - 1, default: str(number))
+}}"
+        );
+    }
+    for format in NUMBER_FORMATS_ON_PAGE {
+        let numbers: String = numbers_on_page(format);
+        if source.contains(&numbers) {
+            let _ = write!(out, "#let {numbers} = (");
+            for number in 1..=NUMBERS_ON_PAGE {
+                let _ = write!(out, "\"{}\", ", escape_typst_string(&format.format(number)));
+            }
+            out.push_str(")\n");
+        }
+    }
+}
+
+/// What marks a note whose number is that on its page.
+const NOTE_ON_PAGE: &str = "<o2p-note-on-page>";
+
+/// The numbers that are ready for the notes of one page. More notes get decimal ones.
+const NUMBERS_ON_PAGE: u32 = 60;
+
+const NUMBER_FORMATS_ON_PAGE: [NoteNumberFormat; 9] = [
+    NoteNumberFormat::Decimal,
+    NoteNumberFormat::LowerLetter,
+    NoteNumberFormat::UpperLetter,
+    NoteNumberFormat::LowerRoman,
+    NoteNumberFormat::UpperRoman,
+    NoteNumberFormat::Symbols,
+    NoteNumberFormat::EnclosedCircle,
+    NoteNumberFormat::Ganada,
+    NoteNumberFormat::Chosung,
+];
+
+/// The name of the numbers of a page in `format`.
+fn numbers_on_page(format: NoteNumberFormat) -> String {
+    format!("o2p-note-numbers-{}", format as u8)
 }
 
 /// Whether something stands on the line for the note that `run` references, if any.
@@ -87,6 +135,12 @@ pub(super) fn write_reference(
         FootnoteMark::Number(number) => {
             format!("(numbering: _ => \"{}\")", escape_typst_string(number))
         }
+        FootnoteMark::NumberOnPage(format) => {
+            format!(
+                "(numbering: _ => o2p-number-on-page({}))",
+                numbers_on_page(*format)
+            )
+        }
         // The format is in the numbering, because it can draw some characters in another font
         // or as capitals.
         FootnoteMark::Custom(mark) => {
@@ -95,7 +149,11 @@ pub(super) fn write_reference(
             format!("(numbering: _ => [{markup}])")
         }
     };
-    let note: String = format!("#footnote{numbering}[#[{content}]{NOTE_TEXT}];");
+    let end: &str = match mark {
+        FootnoteMark::NumberOnPage(_) => NOTE_ON_PAGE,
+        _ => ";",
+    };
+    let note: String = format!("#footnote{numbering}[#[{content}]{NOTE_TEXT}]{end}");
     if run.style.color_alpha == Some(0.0) {
         let _ = write!(out, "#{{show footnote: none; [{note}]}}");
     } else if matches!(mark, FootnoteMark::Custom(_)) {

@@ -14,6 +14,8 @@ mod docx_context_shape;
 mod drawing;
 #[path = "docx_context_fields.rs"]
 mod fields;
+#[path = "docx_context_note_numbers.rs"]
+mod note_numbers;
 #[path = "docx_context_notes.rs"]
 mod notes;
 #[path = "docx_context_page_borders.rs"]

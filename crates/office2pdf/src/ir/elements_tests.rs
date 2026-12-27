@@ -253,3 +253,39 @@ fn test_header_footer_with_page_number() {
         HFInline::PageNumber(_)
     ));
 }
+
+/// Measured with Word 16.118 for Mac (issue #2873).
+#[test]
+fn note_numbers_have_the_characters_of_word() {
+    use NoteNumberFormat::*;
+    for (format, number, expected) in [
+        (Decimal, 12, "12"),
+        (LowerLetter, 26, "z"),
+        (LowerLetter, 27, "aa"),
+        (UpperLetter, 53, "AAA"),
+        (LowerRoman, 3998, "mmmcmxcviii"),
+        (UpperRoman, 4, "IV"),
+        (Symbols, 1, "*"),
+        (Symbols, 4, "§"),
+        (Symbols, 6, "††"),
+        (Symbols, 13, "****"),
+        (EnclosedCircle, 1, "①"),
+        (EnclosedCircle, 13, "⑬"),
+        (EnclosedCircle, 20, "20"),
+        (Ganada, 14, "하"),
+        (Ganada, 15, "가"),
+        (Chosung, 2, "ㄴ"),
+        (Chosung, 15, "ㄱ"),
+    ] {
+        assert_eq!(format.format(number), expected, "{format:?}");
+    }
+}
+
+/// A file can state any first number for its notes.
+#[test]
+fn a_huge_note_number_stays_short() {
+    use NoteNumberFormat::*;
+    for format in [LowerLetter, UpperLetter, LowerRoman, UpperRoman, Symbols] {
+        assert_eq!(format.format(u32::MAX), "4294967295", "{format:?}");
+    }
+}

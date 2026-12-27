@@ -1,9 +1,17 @@
 //! Numeral and bullet primitives shared by parsed prefixes and rendered list markers.
 
+/// The largest number that is written in letters, Roman numerals or symbols, which take more
+/// room the larger it is. A file can state any first number, and one near the end of `u32`
+/// would take megabytes for each mark. Larger numbers are decimal.
+pub(crate) const LARGEST_SPELLED_NUMBER: u32 = 32_767;
+
 /// Word repeats the selected letter after each 26-item cycle: Z, AA, BB.
 pub(crate) fn format_word_alphabetic_counter(number: u32, is_uppercase: bool) -> String {
     if number == 0 {
         return String::new();
+    }
+    if number > LARGEST_SPELLED_NUMBER {
+        return number.to_string();
     }
     let base: u8 = if is_uppercase { b'A' } else { b'a' };
     let letter: char = (base + ((number - 1) % 26) as u8) as char;
@@ -11,6 +19,9 @@ pub(crate) fn format_word_alphabetic_counter(number: u32, is_uppercase: bool) ->
 }
 
 pub(crate) fn format_roman_counter(mut number: u32, is_uppercase: bool) -> String {
+    if number > LARGEST_SPELLED_NUMBER {
+        return number.to_string();
+    }
     const ROMAN_VALUES: &[(u32, &str)] = &[
         (1000, "M"),
         (900, "CM"),
