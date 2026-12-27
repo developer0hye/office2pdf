@@ -671,6 +671,7 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     super::powerpoint_line_paint::adjust_paragraph_marks(&mut pages);
     super::excel_fill_paint::adjust_cell_fills(&mut pages);
     super::word_table_border_paint::paint_auto_cell_edges(&mut pages);
+    super::word_cell_diagonals::paint_cell_diagonals(&mut pages);
     super::excel_glyph_pacing::pace_sheet_glyphs_on_whole_points(&mut pages);
     super::word_justified_gap_phases::spread_justified_gaps_as_word_does(&mut pages);
     super::word_text_layer::write_text_as_word_does(&mut pages);

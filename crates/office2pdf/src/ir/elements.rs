@@ -2023,6 +2023,8 @@ pub struct TableCell {
     pub col_span: u32,
     pub row_span: u32,
     pub border: Option<CellBorder>,
+    /// The rules between the corners of a Word table cell. They take no room.
+    pub diagonals: Option<Box<CellDiagonals>>,
     pub background: Option<Color>,
     /// Opacity declared by the cell background color, from transparent `0.0`
     /// through opaque `1.0`. `None` keeps the legacy opaque paint.
@@ -2093,6 +2095,7 @@ impl Default for TableCell {
             col_span: 1,
             row_span: 1,
             border: None,
+            diagonals: None,
             background: None,
             background_alpha: None,
             data_bar: None,
@@ -2118,6 +2121,20 @@ pub struct CellBorder {
     pub bottom: Option<BorderSide>,
     pub left: Option<BorderSide>,
     pub right: Option<BorderSide>,
+}
+
+/// The rules between the corners of a Word table cell (`w:tl2br` and `w:tr2bl`).
+///
+/// They run in the room that the rules around the cell leave, over its text. A row that
+/// continues on the next page has them in each of its parts.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct CellDiagonals {
+    /// From the upper left to the lower right corner.
+    pub falling: Option<BorderSide>,
+    /// From the upper right to the lower left corner.
+    pub rising: Option<BorderSide>,
+    /// The distance of the upper corners from the rule above the row, in points.
+    pub top_inset_pt: f64,
 }
 
 /// Border line style (dash pattern).

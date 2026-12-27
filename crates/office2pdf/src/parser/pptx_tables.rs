@@ -550,6 +550,7 @@ impl<'a> PptxTableParser<'a> {
             col_span,
             row_span,
             border: None,
+            diagonals: None,
             background: self.cell_background.take(),
             background_alpha: self.cell_background_alpha.take(),
             data_bar: None,

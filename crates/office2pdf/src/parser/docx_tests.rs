@@ -110,6 +110,8 @@ fn first_table(doc: &Document) -> &crate::ir::Table {
     panic!("No Table block found");
 }
 
+#[path = "docx_cell_diagonal_tests.rs"]
+mod cell_diagonal_tests;
 #[path = "docx_negative_margin_tests.rs"]
 mod negative_margin_tests;
 #[path = "docx_table_region_tests.rs"]

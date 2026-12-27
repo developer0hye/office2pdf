@@ -417,6 +417,13 @@ fn word_auto_cell_backgrounds_remain_correct_in_tagged_pdf_attributes() {
         .map(|color| {
             let mut cell = bordered_text_cell("Tagged", border.clone());
             cell.background = Some(color);
+            // The private fill of a cell with diagonals must not show in the tags.
+            cell.diagonals = (color.b == 255).then(|| {
+                Box::new(crate::ir::CellDiagonals {
+                    falling: Some(solid_side(0.5)),
+                    ..Default::default()
+                })
+            });
             cell
         })
         .collect();

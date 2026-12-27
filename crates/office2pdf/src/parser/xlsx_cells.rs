@@ -4177,6 +4177,7 @@ pub(super) fn build_rows_for_range(
                 col_span,
                 row_span,
                 border,
+                diagonals: None,
                 background,
                 background_alpha: None,
                 data_bar,

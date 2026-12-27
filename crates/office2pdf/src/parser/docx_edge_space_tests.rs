@@ -45,7 +45,7 @@ fn docx(body: &str, header: &str) -> Vec<u8> {
 
 /// As [`docx`]. Without `styles`, Korean words break between any two
 /// syllables, and other code writes the runs.
-fn docx_with_styles(body: &str, header: &str, styles: &str) -> Vec<u8> {
+pub(super) fn docx_with_styles(body: &str, header: &str, styles: &str) -> Vec<u8> {
     let namespace: &str =
         r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main""#;
     let relationships: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";

@@ -1,4 +1,5 @@
 use super::cell_decimal_tabs::write_implied_decimal_tabs;
+use super::cell_diagonals::diagonal_side_from_json;
 use super::contexts::{
     DocxConversionContext, ResolvedTableStyle, TableCellPlace, apply_table_text_style,
 };
@@ -9,7 +10,7 @@ use super::{
     Table, TableCell, TableRow, TaggedElement, convert_labelled_paragraph_blocks, parse_hex_color,
     withheld_paragraph_block,
 };
-use crate::ir::TableBorderPaintModel;
+use crate::ir::{CellDiagonals, TableBorderPaintModel};
 use crate::parser::units::{emu_to_pt, twips_to_pt};
 
 #[derive(Clone)]
@@ -21,10 +22,26 @@ struct RawCell {
     vmerge: Option<String>,
     border: Option<CellBorder>,
     border_spec: TableBorderSpec,
+    falling: Option<BorderSide>,
+    rising: Option<BorderSide>,
+    /// See [`CellDiagonals::top_inset_pt`].
+    diagonal_top_inset_pt: f64,
     background: Option<Color>,
     has_explicit_background: bool,
     vertical_align: Option<CellVerticalAlign>,
     padding: Option<Insets>,
+}
+
+impl RawCell {
+    fn diagonals(&self) -> Option<Box<CellDiagonals>> {
+        (self.falling.is_some() || self.rising.is_some()).then(|| {
+            Box::new(CellDiagonals {
+                falling: self.falling.clone(),
+                rising: self.rising.clone(),
+                top_inset_pt: self.diagonal_top_inset_pt,
+            })
+        })
+    }
 }
 
 /// The columns of the section that a table of the body stands in, where they differ in
@@ -560,7 +577,10 @@ fn extract_raw_rows(
                 preferred_width,
                 vmerge,
                 border,
+                falling: border_spec.falling.drawn(),
+                rising: border_spec.rising.drawn(),
                 border_spec,
+                diagonal_top_inset_pt: 0.0,
                 background,
                 has_explicit_background,
                 vertical_align,
@@ -683,6 +703,10 @@ fn share_the_widest_vertical_margins(
         let Some(margins) = cell.padding.or(default_cell_padding) else {
             continue;
         };
+        // Word runs the diagonals of a cell through its own upper margin, but only in a row
+        // with a lower one (measured in Word for Mac 16.118, issue #2167).
+        let own_top_pt: f64 = if below_pt > 0.0 { margins.top } else { 0.0 };
+        cell.diagonal_top_inset_pt = above_pt - own_top_pt;
         if margins.top != above_pt || margins.bottom != below_pt {
             cell.padding = Some(Insets {
                 top: above_pt,
@@ -722,6 +746,10 @@ fn apply_conditional_table_style(
             // Explicit tcBorders win per edge: `nil` suppresses that side,
             // while an unstated side can still inherit the table style.
             cell.border = merge_cell_border_with_direct(&style.border, &cell.border_spec);
+            cell.falling =
+                resolve_border_side(&cell.border_spec.falling, None, style.falling.as_ref());
+            cell.rising =
+                resolve_border_side(&cell.border_spec.rising, None, style.rising.as_ref());
             // A conditional region's `w:tcMar` applies only where that region
             // is active. Margins that the cell states itself, or took from its
             // row, were resolved before this pass and keep precedence.
@@ -1232,6 +1260,7 @@ fn resolve_vmerge_and_build_rows(raw_rows: &[RawRow]) -> Vec<TableRow> {
                         col_span: raw_cell.col_span,
                         row_span,
                         border: raw_cell.border.clone(),
+                        diagonals: raw_cell.diagonals(),
                         background: raw_cell.background,
                         background_alpha: None,
                         data_bar: None,
@@ -1254,6 +1283,7 @@ fn resolve_vmerge_and_build_rows(raw_rows: &[RawRow]) -> Vec<TableRow> {
                         col_span: raw_cell.col_span,
                         row_span: 1,
                         border: raw_cell.border.clone(),
+                        diagonals: raw_cell.diagonals(),
                         background: raw_cell.background,
                         background_alpha: None,
                         data_bar: None,
@@ -1570,7 +1600,8 @@ impl BorderSideSpec {
     }
 }
 
-/// The six sides a `w:tblBorders` can state, each as a tri-state.
+/// The six sides a `w:tblBorders` can state and the diagonals of a `w:tcBorders`, each as a
+/// tri-state.
 #[derive(Debug, Clone, Default)]
 pub(super) struct TableBorderSpec {
     pub(super) top: BorderSideSpec,
@@ -1579,6 +1610,8 @@ pub(super) struct TableBorderSpec {
     pub(super) right: BorderSideSpec,
     pub(super) inside_h: BorderSideSpec,
     pub(super) inside_v: BorderSideSpec,
+    pub(super) falling: BorderSideSpec,
+    pub(super) rising: BorderSideSpec,
 }
 
 impl TableBorderSpec {
@@ -1634,6 +1667,8 @@ pub(super) fn extract_table_border_spec(borders_json: &serde_json::Value) -> Tab
         right: side("right"),
         inside_h: side("insideH"),
         inside_v: side("insideV"),
+        falling: diagonal_side_from_json(borders_json, "tl2br"),
+        rising: diagonal_side_from_json(borders_json, "tr2bl"),
     }
 }
 

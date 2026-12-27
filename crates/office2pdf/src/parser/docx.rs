@@ -85,6 +85,8 @@ mod automatic_colors;
 mod body_frames;
 #[path = "docx_cell_decimal_tabs.rs"]
 mod cell_decimal_tabs;
+#[path = "docx_cell_diagonals.rs"]
+mod cell_diagonals;
 #[path = "docx_contexts.rs"]
 mod contexts;
 #[path = "docx_font_table.rs"]

@@ -308,6 +308,11 @@ Published library builds can omit the rotation of anchored DOCX pictures.
 
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
 bounds, including split rows and continuation fragments of merged cells.
+Diagonal rules of DOCX table cells run between the rules around the cell, over its
+text, and start again in each part of a row that continues on the next page; a
+vertically merged cell has them on its first page only. Custom
+`TableCell` values use `diagonals: None` for a cell without them; PPTX and XLSX
+diagonals are not drawn.
 
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews

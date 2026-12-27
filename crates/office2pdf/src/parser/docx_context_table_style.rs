@@ -7,6 +7,7 @@ mod regions;
 pub(in super::super) use regions::TableCellPlace;
 use regions::{BandSizes, RegionOutline, TableRegion};
 
+use super::super::cell_diagonals::diagonal_side;
 use super::super::shading::shading_color;
 use super::super::tables::{BorderSideSpec, TableBorderSpec};
 use super::super::{Block, Color, TextStyle, parse_hex_color};
@@ -69,15 +70,19 @@ struct RegionBorders {
     right: BorderSideSpec,
     inside_h: BorderSideSpec,
     inside_v: BorderSideSpec,
+    falling: BorderSideSpec,
+    rising: BorderSideSpec,
 }
 
-/// What the regions over a cell state for its sides.
+/// What the regions over a cell state for its sides and its diagonals.
 #[derive(Debug, Clone, Default)]
 struct CellSides {
     top: BorderSideSpec,
     bottom: BorderSideSpec,
     left: BorderSideSpec,
     right: BorderSideSpec,
+    falling: BorderSideSpec,
+    rising: BorderSideSpec,
 }
 
 fn overlay_side(below: BorderSideSpec, above: BorderSideSpec) -> BorderSideSpec {
@@ -93,6 +98,8 @@ impl RegionBorders {
             right: overlay_side(self.right, other.right),
             inside_h: overlay_side(self.inside_h, other.inside_h),
             inside_v: overlay_side(self.inside_v, other.inside_v),
+            falling: overlay_side(self.falling, other.falling),
+            rising: overlay_side(self.rising, other.rising),
         }
     }
 
@@ -106,6 +113,8 @@ impl RegionBorders {
             bottom: side(outline.bottom, &self.bottom, &self.inside_h),
             left: side(outline.left, &self.left, &self.inside_v),
             right: side(outline.right, &self.right, &self.inside_v),
+            falling: self.falling.clone(),
+            rising: self.rising.clone(),
         }
     }
 }
@@ -117,6 +126,8 @@ impl CellSides {
             bottom: overlay_side(self.bottom, other.bottom),
             left: overlay_side(self.left, other.left),
             right: overlay_side(self.right, other.right),
+            falling: overlay_side(self.falling, other.falling),
+            rising: overlay_side(self.rising, other.rising),
         }
     }
 }
@@ -269,6 +280,8 @@ pub(in super::super) struct ResolvedTableCellStyle {
     pub(in super::super) alignment: Option<Alignment>,
     pub(in super::super) padding: Option<Insets>,
     pub(in super::super) border: Option<CellBorder>,
+    pub(in super::super) falling: Option<BorderSide>,
+    pub(in super::super) rising: Option<BorderSide>,
 }
 
 pub(in super::super) struct ResolvedTableStyle {
@@ -366,6 +379,7 @@ impl ResolvedTableStyle {
             right: of_table(&direct_borders.right, &base.right),
             inside_h: of_table(&direct_borders.inside_h, &base.inside_h),
             inside_v: of_table(&direct_borders.inside_v, &base.inside_v),
+            ..RegionBorders::default()
         }
         .sides_of(RegionOutline {
             top: is_top,
@@ -395,6 +409,9 @@ impl ResolvedTableStyle {
                 .then(|| region.cell_margins.complete())
                 .flatten(),
             border: has_border.then_some(border),
+            // A diagonal of the whole table outranks those of the regions (issue #2167).
+            falling: base.falling.drawn().or_else(|| sides.falling.drawn()),
+            rising: base.rising.drawn().or_else(|| sides.rising.drawn()),
         }
     }
 
@@ -691,6 +708,19 @@ fn apply_style_element(
             *slot = parse_border_side(element);
             return;
         }
+        let diagonal_slot: Option<&mut BorderSideSpec> = match element.local_name().as_ref() {
+            b"tl2br" => Some(&mut target.borders.falling),
+            b"tr2bl" => Some(&mut target.borders.rising),
+            _ => None,
+        };
+        if let Some(slot) = diagonal_slot {
+            *slot = diagonal_side(
+                &attribute_value(element, b"val").unwrap_or_default(),
+                attribute_value(element, b"sz").and_then(|size| size.parse().ok()),
+                attribute_value(element, b"color").as_deref(),
+            );
+            return;
+        }
     }
     if in_cell_margins {
         let value = attribute_value(element, b"w")
@@ -947,6 +977,7 @@ mod tests {
             right: BorderSideSpec::Suppressed,
             inside_h: BorderSideSpec::Suppressed,
             inside_v: BorderSideSpec::Suppressed,
+            ..TableBorderSpec::default()
         };
 
         // An interior cell keeps nothing at all.

@@ -74,7 +74,7 @@ impl WordCellRules {
 }
 
 /// The height of a rule. The two lines of a double one stand as far apart as each is wide.
-fn rule_extent_pt(side: &BorderSide) -> f64 {
+pub(super) fn rule_extent_pt(side: &BorderSide) -> f64 {
     match side.style {
         BorderLineStyle::Double => side.width * 3.0,
         _ => side.width,

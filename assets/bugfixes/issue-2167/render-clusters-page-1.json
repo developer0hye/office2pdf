@@ -1,0 +1,823 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 628.992,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 440.64,
+        "x": 72.0,
+        "y": 502.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-9dbe000e3b65",
+      "region": "center"
+    },
+    {
+      "area_pt2": 428.7744,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 440.64,
+        "x": 72.0,
+        "y": 475.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-b4f4849a15f1",
+      "region": "center"
+    },
+    {
+      "area_pt2": 224.8704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 220.8,
+        "x": 72.0,
+        "y": 198.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-9c016f88a7d8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 172.8,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 150.72,
+        "x": 76.32,
+        "y": 476.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-f569df905947",
+      "region": "left"
+    },
+    {
+      "area_pt2": 136.1664,
+      "bbox_pt": {
+        "height": 84.96,
+        "width": 95.52,
+        "x": 198.24,
+        "y": 293.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-85673e81bd85",
+      "region": "center"
+    },
+    {
+      "area_pt2": 107.136,
+      "bbox_pt": {
+        "height": 36.0,
+        "width": 74.4,
+        "x": 217.44,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-fdc487845c01",
+      "region": "top"
+    },
+    {
+      "area_pt2": 78.5664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 17.76,
+        "x": 325.44,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-5a7a93c4f6b5",
+      "region": "center"
+    },
+    {
+      "area_pt2": 77.4144,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 123.84,
+        "x": 90.72,
+        "y": 304.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-950cbfffe24f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 73.9584,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 73.92,
+        "x": 365.28,
+        "y": 233.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-447889a73103",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 71.6544,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 72.48,
+        "x": 145.92,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-28ffaa17269c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 71.424,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 73.44,
+        "x": 291.84,
+        "y": 233.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-aed0bfe68ab5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 70.5024,
+      "bbox_pt": {
+        "height": 2.88,
+        "width": 73.92,
+        "x": 293.28,
+        "y": 197.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-c8ca0c9eb6eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 70.0416,
+      "bbox_pt": {
+        "height": 2.4,
+        "width": 72.0,
+        "x": 73.44,
+        "y": 232.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-8e322aa334cb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 68.8896,
+      "bbox_pt": {
+        "height": 3.36,
+        "width": 72.0,
+        "x": 369.6,
+        "y": 196.8
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-afcdec3f473d",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 64.7424,
+      "bbox_pt": {
+        "height": 1.44,
+        "width": 67.68,
+        "x": 444.48,
+        "y": 198.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-aee1e26cb8bf",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 1.92,
+        "width": 66.72,
+        "x": 439.2,
+        "y": 233.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-7859de63cd21",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 63.5904,
+      "bbox_pt": {
+        "height": 63.36,
+        "width": 2.88,
+        "x": 291.84,
+        "y": 111.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-df22325cfe0e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 59.6736,
+      "bbox_pt": {
+        "height": 12.48,
+        "width": 72.96,
+        "x": 107.04,
+        "y": 300.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-d8ab7895d928",
+      "region": "left"
+    },
+    {
+      "area_pt2": 46.08,
+      "bbox_pt": {
+        "height": 38.4,
+        "width": 7.2,
+        "x": 506.4,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-e88d47676b42",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 42.8544,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 9.12,
+        "x": 362.4,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-65e5464852da",
+      "region": "top"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 289.92,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-02377d245a11",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 73.44,
+        "x": 214.56,
+        "y": 293.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-52103dd1719c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 38.7072,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 326.88,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-25e02d774087",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.2464,
+      "bbox_pt": {
+        "height": 3.84,
+        "width": 64.32,
+        "x": 150.24,
+        "y": 301.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-267e8480b394",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 191.52,
+        "y": 155.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-5f6f98ded945",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 35.04,
+        "width": 2.4,
+        "x": 217.92,
+        "y": 199.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-26d17d379805",
+      "region": "top"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 7.2,
+        "x": 155.52,
+        "y": 478.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-f263a25618ab",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 168.48,
+        "y": 477.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-de04d45c7125",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 31.68,
+        "width": 0.96,
+        "x": 511.68,
+        "y": 199.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-2c3fa6744b79",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 30.24,
+        "width": 0.96,
+        "x": 291.84,
+        "y": 401.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-6355ec7e931b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.64,
+        "x": 215.52,
+        "y": 156.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-6b8d58e31c94",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 263.04,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-9099363dd5fb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 11.04,
+        "x": 343.2,
+        "y": 477.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-08e0244785fd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 341.76,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-658c843bd89d",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 418.08,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-fdfe64f4d4a6",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 18.72,
+        "x": 407.04,
+        "y": 496.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of rules and diagonals. The ends of all 30 diagonals are at most 0.24pt, one step of Word's graphics grid, from Word's, and their widths, dashes and colors are equal; the rules around the cells are drawn in fewer and longer pieces."
+      },
+      "id": "p1-9ae3a07ce790",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 434.88,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-5824cbae1437",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 6.72,
+        "x": 241.92,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-b6090b9cab8a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 4.8,
+        "width": 7.68,
+        "x": 316.32,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-f4e2c00d612b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 169.44,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-afe56b0825ad",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 467.04,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-7465c72e20af",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 409.92,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-4916d84deb35",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 162.24,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-aef959e23236",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 119.52,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-f6a647b865a3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.8,
+        "x": 199.68,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-bb4e07d3870b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 95.04,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-f07aa1ae1cf1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.2752,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 87.84,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-0c97515ee1b8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 422.88,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-706be089cfe1",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 406.56,
+        "y": 405.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-a24d3ad8acfc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 4.32,
+        "x": 317.28,
+        "y": 188.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Antialiasing of text whose baseline is at most 0.15pt from Word's; no line is missing, extra or wrapped differently, and there is no fine shift."
+      },
+      "id": "p1-8a8747b39a77",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 50,
+    "duplicate": 0,
+    "total": 50,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -216,6 +216,8 @@ struct GenCtx {
     /// Temporary zero-width line identifiers consumed by the Word border paint pass.
     next_word_border_marker: u32,
     next_word_border_table_id: usize,
+    /// The cells with diagonals so far; see `word_cell_diagonals`.
+    next_word_cell_diagonals_marker: u32,
     table_depth: usize,
     /// The table being written is a block of a breakable section body, so
     /// its rows may continue on the next page (issue #2217).
@@ -434,6 +436,7 @@ impl GenCtx {
             next_excel_fill_id: 0,
             next_word_border_marker: 0,
             next_word_border_table_id: 0,
+            next_word_cell_diagonals_marker: 0,
             table_depth: 0,
             table_rows_may_split: false,
             table_uses_powerpoint_line_box: false,
