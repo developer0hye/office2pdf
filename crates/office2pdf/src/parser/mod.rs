@@ -17,6 +17,7 @@ mod docx_picture_extensions;
 mod docx_run_characters;
 mod docx_sequence_fields;
 mod docx_story_parts;
+mod docx_story_scans;
 mod docx_vml_pictures;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;

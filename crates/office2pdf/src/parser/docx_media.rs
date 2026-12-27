@@ -282,19 +282,15 @@ pub(super) enum DrawingTextBoxPlacement {
     Inline(Box<InlineTextBox>),
 }
 
-pub(super) fn extract_drawing_text_box_blocks(
-    drawing: &docx_rs::Drawing,
+/// The paragraphs and tables of a `<w:drawing>` text box, which carries its own
+/// flow.
+pub(super) fn convert_text_box_content(
+    text_box: &docx_rs::TextBox,
     images: &ImageMap,
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
-    wrap_mode: WrapMode,
     ctx: &DocxConversionContext,
-) -> DrawingTextBoxPlacement {
-    let Some(docx_rs::DrawingData::TextBox(text_box)) = &drawing.data else {
-        return DrawingTextBoxPlacement::Absent;
-    };
-
-    let layout: DrawingTextBoxInfo = ctx.drawing_text_boxes.consume_next();
+) -> Vec<Block> {
     let _text_box = ctx.numbering.enter_text_box();
     let mut blocks: Vec<Block> = Vec::new();
     let is_anchored: bool = text_box.position_type == docx_rs::DrawingPositionType::Anchor;
@@ -327,6 +323,23 @@ pub(super) fn extract_drawing_text_box_blocks(
     // The box carries its own flow, so a paragraph a removed mark withheld has
     // no later paragraph of this box to merge into (issue #1710).
     blocks.extend(withheld_paragraph_block(ctx));
+    blocks
+}
+
+pub(super) fn extract_drawing_text_box_blocks(
+    drawing: &docx_rs::Drawing,
+    images: &ImageMap,
+    hyperlinks: &HyperlinkMap,
+    style_map: &StyleMap,
+    wrap_mode: WrapMode,
+    ctx: &DocxConversionContext,
+) -> DrawingTextBoxPlacement {
+    let Some(docx_rs::DrawingData::TextBox(text_box)) = &drawing.data else {
+        return DrawingTextBoxPlacement::Absent;
+    };
+
+    let layout: DrawingTextBoxInfo = ctx.drawing_text_boxes.consume_next();
+    let blocks: Vec<Block> = convert_text_box_content(text_box, images, hyperlinks, style_map, ctx);
 
     if text_box.position_type != docx_rs::DrawingPositionType::Anchor {
         let (width, height) = resolve_drawing_text_box_size(text_box, &layout);

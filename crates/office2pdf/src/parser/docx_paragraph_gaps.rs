@@ -32,8 +32,12 @@ pub(super) fn add_up_paragraph_gaps(pages: &mut [Page]) {
                 add_up(&mut paragraph.style, &mut space_above);
             }
             for shape in &mut story.shapes {
-                if let HeaderFooterShapeContent::Table(table) = &mut shape.content {
-                    add_up_in_table(table);
+                match &mut shape.content {
+                    HeaderFooterShapeContent::Table(table) => add_up_in_table(table),
+                    HeaderFooterShapeContent::TextBox(text_box) => {
+                        add_up_in_blocks(&mut text_box.content);
+                    }
+                    HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => {}
                 }
             }
         }

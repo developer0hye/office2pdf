@@ -5,9 +5,10 @@ use std::collections::BTreeMap;
 use super::*;
 use crate::ir::{
     FixedElement, FixedPage, FloatingImage, FloatingImageVerticalAnchor, FlowPage, FrameAnchor,
-    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterPicture, HeaderFooterShape, Insets, List,
-    ListItem, ListKind, ListLevelStyle, Margins, Metadata, NumberingPattern, PageSize,
-    ParagraphStyle, SheetImage, SheetPage, SmartArt, SmartArtNode, TableCell, TableRow, WrapMode,
+    HeaderFooterFrame, HeaderFooterParagraph, HeaderFooterPicture, HeaderFooterShape,
+    HeaderFooterTextBox, Insets, List, ListItem, ListKind, ListLevelStyle, Margins, Metadata,
+    NumberingPattern, PageSize, ParagraphStyle, SheetImage, SheetPage, SmartArt, SmartArtNode,
+    TableCell, TableRow, TextBoxVerticalAlign, WrapMode,
 };
 
 const LATIN: &str = "Pier 4";
@@ -151,6 +152,14 @@ fn header(inline: HFInline) -> Document {
 
 fn floating_header_table(run: Run) -> Document {
     floating_in_header(HeaderFooterShapeContent::Table(table(vec![run])))
+}
+
+fn header_text_box(run: Run) -> Document {
+    floating_in_header(HeaderFooterShapeContent::TextBox(HeaderFooterTextBox {
+        content: vec![Block::Table(table(vec![run]))],
+        padding: Insets::default(),
+        vertical_align: TextBoxVerticalAlign::Top,
+    }))
 }
 
 fn floating_in_header(content: HeaderFooterShapeContent) -> Document {
@@ -330,6 +339,10 @@ fn text_that_only_the_font_search_can_serve_requests_it() {
         (
             "a table that floats in the header",
             floating_header_table(run(LATIN, Some("Calibri"), None)),
+        ),
+        (
+            "a table in a text box of the header",
+            header_text_box(run(LATIN, Some("Calibri"), None)),
         ),
         ("Hangul in SmartArt", smart_art(HANGUL)),
     ] {

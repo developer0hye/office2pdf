@@ -131,8 +131,9 @@ pub(super) struct DocxConversionContext {
 }
 
 impl DocxConversionContext {
-    /// Build independent cursors for one header/footer part, whose paragraphs
-    /// and tables must not consume the document body's pre-scanned entries.
+    /// Build independent cursors for a header or footer, whose tables and text boxes
+    /// must not consume the document body's pre-scanned entries. `story_xml` holds, in
+    /// a `w:body`, just what is converted with them (see `docx_story_scans`).
     pub(super) fn for_header_footer_story(
         story_xml: &str,
         styles_xml: Option<&str>,
@@ -174,16 +175,9 @@ impl DocxConversionContext {
     /// Crop, anchor and visibility of the next drawing of a header or footer paragraph.
     ///
     /// Those paragraphs have a converter of their own, which reads no other scan of the
-    /// drawings. The tables of the story go through the body's converter, so the other
-    /// cursors have to step past the same drawings, or a table's drawing takes the entry
-    /// of a picture above it.
+    /// drawings. The other scans hold the drawings of the story's tables only.
     pub(super) fn next_story_drawing(&self) -> DrawingMetadata {
-        let start: usize = self.picture_crops.position();
-        let metadata: DrawingMetadata = self.picture_crops.next_drawing(true);
-        let passed: usize = self.picture_crops.position() - start;
-        self.wraps.skip(passed);
-        self.drawing_shapes.skip(passed);
-        metadata
+        self.picture_crops.next_drawing(true)
     }
 }
 

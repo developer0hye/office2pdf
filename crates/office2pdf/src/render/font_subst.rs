@@ -2433,8 +2433,8 @@ fn visit_table_fonts(table: &Table, visitor: &mut impl FnMut(Option<&str>, &str)
     })
 }
 
-/// Walk a `HeaderFooter`'s paragraphs and the tables that float in it, calling
-/// `visitor` for each font family.
+/// Walk a `HeaderFooter`'s paragraphs, tables and text boxes, calling `visitor`
+/// for each font family.
 fn visit_header_footer_fonts(
     header_footer: &HeaderFooter,
     visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
@@ -2455,6 +2455,9 @@ fn visit_header_footer_fonts(
             HeaderFooterShapeContent::Table(table) => visit_table_fonts(table, visitor),
             HeaderFooterShapeContent::Picture(picture) => {
                 visit_picture_fonts(&picture.image, visitor)
+            }
+            HeaderFooterShapeContent::TextBox(text_box) => {
+                visit_blocks_fonts(&text_box.content, visitor)
             }
             HeaderFooterShapeContent::Shape(_) => true,
         })

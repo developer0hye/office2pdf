@@ -2755,9 +2755,11 @@ fn auto_row_frame_height_estimate_pt(
 /// A cell is its margins plus what it holds: paragraphs, each on the line box
 /// this file draws it in, with as many lines as its words wrap to and its
 /// `w:spacing` gaps, and pictures, drawing groups and nested tables at their own
-/// heights (issue #3031). A docxide-pdf lesson plan's one-row header table of
-/// 12pt Calibri lines and 43-twip cell margins measures 19.45pt this way, 0.5pt
-/// of it the bottom border; Word draws that border 19.03pt below `w:header`.
+/// heights (issue #3031), as are text boxes with text above and below them. A
+/// text box that no text wraps around takes no room (issue #3046). A docxide-pdf
+/// lesson plan's one-row header table of 12pt Calibri lines and 43-twip cell
+/// margins measures 19.45pt this way, 0.5pt of it the bottom border; Word draws
+/// that border 19.03pt below `w:header`.
 ///
 /// A vertically merged cell that is taller than the rows it covers makes the last
 /// of them without an exact height higher, as in Word.
@@ -2882,6 +2884,17 @@ fn word_story_cell_content_height_pt(
                 height_pt += word_story_table_height_pt(table, line_grid_pitch);
                 continue;
             }
+            // TODO(side wrap): a cell is drawn with its text below a box that leaves
+            // room beside it, too.
+            Block::FloatingTextBox(text_box)
+                if matches!(
+                    text_box.wrap_mode,
+                    WrapMode::TopAndBottom | WrapMode::Square | WrapMode::Tight
+                ) =>
+            {
+                height_pt += text_box.height;
+                continue;
+            }
             _ => continue,
         };
         // A blank paragraph takes the line of the text beside it, as the
@@ -2932,7 +2945,7 @@ fn word_story_cell_content_height_pt(
             };
         }
         // The cell carries the line advance on to its next paragraph.
-        let is_last: bool = index + 1 == blocks.len();
+        let is_last: bool = !blocks[index + 1..].iter().any(cell_block_has_flow_extent);
         height_pt += (lines.len() - usize::from(is_last)) as f64 * line_box.leading_pt;
     }
     height_pt

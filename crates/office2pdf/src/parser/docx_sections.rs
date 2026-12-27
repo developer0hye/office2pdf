@@ -8,15 +8,16 @@ use crate::ir::{
     FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
     HeaderFooterPicture, HeaderFooterShape, HeaderFooterShapeContent, HorizontalRule, ImageData,
     Margins, PageNumbering, PageParity, PageSize, PositionedTab, PositionedTabAlignment,
-    PositionedTabRelativeTo, Run, TabLeader, Table, TextDirection, TextFrame, TextStyle, WrapMode,
+    PositionedTabRelativeTo, Run, TabLeader, Table, TextBoxVerticalAlign, TextDirection, TextFrame,
+    TextStyle, WrapMode,
 };
 
 use super::contexts::{
-    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, doc_pr_states_hidden,
-    horizontal_rule, scan_story_bidi_paragraphs,
+    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, PictureCropContext,
+    doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
-use super::media::{extract_drawing_image, inline_picture_box};
+use super::media::{convert_text_box_content, extract_drawing_image, inline_picture_box};
 use super::tables::convert_table;
 use super::text::ThemeFonts;
 use super::{
@@ -26,6 +27,7 @@ use super::{
     hyperlink_runs, merge_paragraph_style, merge_text_style, read_zip_text, resolve_run_style,
     word_compatible_paragraph_space_after_pt,
 };
+use crate::parser::docx_story_scans;
 use crate::parser::pptx::ThemeLineStyle;
 use crate::parser::units::twips_to_pt;
 
@@ -156,16 +158,11 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             continue;
         };
         let anchors = scan_hf_anchors(&xml, &theme_colors, &theme_line_styles);
-        let mut conversion_context = DocxConversionContext::for_header_footer_story(
-            &xml,
-            styles_xml.as_deref(),
-            styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
-            styles.paragraph_property_defaults_are_declared,
-            styles.theme_fonts.clone(),
-            theme_xml.as_deref(),
-            styles.numbering.for_new_story(),
-        );
-        let hyperlinks: HashMap<String, String> = HashMap::new();
+        let parts = StoryParts {
+            story_xml: &xml,
+            styles_xml: styles_xml.as_deref(),
+            theme_xml: theme_xml.as_deref(),
+        };
         if let Some(converted) = convert_docx_header_with_context(
             &header,
             &images,
@@ -174,10 +171,9 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
                 simple_fields: &simple_fields,
                 horizontal_rules: &horizontal_rules,
             },
+            parts,
             &anchors,
             styles,
-            &mut conversion_context,
-            &hyperlinks,
         ) {
             assets.headers.insert(relationship_id, converted);
         }
@@ -195,16 +191,11 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
             continue;
         };
         let anchors = scan_hf_anchors(&xml, &theme_colors, &theme_line_styles);
-        let mut conversion_context = DocxConversionContext::for_header_footer_story(
-            &xml,
-            styles_xml.as_deref(),
-            styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
-            styles.paragraph_property_defaults_are_declared,
-            styles.theme_fonts.clone(),
-            theme_xml.as_deref(),
-            styles.numbering.for_new_story(),
-        );
-        let hyperlinks: HashMap<String, String> = HashMap::new();
+        let parts = StoryParts {
+            story_xml: &xml,
+            styles_xml: styles_xml.as_deref(),
+            theme_xml: theme_xml.as_deref(),
+        };
         if let Some(converted) = convert_docx_footer_with_context(
             &footer,
             &images,
@@ -213,10 +204,9 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
                 simple_fields: &simple_fields,
                 horizontal_rules: &horizontal_rules,
             },
+            parts,
             &anchors,
             styles,
-            &mut conversion_context,
-            &hyperlinks,
         ) {
             assets.footers.insert(relationship_id, converted);
         }
@@ -633,7 +623,7 @@ fn resolve_hf_overlay_page_positions(
         let is_table: bool = match element.content {
             HeaderFooterShapeContent::Table(_) => true,
             HeaderFooterShapeContent::Picture(_) => false,
-            HeaderFooterShapeContent::Shape(_) => continue,
+            HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::TextBox(_) => continue,
         };
 
         let frame: &mut HeaderFooterFrame = &mut element.frame;
@@ -743,16 +733,6 @@ fn convert_docx_header(
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
 ) -> Option<HeaderFooter> {
-    let mut conversion_context = DocxConversionContext::for_header_footer_story(
-        "",
-        None,
-        styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
-        styles.paragraph_property_defaults_are_declared,
-        styles.theme_fonts.clone(),
-        None,
-        styles.numbering.for_new_story(),
-    );
-    let hyperlinks: HashMap<String, String> = HashMap::new();
     convert_docx_header_with_context(
         header,
         images,
@@ -761,10 +741,9 @@ fn convert_docx_header(
             simple_fields,
             horizontal_rules: &[],
         },
+        StoryParts::default(),
         anchors,
         styles,
-        &mut conversion_context,
-        &hyperlinks,
     )
 }
 
@@ -772,11 +751,12 @@ fn convert_docx_header_with_context(
     header: &docx_rs::Header,
     images: &ImageMap,
     paragraph_metadata: StoryParagraphMetadata<'_>,
+    parts: StoryParts<'_>,
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
-    conversion_context: &mut DocxConversionContext,
-    hyperlinks: &HashMap<String, String>,
 ) -> Option<HeaderFooter> {
+    let mut conversion_context: DocxConversionContext = parts.table_context(styles);
+    let hyperlinks: HashMap<String, String> = HashMap::new();
     let shapes = hf_anchored_shapes(anchors);
     let mut shapes: Vec<HeaderFooterShape> = shapes;
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
@@ -801,9 +781,9 @@ fn convert_docx_header_with_context(
                     table,
                     paragraphs.len(),
                     images,
-                    hyperlinks,
+                    &hyperlinks,
                     styles.style_map,
-                    conversion_context,
+                    &mut conversion_context,
                 ));
                 continue;
             }
@@ -824,7 +804,7 @@ fn convert_docx_header_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
             styles,
-            Some(&*conversion_context),
+            Some(&conversion_context),
             &mut shapes,
         );
         attach_story_horizontal_rule(
@@ -837,13 +817,16 @@ fn convert_docx_header_with_context(
         );
         let anchor_paragraph_index: usize = paragraphs.len();
         paragraphs.push(converted);
-        paragraphs.extend(hf_anchored_text_box_paragraphs(
+        paragraphs.extend(convert_hf_anchored_text_boxes(
             paragraph,
             anchor_paragraph_index,
             anchors
                 .iter()
                 .filter(|anchor| anchor.story_paragraph_index == Some(index)),
+            images,
             styles,
+            parts,
+            &mut shapes,
         ));
         index += 1;
     }
@@ -870,16 +853,6 @@ fn convert_docx_footer(
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
 ) -> Option<HeaderFooter> {
-    let mut conversion_context = DocxConversionContext::for_header_footer_story(
-        "",
-        None,
-        styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
-        styles.paragraph_property_defaults_are_declared,
-        styles.theme_fonts.clone(),
-        None,
-        styles.numbering.for_new_story(),
-    );
-    let hyperlinks: HashMap<String, String> = HashMap::new();
     convert_docx_footer_with_context(
         footer,
         images,
@@ -888,10 +861,9 @@ fn convert_docx_footer(
             simple_fields,
             horizontal_rules: &[],
         },
+        StoryParts::default(),
         anchors,
         styles,
-        &mut conversion_context,
-        &hyperlinks,
     )
 }
 
@@ -904,15 +876,64 @@ struct StoryParagraphMetadata<'a> {
     horizontal_rules: &'a [Vec<HorizontalRule>],
 }
 
+/// The package parts that the tables and text boxes of a header or footer are scanned in.
+#[derive(Clone, Copy, Default)]
+struct StoryParts<'a> {
+    story_xml: &'a str,
+    styles_xml: Option<&'a str>,
+    theme_xml: Option<&'a str>,
+}
+
+impl StoryParts<'_> {
+    /// What the tables of the story are converted with.
+    fn table_context(self, styles: HeaderFooterStyleContext<'_>) -> DocxConversionContext {
+        let tables: String = docx_story_scans::story_tables(self.story_xml);
+        DocxConversionContext {
+            // The paragraphs of the story take their pictures from this scan as well.
+            picture_crops: PictureCropContext::from_xml(Some(self.story_xml)),
+            ..self.context(&tables, styles)
+        }
+    }
+
+    /// What the text box is converted with whose text stands at `content` in the story.
+    fn text_box_context(
+        self,
+        content: Option<std::ops::Range<usize>>,
+        styles: HeaderFooterStyleContext<'_>,
+    ) -> DocxConversionContext {
+        let content: String = content
+            .map(|content| docx_story_scans::text_box_content(self.story_xml, content))
+            .unwrap_or_default();
+        self.context(&content, styles)
+    }
+
+    fn context(
+        self,
+        scanned_xml: &str,
+        styles: HeaderFooterStyleContext<'_>,
+    ) -> DocxConversionContext {
+        DocxConversionContext::for_header_footer_story(
+            scanned_xml,
+            self.styles_xml,
+            styles.style_map.contains_key(DOC_DEFAULT_STYLE_ID),
+            styles.paragraph_property_defaults_are_declared,
+            styles.theme_fonts.clone(),
+            self.theme_xml,
+            styles.numbering.for_new_story(),
+        )
+    }
+}
+
 fn convert_docx_footer_with_context(
     footer: &docx_rs::Footer,
     images: &ImageMap,
     paragraph_metadata: StoryParagraphMetadata<'_>,
+    parts: StoryParts<'_>,
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
-    conversion_context: &mut DocxConversionContext,
-    hyperlinks: &HashMap<String, String>,
 ) -> Option<HeaderFooter> {
+    let mut conversion_context: DocxConversionContext = parts.table_context(styles);
+    let hyperlinks: HashMap<String, String> = HashMap::new();
     let shapes = hf_anchored_shapes(anchors);
     let mut shapes: Vec<HeaderFooterShape> = shapes;
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
@@ -937,9 +958,9 @@ fn convert_docx_footer_with_context(
                     table,
                     paragraphs.len(),
                     images,
-                    hyperlinks,
+                    &hyperlinks,
                     styles.style_map,
-                    conversion_context,
+                    &mut conversion_context,
                 ));
                 continue;
             }
@@ -960,7 +981,7 @@ fn convert_docx_footer_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
             styles,
-            Some(&*conversion_context),
+            Some(&conversion_context),
             &mut shapes,
         );
         attach_story_horizontal_rule(
@@ -973,13 +994,16 @@ fn convert_docx_footer_with_context(
         );
         let anchor_paragraph_index: usize = paragraphs.len();
         paragraphs.push(converted);
-        paragraphs.extend(hf_anchored_text_box_paragraphs(
+        paragraphs.extend(convert_hf_anchored_text_boxes(
             paragraph,
             anchor_paragraph_index,
             anchors
                 .iter()
                 .filter(|anchor| anchor.story_paragraph_index == Some(index)),
+            images,
             styles,
+            parts,
+            &mut shapes,
         ));
         index += 1;
     }
@@ -1879,14 +1903,16 @@ struct HfAnchorBox {
     /// `shape` when the anchor closes.
     fill: HfAnchorFill,
     line: HfAnchorLine,
-    /// `<a:bodyPr anchor="b">` — the text sits at the box's bottom edge.
-    seats_text_at_bottom: bool,
+    /// `<a:bodyPr anchor>`: where the text sits in the height of the box.
+    vertical_align: TextBoxVerticalAlign,
     /// `<a:bodyPr wrap="none">` — the paragraph stays on one line and hangs
     /// out of the text column rather than breaking (issue #967).
     wraps_text: bool,
     /// `<wp:docPr hidden="1">` — Word draws neither the shape nor its text
     /// (issue #2299).
     hidden: bool,
+    /// Where the content of the shape's `w:txbxContent` stands in the part.
+    text_box_content: Option<std::ops::Range<usize>>,
 }
 
 /// The outline properties of an anchored shape, kept apart until all are read:
@@ -2073,7 +2099,7 @@ impl HfAnchorBox {
             inset_top: self.top_inset_pt,
             // Only a box pinned to the bottom of its reference frame can
             // resolve this without knowing where the box itself landed.
-            bottom_offset: (self.seats_text_at_bottom
+            bottom_offset: (self.vertical_align == TextBoxVerticalAlign::Bottom
                 && self.vertical.align == Some(crate::ir::FrameAlign::End))
             .then_some(self.bottom_inset_pt),
             anchor_paragraph_index: Some(anchor_paragraph_index),
@@ -2107,11 +2133,12 @@ impl HfAnchorBox {
 ///
 /// A shape that carries no text still carries a fill, and a decorative banner
 /// is nothing else: the invoice of #841 draws its two green wedges this way,
-/// as one `a:custGeom` under an `a:gradFill` (issue #961).
+/// as one `a:custGeom` under an `a:gradFill` (issue #961). A shape in a cell is
+/// drawn there, with its table.
 fn hf_anchored_shapes(anchors: &[HfAnchorBox]) -> Vec<crate::ir::HeaderFooterShape> {
     anchors
         .iter()
-        .filter(|anchor| !anchor.hidden)
+        .filter(|anchor| !anchor.hidden && anchor.story_paragraph_index.is_some())
         .filter_map(|anchor| {
             let shape = anchor.shape.clone()?;
             Some(crate::ir::HeaderFooterShape {
@@ -2154,11 +2181,17 @@ fn remap_hf_shape_paragraph_index(
 /// placed by the `wp:anchor` beside it (issue #847). `anchors` are the ones
 /// scanned from this paragraph, and `anchor_paragraph_index` is its place among
 /// the story's converted paragraphs.
-fn hf_anchored_text_box_paragraphs<'a>(
+///
+/// A box that holds a table goes to `shapes` instead, whole: its paragraphs and
+/// tables follow one another inside it (issue #2932).
+fn convert_hf_anchored_text_boxes<'a>(
     paragraph: &docx_rs::Paragraph,
     anchor_paragraph_index: usize,
     mut anchors: impl Iterator<Item = &'a HfAnchorBox>,
+    images: &ImageMap,
     styles: HeaderFooterStyleContext<'_>,
+    parts: StoryParts<'_>,
+    shapes: &mut Vec<HeaderFooterShape>,
 ) -> Vec<HeaderFooterParagraph> {
     let mut framed: Vec<HeaderFooterParagraph> = Vec::new();
     for child in &paragraph.children {
@@ -2182,6 +2215,14 @@ fn hf_anchored_text_box_paragraphs<'a>(
             let Some(anchor) = anchor else {
                 continue;
             };
+            if text_box
+                .children
+                .iter()
+                .any(|child| matches!(child, docx_rs::TextBoxContentChild::Table(_)))
+            {
+                shapes.extend(convert_hf_text_box(text_box, anchor, images, styles, parts));
+                continue;
+            }
             let frame: HeaderFooterFrame = anchor.to_text_frame(anchor_paragraph_index);
             for text_box_child in &text_box.children {
                 let docx_rs::TextBoxContentChild::Paragraph(inner) = text_box_child else {
@@ -2207,6 +2248,47 @@ fn hf_anchored_text_box_paragraphs<'a>(
         }
     }
     framed
+}
+
+/// The text box of one anchored drawing with everything in it.
+fn convert_hf_text_box(
+    text_box: &docx_rs::TextBox,
+    anchor: &HfAnchorBox,
+    images: &ImageMap,
+    styles: HeaderFooterStyleContext<'_>,
+    parts: StoryParts<'_>,
+) -> Option<HeaderFooterShape> {
+    let conversion_context: DocxConversionContext =
+        parts.text_box_context(anchor.text_box_content.clone(), styles);
+    let hyperlinks: HashMap<String, String> = HashMap::new();
+    let content: Vec<Block> = convert_text_box_content(
+        text_box,
+        images,
+        &hyperlinks,
+        styles.style_map,
+        &conversion_context,
+    );
+    tracing::debug!(
+        blocks = content.len(),
+        "parsed DOCX header/footer text box with a table"
+    );
+    Some(HeaderFooterShape {
+        content: HeaderFooterShapeContent::TextBox(crate::ir::HeaderFooterTextBox {
+            content,
+            padding: crate::ir::Insets {
+                top: anchor.top_inset_pt,
+                right: anchor.right_inset_pt,
+                bottom: anchor.bottom_inset_pt,
+                left: anchor.left_inset_pt,
+            },
+            vertical_align: anchor.vertical_align,
+        }),
+        width: anchor.width_pt?,
+        height: anchor.height_pt?,
+        frame: anchor.to_shape_frame(),
+        behind_text: anchor.behind_doc,
+        story_position: None,
+    })
 }
 
 /// Whether a drawing sits in its line of text as a `wp:inline`. docx-rs keeps
@@ -2357,9 +2439,11 @@ fn read_body_insets(element: &quick_xml::events::BytesStart<'_>, anchor: Option<
     anchor.right_inset_pt = inset(b"rIns").unwrap_or(DEFAULT_TEXT_INSET_PT);
     anchor.top_inset_pt = inset(b"tIns").unwrap_or(DEFAULT_VERTICAL_INSET_PT);
     anchor.bottom_inset_pt = inset(b"bIns").unwrap_or(DEFAULT_VERTICAL_INSET_PT);
-    anchor.seats_text_at_bottom = element.attributes().flatten().any(|attribute| {
-        attribute.key.local_name().as_ref() == b"anchor" && attribute.value.as_ref() == b"b"
-    });
+    anchor.vertical_align = match attribute_text(element, b"anchor").as_deref() {
+        Some("b") => TextBoxVerticalAlign::Bottom,
+        Some("ctr") => TextBoxVerticalAlign::Center,
+        _ => TextBoxVerticalAlign::Top,
+    };
     anchor.wraps_text = !element.attributes().flatten().any(|attribute| {
         attribute.key.local_name().as_ref() == b"wrap" && attribute.value.as_ref() == b"none"
     });
@@ -2386,8 +2470,6 @@ fn scan_hf_anchors(
     let mut color_target: Option<HfColorTarget> = None;
     let mut in_shape_properties: bool = false;
     let mut in_group: bool = false;
-    // A picture inside the shape's text states a line of its own.
-    let mut in_text_box: bool = false;
     // Only the anchor's own `wp:docPr`, which precedes its graphic, decides
     // whether it is hidden; a drawing nested in its text box has another.
     let mut reads_doc_pr: bool = false;
@@ -2433,32 +2515,48 @@ fn scan_hf_anchors(
                         target.relative_from = relative_from;
                     }
                 }
-                b"txbxContent" => in_text_box = true,
-                b"ln" if !in_text_box => {
+                // The text of a box has pictures with extents, lines and fills
+                // of their own, and its paragraphs are not the story's.
+                b"txbxContent" => {
+                    let name = element.name().to_owned();
+                    let Ok(content) = reader.read_to_end(quick_xml::name::QName(name.as_ref()))
+                    else {
+                        break;
+                    };
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.text_box_content =
+                            Some(content.start as usize..content.end as usize);
+                    }
+                }
+                // `a14:hiddenLine` and `a14:hiddenFill` keep the colours of a line
+                // and a fill that the shape does not show.
+                b"extLst" => {
+                    let name = element.name().to_owned();
+                    if reader
+                        .read_to_end(quick_xml::name::QName(name.as_ref()))
+                        .is_err()
+                    {
+                        break;
+                    }
+                }
+                b"ln" => {
                     line_depth += 1;
                     if let Some(anchor) = current.as_mut() {
                         anchor.line.width_pt = line_width_pt(element);
                     }
                 }
-                b"lnRef" if !in_text_box => {
+                b"lnRef" => {
                     color_target = Some(HfColorTarget::LineReference);
                     if let Some(anchor) = current.as_mut() {
                         anchor.line.reference = line_reference(element);
                     }
                 }
-                b"fillRef"
-                    if !in_text_box && !in_group && attribute_f64(element, b"idx") > Some(0.0) =>
-                {
+                b"fillRef" if !in_group && attribute_f64(element, b"idx") > Some(0.0) => {
                     color_target = Some(HfColorTarget::FillReference);
                 }
                 // A group's children state fills for parts of its extent.
                 b"wgp" => in_group = true,
-                b"spPr" if !in_text_box && !in_group => in_shape_properties = true,
-                // Office keeps the paints of a line or a fill that is turned off in here
-                // (`a14:hiddenLine`, `a14:hiddenFill`).
-                b"extLst" if in_shape_properties => {
-                    let _ = reader.read_to_end(element.name());
-                }
+                b"spPr" if !in_group => in_shape_properties = true,
                 b"prstGeom" => {
                     let preset: Option<String> = attribute_text(element, b"prst");
                     if matches!(preset.as_deref(), Some("line" | "straightConnector1"))
@@ -2629,16 +2727,12 @@ fn scan_hf_anchors(
                     next_story_paragraph_index += 1;
                 }
             }
-            Ok(Event::Empty(ref element))
-                if element.local_name().as_ref() == b"ln" && !in_text_box =>
-            {
+            Ok(Event::Empty(ref element)) if element.local_name().as_ref() == b"ln" => {
                 if let Some(anchor) = current.as_mut() {
                     anchor.line.width_pt = line_width_pt(element);
                 }
             }
-            Ok(Event::Empty(ref element))
-                if element.local_name().as_ref() == b"lnRef" && !in_text_box =>
-            {
+            Ok(Event::Empty(ref element)) if element.local_name().as_ref() == b"lnRef" => {
                 if let Some(anchor) = current.as_mut() {
                     anchor.line.reference = line_reference(element);
                 }
@@ -2715,9 +2809,6 @@ fn scan_hf_anchors(
             }
             Ok(Event::End(ref element)) if element.local_name().as_ref() == b"spPr" => {
                 in_shape_properties = false;
-            }
-            Ok(Event::End(ref element)) if element.local_name().as_ref() == b"txbxContent" => {
-                in_text_box = false;
             }
             Ok(Event::End(ref element)) if element.local_name().as_ref() == b"p" => {
                 if current.is_none() && table_depth == 0 {
@@ -3321,6 +3412,23 @@ mod anchor_tests {
             </pic:spPr></pic:pic></wp:inline></w:drawing></w:r></w:p>"#;
         let properties = format!("{NO_FILL}<a:ln><a:noFill/></a:ln>");
         assert_eq!(text_box_outline(&properties, "", picture), None);
+    }
+
+    /// Word keeps the colours of a line and a fill that the box does not have in an
+    /// extension list. They used to paint the box black.
+    #[test]
+    fn the_hidden_line_of_a_text_box_does_not_fill_it() {
+        let hidden = r#"<a:extLst><a:ext uri="{909E8E84-426E-40DD-AFC4-6F175D3DCCD1}"><a14:hiddenFill xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a14:hiddenFill></a:ext><a:ext uri="{91240B29-F687-4F45-9708-019B960494DF}"><a14:hiddenLine xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" w="9525"><a:solidFill><a:srgbClr val="000000"/></a:solidFill></a14:hiddenLine></a:ext></a:extLst>"#;
+        let unpainted = format!("{NO_FILL}<a:ln><a:noFill/></a:ln>{hidden}");
+        assert!(text_box_shape(&unpainted, "", "<w:p/>").is_none());
+        let yellow = unpainted.replacen(
+            "<a:noFill/>",
+            r#"<a:solidFill><a:srgbClr val="FFFF00"/></a:solidFill>"#,
+            1,
+        );
+        let shape = text_box_shape(&yellow, "", "<w:p/>").expect("a filled box");
+        assert_eq!(shape.fill, Some(Color::new(0xFF, 0xFF, 0)));
+        assert!(shape.stroke.is_none());
     }
 
     /// `<a:lin ang>` is in 60000ths of a degree, and each stop's scheme colour

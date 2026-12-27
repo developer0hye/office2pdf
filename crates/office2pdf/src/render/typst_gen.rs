@@ -4267,6 +4267,8 @@ fn page_anchored_header_shape_bottom_pt(
         .shapes
         .iter()
         .filter(|shape| shape.story_position.is_none())
+        // A text box that paints anything is among the shapes itself.
+        .filter(|shape| !matches!(shape.content, HeaderFooterShapeContent::TextBox(_)))
         .filter(|shape| shape.frame.vertical_anchor == crate::ir::FrameAnchor::Page)
         .filter_map(|shape| {
             if shape.height <= 0.0 {
@@ -4291,7 +4293,9 @@ fn hf_story_tables(story: &HeaderFooter) -> impl Iterator<Item = (usize, &Table)
         .iter()
         .filter_map(|shape| match &shape.content {
             HeaderFooterShapeContent::Table(table) => Some((shape.story_position?, table)),
-            HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => None,
+            HeaderFooterShapeContent::Shape(_)
+            | HeaderFooterShapeContent::Picture(_)
+            | HeaderFooterShapeContent::TextBox(_) => None,
         })
 }
 
@@ -5060,6 +5064,46 @@ fn generate_page_anchored_hf_elements(
                 // A box keeps transforms centred on the shape's own extent,
                 // including artwork that hangs past the page edge.
                 generate_page_anchored_hf_shape(out, element, shape, x, y, ctx);
+            }
+            HeaderFooterShapeContent::TextBox(text_box) => {
+                if element.behind_text != behind_text {
+                    continue;
+                }
+                let Some(HfFramePlacement { x, y, .. }) = hf_frame_placement(
+                    hf,
+                    &element.frame,
+                    (element.width, element.height),
+                    page,
+                    page_size,
+                    is_footer,
+                ) else {
+                    continue;
+                };
+                let _ = write!(
+                    out,
+                    "#place(top + left, dx: {}pt, dy: {}pt)[",
+                    format_f64(x),
+                    format_f64(y)
+                );
+                let padding: Insets = text_box.padding;
+                let _ = writeln!(
+                    out,
+                    "#box(width: {}pt, height: {}pt, inset: {})[",
+                    format_f64(element.width),
+                    format_f64(element.height),
+                    format_insets(&padding)
+                );
+                write_text_box_text(
+                    out,
+                    &text_box.content,
+                    (
+                        (element.width - padding.left - padding.right).max(0.0),
+                        (element.height - padding.top - padding.bottom).max(0.0),
+                    ),
+                    text_box.vertical_align,
+                    ctx,
+                )?;
+                out.push_str("]\n]\n");
             }
             HeaderFooterShapeContent::Table(table) => {
                 if element.behind_text != behind_text {
@@ -9155,6 +9199,11 @@ fn generate_floating_text_box_overlay(
     let _ = write!(out, "#place(top + left, dx: {dx}, dy: {dy}");
     if should_float {
         out.push_str(", float: true");
+        // The text of a cell follows the box at once, so that the row is as high as the
+        // two. Typst would keep 1.5em between them.
+        if ctx.table_depth > 0 {
+            out.push_str(", clearance: 0pt");
+        }
     }
     out.push_str(")[\n");
     generate_floating_text_box_content(out, ftb, ctx)?;
