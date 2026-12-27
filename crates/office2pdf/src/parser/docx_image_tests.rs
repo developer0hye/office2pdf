@@ -55,6 +55,7 @@ fn build_docx_with_custom_media_document(
   <Default Extension="xml" ContentType="application/xml"/>
   <Default Extension="bmp" ContentType="image/bmp"/>
   <Default Extension="emf" ContentType="image/x-emf"/>
+  <Default Extension="wmf" ContentType="image/x-wmf"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 </Types>"#,
     )
@@ -172,6 +173,36 @@ fn test_docx_vml_shape_image_is_emitted() {
     assert_eq!(images[0].format, ImageFormat::Png);
     assert_eq!(images[0].width, Some(72.0));
     assert_eq!(images[0].height, Some(36.0));
+}
+
+/// A part has the kind of metafile that its content says (issue #2981).
+#[test]
+fn a_body_picture_can_be_any_metafile() {
+    use crate::parser::metafile::tests::{emf_with_rectangle, wmf_with_rectangle};
+
+    let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:v="urn:schemas-microsoft-com:vml"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+    <w:body>
+        <w:p><w:r><w:object><v:shape style="width:72pt;height:36pt"><v:imagedata r:id="rIdImage1"/></v:shape></w:object></w:r></w:p>
+        <w:sectPr/>
+    </w:body>
+</w:document>"#;
+    for (target, media, view_box) in [
+        ("media/image1.wmf", wmf_with_rectangle(), "0 0 200 100"),
+        ("media/image1.WMF", emf_with_rectangle(), "0 0 50 40"),
+        ("media/image1.emf", emf_with_rectangle(), "0 0 50 40"),
+    ] {
+        let data = build_docx_with_custom_media_document(document_xml, target, &media);
+        let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+        let images = find_images(&doc);
+        assert_eq!(images.len(), 1, "{target}");
+        assert_eq!(images[0].format, ImageFormat::Svg);
+        let svg = String::from_utf8_lossy(&images[0].data);
+        assert!(svg.contains(&format!("viewBox=\"{view_box}\"")), "{svg}");
+    }
 }
 
 /// A VML picture in the line takes its paragraph's `w:ind` as a DrawingML

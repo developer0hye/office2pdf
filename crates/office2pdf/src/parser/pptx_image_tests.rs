@@ -571,6 +571,38 @@ fn test_emf_polypolygon_image_is_converted_to_svg() {
     assert!(svg.contains("fill=\"#00ff00\""));
 }
 
+/// A WMF on a slide was left out with a warning (issue #2981).
+#[test]
+fn a_slide_picture_can_be_any_metafile() {
+    use crate::parser::metafile::tests::{emf_with_rectangle, wmf_with_rectangle};
+
+    for (path, data, view_box) in [
+        ("../media/image1.wmf", wmf_with_rectangle(), "0 0 200 100"),
+        ("../media/image1.WMF", wmf_with_rectangle(), "0 0 200 100"),
+        ("../media/image1.wmf", emf_with_rectangle(), "0 0 50 40"),
+    ] {
+        let pic = make_pic_xml(0, 0, 1_000_000, 1_000_000, "rId3");
+        let slide_images = vec![TestSlideImage {
+            rid: "rId3".to_string(),
+            path: path.to_string(),
+            data,
+            relationship_type: None,
+        }];
+        let slides = [(make_slide_xml(&[pic]), slide_images)];
+        let package = build_test_pptx_with_images(SLIDE_CX, SLIDE_CY, &slides);
+        let (doc, warnings) = PptxParser
+            .parse(&package, &ConvertOptions::default())
+            .unwrap();
+
+        assert!(warnings.is_empty(), "{path}: {warnings:?}");
+        let page = first_fixed_page(&doc);
+        let img = get_image(&page.elements[0]);
+        assert_eq!(img.format, ImageFormat::Svg);
+        let svg = String::from_utf8_lossy(&img.data);
+        assert!(svg.contains(&format!("viewBox=\"{view_box}\"")), "{svg}");
+    }
+}
+
 #[test]
 fn test_svg_image_extraction() {
     let svg_data = make_test_svg();

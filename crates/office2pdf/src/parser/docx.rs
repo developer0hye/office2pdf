@@ -20,6 +20,7 @@ use crate::ir::{
     WordCompatibilityMode,
 };
 use crate::parser::Parser;
+use crate::parser::metafile::{decode_metafile, has_metafile_extension};
 
 #[cfg(test)]
 use self::contexts::scan_table_headers;
@@ -222,11 +223,11 @@ fn build_document_metafile_image_map<R: Read + std::io::Seek>(
                         _ => {}
                     }
                 }
-                if is_image && let (Some(id), Some(target)) = (id, target) {
-                    let lowercase_target: String = target.to_ascii_lowercase();
-                    if lowercase_target.ends_with(".emf") || lowercase_target.ends_with(".wmf") {
-                        relationships.push((id, target));
-                    }
+                if is_image
+                    && let (Some(id), Some(target)) = (id, target)
+                    && has_metafile_extension(&target)
+                {
+                    relationships.push((id, target));
                 }
             }
             Ok(quick_xml::events::Event::Eof) | Err(_) => break,
@@ -240,18 +241,8 @@ fn build_document_metafile_image_map<R: Read + std::io::Seek>(
             let path = format!("word/{}", target.trim_start_matches('/'));
             let mut data: Vec<u8> = Vec::new();
             archive.by_name(&path).ok()?.read_to_end(&mut data).ok()?;
-            let svg: Vec<u8> = if target.to_ascii_lowercase().ends_with(".wmf") {
-                crate::parser::wmf::convert_wmf_to_svg(&data)?
-            } else {
-                crate::parser::emf::convert_emf_to_svg(&data)?
-            };
-            Some((
-                id,
-                DocxImageAsset {
-                    data: svg,
-                    format: ImageFormat::Svg,
-                },
-            ))
+            let (data, format) = decode_metafile(&data)?;
+            Some((id, DocxImageAsset { data, format }))
         })
         .collect()
 }

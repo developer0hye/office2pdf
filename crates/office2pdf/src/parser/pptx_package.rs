@@ -1,4 +1,5 @@
 use crate::parser::chart_style::parse_chart_with_style;
+use crate::parser::metafile::{decode_metafile, has_metafile_extension};
 
 use super::*;
 
@@ -571,17 +572,17 @@ fn normalize_slide_image_asset(target: &str, data: Vec<u8>) -> (Vec<u8>, SlideIm
         };
     }
 
-    if target.to_ascii_lowercase().ends_with(".emf")
-        && let Some(svg) = crate::parser::emf::convert_emf_to_svg(&data)
+    if has_metafile_extension(target)
+        && let Some((picture, format)) = decode_metafile(&data)
     {
-        return (svg, SlideImageSource::Supported(ImageFormat::Svg));
+        return (picture, SlideImageSource::Supported(format));
     }
 
     (data, SlideImageSource::Unsupported)
 }
 
 fn is_image_relationship(rel_type: Option<&str>, target: &str) -> bool {
-    target.to_ascii_lowercase().ends_with(".emf")
+    has_metafile_extension(target)
         || image_format_from_ext(target).is_some()
         || rel_type.is_some_and(|rel_type| {
             let lower: String = rel_type.to_ascii_lowercase();

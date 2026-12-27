@@ -20,13 +20,14 @@ mod docx_vml_pictures;
 pub(crate) mod drawingml;
 pub(crate) mod embedded_fonts;
 #[path = "pptx_emf.rs"]
-pub(crate) mod emf;
+mod emf;
 pub(crate) mod metadata;
+pub(crate) mod metafile;
 pub(crate) mod omml;
 pub mod pptx;
 pub(crate) mod smartart;
 pub(crate) mod units;
-pub(crate) mod wmf;
+mod wmf;
 pub mod xlsx;
 #[path = "xlsx_formula.rs"]
 pub(crate) mod xlsx_formula;

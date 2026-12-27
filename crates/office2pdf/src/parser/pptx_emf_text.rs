@@ -247,7 +247,7 @@ fn utf16_units(bytes: &[u8]) -> impl Iterator<Item = u16> + '_ {
 /// The CSS family list for a run: the record's face, then the chain the
 /// document emitter would fall back through, so a host without the face
 /// paints a metric-compatible substitute rather than Typst's default.
-fn family_list(face: &str, text: &str) -> String {
+pub(in crate::parser) fn family_list(face: &str, text: &str) -> String {
     crate::render::font_subst::family_chain_for_text(face, None, text)
         .iter()
         .map(|family| {
@@ -258,7 +258,7 @@ fn family_list(face: &str, text: &str) -> String {
         .join(", ")
 }
 
-fn escape(value: &str) -> String {
+pub(in crate::parser) fn escape(value: &str) -> String {
     let mut out = String::with_capacity(value.len());
     for character in value.chars() {
         match character {
@@ -266,6 +266,9 @@ fn escape(value: &str) -> String {
             '<' => out.push_str("&lt;"),
             '>' => out.push_str("&gt;"),
             '"' => out.push_str("&quot;"),
+            // XML has no way to write these, and one ends the conversion. The name of
+            // a face can hold them.
+            '\0'..='\u{8}' | '\u{B}' | '\u{C}' | '\u{E}'..='\u{1F}' | '\u{FFFE}' | '\u{FFFF}' => {}
             other => out.push(other),
         }
     }

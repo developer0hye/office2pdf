@@ -308,6 +308,10 @@ Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews
 may differ from Word's damaged-image rendering.
 
+EMF and WMF pictures become vector drawings with searchable text in all three
+formats. A WMF also shows its device-independent bitmaps; the bitmaps of an EMF
+are not drawn yet.
+
 DOCX line-based section page borders support page/text offsets, per-edge paint,
 first-page selection, and front/back placement. Custom `FlowPage` values use
 `page_borders: None` to omit decorations. Decorative art borders are not supported.
@@ -474,9 +478,9 @@ A shape casts its outer shadow from what it paints, each fill and outline at
 its own alpha, so an unfilled shape's shadow is a ring under its outline.
 An embedded (OLE) object on a slide prints its preview picture, filling the
 object's frame and turned and mirrored with it; a hidden object prints nothing.
-A WMF preview, or one kept only in the slide's VML drawing, is not drawn. A
-warning reports it, except when the object is offered only as a VML choice in
-`mc:AlternateContent`, with no fallback.
+A preview kept only in the slide's VML drawing is not drawn. A warning reports it,
+except when the object is offered only as a VML choice in `mc:AlternateContent`,
+with no fallback.
 PPTX click actions become PDF links: an external URL becomes a URI link, and a
 slide jump or a next/previous/first/last-slide jump becomes a link to the page
 that slide prints on. A jump to a slide that is not printed is dropped. A

@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::fmt::Write;
 
 #[path = "pptx_emf_text.rs"]
-mod text;
+pub(super) mod text;
 
 const EMR_HEADER: u32 = 1;
 const EMR_SETWINDOWEXTEX: u32 = 9;
@@ -958,7 +958,7 @@ fn read_pair(body: &[u8]) -> Option<(i32, i32)> {
 }
 
 /// A coordinate for SVG markup: whole numbers bare, others to 1/1000 unit.
-fn format_number(value: f64) -> String {
+pub(super) fn format_number(value: f64) -> String {
     let rounded: f64 = (value * 1000.0).round() / 1000.0;
     if rounded.fract() == 0.0 {
         format!("{}", rounded as i64)

@@ -36,8 +36,8 @@ use tracing::debug;
 use typst::text::{FontStretch, FontWeight};
 
 use crate::ir::{
-    Block, Document, FixedElementKind, HFInline, HeaderFooter, HeaderFooterShapeContent, Page,
-    Paragraph, Run, Table, TextStyle,
+    Block, Document, FixedElementKind, HFInline, HeaderFooter, HeaderFooterShapeContent, ImageData,
+    ImageFormat, Page, Paragraph, Run, Table, TextStyle,
 };
 
 use super::font_context::FontSearchContext;
@@ -2286,12 +2286,12 @@ fn visit_block_fonts(block: &Block, visitor: &mut impl FnMut(Option<&str>, &str)
             .elements
             .iter()
             .all(|element| visit_element_fonts(&element.kind, visitor)),
-        Block::Image(_)
-        | Block::InlineImages(_)
-        | Block::FloatingImage(_)
-        | Block::FloatingShape(_)
-        | Block::PageBreak
-        | Block::ColumnBreak => true,
+        Block::Image(image) => visit_picture_fonts(image, visitor),
+        Block::InlineImages(images) => images
+            .iter()
+            .all(|image| visit_picture_fonts(image, visitor)),
+        Block::FloatingImage(floating) => visit_picture_fonts(&floating.image, visitor),
+        Block::FloatingShape(_) | Block::PageBreak | Block::ColumnBreak => true,
         Block::MathEquation(_) => visitor(Some(super::typst_gen::EQUATION_FONT), ""),
     }
 }
@@ -2308,8 +2308,34 @@ fn visit_element_fonts(
         FixedElementKind::SmartArt(smart_art) => {
             smart_art.items.iter().all(|node| visitor(None, &node.text))
         }
-        FixedElementKind::Image(_) | FixedElementKind::Shape(_) => true,
+        FixedElementKind::Image(image) => visit_picture_fonts(image, visitor),
+        FixedElementKind::Shape(_) => true,
     }
+}
+
+/// Walk the texts of a vector picture, each with the first family that it names.
+/// The metafile converters write them, and choose the characters of a symbol font
+/// by the installed one, so the compiler has to see the same fonts (issue #2981).
+fn visit_picture_fonts(
+    image: &ImageData,
+    visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
+) -> bool {
+    if image.format != ImageFormat::Svg {
+        return true;
+    }
+    let svg: Cow<'_, str> = String::from_utf8_lossy(&image.data);
+    svg.split(" font-family=\"").skip(1).all(|element| {
+        // The markup in the text is ASCII, which says nothing about the script.
+        let text: &str = element.split("</text>").next().unwrap_or_default();
+        let families: &str = text.split('"').next().unwrap_or_default();
+        let family: &str = families.split(',').next().unwrap_or_default();
+        let family: Cow<'_, str> =
+            quick_xml::escape::unescape(family).unwrap_or(Cow::Borrowed(family));
+        visitor(
+            declared_family(Some(family.trim().trim_matches(['\'', '"']))),
+            text,
+        )
+    })
 }
 
 /// Offer the chart default and axis faces to the visitor with their text
@@ -2419,14 +2445,18 @@ fn visit_header_footer_fonts(
             HFInline::PageNumber(style) | HFInline::TotalPages(style) => {
                 visit_text_fonts(Some(style), "", visitor)
             }
-            HFInline::Image(_) | HFInline::PositionedTab(_) => true,
+            HFInline::Image(image) => visit_picture_fonts(image, visitor),
+            HFInline::PositionedTab(_) => true,
         })
     }) && header_footer
         .shapes
         .iter()
         .all(|shape| match &shape.content {
             HeaderFooterShapeContent::Table(table) => visit_table_fonts(table, visitor),
-            HeaderFooterShapeContent::Shape(_) | HeaderFooterShapeContent::Picture(_) => true,
+            HeaderFooterShapeContent::Picture(picture) => {
+                visit_picture_fonts(&picture.image, visitor)
+            }
+            HeaderFooterShapeContent::Shape(_) => true,
         })
 }
 
@@ -2467,6 +2497,10 @@ fn visit_document_fonts(
                     .charts
                     .iter()
                     .all(|sheet_chart| visit_chart_fonts(&sheet_chart.chart, visitor))
+                && page
+                    .images
+                    .iter()
+                    .all(|picture| visit_picture_fonts(&picture.image, visitor))
         }
     })
 }

@@ -370,7 +370,10 @@ fn build_part_image_map<R: Read + Seek>(
                         super::image_assets::normalize_png_preview(&bytes, &id, warnings),
                     ));
                 }
-                Err(_) => return None,
+                Err(_) => {
+                    let (data, format) = crate::parser::metafile::decode_metafile(&bytes)?;
+                    return Some((id, super::DocxImageAsset { data, format }));
+                }
             };
             let mut png = Cursor::new(Vec::new());
             image.write_to(&mut png, image::ImageFormat::Png).ok()?;
