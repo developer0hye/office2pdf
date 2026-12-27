@@ -263,7 +263,8 @@ fn a_table_and_a_text_box_in_a_header_leave_the_line_grid() {
 
     let step_pt = |upper: &str, lower: &str| place(&runs, lower).1 - place(&runs, upper).1;
     assert_close(step_pt("Cell one", "Cell two"), LINE_PT, "the table");
-    // The lines of a box in a header stand 0.3pt closer than Word's, grid or no grid.
+    // A box in a header has the natural lines of its face, and that is another one where
+    // Arial is not installed. The grid would make them 18pt high.
     let box_pt: f64 = step_pt("Box one", "Box two");
-    assert!((box_pt - LINE_PT).abs() < 0.5, "the box: {box_pt}");
+    assert!((9.0..14.0).contains(&box_pt), "the box: {box_pt}");
 }
