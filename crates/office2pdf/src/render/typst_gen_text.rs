@@ -3930,7 +3930,8 @@ fn write_paragraph_double_border_overlays(
 }
 
 /// Write the settings of a paragraph's lines. `fills_lines` states that its justified
-/// lines take the words that fit, as [`SqueezedLines`] asks for.
+/// lines take the words that fit, as [`SqueezedLines`] asks for and as PowerPoint breaks them
+/// (issue #3012).
 pub(super) fn write_par_settings(
     out: &mut String,
     style: &ParagraphStyle,
@@ -3977,6 +3978,13 @@ pub(super) fn write_justification_settings(out: &mut String, runs: &[Run], first
         out.push_str("  #set par(linebreaks: \"simple\")\n");
     }
     write_east_asian_justification_limits(out, runs);
+}
+
+/// PowerPoint stretches the lines of a justified paragraph that end in a line break, too.
+pub(super) fn write_slide_line_break_settings(out: &mut String, style: &ParagraphStyle) {
+    if matches!(style.alignment, Some(Alignment::Justify)) {
+        out.push_str("  #set linebreak(justify: true)\n");
+    }
 }
 
 /// State the ceiling Word puts on every expandable gap of a justified line
@@ -4260,6 +4268,10 @@ fn powerpoint_hard_break_stack_settings(
     style: &ParagraphStyle,
     available_measure_pt: Option<f64>,
 ) -> Option<(f64, PowerPointHardBreakLineMetrics)> {
+    // The lines of a stack stand by themselves and are not stretched.
+    if matches!(style.alignment, Some(Alignment::Justify)) {
+        return None;
+    }
     let measure_pt: f64 = available_measure_pt.map(|measure| {
         let inset: Insets =
             fixed_text_inset_from_start(style, style.indent_left.unwrap_or(0.0).max(0.0));

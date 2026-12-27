@@ -7863,8 +7863,9 @@ fn write_page_format_state(out: &mut String) {
     // paragraph gets Typst's first-fit breaker instead, which never squeezes to
     // seat a token (`justified_lines_use_first_fit_breaker`, issues #1130,
     // #2020, #2063). So does a mode 15 paragraph whose squeezed lines
-    // `SqueezedLines` writes itself (issue #2063), and a justified list item
-    // (issue #2336).
+    // `SqueezedLines` writes itself (issue #2063), a justified list item
+    // (issue #2336), and the paragraphs of a slide's text boxes and table cells
+    // (issue #3012).
     //
     // Set for the document, next to the overhang rule above, so every
     // justified paragraph is covered whether it comes through the body, a
@@ -9632,6 +9633,7 @@ fn generate_fixed_text_paragraph(
             let _ = write!(out, ", width: 100%, inset: {}", format_insets(&inset));
         }
         out.push_str(")[\n");
+        write_slide_line_break_settings(out, style);
         match line_height_settings {
             // The line box carries the whole advance and pins leading to zero,
             // so the leading `write_par_settings` derives from the same spacing
@@ -9644,13 +9646,13 @@ fn generate_fixed_text_paragraph(
                         ..style.clone()
                     },
                     &para.runs,
-                    false,
+                    true,
                 );
                 write_common_text_settings(out, &para.runs, "  ");
                 out.push_str(settings);
             }
             None => {
-                write_par_settings(out, style, &para.runs, false);
+                write_par_settings(out, style, &para.runs, true);
                 write_common_text_settings(out, &para.runs, "  ");
                 write_fixed_text_default_par_settings(out, style, &para.runs, "  ");
             }
@@ -9667,9 +9669,11 @@ fn generate_fixed_text_paragraph(
         Some(Alignment::Left) => Some("left"),
         Some(Alignment::Center) => Some("center"),
         Some(Alignment::Right) => Some("right"),
-        // The last line ends where the paragraph starts.
+        // Without the whole width the lines would be only as wide as the longest one. The last
+        // line stays where the paragraph starts.
         Some(Alignment::Justify) if runs_right_to_left(style) => Some("right"),
-        _ => None,
+        Some(Alignment::Justify) => Some("left"),
+        None => None,
     };
     if let Some(align_str) = align_str {
         let _ = writeln!(out, "#block(width: 100%)[#set align({align_str})");

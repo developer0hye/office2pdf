@@ -1492,15 +1492,13 @@ fn write_fixed_text_list_par_settings(
         write_par_settings(out, style, runs, false);
         return;
     }
-    write_fixed_text_list_line_settings(out, style, runs);
+    if matches!(style.alignment, Some(Alignment::Justify)) {
+        write_justification_settings(out, runs, false);
+    }
+    write_text_direction_setting(out, style);
 }
 
-/// How the lines of a list item fill their width and which way they run.
-fn write_fixed_text_list_line_settings(out: &mut String, style: &ParagraphStyle, runs: &[Run]) {
-    if matches!(style.alignment, Some(Alignment::Justify)) {
-        out.push_str("  #set par(justify: true)\n");
-        write_east_asian_justification_limits(out, runs);
-    }
+fn write_text_direction_setting(out: &mut String, style: &ParagraphStyle) {
     if runs_right_to_left(style) {
         out.push_str("  #set text(dir: rtl)\n");
     }

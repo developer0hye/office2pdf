@@ -4429,7 +4429,15 @@ fn generate_cell_paragraph(
         );
         out.push_str(")[\n");
         write_line_box_settings(out, style.line_box);
-        write_par_settings(out, style, metric_runs, squeezed_lines.is_some());
+        write_par_settings(
+            out,
+            style,
+            metric_runs,
+            squeezed_lines.is_some() || cell.uses_powerpoint_line_box,
+        );
+        if cell.uses_powerpoint_line_box {
+            write_slide_line_break_settings(out, style);
+        }
         if let Some(align_str) = align_str {
             let _ = writeln!(out, "  #set align({align_str})");
         }

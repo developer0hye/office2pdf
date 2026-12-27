@@ -554,6 +554,10 @@ mod right_to_left_tests;
 mod right_to_left_indent_tests;
 
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "pptx_justified_text_tests.rs"]
+mod justified_text_tests;
+
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "pptx_table_cell_list_tests.rs"]
 mod table_cell_list_tests;
 

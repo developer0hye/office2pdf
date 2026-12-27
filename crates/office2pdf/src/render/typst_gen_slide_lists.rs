@@ -94,7 +94,11 @@ pub(in crate::render::typst_gen) fn generate_slide_list(
 /// its face are unknown.
 fn line_settings(paragraph: &Paragraph) -> Option<String> {
     let mut settings: String = powerpoint_line_height_settings(&paragraph.runs, &paragraph.style)?;
-    write_fixed_text_list_line_settings(&mut settings, &paragraph.style, &paragraph.runs);
+    if matches!(paragraph.style.alignment, Some(Alignment::Justify)) {
+        write_justification_settings(&mut settings, &paragraph.runs, true);
+        write_slide_line_break_settings(&mut settings, &paragraph.style);
+    }
+    write_text_direction_setting(&mut settings, &paragraph.style);
     Some(settings)
 }
 
