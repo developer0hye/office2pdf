@@ -201,9 +201,6 @@ struct GenCtx {
     images: Vec<ImageAsset>,
     next_image_id: usize,
     next_text_box_id: usize,
-    /// Header/footer story tables preserve their sibling-derived blank
-    /// paragraph metrics so paragraph-anchored artwork keeps its native seat.
-    prefer_sibling_metrics_for_empty_cell_paragraphs: bool,
     /// Whether the header or footer story being written lays each line out as
     /// Word's own line box, the form that keeps exact lines, empty paragraphs,
     /// paragraph gaps and `auto` multiples (issues #2214, #2062).
@@ -430,7 +427,6 @@ impl GenCtx {
             images: Vec::new(),
             next_image_id: 0,
             next_text_box_id: 0,
-            prefer_sibling_metrics_for_empty_cell_paragraphs: false,
             hf_lines_are_word_boxes: false,
             next_sheet_drawing_layer_id: 0,
             next_excel_fill_id: 0,
@@ -5166,12 +5162,7 @@ fn generate_page_anchored_hf_elements(
                     // The cells would inherit the edge as their alignment.
                     out.push_str("#set align(top)\n");
                 }
-                let previous_preference: bool =
-                    ctx.prefer_sibling_metrics_for_empty_cell_paragraphs;
-                ctx.prefer_sibling_metrics_for_empty_cell_paragraphs = true;
-                let result: Result<(), ConvertError> = generate_table(out, table, ctx);
-                ctx.prefer_sibling_metrics_for_empty_cell_paragraphs = previous_preference;
-                result?;
+                generate_table(out, table, ctx)?;
                 out.push(']');
             }
             HeaderFooterShapeContent::Picture(picture) => {

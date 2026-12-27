@@ -223,6 +223,45 @@ fn an_empty_heading_is_as_high_as_any_empty_paragraph() {
     }
 }
 
+/// Its text in Word's PDF of `tdf105688.docx` stands between two blank lines that are
+/// higher than its own (issue #3030).
+#[test]
+fn a_blank_line_in_a_cell_is_as_high_as_its_own_mark() {
+    let row_pt = |paragraphs: &[(&str, &str)]| {
+        let paragraphs: String = paragraphs
+            .iter()
+            .map(|(text, size)| {
+                let runs: String = if text.is_empty() {
+                    String::new()
+                } else {
+                    run(text, size)
+                };
+                format!("<w:p><w:pPr><w:rPr>{size}</w:rPr></w:pPr>{runs}</w:p>")
+            })
+            .collect();
+        placed_pt(&format!(
+            r#"<w:p>{}</w:p><w:tbl><w:tblPr><w:tblW w:w="4000" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="4000" w:type="dxa"/></w:tcPr>{paragraphs}</w:tc></w:tr></w:tbl><w:p>{}</w:p>"#,
+            run("Above", ""),
+            run("Below", "")
+        ))
+    };
+    let grows_pt: f64 = row_pt(&[("", LARGE)]) - row_pt(&[("", "")]);
+    assert!(grows_pt > 20.0, "{grows_pt}pt");
+    let text_pt: f64 = row_pt(&[("text", ""), ("", "")]);
+    for paragraphs in [
+        [("text", ""), ("", LARGE)],
+        [("", LARGE), ("text", "")],
+        [("text", LARGE), ("", "")],
+        [("", ""), ("text", LARGE)],
+    ] {
+        assert_as_high(
+            row_pt(&paragraphs),
+            text_pt + grows_pt,
+            &format!("{paragraphs:?}"),
+        );
+    }
+}
+
 /// Whether the lines with letters in `docx` have the baselines `word_pt`, those of Word's PDF
 /// of the same file.
 fn assert_lines_as_in_word(docx: &[u8], word_pt: &[f64]) {
@@ -250,6 +289,19 @@ fn lines_with_large_spaces_stand_where_word_has_them() {
         &[
             81.36, 92.88, 104.4, 115.92, 127.44, 138.96, 164.4, 176.16, 206.4, 222.0, 268.08,
             279.6, 302.64, 314.16, 325.68, 339.84, 351.36, 362.88, 374.4,
+        ],
+    );
+}
+
+/// The blank lines have marks larger and smaller than the text above and below them, in the
+/// body and in the header (issue #3030).
+#[test]
+fn lines_beside_blank_lines_in_cells_stand_where_word_has_them() {
+    assert_lines_as_in_word(
+        include_bytes!("../../../../tests/fixtures/docx/issue-3030-blank-lines-in-cells.docx"),
+        &[
+            45.36, 77.52, 89.04, 100.56, 112.08, 123.6, 155.76, 167.28, 178.8, 190.32, 194.88,
+            206.4, 217.92, 226.56, 249.36, 257.28, 261.6, 273.12,
         ],
     );
 }

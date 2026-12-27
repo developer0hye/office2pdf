@@ -5444,12 +5444,10 @@ fn a_blank_row_takes_the_same_line_as_a_text_row() {
     );
 }
 
-/// A blank paragraph after a sibling paragraph in its cell keeps borrowing
-/// that preceding sibling's runs (issue #625). The mark's formatting applies
-/// when there is no preceding sibling, as with a leading blank paragraph
-/// (issue #2034).
+/// A blank paragraph below text is as high as its own mark too, not as that text
+/// (issue #3030).
 #[test]
-fn a_blank_cell_paragraph_with_a_preceding_sibling_still_borrows_it() {
+fn a_blank_cell_paragraph_below_text_uses_its_own_mark() {
     let Some((_ascender, _descender, word_pitch_em)) =
         crate::render::pdf::font_line_metrics_em("Libertinus Serif")
     else {
@@ -5500,19 +5498,15 @@ fn a_blank_cell_paragraph_with_a_preceding_sibling_still_borrows_it() {
     let doc = make_doc(vec![make_flow_page(vec![Block::Table(table)])]);
     let result = generate_typst(&doc).unwrap().source;
 
-    assert!(
-        result.contains(&format!(
+    let strut = |size_pt: f64| {
+        format!(
             "#box(width: 0pt, height: {}pt)",
-            format_f64(word_pitch_em * sibling_size)
-        )),
-        "the preceding sibling's line stays the spacer's height: {result}"
-    );
+            format_f64(word_pitch_em * size_pt)
+        )
+    };
     assert!(
-        !result.contains(&format!(
-            "#box(width: 0pt, height: {}pt)",
-            format_f64(word_pitch_em * mark_size)
-        )),
-        "the mark's own size must not take over a cell with a preceding sibling: {result}"
+        result.contains(&strut(mark_size)) && !result.contains(&strut(sibling_size)),
+        "the blank line is as high as its mark: {result}"
     );
 }
 
@@ -5640,41 +5634,6 @@ fn visit_leading_blank_paragraphs_in_table(
     visited
 }
 
-fn perturb_header_story_table_marks(table: &mut Table) -> usize {
-    let mut changed: usize = 0;
-    visit_leading_blank_paragraphs_in_table(table, |paragraph, _following_runs| {
-        let Some(mark_style) = paragraph.style.paragraph_mark_text_style.as_deref_mut() else {
-            return;
-        };
-        let Some(font_size) = mark_style.font_size.as_mut() else {
-            return;
-        };
-        *font_size += 20.0;
-        changed += 1;
-    });
-    changed
-}
-
-fn perturb_header_footer_marks(story: &mut Option<HeaderFooter>) -> usize {
-    story
-        .as_mut()
-        .map(|story| {
-            story
-                .shapes
-                .iter_mut()
-                .map(|shape| match &mut shape.content {
-                    HeaderFooterShapeContent::Table(table) => {
-                        perturb_header_story_table_marks(table)
-                    }
-                    HeaderFooterShapeContent::Shape(_)
-                    | HeaderFooterShapeContent::Picture(_)
-                    | HeaderFooterShapeContent::TextBox(_) => 0,
-                })
-                .sum()
-        })
-        .unwrap_or_default()
-}
-
 /// The reported DOCX retains a 14pt mark on the leading empty cell paragraph
 /// before its following 16pt text (issue #2034).
 #[cfg(not(target_arch = "wasm32"))]
@@ -5724,68 +5683,41 @@ fn issue_2034_fixture_preserves_leading_mark_before_following_text() {
     );
 }
 
-/// Selecting a leading paragraph mark for a body table's blank line must not
-/// also change a header picture's paragraph-relative anchor. Perturbing the
-/// header table's own leading mark leaves the picture at the same position on
-/// this host (issue #1994).
+/// The header picture is anchored to the blank first line of a cell that is centred in its
+/// row, so its place depends on the heights of the two blank lines, those of their own marks
+/// (issues #1994, #3030). Word 16.118.1 for Mac prints it 34.5pt below the top of the page.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn a_blank_cell_mark_does_not_reseat_a_paragraph_anchored_picture() {
+fn a_picture_anchored_to_a_blank_cell_line_stands_where_word_has_it() {
     use crate::parser::Parser;
-    use crate::render::pdf::{PaintedKind, compiled_paint_sequence};
+    use crate::render::pdf::{PaintedKind, compiled_paint_sequence, font_line_metrics_em};
 
+    // The marks are in Cambria, whose lines another face does not have.
+    if font_line_metrics_em("Cambria").is_none() {
+        return;
+    }
     let fixture: &[u8] =
         include_bytes!("../../../../tests/fixtures/docx/libreoffice/tdf105688.docx");
     let (document, _warnings) = crate::parser::docx::DocxParser
         .parse(fixture, &crate::config::ConvertOptions::default())
         .expect("the reported DOCX should parse");
-    fn header_picture_tops(document: &Document) -> Vec<f64> {
-        let output = generate_typst(document).expect("the fixture should generate Typst");
-        (0..2)
-            .map(|page_index| {
-                let paints = compiled_paint_sequence(&output.source, &output.images, page_index)
-                    .expect("each page should compile");
-                paints
-                    .iter()
-                    .find(|paint| {
-                        paint.kind == PaintedKind::Image
-                            && ((paint.bounds.2 - paint.bounds.0) - 37.4).abs() < 0.1
-                            && ((paint.bounds.3 - paint.bounds.1) - 28.2).abs() < 0.1
-                    })
-                    .expect("the header picture should be painted on each page")
-                    .bounds
-                    .1
+    let output = generate_typst(&document).expect("the fixture should generate Typst");
+    for page_index in 0..2 {
+        let paints = compiled_paint_sequence(&output.source, &output.images, page_index)
+            .expect("each page should compile");
+        let top_pt: f64 = paints
+            .iter()
+            .find(|paint| {
+                paint.kind == PaintedKind::Image
+                    && ((paint.bounds.2 - paint.bounds.0) - 37.4).abs() < 0.1
+                    && ((paint.bounds.3 - paint.bounds.1) - 28.2).abs() < 0.1
             })
-            .collect()
-    }
-
-    let baseline_tops: Vec<f64> = header_picture_tops(&document);
-    let mut changed_document: Document = document.clone();
-    let changed_marks: usize = changed_document
-        .pages
-        .iter_mut()
-        .map(|page| match page {
-            Page::Flow(page) | Page::FlowContinuous(page) => {
-                perturb_header_footer_marks(&mut page.first_header)
-                    + perturb_header_footer_marks(&mut page.header)
-                    + perturb_header_footer_marks(&mut page.first_footer)
-                    + perturb_header_footer_marks(&mut page.footer)
-            }
-            _ => 0,
-        })
-        .sum();
-    assert!(
-        changed_marks > 0,
-        "a leading header-table mark must be found"
-    );
-    let perturbed_tops: Vec<f64> = header_picture_tops(&changed_document);
-
-    assert_eq!(baseline_tops.len(), perturbed_tops.len());
-    for (page_index, (baseline, perturbed)) in baseline_tops.iter().zip(perturbed_tops).enumerate()
-    {
+            .expect("the header picture should be painted on each page")
+            .bounds
+            .1;
         assert!(
-            (baseline - perturbed).abs() <= 0.1,
-            "changing a header table's paragraph mark must not reseat its anchored picture on page {}; baseline={baseline:.3}pt, perturbed={perturbed:.3}pt",
+            (top_pt - 34.5).abs() < 0.5,
+            "{top_pt}pt on page {}",
             page_index + 1
         );
     }
