@@ -1442,7 +1442,7 @@ pub struct FloatingTextBox {
 #[derive(Debug, Clone)]
 pub struct InlineTextBox {
     /// The box's own flow, including paragraphs, tables, and pictures. It is empty, and
-    /// the box has no size, for the paragraph mark on a line that holds only pictures.
+    /// the box has no size, for the mark on a line that holds only pictures or spaces.
     pub content: Vec<Block>,
     /// On-page width in points, from `wp:extent`. A drawing group, a diagram, a
     /// chart and a turned picture add their `wp:effectExtent` to it.
@@ -1463,8 +1463,10 @@ pub struct InlineTextBox {
 }
 
 impl InlineTextBox {
-    /// The mark of a paragraph that holds nothing but pictures: a box of no size without
-    /// content, in a run of the mark's style. It gives the line its height.
+    /// A box of no size without content, which gives a line its height where no glyph
+    /// does: on a line of nothing but pictures or spaces. Its run has the style of the
+    /// font that Word takes there: that of a picture's run, of spaces before a picture, of
+    /// the break or of the paragraph mark.
     pub(crate) fn paragraph_mark() -> Self {
         Self {
             content: Vec::new(),

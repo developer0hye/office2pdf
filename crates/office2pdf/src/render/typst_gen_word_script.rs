@@ -201,6 +201,11 @@ impl RunScript {
         ))
     }
 
+    /// How far the glyphs stand above the baseline of the line.
+    pub(super) fn rise_pt(&self) -> f64 {
+        self.place.rise_em * self.size_pt
+    }
+
     /// The depth and the thickness of the underline that the text beside a superscript
     /// has, from the baseline of the superscript.
     pub(super) fn line_underline_pt(&self) -> Option<(f64, f64)> {
@@ -212,6 +217,17 @@ impl RunScript {
     }
 }
 
+/// The edges of the highlight of `run`, in points from the baseline of its line.
+pub(super) fn line_highlight_edges_pt(run: &Run) -> Option<(f64, f64)> {
+    let size_pt: f64 = run_size_pt(run);
+    let (top_em, bottom_em) = run_face_metrics(run)?.highlight;
+    let raise_pt: f64 = raise_pt(&run.style);
+    Some((
+        top_em * size_pt + raise_pt.max(0.0),
+        bottom_em * size_pt + (-raise_pt).max(0.0),
+    ))
+}
+
 /// How far a run in `style` is raised, in points, below zero for a lowered one.
 pub(super) fn raise_pt(style: &TextStyle) -> f64 {
     style.raise_pt.unwrap_or(0.0)
@@ -219,8 +235,11 @@ pub(super) fn raise_pt(style: &TextStyle) -> f64 {
 
 /// How far `run` moves its room in the line. Spaces alone do not, whatever they state.
 pub(in super::super) fn line_raise_pt(run: &Run) -> f64 {
-    let is_blank: bool = run.inline_box.is_none() && run.text.trim().is_empty();
-    if is_blank { 0.0 } else { raise_pt(&run.style) }
+    if run.counts_in_line_height() {
+        raise_pt(&run.style)
+    } else {
+        0.0
+    }
 }
 
 /// What the spacing of a paragraph makes of its lines with raised text.

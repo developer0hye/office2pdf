@@ -143,13 +143,19 @@ fn a_line_of_one_space_takes_a_line() {
         run.baseline_pt
     };
     let mark: String = paragraph("", &text("X"));
+    // A line of nothing but spaces is as high as the mark that ends it (issue #2955).
+    let line = |runs: &str| {
+        format!(
+            r#"<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="20"/></w:rPr></w:pPr>{runs}</w:p>"#
+        )
+    };
 
     for styles in [
         r#"<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>"#,
         "",
     ] {
         let after = |runs: &str| {
-            let body = format!("{}{mark}", paragraph("", runs));
+            let body = format!("{}{mark}", line(runs));
             baseline_pt(&docx_with_styles(&body, "", styles))
         };
         let one_line: f64 = after(&text("a"));

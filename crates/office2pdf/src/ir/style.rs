@@ -495,6 +495,7 @@ pub struct TextStyle {
     pub east_asian_font_family: Option<String>,
     pub font_size: Option<f64>,
     /// Baseline-relative line edges for this run, independently of paragraph leading.
+    /// With both edges zero the run takes no room in the height of its line.
     pub line_box: Option<LineBox>,
     pub bold: Option<bool>,
     pub italic: Option<bool>,

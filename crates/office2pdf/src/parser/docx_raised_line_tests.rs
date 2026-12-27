@@ -136,10 +136,30 @@ fn small_raised_text_inside_the_line_leaves_it_as_it_is() {
     assert_measured("", &small, (0.0, 0.0, 1.5));
 }
 
+/// With a multiple below 1 a line has less room below its baseline than its letters. What
+/// the raise does not find there comes off the top.
 #[test]
-fn raised_spaces_leave_the_line_as_it_is() {
-    let text: String = format!("{}{}", run("moved", ""), run("  ", UP));
-    assert_measured("", &text, (0.0, 0.0, 0.0));
+fn a_tight_line_of_raised_text_loses_its_share_of_the_whole_height() {
+    let tight: &str = r#"<w:spacing w:line="180" w:lineRule="auto"/>"#;
+    let pitch_pt = |position: &str| {
+        let line = |text: &str| paragraph(tight, &run(text, position));
+        Lines::of(&format!("{}{}{}", line("one"), line("two"), line("three")))
+            .distance("one", "two")
+    };
+    let single_pt: f64 = {
+        let line = |text: &str| paragraph("", &run(text, ""));
+        Lines::of(&format!("{}{}", line("one"), line("two"))).distance("one", "two")
+    };
+    let raised_single_pt: f64 = {
+        let line = |text: &str| paragraph("", &run(text, UP));
+        Lines::of(&format!("{}{}", line("one"), line("two"))).distance("one", "two")
+    };
+    assert!((pitch_pt("") - 0.75 * single_pt).abs() < 0.01);
+    let raised_pt: f64 = pitch_pt(UP);
+    assert!(
+        (raised_pt - (raised_single_pt - 0.25 * single_pt)).abs() < 0.01,
+        "{raised_pt}pt, {raised_single_pt}pt at single spacing"
+    );
 }
 
 #[test]

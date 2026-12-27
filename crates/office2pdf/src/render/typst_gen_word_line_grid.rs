@@ -161,7 +161,7 @@ fn followed_pitch_pt(style: &ParagraphStyle, line_grid_pitch: Option<f64>) -> Op
 }
 
 fn sets_line_height(run: &Run) -> bool {
-    run.footnote.is_none() && !run.text.is_empty()
+    run.footnote.is_none() && !run.text.is_empty() && run.style.line_box.is_none()
 }
 
 /// What each line of a paragraph takes above and below its baseline on the grid, as high
@@ -238,9 +238,10 @@ pub(in super::super) fn runs_on_word_grid_lines(
     takes_other_edges.then_some(runs)
 }
 
-/// How the pictures of a paragraph stand on the grid: a line with one is as many grid lines
-/// high as the picture and the text below its baseline need, and stands in their middle
-/// (Word 16.118.1).
+/// How the lines without letters stand on the grid: one with a picture is as many grid lines
+/// high as the picture and the text below its baseline need, and stands in their middle. One
+/// of nothing but spaces is as high as the mark or the break that ends it needs (Word
+/// 16.118.1).
 ///
 /// TODO(low text): where the text beside a picture needs more room below the baseline than
 /// is left there, the line is up to a few points higher than its grid lines.
@@ -249,6 +250,7 @@ pub(in super::super) struct GridPictureLine {
     pitch_pt: f64,
     spacing: Option<LineSpacing>,
     text: Option<NaturalLine>,
+    has_pictures: bool,
 }
 
 impl GridPictureLine {
@@ -268,7 +270,25 @@ impl GridPictureLine {
             pitch_pt,
             spacing: style.line_spacing,
             text,
+            has_pictures: runs.iter().any(|run| {
+                run.inline_box
+                    .as_ref()
+                    .is_some_and(|inline_box| !inline_box.is_paragraph_mark())
+            }),
         })
+    }
+
+    /// What `mark` holds free above and below the baseline of its line of spaces. It is
+    /// `None` in a paragraph with a picture or another inline box, as a picture sets the
+    /// height of its line there.
+    ///
+    /// TODO(spaces between pictures): a line of spaces in such a paragraph has no height.
+    pub(in super::super) fn mark_edges_pt(self, mark: &Run) -> Option<(f64, f64)> {
+        if self.has_pictures {
+            return None;
+        }
+        let natural = NaturalLine::of_face(std::slice::from_ref(mark), &ParagraphStyle::default())?;
+        Some(natural.on_grid_pt(self.spacing, self.pitch_pt))
     }
 
     /// What the line of a picture that reaches `top_pt` above the baseline takes above and

@@ -3533,19 +3533,21 @@ fn build_paragraph_block(
             flow.theme_fonts,
         )));
     }
+    let mark_style = || {
+        resolve_run_style(
+            &para.property.run_property,
+            resolved_style,
+            style_map,
+            flow.theme_fonts,
+        )
+    };
     hold_picture_lines(
         runs,
         style.line_spacing,
         flow.word_compatibility_mode,
-        || {
-            resolve_run_style(
-                &para.property.run_property,
-                resolved_style,
-                style_map,
-                flow.theme_fonts,
-            )
-        },
+        mark_style,
     );
+    super::docx_blank_runs::leave_spaces_out_of_line_heights(runs, mark_style);
     let paragraph = Paragraph {
         style,
         runs: std::mem::take(runs),
