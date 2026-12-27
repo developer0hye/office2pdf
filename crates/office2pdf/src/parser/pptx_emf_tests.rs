@@ -975,3 +975,28 @@ fn system_metrics_put_arial_on_its_hhea_ascender_plus_gap() {
         12.0 + (16.0 * above).round()
     );
 }
+
+/// Room for the 2^32 points that such a record claims is 32 GB, and a process that does
+/// not get it ends at once.
+#[test]
+fn a_record_that_claims_too_many_points_ends_only_its_picture() {
+    // EMR_POLYBEZIERTO16, EMR_POLYGON16 and EMR_POLYLINE16, and then the two records of
+    // several shapes, once with too many shapes and once with too many points.
+    for (kind, counts) in [
+        (88, vec![u32::MAX]),
+        (86, vec![u32::MAX]),
+        (87, vec![u32::MAX]),
+        (91, vec![u32::MAX, 3]),
+        (90, vec![1, u32::MAX, 3]),
+    ] {
+        let mut emf = EmfBuilder::new();
+        let mut body: Vec<u8> = vec![0; 16];
+        body.extend(EmfBuilder::u32s(&counts));
+        body.extend([0; 12]);
+        emf.grid().record(kind, &body);
+        assert!(
+            super::convert_emf_to_svg(&emf.bytes()).is_none(),
+            "record {kind}"
+        );
+    }
+}
