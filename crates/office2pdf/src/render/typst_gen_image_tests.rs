@@ -947,8 +947,6 @@ fn test_image_format_extensions() {
         (ImageFormat::Png, "png"),
         (ImageFormat::Jpeg, "jpeg"),
         (ImageFormat::Gif, "gif"),
-        (ImageFormat::Bmp, "bmp"),
-        (ImageFormat::Tiff, "tiff"),
         (ImageFormat::Svg, "svg"),
     ];
     for (i, (format, expected_ext)) in formats.iter().enumerate() {
@@ -959,6 +957,57 @@ fn test_image_format_extensions() {
             output.images[0].path, expected_path,
             "Format {format:?} should produce .{expected_ext} extension (test #{i})"
         );
+    }
+}
+
+/// Typst reads neither format, so a picture in one of them ended the conversion.
+#[test]
+fn a_bmp_or_tiff_becomes_a_png() {
+    let quadrants: image::DynamicImage = image::load_from_memory(&make_quadrant_png()).unwrap();
+    let encoded = |pixels: &image::DynamicImage, format: RasterImageFormat| -> Vec<u8> {
+        let mut data = Cursor::new(Vec::new());
+        pixels.write_to(&mut data, format).unwrap();
+        data.into_inner()
+    };
+    let right_half = ImageCrop {
+        left: 0.5,
+        top: 0.0,
+        right: 0.0,
+        bottom: 0.0,
+    };
+    let floating_point = image::DynamicImage::from(quadrants.to_rgb32f());
+    for (data, format) in [
+        (
+            encoded(&quadrants, RasterImageFormat::Bmp),
+            ImageFormat::Bmp,
+        ),
+        (
+            encoded(&quadrants, RasterImageFormat::Tiff),
+            ImageFormat::Tiff,
+        ),
+        (
+            encoded(&floating_point, RasterImageFormat::Tiff),
+            ImageFormat::Tiff,
+        ),
+    ] {
+        for (crop, width) in [(None, 2), (Some(right_half), 1)] {
+            let Block::Image(mut picture) = make_image(format, None, None) else {
+                unreachable!("make_image makes a picture");
+            };
+            picture.data = data.clone();
+            picture.crop = crop;
+            let doc = make_doc(vec![make_flow_page(vec![Block::Image(picture)])]);
+            let output = generate_typst(&doc).unwrap();
+
+            assert_eq!(output.images[0].path, "img-0.png");
+            let png =
+                image::load_from_memory_with_format(&output.images[0].data, RasterImageFormat::Png)
+                    .unwrap()
+                    .to_rgb8();
+            assert_eq!(png.dimensions(), (width, 2));
+            // The bottom right quadrant is yellow.
+            assert_eq!(png.get_pixel(width - 1, 1).0, [255, 255, 0]);
+        }
     }
 }
 

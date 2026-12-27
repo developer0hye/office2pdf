@@ -1,0 +1,135 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 120.48,
+        "width": 0.48,
+        "x": 231.84,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left or right edge of a picture, one device pixel wide. The picture has the place and the size of the slide in both (192 x 120pt at 40, 90); PowerPoint clips it with a path whose edge falls inside the pixel, so that the edge pixel is a blend with the white of the slide, ours is full. Recorded in #1874."
+      },
+      "id": "p1-036bcf1b60f4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 120.48,
+        "width": 0.48,
+        "x": 607.68,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left or right edge of a picture, one device pixel wide. The picture has the place and the size of the slide in both (192 x 120pt at 40, 90); PowerPoint clips it with a path whose edge falls inside the pixel, so that the edge pixel is a blend with the white of the slide, ours is full. Recorded in #1874."
+      },
+      "id": "p1-ba45b930f3ae",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 120.48,
+        "width": 0.48,
+        "x": 487.68,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left or right edge of a picture, one device pixel wide. The picture has the place and the size of the slide in both (192 x 120pt at 40, 90); PowerPoint clips it with a path whose edge falls inside the pixel, so that the edge pixel is a blend with the white of the slide, ours is full. Recorded in #1874."
+      },
+      "id": "p1-32dab0a4f4cd",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 120.48,
+        "width": 0.48,
+        "x": 39.84,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left or right edge of a picture, one device pixel wide. The picture has the place and the size of the slide in both (192 x 120pt at 40, 90); PowerPoint clips it with a path whose edge falls inside the pixel, so that the edge pixel is a blend with the white of the slide, ours is full. Recorded in #1874."
+      },
+      "id": "p1-c93ed2c15841",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 57.8304,
+      "bbox_pt": {
+        "height": 120.48,
+        "width": 0.48,
+        "x": 456.0,
+        "y": 89.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The left or right edge of a picture, one device pixel wide. The picture has the place and the size of the slide in both (192 x 120pt at 40, 90); PowerPoint clips it with a path whose edge falls inside the pixel, so that the edge pixel is a blend with the white of the slide, ours is full. Recorded in #1874."
+      },
+      "id": "p1-8cc7745d2c14",
+      "region": "top"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.08,
+        "x": 498.24,
+        "y": 219.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the caption under the cropped picture: the same Arial glyphs at the same place across, drawn 0.08pt lower than in PowerPoint's export, which moves one row of grey pixels. Below what a reader sees; recorded in #1874."
+      },
+      "id": "p1-7c3d672e2b89",
+      "region": "right"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 8.16,
+        "x": 488.64,
+        "y": 219.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Letters of the caption under the cropped picture: the same Arial glyphs at the same place across, drawn 0.08pt lower than in PowerPoint's export, which moves one row of grey pixels. Below what a reader sees; recorded in #1874."
+      },
+      "id": "p1-f20c3861726b",
+      "region": "right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 7,
+    "duplicate": 0,
+    "total": 7,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
