@@ -297,7 +297,7 @@ impl AnchorState {
                 self.in_text = true;
                 self.run_has_text = false;
             }
-            b"srgbClr" | b"schemeClr" => {
+            name if drawingml::is_color_element(name) => {
                 let parsed = drawingml::parse_color_from_start(reader, element, scheme).color;
                 self.apply_color(resolved_or_legacy(parsed, tag, element));
             }
@@ -339,7 +339,7 @@ impl AnchorState {
                     self.current_style.font_family = Some(family);
                 }
             }
-            b"srgbClr" | b"schemeClr" => {
+            name if drawingml::is_color_element(name) => {
                 let parsed = drawingml::parse_color_from_empty(element, scheme).color;
                 self.apply_color(resolved_or_legacy(parsed, tag, element));
             }

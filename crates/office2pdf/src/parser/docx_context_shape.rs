@@ -24,8 +24,8 @@ use crate::ir::{
     LineJoin, Shape, ShapeKind, Subpath, TextBoxVerticalAlign, WrapMode,
 };
 use crate::parser::drawingml::{
-    ParsedColor, SchemeColors, line_cap, parse_color_from_empty, parse_color_from_start,
-    parse_theme_color_scheme,
+    ParsedColor, SchemeColors, is_color_element, line_cap, parse_color_from_empty,
+    parse_color_from_start, parse_theme_color_scheme,
 };
 use crate::parser::pptx::custom_geometry::parse_custom_geometry;
 use crate::parser::pptx::geometry_guides::ShapeExtent;
@@ -648,7 +648,7 @@ impl ShapeScanState {
         theme: &ShapeTheme,
     ) {
         match element.local_name().as_ref() {
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.takes_colors() => {
+            name if is_color_element(name) && self.takes_colors() => {
                 let parsed: ParsedColor = parse_color_from_start(reader, element, &theme.scheme());
                 self.paint(builder, parsed);
             }
@@ -732,10 +732,7 @@ impl ShapeScanState {
         element: &BytesStart<'_>,
         theme: &ShapeTheme,
     ) {
-        if matches!(
-            element.local_name().as_ref(),
-            b"srgbClr" | b"schemeClr" | b"sysClr"
-        ) {
+        if is_color_element(element.local_name().as_ref()) {
             if self.takes_colors() {
                 self.paint(builder, parse_color_from_empty(element, &theme.scheme()));
             }
@@ -1192,11 +1189,16 @@ fn scan_wpg_drawings_with_theme(
             Ok(Event::Start(ref element)) => {
                 if let Some(drawing) = drawings.last_mut() {
                     let consumed = match element.local_name().as_ref() {
+                        // The colours of a shadow or a bevel are not the fill.
+                        // Nor are those of a line or a fill that is turned off.
+                        b"effectLst" | b"effectDag" | b"scene3d" | b"sp3d" | b"extLst" => {
+                            reader.read_to_end(element.name()).is_ok()
+                        }
                         b"custGeom" => consume_wpg_custom_geometry(drawing, &mut reader),
                         b"gradFill" => {
                             consume_wpg_gradient_fill(drawing, &mut reader, &theme_colors)
                         }
-                        b"srgbClr" | b"schemeClr" | b"sysClr" => {
+                        name if is_color_element(name) => {
                             consume_wpg_color(drawing, &mut reader, element, &scheme)
                         }
                         _ => false,
@@ -1214,10 +1216,7 @@ fn scan_wpg_drawings_with_theme(
             }
             Ok(Event::Empty(ref element)) => {
                 if let Some(drawing) = drawings.last_mut() {
-                    if matches!(
-                        element.local_name().as_ref(),
-                        b"srgbClr" | b"schemeClr" | b"sysClr"
-                    ) && wpg_color_context(drawing)
+                    if is_color_element(element.local_name().as_ref()) && wpg_color_context(drawing)
                     {
                         apply_wpg_color(drawing, parse_color_from_empty(element, &scheme));
                     } else {

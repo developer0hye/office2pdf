@@ -1191,6 +1191,10 @@ fn parse_drawing_text_boxes_with_theme_lines(
                     b"rowOff" if corner_target.is_some() => current_field = Some("rowOff"),
                     b"sp" if in_anchor => in_sp = true,
                     b"txBody" if in_sp => in_tx_body = true,
+                    // The paints of a line or a fill that is turned off (`a14:hiddenLine`).
+                    b"extLst" if in_sp && !in_tx_body => {
+                        let _ = reader.read_to_end(e.name());
+                    }
                     b"solidFill" if in_sp && !in_tx_body && !in_line => in_sp_fill = true,
                     b"ln" if in_sp && !in_tx_body => {
                         in_line = true;
@@ -1238,7 +1242,7 @@ fn parse_drawing_text_boxes_with_theme_lines(
                         in_text = true;
                         run_has_text = false;
                     }
-                    b"srgbClr" | b"schemeClr" => {
+                    name if drawingml::is_color_element(name) => {
                         let parsed =
                             drawingml::parse_color_from_start(&mut reader, e, &scheme).color;
                         let color = resolved_or_legacy(parsed, local.as_ref(), e);
@@ -1310,7 +1314,7 @@ fn parse_drawing_text_boxes_with_theme_lines(
                             }
                         }
                     }
-                    b"srgbClr" | b"schemeClr" => {
+                    name if drawingml::is_color_element(name) => {
                         let parsed = drawingml::parse_color_from_empty(e, &scheme).color;
                         let color = resolved_or_legacy(parsed, local.as_ref(), e);
                         if in_run {
@@ -1646,7 +1650,7 @@ fn parse_drawing_line_shapes_with_theme_lines(
                         pending.join = crate::parser::pptx::drawingml_line_join(local.as_ref())
                             .or(pending.join);
                     }
-                    b"srgbClr" | b"schemeClr" | b"sysClr" if in_line || in_style_line_ref => {
+                    name if drawingml::is_color_element(name) && (in_line || in_style_line_ref) => {
                         let parsed =
                             drawingml::parse_color_from_start(&mut reader, e, &scheme).color;
                         let color = resolved_or_legacy(parsed, local.as_ref(), e);
@@ -1695,7 +1699,7 @@ fn parse_drawing_line_shapes_with_theme_lines(
                             .or(pending.join);
                     }
                     b"noFill" if in_line => pending.has_no_fill = true,
-                    b"srgbClr" | b"schemeClr" | b"sysClr" if in_line || in_style_line_ref => {
+                    name if drawingml::is_color_element(name) && (in_line || in_style_line_ref) => {
                         let parsed = drawingml::parse_color_from_empty(e, &scheme).color;
                         let color = resolved_or_legacy(parsed, local.as_ref(), e);
                         if in_line {
@@ -1738,7 +1742,9 @@ fn parse_drawing_line_shapes_with_theme_lines(
                         let color: Option<crate::ir::Color> = if pending.has_no_fill {
                             None
                         } else {
-                            pending.color.or(pending.style_color)
+                            // Reference 0 is DrawingML's "no line".
+                            let referenced = pending.line_reference_index.and(pending.style_color);
+                            pending.color.or(referenced)
                         };
                         if in_shape
                             && pending.is_line_geometry

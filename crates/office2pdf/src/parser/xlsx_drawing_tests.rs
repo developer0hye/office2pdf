@@ -52,6 +52,22 @@ fn fill_of(color_markup: &str, theme: &HashMap<String, Color>) -> Option<Color> 
     boxes[0].fill
 }
 
+/// Issue #3063: Office keeps the paint of a line that is turned off in an extension, where it
+/// may be stated by name.
+#[test]
+fn the_paint_of_a_hidden_line_does_not_fill_a_text_box() {
+    let drawing = drawing_with_fill("").replace(
+        "<a:solidFill></a:solidFill>",
+        r#"<a:noFill/><a:ln><a:noFill/></a:ln><a:extLst><a:ext uri="{91240B29-F687-4F45-9708-019B960494DF}"><a14:hiddenLine xmlns:a14="http://schemas.microsoft.com/office/drawing/2010/main" w="9525"><a:solidFill><a:prstClr val="black"/></a:solidFill></a14:hiddenLine></a:ext></a:extLst>"#,
+    );
+    assert!(drawing.contains("hiddenLine"));
+
+    let boxes = parse_drawing_text_boxes(&drawing, &HashMap::new(), &ThemeFontScheme::default());
+
+    assert_eq!(boxes.len(), 1);
+    assert_eq!(boxes[0].fill, None);
+}
+
 #[test]
 fn scheme_accent_fill_resolves_against_workbook_theme() {
     let fill = fill_of(r#"<a:schemeClr val="accent1"/>"#, &accent_theme());
@@ -710,6 +726,17 @@ fn connector_without_a_line_fill_takes_the_style_line_reference() {
     assert_eq!(lines.len(), 1);
     assert_eq!(lines[0].stroke.color, Color::new(68, 114, 196));
     assert!((lines[0].stroke.width - 0.75).abs() < 1e-9);
+}
+
+/// Excel writes this reference for shapes that take nothing from the theme.
+#[test]
+fn a_line_reference_of_index_zero_draws_nothing() {
+    let xml = drawing_with_line_shape(
+        "cxnSp",
+        &format!("{LINE_XFRM}<a:ln/>"),
+        r#"<xdr:style><a:lnRef idx="0"><a:scrgbClr r="0" g="0" b="0"/></a:lnRef></xdr:style>"#,
+    );
+    assert!(parse_drawing_line_shapes(&xml, &accent_theme()).is_empty());
 }
 
 #[test]

@@ -20,6 +20,7 @@ use crate::ir::{
     TableCell, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextStyle, TopBevel,
 };
 use crate::parser::Parser;
+use crate::parser::drawingml::is_color_element;
 use crate::parser::smartart;
 use crate::parser::units::emu_to_pt;
 

@@ -31,6 +31,7 @@ use super::theme::{
     ColorMapData, PptxMasterTextStyles, ThemeData, parse_color_from_empty, parse_color_from_start,
 };
 use crate::ir::Color;
+use crate::parser::drawingml::is_color_element;
 use crate::parser::xml_util::{get_attr_i64, get_attr_str};
 
 /// Resolved placeholder position and size, in EMU, with the rotation the
@@ -454,7 +455,7 @@ fn scan_layer_placeholders(
                 } else if current
                     .as_ref()
                     .is_some_and(|state| state.in_solid_fill && state.fill.is_none())
-                    && matches!(e.local_name().as_ref(), b"srgbClr" | b"schemeClr")
+                    && is_color_element(e.local_name().as_ref())
                 {
                     // A colour with children, e.g. `<a:schemeClr><a:alpha/></a:schemeClr>`.
                     let parsed = parse_color_from_start(&mut reader, e, theme, color_map);
@@ -474,7 +475,7 @@ fn scan_layer_placeholders(
                 if current
                     .as_ref()
                     .is_some_and(|state| state.in_solid_fill && state.fill.is_none())
-                    && matches!(e.local_name().as_ref(), b"srgbClr" | b"schemeClr")
+                    && is_color_element(e.local_name().as_ref())
                 {
                     let parsed = parse_color_from_empty(e, theme, color_map);
                     if let Some(state) = current.as_mut()

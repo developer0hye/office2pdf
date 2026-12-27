@@ -2734,6 +2734,35 @@ fn a_series_scheme_color_fill_resolves_against_the_host_theme() {
     assert_eq!(chart.series[0].fill, Some(Color::new(0xC6, 0xFC, 0x15)));
 }
 
+/// Issue #2807: a chart part reads the colours that need no theme as well.
+#[test]
+fn a_series_takes_a_fill_stated_by_name_or_by_the_system() {
+    let colors = std::collections::HashMap::new();
+    let aliases = std::collections::HashMap::new();
+    let scheme = SchemeColors {
+        colors: &colors,
+        aliases: &aliases,
+    };
+    for (color, expected) in [
+        (r#"<a:prstClr val="tomato"/>"#, Color::new(0xFF, 0x63, 0x47)),
+        (
+            r#"<a:prstClr val="white"><a:lumMod val="50000"/></a:prstClr>"#,
+            Color::new(0x80, 0x80, 0x80),
+        ),
+        (
+            r#"<a:sysClr val="window" lastClr="FFFFFF"/>"#,
+            Color::white(),
+        ),
+    ] {
+        let xml = bar_chart_xml(r#"<c:barDir val="col"/><c:grouping val="clustered"/>"#).replace(
+            "<c:tx>",
+            &format!(r#"<c:spPr><a:solidFill>{color}</a:solidFill></c:spPr><c:tx>"#),
+        );
+        let chart = parse_chart_xml(&xml, &scheme).unwrap();
+        assert_eq!(chart.series[0].fill, Some(expected), "{color}");
+    }
+}
+
 /// Triangulation: a different scheme name takes that theme entry, and a name
 /// the theme does not carry stays unresolved so the palette still applies.
 #[test]

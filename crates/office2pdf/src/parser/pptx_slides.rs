@@ -139,10 +139,11 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
         // Prefer the pre-rendered drawing cache (the real shapes PowerPoint
         // laid out); fall back to a structured node list when absent.
         let drawing_elems: Vec<FixedElement> =
-            load_smartart_drawing_xml(slide_path, archive, &sa_ref.data_rid)
-                .map(|xml| {
+            load_smartart_drawing(slide_path, archive, &sa_ref.data_rid)
+                .map(|(xml, images)| {
                     parse_smartart_drawing(
                         &xml,
+                        &images,
                         theme,
                         color_map,
                         emu_to_pt(sa_ref.x),
@@ -169,12 +170,13 @@ fn collect_smartart_elements<R: Read + std::io::Seek>(
 
 /// Resolve the SmartArt drawing cache (`diagrams/drawingN.xml`) for a
 /// diagram: slide rels(data_rid) → data XML → dataModelExt relId → slide
-/// rels(drawing_rid) → drawing XML.
-fn load_smartart_drawing_xml<R: Read + std::io::Seek>(
+/// rels(drawing_rid) → drawing XML. Its pictures come along: they are in the
+/// drawing's own rels.
+fn load_smartart_drawing<R: Read + std::io::Seek>(
     slide_path: &str,
     archive: &mut ZipArchive<R>,
     data_rid: &str,
-) -> Option<String> {
+) -> Option<(String, SlideImageMap)> {
     let rels_xml: String = read_zip_entry(archive, &rels_path_for(slide_path)).ok()?;
     let rels: HashMap<String, String> = parse_rels_xml(&rels_xml);
     let slide_dir: &str = slide_path
@@ -197,7 +199,8 @@ fn load_smartart_drawing_xml<R: Read + std::io::Seek>(
         Some(stripped) => stripped.to_string(),
         None => resolve_relative_path(slide_dir, drawing_target),
     };
-    read_zip_entry(archive, &drawing_path).ok()
+    let drawing_xml: String = read_zip_entry(archive, &drawing_path).ok()?;
+    Some((drawing_xml, load_slide_images(&drawing_path, archive)))
 }
 
 fn extract_data_model_ext_rel_id(data_xml: &str) -> Option<String> {
@@ -226,14 +229,13 @@ fn extract_data_model_ext_rel_id(data_xml: &str) -> Option<String> {
 /// directly to the frame origin.
 pub(super) fn parse_smartart_drawing(
     drawing_xml: &str,
+    images: &SlideImageMap,
     theme: &ThemeData,
     color_map: &ColorMapData,
     frame_x_pt: f64,
     frame_y_pt: f64,
 ) -> Vec<FixedElement> {
-    let images: SlideImageMap = SlideImageMap::new();
-    let Ok((mut elements, _warnings)) =
-        parse_cached_drawing(drawing_xml, theme, color_map, &images)
+    let Ok((mut elements, _warnings)) = parse_cached_drawing(drawing_xml, theme, color_map, images)
     else {
         return Vec::new();
     };
@@ -935,6 +937,8 @@ struct ShapeState {
     blip_crop: Option<ImageCrop>,
     blip_fill_rect: Option<crate::ir::ImageFillRect>,
     in_blip_fill: bool,
+    /// The shape states a picture as its fill, whether the picture can be read or not.
+    has_picture_fill: bool,
     in_xfrm: bool,
     in_text_xfrm: bool,
     cached_text_transform: Option<CachedTextTransform>,
@@ -1022,6 +1026,7 @@ impl Default for ShapeState {
             blip_crop: None,
             blip_fill_rect: None,
             in_blip_fill: false,
+            has_picture_fill: false,
             in_xfrm: false,
             in_text_xfrm: false,
             cached_text_transform: None,
@@ -1108,7 +1113,7 @@ fn finalize_shape(
         background.color
     } else if shape.fill.is_some() {
         shape.fill
-    } else if shape.explicit_no_fill {
+    } else if shape.explicit_no_fill || shape.has_picture_fill {
         None
     } else {
         shape.style_fill_color
@@ -2742,6 +2747,7 @@ impl<'a> SlideXmlParser<'a> {
         match local.as_ref() {
             b"blipFill" if self.shape.in_sp_pr && !self.shape.in_ln => {
                 self.shape.in_blip_fill = true;
+                self.shape.has_picture_fill = true;
             }
             b"srcRect" if self.shape.in_blip_fill => {
                 self.shape.blip_crop = parse_src_rect(e);
@@ -2760,7 +2766,7 @@ impl<'a> SlideXmlParser<'a> {
             b"grayscl" if self.shape.in_blip_fill => {
                 self.shape.blip_grayscale = true;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.solid_fill_ctx != SolidFillCtx::None => {
+            name if is_color_element(name) && self.solid_fill_ctx != SolidFillCtx::None => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 apply_solid_fill_color(
                     self.solid_fill_ctx,
@@ -2776,17 +2782,17 @@ impl<'a> SlideXmlParser<'a> {
             // Style-matrix ref colors (`<a:lnRef>`/`<a:fillRef>`/`<a:fontRef>`)
             // can carry shade/tint transforms, which arrive as Start events;
             // the Empty-event arms below would miss them.
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_ln_ref => {
+            name if is_color_element(name) && self.in_style_ln_ref => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_ln_color = parsed.color;
                 self.shape.style_ln_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_fill_ref => {
+            name if is_color_element(name) && self.in_style_fill_ref => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_fill_color = parsed.color;
                 self.shape.style_fill_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_font_ref => {
+            name if is_color_element(name) && self.in_style_font_ref => {
                 let parsed = parse_color_from_start(reader, e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_font_color = parsed.color;
             }
@@ -3134,25 +3140,25 @@ impl<'a> SlideXmlParser<'a> {
                     _ => None,
                 };
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_font_ref => {
+            name if is_color_element(name) && self.in_style_font_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_font_color = parsed.color;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_fill_ref => {
+            name if is_color_element(name) && self.in_style_fill_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_fill_color = parsed.color;
                 self.shape.style_fill_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_ln_ref => {
+            name if is_color_element(name) && self.in_style_ln_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_ln_color = parsed.color;
                 self.shape.style_ln_alpha = parsed.alpha;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.in_style_effect_ref => {
+            name if is_color_element(name) && self.in_style_effect_ref => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 self.shape.style_effect_color = parsed.color;
             }
-            b"srgbClr" | b"schemeClr" | b"sysClr" if self.solid_fill_ctx != SolidFillCtx::None => {
+            name if is_color_element(name) && self.solid_fill_ctx != SolidFillCtx::None => {
                 let parsed = parse_color_from_empty(e, self.ctx.theme, self.ctx.color_map);
                 apply_solid_fill_color(
                     self.solid_fill_ctx,

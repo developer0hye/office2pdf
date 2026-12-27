@@ -2,8 +2,8 @@
 //! transforms (tint/shade/hueOff/satMod/satOff/lumMod/lumOff/alpha), picture
 //! transparency, and validation of raster media before it reaches the renderer.
 //!
-//! DrawingML color markup (`<a:srgbClr>`, `<a:schemeClr>`, `<a:sysClr>` with
-//! nested transform children) is identical across pptx, docx, and xlsx parts.
+//! DrawingML color markup (`<a:srgbClr>`, `<a:schemeClr>`, `<a:sysClr>`,
+//! `<a:prstClr>`, `<a:scrgbClr>` and `<a:hslClr>` with nested transform children) is identical across pptx, docx, and xlsx parts.
 //! This module holds the single implementation; format parsers supply their
 //! own theme palette and alias map through [`SchemeColors`]. Raster picture
 //! parts likewise share one sniff-and-decode validation path here.
@@ -13,8 +13,12 @@ use std::collections::HashMap;
 use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
+use self::preset_colors::preset_color;
 use crate::ir::{Color, DeclaredFontClass, ImageFormat, LineCap};
 use crate::parser::xml_util::{get_attr_i64, get_attr_str, parse_hex_color};
+
+#[path = "drawingml_preset_colors.rs"]
+mod preset_colors;
 
 /// Detect and fully decode a supported raster image.
 ///
@@ -126,14 +130,53 @@ pub(crate) struct ParsedColor {
     pub(crate) alpha: Option<f64>,
 }
 
+/// Whether `name` is the local name of one of DrawingML's six colour elements.
+pub(crate) fn is_color_element(name: &[u8]) -> bool {
+    matches!(
+        name,
+        b"srgbClr" | b"schemeClr" | b"sysClr" | b"prstClr" | b"scrgbClr" | b"hslClr"
+    )
+}
+
 fn parse_base_color(element: &BytesStart<'_>, scheme: &SchemeColors<'_>) -> Option<Color> {
+    if element.local_name().as_ref() == b"schemeClr" {
+        return get_attr_str(element, b"val").and_then(|name| resolve_scheme_color(scheme, &name));
+    }
+    parse_literal_color(element)
+}
+
+/// The colour of an element that states it without the theme.
+fn parse_literal_color(element: &BytesStart<'_>) -> Option<Color> {
+    let share = |name: &[u8]| get_attr_str(element, name).and_then(|raw| parse_percentage(&raw));
     match element.local_name().as_ref() {
         b"srgbClr" => get_attr_str(element, b"val").and_then(|hex| parse_hex_color(&hex)),
-        b"schemeClr" => {
-            get_attr_str(element, b"val").and_then(|name| resolve_scheme_color(scheme, &name))
-        }
         b"sysClr" => get_attr_str(element, b"lastClr").and_then(|hex| parse_hex_color(&hex)),
+        b"prstClr" => get_attr_str(element, b"val").and_then(|name| preset_color(&name)),
+        b"scrgbClr" => {
+            // The shares are of light, not of the encoded byte.
+            let channel = |name: &[u8]| {
+                share(name).map(|light| linear_to_srgb_channel(light.clamp(0.0, 1.0)).round() as u8)
+            };
+            Some(Color::new(channel(b"r")?, channel(b"g")?, channel(b"b")?))
+        }
+        b"hslClr" => {
+            // In 1/60,000 of a degree.
+            let hue = get_attr_i64(element, b"hue")? as f64 / 60_000.0;
+            Some(hsl_to_rgb(
+                hue.rem_euclid(360.0),
+                share(b"sat")?.clamp(0.0, 1.0),
+                share(b"lum")?.clamp(0.0, 1.0),
+            ))
+        }
         _ => None,
+    }
+}
+
+/// An `ST_Percentage` as a share of one: `50000`, or `50%` in a Strict package.
+fn parse_percentage(raw: &str) -> Option<f64> {
+    match raw.strip_suffix('%') {
+        Some(percent) => percent.parse::<f64>().ok().map(|value| value / 100.0),
+        None => raw.parse::<f64>().ok().map(|value| value / 100_000.0),
     }
 }
 
@@ -432,14 +475,6 @@ pub(crate) fn apply_image_grayscale(data: &[u8]) -> Option<(Vec<u8>, ImageFormat
     Some((out.into_inner(), ImageFormat::Png))
 }
 
-fn theme_color_element(element: &BytesStart<'_>) -> Option<Color> {
-    match element.local_name().as_ref() {
-        b"srgbClr" => get_attr_str(element, b"val").and_then(|hex| parse_hex_color(&hex)),
-        b"sysClr" => get_attr_str(element, b"lastClr").and_then(|hex| parse_hex_color(&hex)),
-        _ => None,
-    }
-}
-
 /// Enter a direct child, skipping siblings and their entire subtrees.
 fn enter_theme_child(reader: &mut Reader<&[u8]>, child: &[u8]) -> bool {
     loop {
@@ -482,7 +517,7 @@ pub(crate) fn parse_theme_color_scheme(xml: &str) -> HashMap<String, Color> {
             }
             Ok(Event::Start(e) | Event::Empty(e)) => {
                 if let Some(slot) = current_slot
-                    && let Some(color) = theme_color_element(&e)
+                    && let Some(color) = parse_literal_color(&e)
                 {
                     colors.insert(slot.to_owned(), color);
                 }
