@@ -1,4 +1,5 @@
-//! The size and place of the superscripts and subscripts of Word.
+//! The size and place of the superscripts and subscripts of Word, and of the text that it
+//! raises or lowers.
 //!
 //! Word draws them with the regular glyphs of the run's font, made smaller, and never
 //! with the superior figures that a font such as Calibri or Aptos has of its own
@@ -27,7 +28,7 @@ const UNSTATED_SUBSCRIPT_DROP_EM: f64 = 0.2;
 const SMALLEST_STATED_SIZE_EM: f64 = 0.25;
 const LARGEST_STATED_RISE_EM: f64 = 0.75;
 
-/// A superscript or subscript, in em of its run.
+/// Where the glyphs of a run stand that is not on its line, in em of the run.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(super) struct ScriptPlace {
     pub(super) size_em: f64,
@@ -36,6 +37,11 @@ pub(super) struct ScriptPlace {
 }
 
 impl ScriptPlace {
+    const ON_THE_LINE: Self = Self {
+        size_em: 1.0,
+        rise_em: 0.0,
+    };
+
     /// `face` is `None` where the face is not known. `is_east_asian` says whether Word
     /// gives the line the height of an East Asian face.
     fn of(
@@ -90,11 +96,15 @@ impl ScriptPlace {
     }
 }
 
-/// The script of a run, with what its decorations need.
+/// The script of a run or its raised or lowered text, with what its decorations need.
 #[derive(Debug, Clone, Copy)]
 pub(super) struct RunScript {
-    align: VerticalTextAlign,
+    /// `None` for text that is only raised or lowered.
+    align: Option<VerticalTextAlign>,
     size_pt: f64,
+    /// How far the run is raised beside being a script ([`TextStyle::raise_pt`]).
+    raise_pt: f64,
+    /// The place of the glyphs, with `raise_pt`.
     place: ScriptPlace,
     face: Option<FaceScriptMetrics>,
 }
@@ -102,27 +112,43 @@ pub(super) struct RunScript {
 impl RunScript {
     /// `None` for a run that stands on the line.
     pub(super) fn of(run: &Run) -> Option<Self> {
-        let align: VerticalTextAlign = run.style.vertical_align?;
+        let align: Option<VerticalTextAlign> = run.style.vertical_align;
+        let raise_pt: f64 = raise_pt(&run.style);
+        if align.is_none() && raise_pt == 0.0 {
+            return None;
+        }
         let size_pt: f64 = run_size_pt(run);
         let face: Option<FaceScriptMetrics> = run_face_metrics(run);
         let is_east_asian: bool = line_takes_east_asian_metrics(std::slice::from_ref(run));
+        let place: ScriptPlace = align.map_or(ScriptPlace::ON_THE_LINE, |align| {
+            ScriptPlace::of(align, size_pt, face.as_ref(), is_east_asian)
+        });
         Some(Self {
             align,
             size_pt,
-            place: ScriptPlace::of(align, size_pt, face.as_ref(), is_east_asian),
+            raise_pt,
+            place: ScriptPlace {
+                rise_em: place.rise_em + raise_pt / size_pt,
+                ..place
+            },
             face,
         })
     }
 
     /// The start of the element that sets the script. Typst's own `typographic` way
     /// would take the superior figures of the font.
+    ///
+    /// It also sets text that is only raised or lowered: the `baseline` of a `text` would
+    /// move the letters away from their underline and highlight.
     pub(super) fn opening(&self) -> String {
+        let function: &str = match self.align {
+            Some(VerticalTextAlign::Superscript) => "super",
+            Some(VerticalTextAlign::Subscript) => "sub",
+            None if self.raise_pt > 0.0 => "super",
+            None => "sub",
+        };
         format!(
-            "#{}(typographic: false, baseline: {}em, size: {}em)[",
-            match self.align {
-                VerticalTextAlign::Superscript => "super",
-                VerticalTextAlign::Subscript => "sub",
-            },
+            "#{function}(typographic: false, baseline: {}em, size: {}em)[",
             format_f64(-self.place.rise_em),
             format_f64(self.place.size_em)
         )
@@ -162,15 +188,16 @@ impl RunScript {
     }
 
     /// The edges of a highlight as high as that of the text on the line, whose edges are
-    /// `line_edges_em` or those of Typst. A script moves its highlight.
+    /// `line_edges_em` or those of Typst, and that reaches to raised or lowered text. A
+    /// script moves its highlight.
     pub(super) fn highlight_edges_pt(
         &self,
         line_edges_em: Option<(f64, f64)>,
     ) -> Option<(f64, f64)> {
         let (top_em, bottom_em) = line_edges_em.or(self.face.map(|face| face.highlight))?;
         Some((
-            (top_em - self.place.rise_em) * self.size_pt,
-            (bottom_em + self.place.rise_em) * self.size_pt,
+            (top_em - self.place.rise_em) * self.size_pt + self.raise_pt.max(0.0),
+            (bottom_em + self.place.rise_em) * self.size_pt + (-self.raise_pt).max(0.0),
         ))
     }
 
@@ -182,6 +209,64 @@ impl RunScript {
             (depth_em + self.place.rise_em) * self.size_pt,
             thickness_em * self.size_pt,
         ))
+    }
+}
+
+/// How far a run in `style` is raised, in points, below zero for a lowered one.
+pub(super) fn raise_pt(style: &TextStyle) -> f64 {
+    style.raise_pt.unwrap_or(0.0)
+}
+
+/// How far `run` moves its room in the line. Spaces alone do not, whatever they state.
+pub(in super::super) fn line_raise_pt(run: &Run) -> f64 {
+    let is_blank: bool = run.inline_box.is_none() && run.text.trim().is_empty();
+    if is_blank { 0.0 } else { raise_pt(&run.style) }
+}
+
+/// What the spacing of a paragraph makes of its lines with raised text.
+///
+/// `depth` is how far the text of the line reaches below the baseline before the spacing
+/// counts. It stands in em of the run it is asked for, like all of [`raised_edges`].
+#[derive(Clone, Copy)]
+pub(in super::super) enum RaisedLine {
+    /// A multiple of 1 or more, or none.
+    Open,
+    /// A least height.
+    Least { depth: f64 },
+    /// A multiple below 1.
+    Tight { share: f64, depth: f64 },
+}
+
+/// What a run raised by `raise` takes above and below the baseline of its `line`, when it
+/// takes `edges` without the raise and `natural_edges` of them are for its face, the rest for
+/// the spacing of the paragraph.
+///
+/// Word 16.118.1 for Mac was measured with Arial and Times New Roman raised and lowered by
+/// 1.5 to 30pt (issue #3036). A raised run leaves its room below the baseline, and what a
+/// spacing multiple adds or takes away counts the height of the line without the raise. A
+/// multiple below 1 takes its share of the depth of the line and the rest off the top. An
+/// exact line keeps its height and does not come here.
+pub(in super::super) fn raised_edges(
+    raise: f64,
+    (top, bottom): (f64, f64),
+    (natural_top, natural_bottom): (f64, f64),
+    line: RaisedLine,
+) -> (f64, f64) {
+    let raised_natural_top: f64 = (natural_top + raise).max(0.0);
+    let raised_bottom: f64 = bottom - raise.min(natural_bottom);
+    match line {
+        RaisedLine::Open => (top + raise.max(-natural_top), raised_bottom),
+        RaisedLine::Least { depth } => (
+            (top + bottom - depth).max(natural_top + raise),
+            raised_bottom,
+        ),
+        RaisedLine::Tight { share, depth } => {
+            let cut_from_top: f64 = (1.0 - share) * (natural_top + natural_bottom - depth);
+            (
+                (raised_natural_top - cut_from_top).max(0.0),
+                share * (natural_bottom - raise).max(0.0),
+            )
+        }
     }
 }
 

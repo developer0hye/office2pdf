@@ -20,6 +20,7 @@ use crate::ir::{
     TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
+use crate::parser::docx_raised_text;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
 
 use self::body_frames::{BodyFrames, FlowChild};
@@ -1211,6 +1212,7 @@ fn numbering_label_style(
     style.shading = None;
     style.vertical_align = None;
     style.baseline_shift = None;
+    style.raise_pt = None;
     style.small_caps = None;
     style
 }
@@ -1452,6 +1454,14 @@ fn resolve_run_style(
     merged
 }
 
+/// What of `style` counts for a picture or a text box: how far its run is raised.
+fn only_raise(style: &TextStyle) -> TextStyle {
+    TextStyle {
+        raise_pt: style.raise_pt,
+        ..TextStyle::default()
+    }
+}
+
 /// Lay a run's own `w14:ligatures` over its resolved style. A run's direct
 /// formatting outranks every style it inherits from, so this needs no merge
 /// (issue #2205).
@@ -1569,7 +1579,8 @@ fn split_content_at_inline_pictures(part: RunLayoutPart) -> Vec<RunLayoutPart> {
 /// For each stretch of the paragraph between page and column breaks, whether
 /// it holds text an inline picture would share a line with: any character,
 /// including a space, or a tab or line break. A drawing group on the line
-/// counts as text, as its pictures stand on the line as well.
+/// counts as text, as its pictures stand on the line as well, and so does a raised or
+/// lowered drawing, which only a line can move.
 fn line_text_by_layout_fragment(
     para: &docx_rs::Paragraph,
     drawing_shapes: &DrawingShapeContext,
@@ -1589,6 +1600,10 @@ fn line_text_by_layout_fragment(
                 docx_rs::RunChild::Drawing(_) => {
                     drawings += 1;
                     drawing_shapes.is_inline_group(drawings - 1)
+                        || serde_json::to_value(&run.run_property)
+                            .ok()
+                            .and_then(|properties| docx_raised_text::of_run(&properties))
+                            .is_some_and(|raise_pt| raise_pt != 0.0)
                 }
                 _ => false,
             };
@@ -2501,18 +2516,21 @@ fn convert_paragraph_blocks(
                     // An inline text box sits on this paragraph's line, after
                     // whatever text its own `w:r` carried, so it joins the runs
                     // rather than becoming a flow block (issue #1690).
+                    let object_style = || {
+                        resolve_run_style(
+                            &run_segment.run_property,
+                            resolved_style,
+                            style_map,
+                            &ctx.theme_fonts,
+                        )
+                    };
                     for inline_box in media.inline_text_boxes {
                         // A drawing paints no host-run glyphs, but the
                         // resolved font still sizes automatic spacing.
                         let style: TextStyle = if inline_box.is_drawing() {
-                            resolve_run_style(
-                                &run_segment.run_property,
-                                resolved_style,
-                                style_map,
-                                &ctx.theme_fonts,
-                            )
+                            object_style()
                         } else {
-                            TextStyle::default()
+                            only_raise(&object_style())
                         };
                         runs.push(Run {
                             text: String::new(),
@@ -2531,7 +2549,7 @@ fn convert_paragraph_blocks(
                     for picture in media.inline_pictures {
                         runs.push(Run {
                             text: String::new(),
-                            style: TextStyle::default(),
+                            style: only_raise(&object_style()),
                             href: None,
                             footnote: None,
                             inline_box: Some(Box::new(picture)),

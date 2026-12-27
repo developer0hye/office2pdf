@@ -8,10 +8,10 @@ use crate::ir::{
     BorderLineStyle, BorderSide, BreakClear, CellBorder, ClearingBreak, Insets, LineCap, LineJoin,
     Run,
 };
-use crate::parser::docx_small_capitals;
 use crate::parser::units::{half_points_to_pt, twips_to_pt};
 use crate::parser::xml_util;
 use crate::parser::xml_util::OOXML_XML_VERSION;
+use crate::parser::{docx_raised_text, docx_small_capitals};
 
 // Word's fallback for a package whose styles part resolves no Latin face at
 // all — no `w:rFonts` in `w:docDefaults`, none on a style, none on a run, and
@@ -439,6 +439,7 @@ pub(super) fn extract_run_style_from_json(
         shading: rp.get("shading").and_then(shading_color_from_json),
         vertical_align,
         baseline_shift: None,
+        raise_pt: docx_raised_text::of_run(rp),
         all_caps,
         small_caps: docx_small_capitals::of_run(rp),
         letter_spacing: rp

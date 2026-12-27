@@ -520,6 +520,10 @@ pub struct TextStyle {
     pub vertical_align: Option<VerticalTextAlign>,
     /// Font-relative baseline displacement without automatic glyph scaling.
     pub baseline_shift: Option<BaselineShiftEm>,
+    /// How far above its line Word prints the run, in points, below zero for a lowered one
+    /// (`w:position`). Unlike a `baseline_shift` it makes the line higher, and it adds to a
+    /// `vertical_align`.
+    pub raise_pt: Option<f64>,
     /// All caps: render text in uppercase.
     pub all_caps: Option<bool>,
     /// Small caps: render lowercase letters as smaller uppercase.
@@ -607,6 +611,9 @@ impl TextStyle {
         }
         if other.baseline_shift.is_some() {
             self.baseline_shift = other.baseline_shift;
+        }
+        if other.raise_pt.is_some() {
+            self.raise_pt = other.raise_pt;
         }
         if other.all_caps.is_some() {
             self.all_caps = other.all_caps;

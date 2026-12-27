@@ -336,8 +336,9 @@ Table cells and text boxes draw list labels in the first line of the paragraph.
 Numbers run in document order through tables and sections; text boxes share a
 sequence of their own. List paragraphs directly in a header or footer have no
 labels yet (#2893), nor do items that hold only a picture or a break (#2895).
-Custom `TextStyle` values use `line_box: None` for automatic run edges and
-`shading: None` for text without a box behind it.
+Custom `TextStyle` values use `line_box: None` for automatic run edges,
+`shading: None` for text without a box behind it and `raise_pt: None` for text
+that is neither raised nor lowered.
 Custom `ParagraphStyle` values use `frame_hanging: 0.0`; a negative
 `indent_first_line` moves shading and borders out by itself. With
 `snap_to_grid: None` the line grid of the section applies, in table cells only

@@ -68,6 +68,15 @@ impl NaturalLine {
         })
     }
 
+    fn of_run(run: &Run, style: &ParagraphStyle) -> Option<Self> {
+        let line: Self = Self::of_face(std::slice::from_ref(run), style)?;
+        let raise_pt: f64 = line_raise_pt(run);
+        Some(Self {
+            ascent_pt: (line.ascent_pt + raise_pt).max(0.0),
+            descent_pt: (line.descent_pt - raise_pt).max(0.0),
+        })
+    }
+
     /// The line that holds all of `runs`, without those whose face has no known metrics.
     fn of_runs(runs: &[Run], style: &ParagraphStyle) -> Option<Self> {
         if !runs.iter().any(sets_line_height) {
@@ -75,7 +84,7 @@ impl NaturalLine {
         }
         runs.iter()
             .filter(|run| sets_line_height(run))
-            .filter_map(|run| Self::of_face(std::slice::from_ref(run), style))
+            .filter_map(|run| Self::of_run(run, style))
             .reduce(Self::joined)
     }
 
@@ -192,7 +201,7 @@ pub(in super::super) fn runs_on_word_grid_lines(
         let mut lines: Vec<(f64, NaturalLine, Vec<usize>)> = Vec::new();
         for (index, run) in between_breaks.iter().enumerate() {
             let natural: Option<NaturalLine> = sets_line_height(run)
-                .then(|| NaturalLine::of_face(std::slice::from_ref(run), style))
+                .then(|| NaturalLine::of_run(run, style))
                 .flatten();
             let Some(natural) = natural else { continue };
             let height_pt: f64 = height_pt(natural.on_grid_pt(style.line_spacing, pitch_pt));
@@ -207,8 +216,18 @@ pub(in super::super) fn runs_on_word_grid_lines(
                 None => lines.push((height_pt, natural, vec![index])),
             }
         }
-        for (_, line, members) in lines {
-            let edges_pt: (f64, f64) = line.on_grid_pt(style.line_spacing, pitch_pt);
+        lines.sort_by(|(a_pt, ..), (b_pt, ..)| a_pt.total_cmp(b_pt));
+        let mut lower_lines: Option<NaturalLine> = None;
+        for (line_pt, line, members) in lines {
+            // The text of the lower lines may stand on this one and reach below raised text.
+            let joined: NaturalLine = lower_lines.map_or(line, |lower| lower.joined(line));
+            lower_lines = Some(joined);
+            let joined_edges_pt: (f64, f64) = joined.on_grid_pt(style.line_spacing, pitch_pt);
+            let edges_pt: (f64, f64) = if same_height(height_pt(joined_edges_pt), line_pt) {
+                joined_edges_pt
+            } else {
+                line.on_grid_pt(style.line_spacing, pitch_pt)
+            };
             takes_other_edges |= !same_height(edges_pt.0, paragraph_edges_pt.0)
                 || !same_height(edges_pt.1, paragraph_edges_pt.1);
             for index in members {

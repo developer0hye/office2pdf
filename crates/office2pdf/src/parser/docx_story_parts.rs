@@ -17,7 +17,8 @@ use super::docx_math::Equations;
 use super::docx_small_capitals::SmallCapitals;
 use super::{
     docx_contents_links, docx_form_fields, docx_page_setup, docx_picture_extensions,
-    docx_run_characters, docx_sequence_fields, docx_strict_forms, docx_vml_pictures,
+    docx_raised_text, docx_run_characters, docx_sequence_fields, docx_strict_forms,
+    docx_vml_pictures,
 };
 use crate::error::ConvertError;
 
@@ -27,7 +28,8 @@ use crate::error::ConvertError;
 /// [`docx_vml_pictures`], the contents entries of [`docx_contents_links`] without their link
 /// style, the pictures without the extensions of [`docx_picture_extensions`], the page setup
 /// of [`docx_page_setup`], the margins of [`AutoSpacing`], the marks of
-/// [`super::docx_small_capitals`] and a mark for each of its equations.
+/// [`super::docx_small_capitals`] and [`docx_raised_text`], and a mark for each of its
+/// equations.
 pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), ConvertError> {
     let mut equations = Equations::default();
     let Ok(mut archive) = super::open_zip(data) else {
@@ -52,6 +54,9 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
     let auto_spacing = AutoSpacing::new(&styles, &settings);
     let small_capitals = SmallCapitals::new(&styles);
     let link_styles: Vec<String> = docx_contents_links::link_style_ids(&styles);
+    if let Some(rewritten) = docx_raised_text::mark(&styles) {
+        parts.insert("word/styles.xml".to_string(), rewritten.into_bytes());
+    }
     let numbering: &str = "word/numbering.xml";
     if let Some(rewritten) = read_plain_part(&mut archive, numbering, &mut parts)
         .and_then(|xml| docx_hidden_text::remove_labels(&xml))
@@ -102,6 +107,7 @@ pub(super) fn rewrite(data: &[u8]) -> Result<(Cow<'_, [u8]>, Equations), Convert
         rewritten = small_capitals
             .mark_runs(rewritten.as_deref().unwrap_or(&xml))
             .or(rewritten);
+        rewritten = docx_raised_text::mark(rewritten.as_deref().unwrap_or(&xml)).or(rewritten);
         let marked: Option<String> = equations.mark_part(rewritten.as_deref().unwrap_or(&xml));
         if let Some(rewritten) = marked.or(rewritten) {
             parts.insert(name, rewritten.into_bytes());

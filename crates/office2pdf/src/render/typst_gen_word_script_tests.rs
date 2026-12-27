@@ -243,3 +243,52 @@ fn the_highlight_of_a_script_is_as_high_as_that_of_the_text() {
         assert_close(band.1, bands[0].1);
     }
 }
+
+/// Measured in Word 16.118.1 for Mac (issue #3036).
+#[test]
+fn the_decorations_of_raised_text_move_with_its_letters() {
+    const RAISE_PT: f64 = 5.0;
+    let raised = |style: TextStyle, raise_pt: f64| TextStyle {
+        raise_pt: Some(raise_pt),
+        ..style
+    };
+    let text = underlined(style());
+    let [(depth, thickness)] = rules(&[("Hx", text.clone())])[..] else {
+        panic!("one rule");
+    };
+    for raise_pt in [RAISE_PT, -RAISE_PT] {
+        let alone = rules(&[("H", style()), ("Hx", raised(text.clone(), raise_pt))]);
+        assert_close(alone[0].0, raise_pt + depth);
+        assert_close(alone[0].1, thickness);
+    }
+
+    // One straight rule goes on below raised text, but not beside lowered text.
+    let beside_text = rules(&[
+        ("H", text.clone()),
+        ("Hx", raised(text.clone(), RAISE_PT)),
+        ("Hx", raised(text.clone(), -RAISE_PT)),
+    ]);
+    assert_close(beside_text[1].0, depth);
+    assert_close(beside_text[2].0, depth - RAISE_PT);
+
+    let highlighted = TextStyle {
+        highlight: Some(Color::new(255, 255, 0)),
+        ..style()
+    };
+    let runs = [
+        ("H", highlighted.clone()),
+        ("H", raised(highlighted.clone(), RAISE_PT)),
+        ("H", raised(highlighted, -RAISE_PT)),
+    ];
+    let bands: Vec<(f64, f64)> = compiled_paint_sequence(&source(&runs), &[], 0)
+        .unwrap()
+        .into_iter()
+        .filter(|paint| paint.rectangle_fill.is_some())
+        .map(|paint| (paint.bounds.1, paint.bounds.3))
+        .collect();
+    let (top, bottom) = bands[0];
+    assert_close(bands[1].0, top - RAISE_PT);
+    assert_close(bands[1].1, bottom);
+    assert_close(bands[2].0, top);
+    assert_close(bands[2].1, bottom + RAISE_PT);
+}

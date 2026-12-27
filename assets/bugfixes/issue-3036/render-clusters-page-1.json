@@ -1,0 +1,951 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 344.448,
+      "bbox_pt": {
+        "height": 29.28,
+        "width": 300.48,
+        "x": 72.0,
+        "y": 399.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-76293a386312",
+      "region": "center"
+    },
+    {
+      "area_pt2": 253.44,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 48.0,
+        "x": 281.28,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Highlight of raised text: Word paints it from the top of the raised text to the bottom of the line, ours as high as the face reaches (tracked in #1874)."
+      },
+      "id": "p1-9f6fb20d8a02",
+      "region": "top"
+    },
+    {
+      "area_pt2": 102.0672,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 48.0,
+        "x": 281.28,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Highlight of raised text: Word paints it from the top of the raised text to the bottom of the line, ours as high as the face reaches (tracked in #1874)."
+      },
+      "id": "p1-a81e78990e45",
+      "region": "top"
+    },
+    {
+      "area_pt2": 81.1008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 14.4,
+        "x": 72.96,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-6da8182d1f50",
+      "region": "left"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 265.44,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-6fcdcb646426",
+      "region": "center"
+    },
+    {
+      "area_pt2": 51.1488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 87.84,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-4ce4cc54c5d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 48.384,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.08,
+        "x": 172.32,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-673d263b5eaf",
+      "region": "left"
+    },
+    {
+      "area_pt2": 45.8496,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 202.08,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-e3dbebca4025",
+      "region": "center"
+    },
+    {
+      "area_pt2": 45.1584,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 255.84,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-3ded39207b84",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.0896,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 10.56,
+        "x": 100.8,
+        "y": 419.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-77641f80fddc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 78.24,
+        "x": 72.0,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-2cdc3d7fda69",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 7.2,
+        "x": 81.6,
+        "y": 419.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-de88b6b4e89f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 11.04,
+        "x": 244.32,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-7b063f347b24",
+      "region": "center"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 232.32,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-9817b928d846",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 7.2,
+        "x": 75.36,
+        "y": 56.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-5ebf1369a8be",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 20.64,
+        "width": 20.64,
+        "x": 162.72,
+        "y": 322.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-3cbec7937faa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.3392,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 94.56,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-2b1c83a6f031",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 10.56,
+        "x": 125.28,
+        "y": 409.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-d602aad4884c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 240.0,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-2b3fc213ac89",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 135.36,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-53e80944848b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-3825a87eb610",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 354.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-d6512fc5e0cc",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 72.0,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-453e58120369",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.16,
+        "x": 161.28,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-819e03ee4a7a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 256.32,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-a88d4636f69a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 144.48,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-01e96dab9446",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 189.12,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-2ededa6122ef",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 149.28,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-1dd8a59b391b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 215.52,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-648111d0d3d3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 149.28,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-04b6c6325865",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 6.72,
+        "x": 241.44,
+        "y": 339.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-295087181d21",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 85.44,
+        "y": 56.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-ea7e9409ac5f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 90.72,
+        "y": 56.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-27d81519caae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 103.2,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-bcc850006ecd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 196.8,
+        "y": 341.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-d4a31547277f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 130.56,
+        "y": 56.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-6d34cc832bc5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-2540c1476afa",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 79.2,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-b9382ebced77",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 166.08,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-467194e2c49d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 182.88,
+        "y": 390.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-cf7c2f2d1873",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 140.64,
+        "y": 264.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-d26ccb39d97e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 108.96,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-ac48e425c3be",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-830da5a8dc48",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-f3fc011b3907",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 115.68,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-574510ad5411",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 129.6,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-f716dc8bc46a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 247.68,
+        "y": 404.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-63188c61de65",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.32,
+        "x": 87.36,
+        "y": 254.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-ccc6e327c896",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.28,
+        "x": 92.16,
+        "y": 421.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-3909144df9ae",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 5.28,
+        "x": 117.12,
+        "y": 409.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-9e166379f0e4",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 155.04,
+        "y": 44.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-007c11ba128d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 98.4,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-a520f361015c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-07f42f05e76d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 152.64,
+        "y": 392.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-3b5df8af6ab6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 356.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-1103bfbf1265",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.888,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 89.28,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-af387a6cf960",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.76,
+        "x": 109.92,
+        "y": 421.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-799ae87383c7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 116.16,
+        "y": 420.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Edges of letters, rules and pictures at the same place within 0.3pt (tracked in #1874)."
+      },
+      "id": "p1-66895ac97be6",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 58,
+    "duplicate": 0,
+    "total": 58,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

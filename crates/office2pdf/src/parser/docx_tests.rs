@@ -1689,6 +1689,9 @@ mod paragraph_tab_tests;
 #[path = "docx_picture_extent_tests.rs"]
 mod picture_extent_tests;
 #[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_raised_line_tests.rs"]
+mod raised_line_tests;
+#[cfg(not(target_arch = "wasm32"))]
 #[path = "docx_row_height_tests.rs"]
 mod row_height_tests;
 #[path = "docx_section_mark_tests.rs"]
