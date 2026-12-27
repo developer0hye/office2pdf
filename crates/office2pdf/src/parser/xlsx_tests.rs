@@ -1722,6 +1722,9 @@ mod chart_tests;
 #[path = "xlsx_streaming_tests.rs"]
 mod streaming_tests;
 
+#[path = "xlsx_sparkline_tests.rs"]
+mod sparkline_tests;
+
 /// The style of the first run of the first cell a parsed workbook produces.
 fn first_cell_text_style(data: &[u8]) -> crate::ir::TextStyle {
     let (doc, _warnings) = XlsxParser

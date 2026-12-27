@@ -2081,13 +2081,68 @@ pub struct DataBarAxis {
     pub color: Option<Color>,
 }
 
-/// A line sparkline painted inside a spreadsheet cell.
+/// What a sparkline draws for its values.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SparklineKind {
+    Line,
+    /// A column for each value, up or down from zero.
+    Column,
+    /// Blocks of one size, up for a positive and down for a negative value.
+    WinLoss,
+}
+
+/// The value at the lower or at the upper edge of a sparkline.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum SparklineEdge {
+    /// The lowest or the highest value of the sparkline itself.
+    OwnValues,
+    /// That of all sparklines that share the scale.
+    Group(f64),
+    /// A value that the author chose, whatever the data are.
+    Stated(f64),
+}
+
+/// A sparkline painted inside a spreadsheet cell.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SparklineInfo {
+    pub kind: SparklineKind,
     /// Source values in display order. `None` leaves a gap.
     pub values: Vec<Option<f64>>,
-    /// Series stroke colour after workbook-theme resolution.
+    /// Series colour after workbook-theme resolution.
     pub color: Color,
+    /// The colours of the points that are marked: of a marker on a line, or
+    /// of the column itself. Points beyond the end of the list are not marked.
+    pub point_colors: Vec<Option<Color>>,
+    /// The thickness of a line in points.
+    pub line_weight_pt: f64,
+    pub lower_edge: SparklineEdge,
+    pub upper_edge: SparklineEdge,
+    /// The line along zero.
+    pub axis_color: Option<Color>,
+    /// Whether a line goes on over the places without a value.
+    pub joins_gaps: bool,
+}
+
+impl SparklineInfo {
+    /// A bare line.
+    pub fn line(values: Vec<Option<f64>>, color: Color) -> Self {
+        Self {
+            kind: SparklineKind::Line,
+            values,
+            color,
+            point_colors: Vec::new(),
+            line_weight_pt: 0.75,
+            lower_edge: SparklineEdge::OwnValues,
+            upper_edge: SparklineEdge::OwnValues,
+            axis_color: None,
+            joins_gaps: false,
+        }
+    }
+
+    /// The colour of a marked point.
+    pub fn point_color(&self, index: usize) -> Option<Color> {
+        self.point_colors.get(index).copied().flatten()
+    }
 }
 
 /// Vertical alignment within a table cell.
@@ -2169,7 +2224,7 @@ pub struct TableCell {
     pub background_alpha: Option<f64>,
     /// DataBar conditional formatting render info.
     pub data_bar: Option<DataBarInfo>,
-    /// Excel x14 line sparkline painted over the cell without affecting layout.
+    /// Excel x14 sparkline painted over the cell without affecting layout.
     pub sparkline: Option<SparklineInfo>,
     /// IconSet text symbol prepended to cell content.
     pub icon_text: Option<String>,

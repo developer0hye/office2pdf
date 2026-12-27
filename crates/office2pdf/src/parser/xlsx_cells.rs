@@ -1259,7 +1259,7 @@ pub(super) struct SheetContext {
     pub(super) merge_tops: HashMap<(u32, u32), MergeInfo>,
     pub(super) merge_skips: HashSet<(u32, u32)>,
     pub(super) cond_fmt_overrides: HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
-    /// Render-ready x14 line sparklines keyed by their destination cell.
+    /// Render-ready x14 sparklines keyed by their destination cell.
     pub(super) sparklines: HashMap<(u32, u32), crate::ir::SparklineInfo>,
     /// The workbook Normal font, which every cell without its own font
     /// inherits (issue #462). `None` when `styles.xml` is unreadable.

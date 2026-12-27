@@ -18,7 +18,7 @@ use crate::ir::{
     Metadata, NOTE_NUMBER_CHAR, NoteNumberFormat, PAGE_NUMBER_FIELD_CHAR, Page, PageNumberFormat,
     PageSize, PairKerning, PaperMap, Paragraph, ParagraphStyle, PatternFill, PatternPreset,
     PositionedTabAlignment, PositionedTabRelativeTo, Run, Shadow, Shape, ShapeKind, SheetPage,
-    SmartArt, SparklineInfo, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table,
+    SmartArt, TOTAL_PAGES_FIELD_CHAR, TabAlignment, TabLeader, TabStop, Table,
     TableBorderPaintModel, TableCell, TableOfContents, TableRow, TextBoxData, TextBoxVerticalAlign,
     TextDirection, TextFrame, TextStyle, VerticalTextAlign, WrapMode,
 };

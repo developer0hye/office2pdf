@@ -536,7 +536,8 @@ alignments `None`, and custom `DrawingGroupAnchor` values `None` for both alignm
 Custom `ImageData`, `Chart`, `Shape`, `SmartArt` and `DrawingGroup` values use
 `description: Default::default()`, and custom `MathEquation` values use `text: String::new()`,
 which a tagged PDF reads as "Equation".
-Custom `DataBarInfo` values take their other fields from `..DataBarInfo::new(color, fill_pct)`.
+Custom `DataBarInfo` values take their other fields from `..DataBarInfo::new(color, fill_pct)`,
+and custom `SparklineInfo` values from `..SparklineInfo::line(values, color)`.
 
 ## Unattended issue runner
 

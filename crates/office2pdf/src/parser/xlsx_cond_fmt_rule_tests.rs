@@ -24,6 +24,8 @@ pub(super) struct Sheet<'a> {
     /// Each cell by its reference, with the number of its cell format behind a
     /// colon where it has one.
     pub(super) cells: &'a [(&'a str, &'a str)],
+    /// What stands before the cells, such as `<cols>`.
+    pub(super) before_cells: &'a str,
     /// What stands between the cells and the rules, such as `<mergeCells>`.
     pub(super) before_rules: &'a str,
     /// The `<conditionalFormatting>` blocks.
@@ -71,8 +73,8 @@ fn worksheet_xml(sheet: &Sheet<'_>) -> String {
     };
     format!(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main"><sheetData>{rows}</sheetData>{}{}{extension}</worksheet>"#,
-        sheet.before_rules, sheet.rules
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main" xmlns:xm="http://schemas.microsoft.com/office/excel/2006/main">{}<sheetData>{rows}</sheetData>{}{}{extension}</worksheet>"#,
+        sheet.before_cells, sheet.before_rules, sheet.rules
     )
 }
 
