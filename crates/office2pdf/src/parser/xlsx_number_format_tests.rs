@@ -326,3 +326,27 @@ fn text_parted_by_a_fill_never_spills() {
         }
     }
 }
+
+/// Issue #2558: a workbook of the first Excel for Mac counts from 1904.
+#[test]
+fn a_workbook_of_the_1904_system_counts_from_1904() {
+    let cells = [
+        ("d mmm yyyy", "><v>43538</v>"),
+        ("yyyy-mm-dd", "><v>0</v>"),
+        ("d mmm yyyy", "><v>-1</v>"),
+        ("[h]:mm", "><v>-0.0625</v>"),
+        ("#,##0", "><v>43538</v>"),
+    ];
+    let mut rows = Rows::new(&cells);
+    rows.workbook_properties = r#"<workbookPr date1904="1"/>"#;
+    assert_eq!(
+        rows.texts(),
+        [
+            "15 Mar 2023",
+            "1904-01-01",
+            "-2 Jan 1904",
+            "-1:30",
+            "43,538"
+        ]
+    );
+}

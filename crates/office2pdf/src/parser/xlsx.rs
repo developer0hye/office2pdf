@@ -17,6 +17,8 @@ pub(crate) mod cond_fmt_raw;
 pub(in crate::parser) mod cell_text;
 #[path = "xlsx_chartsheet.rs"]
 mod chartsheet;
+#[path = "xlsx_date_system.rs"]
+mod date_system;
 #[path = "xlsx_empty_columns.rs"]
 mod empty_columns;
 #[path = "xlsx_fit_to_page.rs"]
@@ -1242,7 +1244,7 @@ impl XlsxParser {
         let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
-        let number_formats = Rc::new(NumberFormats::new(false));
+        let number_formats = Rc::new(NumberFormats::new(date_system::uses_1904_dates(data)));
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
@@ -1717,7 +1719,7 @@ impl Parser for XlsxParser {
         let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
-        let number_formats = Rc::new(NumberFormats::new(false));
+        let number_formats = Rc::new(NumberFormats::new(date_system::uses_1904_dates(data)));
 
         let chartsheet_setups = chartsheet::chartsheet_print_setups(data);
         let mut warnings = Vec::new();
