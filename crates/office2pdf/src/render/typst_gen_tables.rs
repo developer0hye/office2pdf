@@ -3833,7 +3833,14 @@ fn sheet_run_needs_hangul_bold_rewrite(run: &Run) -> bool {
     // make), so it is what actually scopes this Excel-only fact to XLSX.
     sheet_advance_grid_scale().is_some()
         && matches!(run.style.bold, Some(true))
-        && run.text.chars().any(is_hangul)
+        && is_substituted_hangul(run)
+}
+
+/// Whether the run is Hangul in a face that is not there, which Excel for Mac
+/// draws glyph by glyph in others: the Hangul in Malgun Gothic, the spaces in
+/// Times New Roman (issue #1625).
+fn is_substituted_hangul(run: &Run) -> bool {
+    run.text.chars().any(is_hangul)
         && run
             .style
             .font_family
@@ -4671,6 +4678,25 @@ fn generate_cell_paragraph(
 
     if has_block_wrapper {
         out.push_str("\n]");
+        if let Some(label) = cell
+            .sheet_cell_box
+            .as_ref()
+            .filter(|_| {
+                !cell.in_spill_cell
+                    && indent.is_none()
+                    && centered_sheet_line_start_shift_pt.is_none()
+                    // Typst takes the spaces from the face of the Hangul, a
+                    // point wider than Excel's at 10pt, and a seat reckoned
+                    // from that width is a point off.
+                    && !para
+                        .runs
+                        .iter()
+                        .any(|run| run.text.contains(' ') && is_substituted_hangul(run))
+            })
+            .and_then(|cell_box| centered_sheet_lines_label(style, &para.runs, cell_box))
+        {
+            let _ = write!(out, "<{label}>");
+        }
     }
 
     if let Some((line_advance_pt, leading_pt, shift_pt, measure_width_pt)) =

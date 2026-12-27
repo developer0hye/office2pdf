@@ -37,6 +37,7 @@ use typst::model::TableElem;
 use typst::text::TextItem;
 use typst_layout::Page;
 
+use super::excel_centred_lines::seat_centred_lines;
 use super::excel_fill_paint::SHEET_TABLE_LABEL_PREFIX;
 
 /// Excel's advance grid, in sheet points (issue #621's column model rounds on
@@ -105,7 +106,8 @@ fn carries_sheet_table(frame: &Frame) -> bool {
 /// grid this frame already sits in, if any: Typst nests a cell's lines in
 /// groups below the table's start tag, and may inline a single-item frame
 /// into its parent, so the scope has to be carried down rather than looked
-/// up per frame.
+/// up per frame. The blocks codegen marked as the lines of a centred cell are
+/// seated on the way.
 fn pace_frame(frame: &mut Frame, inherited: Option<f64>) {
     let mut items: Vec<(Point, FrameItem)> = frame.items().cloned().collect();
     // Sheet grids never nest, so one open table is all a frame can hold.
@@ -113,7 +115,12 @@ fn pace_frame(frame: &mut Frame, inherited: Option<f64>) {
     let mut active: Option<f64> = inherited;
     for (_, item) in &mut items {
         match item {
-            FrameItem::Group(group) => pace_frame(&mut group.frame, active),
+            FrameItem::Group(group) => {
+                pace_frame(&mut group.frame, active);
+                if let Some(scale) = active {
+                    seat_centred_lines(group, scale);
+                }
+            }
             FrameItem::Text(text) => {
                 if let Some(scale) = active {
                     pace_run(text, scale);

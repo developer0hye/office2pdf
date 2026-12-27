@@ -4143,8 +4143,8 @@ fn test_scaled_sheet_centred_line_seat_is_evaluated_at_the_declared_size() {
 
 /// The seat is a centred, single-line, spreadsheet rule. Left- and
 /// right-aligned cells keep their own edges, a Word table keeps Typst's
-/// centring, a line that cannot fit the column is left to wrap as before,
-/// and a hard line break makes a block whose lines this rule does not place.
+/// centring, and the lines of text that cannot fit the column or is broken by
+/// hand are placed on the completed frame (`excel_centred_lines`).
 #[test]
 fn test_centred_sheet_line_seat_is_scoped_to_fitting_single_lines() {
     for alignment in [None, Some(Alignment::Left), Some(Alignment::Right)] {
@@ -4319,6 +4319,25 @@ fn test_unwrapped_sheet_line_is_placed_with_the_space_at_its_end() {
                 (start_pt - expected_pt).abs() < 0.005,
                 "{text:?} {alignment:?} at scale {print_scale}: Excel starts it {expected_pt}pt \
                  from the gridline, the compiled line starts {start_pt}pt"
+            );
+        }
+    }
+}
+
+/// The printed width of a 55pt or a 61pt column at 78% divides back to just
+/// under the whole width, which must not cost the seat a point. Excel for Mac
+/// 16.118 starts these where it does at full size.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn test_centred_sheet_line_keeps_its_seat_in_a_scaled_column() {
+    for (column_pt, native_start_pt) in [(49.0, 14.0), (55.0, 17.0), (61.0, 20.0), (67.0, 23.0)] {
+        for print_scale in [1.0, 0.82, 0.78, 0.65] {
+            let start_pt: f64 =
+                compiled_sheet_line_start_pt("Total", Alignment::Center, column_pt, print_scale);
+            assert!(
+                (start_pt - native_start_pt).abs() < 0.005,
+                "{column_pt}pt column at scale {print_scale}: Excel starts the line \
+                 {native_start_pt}pt from the gridline, the compiled line starts {start_pt}pt"
             );
         }
     }
