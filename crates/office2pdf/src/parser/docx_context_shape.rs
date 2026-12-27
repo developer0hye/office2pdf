@@ -847,8 +847,10 @@ pub(super) fn handle_geometry_element(
     }
 }
 
+/// Whether an `a:headEnd` or `a:tailEnd` draws an arrow. Without a type it is a plain end
+/// (ECMA-376, `ST_LineEndType`).
 fn arrow_type_present(element: &BytesStart<'_>) -> bool {
-    !matches!(attribute_value(element, b"type").as_deref(), Some("none"))
+    attribute_value(element, b"type").is_some_and(|kind| kind != "none")
 }
 
 #[derive(Default)]

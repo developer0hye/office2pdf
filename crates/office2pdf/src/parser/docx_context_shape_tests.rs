@@ -169,6 +169,31 @@ fn scans_line_with_tail_arrowhead() {
     );
 }
 
+/// Issue #2366: Word writes both elements for a line without arrows.
+#[test]
+fn line_ends_without_a_type_are_plain() {
+    let arrow = r#"<a:tailEnd len="med" type="triangle" w="med"/>"#;
+    assert!(LINE_DRAWING.contains(arrow));
+    for ends in [
+        "<a:headEnd/><a:tailEnd/>",
+        r#"<a:headEnd type="none"/><a:tailEnd type="none"/>"#,
+    ] {
+        let shapes = scan_drawing_shapes(&body(&LINE_DRAWING.replace(arrow, ends)));
+        assert!(
+            matches!(
+                shapes[0].shape.kind,
+                ShapeKind::Line {
+                    head_end: ArrowHead::None,
+                    tail_end: ArrowHead::None,
+                    ..
+                }
+            ),
+            "{ends}: {:?}",
+            shapes[0].shape.kind
+        );
+    }
+}
+
 #[test]
 fn shape_outline_keeps_explicit_drawingml_cap_and_join() {
     let drawing: String = RECT_DRAWING
