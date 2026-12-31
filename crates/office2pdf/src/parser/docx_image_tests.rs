@@ -1109,3 +1109,32 @@ fn an_inline_picture_rides_the_runs_of_its_paragraph() {
         assert_eq!(lines, expected, "{case}");
     }
 }
+
+/// Encoding a photograph again as PNG takes long, and the PDF, which can hold
+/// the JPEG itself, grows by an order of magnitude.
+#[test]
+fn docx_jpeg_pictures_are_not_encoded_again() {
+    let mut jpeg = Vec::new();
+    let photo = image::RgbImage::from_fn(64, 48, |x, y| {
+        image::Rgb([(x * 4) as u8, (y * 5) as u8, ((x * y) % 256) as u8])
+    });
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpeg, 90)
+        .encode_image(&photo)
+        .unwrap();
+    let picture = docx_rs::Pic::new_with_dimensions(jpeg.clone(), 64, 48);
+    let paragraph = docx_rs::Paragraph::new().add_run(docx_rs::Run::new().add_image(picture));
+    let mut docx = Cursor::new(Vec::new());
+    docx_rs::Docx::new()
+        .add_paragraph(paragraph)
+        .build()
+        .pack(&mut docx)
+        .unwrap();
+
+    let (doc, _warnings) = DocxParser
+        .parse(&docx.into_inner(), &ConvertOptions::default())
+        .unwrap();
+    let images = find_images(&doc);
+    assert_eq!(images.len(), 1);
+    assert_eq!(images[0].format, crate::ir::ImageFormat::Jpeg);
+    assert_eq!(images[0].data, jpeg);
+}

@@ -6,7 +6,65 @@ use typst::visualize::{ExchangeFormat, RasterImage};
 
 use super::{ConvertWarning, DocxImageAsset, ImageFormat};
 
-pub(super) fn normalize_png_preview(
+/// A picture for the renderer. PNG and JPEG stay as they are: encoding a
+/// photograph again as PNG takes long, and makes the PDF twenty times larger.
+pub(super) fn image_asset(
+    data: &[u8],
+    relationship_id: &str,
+    warnings: &mut Vec<ConvertWarning>,
+) -> Option<DocxImageAsset> {
+    if data.starts_with(b"\x89PNG\r\n\x1a\n") {
+        return Some(normalize_png(data, relationship_id, warnings));
+    }
+    if let Some(data) = plain_jpeg(data)
+        && RasterImage::plain(Bytes::new(data.clone()), ExchangeFormat::Jpg).is_ok()
+    {
+        return Some(DocxImageAsset {
+            data,
+            format: ImageFormat::Jpeg,
+        });
+    }
+    let mut png = Cursor::new(Vec::new());
+    image::load_from_memory(data)
+        .ok()?
+        .write_to(&mut png, image::ImageFormat::Png)
+        .ok()?;
+    Some(DocxImageAsset {
+        data: png.into_inner(),
+        format: ImageFormat::Png,
+    })
+}
+
+/// The JPEG without its notes: the renderer would follow the orientation in the
+/// Exif, which Word ignores. `None` if it is not RGB or grey: CMYK needs converting.
+fn plain_jpeg(data: &[u8]) -> Option<Vec<u8>> {
+    let mut rest = data.strip_prefix(&[0xff, 0xd8])?;
+    let mut plain = vec![0xff, 0xd8];
+    let mut has_plain_colors = false;
+    while let [0xff, marker, high, low, ..] = *rest {
+        if marker == 0xff {
+            rest = &rest[1..];
+            continue;
+        }
+        let end = 2 + usize::from(u16::from_be_bytes([high, low]));
+        let segment = rest.get(..end).filter(|segment| segment.len() >= 4)?;
+        if matches!(marker, 0xc0..=0xc2) {
+            has_plain_colors = matches!(segment.get(9), Some(1 | 3));
+        }
+        if marker == 0xda {
+            plain.extend(rest);
+            return has_plain_colors.then_some(plain);
+        }
+        // Exif and other notes: where it was taken, or a smaller copy.
+        if !matches!(marker, 0xe1 | 0xed | 0xfe) {
+            plain.extend(segment);
+        }
+        rest = &rest[end..];
+    }
+    None
+}
+
+fn normalize_png(
     data: &[u8],
     relationship_id: &str,
     warnings: &mut Vec<ConvertWarning>,
@@ -96,3 +154,29 @@ static BLACK_PLACEHOLDER: LazyLock<Vec<u8>> = LazyLock::new(|| {
     }
     data
 });
+
+#[cfg(test)]
+mod plain_jpeg_tests {
+    use super::plain_jpeg;
+
+    fn jpeg(components: u8) -> Vec<u8> {
+        let frame = [
+            0xff, 0xc0, 0, 11, 8, 0, 9, 0, 9, components, 0, 0, 0, 0xff, 0xda, 0, 2, 1, 0xff, 0xd9,
+        ];
+        [&[0xff, 0xd8, 0xff, 0xe1, 0, 8][..], b"Exif\0\0", &frame].concat()
+    }
+
+    #[test]
+    fn leaves_the_notes_out() {
+        let plain = plain_jpeg(&jpeg(3)).expect("an RGB JPEG");
+        assert_eq!(plain[..4], [0xff, 0xd8, 0xff, 0xc0]);
+        assert!(plain.ends_with(&[1, 0xff, 0xd9]));
+    }
+
+    #[test]
+    fn refuses_cmyk_and_broken_files() {
+        assert_eq!(plain_jpeg(&jpeg(4)), None);
+        assert_eq!(plain_jpeg(&jpeg(3)[..20]), None);
+        assert_eq!(plain_jpeg(&[0xff, 0xd8, 0xff, 0xe0, 0, 0]), None);
+    }
+}
