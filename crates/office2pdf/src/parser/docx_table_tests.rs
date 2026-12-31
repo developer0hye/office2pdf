@@ -229,6 +229,20 @@ fn auto_layout_cell_xml(tcw_dxa: Option<u32>, grid_span: Option<u32>, text: &str
     )
 }
 
+/// A damaged span must not reserve a track for each column it claims.
+#[test]
+fn an_absurd_grid_span_is_bounded() {
+    let document_xml = format!(
+        r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:tbl><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr>{}</w:tr></w:tbl><w:sectPr/></w:body></w:document>"#,
+        auto_layout_cell_xml(None, Some(2_000_000_000), "aa"),
+    );
+    let data = build_docx_with_columns(&document_xml);
+    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let table = first_table(&doc);
+    assert!(table.column_widths.len() <= crate::parser::MAX_CELL_SPAN as usize);
+    assert!(table.rows[0].cells[0].col_span <= crate::parser::MAX_CELL_SPAN);
+}
+
 /// Word's auto layout shrinks each over-subscribed column in proportion to
 /// its compressible slack above min-content, not by a uniform scale over the
 /// preferences (issue #624). Grid 100/100/100pt, `w:tblW` 300pt, but one row

@@ -473,6 +473,21 @@ fn test_slide_table_with_merged_cells() {
     assert_eq!(table.rows[1].cells[1].col_span, 1);
 }
 
+/// A damaged span must not reserve a track for each column or row it claims.
+#[test]
+fn absurd_cell_spans_are_bounded() {
+    let rows_xml = r#"<a:tr h="370840"><a:tc gridSpan="2000000000" rowSpan="2000000000"><a:txBody><a:bodyPr/><a:p><a:r><a:rPr lang="en-US"/><a:t>Merged</a:t></a:r></a:p></a:txBody><a:tcPr/></a:tc></a:tr>"#;
+    let table_frame = make_table_graphic_frame(0, 0, 3657600, 1828800, &[1828800], rows_xml);
+    let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[make_slide_xml(&[table_frame])]);
+
+    let (doc, _warnings) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+
+    let table = table_element(&first_fixed_page(&doc).elements[0]);
+    let cell = &table.rows[0].cells[0];
+    assert!(cell.col_span <= crate::parser::MAX_CELL_SPAN);
+    assert!(cell.row_span <= crate::parser::MAX_CELL_SPAN);
+}
+
 #[test]
 fn test_slide_table_with_vertical_merge() {
     let mut rows_xml = String::new();

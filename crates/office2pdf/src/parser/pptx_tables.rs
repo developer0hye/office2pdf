@@ -521,8 +521,8 @@ impl<'a> PptxTableParser<'a> {
 
     fn enter_cell(&mut self, e: &BytesStart) {
         self.is_in_cell = true;
-        self.cell_col_span = get_attr_i64(e, b"gridSpan").map(|v| v as u32).unwrap_or(1);
-        self.cell_row_span = get_attr_i64(e, b"rowSpan").map(|v| v as u32).unwrap_or(1);
+        self.cell_col_span = bounded_cell_span(e, b"gridSpan");
+        self.cell_row_span = bounded_cell_span(e, b"rowSpan");
         self.is_horizontal_merge = get_attr_str(e, b"hMerge").is_some();
         self.is_vertical_merge = get_attr_str(e, b"vMerge").is_some();
         self.cell_text_entries.clear();
@@ -1073,4 +1073,10 @@ pub(super) fn scale_pptx_table_columns_to_frame(table: &mut Table, frame_width_p
             *width *= x_scale;
         }
     }
+}
+
+fn bounded_cell_span(e: &BytesStart, attribute: &[u8]) -> u32 {
+    get_attr_i64(e, attribute).map_or(1, |span| {
+        span.clamp(0, i64::from(crate::parser::MAX_CELL_SPAN)) as u32
+    })
 }

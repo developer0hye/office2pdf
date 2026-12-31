@@ -72,6 +72,11 @@ pub(crate) fn open_zip(data: &[u8]) -> Result<ZipArchive<Cursor<&[u8]>>, Convert
         .map_err(|error| parse_err(format!("Failed to open ZIP archive: {error}")))
 }
 
+/// The most grid columns, or rows, one table cell may span. Word stops at 63
+/// columns and PowerPoint at 75 of either; a larger number is damage or an
+/// attack, and reserving a track for each of its columns exhausts the memory.
+pub(crate) const MAX_CELL_SPAN: u32 = 1024;
+
 /// The package `archive` with the parts named in `parts` replaced.
 pub(crate) fn replace_zip_parts(
     archive: &mut ZipArchive<Cursor<&[u8]>>,
