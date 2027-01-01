@@ -4278,7 +4278,8 @@ fn page_anchored_header_shape_bottom_pt(
         .shapes
         .iter()
         .filter(|shape| shape.story_position.is_none())
-        // A text box that paints anything is among the shapes itself.
+        // Text boxes have separate paint shapes. A group's frame places its
+        // children without reserving a solid rectangle above the body.
         .filter(|shape| !matches!(shape.content, HeaderFooterShapeContent::TextBox(_)))
         .filter(|shape| shape.frame.vertical_anchor == crate::ir::FrameAnchor::Page)
         .filter_map(|shape| {

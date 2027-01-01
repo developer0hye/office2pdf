@@ -1,0 +1,32 @@
+{
+  "name": "issue-3173-header-group",
+  "base": "../../tests/fixtures/docx/issue-3173-header-group.docx",
+  "part": "word/header1.xml",
+  "factor": "RGB color of the back rectangle under the group’s three other children",
+  "variants": [
+    {
+      "value": "6E2790",
+      "find": "<a:solidFill><a:srgbClr val=\"142F4B\"/></a:solidFill>",
+      "replace": "<a:solidFill><a:srgbClr val=\"6E2790\"/></a:solidFill>",
+      "count": 1
+    },
+    {
+      "value": "20497D",
+      "find": "<a:solidFill><a:srgbClr val=\"142F4B\"/></a:solidFill>",
+      "replace": "<a:solidFill><a:srgbClr val=\"20497D\"/></a:solidFill>",
+      "count": 1
+    },
+    {
+      "value": "D26051",
+      "find": "<a:solidFill><a:srgbClr val=\"142F4B\"/></a:solidFill>",
+      "replace": "<a:solidFill><a:srgbClr val=\"D26051\"/></a:solidFill>",
+      "count": 1
+    },
+    {
+      "value": "FFFFFF",
+      "find": "<a:solidFill><a:srgbClr val=\"142F4B\"/></a:solidFill>",
+      "replace": "<a:solidFill><a:srgbClr val=\"FFFFFF\"/></a:solidFill>",
+      "count": 1
+    }
+  ]
+}

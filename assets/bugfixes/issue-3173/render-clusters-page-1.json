@@ -1,0 +1,119 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 288.0,
+        "x": 24.0,
+        "y": 19.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The top, bottom and right edges of the 288 by 128 pt navy panel show single-pixel strips. Its origin and extent match in the vector traces."
+      },
+      "id": "p1-7ad479e45f4a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 288.0,
+        "x": 24.0,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The top, bottom and right edges of the 288 by 128 pt navy panel show single-pixel strips. Its origin and extent match in the vector traces."
+      },
+      "id": "p1-ae472896a610",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 124.8768,
+      "bbox_pt": {
+        "height": 32.64,
+        "width": 114.24,
+        "x": 39.84,
+        "y": 33.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The mint and gold inserts align on a single row with the correct gap. Thin contours coincide with edges within 0.10 pt of Writer."
+      },
+      "id": "p1-3d4f7eb5ea98",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 124.8768,
+      "bbox_pt": {
+        "height": 32.64,
+        "width": 114.24,
+        "x": 181.92,
+        "y": 33.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The mint and gold inserts align on a single row with the correct gap. Thin contours coincide with edges within 0.10 pt of Writer."
+      },
+      "id": "p1-fa0e7728e3aa",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 127.68,
+        "width": 0.48,
+        "x": 312.0,
+        "y": 20.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The top, bottom and right edges of the 288 by 128 pt navy panel show single-pixel strips. Its origin and extent match in the vector traces."
+      },
+      "id": "p1-9800fd9d8fdf",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 54.72,
+        "width": 0.48,
+        "x": 39.84,
+        "y": 79.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "One pixel column borders the plum fade on the left. Its 16 pt inset matches Writer and the lower panel stays within the frame."
+      },
+      "id": "p1-f9f1b86f124b",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 6,
+    "duplicate": 0,
+    "total": 6,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

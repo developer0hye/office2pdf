@@ -145,7 +145,7 @@ fn sized_anchor_paragraph(anchors: &[&Anchor], half_points: u32) -> String {
 
 /// A one-page package whose default header and footer parts are
 /// `header`/`footer`, with relationship `rIdImage1` naming one BMP from each.
-fn build_package(header: &str, footer: &str) -> Vec<u8> {
+pub(super) fn build_package(header: &str, footer: &str) -> Vec<u8> {
     build_package_with_image(header, footer, "bmp", super::image_tests::make_test_bmp())
 }
 
@@ -245,7 +245,7 @@ fn parse(header: &str, footer: &str) -> Document {
         .0
 }
 
-fn flow_page(document: &Document) -> &FlowPage {
+pub(super) fn flow_page(document: &Document) -> &FlowPage {
     match &document.pages[0] {
         Page::Flow(page) => page,
         _ => panic!("Expected FlowPage"),

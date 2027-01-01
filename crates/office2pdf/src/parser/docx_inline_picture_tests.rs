@@ -116,7 +116,7 @@ pub(super) fn paragraph(spacing: &str, content: &str) -> String {
 pub(super) struct Page {
     pub(super) pictures: Vec<PlacedImageBox>,
     /// The text of each run without its spaces, its left end and its baseline.
-    texts: Vec<(String, f64, f64)>,
+    pub(super) texts: Vec<(String, f64, f64)>,
 }
 
 impl Page {
@@ -128,7 +128,7 @@ impl Page {
         Self::of_package(&package(body, "<w:pPrDefault/>", compatibility_mode))
     }
 
-    fn of_package(package: &[u8]) -> Self {
+    pub(super) fn of_package(package: &[u8]) -> Self {
         let (document, _) = DocxParser
             .parse(package, &ConvertOptions::default())
             .unwrap();

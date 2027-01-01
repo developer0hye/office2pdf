@@ -1,4 +1,4 @@
-//! The XML that is scanned for the tables and text boxes of a header or footer.
+//! The XML scanned for the tables, groups and text boxes of a header or footer.
 //!
 //! docx-rs drops many properties, so the converter takes them from scans of the raw XML
 //! (`DocxConversionContext`): one entry for each paragraph, run, table or drawing, handed
@@ -46,16 +46,37 @@ pub(super) fn story_tables(story_xml: &str) -> String {
 
 /// The part of a story at `content`, which is what a `w:txbxContent` holds, in a body.
 pub(super) fn text_box_content(story_xml: &str, content: Range<usize>) -> String {
-    let story_xml: &str = without_byte_order_mark(story_xml);
+    let story_xml = without_byte_order_mark(story_xml);
+    let opening = body_start_at(&mut NsReader::from_str(story_xml), content.start);
+    let content = story_xml.get(content).unwrap_or_default();
+    format!("{opening}{content}</w:body>")
+}
+
+/// Like the tables, groups arrive in story order and can share one scan. Leave
+/// off each anchor because the story frame already places it.
+pub(super) fn group_drawings(
+    story_xml: &str,
+    groups: impl Iterator<Item = Range<usize>>,
+) -> String {
+    let story_xml = without_byte_order_mark(story_xml);
     let mut reader = NsReader::from_str(story_xml);
-    while (reader.buffer_position() as usize) < content.start {
+    let mut bodies = String::new();
+    for group in groups {
+        bodies.push_str(&body_start_at(&mut reader, group.start));
+        bodies.push_str("<w:drawing>");
+        bodies.push_str(story_xml.get(group).unwrap_or_default());
+        bodies.push_str("</w:drawing></w:body>");
+    }
+    bodies
+}
+
+fn body_start_at(reader: &mut NsReader<&[u8]>, position: usize) -> String {
+    while (reader.buffer_position() as usize) < position {
         if matches!(reader.read_event(), Ok(Event::Eof) | Err(_)) {
             break;
         }
     }
-    let opening: String = body_start_tag(&reader);
-    let content: &str = story_xml.get(content).unwrap_or_default();
-    format!("{opening}{content}</w:body>")
+    body_start_tag(reader)
 }
 
 /// `quick_xml` does not count a byte order mark in its positions.

@@ -766,8 +766,7 @@ fn convert_docx_header_with_context(
 ) -> Option<HeaderFooter> {
     let mut conversion_context: DocxConversionContext = parts.table_context(styles);
     let hyperlinks: HashMap<String, String> = HashMap::new();
-    let shapes = hf_anchored_shapes(anchors);
-    let mut shapes: Vec<HeaderFooterShape> = shapes;
+    let mut shapes = parts.anchored_shapes(anchors, images, styles);
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
     for child in &header.children {
         match child {
@@ -885,7 +884,7 @@ struct StoryParagraphMetadata<'a> {
     horizontal_rules: &'a [Vec<HorizontalRule>],
 }
 
-/// The package parts that the tables and text boxes of a header or footer are scanned in.
+/// The package parts used to convert header and footer tables, groups and text boxes.
 #[derive(Clone, Copy, Default)]
 struct StoryParts<'a> {
     story_xml: &'a str,
@@ -896,6 +895,57 @@ struct StoryParts<'a> {
 }
 
 impl StoryParts<'_> {
+    fn anchored_shapes(
+        self,
+        anchors: &[HfAnchorBox],
+        images: &ImageMap,
+        styles: HeaderFooterStyleContext<'_>,
+    ) -> Vec<HeaderFooterShape> {
+        // Group paragraphs and drawings have separate cursors so they cannot
+        // take the next table's scan entries. Share theme and style scans across groups.
+        let mut context = None;
+        hf_anchored_shapes(anchors, || {
+            let context = context.get_or_insert_with(|| {
+                let groups = anchors
+                    .iter()
+                    .filter(|anchor| anchor.visible_in_story())
+                    .filter_map(|anchor| anchor.group.clone());
+                self.context(
+                    &docx_story_scans::group_drawings(self.story_xml, groups),
+                    styles,
+                )
+            });
+            Self::group_content(context, images, styles.style_map)
+        })
+    }
+
+    /// Read the next visible anchored group's children in drawing order (issue #3173).
+    fn group_content(
+        context: &DocxConversionContext,
+        images: &ImageMap,
+        style_map: &StyleMap,
+    ) -> Option<HeaderFooterShapeContent> {
+        let drawing = context.drawing_shapes.consume_wpg_drawing()?;
+        // The outer drawing precedes any pictures in the children's own text boxes.
+        context.drawing_shapes.consume_next();
+        context.drawing_shapes.consume_canvas_image_offset();
+        context.picture_crops.next_drawing(false);
+        context.wraps.consume_next();
+        let content =
+            super::convert_wpg_drawing_blocks(drawing, images, &HashMap::new(), style_map, context);
+        tracing::debug!(
+            blocks = content.len(),
+            "parsed anchored DOCX header/footer group"
+        );
+        (!content.is_empty()).then_some(HeaderFooterShapeContent::TextBox(
+            crate::ir::HeaderFooterTextBox {
+                content,
+                padding: crate::ir::Insets::default(),
+                vertical_align: TextBoxVerticalAlign::Top,
+            },
+        ))
+    }
+
     /// What the tables of the story are converted with.
     fn table_context(self, styles: HeaderFooterStyleContext<'_>) -> DocxConversionContext {
         let tables: String = docx_story_scans::story_tables(self.story_xml);
@@ -947,8 +997,7 @@ fn convert_docx_footer_with_context(
 ) -> Option<HeaderFooter> {
     let mut conversion_context: DocxConversionContext = parts.table_context(styles);
     let hyperlinks: HashMap<String, String> = HashMap::new();
-    let shapes = hf_anchored_shapes(anchors);
-    let mut shapes: Vec<HeaderFooterShape> = shapes;
+    let mut shapes = parts.anchored_shapes(anchors, images, styles);
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
     for child in &footer.children {
         match child {
@@ -1719,6 +1768,10 @@ fn convert_hf_paragraph(
                     if metadata.hidden || fields.is_in_instruction() {
                         continue;
                     }
+                    // Anchored groups already draw every member in their own frame.
+                    if metadata.word_group && metadata.anchor.is_some() {
+                        continue;
+                    }
                     let Some(block) =
                         extract_drawing_image(drawing, images, WrapMode::None, None, &metadata)
                     else {
@@ -1924,6 +1977,8 @@ struct HfAnchorBox {
     /// The geometry and fill the anchor's `<wps:wsp>` declares, when it has
     /// any worth drawing (issue #961).
     shape: Option<crate::ir::Shape>,
+    /// The whole `wpg:wgp` element. Its children use the group's local coordinates.
+    group: Option<std::ops::Range<usize>>,
     /// What the shape says about its solid fill and its outline, resolved into
     /// `shape` when the anchor closes.
     fill: HfAnchorFill,
@@ -2058,6 +2113,10 @@ fn line_reference(element: &quick_xml::events::BytesStart<'_>) -> Option<(usize,
 }
 
 impl HfAnchorBox {
+    fn visible_in_story(&self) -> bool {
+        !self.hidden && self.story_paragraph_index.is_some()
+    }
+
     /// Store the colour the first time `target` names one.
     fn set_color(&mut self, target: HfColorTarget, color: Color, opacity: Option<f64>) {
         let painted = HfPaintColor { color, opacity };
@@ -2163,14 +2222,20 @@ impl HfAnchorBox {
 /// is nothing else: the invoice of #841 draws its two green wedges this way,
 /// as one `a:custGeom` under an `a:gradFill` (issue #961). A shape in a cell is
 /// drawn there, with its table.
-fn hf_anchored_shapes(anchors: &[HfAnchorBox]) -> Vec<crate::ir::HeaderFooterShape> {
+fn hf_anchored_shapes(
+    anchors: &[HfAnchorBox],
+    mut next_group: impl FnMut() -> Option<HeaderFooterShapeContent>,
+) -> Vec<HeaderFooterShape> {
     anchors
         .iter()
-        .filter(|anchor| !anchor.hidden && anchor.story_paragraph_index.is_some())
+        .filter(|anchor| anchor.visible_in_story())
         .filter_map(|anchor| {
-            let shape = anchor.shape.clone()?;
-            Some(crate::ir::HeaderFooterShape {
-                content: HeaderFooterShapeContent::Shape(shape),
+            let content = match &anchor.group {
+                Some(_) => next_group()?,
+                None => HeaderFooterShapeContent::Shape(anchor.shape.clone()?),
+            };
+            Some(HeaderFooterShape {
+                content,
                 width: anchor.width_pt?,
                 height: anchor.height_pt?,
                 frame: anchor.to_shape_frame(),
@@ -2236,7 +2301,9 @@ fn convert_hf_anchored_text_boxes<'a>(
             if hf_drawing_is_inline(drawing) {
                 continue;
             }
-            let anchor: Option<&HfAnchorBox> = anchors.next().filter(|anchor| !anchor.hidden);
+            let anchor = anchors
+                .next()
+                .filter(|anchor| !anchor.hidden && anchor.group.is_none());
             let Some(docx_rs::DrawingData::TextBox(text_box)) = &drawing.data else {
                 continue;
             };
@@ -2460,12 +2527,12 @@ fn scan_hf_anchors(
     let mut line_depth: usize = 0;
     let mut color_target: Option<HfColorTarget> = None;
     let mut in_shape_properties: bool = false;
-    let mut in_group: bool = false;
     // Only the anchor's own `wp:docPr`, which precedes its graphic, decides
     // whether it is hidden; a drawing nested in its text box has another.
     let mut reads_doc_pr: bool = false;
     let empty_color_aliases: HashMap<String, String> = HashMap::new();
     loop {
+        let start = reader.buffer_position() as usize;
         match reader.read_event() {
             Ok(Event::Start(ref element)) => match element.local_name().as_ref() {
                 b"tbl" => table_depth += 1,
@@ -2542,12 +2609,19 @@ fn scan_hf_anchors(
                         anchor.line.reference = line_reference(element);
                     }
                 }
-                b"fillRef" if !in_group && attribute_f64(element, b"idx") > Some(0.0) => {
+                b"fillRef" if attribute_f64(element, b"idx") > Some(0.0) => {
                     color_target = Some(HfColorTarget::FillReference);
                 }
-                // A group's children state fills for parts of its extent.
-                b"wgp" => in_group = true,
-                b"spPr" if !in_group => in_shape_properties = true,
+                // A member's fill, line or text never belongs to the anchor itself.
+                b"wgp" => {
+                    if reader.read_to_end(element.name()).is_err() {
+                        break;
+                    }
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.group = Some(start..reader.buffer_position() as usize);
+                    }
+                }
+                b"spPr" => in_shape_properties = true,
                 b"prstGeom" => {
                     let preset: Option<String> = attribute_text(element, b"prst");
                     if matches!(preset.as_deref(), Some("line" | "straightConnector1"))
@@ -2778,7 +2852,6 @@ fn scan_hf_anchors(
             Ok(Event::End(ref element)) if element.local_name().as_ref() == b"anchor" => {
                 if let Some(mut anchor) = current.take() {
                     anchor.resolve_paint(theme_line_styles);
-                    in_group = false;
                     anchors.push(anchor);
                 }
                 axis = None;
@@ -3220,7 +3293,7 @@ mod anchor_tests {
     fn a_fill_only_header_banner_is_scanned_as_a_shape() {
         let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme(), &[]);
         assert_eq!(anchors.len(), 1, "one anchored shape: {anchors:?}");
-        let shapes = hf_anchored_shapes(&anchors);
+        let shapes = hf_anchored_shapes(&anchors, || unreachable!());
         assert_eq!(shapes.len(), 1, "the banner is drawable: {shapes:?}");
         let banner = &shapes[0];
 
@@ -3269,7 +3342,7 @@ mod anchor_tests {
             ..ThemeLineStyle::default()
         });
         let anchors = scan_hf_anchors(&footer, &accent_theme(), &theme_lines);
-        let shapes = hf_anchored_shapes(&anchors);
+        let shapes = hf_anchored_shapes(&anchors, || unreachable!());
         let HeaderFooterShapeContent::Shape(shape) = &shapes.first()?.content else {
             panic!("a drawing shape");
         };
@@ -3423,7 +3496,7 @@ mod anchor_tests {
     #[test]
     fn the_banner_gradient_resolves_its_scheme_stops() {
         let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme(), &[]);
-        let shapes = hf_anchored_shapes(&anchors);
+        let shapes = hf_anchored_shapes(&anchors, || unreachable!());
         let HeaderFooterShapeContent::Shape(shape) = &shapes[0].content else {
             panic!("a decorative banner shape");
         };
