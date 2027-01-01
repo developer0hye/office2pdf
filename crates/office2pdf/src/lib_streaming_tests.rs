@@ -588,3 +588,117 @@ fn first_pages_streaming_applies_tag_policy_even_at_a_chunk_boundary() {
     let error = convert_bytes(&data, Format::Xlsx, &required).expect_err("a page was omitted");
     assert!(error.to_string().contains("first_pages"), "{error}");
 }
+
+/// Objects left behind in individual chunks do not count. A PDF reader
+/// must be able to reach the structure and XMP from the final catalog.
+fn check_workbook_catalog(pdf: &[u8], tagged: bool, xmp_fields: &[&str]) {
+    let doc = lopdf::Document::load_mem(pdf).unwrap();
+    let catalog = doc.catalog().unwrap();
+    if tagged {
+        let tree = doc.get_dict_in_dict(catalog, b"StructTreeRoot").unwrap();
+        assert!(tree.has(b"K"));
+        doc.get_dict_in_dict(tree, b"ParentTree").unwrap();
+        let info = doc.get_dict_in_dict(catalog, b"MarkInfo").unwrap();
+        assert!(info.get(b"Marked").unwrap().as_bool().unwrap());
+        for page in doc.get_pages().into_values() {
+            assert!(doc.get_dictionary(page).unwrap().has(b"StructParents"));
+        }
+    }
+    if !xmp_fields.is_empty() {
+        let metadata = catalog
+            .get_deref(b"Metadata", &doc)
+            .unwrap()
+            .as_stream()
+            .unwrap();
+        let xmp = String::from_utf8(metadata.get_plain_content().unwrap()).unwrap();
+        for field in xmp_fields {
+            assert!(xmp.contains(field), "missing {field} from catalog metadata");
+        }
+    }
+}
+
+#[test]
+fn streaming_keeps_tags_across_row_chunks() {
+    let data = build_xlsx_with_rows(130, 2);
+    let options = ConvertOptions {
+        tagged: true,
+        ..Default::default()
+    };
+    let batch = convert_bytes(&data, Format::Xlsx, &options).unwrap();
+    check_workbook_catalog(&batch.pdf, true, &[]);
+    let expected = page_texts(&batch.pdf);
+    assert!(expected.len() >= 3);
+    for chunk_size in [1000, 20] {
+        let requested = ConvertOptions {
+            streaming: true,
+            streaming_chunk_size: Some(chunk_size),
+            ..options.clone()
+        };
+        let result = convert_bytes(&data, Format::Xlsx, &requested).unwrap();
+        assert_eq!(page_texts(&result.pdf), expected);
+        check_workbook_catalog(&result.pdf, true, &[]);
+    }
+}
+
+#[test]
+fn streaming_keeps_pdf_standards_across_sheets() {
+    use crate::config::PdfStandard;
+    let data = build_workbook(&["North", "Central", "South"].map(|name| TestSheet {
+        name,
+        rows: 3,
+        footer: "&CPage &P of &N",
+        ..Default::default()
+    }));
+    let part_two = "<pdfaid:part>2</pdfaid:part>";
+    let ua = "<pdfuaid:part>1</pdfuaid:part>";
+    for (pdf_standard, pdf_ua, fields) in [
+        (
+            Some(PdfStandard::PdfA2b),
+            false,
+            &[part_two, "<pdfaid:conformance>B</pdfaid:conformance>"][..],
+        ),
+        (None, true, &[ua][..]),
+        (
+            Some(PdfStandard::PdfA2a),
+            false,
+            &[part_two, "<pdfaid:conformance>A</pdfaid:conformance>"][..],
+        ),
+        (Some(PdfStandard::PdfA2b), true, &[part_two, ua][..]),
+    ] {
+        let options = ConvertOptions {
+            pdf_standard,
+            pdf_ua,
+            fallback_title: Some("Quarterly sales".into()),
+            ..Default::default()
+        };
+        let batch = convert_bytes(&data, Format::Xlsx, &options).unwrap();
+        let tagged = pdf_ua || pdf_standard == Some(PdfStandard::PdfA2a);
+        check_workbook_catalog(&batch.pdf, tagged, fields);
+        let requested = ConvertOptions {
+            streaming: true,
+            ..options
+        };
+        let result = convert_bytes(&data, Format::Xlsx, &requested).unwrap();
+        assert_eq!(result.metrics.unwrap().page_count, 3);
+        assert_eq!(page_texts(&result.pdf), page_texts(&batch.pdf));
+        check_workbook_catalog(&result.pdf, tagged, fields);
+    }
+}
+
+#[test]
+fn streaming_reports_the_memory_tradeoff_only_for_document_wide_exports() {
+    let data = build_xlsx_with_rows(3, 2);
+    for (streaming, tagged, expected) in [(true, false, 0), (false, true, 0), (true, true, 1)] {
+        let options = ConvertOptions {
+            streaming,
+            tagged,
+            ..Default::default()
+        };
+        let result = convert_bytes(&data, Format::Xlsx, &options).unwrap();
+        let warnings = result.warnings.iter().filter(|w| {
+            let message = w.to_string();
+            message.contains("streaming") && message.contains("memory")
+        });
+        assert_eq!(warnings.count(), expected);
+    }
+}

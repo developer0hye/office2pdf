@@ -170,7 +170,9 @@ struct Cli {
     #[arg(long = "pdf-ua")]
     pdf_ua: bool,
 
-    /// Enable streaming mode for large XLSX files (compiles page-aligned row chunks)
+    /// Compile large XLSX files in page-aligned row chunks. With --tagged,
+    /// --pdf-a or --pdf-ua, warn and export the whole workbook at once,
+    /// which can use more memory
     #[arg(long)]
     streaming: bool,
 

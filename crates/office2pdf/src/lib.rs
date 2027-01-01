@@ -124,9 +124,9 @@ pub fn convert_with_options(
 /// Use this when you already have the file contents in memory and know the
 /// [`Format`].
 ///
-/// When `options.streaming` is `true` and the format is XLSX, the conversion
-/// processes rows in page-aligned chunks to bound peak memory during Typst compilation.
-/// This requires the `pdf-ops` feature for PDF merging.
+/// With the `pdf-ops` feature, [`ConvertOptions::streaming`] compiles XLSX
+/// rows in page-aligned chunks. Requests for tags, PDF/A or PDF/UA use a
+/// single export and return a warning when streaming was requested.
 ///
 /// # Errors
 ///

@@ -131,6 +131,12 @@ The converter still lays out the document and reports the full page count in
 streamed workbooks. Truncating the output disables optional tags and returns an
 error for PDF/UA or PDF/A levels that require tags.
 
+For large XLSX files, enable the `pdf-ops` feature and set
+`ConvertOptions::streaming` to compile rows in page-aligned chunks. If you
+also request tags, PDF/A or PDF/UA, the converter warns and exports the
+whole workbook at once to preserve its structure and metadata. This can
+use more memory.
+
 ### CLI
 
 ```sh
@@ -284,6 +290,8 @@ configured last resort remain available.
 | `--pdf-a[=<LEVEL>]` | Produce PDF/A compliant output: PDF/A-2b, or `a-1b`, `a-1a`, `a-2b`, `a-2u`, `a-2a`, `a-3b`, `a-3u`, `a-3a`, `a-4`, `a-4f`, `a-4e`; the accessible levels (`a-1a`, `a-2a`, `a-3a`) also tag the PDF and describe its pictures as `--pdf-ua` does, and the PDF/A-4 levels cannot be combined with `--pdf-ua` |
 | `--pdf-ua` | Produce tagged PDF/UA-1 output for accessibility. PDF/UA requires a title: a document that states none gets its file name without the extension (in the library, `ConvertOptions::fallback_title`). It also requires a description of every picture and equation: a picture without one gets its name in the document, or "Picture", and a warning; an equation gets its text |
 | `--sheets <NAMES>` | XLSX sheet filter (comma-separated); the only way to print a hidden sheet |
+| `--streaming` | Compile XLSX rows in chunks. With `--tagged`, `--pdf-a` or `--pdf-ua`, warn and export the workbook in one pass, which can use more memory |
+| `--streaming-chunk-size <ROWS>` | Target rows per chunk (default 1000). Chunks extend to the end of the current page. Ignored for single-pass exports |
 | `--xlsx-ui-script <SCRIPT>` | UI script of the Excel to reproduce: `hangul` (default) or `latin`; picks the theme face for theme (scheme) fonts |
 | `--max-page-columns <N>` | Most pages one XLSX sheet prints across (default 12); columns past them are clipped, with a warning. `0` prints every column, so a cell far to the right can add thousands of pages |
 | `--skip-empty-pages` | Leave out XLSX pages with nothing printed on them (a header or footer alone does not count); Excel prints them. Header/footer page numbers still count them; ignored with `--tagged`/`--pdf-ua` and the accessible `--pdf-a` levels (`a-1a`, `a-2a`, `a-3a`) |
