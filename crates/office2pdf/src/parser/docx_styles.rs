@@ -846,6 +846,7 @@ pub(super) fn merge_paragraph_style(
     let inherited_tab_stops = style.and_then(resolve_style_tab_stops);
 
     ParagraphStyle {
+        pagination: explicit.pagination,
         alignment: explicit
             .alignment
             .or(style_paragraph.and_then(|style| style.alignment)),

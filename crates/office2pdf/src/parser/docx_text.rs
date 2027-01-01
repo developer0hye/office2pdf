@@ -118,6 +118,7 @@ pub(super) fn extract_paragraph_style(prop: &docx_rs::ParagraphProperty) -> Para
         .and_then(|_| extract_paragraph_border_space(&prop.borders));
 
     ParagraphStyle {
+        pagination: Default::default(),
         alignment,
         // Not read from `prop`: the published docx-rs does not parse
         // `w:wordWrap`, and reading the patched fork's field made the crate

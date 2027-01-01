@@ -188,6 +188,8 @@ struct GenCtx {
     page_parts_in_force: PageParts,
     has_flow_line_numbering: bool,
     in_flow_body: bool,
+    /// Descent of the line that reserves room for the following paragraph.
+    keep_next_descent: Option<f64>,
     /// The section body is written straight into the page flow, with no
     /// single-frame wrapper around it, so a table row there can continue on
     /// the next page (issue #2217).
@@ -417,6 +419,7 @@ impl GenCtx {
             page_parts_in_force: PageParts::default(),
             has_flow_line_numbering: false,
             in_flow_body: false,
+            keep_next_descent: None,
             flow_body_is_breakable: false,
             flow_page_alignments: Vec::new(),
             flow_alignment_index: 0,
@@ -7470,6 +7473,7 @@ fn generate_blocks_with_layout_space_before(
     let mut index: usize = 0;
     let mut shared_border_frame_end: Option<usize> = None;
     let mut pending_after_shading_space_pt: f64 = 0.0;
+    let mut closes_keep_pair = false;
     while index < blocks.len() {
         if index > 0 {
             out.push('\n');
@@ -7566,6 +7570,17 @@ fn generate_blocks_with_layout_space_before(
                 None
             };
 
+        let opens_keep_pair = if !closes_keep_pair
+            && !follows_column_break
+            && !follows_source_paragraph_page_break
+            && !follows_initial_page_break
+            && let Some(next) = blocks.get(index + 1)
+        {
+            ctx.keep_next_descent = open_keep_pair(out, &block, next, ctx);
+            ctx.keep_next_descent.is_some()
+        } else {
+            false
+        };
         if follows_column_break || follows_source_paragraph_page_break || follows_initial_page_break
         {
             let has_content_before_layout_break: bool = (follows_column_break
@@ -7575,6 +7590,13 @@ fn generate_blocks_with_layout_space_before(
         } else {
             generate_block(out, &block, ctx)?;
         }
+        if closes_keep_pair {
+            out.push_str("\n]\n");
+        }
+        if opens_keep_pair {
+            out.push_str("\n]\n o2p-following\n})[\n");
+        }
+        closes_keep_pair = opens_keep_pair;
         if let Some(space_after_pt) = after_shading_space_pt {
             if let Some(style) = paragraph_border_style(&block) {
                 write_paragraph_after_spacing_shading_block(out, style, space_after_pt);

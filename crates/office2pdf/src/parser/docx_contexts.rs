@@ -20,10 +20,10 @@ mod note_numbers;
 mod notes;
 #[path = "docx_context_page_borders.rs"]
 mod page_borders;
-#[path = "docx_context_page_break_before.rs"]
-mod page_break_before;
 #[path = "docx_context_page_numbers.rs"]
 mod page_numbers;
+#[path = "docx_context_pagination.rs"]
+mod pagination;
 #[path = "docx_context_paragraph_cursor.rs"]
 mod paragraph_cursor;
 #[path = "docx_context_paragraph_flag.rs"]
@@ -67,8 +67,8 @@ pub(super) use notes::{
     is_note_reference_run, read_zip_text,
 };
 pub(super) use page_borders::scan_page_borders;
-pub(super) use page_break_before::PageBreakBeforeContext;
 pub(super) use page_numbers::scan_page_numbering;
+pub(super) use pagination::PaginationContext;
 pub(super) use paragraph_cursor::hides_its_drawings;
 pub(super) use paragraph_mark::ParagraphMarkContext;
 pub(super) use paragraph_shading::{ParagraphShadingContext, scan_style_paragraph_shading};
@@ -121,8 +121,8 @@ pub(super) struct DocxConversionContext {
     /// Each paragraph's `w:contextualSpacing`, which drops `w:spacing` gaps
     /// between paragraphs of the same style (issue #1684).
     pub(super) contextual_spacing: ContextualSpacingContext,
-    /// Which paragraphs start a page through `w:pageBreakBefore` (issue #2903).
-    pub(super) page_breaks_before: PageBreakBeforeContext,
+    /// Where the body flow can and must break (issues #2903, #3146).
+    pub(super) pagination: PaginationContext,
     /// Whether the paragraph mark after a page break is a line of the page the break starts
     /// (`w:splitPgBreakAndParaMark`, issue #2907).
     pub(super) page_breaks_move_the_mark: bool,
@@ -177,7 +177,7 @@ impl DocxConversionContext {
             paragraph_shading: ParagraphShadingContext::from_xml(story_xml),
             word_wraps: WordWrapContext::from_xml(story_xml),
             contextual_spacing: ContextualSpacingContext::from_xml(story_xml, styles_xml),
-            page_breaks_before: PageBreakBeforeContext::from_xml(story_xml, styles_xml),
+            pagination: PaginationContext::from_xml(story_xml, styles_xml),
             // A header or footer starts no page.
             page_breaks_move_the_mark: false,
             column_breaks_move_the_mark: std::cell::Cell::new(false),

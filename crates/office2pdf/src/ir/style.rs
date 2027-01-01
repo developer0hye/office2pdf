@@ -112,9 +112,21 @@ pub struct NamedStyle {
     pub text: Option<TextStyle>,
 }
 
+/// Resolved page-break constraints for a paragraph in the body flow.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct ParagraphPagination {
+    /// Keep the end of this paragraph with the following content.
+    pub keep_next: bool,
+    /// Move to a fresh page before splitting the paragraph.
+    pub keep_lines: bool,
+    /// Allow one line on either side of a break (Word's widow control is off).
+    pub allow_single_lines: bool,
+}
+
 /// Paragraph-level formatting.
 #[derive(Debug, Clone, Default)]
 pub struct ParagraphStyle {
+    pub pagination: ParagraphPagination,
     pub alignment: Option<Alignment>,
     /// Word's `w:wordWrap`: whether a Hangul line breaks between eojeol
     /// (`Some(true)`) or at any syllable (`Some(false)`). `None` leaves the

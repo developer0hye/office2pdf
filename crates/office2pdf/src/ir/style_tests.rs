@@ -211,6 +211,7 @@ fn text_style_merge_from_into_default_target() {
 #[test]
 fn paragraph_style_merge_from_all_none_source_preserves_target() {
     let mut target = ParagraphStyle {
+        pagination: Default::default(),
         alignment: Some(Alignment::Center),
         word_wrap: None,
         snap_to_grid: Some(false),
@@ -281,6 +282,7 @@ fn paragraph_style_merge_from_all_some_source_overwrites_target() {
         ..ParagraphStyle::default()
     };
     let source = ParagraphStyle {
+        pagination: Default::default(),
         alignment: Some(Alignment::Right),
         word_wrap: Some(false),
         snap_to_grid: Some(true),
