@@ -1,6 +1,6 @@
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use std::collections::HashMap;
-use std::io::{Cursor, Read, Seek};
+use std::io::{Read, Seek};
 
 use crate::error::ConvertWarning;
 use crate::ir::{
@@ -364,28 +364,11 @@ pub(super) fn build_part_image_map<R: Read + Seek>(
         .filter_map(|(id, path)| {
             let mut bytes: Vec<u8> = Vec::new();
             archive.by_name(&path).ok()?.read_to_end(&mut bytes).ok()?;
-            let image = match image::load_from_memory(&bytes) {
-                Ok(image) => image,
-                Err(_) if bytes.starts_with(b"\x89PNG\r\n\x1a\n") => {
-                    return Some((
-                        id.clone(),
-                        super::image_assets::normalize_png_preview(&bytes, &id, warnings),
-                    ));
-                }
-                Err(_) => {
-                    let (data, format) = crate::parser::metafile::decode_metafile(&bytes)?;
-                    return Some((id, super::DocxImageAsset { data, format }));
-                }
-            };
-            let mut png = Cursor::new(Vec::new());
-            image.write_to(&mut png, image::ImageFormat::Png).ok()?;
-            Some((
-                id,
-                super::DocxImageAsset {
-                    data: png.into_inner(),
-                    format: crate::ir::ImageFormat::Png,
-                },
-            ))
+            let asset = super::image_assets::image_asset(&bytes, &id, warnings).or_else(|| {
+                let (data, format) = crate::parser::metafile::decode_metafile(&bytes)?;
+                Some(super::DocxImageAsset { data, format })
+            })?;
+            Some((id, asset))
         })
         .collect()
 }

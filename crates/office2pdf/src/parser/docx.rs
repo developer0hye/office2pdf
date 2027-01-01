@@ -192,19 +192,13 @@ fn build_hyperlink_map(docx: &docx_rs::Docx) -> HyperlinkMap {
 
 /// Build a lookup map from the DOCX's embedded images.
 ///
-/// PNG previews may be raw, unchecked bytes. Validate them with the renderer's
-/// decoder before use; retain valid bytes and recover damaged pictures without
-/// losing their declared layout extents. Empty previews remain available to the
-/// separate metafile converter rather than becoming empty PNG assets.
+/// Metafiles are left to `build_document_metafile_image_map`.
 fn build_image_map(docx: &docx_rs::Docx, warnings: &mut Vec<ConvertWarning>) -> ImageMap {
     docx.images
         .iter()
-        .filter(|(_id, _path, _image, png)| !png.0.is_empty())
-        .map(|(id, _path, _image, png)| {
-            (
-                id.clone(),
-                image_assets::normalize_png_preview(&png.0, id, warnings),
-            )
+        .filter_map(|(id, _path, image, _png)| {
+            let asset = image_assets::image_asset(&image.0, id, warnings)?;
+            Some((id.clone(), asset))
         })
         .collect()
 }
@@ -543,9 +537,11 @@ impl Parser for DocxParser {
                     .to_string(),
             });
         }
-        let mut docx = docx_rs::read_docx(data).map_err(|e| {
-            crate::parser::parse_err(format!("Failed to parse DOCX (docx-rs): {e}"))
-        })?;
+        let mut docx = docx_rs::read_docx_with_options(
+            data,
+            docx_rs::ReadDocxOptions::default().with_image_previews(false),
+        )
+        .map_err(|e| crate::parser::parse_err(format!("Failed to parse DOCX (docx-rs): {e}")))?;
         // docx-rs leaves `Styles` empty when it finds no styles part; the
         // comparison keeps a part it found elsewhere through its relationship.
         if !styles_part_is_present && docx.styles == docx_rs::Styles::new() {
