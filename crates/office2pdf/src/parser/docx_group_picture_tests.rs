@@ -1,6 +1,7 @@
 //! A drawing group in the body draws its pictures at their places, and one on a line takes
-//! the room of its extent and its effect extent there (issue #3037). Body placements are
-//! from Word 16.118 for Mac. Header and footer groups use their own anchor (issue #3173).
+//! the room of its extent and its effect extent there (issue #3037). The picture placements
+//! for #3037 are from Word 16.118 for Mac. Header and footer groups use their own anchor
+//! (issue #3173). Content control tests use the stored text and group offsets (#3178).
 use super::inline_picture_tests::{
     LEFT_PT, Page, TEXT_DESCENT_PT, emu, is_near, paragraph, text, transform,
 };
@@ -252,6 +253,97 @@ mod anchored_story_group {
             assert!(is_near(page.text(name).0, x), "{:?}", page.texts);
         }
         assert!(page.texts.iter().all(|run| run.0 != "Hidden"));
+    }
+}
+
+mod group_content_controls {
+    use super::super::{
+        ConvertOptions, DocxParser, Parser, hidden_drawing_tests, story_picture_tests,
+    };
+    use super::*;
+
+    fn control(content: &str) -> String {
+        format!(
+            r#"<w:sdt><w:sdtPr><w:alias w:val="Metadata"/></w:sdtPr><w:sdtContent>{content}</w:sdtContent></w:sdt>"#
+        )
+    }
+
+    #[test]
+    fn a_block_control_keeps_its_label_in_the_correct_shape() {
+        let page = Page::of_package(include_bytes!(
+            "../../../../tests/fixtures/docx/issue-3178-group-content-controls.docx"
+        ));
+        assert_eq!(page.texts.len(), 2, "{:?}", page.texts);
+        let gap = page.text("Evening").1 - page.text("Morning").1;
+        assert!(is_near(gap, 68.0), "{:?}", page.texts);
+    }
+
+    #[test]
+    fn nested_controls_keep_paragraphs_and_tables_in_order_in_a_header() {
+        let first = paragraph("", &text("Map"));
+        let table = format!(
+            r#"<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="2400"/></w:tblPr><w:tblGrid><w:gridCol w:w="2400"/></w:tblGrid><w:tr><w:tc>{}</w:tc></w:tr></w:tbl>"#,
+            paragraph("", &text("Key"))
+        );
+        let last = paragraph("", &control(&text("Scale")));
+        let content = [first, control(&control(&table)), control(""), last].concat();
+        let size = (120.0, 100.0);
+        let member = shape((0.0, 0.0), size, &content);
+        let drawing = anchored(
+            (10.0, 0.0),
+            size,
+            "<wp:wrapNone/>",
+            &plain_group(size, &member),
+        );
+        let header = paragraph("", &drawing);
+        let page = Page::of_package(&story_picture_tests::build_package(&header, "<w:p/>"));
+        assert_eq!(page.texts.iter().filter(|run| run.0 == "Key").count(), 1);
+        assert!(page.texts.iter().all(|run| run.0 != "Metadata"));
+        assert!(page.text("Map").1 < page.text("Key").1);
+        assert!(page.text("Key").1 < page.text("Scale").1);
+    }
+
+    #[test]
+    fn an_inline_group_in_a_cell_keeps_both_nested_labels() {
+        let line = |word| control(&paragraph("", &text(word)));
+        let content = control(&[line("North"), line("South")].concat());
+        let size = (100.0, 50.0);
+        let member = shape((0.0, 0.0), size, &content);
+        let drawing = inline(size, [0.0; 4], &plain_group(size, &member));
+        let page = Page::of(&format!(
+            r#"<w:tbl><w:tblPr><w:tblW w:w="3000" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="3000"/></w:tblGrid><w:tr><w:tc>{}</w:tc></w:tr></w:tbl>{}"#,
+            paragraph("", &drawing),
+            paragraph("", &text("End")),
+        ));
+        assert_eq!(page.texts.len(), 3, "{:?}", page.texts);
+        assert!(page.text("North").1 < page.text("South").1);
+        assert!(page.text("South").1 < page.text("End").1);
+    }
+
+    #[test]
+    fn the_following_body_paragraph_keeps_its_page_break() {
+        let size = (120.0, 40.0);
+        let content = control(&paragraph("", &text("Monday")));
+        let member = shape((0.0, 0.0), size, &content);
+        let drawing = anchored(
+            (10.0, 0.0),
+            size,
+            "<wp:wrapNone/>",
+            &plain_group(size, &member),
+        );
+        let body = format!(
+            "{}<w:p><w:pPr><w:pageBreakBefore/></w:pPr>{}</w:p>",
+            paragraph("", &drawing),
+            text("Tuesday")
+        );
+        let package = hidden_drawing_tests::build_package(&body, None);
+        let (doc, _) = DocxParser
+            .parse(&package, &ConvertOptions::default())
+            .unwrap();
+        let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+        let second = crate::render::pdf::compiled_text_runs(&output.source, 1).unwrap();
+        assert_eq!(second.len(), 1);
+        assert_eq!(second[0].text, "Tuesday");
     }
 }
 

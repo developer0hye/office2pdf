@@ -1,0 +1,26 @@
+{
+  "name": "issue-3178-group-content-controls",
+  "base": "../../tests/fixtures/docx/issue-3178-group-content-controls.docx",
+  "part": "word/document.xml",
+  "factor": "Placement of the content control around the first label or its run",
+  "variants": [
+    {
+      "value": "plain",
+      "find": "<w:txbxContent><w:sdt><w:sdtPr><w:id w:val=\"21\"/><w:text/></w:sdtPr><w:sdtContent><w:p><w:pPr><w:spacing w:after=\"0\" w:before=\"0\" w:line=\"320\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Liberation Sans\" w:hAnsi=\"Liberation Sans\"/><w:b/><w:color w:val=\"173050\"/><w:sz w:val=\"28\"/></w:rPr><w:t>Morning</w:t></w:r></w:p></w:sdtContent></w:sdt></w:txbxContent>",
+      "replace": "<w:txbxContent><w:p><w:pPr><w:spacing w:after=\"0\" w:before=\"0\" w:line=\"320\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Liberation Sans\" w:hAnsi=\"Liberation Sans\"/><w:b/><w:color w:val=\"173050\"/><w:sz w:val=\"28\"/></w:rPr><w:t>Morning</w:t></w:r></w:p></w:txbxContent>",
+      "count": 1
+    },
+    {
+      "value": "wrapped",
+      "find": "<w:txbxContent><w:sdt><w:sdtPr><w:id w:val=\"21\"/><w:text/></w:sdtPr><w:sdtContent><w:p><w:pPr><w:spacing w:after=\"0\" w:before=\"0\" w:line=\"320\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Liberation Sans\" w:hAnsi=\"Liberation Sans\"/><w:b/><w:color w:val=\"173050\"/><w:sz w:val=\"28\"/></w:rPr><w:t>Morning</w:t></w:r></w:p></w:sdtContent></w:sdt></w:txbxContent>",
+      "replace": "<w:txbxContent><w:sdt><w:sdtPr><w:id w:val=\"22\"/></w:sdtPr><w:sdtContent><w:sdt><w:sdtPr><w:id w:val=\"21\"/><w:text/></w:sdtPr><w:sdtContent><w:p><w:pPr><w:spacing w:after=\"0\" w:before=\"0\" w:line=\"320\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Liberation Sans\" w:hAnsi=\"Liberation Sans\"/><w:b/><w:color w:val=\"173050\"/><w:sz w:val=\"28\"/></w:rPr><w:t>Morning</w:t></w:r></w:p></w:sdtContent></w:sdt></w:sdtContent></w:sdt></w:txbxContent>",
+      "count": 1
+    },
+    {
+      "value": "runlevel",
+      "find": "<w:txbxContent><w:sdt><w:sdtPr><w:id w:val=\"21\"/><w:text/></w:sdtPr><w:sdtContent><w:p><w:pPr><w:spacing w:after=\"0\" w:before=\"0\" w:line=\"320\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Liberation Sans\" w:hAnsi=\"Liberation Sans\"/><w:b/><w:color w:val=\"173050\"/><w:sz w:val=\"28\"/></w:rPr><w:t>Morning</w:t></w:r></w:p></w:sdtContent></w:sdt></w:txbxContent>",
+      "replace": "<w:txbxContent><w:p><w:pPr><w:spacing w:after=\"0\" w:before=\"0\" w:line=\"320\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/></w:pPr><w:sdt><w:sdtPr><w:id w:val=\"33\"/><w:text/></w:sdtPr><w:sdtContent><w:r><w:rPr><w:rFonts w:ascii=\"Liberation Sans\" w:hAnsi=\"Liberation Sans\"/><w:b/><w:color w:val=\"173050\"/><w:sz w:val=\"28\"/></w:rPr><w:t>Morning</w:t></w:r></w:sdtContent></w:sdt></w:p></w:txbxContent>",
+      "count": 1
+    }
+  ]
+}

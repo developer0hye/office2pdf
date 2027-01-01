@@ -13,7 +13,7 @@
 //! docx-rs drawing walk.
 
 use crate::parser::xml_util::OOXML_XML_VERSION;
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 
 use docx_rs::FromXML;
@@ -136,8 +136,9 @@ pub(in super::super) struct DrawingShapeContext {
     /// nothing.
     shapes: Vec<Option<FloatingShape>>,
     cursor: Cell<usize>,
-    wpg_drawings: Vec<Option<WpgDrawingInfo>>,
-    wpg_cursor: Cell<usize>,
+    // Each group is consumed once. Move its text boxes without copying their
+    // paragraphs, tables and nested content controls.
+    wpg_drawings: RefCell<std::vec::IntoIter<Option<WpgDrawingInfo>>>,
     canvas_image_offsets: Vec<Option<(f64, f64)>>,
     canvas_cursor: Cell<usize>,
 }
@@ -159,8 +160,9 @@ impl DrawingShapeContext {
             cursor: Cell::new(0),
             wpg_drawings: xml
                 .map(|xml| scan_wpg_drawings_with_theme(xml, theme_xml, &theme.line_styles))
-                .unwrap_or_default(),
-            wpg_cursor: Cell::new(0),
+                .unwrap_or_default()
+                .into_iter()
+                .into(),
             canvas_image_offsets: xml.map(scan_canvas_image_offsets).unwrap_or_default(),
             canvas_cursor: Cell::new(0),
         }
@@ -177,9 +179,7 @@ impl DrawingShapeContext {
     /// Advance once for every docx-rs `Drawing`, returning WPG children only
     /// when the matching raw drawing is a WordprocessingGroup.
     pub(in super::super) fn consume_wpg_drawing(&self) -> Option<WpgDrawingInfo> {
-        let index: usize = self.wpg_cursor.get();
-        self.wpg_cursor.set(index + 1);
-        self.wpg_drawings.get(index).cloned().flatten()
+        self.wpg_drawings.borrow_mut().next().flatten()
     }
 
     /// Return the selected picture's offset inside a WordprocessingCanvas.
@@ -1256,8 +1256,7 @@ fn scan_wpg_drawings_with_theme(
     theme_xml: Option<&str>,
     theme_line_styles: &[ThemeLineStyle],
 ) -> Vec<Option<WpgDrawingInfo>> {
-    let text_box_contents: Vec<Vec<docx_rs::DocumentChild>> = scan_wpg_text_box_contents(xml);
-    let mut text_box_cursor: usize = 0;
+    let mut text_box_contents = scan_wpg_text_box_contents(xml).into_iter();
     let theme_colors: HashMap<String, Color> =
         parse_theme_color_scheme(theme_xml.unwrap_or_default());
     let theme_aliases: HashMap<String, String> = HashMap::new();
@@ -1311,8 +1310,7 @@ fn scan_wpg_drawings_with_theme(
                         handle_wpg_start(
                             drawing,
                             element,
-                            &text_box_contents,
-                            &mut text_box_cursor,
+                            &mut text_box_contents,
                             theme_line_styles,
                         );
                     }
@@ -1458,8 +1456,7 @@ fn apply_wpg_color(drawing: &mut WpgDrawingBuilder, parsed: ParsedColor) {
 fn handle_wpg_start(
     drawing: &mut WpgDrawingBuilder,
     element: &BytesStart<'_>,
-    text_box_contents: &[Vec<docx_rs::DocumentChild>],
-    text_box_cursor: &mut usize,
+    text_box_contents: &mut impl Iterator<Item = Vec<docx_rs::DocumentChild>>,
     theme_line_styles: &[ThemeLineStyle],
 ) {
     match element.local_name().as_ref() {
@@ -1545,11 +1542,7 @@ fn handle_wpg_start(
         b"txbx" if drawing.child.is_some() => {
             if let Some(child) = drawing.child.as_mut() {
                 child.shape.has_text_box = true;
-                child.content = text_box_contents
-                    .get(*text_box_cursor)
-                    .cloned()
-                    .unwrap_or_default();
-                *text_box_cursor += 1;
+                child.content = text_box_contents.next().unwrap_or_default();
             }
         }
         b"bodyPr" if drawing.child.is_some() => {
@@ -1767,7 +1760,7 @@ fn scan_wpg_text_box_contents(xml: &str) -> Vec<Vec<docx_rs::DocumentChild>> {
             match &event {
                 Event::Start(element) => {
                     *depth += usize::from(element.local_name().as_ref() == b"txbxContent");
-                    let _ = writer.write_event(event.into_owned());
+                    let _ = writer.write_event(event);
                 }
                 Event::End(element)
                     if element.local_name().as_ref() == b"txbxContent" && *depth == 1 =>
@@ -1779,11 +1772,11 @@ fn scan_wpg_text_box_contents(xml: &str) -> Vec<Vec<docx_rs::DocumentChild>> {
                     if element.local_name().as_ref() == b"txbxContent" {
                         *depth -= 1;
                     }
-                    let _ = writer.write_event(event.into_owned());
+                    let _ = writer.write_event(event);
                 }
                 Event::Eof => break,
                 _ => {
-                    let _ = writer.write_event(event.into_owned());
+                    let _ = writer.write_event(event);
                 }
             }
             buffer.clear();
@@ -1825,18 +1818,7 @@ fn parse_wpg_text_box_document(inner_xml: Vec<u8>) -> Vec<docx_rs::DocumentChild
         r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><w:body>{inner}</w:body></w:document>"#
     );
     docx_rs::Document::from_xml(xml.as_bytes())
-        .map(|document| {
-            document
-                .children
-                .into_iter()
-                .filter(|child| {
-                    matches!(
-                        child,
-                        docx_rs::DocumentChild::Paragraph(_) | docx_rs::DocumentChild::Table(_)
-                    )
-                })
-                .collect()
-        })
+        .map(|document| document.children)
         .unwrap_or_default()
 }
 

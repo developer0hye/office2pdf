@@ -1,0 +1,119 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 288.0,
+        "x": 24.0,
+        "y": 19.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two 288 \u00d7 60 pt bands each have one-pixel contours along their upper, lower and right edges at 150 DPI. The mint and gold interiors match and the labels are fully visible."
+      },
+      "id": "p1-7ad479e45f4a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 288.0,
+        "x": 24.0,
+        "y": 79.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two 288 \u00d7 60 pt bands each have one-pixel contours along their upper, lower and right edges at 150 DPI. The mint and gold interiors match and the labels are fully visible."
+      },
+      "id": "p1-fce89a0773e8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 288.0,
+        "x": 24.0,
+        "y": 87.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two 288 \u00d7 60 pt bands each have one-pixel contours along their upper, lower and right edges at 150 DPI. The mint and gold interiors match and the labels are fully visible."
+      },
+      "id": "p1-42e04c2a960a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 288.0,
+        "x": 24.0,
+        "y": 147.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two 288 \u00d7 60 pt bands each have one-pixel contours along their upper, lower and right edges at 150 DPI. The mint and gold interiors match and the labels are fully visible."
+      },
+      "id": "p1-ae472896a610",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 59.52,
+        "width": 0.48,
+        "x": 312.0,
+        "y": 20.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two 288 \u00d7 60 pt bands each have one-pixel contours along their upper, lower and right edges at 150 DPI. The mint and gold interiors match and the labels are fully visible."
+      },
+      "id": "p1-607e977872ff",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 59.52,
+        "width": 0.48,
+        "x": 312.0,
+        "y": 88.32
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The two 288 \u00d7 60 pt bands each have one-pixel contours along their upper, lower and right edges at 150 DPI. The mint and gold interiors match and the labels are fully visible."
+      },
+      "id": "p1-74711c19594f",
+      "region": "bottom-right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 6,
+    "duplicate": 0,
+    "total": 6,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
