@@ -15,9 +15,9 @@ use crate::ir::{
     Chart, Color, Document, FixedElement, FixedElementKind, FixedPage, GradientFill,
     ImageClipShape, ImageCrop, ImageData, ImageFormat, Insets, LineCap, LineJoin, LineSpacing,
     List, ListItem, ListKind, ListLevelStyle, NumberingPattern, Page, PageSize, PairKerning,
-    Paragraph, ParagraphStyle, PatternFill, PatternPreset, Run, Shadow, Shape, ShapeKind, SmartArt,
-    SmartArtNode, StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel,
-    TableCell, TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextStyle, TopBevel,
+    Paragraph, ParagraphStyle, PatternFill, Run, Shadow, Shape, ShapeKind, SmartArt, SmartArtNode,
+    StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableBorderPaintModel, TableCell,
+    TableRow, TextBoxData, TextBoxVerticalAlign, TextDirection, TextStyle, TopBevel,
 };
 use crate::parser::Parser;
 use crate::parser::drawingml::{DeclaredFonts, is_color_element};

@@ -21,13 +21,14 @@ use quick_xml::events::{BytesStart, Event};
 
 use crate::ir::{
     ArrowHead, BorderLineStyle, BorderSide, Color, DrawingDescription, FloatingShape, FrameAnchor,
-    GradientFill, ImageCrop, Insets, LineCap, LineJoin, Shape, ShapeKind, Subpath,
+    GradientFill, ImageCrop, Insets, LineCap, LineJoin, PatternFill, Shape, ShapeKind, Subpath,
     TextBoxVerticalAlign, WrapMode,
 };
 use crate::parser::drawing_description::read_property;
 use crate::parser::drawingml::{
-    ParsedColor, SchemeColors, is_color_element, line_cap, mirror_outline, mirrored_angle,
-    parse_color_from_empty, parse_color_from_start, parse_theme_color_scheme,
+    ParsedColor, SchemeColors, empty_pattern_fill, is_color_element, line_cap, mirror_outline,
+    mirrored_angle, parse_color_from_empty, parse_color_from_start, parse_pattern_fill,
+    parse_theme_color_scheme,
 };
 use crate::parser::pptx::custom_geometry::parse_custom_geometry;
 use crate::parser::pptx::geometry_guides::ShapeExtent;
@@ -233,6 +234,7 @@ pub(super) struct ShapeBuilder {
     tail_arrow: bool,
     custom_subpaths: Vec<Subpath>,
     gradient_fill: Option<GradientFill>,
+    pattern_fill: Option<PatternFill>,
     body_inset_left_pt: Option<f64>,
     body_inset_top_pt: Option<f64>,
     body_inset_right_pt: Option<f64>,
@@ -241,6 +243,13 @@ pub(super) struct ShapeBuilder {
 }
 
 impl ShapeBuilder {
+    fn set_pattern(&mut self, pattern: Option<PatternFill>) {
+        // A direct pattern supersedes the solid colour on the style reference,
+        // even if its preset could not be decoded.
+        self.fill_none = pattern.is_none();
+        self.pattern_fill = pattern;
+    }
+
     /// Build a [`FloatingShape`] from the accumulated geometry, or `None` when
     /// this drawing is not a geometry-only shape (it is a picture or a text box,
     /// both handled by docx-rs).
@@ -272,7 +281,7 @@ impl ShapeBuilder {
             gradient.angle = mirrored_angle(gradient.angle, self.flip_h, self.flip_v);
         }
 
-        let fill: Option<Color> = if self.fill_none {
+        let fill: Option<Color> = if self.fill_none || self.pattern_fill.is_some() {
             None
         } else {
             gradient_fill
@@ -283,7 +292,12 @@ impl ShapeBuilder {
         // A shape with neither fill, stroke nor a line geometry would render as
         // nothing — skip it so we stay in sync with the renderer.
         let is_line: bool = matches!(kind, ShapeKind::Line { .. });
-        if fill.is_none() && gradient_fill.is_none() && stroke.is_none() && !is_line {
+        if fill.is_none()
+            && gradient_fill.is_none()
+            && self.pattern_fill.is_none()
+            && stroke.is_none()
+            && !is_line
+        {
             return None;
         }
 
@@ -292,7 +306,7 @@ impl ShapeBuilder {
                 kind,
                 fill,
                 gradient_fill,
-                pattern_fill: None,
+                pattern_fill: self.pattern_fill,
                 stroke,
                 rotation_deg: self.rotation_deg,
                 opacity: self.fill_opacity,
@@ -369,10 +383,8 @@ impl ShapeBuilder {
         (self.box_width_pt, self.box_height_pt)
     }
 
-    /// The outline and background a text box shape paints around its text.
-    /// `finish_with_text_box` discards a text box drawing, so the inline box of
-    /// issue #1690 resolves its frame from the same accumulated `a:ln` and
-    /// `a:solidFill` rather than parsing them a second way.
+    /// Standalone floating and inline boxes paint their own frame (#1690).
+    /// Reuse the shape's outline and resolve the fill to a single colour.
     pub(super) fn text_box_frame(
         &self,
         theme_line_styles: &[ThemeLineStyle],
@@ -380,11 +392,13 @@ impl ShapeBuilder {
         let fill: Option<Color> = if self.fill_none {
             None
         } else {
-            // TODO(gradients of text boxes): the box is painted in the first colour.
+            // TODO(complex text box paints): this frame stores only a solid
+            // colour. Use the pattern field or the first gradient stop.
             self.gradient_fill
                 .as_ref()
                 .and_then(|gradient| gradient.stops.first())
                 .map(|stop| stop.color)
+                .or_else(|| self.pattern_fill.as_ref().map(|pattern| pattern.background))
                 .or(self.fill_color)
         };
         (self.resolve_stroke(theme_line_styles), fill)
@@ -654,7 +668,7 @@ enum StyleReference {
 
 impl ShapeScanState {
     /// Feed a start element to the builder, tracking `spPr`/`ln` nesting. A colour, a
-    /// gradient or a custom geometry is read from `reader` up to its end.
+    /// gradient, pattern or custom geometry is read from `reader` up to its end.
     pub(super) fn start(
         &mut self,
         builder: Option<&mut ShapeBuilder>,
@@ -671,6 +685,12 @@ impl ShapeScanState {
                 let gradient = parse_docx_shape_gradient(reader, &theme.colors);
                 if let Some(builder) = builder {
                     builder.gradient_fill = gradient;
+                }
+            }
+            b"pattFill" if self.sppr_depth > 0 && self.line_depth == 0 => {
+                let pattern = parse_pattern_fill(reader, element, &theme.scheme());
+                if let Some(builder) = builder {
+                    builder.set_pattern(pattern);
                 }
             }
             b"custGeom" if self.sppr_depth > 0 => {
@@ -734,7 +754,7 @@ impl ShapeScanState {
         };
         if self.line_depth > 0 || self.reference == Some(StyleReference::Line) {
             builder.paint_line(color, parsed.alpha);
-        } else if builder.fill_color.is_none() {
+        } else if builder.fill_color.is_none() && builder.pattern_fill.is_none() {
             builder.fill_color = Some(color);
             builder.fill_opacity = parsed.alpha;
         }
@@ -846,6 +866,9 @@ pub(super) fn handle_geometry_element(
         // TODO(picture fills and fills of the group): they are not painted. They still keep the
         // fill of the style out.
         b"blipFill" | b"grpFill" if sppr_depth > 0 && line_depth == 0 => builder.fill_none = true,
+        b"pattFill" if sppr_depth > 0 && line_depth == 0 => {
+            builder.set_pattern(empty_pattern_fill(element));
+        }
         // A geometry-only shape has no text to inset, but the same `wps:wsp`
         // element states where a text box's paragraphs start (#1690).
         b"bodyPr" => builder.read_body_properties(element),
@@ -1276,8 +1299,8 @@ fn scan_wpg_drawings_with_theme(
                             reader.read_to_end(element.name()).is_ok()
                         }
                         b"custGeom" => consume_wpg_custom_geometry(drawing, &mut reader),
-                        b"gradFill" => {
-                            consume_wpg_gradient_fill(drawing, &mut reader, &theme_colors)
+                        b"gradFill" | b"pattFill" => {
+                            consume_wpg_fill(drawing, &mut reader, element, &scheme)
                         }
                         name if is_color_element(name) => {
                             consume_wpg_color(drawing, &mut reader, element, &scheme)
@@ -1364,10 +1387,11 @@ fn consume_wpg_custom_geometry(
     true
 }
 
-fn consume_wpg_gradient_fill(
+fn consume_wpg_fill(
     drawing: &mut WpgDrawingBuilder,
     reader: &mut quick_xml::Reader<&[u8]>,
-    theme_colors: &HashMap<String, Color>,
+    element: &BytesStart<'_>,
+    scheme: &SchemeColors<'_>,
 ) -> bool {
     let Some(child) = drawing.child.as_mut() else {
         return false;
@@ -1376,7 +1400,13 @@ fn consume_wpg_gradient_fill(
         return false;
     }
 
-    child.shape.gradient_fill = parse_docx_shape_gradient(reader, theme_colors);
+    if element.local_name().as_ref() == b"pattFill" {
+        child
+            .shape
+            .set_pattern(parse_pattern_fill(reader, element, scheme));
+    } else {
+        child.shape.gradient_fill = parse_docx_shape_gradient(reader, scheme.colors);
+    }
     true
 }
 
@@ -1418,6 +1448,7 @@ fn apply_wpg_color(drawing: &mut WpgDrawingBuilder, parsed: ParsedColor) {
         child.shape.paint_line(color, parsed.alpha);
     } else if (child.fill_reference_depth > 0 || child.shape_properties_depth > 0)
         && child.shape.fill_color.is_none()
+        && child.shape.pattern_fill.is_none()
     {
         child.shape.fill_color = Some(color);
         child.shape.fill_opacity = parsed.alpha;

@@ -252,6 +252,65 @@ pub(super) fn flow_page(document: &Document) -> &FlowPage {
     }
 }
 
+#[test]
+fn pattern_fills_paint_the_three_independent_header_anchors() {
+    use crate::ir::PatternPreset::{Cross, WideDownwardDiagonal, WideUpwardDiagonal};
+    let data = include_bytes!("../../../../tests/fixtures/docx/issue-3174-patterns.docx");
+    let (doc, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let header = flow_page(&doc).header.as_ref().unwrap();
+    let panels = [
+        (
+            24.0,
+            WideUpwardDiagonal,
+            Color::new(21, 47, 88),
+            Color::new(71, 187, 162),
+        ),
+        (
+            122.0,
+            WideDownwardDiagonal,
+            Color::new(127, 35, 85),
+            Color::new(228, 185, 87),
+        ),
+        (
+            220.0,
+            Cross,
+            Color::new(1, 59, 56),
+            Color::new(198, 223, 230),
+        ),
+    ];
+    assert_eq!(header.shapes.len(), panels.len());
+    for (anchor, (x, preset, fg, bg)) in header.shapes.iter().zip(panels) {
+        assert_eq!(anchor.frame.x, Some(x));
+        let HeaderFooterShapeContent::Shape(shape) = &anchor.content else {
+            panic!("expected a patterned rectangle");
+        };
+        let pattern = shape.pattern_fill.as_ref().unwrap();
+        assert_eq!(pattern.preset, preset);
+        assert_eq!((pattern.foreground, pattern.background), (fg, bg));
+        assert!(shape.fill.is_none() && shape.stroke.is_none());
+    }
+    let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+    assert_eq!(output.source.matches("tiling(").count(), 3);
+    // Writer's opaque panels use parallel hairlines 5 pt apart. On a
+    // 45-degree diagonal the intercepts are about 7.07 pt apart.
+    let tiles: Vec<&str> = output.source.split("tiling(size: (").skip(1).collect();
+    assert_eq!(tiles.len(), 3);
+    for (tile, pitch) in tiles.iter().zip([7.07, 7.07, 5.0]) {
+        let size: f64 = tile.split_once("pt").unwrap().0.parse().unwrap();
+        assert!((size - pitch).abs() < 0.04, "tile pitch {size}");
+        let weight: f64 = tile
+            .split_once("stroke: ")
+            .unwrap()
+            .1
+            .split_once("pt + ")
+            .unwrap()
+            .0
+            .parse()
+            .unwrap();
+        assert!((weight - 0.1).abs() < 0.025, "stroke width {weight}");
+    }
+}
+
 /// A story picture overlay's page-space top-left corner, its size, its wrap
 /// and whether it sits behind the text.
 type StoryPicture = ((f64, f64), (f64, f64), WrapMode, bool);

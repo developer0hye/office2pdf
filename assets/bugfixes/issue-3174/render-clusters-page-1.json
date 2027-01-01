@@ -1,0 +1,103 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 7488.2304,
+      "bbox_pt": {
+        "height": 128.64,
+        "width": 92.16,
+        "x": 219.84,
+        "y": 19.68
+      },
+      "disposition": {
+        "issue": "#3174",
+        "kind": "issue",
+        "note": "The dark green square grid on pale blue is lighter at 150 DPI and starts a half-cell from the edge. Both PDFs use 0.1 pt strokes on a 5 pt pitch."
+      },
+      "id": "p1-075e6d289d41",
+      "region": "right"
+    },
+    {
+      "area_pt2": 991.4112,
+      "bbox_pt": {
+        "height": 128.64,
+        "width": 92.16,
+        "x": 24.0,
+        "y": 19.68
+      },
+      "disposition": {
+        "issue": "#3174",
+        "kind": "issue",
+        "note": "Rising navy hairlines are present over mint. Their intersections with the panel edge drift as the viewer rounds the repeating tiles."
+      },
+      "id": "p1-764de5bedeff",
+      "region": "left"
+    },
+    {
+      "area_pt2": 524.6208,
+      "bbox_pt": {
+        "height": 93.12,
+        "width": 92.16,
+        "x": 121.92,
+        "y": 55.2
+      },
+      "disposition": {
+        "issue": "#3174",
+        "kind": "issue",
+        "note": "Falling plum diagonals cross the gold field. Phase differs near the ends of the lines. The field and both outline-free edges are present."
+      },
+      "id": "p1-f6c710493049",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 492.8256,
+      "bbox_pt": {
+        "height": 85.44,
+        "width": 92.16,
+        "x": 121.92,
+        "y": 19.68
+      },
+      "disposition": {
+        "issue": "#3174",
+        "kind": "issue",
+        "note": "Falling plum diagonals cross the gold field. Phase differs near the ends of the lines. The field and both outline-free edges are present."
+      },
+      "id": "p1-e97956f160f7",
+      "region": "top"
+    },
+    {
+      "area_pt2": 88.4736,
+      "bbox_pt": {
+        "height": 92.64,
+        "width": 92.16,
+        "x": 121.92,
+        "y": 48.0
+      },
+      "disposition": {
+        "issue": "#3174",
+        "kind": "issue",
+        "note": "Falling plum diagonals cross the gold field. Phase differs near the ends of the lines. The field and both outline-free edges are present."
+      },
+      "id": "p1-4a965422e084",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 5,
+    "duplicate": 0,
+    "total": 5,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

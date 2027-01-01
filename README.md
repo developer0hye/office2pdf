@@ -151,6 +151,10 @@ When constructing `ir::GradientStop`, set `opacity` to `None` for an opaque
 stop or `Some(value)` from 0.0 (clear) to 1.0 (opaque). The renderer applies
 any whole-fill opacity to all stops.
 
+Use `ir::PatternFill::new(preset, foreground, background)` for an opaque
+pattern. Struct literals also need `foreground_opacity` and `background_opacity`.
+Both accept `None` for opaque or `Some(value)` from 0.0 to 1.0.
+
 ### CLI
 
 ```sh
@@ -542,9 +546,14 @@ Picture outlines in PPTX and cached DOCX drawings retain ellipse, rounded-rectan
 and custom-path geometry, line opacity, and picture flips/rotation.
 PPTX and DOCX shapes and PPTX backgrounds preserve `<a:alpha>` on individual
 linear gradient stops. Opacity changes evenly between stops. PPTX shapes also
-honour opacity on solid fills, outlines and `<p:style>` references. For
-archival output with transparency, use PDF/A-2b or a later compatible profile.
-PDF/A-1a and PDF/A-1b exports fail when a gradient requires transparency.
+honour opacity on solid fills, outlines and `<p:style>` references.
+
+DOCX and PPTX shapes with `<a:pattFill>` use a repeating vector motif over
+the background colour. Each paint has its own opacity. Pattern spacing and
+line weights are approximate. Standalone text boxes in the DOCX body use
+only the background colour. For archival output with transparency, use
+PDF/A-2b or a later compatible profile. PDF/A-1a and PDF/A-1b exports fail
+when a gradient or pattern requires transparency.
 
 Outer shadows use the opacity of a solid fill and its outline independently.
 An unfilled shape casts a ring under its outline. Shadows still ignore changes

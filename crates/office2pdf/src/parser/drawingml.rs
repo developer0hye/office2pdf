@@ -15,7 +15,8 @@ use quick_xml::events::{BytesStart, Event};
 
 use self::preset_colors::preset_color;
 use crate::ir::{
-    Color, DeclaredFontClass, GradientFill, GradientStop, ImageFormat, LineCap, ShapeKind,
+    Color, DeclaredFontClass, GradientFill, GradientStop, ImageFormat, LineCap, PatternFill,
+    PatternPreset, ShapeKind,
 };
 use crate::parser::xml_util::{get_attr_i64, get_attr_str, parse_hex_color};
 
@@ -380,6 +381,73 @@ pub(crate) fn parse_color_from_start(
     let color = base_color.map(|base| apply_color_transforms(base, &transforms));
 
     ParsedColor { color, alpha }
+}
+
+/// An explicit pattern replaces the style's fill even when one of its colours
+/// is omitted. A self-closing element uses both defaults.
+pub(crate) fn empty_pattern_fill(element: &BytesStart<'_>) -> Option<PatternFill> {
+    let preset = PatternPreset::from_ooxml(&get_attr_str(element, b"prst")?)?;
+    Some(PatternFill::new(preset, Color::black(), Color::white()))
+}
+
+/// Consume the whole fill so its colours can never become the enclosing
+/// shape's solid paint, even if the preset is unknown (#3174).
+pub(crate) fn parse_pattern_fill(
+    reader: &mut Reader<&[u8]>,
+    element: &BytesStart<'_>,
+    scheme: &SchemeColors<'_>,
+) -> Option<PatternFill> {
+    let Some(mut pattern) = empty_pattern_fill(element) else {
+        let _ = reader.read_to_end(element.name());
+        return None;
+    };
+    loop {
+        match reader.read_event().ok()? {
+            Event::Start(child) => {
+                let foreground = match child.local_name().as_ref() {
+                    b"fgClr" => true,
+                    b"bgClr" => false,
+                    _ => {
+                        reader.read_to_end(child.name()).ok()?;
+                        continue;
+                    }
+                };
+                let parsed = pattern_color(reader, scheme)?;
+                if let Some(color) = parsed.color {
+                    if foreground {
+                        pattern.foreground = color;
+                        pattern.foreground_opacity = parsed.alpha;
+                    } else {
+                        pattern.background = color;
+                        pattern.background_opacity = parsed.alpha;
+                    }
+                }
+            }
+            Event::End(_) => return Some(pattern),
+            Event::Eof => return None,
+            _ => {}
+        }
+    }
+}
+
+fn pattern_color(reader: &mut Reader<&[u8]>, scheme: &SchemeColors<'_>) -> Option<ParsedColor> {
+    let mut color = ParsedColor::default();
+    loop {
+        match reader.read_event().ok()? {
+            Event::Start(child) if is_color_element(child.local_name().as_ref()) => {
+                color = parse_color_from_start(reader, &child, scheme);
+            }
+            Event::Empty(child) if is_color_element(child.local_name().as_ref()) => {
+                color = parse_color_from_empty(&child, scheme);
+            }
+            Event::Start(child) => {
+                reader.read_to_end(child.name()).ok()?;
+            }
+            Event::End(_) => return Some(color),
+            Event::Eof => return None,
+            _ => {}
+        }
+    }
 }
 
 /// Read through the end of `a:gradFill`. Shapes, slide backgrounds and theme

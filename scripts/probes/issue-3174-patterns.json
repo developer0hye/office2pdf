@@ -1,0 +1,32 @@
+{
+  "name": "issue-3174-patterns",
+  "base": "../../tests/fixtures/docx/issue-3174-patterns.docx",
+  "part": "word/header1.xml",
+  "factor": "background",
+  "variants": [
+    {
+      "value": "7827B0",
+      "find": "val=\"47BBA2\"",
+      "replace": "val=\"7827B0\"",
+      "count": 1
+    },
+    {
+      "value": "0A4B79",
+      "find": "val=\"47BBA2\"",
+      "replace": "val=\"0A4B79\"",
+      "count": 1
+    },
+    {
+      "value": "FF8081",
+      "find": "val=\"47BBA2\"",
+      "replace": "val=\"FF8081\"",
+      "count": 1
+    },
+    {
+      "value": "FFFFFF",
+      "find": "val=\"47BBA2\"",
+      "replace": "val=\"FFFFFF\"",
+      "count": 1
+    }
+  ]
+}

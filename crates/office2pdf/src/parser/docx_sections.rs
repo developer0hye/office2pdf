@@ -2113,6 +2113,13 @@ fn line_reference(element: &quick_xml::events::BytesStart<'_>) -> Option<(usize,
 }
 
 impl HfAnchorBox {
+    fn set_pattern(&mut self, pattern: Option<crate::ir::PatternFill>) {
+        self.fill.paint = HfPaint::Painted(None);
+        self.shape
+            .get_or_insert_with(default_anchor_shape)
+            .pattern_fill = pattern;
+    }
+
     fn visible_in_story(&self) -> bool {
         !self.hidden && self.story_paragraph_index.is_some()
     }
@@ -2531,6 +2538,10 @@ fn scan_hf_anchors(
     // whether it is hidden; a drawing nested in its text box has another.
     let mut reads_doc_pr: bool = false;
     let empty_color_aliases: HashMap<String, String> = HashMap::new();
+    let scheme = crate::parser::drawingml::SchemeColors {
+        colors: theme_colors,
+        aliases: &empty_color_aliases,
+    };
     loop {
         let start = reader.buffer_position() as usize;
         match reader.read_event() {
@@ -2662,9 +2673,15 @@ fn scan_hf_anchors(
                         anchor.fill.paint = HfPaint::Nothing;
                     }
                 }
-                // TODO(header pattern and picture fills): neither is drawn, but
-                // both still override the style's fill.
-                b"pattFill" | b"blipFill" | b"grpFill" if in_shape_properties => {
+                b"pattFill" if in_shape_properties => {
+                    let pattern =
+                        crate::parser::drawingml::parse_pattern_fill(&mut reader, element, &scheme);
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.set_pattern(pattern);
+                    }
+                }
+                // TODO(picture and group fills): both override the style's fill.
+                b"blipFill" | b"grpFill" if in_shape_properties => {
                     if let Some(anchor) = current.as_mut() {
                         anchor.fill.paint = HfPaint::Painted(None);
                     }
@@ -2672,10 +2689,6 @@ fn scan_hf_anchors(
                 name if crate::parser::drawingml::is_color_element(name)
                     && color_target.is_some() =>
                 {
-                    let scheme = crate::parser::drawingml::SchemeColors {
-                        colors: theme_colors,
-                        aliases: &empty_color_aliases,
-                    };
                     let parsed = crate::parser::drawingml::parse_color_from_start(
                         &mut reader,
                         element,
@@ -2688,9 +2701,8 @@ fn scan_hf_anchors(
                     }
                 }
                 b"bodyPr" => read_body_insets(element, current.as_mut()),
-                // The geometry and the fill are separate subtrees of the same
-                // `<wps:spPr>`; either can be absent, and a shape needs both
-                // before it is worth drawing (issue #961).
+                // Geometry and paint are independent in `wps:spPr`. Geometry
+                // defaults to a rectangle. A fill or an outline makes it visible.
                 // `<a:xfrm rot>` is in 60000ths of a degree. The footer band
                 // of #841 is the header's wedge at `rot="10800000"` — 180
                 // degrees — so dropping it mirrors the band (issue #961).
@@ -2808,6 +2820,15 @@ fn scan_hf_anchors(
                 }
             }
             Ok(Event::Empty(ref element))
+                if element.local_name().as_ref() == b"pattFill"
+                    && in_shape_properties
+                    && line_depth == 0 =>
+            {
+                if let Some(anchor) = current.as_mut() {
+                    anchor.set_pattern(crate::parser::drawingml::empty_pattern_fill(element));
+                }
+            }
+            Ok(Event::Empty(ref element))
                 if element.local_name().as_ref() == b"grpFill" && in_shape_properties =>
             {
                 if let Some(anchor) = current.as_mut() {
@@ -2818,10 +2839,6 @@ fn scan_hf_anchors(
                 if crate::parser::drawingml::is_color_element(element.local_name().as_ref())
                     && color_target.is_some() =>
             {
-                let scheme = crate::parser::drawingml::SchemeColors {
-                    colors: theme_colors,
-                    aliases: &empty_color_aliases,
-                };
                 let parsed = crate::parser::drawingml::parse_color_from_empty(element, &scheme);
                 if let (Some(anchor), Some(target), Some(color)) =
                     (current.as_mut(), color_target, parsed.color)
@@ -3438,7 +3455,7 @@ mod anchor_tests {
             ("", &theme_fill, Some((Color::new(0xA5, 0xA5, 0xA5), None))),
             ("", ACCENT_LINE_REFERENCE, None),
             ("<a:noFill/>", &theme_fill, None),
-            // Not drawn yet, but not the style's fill either.
+            // A pattern paints separately from the style's solid fill.
             (
                 r#"<a:pattFill prst="pct50"><a:fgClr><a:srgbClr val="FF0000"/></a:fgClr></a:pattFill>"#,
                 &theme_fill,
@@ -3462,6 +3479,24 @@ mod anchor_tests {
                 expected,
                 "{fill}"
             );
+        }
+    }
+
+    #[test]
+    fn a_pattern_fill_on_a_footer_text_box_wins_over_the_theme() {
+        let geometry = NO_FILL.trim_end_matches("<a:noFill/>");
+        let style = ACCENT_LINE_REFERENCE.replace(r#"fillRef idx="0""#, r#"fillRef idx="1""#);
+        for fill in [
+            r#"<a:pattFill prst="pct50"/>"#,
+            r#"<a:pattFill prst="pct50"></a:pattFill>"#,
+        ] {
+            let properties = format!("{geometry}{fill}<a:ln><a:noFill/></a:ln>");
+            let shape = text_box_shape(&properties, &style, "<w:p/>").unwrap();
+            let pattern = shape.pattern_fill.unwrap();
+            assert_eq!(pattern.preset, crate::ir::PatternPreset::Percent50);
+            assert_eq!(pattern.foreground, Color::black());
+            assert_eq!(pattern.background, Color::white());
+            assert_eq!(shape.fill, None);
         }
     }
 
