@@ -130,17 +130,17 @@ fallback_title: string | null,
  */
 first_pages: number | null, 
 /**
- * Enable bounded-layout mode for large XLSX files.
- * XLSX rows are parsed into IR, then compiled in page-aligned chunks to
- * bound peak Typst layout memory.
- * Each chunk is compiled independently and the resulting PDFs are merged.
- * Requires the `pdf-ops` feature for PDF merging.
+ * Compile XLSX rows in page-aligned chunks to limit Typst layout memory.
+ * Requires the `pdf-ops` feature for merging the resulting PDFs.
+ * With `tagged`, `pdf_ua` or any `pdf_standard`, the converter warns
+ * and exports the workbook in one pass to preserve document structure
+ * and metadata. This can use more memory.
  */
 streaming: boolean, 
 /**
  * Target row count for each streaming compilation chunk. The converter
  * extends a chunk to the end of its current PDF page. Defaults to 1000 if `None`.
- * Only used when `streaming` is `true`.
+ * Ignored when the workbook is exported in one pass.
  */
 streaming_chunk_size: number | null, 
 /**

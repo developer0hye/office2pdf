@@ -247,10 +247,28 @@ fn convert_document(
         return Err(ConvertError::UnsupportedEncryption);
     }
 
+    // The page merger rebuilds the catalog without a structure tree or
+    // standards metadata. Choose a single export before planning chunks.
     #[cfg(feature = "pdf-ops")]
-    if options.streaming && format == Format::Xlsx {
-        return convert_bytes_streaming_xlsx(data, options, file_title);
-    }
+    let streaming_warning = if options.streaming && format == Format::Xlsx {
+        if !options.writes_tags() && options.pdf_standard.is_none() {
+            return convert_bytes_streaming_xlsx(data, options, file_title);
+        }
+        tracing::info!(
+            tagged = options.tagged,
+            pdf_ua = options.pdf_ua,
+            pdf_standard = ?options.pdf_standard,
+            "using a single XLSX export to preserve PDF structure and metadata"
+        );
+        Some(ConvertWarning::FallbackUsed {
+            format: "XLSX".into(),
+            from: "streaming workbook".into(),
+            to: "one document to preserve PDF tags or standards metadata (may use more memory)"
+                .into(),
+        })
+    } else {
+        None
+    };
 
     let total_start: Instant = Instant::now();
     let input_size_bytes = data.len() as u64;
@@ -286,6 +304,8 @@ fn convert_document(
         }
     };
     let parse_duration = parse_start.elapsed();
+    #[cfg(feature = "pdf-ops")]
+    warnings.extend(streaming_warning);
     settle_title(&mut doc.metadata, options, file_title)?;
     extend_document_fonts(&mut additional_fonts, &doc);
 
@@ -874,8 +894,6 @@ fn convert_bytes_streaming_xlsx(
         pages_before: 0,
         page_total: planned_chunks.iter().map(|chunk| chunk.page_count).sum(),
     };
-    // Tagged workbooks keep blank pages, so the plan is already the
-    // final page count whenever tags are required or requested.
     let page_limit = render::pdf::checked_page_limit(
         options.first_pages,
         output_part.page_total,

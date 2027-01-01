@@ -88,7 +88,9 @@ pub fn page_count(input: &[u8]) -> Result<u32, ConvertError> {
 /// Merge multiple PDFs into a single PDF.
 ///
 /// Each element of `inputs` is the raw bytes of a PDF file.
-/// Returns the merged PDF bytes.
+/// A single input is returned unchanged. Merging multiple inputs creates
+/// a new catalog with just the page tree. It discards document-level tags
+/// and metadata, including PDF/A and PDF/UA identification.
 pub fn merge(inputs: &[&[u8]]) -> Result<Vec<u8>, ConvertError> {
     if inputs.is_empty() {
         return Err(ConvertError::Parse("no input PDFs to merge".to_string()));
