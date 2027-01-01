@@ -5235,7 +5235,7 @@ fn test_generic_table_cell_hangul_run_keeps_bold_when_font_needs_substitution() 
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn small_malgun_sheet_baselines_match_native_isolated_rows() {
-    if crate::render::pdf::font_line_metrics_em("Malgun Gothic").is_none() {
+    if !crate::test_support::has_own_face("Malgun Gothic") {
         return;
     }
     let data = include_bytes!("../../../../tests/visual_audits/issue-1815/source.xlsx");
@@ -5690,10 +5690,10 @@ fn issue_2034_fixture_preserves_leading_mark_before_following_text() {
 #[test]
 fn a_picture_anchored_to_a_blank_cell_line_stands_where_word_has_it() {
     use crate::parser::Parser;
-    use crate::render::pdf::{PaintedKind, compiled_paint_sequence, font_line_metrics_em};
+    use crate::render::pdf::{PaintedKind, compiled_paint_sequence};
 
     // The marks are in Cambria, whose lines another face does not have.
-    if font_line_metrics_em("Cambria").is_none() {
+    if !crate::test_support::has_own_face("Cambria") {
         return;
     }
     let fixture: &[u8] =
@@ -6052,7 +6052,7 @@ fn fitted_budget_placed_cells_start_at_native_edges_in_every_format_section() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn tight_merged_expense_labels_keep_native_baselines() {
-    if crate::render::pdf::font_line_metrics_em("Arial").is_none() {
+    if !crate::test_support::has_own_face("Arial") {
         return;
     }
     let data = include_bytes!(

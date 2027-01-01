@@ -5613,15 +5613,22 @@ fn a_hard_broken_slide_line_advances_by_its_own_font_size() {
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn mixed_size_hard_breaks_round_each_lines_own_seat() {
+    // A build without embedded fonts can lack both the requested face and
+    // the default face. Keep exercising the model for every resolved family.
+    let mut measured_embedded_family = false;
     for (family, sizes_pt) in [
+        ("office2pdf absent slide face", [20.0_f64, 10.0, 20.0]),
+        ("Libertinus Serif", [20.0_f64, 10.0, 20.0]),
         ("Arial", [20.0_f64, 10.0, 20.0]),
         ("Georgia", [20.0_f64, 10.0, 20.0]),
         ("Verdana", [20.0_f64, 10.0, 20.0]),
         ("Arial", [30.0_f64, 10.0, 30.0]),
     ] {
+        let Some((plain_ascent_em, _)) = crate::render::pdf::powerpoint_line_box_em(family) else {
+            continue;
+        };
         let baselines = hard_broken_slide_baselines(family, &sizes_pt, true);
-        let (plain_ascent_em, _) = crate::render::pdf::powerpoint_line_box_em(family)
-            .unwrap_or_else(|| panic!("the {family} line metrics must resolve"));
+        measured_embedded_family |= family == "Libertinus Serif";
         let line_box_pt = |size_pt: f64| -> (f64, f64) {
             let (top_em, bottom_em) =
                 powerpoint_percentage_line_box_em(plain_ascent_em, size_pt, 1.0);
@@ -5646,6 +5653,12 @@ fn mixed_size_hard_breaks_round_each_lines_own_seat() {
                 sizes[1],
             );
         }
+    }
+    if cfg!(feature = "embedded-fonts") {
+        assert!(
+            measured_embedded_family,
+            "the embedded face must exercise the model"
+        );
     }
 }
 
