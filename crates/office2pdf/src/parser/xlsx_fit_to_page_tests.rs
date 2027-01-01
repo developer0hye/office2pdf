@@ -1,5 +1,47 @@
 use super::*;
 
+fn worksheet_print_percentage(xml: &str) -> Option<u32> {
+    worksheet_print_setup(xml).print_percentage
+}
+
+fn worksheet_fit_to_page(xml: &str) -> Option<(u32, u32)> {
+    let setup = worksheet_print_setup(xml);
+    setup
+        .fits_to_page
+        .then_some((setup.pages_wide, setup.pages_tall))
+}
+
+fn worksheet_header_footer_scales_with_doc(xml: &str) -> bool {
+    worksheet_print_setup(xml).header_footer_scales_with_doc
+}
+
+#[test]
+fn first_page_number_only_uses_the_sheets_active_setup() {
+    let start = |xml: &str| worksheet_print_setup(xml).first_page_number;
+    let saved_view = r#"<customSheetViews><customSheetView guid="{00000000-0000-0000-0000-000000000000}">
+        <pageSetup useFirstPageNumber="1" firstPageNumber="75"/>
+    </customSheetView></customSheetViews>"#;
+    let xml = format!(r#"<worksheet><sheetData/>{saved_view}</worksheet>"#);
+    assert_eq!(start(&xml), None);
+    for (value, expected) in [
+        ("0", Some(0)),
+        ("32767", Some(32767)),
+        ("4294934529", Some(-32767)),
+        ("32768", None),
+        ("4294934528", None),
+        ("invalid", None),
+    ] {
+        let setup = format!(
+            r#"<pageSetup useFirstPageNumber="true" firstPageNumber="{value}"></pageSetup>"#
+        );
+        assert_eq!(
+            start(&xml.replace("</worksheet>", &format!("{setup}</worksheet>"))),
+            expected,
+            "{value}"
+        );
+    }
+}
+
 const FITTING: &str = r#"<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>
   <sheetData/>

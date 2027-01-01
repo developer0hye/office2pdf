@@ -137,6 +137,12 @@ also request tags, PDF/A or PDF/UA, the converter warns and exports the
 whole workbook at once to preserve its structure and metadata. This can
 use more memory.
 
+XLSX headers and footers share one page sequence across printed sheets and
+streaming chunks. The first printed sheet's enabled **First page number**
+sets the starting label for `&P` (default 1). `&N` counts the pages in the
+full layout. The parser exposes the start as
+`ir::StyleSheet::sheet_first_page_number` (`None` for automatic numbering).
+
 ### CLI
 
 ```sh

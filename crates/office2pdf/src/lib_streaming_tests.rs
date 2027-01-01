@@ -237,6 +237,8 @@ fn test_streaming_keeps_one_page_when_every_page_is_blank() {
 #[derive(Clone, Copy, Default)]
 struct TestSheet {
     name: &'static str,
+    hidden: bool,
+    row_breaks: &'static [u32],
     /// Rows of three cells each; an A4 page holds about fifty.
     rows: u32,
     /// Whether `AZ1` holds text, which puts blank pages between it and `A1`.
@@ -249,6 +251,15 @@ fn build_workbook(sheets: &[TestSheet]) -> Vec<u8> {
     let mut book = umya_spreadsheet::new_file_empty_worksheet();
     for test_sheet in sheets {
         let sheet = book.new_sheet(test_sheet.name).unwrap();
+        if test_sheet.hidden {
+            sheet.set_state(umya_spreadsheet::SheetStateValues::Hidden);
+        }
+        for &row in test_sheet.row_breaks {
+            let mut brk = umya_spreadsheet::Break::default();
+            brk.set_id(row);
+            brk.set_manual_page_break(true);
+            sheet.get_row_breaks_mut().add_break_list(brk);
+        }
         for row in 1..=test_sheet.rows {
             for col in 1..=3 {
                 sheet
@@ -301,6 +312,146 @@ fn page_texts_streamed_like_batch(data: &[u8], options: &config::ConvertOptions)
         );
     }
     batch_texts
+}
+
+/// Add page setup attributes the workbook writer does not expose.
+fn with_page_setups(data: &[u8], attributes: &[&str]) -> Vec<u8> {
+    let mut archive = parser::open_zip(data).unwrap();
+    let mut parts = std::collections::HashMap::new();
+    for (index, attributes) in attributes.iter().enumerate() {
+        if attributes.is_empty() {
+            continue;
+        }
+        let path = format!("xl/worksheets/sheet{}.xml", index + 1);
+        let mut xml = parser::xlsx::cond_fmt_raw::read_zip_text(&mut archive, &path).unwrap();
+        assert!(!xml.contains("<pageSetup"));
+        let position = xml
+            .find("<headerFooter")
+            .or_else(|| xml.find("</worksheet>"))
+            .unwrap();
+        xml.insert_str(position, &format!("<pageSetup {attributes}/>"));
+        parts.insert(path, xml.into_bytes());
+    }
+    parser::replace_zip_parts(&mut archive, &parts).unwrap()
+}
+
+#[test]
+fn first_page_number_changes_the_label_but_keeps_the_total() {
+    let data = include_bytes!("../../../tests/fixtures/xlsx/issue-2993-first-page-number.xlsx");
+    let texts = page_texts_streamed_like_batch(data, &ConvertOptions::default());
+    assert_eq!(texts.len(), 2);
+    assert!(texts[0].contains("Page10of2"), "{}", texts[0]);
+    assert!(texts[1].contains("Page11of2"), "{}", texts[1]);
+}
+
+/// Excel for Mac printed the two three-page sheets of #2993 as 10 through
+/// 15 of 6, including the sheet whose own start was 50.
+#[test]
+fn first_page_number_follows_the_first_printed_sheet_across_chunks() {
+    let workbook = build_workbook(&[
+        TestSheet {
+            name: "Private",
+            rows: 1,
+            hidden: true,
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Unused",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "East",
+            rows: 72,
+            row_breaks: &[24, 48],
+            footer: "&RPage [&P] of [&N]",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "West",
+            rows: 72,
+            row_breaks: &[24, 48],
+            header: "&LPage [&P] of [&N]",
+            ..Default::default()
+        },
+    ]);
+    let data = with_page_setups(
+        &workbook,
+        &[
+            r#"firstPageNumber="30" useFirstPageNumber="1""#,
+            r#"firstPageNumber="40" useFirstPageNumber="1""#,
+            r#"firstPageNumber="10" useFirstPageNumber="1""#,
+            r#"firstPageNumber="50" useFirstPageNumber="true""#,
+        ],
+    );
+    for (sheet_names, first, total) in [(None, 10, 6), (Some(vec!["West".to_owned()]), 50, 3)] {
+        let options = ConvertOptions {
+            sheet_names,
+            ..Default::default()
+        };
+        let texts = page_texts_streamed_like_batch(&data, &options);
+        assert_eq!(texts.len(), total);
+        for (index, text) in texts.iter().enumerate() {
+            assert!(
+                text.contains(&format!("Page[{}]of[{total}]", first + index)),
+                "{text}"
+            );
+        }
+    }
+}
+
+#[test]
+fn first_page_number_comes_from_the_cover_even_without_a_field() {
+    let workbook = build_workbook(&[
+        TestSheet {
+            name: "Cover",
+            rows: 1,
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Data",
+            rows: 1,
+            footer: "&CPage [&P] of [&N]",
+            ..Default::default()
+        },
+    ]);
+    for (cover, expected) in [
+        (r#"firstPageNumber="26" useFirstPageNumber="true""#, 27),
+        (r#"firstPageNumber="26" useFirstPageNumber="0""#, 2),
+        (r#"firstPageNumber="26""#, 2),
+        (r#"useFirstPageNumber="1""#, 2),
+        ("", 2),
+    ] {
+        let data = with_page_setups(
+            &workbook,
+            &[cover, r#"firstPageNumber="50" useFirstPageNumber="1""#],
+        );
+        let texts = page_texts_streamed_like_batch(&data, &ConvertOptions::default());
+        assert_eq!(texts.len(), 2);
+        assert!(
+            texts[1].contains(&format!("Page[{expected}]of[2]")),
+            "{cover}: {}",
+            texts[1]
+        );
+    }
+}
+
+#[test]
+fn first_page_number_can_cross_zero_in_excel_signed_range() {
+    let data = with_page_setups(
+        &build_workbook(&[TestSheet {
+            name: "Chapters",
+            rows: 72,
+            row_breaks: &[24, 48],
+            header: "&CPage [&P] of [&N]",
+            ..Default::default()
+        }]),
+        &[r#"firstPageNumber="4294967295" useFirstPageNumber="1""#],
+    );
+    let texts = page_texts_streamed_like_batch(&data, &ConvertOptions::default());
+    assert_eq!(texts.len(), 3);
+    for (text, number) in texts.iter().zip([-1, 0, 1]) {
+        assert!(text.contains(&format!("Page[{number}]of[3]")), "{text}");
+    }
 }
 
 /// A chunk is laid out alone, so its own page counter restarts at one and ends

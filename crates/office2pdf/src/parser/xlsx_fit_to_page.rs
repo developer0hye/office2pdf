@@ -1,7 +1,9 @@
 use std::collections::HashMap;
 
 use quick_xml::Reader;
-use quick_xml::events::Event;
+use quick_xml::events::{BytesStart, Event};
+
+use crate::parser::xml_util::get_attr_str;
 
 use super::cond_fmt_raw::{
     parse_relationships, parse_sheet_relationships, read_zip_text, worksheet_path,
@@ -27,7 +29,7 @@ pub(super) const PRINT_PERCENTAGE_RANGE: std::ops::RangeInclusive<u32> = 10..=40
 /// The percentage that prints a sheet at its declared size.
 const UNSCALED_PRINT_PERCENTAGE: u32 = 100;
 
-/// Worksheet print scaling mode and header/footer scaling policy.
+/// Worksheet print scaling, page numbering and printer policy.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct SheetPrintSetup {
     /// Whether fit-to-page overrides an explicit print percentage.
@@ -43,6 +45,9 @@ pub(crate) struct SheetPrintSetup {
     /// absent attribute, an out-of-range one, and a declared 100 — none of
     /// which changes a printed dimension.
     pub(crate) print_percentage: Option<u32>,
+    /// The enabled `firstPageNumber` of this sheet. Only the first printed
+    /// sheet supplies the starting number of a workbook export (issue #2993).
+    pub(crate) first_page_number: Option<i32>,
     /// `headerFooter/@scaleWithDoc`, which defaults to `1` — Excel shrinks the
     /// header and footer with the sheet unless the file opts out
     /// (ECMA-376 §18.3.1.46, issue #940).
@@ -62,9 +67,9 @@ pub(crate) struct SheetPrintSetup {
 /// umya-spreadsheet models `<pageSetup>` but not `<sheetPr>`, and it cannot
 /// tell an absent `fitToWidth`, `fitToHeight` or `scale` from an explicit zero
 /// — all read back as 0 — so all four are read from the archive directly.
-/// `<headerFooter>`'s
-/// `scaleWithDoc` is read in the same pass for the same reason: the struct
-/// umya exposes carries only the section strings.
+/// The package also supplies the first page number and its enable flag,
+/// and `scaleWithDoc` on `<headerFooter>`. The header/footer model in umya
+/// carries only the section strings.
 pub(crate) fn sheets_print_setup(data: &[u8]) -> HashMap<String, SheetPrintSetup> {
     let mut setups: HashMap<String, SheetPrintSetup> = HashMap::new();
     let Ok(mut archive) = crate::parser::open_zip(data) else {
@@ -85,179 +90,98 @@ pub(crate) fn sheets_print_setup(data: &[u8]) -> HashMap<String, SheetPrintSetup
         let Some(worksheet_xml) = read_zip_text(&mut archive, &worksheet_path(target)) else {
             continue;
         };
-        let fit = worksheet_fit_to_page(&worksheet_xml);
-        let (pages_wide, pages_tall) = fit.unwrap_or((0, 0));
-        setups.insert(
-            sheet_name,
-            SheetPrintSetup {
-                fits_to_page: fit.is_some(),
-                pages_wide,
-                pages_tall,
-                print_percentage: worksheet_print_percentage(&worksheet_xml),
-                header_footer_scales_with_doc: worksheet_header_footer_scales_with_doc(
-                    &worksheet_xml,
-                ),
-                declines_printer_defaults: sheet_page_setup_attribute(
-                    &worksheet_xml,
-                    b"usePrinterDefaults",
-                )
-                .is_some_and(|value| matches!(value.trim(), "0" | "false")),
-            },
-        );
+        setups.insert(sheet_name, worksheet_print_setup(&worksheet_xml));
     }
     setups
 }
 
-/// `(fitToWidth, fitToHeight)` for one worksheet part, or `None` when it does
-/// not fit to page.
-///
-/// `<pageSetUpPr>` precedes `<sheetData>` and `<pageSetup>` follows it, so the
-/// whole part is scanned rather than stopping at the cells.
-fn worksheet_fit_to_page(worksheet_xml: &str) -> Option<(u32, u32)> {
-    let mut reader = Reader::from_str(worksheet_xml);
-    let mut fits_to_page: bool = false;
-    let mut declared_pages_wide: Option<u32> = None;
-    let mut declared_pages_tall: Option<u32> = None;
+/// `pageSetUpPr` comes before the cells and `pageSetup` and `headerFooter`
+/// follow them. Read all three in one pass through the worksheet. Only
+/// direct children supply the latter two, since saved views can carry
+/// their own print settings (issues #940, #1817 and #2993).
+fn worksheet_print_setup(xml: &str) -> SheetPrintSetup {
+    let mut reader = Reader::from_str(xml);
+    let mut depth: usize = 0;
+    let mut fits_to_page = false;
+    let mut page_setup = None;
+    let mut header_footer_scales_with_doc = true;
     loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref element) | Event::Empty(ref element)) => {
-                match element.local_name().as_ref() {
-                    b"pageSetUpPr" => {
-                        fits_to_page = element.attributes().flatten().any(|attribute| {
-                            attribute.key.local_name().as_ref() == b"fitToPage"
-                                && matches!(attribute.value.as_ref(), b"1" | b"true")
-                        });
-                    }
-                    b"pageSetup" => {
-                        declared_pages_wide = page_count_attribute(element, b"fitToWidth");
-                        declared_pages_tall = page_count_attribute(element, b"fitToHeight");
-                    }
-                    _ => {}
-                }
+        let (level, element) = match reader.read_event() {
+            Ok(Event::Start(element)) => {
+                depth += 1;
+                (depth, element)
+            }
+            Ok(Event::Empty(element)) => (depth + 1, element),
+            Ok(Event::End(_)) => {
+                depth = depth.saturating_sub(1);
+                continue;
             }
             Ok(Event::Eof) | Err(_) => break,
+            _ => continue,
+        };
+        match (level, element.local_name().as_ref()) {
+            (3, b"pageSetUpPr") => {
+                fits_to_page = get_attr_str(&element, b"fitToPage")
+                    .is_some_and(|value| matches!(value.trim(), "1" | "true"));
+            }
+            (2, b"pageSetup") => page_setup = Some(element),
+            (2, b"headerFooter") => {
+                header_footer_scales_with_doc = scales_with_doc(&element);
+            }
             _ => {}
         }
     }
-    fits_to_page.then(|| {
-        (
-            declared_pages_wide.unwrap_or(DEFAULT_FIT_TO_PAGES),
-            declared_pages_tall.unwrap_or(DEFAULT_FIT_TO_PAGES),
-        )
-    })
+
+    let setup = page_setup.as_ref();
+    let fit_bound = |name: &[u8]| {
+        if fits_to_page {
+            setup
+                .and_then(|element| unsigned_setup_attribute(element, name))
+                .unwrap_or(DEFAULT_FIT_TO_PAGES)
+        } else {
+            0
+        }
+    };
+    SheetPrintSetup {
+        fits_to_page,
+        pages_wide: fit_bound(b"fitToWidth"),
+        pages_tall: fit_bound(b"fitToHeight"),
+        print_percentage: setup.and_then(print_percentage),
+        first_page_number: setup.and_then(first_page_number),
+        header_footer_scales_with_doc,
+        declines_printer_defaults: setup
+            .and_then(|element| get_attr_str(element, b"usePrinterDefaults"))
+            .is_some_and(|value| matches!(value.trim(), "0" | "false")),
+    }
 }
 
 /// The sheet's explicit print percentage, or `None` when it prints unscaled.
-///
-/// The `<customSheetViews>` subtree is skipped for the same reason
-/// `worksheet_header_footer_scales_with_doc` skips it: each CT_CustomSheetView
-/// nests its own `<pageSetup>`, so a saved view's percentage would otherwise
-/// be read as the sheet's and rescale the whole printed grid.
-fn worksheet_print_percentage(worksheet_xml: &str) -> Option<u32> {
-    sheet_page_setup_attribute(worksheet_xml, b"scale")
-        .and_then(|value| value.trim().parse::<u32>().ok())
-        .filter(|percentage| {
-            PRINT_PERCENTAGE_RANGE.contains(percentage) && *percentage != UNSCALED_PRINT_PERCENTAGE
-        })
+fn print_percentage(setup: &BytesStart<'_>) -> Option<u32> {
+    unsigned_setup_attribute(setup, b"scale").filter(|percentage| {
+        PRINT_PERCENTAGE_RANGE.contains(percentage) && *percentage != UNSCALED_PRINT_PERCENTAGE
+    })
 }
 
-/// One attribute of the sheet's own `<pageSetup>`, skipping the ones saved
-/// views nest in `<customSheetViews>`.
-fn sheet_page_setup_attribute(worksheet_xml: &str, name: &[u8]) -> Option<String> {
-    let mut reader = Reader::from_str(worksheet_xml);
-    // Element depth inside the skipped `<customSheetViews>` subtree; 0 means
-    // the scan is at sheet level.
-    let mut skipped_subtree_depth: usize = 0;
-    let mut declared: Option<String> = None;
-    let attribute = |element: &quick_xml::events::BytesStart<'_>| {
-        element
-            .attributes()
-            .flatten()
-            .find(|attribute| attribute.key.local_name().as_ref() == name)
-            .and_then(|attribute| String::from_utf8(attribute.value.into_owned()).ok())
-    };
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref element)) => {
-                if skipped_subtree_depth > 0 {
-                    skipped_subtree_depth += 1;
-                } else if element.local_name().as_ref() == b"customSheetViews" {
-                    skipped_subtree_depth = 1;
-                } else if element.local_name().as_ref() == b"pageSetup" {
-                    declared = attribute(element);
-                }
-            }
-            Ok(Event::Empty(ref element)) => {
-                if skipped_subtree_depth == 0 && element.local_name().as_ref() == b"pageSetup" {
-                    declared = attribute(element);
-                }
-            }
-            Ok(Event::End(_)) => {
-                skipped_subtree_depth = skipped_subtree_depth.saturating_sub(1);
-            }
-            Ok(Event::Eof) | Err(_) => break,
-            _ => {}
-        }
+/// Excel stores signed starts in an unsigned XML attribute. MS-OE376,
+/// Part 4 §3.3.1.61(e) limits the magnitude to 32767. The enable flag
+/// defaults to false, so a stored number alone does not activate it.
+fn first_page_number(setup: &BytesStart<'_>) -> Option<i32> {
+    let enabled = get_attr_str(setup, b"useFirstPageNumber")?;
+    if !matches!(enabled.trim(), "1" | "true") {
+        return None;
     }
-    declared
+    let number = unsigned_setup_attribute(setup, b"firstPageNumber")?.cast_signed();
+    (-32767..=32767).contains(&number).then_some(number)
 }
 
-/// One `<pageSetup>` page-count attribute, or `None` when it is absent or not
-/// a number. An absent attribute has to stay distinguishable from a declared
-/// zero: zero leaves that direction unconstrained where absence asks for one
-/// page.
-fn page_count_attribute(element: &quick_xml::events::BytesStart<'_>, name: &[u8]) -> Option<u32> {
-    element
-        .attributes()
-        .flatten()
-        .find(|attribute| attribute.key.local_name().as_ref() == name)
-        .and_then(|attribute| {
-            std::str::from_utf8(attribute.value.as_ref())
-                .ok()
-                .and_then(|value| value.trim().parse::<u32>().ok())
-        })
-}
-
-/// Whether the worksheet's `<headerFooter>` scales with the sheet.
-///
-/// `scaleWithDoc` defaults to `1`, so a part with no `<headerFooter>` at all —
-/// or one that omits the attribute — scales. Only an explicit false opts out.
-/// The `<customSheetViews>` subtree is skipped for the same reason
-/// `worksheet_print_options` skips it: each CT_CustomSheetView nests its own
-/// `<headerFooter>`, describing that saved view rather than the sheet.
-fn worksheet_header_footer_scales_with_doc(worksheet_xml: &str) -> bool {
-    let mut reader = Reader::from_str(worksheet_xml);
-    // Element depth inside the skipped `<customSheetViews>` subtree; 0 means
-    // the scan is at sheet level.
-    let mut skipped_subtree_depth: usize = 0;
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref element)) => {
-                if skipped_subtree_depth > 0 {
-                    skipped_subtree_depth += 1;
-                } else if element.local_name().as_ref() == b"customSheetViews" {
-                    skipped_subtree_depth = 1;
-                } else if element.local_name().as_ref() == b"headerFooter" {
-                    return scales_with_doc(element);
-                }
-            }
-            Ok(Event::Empty(ref element)) => {
-                if skipped_subtree_depth == 0 && element.local_name().as_ref() == b"headerFooter" {
-                    return scales_with_doc(element);
-                }
-            }
-            Ok(Event::End(_)) => {
-                skipped_subtree_depth = skipped_subtree_depth.saturating_sub(1);
-            }
-            Ok(Event::Eof) | Err(_) => break,
-            _ => {}
-        }
-    }
-    true
+/// Keep absence distinct from zero. An omitted fit bound asks for one
+/// page, whereas a zero bound leaves that direction unconstrained.
+fn unsigned_setup_attribute(element: &BytesStart<'_>, name: &[u8]) -> Option<u32> {
+    get_attr_str(element, name)?.trim().parse().ok()
 }
 
 /// `scaleWithDoc` on a `<headerFooter>` element: true unless explicitly false.
-fn scales_with_doc(element: &quick_xml::events::BytesStart<'_>) -> bool {
+fn scales_with_doc(element: &BytesStart<'_>) -> bool {
     !element.attributes().flatten().any(|attribute| {
         attribute.key.local_name().as_ref() == b"scaleWithDoc"
             && matches!(attribute.value.as_ref(), b"0" | b"false")

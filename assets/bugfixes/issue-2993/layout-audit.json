@@ -1,0 +1,326 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 4,
+    "out": 4,
+    "matched": 4,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 4,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 1.440509999999989,
+    "worst_dy": 1.900980000000004,
+    "worst_dy_signed": -1.900980000000004,
+    "worst_line": "Page10of2"
+   },
+   "dx0": {
+    "mean_abs": 1.756000000000002,
+    "worst": 2.0080000000000027
+   },
+   "width": {
+    "mean_abs_pct": 0.7417454863282146,
+    "worst_pct": 1.0856845384495886
+   },
+   "instances": {
+    "compared": 4,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 4,
+    "fine_shifts": [
+     {
+      "label": "Stockcount",
+      "gt_x": 36.992,
+      "gt_y": 68.71298000000002,
+      "out_x": 39.0,
+      "out_y": 70.0,
+      "dx": 2.0080000000000027,
+      "dy": 1.287019999999984,
+      "width_pct": 1.0856845384495886
+     },
+     {
+      "label": "DepotA",
+      "gt_x": 36.992,
+      "gt_y": 86.71298000000002,
+      "out_x": 39.0,
+      "out_y": 88.0,
+      "dx": 2.0080000000000027,
+      "dy": 1.287019999999984,
+      "width_pct": -0.9567205000021968
+     },
+     {
+      "label": "Crates28",
+      "gt_x": 36.992,
+      "gt_y": 104.71298000000002,
+      "out_x": 39.0,
+      "out_y": 106.0,
+      "dx": 2.0080000000000027,
+      "dy": 1.287019999999984,
+      "width_pct": 0.8161325548539773
+     },
+     {
+      "label": "Page10of2",
+      "gt_x": 36.0,
+      "gt_y": 574.90098,
+      "out_x": 37.0,
+      "out_y": 573.0,
+      "dx": 1.0,
+      "dy": -1.900980000000004,
+      "width_pct": 0.10844435200709567
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 3,
+    "worst_delta": 3.187999999999988
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 0,
+    "out_count": 0,
+    "canonical_gt_count": 0,
+    "canonical_out_count": 0,
+    "matched": 0,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  },
+  {
+   "lines": {
+    "gt": 4,
+    "out": 4,
+    "matched": 4,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 4,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 1.440509999999989,
+    "worst_dy": 1.900980000000004,
+    "worst_dy_signed": -1.900980000000004,
+    "worst_line": "Page11of2"
+   },
+   "dx0": {
+    "mean_abs": 1.756000000000002,
+    "worst": 2.0080000000000027
+   },
+   "width": {
+    "mean_abs_pct": 1.0150427444106458,
+    "worst_pct": 1.2016333843368208
+   },
+   "instances": {
+    "compared": 4,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 4,
+    "fine_shifts": [
+     {
+      "label": "Stockcount",
+      "gt_x": 36.992,
+      "gt_y": 68.71298000000002,
+      "out_x": 39.0,
+      "out_y": 70.0,
+      "dx": 2.0080000000000027,
+      "dy": 1.287019999999984,
+      "width_pct": 1.0856845384495886
+     },
+     {
+      "label": "DepotB",
+      "gt_x": 36.992,
+      "gt_y": 86.71298000000002,
+      "out_x": 39.0,
+      "out_y": 88.0,
+      "dx": 2.0080000000000027,
+      "dy": 1.287019999999984,
+      "width_pct": -0.9567205000021968
+     },
+     {
+      "label": "Crates42",
+      "gt_x": 36.992,
+      "gt_y": 104.71298000000002,
+      "out_x": 39.0,
+      "out_y": 106.0,
+      "dx": 2.0080000000000027,
+      "dy": 1.287019999999984,
+      "width_pct": 0.8161325548539773
+     },
+     {
+      "label": "Page11of2",
+      "gt_x": 36.0,
+      "gt_y": 574.90098,
+      "out_x": 37.0,
+      "out_y": 573.0,
+      "dx": 1.0,
+      "dy": -1.900980000000004,
+      "width_pct": -1.2016333843368208
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 3,
+    "worst_delta": 3.187999999999988
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 0,
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 0,
+    "out_count": 0,
+    "canonical_gt_count": 0,
+    "canonical_out_count": 0,
+    "matched": 0,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.0,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "width": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "height": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "right": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "bottom": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 2,
+ "out_pages": 2
+}

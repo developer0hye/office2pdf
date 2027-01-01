@@ -1,0 +1,199 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 207.36,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 34.08,
+        "x": 37.44,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot A and Crates 28 remain clear with 18pt pitch. Each anchor sits 2.008pt right and 1.287pt below Calc."
+      },
+      "id": "p1-b3accb827692",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 203.2128,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 30.72,
+        "x": 37.44,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot A and Crates 28 remain clear with 18pt pitch. Each anchor sits 2.008pt right and 1.287pt below Calc."
+      },
+      "id": "p1-cbfaee22ff9a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 169.344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 29.28,
+        "x": 37.44,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot A and Crates 28 remain clear with 18pt pitch. Each anchor sits 2.008pt right and 1.287pt below Calc."
+      },
+      "id": "p1-cd69ccc62254",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 163.1232,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 29.28,
+        "x": 67.68,
+        "y": 61.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot A and Crates 28 remain clear with 18pt pitch. Each anchor sits 2.008pt right and 1.287pt below Calc."
+      },
+      "id": "p1-870a61bd85a0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 18.72,
+        "x": 43.68,
+        "y": 566.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 10 of 2 is complete. Its first glyph is 1pt right and 1.901pt above the Calc baseline."
+      },
+      "id": "p1-d9275149f953",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 93.5424,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 13.92,
+        "x": 75.84,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot A and Crates 28 remain clear with 18pt pitch. Each anchor sits 2.008pt right and 1.287pt below Calc."
+      },
+      "id": "p1-872dae0a9976",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 75.3408,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 12.48,
+        "x": 65.28,
+        "y": 564.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 10 of 2 is complete. Its first glyph is 1pt right and 1.901pt above the Calc baseline."
+      },
+      "id": "p1-9c2df2bd354b",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 64.7424,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 10.08,
+        "x": 80.16,
+        "y": 564.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 10 of 2 is complete. Its first glyph is 1pt right and 1.901pt above the Calc baseline."
+      },
+      "id": "p1-7fe8c3d1ddb4",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 36.48,
+        "y": 564.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 10 of 2 is complete. Its first glyph is 1pt right and 1.901pt above the Calc baseline."
+      },
+      "id": "p1-587723caa982",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 9.12,
+        "x": 69.12,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot A and Crates 28 remain clear with 18pt pitch. Each anchor sits 2.008pt right and 1.287pt below Calc."
+      },
+      "id": "p1-5134f6ca33e0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.5552,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 92.64,
+        "y": 564.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 10 of 2 is complete. Its first glyph is 1pt right and 1.901pt above the Calc baseline."
+      },
+      "id": "p1-ef648a921ba4",
+      "region": "bottom-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 11,
+    "duplicate": 0,
+    "total": 11,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
