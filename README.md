@@ -125,6 +125,12 @@ let result = office2pdf::convert_bytes(
 std::fs::write("report.pdf", &result.pdf).unwrap();
 ```
 
+For a preview, set `ConvertOptions::first_pages` to `Some(n)` with `n > 0`.
+The converter still lays out the document and reports the full page count in
+`result.metrics`. It writes up to `n` pages across the whole document, including
+streamed workbooks. Truncating the output disables optional tags and returns an
+error for PDF/UA or PDF/A levels that require tags.
+
 ### CLI
 
 ```sh

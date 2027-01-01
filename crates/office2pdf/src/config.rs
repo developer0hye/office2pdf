@@ -277,9 +277,9 @@ pub struct ConvertOptions {
     /// Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
     /// If `Some(false)`, forces portrait. If `None`, uses source document orientation.
     pub landscape: Option<bool>,
-    /// Enable tagged PDF output with document structure tags (H1-H6, P, Table, Figure).
-    /// When `true`, the output PDF includes accessibility tags that map document
-    /// structure for screen readers and assistive technologies.
+    /// Request structure tags (H1-H6, P, Table, Figure) for assistive
+    /// technologies. Truncating a preview with `first_pages` disables optional
+    /// tags. A standard requiring tags rejects truncation.
     pub tagged: bool,
     /// Enable PDF/UA (Universal Accessibility) compliance. Implies `tagged: true`.
     /// Combines tagged PDF with the PDF/UA-1 standard for full accessibility compliance.
@@ -291,6 +291,14 @@ pub struct ConvertOptions {
     /// [`crate::convert_with_options`] uses the file name without its extension if this
     /// is `None`; [`crate::convert_bytes`] knows no file name and returns an error.
     pub fallback_title: Option<String>,
+    /// Write at most the first N pages. Pass `None` for every page. Zero is
+    /// invalid. The limit applies across the whole document, including all
+    /// chunks of a streamed workbook, after any blank sheet page removal.
+    /// [`ConvertMetrics::page_count`](crate::error::ConvertMetrics) reports
+    /// the number of pages available before this limit. A truncated PDF has
+    /// no structure tags, even with `tagged`. Truncation is an error for
+    /// `pdf_ua` and PDF/A levels that require tags (a-1a, a-2a, a-3a).
+    pub first_pages: Option<u32>,
     /// Enable bounded-layout mode for large XLSX files.
     /// XLSX rows are parsed into IR, then compiled in page-aligned chunks to
     /// bound peak Typst layout memory.
@@ -316,9 +324,9 @@ pub struct ConvertOptions {
     /// footer alone does not count. Excel prints such pages; every page that
     /// does print is unchanged, so a header or footer page number (`&P`,
     /// `&N`) still counts the blank pages. Off by default. At least one page
-    /// is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
-    /// [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
-    /// warning: the sheet's tagged table runs across its pages.
+    /// is kept. Requesting tags (`tagged`, `pdf_ua`, or a PDF/A level that
+    /// requires tags) disables blank-page removal with a warning because the
+    /// table spans pages. This decision precedes the `first_pages` limit.
     pub skip_empty_pages: bool,
     /// Before an XLSX sheet is paginated, collapse each run of columns that
     /// is empty on every row of the sheet and at least one printable width
@@ -337,16 +345,14 @@ pub struct ConvertOptions {
 pub const DEFAULT_MAX_PAGE_COLUMNS: usize = 12;
 
 impl ConvertOptions {
-    /// Whether blank sheet pages are left out: `skip_empty_pages`, unless the
-    /// PDF is tagged (`tagged`, `pdf_ua`, or an accessible PDF/A level). A
-    /// sheet's grid is one table tagged across its pages, so leaving pages
-    /// out would break the table's structure (PDF/UA rejects it); a tagged
-    /// PDF keeps every page.
+    /// Requested or required tags keep the table intact across sheet
+    /// pages during layout, even if a preview later drops optional tags.
     pub(crate) fn drops_blank_sheet_pages(&self) -> bool {
         self.skip_empty_pages && !self.writes_tags()
     }
 
-    /// Whether the PDF has structure tags, asked for or required.
+    /// Whether layout is preparing for tags. A later page limit can
+    /// suppress optional tags after the full count is known.
     pub(crate) fn writes_tags(&self) -> bool {
         self.tagged || self.requires_descriptions()
     }

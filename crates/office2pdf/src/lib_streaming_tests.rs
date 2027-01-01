@@ -485,3 +485,106 @@ fn test_streaming_a_file_numbers_its_pages() {
         assert!(text.contains(&format!("Page{}of2", index + 1)), "{text}");
     }
 }
+
+#[test]
+fn first_pages_streaming_limits_the_workbook_across_chunks() {
+    let data = build_workbook(&[
+        TestSheet {
+            name: "Intro",
+            rows: 1,
+            footer: "&RPage [&P] of [&N]",
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Data",
+            rows: 110,
+            footer: "&RPage [&P] of [&N]",
+            ..Default::default()
+        },
+    ]);
+    let whole = convert_bytes(&data, Format::Xlsx, &ConvertOptions::default()).unwrap();
+    let pages = page_texts(&whole.pdf);
+    assert!(pages.len() >= 3);
+    for (chunk_size, limit) in [(20, 1), (500, 2), (20, 9)] {
+        let options = ConvertOptions {
+            streaming: true,
+            streaming_chunk_size: Some(chunk_size),
+            first_pages: Some(limit),
+            ..Default::default()
+        };
+        let result = convert_bytes(&data, Format::Xlsx, &options).unwrap();
+        assert_eq!(result.metrics.unwrap().page_count as usize, pages.len());
+        assert_eq!(
+            page_texts(&result.pdf),
+            pages[..pages.len().min(limit as usize)]
+        );
+    }
+}
+
+#[test]
+fn first_pages_streaming_counts_only_retained_sheet_pages() {
+    let data = build_workbook(&[
+        TestSheet {
+            name: "Intro",
+            rows: 1,
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Spread",
+            rows: 1,
+            has_far_cell: true,
+            ..Default::default()
+        },
+    ]);
+    let batch = ConvertOptions {
+        skip_empty_pages: true,
+        ..Default::default()
+    };
+    let whole = convert_bytes(&data, Format::Xlsx, &batch).unwrap();
+    let pages = page_texts(&whole.pdf);
+    assert_eq!(pages.len(), 3);
+    for limit in [1, 2, 3] {
+        let options = ConvertOptions {
+            streaming: true,
+            first_pages: Some(limit),
+            ..batch.clone()
+        };
+        let result = convert_bytes(&data, Format::Xlsx, &options).unwrap();
+        assert_eq!(result.metrics.unwrap().page_count, 3);
+        assert_eq!(page_texts(&result.pdf), pages[..limit as usize]);
+    }
+}
+
+#[test]
+fn first_pages_streaming_applies_tag_policy_even_at_a_chunk_boundary() {
+    let data = build_workbook(&[
+        TestSheet {
+            name: "One",
+            rows: 1,
+            ..Default::default()
+        },
+        TestSheet {
+            name: "Two",
+            rows: 1,
+            ..Default::default()
+        },
+    ]);
+    let options = ConvertOptions {
+        streaming: true,
+        first_pages: Some(1),
+        tagged: true,
+        ..Default::default()
+    };
+    let result = convert_bytes(&data, Format::Xlsx, &options).unwrap();
+    assert_eq!(result.metrics.unwrap().page_count, 2);
+    assert_eq!(page_texts(&result.pdf).len(), 1);
+    assert!(!String::from_utf8_lossy(&result.pdf).contains("/StructTreeRoot"));
+
+    let required = ConvertOptions {
+        pdf_ua: true,
+        fallback_title: Some("Workbook".into()),
+        ..options
+    };
+    let error = convert_bytes(&data, Format::Xlsx, &required).expect_err("a page was omitted");
+    assert!(error.to_string().contains("first_pages"), "{error}");
+}
