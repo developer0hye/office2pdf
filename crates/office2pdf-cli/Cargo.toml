@@ -24,7 +24,7 @@ office2pdf = { version = "0.12.1", path = "../office2pdf", default-features = fa
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 rayon = "1"
-tiny_http = { version = "0.12", optional = true }
+tiny_http = { version = "0.12.2", optional = true }
 
 [dev-dependencies]
 docx-rs = { package = "office2pdf-docx-rs", version = "0.2.0" }
