@@ -102,6 +102,34 @@ const WORD_SERIF_SUBSTITUTES: &[&str] = &[
     "DejaVu Serif",
 ];
 
+/// Typst tries emoji faces before searching the book if its default serif
+/// is absent. Those faces also contain ordinary digits for keycaps (#3165).
+/// Prefer an Office serif, then another text face in the effective book.
+pub(super) fn substitute_default_text_family(book: &typst::text::FontBook) -> Option<&str> {
+    if book.contains_family(&crate::defaults::TYPST_DEFAULT_FONT_FAMILY.to_ascii_lowercase()) {
+        return None;
+    }
+
+    WORD_SERIF_SUBSTITUTES
+        .iter()
+        .copied()
+        .chain([crate::bundled_fonts::NOTO_SERIF_FAMILY])
+        .chain(SANS_SERIF_SUBSTITUTES.iter().copied())
+        .chain([crate::bundled_fonts::NOTO_SANS_FAMILY])
+        .chain(book.families().map(|(family, _)| family))
+        .find(|family| {
+            // Custom families and subset fonts need a coverage check too.
+            book.select(&family.to_lowercase(), typst::text::FontVariant::default())
+                .and_then(|index| book.info(index))
+                .is_some_and(|face| {
+                    ('A'..='Z')
+                        .chain('a'..='z')
+                        .chain('0'..='9')
+                        .all(|c| face.coverage.contains(u32::from(c)))
+                })
+        })
+}
+
 const WORD_MONOSPACE_SUBSTITUTES: &[&str] = &[
     "Courier New",
     "Liberation Mono",

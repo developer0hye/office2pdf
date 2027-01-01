@@ -2501,6 +2501,97 @@ fn test_font_feature_caller_fonts_compile_without_discovered_fonts() {
     assert!(text.contains("Office report: Revenue 2026"));
 }
 
+/// Give Typst two real faces without consulting the host. Register the sans
+/// face under a name in its implicit fallback list so we can identify the
+/// selected slot from the embedded PDF font even on a machine without emoji.
+fn compile_with_implicit_face(source: &str, implicit_family: &str, text_family: &str) -> Vec<u8> {
+    let sans = crate::bundled_fonts::noto_sans_fonts()[0].clone();
+    let serif = crate::bundled_fonts::noto_serif_fonts()[0].clone();
+    let mut implicit = sans.info().clone();
+    implicit.family = implicit_family.to_owned();
+    if implicit_family == "Noto Color Emoji" {
+        implicit.coverage =
+            typst::text::Coverage::from_vec(('0'..='9').chain(['™']).map(u32::from).collect());
+    }
+    let mut text = serif.info().clone();
+    text.family = text_family.to_owned();
+    let book = typst::text::FontBook::from_infos([implicit, text]);
+    let fonts = InMemoryFontData {
+        book: LazyHash::new(book),
+        fonts: vec![sans, serif],
+        fallback: FallbackFontData::Shared(Arc::new(font_data_for_dirs(&[]))),
+    };
+    let world = MinimalWorld::new_with_font_source(source, &[], FontSource::InMemory(fonts));
+    let document = typst::compile::<PagedDocument>(&world).output.unwrap();
+    typst_pdf::pdf(&document, &typst_pdf::PdfOptions::default()).unwrap()
+}
+
+#[test]
+fn font_feature_unnamed_cell_uses_a_text_face_before_an_emoji_fallback() {
+    use crate::parser::{Parser, xlsx::XlsxParser};
+
+    let input = include_bytes!("../../../../tests/fixtures/xlsx/issue-3165-unstyled-label.xlsx");
+    let (document, _) = XlsxParser
+        .parse(input, &crate::ConvertOptions::default())
+        .unwrap();
+    let source = crate::render::typst_gen::generate_typst(&document).unwrap();
+    let pdf = compile_with_implicit_face(&source.source, "Noto Color Emoji", "Noto Serif");
+    let fonts = String::from_utf8_lossy(&pdf);
+    assert!(
+        fonts.contains("NotoSerif"),
+        "the ordinary text face must be used"
+    );
+    assert!(
+        !fonts.contains("NotoSans"),
+        "no label digits should go to the emoji slot"
+    );
+    assert!(
+        pdf_extract::extract_text_from_mem(&pdf)
+            .unwrap()
+            .contains("Rack 17 / Bin 428")
+    );
+}
+
+#[test]
+fn font_feature_digits_can_use_a_caller_family_outside_the_substitution_table() {
+    let pdf = compile_with_implicit_face("50371", "Noto Color Emoji", "Warehouse Text");
+    let fonts = String::from_utf8_lossy(&pdf);
+    assert!(fonts.contains("NotoSerif"));
+    assert!(!fonts.contains("NotoSans"));
+}
+
+#[test]
+fn font_feature_a_symbol_still_uses_the_implicit_fallback_beside_plain_digits() {
+    let pdf = compile_with_implicit_face("17 ™", "Noto Color Emoji", "Noto Serif");
+    let fonts = String::from_utf8_lossy(&pdf);
+    assert!(
+        fonts.contains("NotoSerif"),
+        "digits must stay in the text face"
+    );
+    assert!(
+        fonts.contains("NotoSans"),
+        "the symbol must retain its fallback"
+    );
+    assert!(
+        pdf_extract::extract_text_from_mem(&pdf)
+            .unwrap()
+            .contains("™")
+    );
+}
+
+#[test]
+fn font_feature_an_installed_default_and_an_explicit_family_still_win() {
+    for (source, family) in [
+        ("Shipment 27", "Libertinus Serif"),
+        (r#"#text(font: "Noto Color Emoji")[48]"#, "Noto Color Emoji"),
+    ] {
+        let pdf = compile_with_implicit_face(source, family, "Noto Serif");
+        let fonts = String::from_utf8_lossy(&pdf);
+        assert!(fonts.contains("NotoSans"), "{family} should keep its slot");
+        assert!(!fonts.contains("NotoSerif"));
+    }
+}
+
 /// The Wingdings of macOS has its characters in a symbol subtable alone.
 #[cfg(target_os = "macos")]
 #[test]
