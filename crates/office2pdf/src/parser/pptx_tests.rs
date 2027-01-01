@@ -218,6 +218,9 @@ mod text_box_tests;
 #[path = "pptx_text_box_semantic_tests.rs"]
 mod text_box_semantic_tests;
 
+#[path = "pptx_blank_paragraph_tests.rs"]
+mod blank_paragraph_tests;
+
 #[test]
 fn test_parse_invalid_data() {
     let parser = PptxParser;

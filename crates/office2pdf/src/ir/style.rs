@@ -227,9 +227,9 @@ pub struct ParagraphStyle {
     /// Which face that is turns on whether the element is written at all. A
     /// mark that is **present** but names no typeface inherits the run
     /// properties the paragraph resolved, ending at the theme's minor Latin
-    /// font, and changes that final line's proportions (#1176). A mark that is
-    /// **absent** inherits nothing: it is typed in the face of the run it
-    /// follows, so it puts no family on the line the runs have not (#1645).
+    /// font, and changes that final line's proportions (#1176). An **absent**
+    /// mark uses a face from the runs if there are any (#1645). A paragraph
+    /// with no runs keeps the inherited or theme face for its blank line.
     /// See `pptx_paragraph_mark_font_family` for the native probes that
     /// separate the two. `None` for a format whose line box does not work that
     /// way, or a paragraph whose mark resolves to no family at all.

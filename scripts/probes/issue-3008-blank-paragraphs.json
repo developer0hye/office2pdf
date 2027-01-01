@@ -1,0 +1,57 @@
+{
+  "name": "issue-3008-blank-paragraphs",
+  "base": "../../tests/fixtures/pptx/issue-3008-blank-paragraphs.pptx",
+  "part": "ppt/slides/slide1.xml",
+  "factor": "The middle paragraph of Gate B, between two 16pt lines. Gates A and C stay fixed.",
+  "page": 1,
+  "variants": [
+    {
+      "value": "removed",
+      "find": "<a:p/>",
+      "replace": "",
+      "count": 1
+    },
+    {
+      "value": "paired",
+      "find": "<a:p/>",
+      "replace": "<a:p></a:p>",
+      "count": 1
+    },
+    {
+      "value": "empty-run",
+      "find": "<a:p/>",
+      "replace": "<a:p><a:r><a:t/></a:r></a:p>",
+      "count": 1
+    },
+    {
+      "value": "declared-mark",
+      "find": "<a:p/>",
+      "replace": "<a:p><a:endParaRPr sz=\"1600\"/></a:p>",
+      "count": 1
+    },
+    {
+      "value": "run-10",
+      "find": "<a:p/>",
+      "replace": "<a:p><a:r><a:rPr sz=\"1000\"/><a:t/></a:r></a:p>",
+      "count": 1
+    },
+    {
+      "value": "run-10-mark-24",
+      "find": "<a:p/>",
+      "replace": "<a:p><a:r><a:rPr sz=\"1000\"/><a:t/></a:r><a:endParaRPr sz=\"2400\"/></a:p>",
+      "count": 1
+    },
+    {
+      "value": "two-blank-lines",
+      "find": "<a:p/>",
+      "replace": "<a:p/><a:p/>",
+      "count": 1
+    },
+    {
+      "value": "break-only",
+      "find": "<a:p/>",
+      "replace": "<a:p><a:br/></a:p>",
+      "count": 1
+    }
+  ]
+}

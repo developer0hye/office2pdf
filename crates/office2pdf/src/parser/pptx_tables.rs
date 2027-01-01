@@ -68,7 +68,8 @@ struct PptxTableParser<'a> {
     paragraph_default_run_style: TextStyle,
     paragraph_end_run_style: TextStyle,
     /// Whether the open cell paragraph wrote an `<a:endParaRPr>` element.
-    /// An absent mark takes no inherited face onto the line (issue #1645).
+    /// An omitted mark takes its face from the runs (#1645), falling
+    /// back to inherited formatting in a paragraph with no runs.
     paragraph_declares_end_para_rpr: bool,
     paragraph_bullet_definition: PptxBulletDefinition,
     open_spacing: Option<ParagraphSpacing>,

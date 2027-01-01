@@ -1,0 +1,199 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 8.16,
+        "x": 249.12,
+        "y": 68.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digits in 08:00 share the other times\u2019 baseline. The control sits 0.35pt above Impress. The crop shows no change of typeface, weight, wrap or visibility."
+      },
+      "id": "p1-c58b692a4781",
+      "region": "right"
+    },
+    {
+      "area_pt2": 35.9424,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 33.12,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digit edges in 06:00 are 0.35pt high relative to Impress. The full crop shows one black time aligned with the other two and no ink in the blank row."
+      },
+      "id": "p1-7f1777e2415d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 47.52,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digit edges in 06:00 are 0.35pt high relative to Impress. The full crop shows one black time aligned with the other two and no ink in the blank row."
+      },
+      "id": "p1-55ab571771f1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 155.52,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The three zeros in 07:00 have matching contours with a slight upward offset of 0.35pt from Impress. The middle time has moved down a line and remains legible."
+      },
+      "id": "p1-71f5ae2688af",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 263.52,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digits in 08:00 share the other times\u2019 baseline. The control sits 0.35pt above Impress. The crop shows no change of typeface, weight, wrap or visibility."
+      },
+      "id": "p1-e613cff1a209",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 55.2,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digit edges in 06:00 are 0.35pt high relative to Impress. The full crop shows one black time aligned with the other two and no ink in the blank row."
+      },
+      "id": "p1-b64e76eb6452",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 163.2,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The three zeros in 07:00 have matching contours with a slight upward offset of 0.35pt from Impress. The middle time has moved down a line and remains legible."
+      },
+      "id": "p1-da0730ea51ec",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 271.2,
+        "y": 69.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digits in 08:00 share the other times\u2019 baseline. The control sits 0.35pt above Impress. The crop shows no change of typeface, weight, wrap or visibility."
+      },
+      "id": "p1-b29ad8583e1d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 24.96,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digit edges in 06:00 are 0.35pt high relative to Impress. The full crop shows one black time aligned with the other two and no ink in the blank row."
+      },
+      "id": "p1-7a491435aa4a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 132.96,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The three zeros in 07:00 have matching contours with a slight upward offset of 0.35pt from Impress. The middle time has moved down a line and remains legible."
+      },
+      "id": "p1-fd11cd15f066",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 240.96,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The four digits in 08:00 share the other times\u2019 baseline. The control sits 0.35pt above Impress. The crop shows no change of typeface, weight, wrap or visibility."
+      },
+      "id": "p1-6218db61e1d1",
+      "region": "right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 11,
+    "duplicate": 0,
+    "total": 11,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
