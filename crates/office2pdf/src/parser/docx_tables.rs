@@ -444,7 +444,7 @@ fn reverse_raw_rows_for_visual_rtl(raw_rows: &mut [RawRow], column_count: usize)
 }
 
 fn bounded_cell_span(span: u64) -> u32 {
-    span.min(u64::from(crate::parser::MAX_CELL_SPAN)) as u32
+    span.clamp(1, u64::from(crate::parser::MAX_CELL_SPAN)) as u32
 }
 
 fn source_table_column_count(table: &docx_rs::Table) -> usize {

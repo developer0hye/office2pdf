@@ -1077,6 +1077,6 @@ pub(super) fn scale_pptx_table_columns_to_frame(table: &mut Table, frame_width_p
 
 fn bounded_cell_span(e: &BytesStart, attribute: &[u8]) -> u32 {
     get_attr_i64(e, attribute).map_or(1, |span| {
-        span.clamp(0, i64::from(crate::parser::MAX_CELL_SPAN)) as u32
+        span.clamp(1, i64::from(crate::parser::MAX_CELL_SPAN)) as u32
     })
 }

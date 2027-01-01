@@ -229,18 +229,26 @@ fn auto_layout_cell_xml(tcw_dxa: Option<u32>, grid_span: Option<u32>, text: &str
     )
 }
 
-/// A damaged span must not reserve a track for each column it claims.
+/// Zero is reserved for a merge continuation in the IR. A damaged count
+/// must neither hide a source cell nor make us allocate its claimed grid.
 #[test]
-fn an_absurd_grid_span_is_bounded() {
-    let document_xml = format!(
-        r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:tbl><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr>{}</w:tr></w:tbl><w:sectPr/></w:body></w:document>"#,
-        auto_layout_cell_xml(None, Some(2_000_000_000), "aa"),
-    );
-    let data = build_docx_with_columns(&document_xml);
-    let (doc, _warnings) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
-    let table = first_table(&doc);
-    assert!(table.column_widths.len() <= crate::parser::MAX_CELL_SPAN as usize);
-    assert!(table.rows[0].cells[0].col_span <= crate::parser::MAX_CELL_SPAN);
+fn bounded_cell_span_preserves_docx_cells() {
+    for (span, expected) in [
+        (0, 1),
+        (2, 2),
+        (crate::parser::MAX_CELL_SPAN, crate::parser::MAX_CELL_SPAN),
+        (2_000_000_000, crate::parser::MAX_CELL_SPAN),
+    ] {
+        let document_xml = format!(
+            r#"<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:tbl><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr>{}</w:tr></w:tbl><w:sectPr/></w:body></w:document>"#,
+            auto_layout_cell_xml(None, Some(span), "First"),
+        );
+        let data = build_docx_with_columns(&document_xml);
+        let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let table = first_table(&doc);
+        assert!(table.column_widths.len() <= expected as usize, "{span}");
+        assert_eq!(table.rows[0].cells[0].col_span, expected, "{span}");
+    }
 }
 
 /// Word's auto layout shrinks each over-subscribed column in proportion to
