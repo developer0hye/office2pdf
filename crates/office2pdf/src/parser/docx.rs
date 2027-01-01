@@ -1786,10 +1786,9 @@ fn convert_wpg_drawing_blocks(
         let _text_box = ctx.numbering.enter_text_box();
         let mut content: Vec<Block> = Vec::new();
         for document_child in &child.content {
-            match document_child {
-                // A shape's text frame is its own flow, not the cell's, even
-                // when the shape is anchored inside one.
-                docx_rs::DocumentChild::Paragraph(paragraph) => convert_labelled_paragraph_blocks(
+            body_frames::visit_flow_children(document_child, |item| match item {
+                // A shape's text frame has its own flow even when anchored in a cell.
+                FlowChild::Paragraph(paragraph) => convert_labelled_paragraph_blocks(
                     paragraph,
                     &mut content,
                     images,
@@ -1799,11 +1798,11 @@ fn convert_wpg_drawing_blocks(
                     None,
                     true,
                 ),
-                docx_rs::DocumentChild::Table(table) => content.push(Block::Table(convert_table(
+                FlowChild::Table(table) => content.push(Block::Table(convert_table(
                     table, images, hyperlinks, style_map, ctx, 0,
                 ))),
-                _ => {}
-            }
+                FlowChild::Other => {}
+            });
         }
         // The shape's flow ends with its own content (issue #1710).
         content.extend(withheld_paragraph_block(ctx));

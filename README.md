@@ -337,7 +337,9 @@ An inline picture is scaled evenly into its extent, which is its room on the lin
 and is turned and mirrored in it. An inline DOCX drawing group rides a run in the
 same way, with its shapes and pictures at their places in the group. In headers
 and footers, anchored Word drawing groups keep their child shapes, labels and
-pictures in one frame. Inline groups in header and footer paragraphs outside
+pictures in one frame. Grouped text boxes retain the paragraphs and tables
+stored inside block-level content controls, including nested controls.
+Inline groups in header and footer paragraphs outside
 tables are unsupported. Rotation and flip of the whole group are also unsupported.
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.

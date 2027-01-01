@@ -14,8 +14,8 @@ use super::{
 };
 use crate::ir::Block;
 
-/// A paragraph or table of the body flow, in a content control or not. Any other body child,
-/// such as a bookmark or a table of contents, ends a run of children that share a frame.
+/// A paragraph or table of the body or a grouped text box. A top-level bookmark or
+/// table of contents ends a run of body children that share a frame.
 #[derive(Clone, Copy)]
 pub(super) enum FlowChild<'a> {
     Paragraph(&'a docx_rs::Paragraph),
@@ -54,16 +54,7 @@ impl<'a> BodyFrames<'a> {
         let mut body_starts: Vec<usize> = Vec::with_capacity(body.len() + 1);
         for child in body {
             body_starts.push(children.len());
-            match child {
-                docx_rs::DocumentChild::Paragraph(para) => {
-                    children.push(FlowChild::Paragraph(para));
-                }
-                docx_rs::DocumentChild::Table(table) => children.push(FlowChild::Table(table)),
-                docx_rs::DocumentChild::StructuredDataTag(control) => {
-                    push_control_children(control, &mut children);
-                }
-                _ => children.push(FlowChild::Other),
-            }
+            visit_flow_children(child, |item| children.push(item));
         }
         body_starts.push(children.len());
         let frames: Vec<Option<docx_rs::FrameProperty>> = children
@@ -172,22 +163,37 @@ impl<'a> BodyFrames<'a> {
     }
 }
 
-/// Push the paragraphs and tables of a block-level content control, those of nested ones
-/// included, in document order.
-fn push_control_children<'a>(
+/// Block controls expose their stored paragraphs and tables in document order.
+/// The paragraph scans count each paragraph in a grouped text box, including
+/// paragraphs inside its table cells (#3178).
+pub(super) fn visit_flow_children<'a>(
+    child: &'a docx_rs::DocumentChild,
+    mut visit: impl FnMut(FlowChild<'a>),
+) {
+    match child {
+        docx_rs::DocumentChild::Paragraph(para) => visit(FlowChild::Paragraph(para)),
+        docx_rs::DocumentChild::Table(table) => visit(FlowChild::Table(table)),
+        docx_rs::DocumentChild::StructuredDataTag(control) => {
+            visit_control_children(control, &mut visit);
+        }
+        _ => visit(FlowChild::Other),
+    }
+}
+
+fn visit_control_children<'a>(
     control: &'a docx_rs::StructuredDataTag,
-    children: &mut Vec<FlowChild<'a>>,
+    visit: &mut impl FnMut(FlowChild<'a>),
 ) {
     for child in &control.children {
         match child {
             docx_rs::StructuredDataTagChild::Paragraph(para) => {
-                children.push(FlowChild::Paragraph(para));
+                visit(FlowChild::Paragraph(para));
             }
             docx_rs::StructuredDataTagChild::Table(table) => {
-                children.push(FlowChild::Table(table));
+                visit(FlowChild::Table(table));
             }
             docx_rs::StructuredDataTagChild::StructuredDataTag(nested) => {
-                push_control_children(nested, children);
+                visit_control_children(nested, visit);
             }
             _ => {}
         }
