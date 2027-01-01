@@ -9978,18 +9978,12 @@ fn powerpoint_paragraph_line_advance_pt(
     text_style: &TextStyle,
     paragraph_style: &ParagraphStyle,
 ) -> f64 {
-    let metric_run: Run = Run {
-        text: String::new(),
-        style: text_style.clone(),
-        href: None,
-        footnote: None,
-        inline_box: None,
-    };
-    let fallback_font_size_pt: f64 = text_style
+    // A blank line needs only the total advance. The face determines how
+    // PowerPoint splits that height around a baseline, which has no ink here.
+    let size_pt = text_style
         .font_size
         .unwrap_or(crate::defaults::TYPST_DEFAULT_FONT_SIZE_PT);
-    let plain_line_height_pt: f64 = powerpoint_line_box_pt(std::slice::from_ref(&metric_run))
-        .unwrap_or(crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR * fallback_font_size_pt);
+    let plain_line_height_pt = crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR * size_pt;
     match paragraph_style.line_spacing {
         Some(LineSpacing::Proportional(factor)) if factor > 0.0 => plain_line_height_pt * factor,
         Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) if points > 0.0 => points,

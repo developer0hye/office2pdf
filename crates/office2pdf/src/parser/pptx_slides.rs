@@ -2338,9 +2338,16 @@ struct SlideXmlParser<'a> {
     /// The run properties a run of the open paragraph starts from: the list
     /// level's defaults overlaid with the paragraph's own `<a:pPr>/<a:defRPr>`.
     para_default_run_style: TextStyle,
+    /// An empty run sizes a blank line, but must not enter the text or
+    /// change the metrics of a paragraph containing visible runs (#3008).
+    empty_run_size_pt: Option<f64>,
+    /// Breaks coalesce into one run. Remember whether any text preceded
+    /// them so a sequence of breaks never rescans the growing string.
+    para_has_run_text: bool,
     para_end_run_style: TextStyle,
     /// Whether the open paragraph wrote an `<a:endParaRPr>` element.
-    /// An absent mark takes no inherited face onto the line (issue #1645).
+    /// An omitted mark takes its face from the runs (#1645), falling
+    /// back to inherited formatting in a paragraph with no runs.
     para_declares_end_para_rpr: bool,
     para_bullet_definition: PptxBulletDefinition,
     in_ln_spc: bool,
@@ -2390,6 +2397,9 @@ struct SlideXmlParser<'a> {
     gf: GraphicFrameState,
 }
 
+/// MS-OE376 2.1.1319(c,e) gives 1800 hundredths of a point after size inheritance.
+const DEFAULT_RUN_SIZE_PT: f64 = 18.0;
+
 impl<'a> SlideXmlParser<'a> {
     fn new(xml: &'a str, ctx: SlideParseContext<'a>) -> Self {
         Self {
@@ -2414,6 +2424,8 @@ impl<'a> SlideXmlParser<'a> {
             para_style: ParagraphStyle::default(),
             para_level: 0,
             para_default_run_style: TextStyle::default(),
+            empty_run_size_pt: None,
+            para_has_run_text: false,
             para_end_run_style: TextStyle::default(),
             para_declares_end_para_rpr: false,
             para_bullet_definition: PptxBulletDefinition::default(),
@@ -2690,6 +2702,75 @@ impl<'a> SlideXmlParser<'a> {
         true
     }
 
+    fn start_text_paragraph(&mut self) {
+        self.in_para = true;
+        self.in_run = false;
+        self.in_soft_line_break = false;
+        self.para_level = 0;
+        self.para_style = self.text_body_style_defaults.paragraph_style_for_level(0);
+        self.para_default_run_style = self.text_body_style_defaults.run_style_for_level(0);
+        self.para_bullet_definition = self.text_body_style_defaults.bullet_for_level(0);
+        self.empty_run_size_pt = None;
+        self.para_has_run_text = false;
+        self.para_declares_end_para_rpr = false;
+        self.in_ln_spc = false;
+        self.runs.clear();
+        self.first_run_marker_style_override = None;
+    }
+
+    fn break_style(&self) -> TextStyle {
+        // Breaks before any text start from the paragraph default. After
+        // text, keep consecutive breaks together with the preceding run.
+        self.runs
+            .last()
+            .filter(|_| self.para_has_run_text)
+            .map_or_else(
+                || self.para_default_run_style.clone(),
+                |run| run.style.clone(),
+            )
+    }
+
+    /// Both forms of `<a:endParaRPr>` and an omitted mark start from the
+    /// same defaults. A bare paragraph without a size continues the previous
+    /// line in this text box. An empty run has its own inheritance chain
+    /// (see references/powerpoint-blank-paragraphs.md).
+    fn start_paragraph_mark(&mut self, properties: Option<&BytesStart<'_>>) {
+        self.para_end_run_style = self.para_default_run_style.clone();
+        if self.runs.is_empty() {
+            self.para_end_run_style.font_size = self
+                .empty_run_size_pt
+                .or(self.para_default_run_style.font_size)
+                .or(self.ctx.default_text_size_pt)
+                .or_else(|| {
+                    let previous = self.paragraphs.last()?;
+                    match previous.paragraph.runs.last() {
+                        Some(run) => run.style.font_size,
+                        None => previous.paragraph_mark_font_size_pt,
+                    }
+                })
+                .or(Some(DEFAULT_RUN_SIZE_PT));
+        } else if !self.para_has_run_text {
+            // An unformatted break with no inherited size can use an
+            // explicit mark size. Keep each formatted break's own advance
+            // (#1917), and let the last break size the line it opens.
+            let fallback = properties
+                .and_then(|e| get_attr_i64(e, b"sz"))
+                .map(|sz| sz as f64 / 100.0)
+                .or(self.ctx.default_text_size_pt)
+                .unwrap_or(DEFAULT_RUN_SIZE_PT);
+            for run in &mut self.runs {
+                run.style.font_size.get_or_insert(fallback);
+            }
+            if let Some(last) = self.runs.last() {
+                self.para_end_run_style = last.style.clone();
+            }
+        }
+        if let Some(properties) = properties {
+            self.para_declares_end_para_rpr = true;
+            extract_rpr_attributes(properties, &mut self.para_end_run_style);
+        }
+    }
+
     /// Text body: paragraphs, spacing, bullets, runs, and run properties.
     ///
     /// Returns `true` when the element was dispatched here. The sub-handlers
@@ -2747,26 +2828,7 @@ impl<'a> SlideXmlParser<'a> {
                     parse_pptx_list_style(reader, self.ctx.theme, self.ctx.color_map);
                 self.text_body_style_defaults.merge_from(&local_defaults);
             }
-            b"p" if self.in_txbody => {
-                self.in_para = true;
-                self.in_run = false;
-                self.in_soft_line_break = false;
-                self.para_level = 0;
-                self.para_style = self
-                    .text_body_style_defaults
-                    .paragraph_style_for_level(self.para_level);
-                self.para_default_run_style = self
-                    .text_body_style_defaults
-                    .run_style_for_level(self.para_level);
-                self.para_end_run_style = self.para_default_run_style.clone();
-                self.para_declares_end_para_rpr = false;
-                self.para_bullet_definition = self
-                    .text_body_style_defaults
-                    .bullet_for_level(self.para_level);
-                self.in_ln_spc = false;
-                self.runs.clear();
-                self.first_run_marker_style_override = None;
-            }
+            b"p" if self.in_txbody => self.start_text_paragraph(),
             b"pPr" if self.in_para && !self.in_run => {
                 self.para_level = extract_paragraph_level(e);
                 self.para_style = self
@@ -2775,7 +2837,6 @@ impl<'a> SlideXmlParser<'a> {
                 self.para_default_run_style = self
                     .text_body_style_defaults
                     .run_style_for_level(self.para_level);
-                self.para_end_run_style = self.para_default_run_style.clone();
                 self.para_bullet_definition = self
                     .text_body_style_defaults
                     .bullet_for_level(self.para_level);
@@ -2784,8 +2845,7 @@ impl<'a> SlideXmlParser<'a> {
             // The paragraph's own default run properties sit between the list
             // level and each run's `<a:rPr>`: native PowerPoint draws a run
             // without `sz`, `b`, a fill or a face in whatever this element
-            // states (issue #2157). Its children arrive before `</a:defRPr>`,
-            // which hands the result on to the paragraph mark.
+            // states (issue #2157). The paragraph mark also starts here.
             b"defRPr" if self.in_para && !self.in_run => {
                 self.in_para_default_rpr = true;
                 self.rpr_typefaces.enter_run_properties();
@@ -2874,10 +2934,7 @@ impl<'a> SlideXmlParser<'a> {
                 self.in_run = true;
                 self.in_soft_line_break = true;
                 self.run_field_type = None;
-                self.run_style = self.runs.last().map_or_else(
-                    || self.para_default_run_style.clone(),
-                    |previous| previous.style.clone(),
-                );
+                self.run_style = self.break_style();
                 self.run_text.clear();
                 self.run_has_explicit_underline = false;
                 self.run_marker_style_before_hyperlink = None;
@@ -2919,9 +2976,7 @@ impl<'a> SlideXmlParser<'a> {
             b"endParaRPr" if self.in_para && !self.in_run => {
                 self.in_end_para_rpr = true;
                 self.rpr_typefaces.enter_run_properties();
-                self.para_end_run_style = self.para_default_run_style.clone();
-                self.para_declares_end_para_rpr = true;
-                extract_rpr_attributes(e, &mut self.para_end_run_style);
+                self.start_paragraph_mark(Some(e));
             }
             b"ln" if self.in_rpr || self.in_end_para_rpr || self.in_para_default_rpr => {
                 self.in_text_line = true;
@@ -3413,14 +3468,16 @@ impl<'a> SlideXmlParser<'a> {
     fn handle_empty_text_body(&mut self, e: &BytesStart<'_>) -> bool {
         let local = e.local_name();
         match local.as_ref() {
+            b"p" if self.in_txbody && !self.in_para => {
+                self.start_text_paragraph();
+                self.handle_end_text_body(b"p");
+            }
             b"rPr" if self.in_run => {
                 self.run_has_explicit_underline = get_attr_str(e, b"u").is_some();
                 extract_rpr_attributes(e, &mut self.run_style);
             }
             b"endParaRPr" if self.in_para && !self.in_run => {
-                self.para_end_run_style = self.para_default_run_style.clone();
-                self.para_declares_end_para_rpr = true;
-                extract_rpr_attributes(e, &mut self.para_end_run_style);
+                self.start_paragraph_mark(Some(e));
             }
             b"ln" if self.in_rpr || self.in_end_para_rpr || self.in_para_default_rpr => {
                 self.in_text_line = true;
@@ -3433,7 +3490,6 @@ impl<'a> SlideXmlParser<'a> {
                 self.para_default_run_style = self
                     .text_body_style_defaults
                     .run_style_for_level(self.para_level);
-                self.para_end_run_style = self.para_default_run_style.clone();
                 self.para_bullet_definition = self
                     .text_body_style_defaults
                     .bullet_for_level(self.para_level);
@@ -3441,7 +3497,6 @@ impl<'a> SlideXmlParser<'a> {
             }
             b"defRPr" if self.in_para && !self.in_run => {
                 extract_rpr_attributes(e, &mut self.para_default_run_style);
-                self.para_end_run_style = self.para_default_run_style.clone();
             }
             b"lnSpc" if self.in_para && !self.in_run => {
                 self.in_ln_spc = true;
@@ -3523,7 +3578,8 @@ impl<'a> SlideXmlParser<'a> {
                 }
             }
             b"br" if self.in_para && !self.in_run => {
-                push_pptx_soft_line_break(&mut self.runs, &self.para_default_run_style);
+                let style = self.break_style();
+                push_pptx_soft_line_break_with_style(&mut self.runs, &style);
             }
             b"hlinkClick" if self.in_rpr => {
                 if self.run_marker_style_before_hyperlink.is_none() {
@@ -3750,6 +3806,9 @@ impl<'a> SlideXmlParser<'a> {
                 self.run_field_type = None;
             }
             b"p" if self.in_para => {
+                if !self.para_declares_end_para_rpr {
+                    self.start_paragraph_mark(None);
+                }
                 let resolved_list_marker = resolve_pptx_list_marker(
                     &self.para_bullet_definition,
                     self.para_level,
@@ -3783,7 +3842,7 @@ impl<'a> SlideXmlParser<'a> {
                         &mut paragraph.runs,
                         &self.para_default_run_style,
                     );
-                } else if self.para_declares_end_para_rpr {
+                } else if self.para_declares_end_para_rpr || !self.para_has_run_text {
                     paragraph.style.paragraph_mark_text_style =
                         Some(Box::new(self.para_end_run_style.clone()));
                 }
@@ -3805,6 +3864,7 @@ impl<'a> SlideXmlParser<'a> {
                     self.run_text = self.ctx.slide_number.to_string();
                 }
                 if !self.run_text.is_empty() {
+                    self.para_has_run_text = true;
                     if self.runs.is_empty() {
                         self.first_run_marker_style_override =
                             self.run_marker_style_before_hyperlink.clone();
@@ -3819,6 +3879,12 @@ impl<'a> SlideXmlParser<'a> {
                             inline_box: None,
                         },
                     );
+                } else if local_name == b"r" && self.runs.is_empty() {
+                    self.empty_run_size_pt = self
+                        .run_style
+                        .font_size
+                        .or(self.ctx.default_text_size_pt)
+                        .or(Some(DEFAULT_RUN_SIZE_PT));
                 }
                 self.in_run = false;
                 self.run_field_type = None;
@@ -3831,7 +3897,6 @@ impl<'a> SlideXmlParser<'a> {
             }
             b"defRPr" if self.in_para_default_rpr => {
                 self.in_para_default_rpr = false;
-                self.para_end_run_style = self.para_default_run_style.clone();
             }
             b"ln" if self.in_text_line => {
                 self.in_text_line = false;

@@ -155,9 +155,8 @@ impl<'a> PptxParagraphMark<'a> {
 /// bare marks change the only line's ascent share from 0.97238em to 0.94377em
 /// (#1176). Earlier wrapped lines exclude the mark (#1177).
 ///
-/// A mark that is **absent** inherits nothing: it is typed in the face of the
-/// text it follows, so it puts no family on the line the runs have not put
-/// there already. Measured with two native one-factor probes over eight sizes
+/// In a paragraph with runs, an **absent** mark uses a face already supplied
+/// by the runs. Measured with two native one-factor probes over eight sizes
 /// from 11pt to 53pt (`scripts/probes/issue-1645-*.json`, exported through
 /// `probe_harness.py --backend office`): with the run naming its own typeface
 /// and no `<a:endParaRPr>` present, replacing the body list style's
@@ -912,6 +911,9 @@ pub(super) fn apply_pptx_saved_normal_autofit(
             }
             if let Some(size) = entry.paragraph_mark_font_size_pt.as_mut() {
                 *size = round_pptx_scaled_font_size(*size, font_scale);
+                if let Some(mark) = entry.paragraph.style.paragraph_mark_text_style.as_mut() {
+                    mark.font_size = Some(*size);
+                }
             }
         }
 
