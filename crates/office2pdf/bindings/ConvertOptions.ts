@@ -88,6 +88,13 @@ font_bytes: Array<Uint8Array>,
  */
 last_resort_font_family: string | null, 
 /**
+ * Installed families to omit from per-character coverage fallbacks.
+ * Both names are trimmed and lowercased before comparison. This can
+ * keep decorative faces out of body text. A declared family and the
+ * configured last resort remain available.
+ */
+excluded_fallback_font_families: Array<string>, 
+/**
  * Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
  * If `Some(false)`, forces portrait. If `None`, uses source document orientation.
  */
