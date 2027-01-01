@@ -1,0 +1,199 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 207.36,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 34.08,
+        "x": 37.44,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot B and Crates 42 retain their 18pt spacing and are 2.008pt right and 1.287pt lower than Calc."
+      },
+      "id": "p2-b67369a776b4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 203.2128,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 30.72,
+        "x": 37.44,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot B and Crates 42 retain their 18pt spacing and are 2.008pt right and 1.287pt lower than Calc."
+      },
+      "id": "p2-98e882391a91",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 169.344,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 29.28,
+        "x": 37.44,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot B and Crates 42 retain their 18pt spacing and are 2.008pt right and 1.287pt lower than Calc."
+      },
+      "id": "p2-8fd769309f67",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 163.1232,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 29.28,
+        "x": 67.68,
+        "y": 61.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot B and Crates 42 retain their 18pt spacing and are 2.008pt right and 1.287pt lower than Calc."
+      },
+      "id": "p2-2d086459b7c2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 138.24,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 18.72,
+        "x": 43.68,
+        "y": 566.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 11 of 2 is fully legible with both digits. Its origin is 1pt right and 1.901pt higher than Calc."
+      },
+      "id": "p2-cb5e7a45a75c",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 81.3312,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 14.4,
+        "x": 75.36,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot B and Crates 42 retain their 18pt spacing and are 2.008pt right and 1.287pt lower than Calc."
+      },
+      "id": "p2-610b7bb56119",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.6,
+        "x": 80.16,
+        "y": 564.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 11 of 2 is fully legible with both digits. Its origin is 1pt right and 1.901pt higher than Calc."
+      },
+      "id": "p2-3dff55c08050",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 61.056,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.68,
+        "x": 70.08,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Stock count, Depot B and Crates 42 retain their 18pt spacing and are 2.008pt right and 1.287pt lower than Calc."
+      },
+      "id": "p2-6545455b1bd0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.52,
+        "x": 65.28,
+        "y": 564.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 11 of 2 is fully legible with both digits. Its origin is 1pt right and 1.901pt higher than Calc."
+      },
+      "id": "p2-5b134a7dc017",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 36.48,
+        "y": 564.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 11 of 2 is fully legible with both digits. Its origin is 1pt right and 1.901pt higher than Calc."
+      },
+      "id": "p2-4295399daebf",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 39.3984,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 5.76,
+        "x": 92.64,
+        "y": 564.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Page 11 of 2 is fully legible with both digits. Its origin is 1pt right and 1.901pt higher than Calc."
+      },
+      "id": "p2-18640f981ebc",
+      "region": "bottom-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 2,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 11,
+    "duplicate": 0,
+    "total": 11,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

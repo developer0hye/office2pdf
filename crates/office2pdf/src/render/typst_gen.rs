@@ -881,6 +881,8 @@ fn generate_pages(
     ctx.descriptions = descriptions::Descriptions::new(options);
     ctx.page_fields.numbers_restart = numbers_restart;
     ctx.page_fields.in_part = part.is_some();
+    ctx.page_fields.sheet_page_offset =
+        i64::from(doc.styles.sheet_first_page_number.unwrap_or(1)) - 1;
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
     ctx.document_default_text = doc.styles.default_text.clone();
     let alignment_plan = section_alignment::alignment_plan(&doc.pages);

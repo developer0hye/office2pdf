@@ -194,6 +194,19 @@ fn test_sheet_name_preserved() {
 // ----- Multi-sheet tests -----
 
 #[test]
+fn first_page_number_reaches_each_parsed_chunk() {
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue-2993-first-page-number.xlsx");
+    let options = ConvertOptions::default();
+    let (document, _) = XlsxParser.parse(data, &options).unwrap();
+    assert_eq!(document.styles.sheet_first_page_number, Some(10));
+    let (chunks, _) = XlsxParser.parse_streaming(data, &options, 2).unwrap();
+    assert!(chunks.len() > 1);
+    for chunk in chunks {
+        assert_eq!(chunk.styles.sheet_first_page_number, Some(10));
+    }
+}
+
+#[test]
 fn test_parse_multiple_sheets() {
     let data = build_xlsx_multi_sheet(&[
         ("Sheet1", &[("A1", "Data1")]),

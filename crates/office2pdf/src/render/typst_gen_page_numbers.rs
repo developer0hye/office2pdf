@@ -63,6 +63,8 @@ pub(super) struct PageFields {
     /// Whether the document is only an [`OutputPart`]. Only worksheets are, and
     /// they restart no numbers.
     pub(super) in_part: bool,
+    /// Difference between an Excel `&P` label and its physical page number.
+    pub(super) sheet_page_offset: i64,
 }
 
 impl PageFields {
@@ -84,11 +86,22 @@ impl PageFields {
             format: PageNumberFormat::Decimal,
             numbers_restart: false,
             in_part: false,
+            sheet_page_offset: 0,
         }
     }
 
-    /// A `PAGE` field.
+    /// A `PAGE` or worksheet `&P` field.
     pub(super) fn number_markup(self) -> String {
+        if self.sheet_page_offset != 0 {
+            // Excel allows negative labels. Typst's numbering() takes
+            // unsigned integers and str() uses U+2212 for their signed
+            // counterparts. Keep the same hyphen-minus as numeric cells.
+            return format!(
+                r#"#context str({} + {}).replace("−", "-")"#,
+                self.number_expression(),
+                self.sheet_page_offset,
+            );
+        }
         let pattern: &str = self.format.typst_pattern();
         if self.numbers_restart || self.in_part {
             format!(

@@ -431,6 +431,21 @@ fn first_printed_sheet<'a>(
         .find(|sheet| sheet_prints(sheet, options))
 }
 
+/// Resolve the start after pagination. A visible sheet with no printable
+/// content can contribute no pages, while a cover without a header or
+/// footer still sets the numbering for the sheets that follow (issue #2993).
+fn workbook_first_page_number(
+    first: Option<&Page>,
+    setups: &std::collections::HashMap<String, fit_to_page::SheetPrintSetup>,
+) -> Option<i32> {
+    let Page::Sheet(sheet) = first? else {
+        return None;
+    };
+    let start = setups.get(&sheet.name)?.first_page_number?;
+    tracing::debug!(start, "using first printed sheet's page number");
+    Some(start)
+}
+
 /// The single page a workbook prints when none of its sheets has a used range.
 ///
 /// The sheet loop skips a sheet with no used cells and no drawings, so such a
@@ -1680,6 +1695,11 @@ impl XlsxParser {
             });
         }
 
+        let first = chunks.first().and_then(|chunk| chunk.pages.first());
+        let start = workbook_first_page_number(first, &print_setups);
+        for chunk in &mut chunks {
+            chunk.styles.sheet_first_page_number = start;
+        }
         Ok((chunks, warnings))
     }
 }
@@ -2268,11 +2288,15 @@ impl Parser for XlsxParser {
             pages.push(Page::Sheet(page));
         }
 
+        let styles = StyleSheet {
+            sheet_first_page_number: workbook_first_page_number(pages.first(), &print_setups),
+            ..declared_fonts
+        };
         Ok((
             Document {
                 metadata,
                 pages,
-                styles: declared_fonts.clone(),
+                styles,
             },
             warnings,
         ))

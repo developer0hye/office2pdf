@@ -47,6 +47,9 @@ pub struct StyleSheet {
     /// from `word/settings.xml`). `None` when the document does not
     /// declare one.
     pub default_tab_stop_pt: Option<f64>,
+    /// Enabled first page number of the first printed sheet. All worksheet
+    /// headers and footers in the export share it. `None` starts at one.
+    pub sheet_first_page_number: Option<i32>,
     /// `w:docDefaults/w:rPrDefault` resolved to a run style — the family and
     /// size body text takes when it states none of its own. A computed
     /// contents entry is laid out in this rather than in the heading's own

@@ -87,6 +87,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | Reference | Focus | Detail |
 |-----------|-------|--------|
 | [Native Excel probes (#1728)](https://github.com/developer0hye/office2pdf/issues/1728) | Plain left header/footer anchors and scaled footer inset | [excel-plain-header-footer.md](excel-plain-header-footer.md) |
+| [Excel for Mac export (#2993)](https://github.com/developer0hye/office2pdf/issues/2993) | First printed number, worksheet selection and workbook totals | [excel-first-page-number.md](excel-first-page-number.md) |
 
 ## Agent Harness
 
