@@ -83,6 +83,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [MS-OE376 2.1.174](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oe376/575e93b1-372b-4dd9-866d-01239859206a) | Line styles of the diagonals of Word table cells, with probes of Word ([detail](word-cell-diagonals.md)) |
 | [PowerPoint BulletFormat docs](https://learn.microsoft.com/en-us/office/vba/api/powerpoint.bulletformat) | PowerPoint bullet semantics reference ([detail](powerpoint-bulletformat.md)) |
 | [MS-OE376 2.1.1319](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oe376/4823e093-d57b-4b05-91a6-4858174d8b64) | DrawingML size inheritance and blank lines in PowerPoint ([detail](powerpoint-blank-paragraphs.md)) |
+| [DrawingML spacing points](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.spacingpoints?view=openxml-3.0.1) | PowerPoint baselines for fixed line heights ([detail](powerpoint-point-spacing.md)) |
 
 ## Native Excel Layout
 

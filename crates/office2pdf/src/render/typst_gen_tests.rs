@@ -300,6 +300,10 @@ mod fixed_page_textbox_tests;
 #[path = "typst_gen_powerpoint_kerning_tests.rs"]
 mod powerpoint_kerning_tests;
 
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "typst_gen_powerpoint_point_spacing_tests.rs"]
+mod powerpoint_point_spacing_tests;
+
 // ── SheetPage codegen tests ──────────────────────────────────────────
 
 /// Helper to create a SheetPage.
