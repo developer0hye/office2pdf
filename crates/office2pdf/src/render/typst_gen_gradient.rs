@@ -37,17 +37,21 @@ pub(super) fn write_spread_gradient_fill(
     opacity: Option<f64>,
     spread: GradientSpread,
 ) {
-    let paint = |color: &Color| -> String {
-        match opacity {
-            Some(opacity) => rgb_with_alpha(color, opacity_byte(opacity)),
-            None => rgb(color),
+    let paint = |stop: &GradientStop| -> String {
+        // Apply the fill mask before quantizing the result to a PDF alpha byte.
+        match (stop.opacity, opacity) {
+            (None, None) => rgb(&stop.color),
+            (alpha, mask) => rgb_with_alpha(
+                &stop.color,
+                opacity_byte(alpha.unwrap_or(1.0) * mask.unwrap_or(1.0)),
+            ),
         }
     };
     // Typst requires at least 2 stops for gradient.linear().
     // Fall back to solid fill if fewer than 2 stops.
     if gradient.stops.len() < 2 {
         if let Some(stop) = gradient.stops.first() {
-            out.push_str(&paint(&stop.color));
+            out.push_str(&paint(stop));
         }
         return;
     }
@@ -59,7 +63,7 @@ pub(super) fn write_spread_gradient_fill(
         let _ = write!(
             out,
             "({}, {}%)",
-            paint(&stop.color),
+            paint(stop),
             format_f64(stop.position * 100.0)
         );
     }
@@ -89,11 +93,14 @@ fn drawn_stops(stops: &[GradientStop]) -> Vec<GradientStop> {
             .partial_cmp(&b.position)
             .unwrap_or(std::cmp::Ordering::Equal)
     });
+    // A single-colour fade only varies opacity. Typst already interpolates
+    // that linearly, so sampling the RGB curve would add redundant stops.
     if let [first, last] = stops.as_slice()
+        && first.color != last.color
         && first.position <= 0.0
         && last.position >= 1.0
     {
-        return blend_of_two(first.color, last.color);
+        return blend_of_two(first, last);
     }
     if let Some(first) = stops.first().filter(|stop| stop.position > 0.0).cloned() {
         stops.insert(
@@ -113,8 +120,9 @@ fn drawn_stops(stops: &[GradientStop]) -> Vec<GradientStop> {
     stops
 }
 
-/// Each channel runs along the same curve from its darker to its lighter end.
-fn blend_of_two(from: Color, to: Color) -> Vec<GradientStop> {
+/// Each RGB channel follows the measured curve from dark to light. Opacity
+/// runs linearly in the direction of the gradient, even for two colours (#3069).
+fn blend_of_two(from: &GradientStop, to: &GradientStop) -> Vec<GradientStop> {
     let last: usize = LIGHTER_SHARE.len() - 1;
     let channel = |from: u8, to: u8, step: usize| -> u8 {
         let (dark, light, share) = if to >= from {
@@ -125,13 +133,21 @@ fn blend_of_two(from: Color, to: Color) -> Vec<GradientStop> {
         (f64::from(dark) + f64::from(light - dark) * share).round() as u8
     };
     (0..=last)
-        .map(|step| GradientStop {
-            position: step as f64 / last as f64,
-            color: Color::new(
-                channel(from.r, to.r, step),
-                channel(from.g, to.g, step),
-                channel(from.b, to.b, step),
-            ),
+        .map(|step| {
+            let position = step as f64 / last as f64;
+            let opacity = match (from.opacity, to.opacity) {
+                (None, None) => None,
+                (a, b) => Some((1.0 - position) * a.unwrap_or(1.0) + position * b.unwrap_or(1.0)),
+            };
+            GradientStop {
+                position,
+                color: Color::new(
+                    channel(from.color.r, to.color.r, step),
+                    channel(from.color.g, to.color.g, step),
+                    channel(from.color.b, to.color.b, step),
+                ),
+                opacity,
+            }
         })
         .collect()
 }

@@ -1,0 +1,71 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 311.04,
+      "bbox_pt": {
+        "height": 36.48,
+        "width": 288.48,
+        "x": 23.52,
+        "y": 116.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "At 150 DPI the bottom band has a one-pixel fringe at the left and top and along its gold-blue divider. Its two interiors match at D96F4F and 653C6A. Impress divides at 167.981 pt and the source and output at 168 pt."
+      },
+      "id": "p1-db24a5e65107",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 135.936,
+      "bbox_pt": {
+        "height": 36.0,
+        "width": 247.68,
+        "x": 23.52,
+        "y": 65.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The middle fade now starts at the teal backing colour and runs smoothly to mint. Only its top, left and lower edges remain marked. The Impress clip starts at (23.981,65.934) pt vs (24,66) pt in the output, well under a pixel."
+      },
+      "id": "p1-2d60ece0b6b9",
+      "region": "center"
+    },
+    {
+      "area_pt2": 119.5776,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 249.12,
+        "x": 24.0,
+        "y": 101.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The middle fade now starts at the teal backing colour and runs smoothly to mint. Only its top, left and lower edges remain marked. The Impress clip starts at (23.981,65.934) pt vs (24,66) pt in the output, well under a pixel."
+      },
+      "id": "p1-bc4365e4cedf",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 3,
+    "duplicate": 0,
+    "total": 3,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

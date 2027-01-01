@@ -7498,10 +7498,12 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
                     GradientStop {
                         position: 0.0,
                         color: Color::new(0x9F, 0xDF, 0xBF),
+                        opacity: None,
                     },
                     GradientStop {
                         position: 1.0,
                         color: Color::new(0x4E, 0xB3, 0xCF),
+                        opacity: None,
                     },
                 ],
                 angle: 32.0,

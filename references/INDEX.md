@@ -80,6 +80,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [officeopenxml.com](http://officeopenxml.com/) | Readable OOXML reference |
 | [DrawingML bracePair](https://github.com/sverrejb/docxide-pdf/blob/1bb140b662a69f8786015c1b532d37d6084d0934/tools/data/presetShapeDefinitions.xml) | Independent fill/stroke contours and adjustment ([detail](drawingml-brace-pair.md)) |
 | [DrawingML fillRef](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.fillreference) | No-fill indices and style-matrix indexing ([detail](drawingml-fill-reference.md)) |
+| [DrawingML gradient stops](https://ooxml.info/docs/20/20.1/20.1.8/20.1.8.36/) | Stop position, alpha and whole-fill opacity ([detail](drawingml-gradient-opacity.md)) |
 | [MS-OE376 2.1.174](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oe376/575e93b1-372b-4dd9-866d-01239859206a) | Line styles of the diagonals of Word table cells, with probes of Word ([detail](word-cell-diagonals.md)) |
 | [PowerPoint BulletFormat docs](https://learn.microsoft.com/en-us/office/vba/api/powerpoint.bulletformat) | PowerPoint bullet semantics reference ([detail](powerpoint-bulletformat.md)) |
 | [MS-OE376 2.1.1319](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oe376/4823e093-d57b-4b05-91a6-4858174d8b64) | DrawingML size inheritance and blank lines in PowerPoint ([detail](powerpoint-blank-paragraphs.md)) |

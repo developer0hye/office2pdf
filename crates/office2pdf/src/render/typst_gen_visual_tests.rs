@@ -1012,10 +1012,12 @@ fn test_gradient_background_codegen() {
                 GradientStop {
                     position: 0.0,
                     color: Color::new(255, 0, 0),
+                    opacity: None,
                 },
                 GradientStop {
                     position: 1.0,
                     color: Color::new(0, 0, 255),
+                    opacity: None,
                 },
             ],
             angle: 90.0,
@@ -1066,10 +1068,12 @@ fn test_gradient_background_no_angle_codegen() {
                 GradientStop {
                     position: 0.0,
                     color: Color::new(255, 255, 255),
+                    opacity: None,
                 },
                 GradientStop {
                     position: 1.0,
                     color: Color::new(0, 0, 0),
+                    opacity: None,
                 },
             ],
             angle: 0.0,
@@ -1105,10 +1109,12 @@ fn test_gradient_shape_fill_codegen() {
                     GradientStop {
                         position: 0.0,
                         color: Color::new(0, 128, 0),
+                        opacity: None,
                     },
                     GradientStop {
                         position: 1.0,
                         color: Color::new(0, 0, 128),
+                        opacity: None,
                     },
                 ],
                 angle: 45.0,
@@ -1157,10 +1163,12 @@ fn translucent_gradient_ellipse() -> FixedElement {
                     GradientStop {
                         position: 0.0,
                         color: Color::new(0, 128, 0),
+                        opacity: None,
                     },
                     GradientStop {
                         position: 1.0,
                         color: Color::new(0, 0, 128),
+                        opacity: None,
                     },
                 ],
                 angle: 270.0,
@@ -1811,10 +1819,12 @@ fn test_gradient_prefers_over_solid_fill() {
                 GradientStop {
                     position: 0.0,
                     color: Color::new(255, 0, 0),
+                    opacity: None,
                 },
                 GradientStop {
                     position: 1.0,
                     color: Color::new(0, 0, 255),
+                    opacity: None,
                 },
             ],
             angle: 180.0,
@@ -1849,14 +1859,17 @@ fn test_gradient_unsorted_stops_rendered_in_sorted_order() {
                 GradientStop {
                     position: 1.0,
                     color: Color::new(0, 0, 255),
+                    opacity: None,
                 },
                 GradientStop {
                     position: 0.5,
                     color: Color::new(0, 255, 0),
+                    opacity: None,
                 },
                 GradientStop {
                     position: 0.0,
                     color: Color::new(255, 0, 0),
+                    opacity: None,
                 },
             ],
             angle: 90.0,

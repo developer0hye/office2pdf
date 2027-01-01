@@ -441,6 +441,27 @@ fn a_gradient_of_a_shape_keeps_its_stops() {
 }
 
 #[test]
+fn a_word_gradient_resolves_alpha_alongside_colour_transforms() {
+    let fill = concat!(
+        r#"<a:gradFill><a:gsLst>"#,
+        r#"<a:gs pos="0"><a:schemeClr val="accent1"/></a:gs>"#,
+        r#"<a:gs pos="37.5%"><a:srgbClr val="000000"><a:alpha val="12.5%"/><a:tint val="0"/></a:srgbClr></a:gs>"#,
+        r#"<a:gs pos="100000"><a:schemeClr val="accent1"><a:alpha val="70000"/></a:schemeClr></a:gs>"#,
+        r#"</a:gsLst><a:lin ang="0"/></a:gradFill>"#,
+    );
+    let shape = themed_rectangle(fill, "").expect("a painted shape");
+    assert_eq!(shape.shape.opacity, None, "stop alpha stays local");
+    let stops = shape.shape.gradient_fill.unwrap().stops;
+    assert_eq!(stops.len(), 3);
+    assert_eq!(stops[0].opacity, None);
+    assert_eq!(stops[1].position, 0.375);
+    assert_eq!(stops[1].color, Color::white());
+    assert_eq!(stops[1].opacity, Some(0.125));
+    assert_eq!(stops[2].color, stops[0].color);
+    assert_eq!(stops[2].opacity, Some(0.7));
+}
+
+#[test]
 fn a_freeform_shape_keeps_its_outline() {
     let freeform = RECT_DRAWING.replace(
         r#"<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>"#,

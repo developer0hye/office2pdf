@@ -407,10 +407,34 @@ fn parse_styled_shapes(shapes: Vec<String>) -> Vec<Shape> {
         .collect()
 }
 
-/// A `<p:style>` reference colour's `<a:alpha>` paints with the theme fill and
-/// line it selects. PowerPoint's export of the issue deck masks the whole
-/// resolved theme gradient with one uniform 50% soft mask and strokes the
-/// outline at `/CA 0.502`; we used to print both opaque.
+#[test]
+fn theme_gradient_combines_stop_opacity_with_the_fill_reference_once() {
+    let theme = make_theme_xml_with_shape_fill_and_line_styles().replacen(
+        r#"<a:shade val="50000"/>"#,
+        r#"<a:shade val="50000"/><a:alpha val="20000"/>"#,
+        1,
+    );
+    let shape = styled_shape_xml(
+        2,
+        0,
+        "",
+        r#"<a:fillRef idx="2"><a:schemeClr val="accent1"><a:alpha val="50000"/></a:schemeClr></a:fillRef>"#,
+        r#"<a:schemeClr val="accent1"/>"#,
+    );
+    let slide = make_slide_xml(&[shape]);
+    let data = build_test_pptx_with_theme(SLIDE_CX, SLIDE_CY, &[slide], &theme);
+    let (doc, _) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let source = crate::render::typst_gen::generate_typst(&doc)
+        .unwrap()
+        .source;
+    assert!(source.contains(", 128), 0%)"), "{source}");
+    assert!(source.contains(", 26), 100%)"), "{source}");
+    // Linear alpha at the midpoint is 60%, masked by the 50% reference.
+    assert!(source.contains(", 77), 50%)"), "{source}");
+}
+
+/// PowerPoint masks the resolved gradient of #2159 uniformly at 50%
+/// and strokes its outline at `/CA 0.502`.
 #[test]
 fn style_reference_alpha_paints_with_the_theme_gradient_and_outline() {
     let shapes = parse_styled_shapes(vec![
@@ -577,6 +601,25 @@ fn theme_gradient_fill_on_text_rectangle_is_rendered_behind_its_text() {
 }
 
 // ── Gradient background tests (US-050) ──────────────────────────────
+
+#[test]
+fn gradient_background_preserves_stop_percentages_and_endpoint_opacity() {
+    let bg = concat!(
+        r#"<p:bg><p:bgPr><a:gradFill><a:gsLst>"#,
+        r#"<a:gs pos="70%"><a:srgbClr val="0000FF"><a:alpha val="20%"></a:alpha></a:srgbClr></a:gs>"#,
+        r#"<a:gs pos="12500"><a:srgbClr val="FF0000"><a:alpha val="50000"/></a:srgbClr></a:gs>"#,
+        r#"</a:gsLst><a:lin ang="5400000"/></a:gradFill></p:bgPr></p:bg>"#,
+    );
+    let slide = make_slide_xml_with_bg(bg, &[]);
+    let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[slide]);
+    let (doc, _) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let source = crate::render::typst_gen::generate_typst(&doc)
+        .unwrap()
+        .source;
+    let gradient = "gradient.linear((rgb(255, 0, 0, 128), 0%), (rgb(255, 0, 0, 128), 12.5%), \
+                    (rgb(0, 0, 255, 51), 70%), (rgb(0, 0, 255, 51), 100%), angle: 90deg, space: rgb)";
+    assert!(source.contains(gradient), "{source}");
+}
 
 #[test]
 fn test_gradient_background_two_stops() {
