@@ -324,6 +324,11 @@ vertically merged cell has them on its first page only. Custom
 `TableCell` values use `diagonals: None` for a cell without them; PPTX and XLSX
 diagonals are not drawn.
 
+DOCX pictures can keep their JPEG compression in the PDF. For supported
+8-bit grayscale and three-component JPEGs, the parser retains the first
+image without Exif, comments or embedded thumbnails. It leaves the rotation
+to the Word drawing. CMYK pictures still go through PNG conversion.
+
 Damaged DOCX PNG pictures recover available pixels with warnings and keep their
 drawing extent; undecodable headers use a black placeholder. Partial previews
 may differ from Word's damaged-image rendering.

@@ -433,10 +433,8 @@ fn test_docx_floating_image_square_wrap() {
 
 #[test]
 fn test_docx_picture_with_unconvertible_emf_is_skipped_not_fatal() {
-    // docx-rs lists an EMF picture with an empty PNG preview and leaves the
-    // conversion to us. When the metafile converter cannot read it either,
-    // the picture must be dropped: handing Typst the empty preview as a PNG
-    // failed the whole document ("failed to decode image").
+    // A malformed metafile must be dropped. Handing Typst an empty PNG
+    // preview used to fail the whole document ("failed to decode image").
     let document_xml = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
             xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
@@ -1108,4 +1106,82 @@ fn an_inline_picture_rides_the_runs_of_its_paragraph() {
         assert_eq!(picture_blocks, 0, "{case}: {lines:?}");
         assert_eq!(lines, expected, "{case}");
     }
+}
+
+/// A JPEG without notes can be embedded verbatim in the PDF.
+#[test]
+fn docx_jpeg_pictures_are_not_encoded_again() {
+    let mut jpeg = Vec::new();
+    let photo = image::RgbImage::from_fn(64, 48, |x, y| {
+        image::Rgb([(x * 4) as u8, (y * 5) as u8, ((x * y) % 256) as u8])
+    });
+    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpeg, 90)
+        .encode_image(&photo)
+        .unwrap();
+    assert_eq!(parse_docx_jpeg(jpeg.clone(), 64, 48), jpeg);
+}
+
+#[test]
+fn progressive_docx_picture_keeps_all_scans_without_private_application_data() {
+    let fixture = include_bytes!("../../../../tests/fixtures/docx/progressive_dc_tables.docx");
+    let mut package = zip::ZipArchive::new(Cursor::new(fixture)).unwrap();
+    let mut original = Vec::new();
+    package
+        .by_name("word/media/noninterleaved-dc-table-1-17x19.jpg")
+        .unwrap()
+        .read_to_end(&mut original)
+        .unwrap();
+    let second_scan = original
+        .windows(2)
+        .enumerate()
+        .filter(|(_, w)| *w == [0xff, 0xda])
+        .nth(1)
+        .unwrap()
+        .0;
+    let annotated = [
+        &original[..2],
+        b"\xff\xe3\0\x06note",
+        &original[2..second_scan],
+        b"\xff\xed\0\x06IPTC\xff\xfe\0\x06memo",
+        &original[second_scan..],
+        b"trailer",
+    ]
+    .concat();
+    assert_eq!(parse_docx_jpeg(annotated, 17, 19), original);
+}
+
+fn parse_docx_jpeg(jpeg: Vec<u8>, width: u32, height: u32) -> Vec<u8> {
+    let paragraph = || {
+        let picture = docx_rs::Pic::new_with_dimensions(jpeg.clone(), width, height);
+        docx_rs::Paragraph::new().add_run(docx_rs::Run::new().add_image(picture))
+    };
+    let mut docx = Cursor::new(Vec::new());
+    docx_rs::Docx::new()
+        .header(docx_rs::Header::new().add_paragraph(paragraph()))
+        .footer(docx_rs::Footer::new().add_paragraph(paragraph()))
+        .add_paragraph(paragraph())
+        .build()
+        .pack(&mut docx)
+        .unwrap();
+    let (doc, warnings) = DocxParser
+        .parse(&docx.into_inner(), &ConvertOptions::default())
+        .unwrap();
+    assert!(warnings.is_empty(), "{warnings:?}");
+    let images = find_images(&doc);
+    assert_eq!(images.len(), 1);
+    assert_eq!(images[0].format, crate::ir::ImageFormat::Jpeg);
+    let Page::Flow(page) = &doc.pages[0] else {
+        panic!("expected a flow page")
+    };
+    for story in [page.header.as_ref().unwrap(), page.footer.as_ref().unwrap()] {
+        let picture = story
+            .paragraphs
+            .iter()
+            .flat_map(|p| &p.elements)
+            .find_map(story_picture)
+            .expect("picture in the header or footer");
+        assert_eq!(picture.format, crate::ir::ImageFormat::Jpeg);
+        assert_eq!(picture.data, images[0].data);
+    }
+    images[0].data.clone()
 }
