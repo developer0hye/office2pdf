@@ -29,3 +29,19 @@
   DejaVu Sans. LibreOffice Impress 24.2.7.2 on Linux gives all three a
   16.81pt offset at 24pt and 72.79pt at 80pt. The PowerPoint rule predicts
   18pt and 60pt. This fixture has no native PowerPoint export.
+
+## Hard breaks between runs of different sizes
+
+- A [DrawingML break](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.break?view=openxml-3.0.1)
+  starts a new line within the paragraph. Its [line spacing](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.linespacing?view=openxml-3.0.1)
+  still applies. [#1252](https://github.com/developer0hye/office2pdf/issues/1252)
+  measured per-line rounding without explicit spacing.
+- In the [mixed-size probe](../scripts/probes/issue-3168-mixed-breaks.json)
+  at 18pt spacing, Impress places the 18/12pt pair at 14.38 and 33.57pt
+  below the top of the box. Reversing sizes gives 15.57 and 32.38pt.
+  Separate paragraphs with the same spacing and no gap give identical
+  positions in Impress. No native export is available for this probe.
+- In `powerpoint_hard_break_stack_settings`, keep the height in points.
+  Each measured line uses its own maximum size and the paragraph's font
+  metrics for the #2988 baseline. Both pairs then land at 14 and 32pt.
+  Scaling the box by the smaller size loses 6pt of height (#3168).

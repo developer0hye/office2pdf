@@ -4276,10 +4276,9 @@ fn powerpoint_hard_break_advance_clears_the_line_above_it() {
 ///
 /// #1254's measured above-100% split makes a per-line evaluation predict the
 /// export exactly: the 12.5pt line leaves 5.5pt below its baseline and the 10pt
-/// line seats the next one 14pt from its top, totalling 19.50pt. This explicit
-/// spacing stack retains its paragraph-relative evaluation because #1252 only
-/// established per-line rounding for plain no-`lnSpc` lines; the tolerance
-/// therefore covers that remaining scope boundary, not the percentage split.
+/// line seats the next one 14pt from its top, totalling 19.50pt. Percentage
+/// spacing still uses the paragraph's maximum size to round the seat.
+/// The tolerance covers the effect of that rounding on the smaller line.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn powerpoint_hard_break_preserves_proportional_line_spacing() {
@@ -5495,10 +5494,8 @@ fn hard_broken_slide_baselines(family: &str, sizes_pt: &[f64], wraps: bool) -> V
     let mut runs: Vec<Run> = Vec::new();
     for (index, size_pt) in sizes_pt.iter().enumerate() {
         if index > 0 {
-            // What the parser emits for `<a:br/>`: the break marker typed as
-            // the run it follows (issue #1666). The sizes still differ from
-            // line to line, so the paragraph states no size every run agrees
-            // on — which is the case this helper is here to build.
+            // An unstyled `<a:br/>` inherits the preceding run's size
+            // (#1666), even when the next line changes size.
             runs.push(Run {
                 text: "\u{000B}".to_string(),
                 style: TextStyle {
@@ -5560,17 +5557,11 @@ fn hard_broken_slide_baselines(family: &str, sizes_pt: &[f64], wraps: bool) -> V
     baselines
 }
 
-/// A slide's hard-broken lines advance by the run's own 1.2em box, whatever
-/// the size — in a box that wraps and in one that does not.
-///
-/// Each line here declares its own size, so the paragraph has no size every
-/// run agrees on and emits no `#set text(size:)` — a `<a:br/>` cannot create
-/// that state by itself any more, since it is typed as the run it follows
-/// (issue #1666), but a mixed-size column still reaches it.
-/// The line box's `em` edges then resolved against Typst's 11pt default rather
-/// than against the size they were computed from, pinning every hard-broken
-/// line under 11pt to a flat `1.2 x 11pt` = 13.20pt — 89% too far apart for a
-/// 6pt caption (issue #1115).
+/// With default spacing, same-size lines separated by hard breaks
+/// advance by 1.2em in both wrapping and non-wrapping slide text boxes.
+/// All four lines and their break markers share one size in each case.
+/// The non-wrapping path once resolved line edges against Typst's 11pt
+/// default, giving a 6pt caption a 13.20pt advance (#1115).
 ///
 /// A wrapping box paces the same lines through a measured `#stack` instead,
 /// which floored each line box at 10pt and so advanced every line under 10pt a
@@ -5600,9 +5591,8 @@ fn a_hard_broken_slide_line_advances_by_its_own_font_size() {
     }
 }
 
-/// A mixed-size hard-broken paragraph rounds the seat of every line at that
-/// line's own size, rather than rounding once at the paragraph maximum and
-/// rescaling the resulting ratio (#1252).
+/// With default spacing a mixed-size paragraph rounds each hard-broken
+/// line's seat at that line's own size (#1252).
 ///
 /// The native PowerPoint probe behind the issue measures the most visible
 /// Arial 20/10 transition at 14.88pt down and 21.12pt back up, which is the

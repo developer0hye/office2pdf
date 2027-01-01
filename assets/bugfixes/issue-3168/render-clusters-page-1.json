@@ -1,0 +1,247 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 86.8608,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 12.0,
+        "x": 143.52,
+        "y": 31.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Class B sits 1.573pt above the Impress baseline and 0.019pt to the right. Red edges follow the capital C, the lower-case letters and the B. There is clear space above Room 2."
+      },
+      "id": "p1-45e9de76c7f4",
+      "region": "center"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 6.72,
+        "x": 166.08,
+        "y": 29.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Class B sits 1.573pt above the Impress baseline and 0.019pt to the right. Red edges follow the capital C, the lower-case letters and the B. There is clear space above Room 2."
+      },
+      "id": "p1-ec59e6a74559",
+      "region": "center"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 7.68,
+        "x": 24.48,
+        "y": 47.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Room 1 sits 1.573pt high and 0.019pt to the right. The R, round counters, m and 1 remain distinct. The gap below Class A has opened up."
+      },
+      "id": "p1-dc2801c6c7c6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.7664,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 12.96,
+        "x": 166.08,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Thin contours along Room 2, including the top of the numeral. Its 18pt text sits 0.382pt high and lines up with the label on the right."
+      },
+      "id": "p1-842639c4dcd8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.7664,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 12.96,
+        "x": 274.08,
+        "y": 45.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Thin edges on the right-hand room label. Both 18pt lines are 0.382pt high and the same-size control retains its 18pt pitch."
+      },
+      "id": "p1-4168b53ab242",
+      "region": "right"
+    },
+    {
+      "area_pt2": 48.6144,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 7.68,
+        "x": 132.48,
+        "y": 29.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Class B sits 1.573pt above the Impress baseline and 0.019pt to the right. Red edges follow the capital C, the lower-case letters and the B. There is clear space above Room 2."
+      },
+      "id": "p1-a1996791fb51",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 11.52,
+        "x": 132.96,
+        "y": 43.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Thin contours along Room 2, including the top of the numeral. Its 18pt text sits 0.382pt high and lines up with the label on the right."
+      },
+      "id": "p1-c77ecf7f8ee6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 11.52,
+        "x": 240.96,
+        "y": 43.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Thin edges on the right-hand room label. Both 18pt lines are 0.382pt high and the same-size control retains its 18pt pitch."
+      },
+      "id": "p1-38415870ae5c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 156.0,
+        "y": 31.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Class B sits 1.573pt above the Impress baseline and 0.019pt to the right. Red edges follow the capital C, the lower-case letters and the B. There is clear space above Room 2."
+      },
+      "id": "p1-0cc92025a7bb",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 39.36,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Room 1 sits 1.573pt high and 0.019pt to the right. The R, round counters, m and 1 remain distinct. The gap below Class A has opened up."
+      },
+      "id": "p1-d9de634f940f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 32.64,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Room 1 sits 1.573pt high and 0.019pt to the right. The R, round counters, m and 1 remain distinct. The gap below Class A has opened up."
+      },
+      "id": "p1-df7404e6e03f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 8.64,
+        "x": 46.56,
+        "y": 48.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Room 1 sits 1.573pt high and 0.019pt to the right. The R, round counters, m and 1 remain distinct. The gap below Class A has opened up."
+      },
+      "id": "p1-860917f96a8f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 60.0,
+        "y": 47.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Room 1 sits 1.573pt high and 0.019pt to the right. The R, round counters, m and 1 remain distinct. The gap below Class A has opened up."
+      },
+      "id": "p1-e76b7c082009",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.28,
+        "width": 8.16,
+        "x": 185.76,
+        "y": 42.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Thin contours along Room 2, including the top of the numeral. Its 18pt text sits 0.382pt high and lines up with the label on the right."
+      },
+      "id": "p1-8578e2f4f7d7",
+      "region": "center"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 14,
+    "duplicate": 0,
+    "total": 14,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
