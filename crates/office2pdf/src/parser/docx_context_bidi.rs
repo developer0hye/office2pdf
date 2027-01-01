@@ -13,7 +13,7 @@ use quick_xml::Reader;
 use quick_xml::events::Event;
 
 use super::paragraph_cursor::{ParagraphCursor, attribute_value, is_skipped_subtree};
-use super::paragraph_flag::{ParagraphFlagStyles, on_off_value, scan_paragraph_flag};
+use super::paragraph_flag::{ParagraphFlagStyles, on_off_value, scan_paragraph_flags};
 
 const PROPERTY: &[u8] = b"bidi";
 
@@ -26,8 +26,12 @@ impl BidiContext {
         Self {
             directions: ParagraphCursor::new(
                 "w:bidi",
-                xml.map(|xml| scan_paragraph_flag(xml, styles_xml, PROPERTY))
-                    .unwrap_or_default(),
+                xml.map(|xml| {
+                    scan_paragraph_flags(xml, styles_xml, [PROPERTY], |[value]| {
+                        value.unwrap_or(false)
+                    })
+                })
+                .unwrap_or_default(),
             ),
         }
     }

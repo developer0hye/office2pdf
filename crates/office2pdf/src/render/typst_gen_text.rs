@@ -318,6 +318,77 @@ fn word_inline_numbering_runs(para: &Paragraph, line_grid_pitch: Option<f64>) ->
     Some(runs)
 }
 
+/// A sticky block would move *all* of a splittable keepNext paragraph.
+/// Instead reserve the minimum start of its neighbour on the final line.
+/// The next block is the argument to this function so Typst can measure its
+/// actual wrapping, including an otherwise indivisible three-line paragraph.
+pub(super) fn open_keep_pair(
+    out: &mut String,
+    current: &Block,
+    next: &Block,
+    ctx: &GenCtx,
+) -> Option<f64> {
+    let (Block::Paragraph(first), Block::Paragraph(second)) = (current, next) else {
+        return None;
+    };
+    // Use the outer sticky block for chains, tables and layouts without a
+    // predictable inline descent or a single line pitch.
+    let flags = first.style.pagination;
+    if !flags.keep_next
+        || flags.keep_lines
+        || second.style.pagination.keep_next
+        || second.style.pagination.keep_lines
+        || !ctx.in_flow_body
+        || ctx.block_depth != 0
+        || ctx.preserve_page_after_spacing
+        || ctx.unequal_columns.is_some()
+        || !ctx.body_floats.is_empty()
+        || [first, second].iter().any(|p| {
+            p.runs.is_empty()
+                || p.style.border.is_some()
+                || p.style.horizontal_rule.is_some()
+                || p.style.heading_level.is_some()
+                || p.runs.iter().any(|r| {
+                    r.inline_box.is_some() || r.footnote.is_some() || r.text.contains('\t')
+                })
+        })
+    {
+        return None;
+    }
+    let width = ctx.available_measure_pt?;
+    let (_, descent) = word_line_box_em(&first.runs, &first.style, ctx.line_grid_pitch)?;
+    let (top, bottom) = word_line_box_em(&second.runs, &second.style, ctx.line_grid_pitch)?;
+    let pitch = (top + bottom) * paragraph_font_size_pt(&second.runs);
+    if !pitch.is_finite() || pitch <= 0.0 {
+        return None;
+    }
+    let gap = first
+        .style
+        .space_after
+        .unwrap_or_default()
+        .max(second.style.space_before.unwrap_or_default());
+    let _ = writeln!(
+        out,
+        "#((o2p-following) => context {{
+ let whole = measure(o2p-following, width: {}pt).height
+ let pitch = {}pt",
+        format_f64(width),
+        format_f64(pitch)
+    );
+    let start = if second.style.pagination.allow_single_lines {
+        "calc.min(whole, pitch)"
+    } else {
+        "if calc.round(whole / pitch) <= 3 { whole } else { 2 * pitch }"
+    };
+    let _ = writeln!(
+        out,
+        " let o2p-needed = {}pt + ({start})
+ [",
+        format_f64(gap)
+    );
+    Some(descent * paragraph_font_size_pt(&first.runs))
+}
+
 pub(super) fn generate_paragraph(
     out: &mut String,
     para: &Paragraph,
@@ -384,7 +455,12 @@ pub(super) fn generate_paragraph(
     } else {
         word_line_height_settings(line_metric_runs, style, line_grid_pitch)
     };
-    let has_para_style = needs_block_wrapper(style) || line_height_settings.is_some();
+    let pagination = style.pagination;
+    let keep_descent = ctx.keep_next_descent.take();
+    let sticky = pagination.keep_next && keep_descent.is_none();
+    let has_para_style = needs_block_wrapper(style)
+        || line_height_settings.is_some()
+        || pagination != crate::ir::ParagraphPagination::default();
     let empty_paragraph_line_height_pt: f64 = if is_empty_paragraph {
         match style.line_spacing {
             Some(LineSpacing::Exact(points)) if points > 0.0 => points,
@@ -511,6 +587,9 @@ pub(super) fn generate_paragraph(
         if outer_indent.is_some() {
             write_paragraph_indent_inset(out, outer_indent);
         }
+        if sticky {
+            out.push_str(", sticky: true");
+        }
         write_empty_paragraph_unbreakable(out, is_empty_paragraph);
         out.push_str(")[\n");
         if let Some((label, (gap, body_top))) = page_top_gap_label.zip(page_top_gap) {
@@ -529,6 +608,9 @@ pub(super) fn generate_paragraph(
         // so those gaps reach the block unmodified (issues #394, #452).
         out.push_str("#block(width: 100%");
         if !has_outer_spacing_block {
+            if sticky {
+                out.push_str(", sticky: true");
+            }
             write_block_spacing_params(out, style, true, empty_paragraph_bottom_border_extent_pt);
         }
         write_block_decoration_params(out, style, should_move_empty_top_border_to_before_spacing);
@@ -546,6 +628,15 @@ pub(super) fn generate_paragraph(
             out.push_str("#block(width: 100%, above: 0pt, below: 0pt");
             write_paragraph_indent_inset(out, Some((hanging, 0.0)));
             out.push_str(")[\n");
+        }
+        // A sticky child that spills retries at the next page top, where
+        // Typst allows it to split. Its parent ends the sticky group, so
+        // keepLines alone never pulls along the following paragraph.
+        if pagination.keep_lines && !is_empty_paragraph {
+            out.push_str("#block(width: 100%, spacing: 0pt, sticky: true)[\n");
+        }
+        if pagination.allow_single_lines {
+            out.push_str("#set text(costs: (widow: 0%, orphan: 0%))\n");
         }
         write_line_box_settings(out, style.line_box);
         if !is_empty_paragraph {
@@ -697,6 +788,13 @@ pub(super) fn generate_paragraph(
         }
     }
 
+    if let Some(descent) = keep_descent {
+        let _ = write!(
+            out,
+            "#box(width: 0pt, height: o2p-needed + {}pt, baseline: top)[]",
+            format_f64(descent)
+        );
+    }
     if closes_first_line_indent {
         out.push(']');
     }
@@ -709,6 +807,13 @@ pub(super) fn generate_paragraph(
         out.push(']');
     }
 
+    if keep_descent.is_some() {
+        // Give the reserved space back before laying out the actual neighbour.
+        out.push_str("\n#v(-o2p-needed)\n");
+    }
+    if pagination.keep_lines {
+        out.push_str("\n]");
+    }
     if framed_hanging_pt.is_some() {
         out.push_str("\n]");
     }

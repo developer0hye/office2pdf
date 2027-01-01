@@ -21,30 +21,43 @@ pub(super) fn on_off_value(reader: &Reader<&[u8]>, element: &BytesStart<'_>) -> 
     )
 }
 
+type Flags<const N: usize> = [Option<bool>; N];
+
 /// One paragraph style's own link in the property's `w:basedOn` chain.
 #[derive(Default)]
-struct ParagraphStyleDefinition {
+struct ParagraphStyleDefinition<T> {
     based_on: Option<String>,
-    own: Option<bool>,
+    own: T,
 }
 
-/// What `styles.xml` contributes to one on/off paragraph property: each style's value, and
-/// which style a paragraph effectively has.
+/// A group of on/off properties shares one style scan and one walk up each style chain.
 #[derive(Default)]
-pub(super) struct ParagraphFlagStyles {
-    styles: HashMap<String, ParagraphStyleDefinition>,
+pub(super) struct ParagraphFlagStyles<T = Flags<1>> {
+    styles: HashMap<String, ParagraphStyleDefinition<T>>,
     default_style_id: Option<String>,
     /// `w:docDefaults/w:pPrDefault`'s value, where every chain ends.
-    document_default: Option<bool>,
+    document_default: T,
 }
 
 impl ParagraphFlagStyles {
-    /// Read the property whose element has the local name `property`.
     pub(super) fn scan(xml: &str, property: &[u8]) -> Self {
+        Self::scan_many(xml, [property])
+    }
+
+    pub(super) fn resolve(&self, style_id: Option<&str>, own: Option<bool>) -> bool {
+        self.resolve_many(style_id, [own])[0].unwrap_or(false)
+    }
+}
+
+impl<const N: usize> ParagraphFlagStyles<Flags<N>>
+where
+    Flags<N>: Default,
+{
+    fn scan_many(xml: &str, properties: [&[u8]; N]) -> Self {
         let mut reader = Reader::from_str(xml);
         reader.config_mut().trim_text(true);
         let mut sheet = Self::default();
-        let mut current_style: Option<(String, ParagraphStyleDefinition)> = None;
+        let mut current_style: Option<(String, ParagraphStyleDefinition<Flags<N>>)> = None;
         let mut in_paragraph_defaults = false;
         let mut in_paragraph_properties = false;
         let mut skipped_depth: usize = 0;
@@ -112,12 +125,16 @@ impl ParagraphFlagStyles {
                 }
                 b"pPrDefault" if !is_empty => in_paragraph_defaults = true,
                 b"pPr" if !is_empty => in_paragraph_properties = true,
-                name if name == property && in_paragraph_properties => {
+                name if in_paragraph_properties => {
+                    let Some(index) = properties.iter().position(|&property| property == name)
+                    else {
+                        continue;
+                    };
                     let value = on_off_value(&reader, &element);
                     if let Some((_, definition)) = current_style.as_mut() {
-                        definition.own = Some(value);
+                        definition.own[index] = Some(value);
                     } else if in_paragraph_defaults {
-                        sheet.document_default = Some(value);
+                        sheet.document_default[index] = Some(value);
                     }
                 }
                 _ => {}
@@ -137,12 +154,16 @@ impl ParagraphFlagStyles {
         }
     }
 
-    /// The value a style's `w:basedOn` chain states, nearest link first. A
-    /// cycle drops the parents, as it does for the style map (issue #1453).
-    fn style_value(&self, style_id: &str) -> Option<bool> {
-        let mut chain: Vec<&ParagraphStyleDefinition> = Vec::new();
-        let mut seen: HashSet<&str> = HashSet::new();
-        let mut current: Option<&str> = Some(style_id);
+    /// Direct values win independently. A cycle drops all parents, as it
+    /// does for the style map (issue #1453). Leave unspecified flags unset
+    /// until the caller applies the property's own default.
+    fn resolve_many(&self, style_id: Option<&str>, own: Flags<N>) -> Flags<N> {
+        if own.iter().all(Option::is_some) {
+            return own;
+        }
+        let mut chain = Vec::new();
+        let mut seen = HashSet::new();
+        let mut current = self.effective_style_id(style_id);
         while let Some(id) = current {
             let Some(definition) = self.styles.get(id) else {
                 break;
@@ -151,47 +172,46 @@ impl ParagraphFlagStyles {
                 chain.truncate(1);
                 break;
             }
-            chain.push(definition);
+            chain.push(&definition.own);
             current = definition.based_on.as_deref();
         }
-        chain.iter().find_map(|definition| definition.own)
-    }
-
-    /// The value of a paragraph that states `own` itself and names `style_id`.
-    pub(super) fn resolve(&self, style_id: Option<&str>, own: Option<bool>) -> bool {
-        own.or_else(|| {
-            self.effective_style_id(style_id)
-                .and_then(|style_id| self.style_value(style_id))
+        std::array::from_fn(|i| {
+            own[i]
+                .or_else(|| chain.iter().find_map(|flags| flags[i]))
+                .or(self.document_default[i])
         })
-        .or(self.document_default)
-        .unwrap_or(false)
     }
 }
 
-/// The value of the on/off property with the local name `property` for each paragraph of the
-/// document's body.
-pub(super) fn scan_paragraph_flag(
+/// Resolve related paragraph properties in the same XML and style traversal.
+pub(super) fn scan_paragraph_flags<const N: usize, T>(
     xml: &str,
     styles_xml: Option<&str>,
-    property: &[u8],
-) -> Vec<ScannedParagraph<bool>> {
-    let paragraphs: Vec<ScannedParagraph<Option<bool>>> =
-        scan_body_paragraphs(xml, |reader, element, _owner, own: &mut Option<bool>| {
-            if element.local_name().as_ref() == property {
-                *own = Some(on_off_value(reader, element));
-            }
-        });
+    properties: [&[u8]; N],
+    finish: impl Fn(Flags<N>) -> T,
+) -> Vec<ScannedParagraph<T>>
+where
+    Flags<N>: Default,
+{
+    let paragraphs = scan_body_paragraphs(xml, |reader, element, _owner, own: &mut Flags<N>| {
+        if let Some(i) = properties
+            .iter()
+            .position(|&name| name == element.local_name().as_ref())
+        {
+            own[i] = Some(on_off_value(reader, element));
+        }
+    });
     // A header or footer has no body, so its context need not read the styles.
     if paragraphs.is_empty() {
         return Vec::new();
     }
-    let styles: ParagraphFlagStyles = styles_xml
-        .map(|styles_xml| ParagraphFlagStyles::scan(styles_xml, property))
+    let styles = styles_xml
+        .map(|xml| ParagraphFlagStyles::scan_many(xml, properties))
         .unwrap_or_default();
     paragraphs
         .into_iter()
         .map(|paragraph| ScannedParagraph {
-            value: styles.resolve(paragraph.style_id.as_deref(), paragraph.value),
+            value: finish(styles.resolve_many(paragraph.style_id.as_deref(), paragraph.value)),
             style_id: paragraph.style_id,
         })
         .collect()

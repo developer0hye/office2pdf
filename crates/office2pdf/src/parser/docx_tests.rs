@@ -1687,6 +1687,9 @@ mod page_break_before_tests;
 mod page_number_tests;
 #[path = "docx_paragraph_cursor_tests.rs"]
 mod paragraph_cursor_tests;
+#[cfg(not(target_arch = "wasm32"))]
+#[path = "docx_paragraph_pagination_tests.rs"]
+mod paragraph_pagination_tests;
 #[path = "docx_paragraph_tab_tests.rs"]
 mod paragraph_tab_tests;
 #[path = "docx_picture_extent_tests.rs"]

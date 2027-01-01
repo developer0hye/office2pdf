@@ -15,9 +15,9 @@ use crate::ir::{
     FloatingShape, FloatingTable, FloatingTextBox, Footnote, FootnoteMark, FrameAnchor,
     HorizontalRule, ImageData, ImageFormat, ImageParagraphIndent, ImageParagraphSpacing,
     InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing, LinkTarget, NOTE_NUMBER_CHAR,
-    Page, PageNumbering, PairKerning, Paragraph, ParagraphStyle, Run, StyleSheet, TabAlignment,
-    TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow, TextDirection, TextFrame,
-    TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
+    Page, PageNumbering, PairKerning, Paragraph, ParagraphPagination, ParagraphStyle, Run,
+    StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
+    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
 };
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
@@ -28,7 +28,7 @@ use self::contexts::scan_table_headers;
 use self::contexts::{
     AnchorRun, BidiContext, ChartContext, ContextualSpacingContext, DocxConversionContext,
     DrawingShapeContext, DrawingTextBoxContext, DrawingTextBoxInfo, FieldContent, FieldContext,
-    NoteContent, NoteContext, PageBreakBeforeContext, PageFieldScan, ParagraphContextualSpacing,
+    NoteContent, NoteContext, PageFieldScan, PaginationContext, ParagraphContextualSpacing,
     ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext,
     PlacedCharts, ReferencedNote, RunScan, RunScanContext, ScannedNoteReference,
     TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext,
@@ -395,10 +395,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 page_breaks_move_the_mark: page_breaks_move_the_mark(data),
                 column_breaks_move_the_mark: std::cell::Cell::new(false),
                 columns_at_table: std::cell::Cell::new(None),
-                page_breaks_before: PageBreakBeforeContext::from_xml(
-                    doc_xml.as_deref(),
-                    styles_xml.as_deref(),
-                ),
+                pagination: PaginationContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref()),
                 paragraph_marks: ParagraphMarkContext::from_xml(doc_xml.as_deref()),
                 fields: FieldContext::for_body(doc_xml.as_deref()),
                 default_paragraph_style_is_defined: styles_xml
@@ -457,7 +454,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 page_breaks_move_the_mark: false,
                 column_breaks_move_the_mark: std::cell::Cell::new(false),
                 columns_at_table: std::cell::Cell::new(None),
-                page_breaks_before: PageBreakBeforeContext::from_xml(None, None),
+                pagination: PaginationContext::from_xml(None, None),
                 paragraph_marks: ParagraphMarkContext::from_xml(None),
                 fields: FieldContext::default(),
                 default_paragraph_style_is_defined: false,
@@ -2238,11 +2235,11 @@ fn convert_paragraph_blocks(
     let run_scan: ParagraphRunScan<'_> = ctx.run_scan.next_paragraph(style_id);
 
     // A removed mark leaves its paragraph the properties of the one it merges into.
-    let has_page_break_before: bool = ctx
-        .page_breaks_before
-        .next_starts_page(style_id)
-        .unwrap_or(para.property.page_break_before == Some(true));
-    if has_page_break_before && place.is_in_page_flow && !place.is_at_page_top && !mark_is_removed {
+    let (starts_page, pagination) = ctx.pagination.next(style_id).unwrap_or((
+        para.property.page_break_before == Some(true),
+        Default::default(),
+    ));
+    if starts_page && place.is_in_page_flow && !place.is_at_page_top && !mark_is_removed {
         out.push(Block::PageBreak);
     }
 
@@ -2604,7 +2601,12 @@ fn convert_paragraph_blocks(
         }
     }
 
-    normalize_split_paragraph_styles(out, paragraph_block_start);
+    let pagination = if place.is_in_page_flow && !mark_is_removed {
+        pagination
+    } else {
+        ParagraphPagination::default()
+    };
+    normalize_split_paragraph_styles(out, paragraph_block_start, pagination);
     if mark_moves_with_break {
         match &mut out[paragraph_block_start..] {
             // The break takes a line of its own before it.
@@ -2696,7 +2698,11 @@ fn clear_paragraph_fragment_border(blocks: &mut [Block], fragment_index: usize) 
 /// first line of text or rule. A hard layout break does not begin a new
 /// paragraph, so its continuation must not repeat those edges or its
 /// first-line indent.
-fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
+fn normalize_split_paragraph_styles(
+    blocks: &mut [Block],
+    start: usize,
+    pagination: ParagraphPagination,
+) {
     let fragments: Vec<usize> = blocks[start..]
         .iter()
         .enumerate()
@@ -2704,6 +2710,19 @@ fn normalize_split_paragraph_styles(blocks: &mut [Block], start: usize) {
             matches!(block, Block::Paragraph(_) | Block::Caption(_)).then_some(start + offset)
         })
         .collect();
+    // An explicit page or column break wins. Only the final fragment
+    // can keep the following paragraph with it, even for an empty mark.
+    if pagination != ParagraphPagination::default() {
+        for &index in &fragments {
+            let style = match &mut blocks[index] {
+                Block::Paragraph(p) => &mut p.style,
+                Block::Caption(c) => &mut c.paragraph.style,
+                _ => unreachable!("paragraph or caption"),
+            };
+            style.pagination = pagination;
+            style.pagination.keep_next &= Some(&index) == fragments.last();
+        }
+    }
     let content_fragments: Vec<usize> = fragments
         .iter()
         .copied()

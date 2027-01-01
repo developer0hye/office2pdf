@@ -411,6 +411,14 @@ indent, even left of the margin. While a paragraph style's `w:ind` still
 stands in for a direct `w:numPr` level's (#2383), such an item keeps its marker
 at the margin.
 
+DOCX body paragraphs honor `keepNext`, `keepLines` and `widowControl`, including
+style inheritance and explicit overrides. Widow control defaults to on. A
+paragraph kept together can still split if it exceeds a full page. For
+ordinary text, only the end of a splittable paragraph needs to stay with its
+neighbour. More complex layouts, including headings, bordered paragraphs,
+tabs and text beside floats, may move the entire paragraph instead. Custom
+IR uses `ParagraphStyle::pagination` for these resolved settings.
+
 DOCX section body text supports top, centered and bottom page alignment,
 including paragraph after-spacing and page breaks. Continuous sections use their
 common alignment; mixed alignments fall back to top on their shared explicit
