@@ -2645,12 +2645,8 @@ impl<'a> SlideXmlParser<'a> {
                 }
             }
             b"pattFill" if self.shape.in_sp_pr && !self.shape.in_ln && !self.in_rpr => {
-                self.shape.pattern_fill = get_attr_str(e, b"prst")
-                    .as_deref()
-                    .and_then(PatternPreset::from_ooxml)
-                    .map(|preset| {
-                        parse_shape_pattern_fill(reader, preset, self.ctx.theme, self.ctx.color_map)
-                    });
+                self.shape.pattern_fill =
+                    parse_shape_pattern_fill(reader, e, self.ctx.theme, self.ctx.color_map);
             }
             b"effectLst" if self.shape.in_sp_pr && !self.shape.in_ln => {
                 self.shape.has_direct_effect_lst = true;
@@ -3381,6 +3377,9 @@ impl<'a> SlideXmlParser<'a> {
                     self.shape.adj_values.push(val);
                 }
                 self.shape.adjustments.extend(named_formula(e));
+            }
+            b"pattFill" if self.shape.in_sp_pr && !self.shape.in_ln && !self.in_rpr => {
+                self.shape.pattern_fill = crate::parser::drawingml::empty_pattern_fill(e);
             }
             // `<a:noFill/>` inside `<p:spPr>` (not inside `<a:ln>`) explicitly disables fill.
             b"noFill" if self.shape.in_sp_pr && !self.shape.in_ln => {

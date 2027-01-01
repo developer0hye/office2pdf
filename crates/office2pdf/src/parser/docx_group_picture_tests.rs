@@ -163,6 +163,27 @@ mod anchored_story_group {
     }
 
     #[test]
+    fn a_footer_group_keeps_both_opacities_of_a_pattern_fill() {
+        let size = (160.0, 50.0);
+        let child = shape((0.0, 0.0), size, "").replace(
+            r#"<a:solidFill><a:srgbClr val="D0D0D0"/></a:solidFill>"#,
+            r#"<a:pattFill prst="wdDnDiag">
+                 <a:fgClr><a:srgbClr val="0A141E"><a:alpha val="80000"/></a:srgbClr></a:fgClr>
+                 <a:bgClr><a:srgbClr val="DCE6F0"><a:alpha val="40%"/></a:srgbClr></a:bgClr>
+               </a:pattFill>"#,
+        );
+        let group = on_page((30.0, 720.0), size, &plain_group(size, &child));
+        let package = build_package("<w:p/>", &paragraph("", &group));
+        let (doc, _) = DocxParser
+            .parse(&package, &ConvertOptions::default())
+            .unwrap();
+        let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+        assert!(output.source.contains("tiling("));
+        assert!(output.source.contains("rgb(10, 20, 30, 204)"));
+        assert!(output.source.contains("rgb(220, 230, 240, 102)"));
+    }
+
+    #[test]
     fn footer_composes_nested_picture_offsets_once_and_keeps_the_next_picture() {
         let size = (200.0, 80.0);
         let nested = inner_group(

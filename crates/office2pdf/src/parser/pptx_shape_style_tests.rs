@@ -1,4 +1,5 @@
 use super::*;
+use crate::ir::PatternPreset;
 
 #[test]
 fn test_shape_outline_dash_style() {
@@ -843,6 +844,53 @@ fn test_pattern_shape_fill_preserves_preset_and_colors() {
     assert!(shape.fill.is_none());
     assert!(shape.gradient_fill.is_none());
     assert!(shape.stroke.is_none());
+}
+
+#[test]
+fn pattern_fill_paints_independent_alpha_values_on_a_slide() {
+    let xml = r#"<p:sp><p:nvSpPr><p:cNvPr id="3" name="Grid"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="200000" y="100000"/><a:ext cx="720000" cy="360000"/></a:xfrm>
+        <a:prstGeom prst="rect"/><a:pattFill prst="pct25">
+            <a:fgClr><a:srgbClr val="0C2238"><a:alpha val="60000"/></a:srgbClr></a:fgClr>
+            <a:bgClr><a:srgbClr val="DDEEFF"><a:alpha val="20000"/></a:srgbClr></a:bgClr>
+        </a:pattFill></p:spPr></p:sp>"#;
+    let slide = make_slide_xml(&[xml.to_owned()]);
+    let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[slide]);
+    let (doc, _) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+    assert!(output.source.contains("rgb(12, 34, 56, 153)"));
+    assert!(output.source.contains("rgb(221, 238, 255, 51)"));
+    let (backing, tiles) = output.source.split_once("tiling(").unwrap();
+    assert!(
+        backing.contains("fill: rgb(221, 238, 255, 51), stroke: none"),
+        "A single uninterrupted background prevents gaps at tile boundaries"
+    );
+    assert!(!tiles.contains("rgb(221, 238, 255, 51)"));
+}
+
+#[test]
+fn empty_pattern_fill_on_a_slide_uses_the_same_colors_in_both_xml_forms() {
+    for fill in [
+        r#"<a:pattFill prst="cross"/>"#,
+        r#"<a:pattFill prst="cross"></a:pattFill>"#,
+    ] {
+        let xml = format!(
+            r#"<p:sp><p:nvSpPr><p:cNvPr id="2" name="Grid"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+            <p:spPr><a:xfrm><a:off x="100000" y="200000"/><a:ext cx="500000" cy="300000"/></a:xfrm>
+            <a:prstGeom prst="ellipse"/>{fill}<a:ln><a:noFill/></a:ln></p:spPr></p:sp>"#
+        );
+        let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[make_slide_xml(&[xml])]);
+        let (doc, _) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let shape = get_shape(&first_fixed_page(&doc).elements[0]);
+        let pattern = shape.pattern_fill.as_ref().expect("default grid");
+        assert_eq!(pattern.preset, PatternPreset::Cross);
+        assert_eq!(pattern.foreground, Color::black());
+        assert_eq!(pattern.background, Color::white());
+        let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+        let (backing, tiles) = output.source.split_once("tiling(").unwrap();
+        assert_eq!(backing.matches("#ellipse(").count(), 2);
+        assert!(tiles.contains("rgb(0, 0, 0)"));
+    }
 }
 
 #[test]

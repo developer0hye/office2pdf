@@ -420,6 +420,46 @@ fn a_picture_fill_keeps_the_fill_of_the_style_out() {
 }
 
 #[test]
+fn pattern_fill_keeps_its_scheme_colours_separate_from_the_outline_and_style() {
+    let shape = themed_rectangle(
+        r#"<a:pattFill prst="ltVert">
+             <a:fgClr><a:schemeClr val="accent1"><a:shade val="50000"/></a:schemeClr></a:fgClr>
+             <a:bgClr><a:srgbClr val="BBCCDD"/></a:bgClr>
+           </a:pattFill>
+           <a:ln w="12700"><a:solidFill><a:srgbClr val="AA3344"/></a:solidFill></a:ln>"#,
+        r#"<a:fillRef idx="1"><a:schemeClr val="accent1"><a:alpha val="30000"/></a:schemeClr></a:fillRef>"#,
+    )
+    .unwrap()
+    .shape;
+    let pattern = shape.pattern_fill.expect("a two-colour hatch");
+    assert_eq!(pattern.preset, crate::ir::PatternPreset::LightVertical);
+    assert_eq!(pattern.foreground, Color::new(0x38, 0x5D, 0x8A));
+    assert_eq!(pattern.background, Color::new(0xBB, 0xCC, 0xDD));
+    assert_eq!(shape.fill, None);
+    assert_eq!(shape.opacity, None);
+    assert_eq!(shape.stroke.unwrap().color, Color::new(0xAA, 0x33, 0x44));
+}
+
+#[test]
+fn a_pattern_fill_does_not_leak_from_a_line_or_an_unknown_preset() {
+    let line = r#"<a:ln w="12700"><a:pattFill prst="horz"><a:fgClr><a:srgbClr val="DE8100"/></a:fgClr></a:pattFill></a:ln>"#;
+    for inside in [
+        "<a:noFill/>",
+        r#"<a:pattFill prst="unsupported"><a:fgClr><a:srgbClr val="008800"/></a:fgClr></a:pattFill>"#,
+    ] {
+        let shape = themed_rectangle(
+            &format!("{inside}{line}"),
+            r#"<a:fillRef idx="1"><a:schemeClr val="accent1"/></a:fillRef>"#,
+        )
+        .unwrap()
+        .shape;
+        assert!(shape.pattern_fill.is_none());
+        assert_eq!(shape.fill, None, "{inside}");
+        assert_eq!(shape.stroke.unwrap().color, Color::new(0xDE, 0x81, 0));
+    }
+}
+
+#[test]
 fn a_gradient_of_a_shape_keeps_its_stops() {
     let shape = themed_rectangle(
         r#"<a:gradFill><a:gsLst><a:gs pos="0"><a:schemeClr val="accent1"/></a:gs><a:gs pos="100000"><a:srgbClr val="FFFFFF"/></a:gs></a:gsLst><a:lin ang="5400000"/></a:gradFill>"#,

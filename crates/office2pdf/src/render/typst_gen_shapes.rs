@@ -44,6 +44,52 @@ fn write_shape(out: &mut String, shape: &Shape, width: f64, height: f64, ctx: &m
         );
     }
 
+    if let Some(pattern) = &shape.pattern_fill
+        && !matches!(
+            shape.kind,
+            ShapeKind::Line { .. } | ShapeKind::Polyline { .. }
+        )
+    {
+        // A background repeated inside each tile can leave visible seams when
+        // a viewer rounds tile boundaries. Paint the field once, inside the
+        // same outline and rotation as the pattern (#3174).
+        let field = Shape {
+            kind: shape.kind.clone(),
+            fill: Some(pattern.background),
+            gradient_fill: None,
+            pattern_fill: None,
+            stroke: Some(BorderSide {
+                width: 0.0,
+                color: pattern.background,
+                style: BorderLineStyle::None,
+                cap: Default::default(),
+                join: Default::default(),
+            }),
+            rotation_deg: None,
+            opacity: pattern.background_opacity,
+            stroke_opacity: None,
+            shadow: None,
+            top_bevel: None,
+            description: Default::default(),
+        };
+        out.push_str("#place(top + left)[");
+        write_shape_face(out, &field, width, height);
+        out.push(']');
+    }
+    write_shape_face(out, shape, width, height);
+
+    if matches!(shape.kind, ShapeKind::Rectangle)
+        && let Some(bevel) = &shape.top_bevel
+    {
+        write_rectangle_top_bevel(out, shape, width, height, bevel);
+    }
+
+    if use_typst_rotation {
+        out.push_str("]]\n");
+    }
+}
+
+fn write_shape_face(out: &mut String, shape: &Shape, width: f64, height: f64) {
     match &shape.kind {
         ShapeKind::Rectangle => {
             out.push_str("#rect(");
@@ -139,16 +185,6 @@ fn write_shape(out: &mut String, shape: &Shape, width: f64, height: f64, ctx: &m
         ShapeKind::Path { subpaths } => {
             write_subpath_curve(out, shape, width, height, subpaths);
         }
-    }
-
-    if matches!(shape.kind, ShapeKind::Rectangle)
-        && let Some(bevel) = &shape.top_bevel
-    {
-        write_rectangle_top_bevel(out, shape, width, height, bevel);
-    }
-
-    if use_typst_rotation {
-        out.push_str("]]\n");
     }
 }
 
@@ -428,9 +464,13 @@ impl ShadowSource {
     };
 
     fn of_shape(shape: &Shape) -> Self {
-        let fill_alpha: f64 = if shape.pattern_fill.is_some() {
-            // The pattern writer paints both its colours opaque.
-            1.0
+        let fill_alpha: f64 = if let Some(pattern) = &shape.pattern_fill {
+            // The shadow has one silhouette, so use the stronger of the two paints.
+            pattern
+                .foreground_opacity
+                .unwrap_or(1.0)
+                .max(pattern.background_opacity.unwrap_or(1.0))
+                .clamp(0.0, 1.0)
         } else if shape.gradient_fill.is_some() || shape.fill.is_some() {
             shape.opacity.unwrap_or(1.0).clamp(0.0, 1.0)
         } else {
@@ -1434,289 +1474,106 @@ fn write_polygon(
     out.push_str(")\n");
 }
 
-/// Write a Typst tiling that approximates a DrawingML preset-pattern fill.
+/// Write the repeating foreground of a DrawingML preset-pattern fill.
 ///
 /// The line-family presets use vector strokes. The remaining presets use
 /// compact vector motifs so they stay resolution-independent in the PDF.
-pub(super) fn write_pattern_fill(out: &mut String, pattern: &PatternFill) {
+fn write_pattern_fill(out: &mut String, pattern: &PatternFill) {
     use PatternPreset::*;
 
+    let foreground = match pattern.foreground_opacity {
+        Some(alpha) => rgb_with_alpha(&pattern.foreground, opacity_byte(alpha)),
+        None => rgb(&pattern.foreground),
+    };
+    // DrawingML supplies a preset, not physical dimensions. Use the spacing
+    // of the opaque Writer probes in references/drawingml-pattern-fills.md.
+    // Diagonal lines meet each axis at the perpendicular pitch times √2.
+    const GRID: f64 = 5.0;
+    const HAIRLINE: f64 = 0.1;
     let tile_size = match pattern.preset {
-        LightHorizontal | LightVertical | LightDownwardDiagonal | LightUpwardDiagonal => 2.72,
+        Cross => GRID,
+        WideDownwardDiagonal | WideUpwardDiagonal => GRID * std::f64::consts::SQRT_2,
+        LightHorizontal | LightVertical => 2.5,
+        DarkHorizontal | DarkVertical => 1.3,
+        LightDownwardDiagonal | LightUpwardDiagonal => 2.72,
         NarrowHorizontal | NarrowVertical => 2.0,
-        WideDownwardDiagonal | WideUpwardDiagonal | LargeCheck | LargeGrid | LargeConfetti
-        | HorizontalBrick | DiagonalBrick | SolidDiamond | OpenDiamond | DottedDiamond | Plaid
-        | Sphere | Weave | Divot | Shingle | Wave | Trellis | ZigZag => 8.0,
+        LargeCheck | LargeGrid | LargeConfetti | HorizontalBrick | DiagonalBrick | SolidDiamond
+        | OpenDiamond | DottedDiamond | Plaid | Sphere | Weave | Divot | Shingle | Wave
+        | Trellis | ZigZag => 8.0,
         _ => 4.0,
     };
     let size = format_f64(tile_size);
     let _ = write!(out, "tiling(size: ({size}pt, {size}pt))[");
-    let _ = write!(
-        out,
-        "#place(rect(width: 100%, height: 100%, fill: {}, stroke: none))",
-        rgb(&pattern.background),
-    );
 
+    let horizontal = ("(0%, 50%)", "(100%, 50%)");
+    let vertical = ("(50%, 0%)", "(50%, 100%)");
+    let down = ("(0%, 0%)", "(100%, 100%)");
+    let up = ("(0%, 100%)", "(100%, 0%)");
+    let mut line = |(start, end), width, dashed| {
+        write_pattern_line(out, &foreground, start, end, width, dashed);
+    };
     match pattern.preset {
-        Percent5 => write_percentage_motif(out, &pattern.foreground, 5),
-        Percent10 => write_percentage_motif(out, &pattern.foreground, 10),
-        Percent20 => write_percentage_motif(out, &pattern.foreground, 20),
-        Percent25 => write_percentage_motif(out, &pattern.foreground, 25),
-        Percent30 => write_percentage_motif(out, &pattern.foreground, 30),
-        Percent40 => write_percentage_motif(out, &pattern.foreground, 40),
-        Percent50 => write_percentage_motif(out, &pattern.foreground, 50),
-        Percent60 => write_percentage_motif(out, &pattern.foreground, 60),
-        Percent70 => write_percentage_motif(out, &pattern.foreground, 70),
-        Percent75 => write_percentage_motif(out, &pattern.foreground, 75),
-        Percent80 => write_percentage_motif(out, &pattern.foreground, 80),
-        Percent90 => write_percentage_motif(out, &pattern.foreground, 90),
-        Horizontal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 50%)",
-            "(100%, 50%)",
-            0.75,
-            false,
-        ),
-        Vertical => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(50%, 0%)",
-            "(50%, 100%)",
-            0.75,
-            false,
-        ),
-        LightHorizontal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 50%)",
-            "(100%, 50%)",
-            0.24,
-            false,
-        ),
-        LightVertical => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(50%, 0%)",
-            "(50%, 100%)",
-            0.24,
-            false,
-        ),
-        DarkHorizontal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 50%)",
-            "(100%, 50%)",
-            1.5,
-            false,
-        ),
-        DarkVertical => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(50%, 0%)",
-            "(50%, 100%)",
-            1.5,
-            false,
-        ),
-        NarrowHorizontal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 50%)",
-            "(100%, 50%)",
-            0.75,
-            false,
-        ),
-        NarrowVertical => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(50%, 0%)",
-            "(50%, 100%)",
-            0.75,
-            false,
-        ),
-        DashedHorizontal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 50%)",
-            "(100%, 50%)",
-            0.75,
-            true,
-        ),
-        DashedVertical => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(50%, 0%)",
-            "(50%, 100%)",
-            0.75,
-            true,
-        ),
-        Cross | SmallGrid | LargeGrid | Plaid => {
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(0%, 50%)",
-                "(100%, 50%)",
-                0.75,
-                false,
-            );
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(50%, 0%)",
-                "(50%, 100%)",
-                0.75,
-                false,
-            );
+        Percent5 => write_percentage_motif(out, &foreground, 5),
+        Percent10 => write_percentage_motif(out, &foreground, 10),
+        Percent20 => write_percentage_motif(out, &foreground, 20),
+        Percent25 => write_percentage_motif(out, &foreground, 25),
+        Percent30 => write_percentage_motif(out, &foreground, 30),
+        Percent40 => write_percentage_motif(out, &foreground, 40),
+        Percent50 => write_percentage_motif(out, &foreground, 50),
+        Percent60 => write_percentage_motif(out, &foreground, 60),
+        Percent70 => write_percentage_motif(out, &foreground, 70),
+        Percent75 => write_percentage_motif(out, &foreground, 75),
+        Percent80 => write_percentage_motif(out, &foreground, 80),
+        Percent90 => write_percentage_motif(out, &foreground, 90),
+        Horizontal | NarrowHorizontal => line(horizontal, 0.75, false),
+        Vertical | NarrowVertical => line(vertical, 0.75, false),
+        LightHorizontal | DarkHorizontal => line(horizontal, HAIRLINE, false),
+        LightVertical | DarkVertical => line(vertical, HAIRLINE, false),
+        DashedHorizontal => line(horizontal, 0.75, true),
+        DashedVertical => line(vertical, 0.75, true),
+        Cross => {
+            line(horizontal, HAIRLINE, false);
+            line(vertical, HAIRLINE, false);
         }
-        DownwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 0%)",
-            "(100%, 100%)",
-            0.75,
-            false,
-        ),
-        UpwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 100%)",
-            "(100%, 0%)",
-            0.75,
-            false,
-        ),
-        LightDownwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 0%)",
-            "(100%, 100%)",
-            0.24,
-            false,
-        ),
-        LightUpwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 100%)",
-            "(100%, 0%)",
-            0.24,
-            false,
-        ),
-        DarkDownwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 0%)",
-            "(100%, 100%)",
-            1.5,
-            false,
-        ),
-        DarkUpwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 100%)",
-            "(100%, 0%)",
-            1.5,
-            false,
-        ),
-        WideDownwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 0%)",
-            "(100%, 100%)",
-            1.0,
-            false,
-        ),
-        WideUpwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 100%)",
-            "(100%, 0%)",
-            1.0,
-            false,
-        ),
-        DashedDownwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 0%)",
-            "(100%, 100%)",
-            0.75,
-            true,
-        ),
-        DashedUpwardDiagonal => write_pattern_line(
-            out,
-            &pattern.foreground,
-            "(0%, 100%)",
-            "(100%, 0%)",
-            0.75,
-            true,
-        ),
+        SmallGrid | LargeGrid | Plaid => {
+            line(horizontal, 0.75, false);
+            line(vertical, 0.75, false);
+        }
+        DownwardDiagonal => line(down, 0.75, false),
+        UpwardDiagonal => line(up, 0.75, false),
+        LightDownwardDiagonal => line(down, 0.24, false),
+        LightUpwardDiagonal => line(up, 0.24, false),
+        DarkDownwardDiagonal => line(down, 1.5, false),
+        DarkUpwardDiagonal => line(up, 1.5, false),
+        WideDownwardDiagonal => line(down, HAIRLINE, false),
+        WideUpwardDiagonal => line(up, HAIRLINE, false),
+        DashedDownwardDiagonal => line(down, 0.75, true),
+        DashedUpwardDiagonal => line(up, 0.75, true),
         DiagonalCross | Trellis => {
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(0%, 0%)",
-                "(100%, 100%)",
-                0.75,
-                false,
-            );
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(0%, 100%)",
-                "(100%, 0%)",
-                0.75,
-                false,
-            );
+            line(down, 0.75, false);
+            line(up, 0.75, false);
         }
-        SmallCheck | LargeCheck => write_checker_motif(out, &pattern.foreground, tile_size),
+        SmallCheck | LargeCheck => write_checker_motif(out, &foreground, tile_size),
         DotGrid | SmallConfetti | LargeConfetti | Sphere | Divot => {
             write_dot_motif(
                 out,
-                &pattern.foreground,
+                &foreground,
                 tile_size,
                 matches!(pattern.preset, LargeConfetti | Sphere),
             );
         }
-        HorizontalBrick => write_brick_motif(out, &pattern.foreground, tile_size),
+        HorizontalBrick => write_brick_motif(out, &foreground, tile_size),
         DiagonalBrick => {
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(0%, 0%)",
-                "(100%, 100%)",
-                0.75,
-                false,
-            );
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(50%, 0%)",
-                "(100%, 50%)",
-                0.75,
-                false,
-            );
+            line(down, 0.75, false);
+            line(("(50%, 0%)", "(100%, 50%)"), 0.75, false);
         }
-        SolidDiamond => write_diamond_motif(out, &pattern.foreground, tile_size, true),
-        OpenDiamond | DottedDiamond => {
-            write_diamond_motif(out, &pattern.foreground, tile_size, false)
-        }
+        SolidDiamond => write_diamond_motif(out, &foreground, tile_size, true),
+        OpenDiamond | DottedDiamond => write_diamond_motif(out, &foreground, tile_size, false),
         Weave => {
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(0%, 25%)",
-                "(100%, 25%)",
-                1.0,
-                false,
-            );
-            write_pattern_line(
-                out,
-                &pattern.foreground,
-                "(25%, 0%)",
-                "(25%, 100%)",
-                1.0,
-                false,
-            );
+            line(("(0%, 25%)", "(100%, 25%)"), 1.0, false);
+            line(("(25%, 0%)", "(25%, 100%)"), 1.0, false);
         }
-        Shingle | Wave | ZigZag => write_zigzag_motif(out, &pattern.foreground, tile_size),
+        Shingle | Wave | ZigZag => write_zigzag_motif(out, &foreground, tile_size),
     }
 
     out.push(']');
@@ -1724,7 +1581,7 @@ pub(super) fn write_pattern_fill(out: &mut String, pattern: &PatternFill) {
 
 fn write_pattern_line(
     out: &mut String,
-    color: &Color,
+    color: &str,
     start: &str,
     end: &str,
     thickness: f64,
@@ -1734,7 +1591,7 @@ fn write_pattern_line(
         let _ = write!(
             out,
             "#place(line(start: {start}, end: {end}, stroke: (paint: {}, thickness: {}pt, dash: \"dashed\")))",
-            rgb(color),
+            color,
             format_f64(thickness),
         );
     } else {
@@ -1742,12 +1599,12 @@ fn write_pattern_line(
             out,
             "#place(line(start: {start}, end: {end}, stroke: {}pt + {}))",
             format_f64(thickness),
-            rgb(color),
+            color,
         );
     }
 }
 
-fn write_percentage_motif(out: &mut String, color: &Color, percentage: usize) {
+fn write_percentage_motif(out: &mut String, color: &str, percentage: usize) {
     // A 4x4 Bayer order keeps low and high densities evenly distributed.
     const BAYER_ORDER: [(usize, usize); 16] = [
         (0, 0),
@@ -1772,37 +1629,35 @@ fn write_percentage_motif(out: &mut String, color: &Color, percentage: usize) {
         let _ = write!(
             out,
             "#place(dx: {}pt, dy: {}pt, rect(width: 1pt, height: 1pt, fill: {}, stroke: none))",
-            x,
-            y,
-            rgb(color),
+            x, y, color,
         );
     }
 }
 
-fn write_checker_motif(out: &mut String, color: &Color, tile_size: f64) {
+fn write_checker_motif(out: &mut String, color: &str, tile_size: f64) {
     let half = tile_size / 2.0;
     let half = format_f64(half);
     for (x, y) in [("0", "0"), (&half, &half)] {
         let _ = write!(
             out,
             "#place(dx: {x}pt, dy: {y}pt, rect(width: {half}pt, height: {half}pt, fill: {}, stroke: none))",
-            rgb(color),
+            color,
         );
     }
 }
 
-fn write_dot_motif(out: &mut String, color: &Color, tile_size: f64, large: bool) {
+fn write_dot_motif(out: &mut String, color: &str, tile_size: f64, large: bool) {
     let radius = if large { 1.0 } else { 0.5 };
     let center = format_f64(tile_size / 2.0 - radius);
     let _ = write!(
         out,
         "#place(dx: {center}pt, dy: {center}pt, circle(radius: {}pt, fill: {}, stroke: none))",
         format_f64(radius),
-        rgb(color),
+        color,
     );
 }
 
-fn write_brick_motif(out: &mut String, color: &Color, tile_size: f64) {
+fn write_brick_motif(out: &mut String, color: &str, tile_size: f64) {
     write_pattern_line(out, color, "(0%, 0%)", "(100%, 0%)", 0.75, false);
     write_pattern_line(out, color, "(0%, 50%)", "(100%, 50%)", 0.75, false);
     let center = format_f64(tile_size / 2.0);
@@ -1810,22 +1665,18 @@ fn write_brick_motif(out: &mut String, color: &Color, tile_size: f64) {
         out,
         "#place(line(start: ({center}pt, 0pt), end: ({center}pt, {}pt), stroke: 0.75pt + {}))",
         format_f64(tile_size / 2.0),
-        rgb(color),
+        color,
     );
 }
 
-fn write_diamond_motif(out: &mut String, color: &Color, tile_size: f64, solid: bool) {
+fn write_diamond_motif(out: &mut String, color: &str, tile_size: f64, solid: bool) {
     let half = format_f64(tile_size / 2.0);
     let size = format_f64(tile_size);
-    let fill = if solid {
-        rgb(color)
-    } else {
-        "none".to_string()
-    };
+    let fill = if solid { color } else { "none" };
     let stroke = if solid {
         "none".to_string()
     } else {
-        format!("0.75pt + {}", rgb(color))
+        format!("0.75pt + {color}")
     };
     let _ = write!(
         out,
@@ -1833,13 +1684,13 @@ fn write_diamond_motif(out: &mut String, color: &Color, tile_size: f64, solid: b
     );
 }
 
-fn write_zigzag_motif(out: &mut String, color: &Color, tile_size: f64) {
+fn write_zigzag_motif(out: &mut String, color: &str, tile_size: f64) {
     let half = format_f64(tile_size / 2.0);
     let size = format_f64(tile_size);
     let _ = write!(
         out,
         "#place(curve(stroke: 0.75pt + {}, fill: none, curve.move((0pt, {half}pt)), curve.line(({half}pt, 0pt)), curve.line(({size}pt, {half}pt))))",
-        rgb(color),
+        color,
     );
 }
 

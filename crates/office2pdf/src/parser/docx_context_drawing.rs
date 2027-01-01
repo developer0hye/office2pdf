@@ -16,7 +16,8 @@ pub(in super::super) struct DrawingTextBoxInfo {
     /// Outline from the shape's `a:ln` or the `a:lnRef` of its style, `None` when it
     /// paints none.
     pub(in super::super) stroke: Option<BorderSide>,
-    /// Background from the shape's `a:solidFill` or the `a:fillRef` of its style.
+    /// The frame holds one colour from the direct fill or style. A pattern
+    /// contributes its background and a gradient contributes its first stop.
     pub(in super::super) fill: Option<Color>,
     /// Distance from the box's edges to its text, from `wps:bodyPr` and `a:ln`.
     pub(in super::super) padding: Insets,
@@ -60,9 +61,9 @@ impl DrawingTextBoxContext {
 /// Scan `word/document.xml` for every `wps:wsp` text box drawing, in document
 /// order, retaining its extent, frame styles, and horizontal/vertical position metadata.
 ///
-/// The shared [`ShapeScanState`] reads `wp:extent`, `a:ln`, `a:solidFill` and
-/// `wps:bodyPr`; this scan also preserves `wp:positionH` and `wp:positionV`
-/// alignment/reference metadata.
+/// The shared [`ShapeScanState`] reads the extent, outline, fills and body
+/// properties. This scan preserves the alignment and reference frame of
+/// `wp:positionH` and `wp:positionV`.
 fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxInfo> {
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut buffer: Vec<u8> = Vec::new();

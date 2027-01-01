@@ -1393,7 +1393,8 @@ pub struct FloatingTextBox {
     pub wrap_mode: WrapMode,
     pub width: f64,
     pub height: f64,
-    /// Solid fill from the floating shape's DrawingML `a:solidFill`.
+    /// Single background colour. Standalone Word text boxes use the pattern
+    /// background or the first gradient stop for complex fills.
     pub fill: Option<Color>,
     /// Outline from the floating shape's DrawingML `a:ln`.
     pub stroke: Option<BorderSide>,
@@ -1458,7 +1459,8 @@ pub struct InlineTextBox {
     pub vertical_align: TextBoxVerticalAlign,
     /// Outline from the shape's `a:ln`.
     pub stroke: Option<BorderSide>,
-    /// Background fill from the shape's `a:solidFill`.
+    /// Single background colour, including a pattern's background or a
+    /// gradient's first stop for standalone Word text boxes.
     pub fill: Option<Color>,
 }
 
@@ -2853,6 +2855,23 @@ pub struct PatternFill {
     pub preset: PatternPreset,
     pub foreground: Color,
     pub background: Color,
+    /// Opacity of the repeated motif, from 0 to 1. Defaults to opaque.
+    pub foreground_opacity: Option<f64>,
+    /// Opacity of the field behind the motif, from 0 to 1. Defaults to opaque.
+    pub background_opacity: Option<f64>,
+}
+
+impl PatternFill {
+    /// A pattern with two opaque paints.
+    pub const fn new(preset: PatternPreset, foreground: Color, background: Color) -> Self {
+        Self {
+            preset,
+            foreground,
+            background,
+            foreground_opacity: None,
+            background_opacity: None,
+        }
+    }
 }
 
 /// An outer shadow effect on a shape.

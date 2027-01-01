@@ -1237,6 +1237,22 @@ fn translucent_shape_outline_compiles_with_its_alpha() {
     assert_eq!(stroke_color.to_vec4_u8(), [10, 20, 30, 64]);
 }
 
+fn patterned_rectangle(preset: PatternPreset, foreground: Color) -> FixedElementKind {
+    FixedElementKind::Shape(Shape {
+        kind: ShapeKind::Rectangle,
+        fill: None,
+        gradient_fill: None,
+        pattern_fill: Some(PatternFill::new(preset, foreground, Color::white())),
+        stroke: None,
+        rotation_deg: None,
+        opacity: None,
+        stroke_opacity: None,
+        shadow: None,
+        top_bevel: None,
+        description: Default::default(),
+    })
+}
+
 #[test]
 fn test_light_upward_diagonal_pattern_fill_codegen() {
     let elem = FixedElement {
@@ -1244,23 +1260,7 @@ fn test_light_upward_diagonal_pattern_fill_codegen() {
         y: 20.0,
         width: 200.0,
         height: 150.0,
-        kind: FixedElementKind::Shape(Shape {
-            kind: ShapeKind::Rectangle,
-            fill: None,
-            gradient_fill: None,
-            pattern_fill: Some(PatternFill {
-                preset: PatternPreset::LightUpwardDiagonal,
-                foreground: Color::new(0, 0, 255),
-                background: Color::new(255, 255, 255),
-            }),
-            stroke: None,
-            rotation_deg: None,
-            opacity: None,
-            stroke_opacity: None,
-            shadow: None,
-            top_bevel: None,
-            description: Default::default(),
-        }),
+        kind: patterned_rectangle(PatternPreset::LightUpwardDiagonal, Color::new(0, 0, 255)),
     };
     let doc = make_doc(vec![make_fixed_page(720.0, 540.0, vec![elem])]);
     let output = generate_typst(&doc).unwrap();
@@ -1285,6 +1285,35 @@ fn test_light_upward_diagonal_pattern_fill_codegen() {
 }
 
 #[test]
+fn pattern_fill_uses_closer_hairlines_for_dark_stripes() {
+    use PatternPreset::*;
+    for (preset, pitch) in [
+        (DarkVertical, 1.3),
+        (DarkHorizontal, 1.3),
+        (LightHorizontal, 2.5),
+        (LightVertical, 2.5),
+    ] {
+        let element = FixedElement {
+            x: 10.0,
+            y: 10.0,
+            width: 80.0,
+            height: 50.0,
+            kind: patterned_rectangle(preset, Color::black()),
+        };
+        let doc = make_doc(vec![make_fixed_page(100.0, 70.0, vec![element])]);
+        let source = generate_typst(&doc).unwrap().source;
+        assert!(
+            source.contains(&format!("tiling(size: ({pitch}pt, {pitch}pt))")),
+            "{preset:?}"
+        );
+        assert!(
+            source.contains("stroke: 0.1pt + rgb(0, 0, 0)"),
+            "{preset:?}"
+        );
+    }
+}
+
+#[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn test_all_pattern_presets_compile_to_pdf() {
     let elements: Vec<FixedElement> = PatternPreset::ALL
@@ -1296,23 +1325,7 @@ fn test_all_pattern_presets_compile_to_pdf() {
             y: (index / 9) as f64 * 48.0,
             width: 40.0,
             height: 40.0,
-            kind: FixedElementKind::Shape(Shape {
-                kind: ShapeKind::Rectangle,
-                fill: None,
-                gradient_fill: None,
-                pattern_fill: Some(PatternFill {
-                    preset,
-                    foreground: Color::new(0, 0, 255),
-                    background: Color::new(255, 255, 255),
-                }),
-                stroke: None,
-                rotation_deg: None,
-                opacity: None,
-                stroke_opacity: None,
-                shadow: None,
-                top_bevel: None,
-                description: Default::default(),
-            }),
+            kind: patterned_rectangle(preset, Color::new(0, 0, 255)),
         })
         .collect();
     let doc = make_doc(vec![make_fixed_page(440.0, 300.0, elements)]);
