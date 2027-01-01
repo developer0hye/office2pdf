@@ -260,6 +260,10 @@ is used. An explicit `setLastResortFontFamily` call takes precedence.
 
 Native Rust callers can use the same per-conversion path through
 `ConvertOptions::font_bytes` and `ConvertOptions::last_resort_font_family`.
+Set `ConvertOptions::excluded_fallback_font_families` to keep decorative
+fonts out of automatic per-character fallbacks. The converter trims and
+lowercases names for comparison. Families named in the document and the
+configured last resort remain available.
 
 ## CLI Options
 
