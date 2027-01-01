@@ -1,0 +1,87 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 149.9904,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 24.48,
+        "x": 36.96,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The 150 DPI crop shows Rack, 17, Bin and 428 on one clear black Caladea baseline. The four diff regions follow a single line 2.008pt right and 1.297pt low against Calc with width +0.145%. The slash, digits and labels are intact. No line break, clipping or overlap."
+      },
+      "id": "p1-d0f8d003db96",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 119.3472,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 17.76,
+        "x": 98.88,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The 150 DPI crop shows Rack, 17, Bin and 428 on one clear black Caladea baseline. The four diff regions follow a single line 2.008pt right and 1.297pt low against Calc with width +0.145%. The slash, digits and labels are intact. No line break, clipping or overlap."
+      },
+      "id": "p1-d06fa1348f8e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 105.984,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 17.28,
+        "x": 81.12,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The 150 DPI crop shows Rack, 17, Bin and 428 on one clear black Caladea baseline. The four diff regions follow a single line 2.008pt right and 1.297pt low against Calc with width +0.145%. The slash, digits and labels are intact. No line break, clipping or overlap."
+      },
+      "id": "p1-1aaeda90bda2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 71.1936,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 11.04,
+        "x": 61.44,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The 150 DPI crop shows Rack, 17, Bin and 428 on one clear black Caladea baseline. The four diff regions follow a single line 2.008pt right and 1.297pt low against Calc with width +0.145%. The slash, digits and labels are intact. No line break, clipping or overlap."
+      },
+      "id": "p1-f0c8760ac7d2",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 4,
+    "duplicate": 0,
+    "total": 4,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

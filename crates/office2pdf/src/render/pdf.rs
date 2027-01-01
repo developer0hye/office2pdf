@@ -1772,22 +1772,7 @@ impl MinimalWorld {
         } else {
             FontSource::Shared(get_fonts_for_extra_paths(font_paths))
         };
-
-        let main_id = main_file_id();
-        let source = Source::new(main_id, source_text.to_string());
-
-        let image_map: HashMap<String, Bytes> = images
-            .iter()
-            .map(|a| (a.path.clone(), Bytes::new(a.data.clone())))
-            .collect();
-
-        Self {
-            library: LazyHash::new(Library::default()),
-            font_source,
-            source,
-            images: image_map,
-            shaped_faces: Mutex::new(HashMap::new()),
-        }
+        Self::new_with_font_source(source_text, images, font_source)
     }
 
     /// Create a world without system font discovery, using the configured
@@ -1856,6 +1841,21 @@ impl MinimalWorld {
         images: &[ImageAsset],
         font_source: FontSource,
     ) -> Self {
+        use typst::foundations::Regex;
+        use typst::text::{Covers, FontFamily, FontList, TextElem};
+
+        let mut library = Library::default();
+        if let Some(family) = super::font_subst::substitute_default_text_family(font_source.book())
+        {
+            // Keep the original fallback for symbols and other scripts. An
+            // unrestricted first face also biases Typst's choice of a font
+            // for missing glyphs, which can lose ballot boxes in Word.
+            static LATIN: OnceLock<Regex> = OnceLock::new();
+            let latin = LATIN
+                .get_or_init(|| Regex::new(r"[\x20-\x7E\p{Latin}]").expect("valid text coverage"));
+            let text = FontFamily::with_coverage(family, Some(Covers::Regex(latin.clone())));
+            library.styles.set(TextElem::font, FontList(vec![text]));
+        }
         let main_id = main_file_id();
         let source = Source::new(main_id, source_text.to_string());
 
@@ -1865,7 +1865,7 @@ impl MinimalWorld {
             .collect();
 
         Self {
-            library: LazyHash::new(Library::default()),
+            library: LazyHash::new(library),
             font_source,
             source,
             images: image_map,

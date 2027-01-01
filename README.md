@@ -49,9 +49,13 @@ cargo install office2pdf-cli --locked --no-default-features
 ```
 
 Native font discovery, document-embedded fonts, caller-provided fonts, and
-Office-specific bundled Noto/Selawik fallbacks remain available. Documents that
-use Typst's fonts may render differently; supply suitable fonts with
-`ConvertOptions::font_paths` / `font_bytes` (CLI: `--font-path`). Equations need
+Office-specific bundled Noto/Selawik fallbacks remain available. When Libertinus
+Serif is missing, Latin text and printable ASCII without a named font use an
+available text face, preferring a serif. This keeps ordinary numbers out of
+emoji fonts when a suitable text face is available.
+
+Documents using Typst's fonts may render differently. Supply suitable fonts with
+`ConvertOptions::font_paths` or `font_bytes` (`--font-path` in the CLI). Equations need
 a suitable math font installed when Typst's math fonts are omitted.
 
 Cargo features are additive: another dependency enabling
