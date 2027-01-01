@@ -4,8 +4,13 @@ use std::io::{Cursor, Read};
 
 const DOCX: &[u8] = include_bytes!("../../../tests/fixtures/docx/progressive_dc_tables.docx");
 
-fn assert_picture_colors(name: &str, dimensions: (u32, u32), samples: &[(u32, u32, [u8; 3])]) {
-    let mut package = zip::ZipArchive::new(Cursor::new(DOCX)).unwrap();
+fn assert_picture_colors(
+    docx: &[u8],
+    name: &str,
+    dimensions: (u32, u32),
+    samples: &[(u32, u32, [u8; 3])],
+) {
+    let mut package = zip::ZipArchive::new(Cursor::new(docx)).unwrap();
     let mut jpeg: Vec<u8> = Vec::new();
     package
         .by_name(&format!("word/media/{name}"))
@@ -28,9 +33,30 @@ fn assert_picture_colors(name: &str, dimensions: (u32, u32), samples: &[(u32, u3
     }
 }
 
+/// A baseline 4:2:0 JPEG may put Y, Cb and Cr in separate scans. Reading
+/// the chroma planes as interleaved rows turned this gray grid green.
+#[test]
+fn baseline_picture_uses_each_components_own_scan_height() {
+    assert_picture_colors(
+        include_bytes!("../../../tests/fixtures/docx/baseline_separate_scans.docx"),
+        "baseline-separate-scans.jpg",
+        (640, 640),
+        &[
+            (12, 12, [48; 3]),
+            (89, 15, [120; 3]),
+            (159, 42, [184; 3]),
+            (40, 80, [232; 3]),
+            (320, 400, [232; 3]),
+            (520, 605, [232; 3]),
+            (639, 639, [48; 3]),
+        ],
+    );
+}
+
 #[test]
 fn progressive_picture_uses_chroma_dc_table_one() {
     assert_picture_colors(
+        DOCX,
         "noninterleaved-dc-table-1-17x19.jpg",
         (17, 19),
         &[
@@ -44,6 +70,7 @@ fn progressive_picture_uses_chroma_dc_table_one() {
 #[test]
 fn progressive_picture_uses_chroma_dc_table_two() {
     assert_picture_colors(
+        DOCX,
         "noninterleaved-dc-table-2-83x59.jpg",
         (83, 59),
         &[
@@ -62,6 +89,7 @@ fn progressive_picture_uses_chroma_dc_table_two() {
 #[test]
 fn progressive_picture_uses_chroma_dc_table_three() {
     assert_picture_colors(
+        DOCX,
         "noninterleaved-dc-table-3-160x120.jpg",
         (160, 120),
         &[
