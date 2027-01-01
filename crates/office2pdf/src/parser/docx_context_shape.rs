@@ -77,7 +77,9 @@ pub(in super::super) struct InlineGroupExtent {
 
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct WpgDrawingInfo {
-    /// The width and the height of the group on the page, from `wp:extent`.
+    /// Width and height in points from `wp:extent`, or zeros when absent.
+    /// Anchored header and footer groups get their size from the story frame,
+    /// which keeps the anchor outside this scan.
     pub(in super::super) size_pt: (f64, f64),
     pub(in super::super) children: Vec<WpgShapeInfo>,
     /// `None` for a group in a `wp:anchor`.

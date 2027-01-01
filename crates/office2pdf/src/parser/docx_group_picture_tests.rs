@@ -1,6 +1,6 @@
 //! A drawing group in the body draws its pictures at their places, and one on a line takes
-//! the room of its extent and its effect extent there (issue #3037). Every place was read
-//! from an export of Word 16.118 for Mac.
+//! the room of its extent and its effect extent there (issue #3037). Body placements are
+//! from Word 16.118 for Mac. Header and footer groups use their own anchor (issue #3173).
 use super::inline_picture_tests::{
     LEFT_PT, Page, TEXT_DESCENT_PT, emu, is_near, paragraph, text, transform,
 };
@@ -112,6 +112,126 @@ fn are_near(found: &[[Point; 4]], expected: &[[Point; 4]]) -> bool {
 
 fn upright((left, top): Point, (right, bottom): Point) -> [Point; 4] {
     [(left, top), (right, top), (right, bottom), (left, bottom)]
+}
+
+mod anchored_story_group {
+    use super::super::story_picture_tests::{build_package, flow_page};
+    use super::super::{
+        Block, Color, ConvertOptions, DocxParser, HeaderFooterShapeContent, Parser,
+    };
+    use super::*;
+
+    fn on_page(at: Point, size: Point, content: &str) -> String {
+        anchored(at, size, "<wp:wrapNone/>", content)
+            .replace("relativeFrom=\"column\"", "relativeFrom=\"page\"")
+            .replace("relativeFrom=\"paragraph\"", "relativeFrom=\"page\"")
+    }
+
+    #[test]
+    fn header_preserves_child_paint_order_and_insets() {
+        let data = include_bytes!("../../../../tests/fixtures/docx/issue-3173-header-group.docx");
+        let (doc, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+        let header = flow_page(&doc).header.as_ref().unwrap();
+        let [group] = header.shapes.as_slice() else {
+            panic!("expected one anchored group");
+        };
+        assert!(group.behind_text);
+        assert_eq!((group.frame.x, group.frame.y), (Some(24.0), Some(20.0)));
+        assert_eq!((group.width, group.height), (288.0, 128.0));
+        let HeaderFooterShapeContent::TextBox(frame) = &group.content else {
+            panic!("the last gradient replaced the whole group");
+        };
+        let shapes: Vec<_> = frame
+            .content
+            .iter()
+            .map(|block| {
+                let Block::FloatingShape(child) = block else {
+                    panic!("expected four shapes");
+                };
+                child
+            })
+            .collect();
+        assert_eq!(shapes.len(), 4);
+        assert_eq!(shapes[0].shape.fill, Some(Color::new(20, 47, 75)));
+        assert_eq!(shapes[1].shape.fill, Some(Color::new(80, 195, 172)));
+        assert_eq!(shapes[2].shape.fill, Some(Color::new(240, 187, 66)));
+        let stripe = shapes[3];
+        assert_eq!((stripe.offset_x, stripe.offset_y), (16.0, 60.0));
+        assert_eq!((stripe.width, stripe.height), (256.0, 54.0));
+        let gradient = stripe.shape.gradient_fill.as_ref().unwrap();
+        assert_eq!(gradient.stops.last().unwrap().opacity, Some(0.0));
+    }
+
+    #[test]
+    fn footer_composes_nested_picture_offsets_once_and_keeps_the_next_picture() {
+        let size = (200.0, 80.0);
+        let nested = inner_group(
+            &group_transform((80.0, 20.0), (100.0, 50.0), (5.0, 10.0), (50.0, 25.0)),
+            &picture((10.0, 12.0), (15.0, 8.0), ""),
+        );
+        let members = [
+            shape((0.0, 0.0), size, ""),
+            picture((14.0, 12.0), (34.0, 20.0), ""),
+            nested,
+        ]
+        .concat();
+        let group = on_page((40.0, 700.0), size, &plain_group(size, &members));
+        let next = on_page(
+            (300.0, 730.0),
+            (20.0, 30.0),
+            &picture((0.0, 0.0), (20.0, 30.0), ""),
+        )
+        .replace(
+            GROUP,
+            "http://schemas.openxmlformats.org/drawingml/2006/picture",
+        );
+        let package = build_package("<w:p/>", &paragraph("", &[group, next].concat()));
+        let page = Page::of_package(&package);
+        let placed = corners(&page, (0.0, 0.0));
+        let expected = [
+            upright((54.0, 712.0), (88.0, 732.0)),
+            upright((130.0, 724.0), (160.0, 740.0)),
+            upright((300.0, 730.0), (320.0, 760.0)),
+        ];
+        assert!(are_near(&placed, &expected), "{placed:?}");
+    }
+
+    #[test]
+    fn each_visible_label_stays_with_its_shape_and_next_anchor() {
+        let size = (240.0, 40.0);
+        let label = |x, name| shape((x, 4.0), (100.0, 30.0), &paragraph("", &text(name)));
+        let hidden = on_page(
+            (10.0, 20.0),
+            size,
+            &plain_group(size, &label(6.0, "Hidden")),
+        )
+        .replace("<wp:docPr ", "<wp:docPr hidden=\"1\" ");
+        let members = [label(10.0, "Morning"), label(126.0, "Evening")].concat();
+        let group = on_page((40.0, 30.0), size, &plain_group(size, &members));
+        let next = on_page((320.0, 30.0), (100.0, 30.0), &label(0.0, "Next")).replace(GROUP, SHAPE);
+        let end = on_page(
+            (432.0, 30.0),
+            (120.0, 40.0),
+            &plain_group((120.0, 40.0), &label(12.0, "Last")),
+        );
+        let header = paragraph("", &[group, hidden, next, end].concat());
+        let page = Page::of_package(&build_package(&header, "<w:p/>"));
+        for (name, x) in [
+            ("Morning", 50.0),
+            ("Evening", 166.0),
+            ("Next", 320.0),
+            ("Last", 444.0),
+        ] {
+            assert_eq!(
+                page.texts.iter().filter(|run| run.0 == name).count(),
+                1,
+                "{:?}",
+                page.texts
+            );
+            assert!(is_near(page.text(name).0, x), "{:?}", page.texts);
+        }
+        assert!(page.texts.iter().all(|run| run.0 != "Hidden"));
+    }
 }
 
 struct Case {

@@ -18,11 +18,14 @@ const PICTURE: &[u8] = b"http://schemas.openxmlformats.org/drawingml/2006/pictur
 const DRAWING: &[u8] = b"http://schemas.openxmlformats.org/drawingml/2006/main";
 const WORD_DRAWING: &[u8] =
     b"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
+const WORD_GROUP: &[u8] = b"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup";
 
 /// What one `w:drawing` states that the released docx-rs does not expose.
 #[derive(Clone, Default)]
 pub(in super::super) struct DrawingMetadata {
     pub(in super::super) crop: Option<ImageCrop>,
+    /// docx-rs can expose the last member of a `wpg:wgp` as the drawing's only picture.
+    pub(in super::super) word_group: bool,
     /// A floating drawing whose `wp:docPr` states `hidden`. Word neither
     /// draws it nor wraps text around it (issue #2299; LibreOffice tdf#119201,
     /// tdf#162527 and tdf#169802 compare Word against Writer).
@@ -391,6 +394,9 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                 let metadata = &mut drawings[*index].metadata;
                 if is_in_drawing_properties(&path, &uri, &local) {
                     read_property(&mut metadata.description, &element);
+                }
+                if uri == WORD_GROUP && local == b"wgp" {
+                    metadata.word_group = true;
                 }
                 scan_inline_picture(
                     &reader,

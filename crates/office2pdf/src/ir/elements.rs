@@ -55,18 +55,18 @@ pub enum HeaderFooterShapeContent {
     /// A `wp:anchor` picture positioned against the page or its margins,
     /// which Word draws there rather than in the story's flow (issue #2327).
     Picture(HeaderFooterPicture),
-    /// The text of an anchored text box that holds a table. A box of
-    /// paragraphs alone puts them among the story's paragraphs, each with its
-    /// [`HeaderFooterParagraph::frame`]. The fill and the outline of the box are
-    /// a [`Self::Shape`] of their own.
+    /// An anchored drawing group's children, or the contents of a text box
+    /// that holds a table. A text box of paragraphs alone gives each one a
+    /// [`HeaderFooterParagraph::frame`]. The box's own fill and outline are
+    /// a separate [`Self::Shape`].
     TextBox(HeaderFooterTextBox),
 }
 
-/// The text of a header or footer text box, laid out as body text is.
+/// A header or footer frame laid out with the body block renderer.
 #[derive(Debug, Clone)]
 pub struct HeaderFooterTextBox {
     pub content: Vec<Block>,
-    /// `wps:bodyPr` insets in points.
+    /// `wps:bodyPr` insets in points, zero for a drawing group.
     pub padding: Insets,
     pub vertical_align: TextBoxVerticalAlign,
 }
