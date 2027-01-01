@@ -1,0 +1,279 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 150.4512,
+      "bbox_pt": {
+        "height": 27.36,
+        "width": 33.6,
+        "x": 246.72,
+        "y": 26.4
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-92b79a106d08",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 101.6064,
+      "bbox_pt": {
+        "height": 20.64,
+        "width": 15.84,
+        "x": 75.84,
+        "y": 33.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The M diagonals and both arcs of the o and n are intact. Mon starts 0.009pt left and 1.191pt below Impress. The horizontal red bands mark the same small drop at the top and bottom."
+      },
+      "id": "p1-4ad15f40f69c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 85.0176,
+      "bbox_pt": {
+        "height": 19.2,
+        "width": 15.84,
+        "x": 169.92,
+        "y": 35.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The T bar and the lower curves of u and e no longer sit higher than the other labels. Tue starts 0.014pt left and 1.191pt below Impress with no overlap or clipped stems."
+      },
+      "id": "p1-00e7eb323ece",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.4624,
+      "bbox_pt": {
+        "height": 22.08,
+        "width": 24.48,
+        "x": 26.88,
+        "y": 27.84
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The M diagonals and both arcs of the o and n are intact. Mon starts 0.009pt left and 1.191pt below Impress. The horizontal red bands mark the same small drop at the top and bottom."
+      },
+      "id": "p1-6d9baf470418",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 15.36,
+        "x": 284.64,
+        "y": 43.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-bd38b9aababb",
+      "region": "right"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 22.56,
+        "width": 18.72,
+        "x": 29.76,
+        "y": 31.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The M diagonals and both arcs of the o and n are intact. Mon starts 0.009pt left and 1.191pt below Impress. The horizontal red bands mark the same small drop at the top and bottom."
+      },
+      "id": "p1-a24f20e667e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 17.28,
+        "x": 134.88,
+        "y": 29.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The T bar and the lower curves of u and e no longer sit higher than the other labels. Tue starts 0.014pt left and 1.191pt below Impress with no overlap or clipped stems."
+      },
+      "id": "p1-79f89bb2e0a3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 12.0,
+        "x": 284.64,
+        "y": 35.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-311ff414d2a0",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 18.72,
+        "width": 14.88,
+        "x": 152.16,
+        "y": 35.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The T bar and the lower curves of u and e no longer sit higher than the other labels. Tue starts 0.014pt left and 1.191pt below Impress with no overlap or clipped stems."
+      },
+      "id": "p1-a5a5e95c235e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 18.72,
+        "x": 281.28,
+        "y": 32.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-dd23da2293b4",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 17.28,
+        "x": 55.2,
+        "y": 33.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The M diagonals and both arcs of the o and n are intact. Mon starts 0.009pt left and 1.191pt below Impress. The horizontal red bands mark the same small drop at the top and bottom."
+      },
+      "id": "p1-7f9576d8a9b6",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 17.28,
+        "x": 55.2,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The M diagonals and both arcs of the o and n are intact. Mon starts 0.009pt left and 1.191pt below Impress. The horizontal red bands mark the same small drop at the top and bottom."
+      },
+      "id": "p1-110a20b82f18",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 9.6,
+        "x": 173.28,
+        "y": 37.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The T bar and the lower curves of u and e no longer sit higher than the other labels. Tue starts 0.014pt left and 1.191pt below Impress with no overlap or clipped stems."
+      },
+      "id": "p1-44c8683270ba",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 17.76,
+        "x": 281.28,
+        "y": 44.16
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-334667bb0d92",
+      "region": "right"
+    },
+    {
+      "area_pt2": 24.192,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 14.88,
+        "x": 303.36,
+        "y": 32.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-cd9d3c674589",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 14.88,
+        "x": 303.36,
+        "y": 43.68
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Wed shares the new baseline. Its W corners, e aperture and d bowl remain sharp and complete. The diff follows those contours 1.191pt lower and 0.009pt right of Impress."
+      },
+      "id": "p1-e7e14c67efb4",
+      "region": "right"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 16,
+    "duplicate": 0,
+    "total": 16,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -1502,7 +1502,7 @@ impl RunLineMetrics<'_> {
     }
 }
 
-/// PowerPoint line metrics evaluated at a physical line's own declared size.
+/// Plain or proportional PowerPoint metrics at a physical line's declared size.
 ///
 /// The paragraph-wide family set still decides the baseline share, preserving
 /// the existing font model. An automatically wrapped paragraph attaches the
@@ -1601,34 +1601,23 @@ impl PowerPointHardBreakLineMetrics {
 /// slide's code block is one `<a:p>` per line — so the lines overlapped (issue
 /// #541).
 ///
-/// The seat inside that line is measured in whole points rather than in em.
-/// Paragraph-wide callers therefore resolve it against the largest declared
-/// size. An automatically wrapped mixed-size paragraph attaches the resulting
-/// point edges to each run. A plain explicitly hard-broken stack likewise
-/// resolves the seat at each line's own maximum size, instead of rescaling the
-/// paragraph maximum's already-rounded ratio (#1252); a stack with explicit
-/// line spacing retains the paragraph-relative model described above.
+/// Paragraph layout rounds the baseline to whole points at the largest
+/// declared size. With plain or proportional spacing, automatically wrapped
+/// text with mixed declared sizes can set point edges on individual runs.
+/// Plain hard-broken lines use each line's own maximum size (#1252).
 ///
 /// `None` when the paragraph carries its own line box or when the font's
-/// metrics are unknown. An absolute `a:spcPts` rule is expressed as the
-/// equivalent scale of PowerPoint's plain 1.2em line so it retains the same
-/// baseline-seating model while replacing the advance.
+/// metrics are unknown. For `a:spcPts` the paragraph box keeps the stated
+/// point height. The hard-break stack still scales these edges to each
+/// line's size, which changes the pitch in mixed-size text (#3168).
 fn powerpoint_paragraph_line_box_em(runs: &[Run], style: &ParagraphStyle) -> Option<(f64, f64)> {
     if let Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) = style.line_spacing
         && points > 0.0
         && style.line_box.is_none()
     {
-        let families: Vec<&str> = powerpoint_line_families(runs, style);
-        let (ascent_em, _descent_em) =
-            crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
-        let font_size_pt: f64 = paragraph_font_size_pt(runs);
-        let plain_advance_pt: f64 =
-            crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR * font_size_pt;
-        return Some(powerpoint_top_resized_line_box_em(
-            ascent_em,
-            font_size_pt,
-            points / plain_advance_pt,
-        ));
+        let size_pt = paragraph_font_size_pt(runs);
+        let (_, seat_pt) = powerpoint_fixed_line_seats_pt(runs, style, size_pt, points)?;
+        return Some((seat_pt / size_pt, (points - seat_pt) / size_pt));
     }
     let (ascent_em, percent) = powerpoint_paragraph_line_model(runs, style)?;
     Some(powerpoint_percentage_line_box_em(
@@ -1773,13 +1762,33 @@ fn powerpoint_whole_percent(percent: f64) -> f64 {
     (thousandths_of_percent / 1_000.0).round() / 100.0
 }
 
-fn powerpoint_top_resized_line_box_em(
-    ascent_em: f64,
-    font_size_pt: f64,
-    percent: f64,
-) -> (f64, f64) {
-    let (advance_em, seat_em) = powerpoint_top_resized_line_box_seat_em(ascent_em, percent);
-    powerpoint_line_box_from_seat_em(advance_em, seat_em, font_size_pt)
+/// Raw baseline for story-relative snapping and rounded baseline for layout.
+/// The PowerPoint probes in #2988 place the baseline three quarters down
+/// an expanded line. A shorter line keeps its descent down to that floor.
+fn powerpoint_fixed_line_seats_pt(
+    runs: &[Run],
+    style: &ParagraphStyle,
+    size_pt: f64,
+    height_pt: f64,
+) -> Option<(f64, f64)> {
+    if !size_pt.is_finite() || size_pt <= 0.0 {
+        return None;
+    }
+    let families = powerpoint_line_families(runs, style);
+    let (_, descent_em) = crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
+    let above_pt = height_pt - descent_em * size_pt;
+    let natural_pt = crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR * size_pt;
+    let floor_pt = 0.75 * height_pt;
+    // At equality the product can be one float below the parsed point
+    // value, e.g. 36 * 1.2 against `val="4320"`.
+    let raw_pt = if matches!(style.line_spacing, Some(LineSpacing::AtLeast(_))) {
+        above_pt.max(0.0)
+    } else if height_pt > natural_pt.next_up() {
+        floor_pt
+    } else {
+        above_pt.max(floor_pt)
+    };
+    Some((raw_pt, raw_pt.round().clamp(0.0, height_pt)))
 }
 
 fn powerpoint_top_resized_line_box_seat_em(ascent_em: f64, percent: f64) -> (f64, f64) {
@@ -2003,22 +2012,18 @@ pub(super) fn powerpoint_baseline_snap(
         return None;
     }
 
-    let raw_seat_em: f64 = match style.line_spacing {
+    // Reuse the same font metrics for the raw and rounded baselines.
+    let (raw_seat_pt, layout_seat_pt) = match style.line_spacing {
         Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) if points > 0.0 => {
-            let families: Vec<&str> = powerpoint_line_families(runs, style);
-            let (ascent_em, _descent_em) =
-                crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
-            let plain_advance_pt: f64 =
-                crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR * font_size_pt;
-            powerpoint_top_resized_line_box_seat_em(ascent_em, points / plain_advance_pt).1
+            powerpoint_fixed_line_seats_pt(runs, style, font_size_pt, points)?
         }
         _ => {
             let (ascent_em, percent) = powerpoint_paragraph_line_model(runs, style)?;
-            powerpoint_percentage_line_box_seat_em(ascent_em, percent).1
+            let (advance, seat) = powerpoint_percentage_line_box_seat_em(ascent_em, percent);
+            let (layout, _) = powerpoint_line_box_from_seat_em(advance, seat, font_size_pt);
+            (seat * font_size_pt, layout * font_size_pt)
         }
     };
-    let raw_seat_pt: f64 = raw_seat_em * font_size_pt;
-    let layout_seat_pt: f64 = powerpoint_paragraph_line_box_em(runs, style)?.0 * font_size_pt;
     let nonfinal_seat_pt = style
         .paragraph_mark_font_family
         .as_ref()

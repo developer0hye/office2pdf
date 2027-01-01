@@ -1,0 +1,56 @@
+{
+  "name": "issue-2988-exact-line-spacing",
+  "base": "../../tests/fixtures/pptx/issue-2988-exact-line-spacing.pptx",
+  "part": "ppt/slides/slide1.xml",
+  "factor": "Line height in points",
+  "variants": [
+    {
+      "value": "16",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"1600\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "36",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"3600\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "43",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"4300\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "43.2",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"4320\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "43.21",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"4321\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "48",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"4800\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "54",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"5400\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "80",
+      "find": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"8000\"/></a:lnSpc>",
+      "count": 3
+    }
+  ]
+}
