@@ -474,6 +474,27 @@ fn test_slide_table_with_merged_cells() {
 }
 
 #[test]
+fn bounded_cell_span_preserves_pptx_cells() {
+    let limit = crate::parser::MAX_CELL_SPAN;
+    for (cols, rows, expected) in [
+        (-1, 0, (1, 1)),
+        (0, -2, (1, 1)),
+        (3, 2, (3, 2)),
+        (2_000_000_000, 2_000_000_000, (limit, limit)),
+    ] {
+        let rows_xml = format!(
+            r#"<a:tr h="370840"><a:tc gridSpan="{cols}" rowSpan="{rows}"><a:txBody><a:bodyPr/><a:p><a:r><a:rPr lang="en-US"/><a:t>First</a:t></a:r></a:p></a:txBody><a:tcPr/></a:tc></a:tr>"#
+        );
+        let frame = make_table_graphic_frame(0, 0, 3657600, 1828800, &[1828800], &rows_xml);
+        let data = build_test_pptx(SLIDE_CX, SLIDE_CY, &[make_slide_xml(&[frame])]);
+        let (doc, _) = PptxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let table = table_element(&first_fixed_page(&doc).elements[0]);
+        let cell = &table.rows[0].cells[0];
+        assert_eq!((cell.col_span, cell.row_span), expected, "{cols} x {rows}");
+    }
+}
+
+#[test]
 fn test_slide_table_with_vertical_merge() {
     let mut rows_xml = String::new();
     rows_xml.push_str(r#"<a:tr h="370840">"#);

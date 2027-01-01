@@ -72,6 +72,11 @@ pub(crate) fn open_zip(data: &[u8]) -> Result<ZipArchive<Cursor<&[u8]>>, Convert
         .map_err(|error| parse_err(format!("Failed to open ZIP archive: {error}")))
 }
 
+/// Bound the tracks a single DOCX or PPTX cell can request before allocating
+/// the grid. Keep positive spans even for malformed counts because zero marks
+/// a merge continuation in the renderer.
+pub(crate) const MAX_CELL_SPAN: u32 = 1024;
+
 /// The package `archive` with the parts named in `parts` replaced.
 pub(crate) fn replace_zip_parts(
     archive: &mut ZipArchive<Cursor<&[u8]>>,

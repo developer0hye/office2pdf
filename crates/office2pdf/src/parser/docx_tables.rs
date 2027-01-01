@@ -443,6 +443,10 @@ fn reverse_raw_rows_for_visual_rtl(raw_rows: &mut [RawRow], column_count: usize)
     }
 }
 
+fn bounded_cell_span(span: u64) -> u32 {
+    span.clamp(1, u64::from(crate::parser::MAX_CELL_SPAN)) as u32
+}
+
 fn source_table_column_count(table: &docx_rs::Table) -> usize {
     let widest_row_column_count: usize = table
         .rows
@@ -456,7 +460,7 @@ fn source_table_column_count(table: &docx_rs::Table) -> usize {
                     serde_json::to_value(&cell.property)
                         .ok()
                         .and_then(|properties| properties.get("gridSpan").and_then(|v| v.as_u64()))
-                        .unwrap_or(1) as usize
+                        .map_or(1, bounded_cell_span) as usize
                 })
                 .sum()
         })
@@ -510,7 +514,7 @@ fn extract_raw_rows(
                 .as_ref()
                 .and_then(|j| j.get("gridSpan"))
                 .and_then(|v| v.as_u64())
-                .unwrap_or(1) as u32;
+                .map_or(1, bounded_cell_span);
 
             let vmerge = prop_json
                 .as_ref()
