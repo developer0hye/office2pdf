@@ -29,6 +29,7 @@ input_size_bytes: bigint,
  */
 output_size_bytes: bigint, 
 /**
- * Number of pages in the output PDF.
+ * Number of available pages after any blank sheet page removal and
+ * before applying `ConvertOptions::first_pages`.
  */
 page_count: number, };

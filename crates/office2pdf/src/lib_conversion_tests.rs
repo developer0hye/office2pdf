@@ -428,3 +428,155 @@ fn test_docx_auto_hyphenation_hyphenates_justified_paragraph() {
         "a narrow justified column of long words must hyphenate when the document asks"
     );
 }
+
+/// A DOCX of three pages, broken by hand.
+fn build_three_page_docx() -> Vec<u8> {
+    let mut docx = docx_rs::Docx::new();
+    for i in 0..3 {
+        if i > 0 {
+            docx = docx.add_paragraph(
+                docx_rs::Paragraph::new()
+                    .add_run(docx_rs::Run::new().add_break(docx_rs::BreakType::Page)),
+            );
+        }
+        docx = docx.add_paragraph(
+            docx_rs::Paragraph::new()
+                .add_run(docx_rs::Run::new().add_text(format!("Page {}", i + 1))),
+        );
+    }
+    let mut cursor = std::io::Cursor::new(Vec::new());
+    docx.build().pack(&mut cursor).unwrap();
+    cursor.into_inner()
+}
+
+/// Page objects in a PDF (`/Type/Page`, not `/Pages` or `/PageLabel`).
+fn pdf_page_object_count(pdf: &[u8]) -> usize {
+    let s = String::from_utf8_lossy(pdf);
+    s.match_indices("/Type/Page")
+        .filter(|(i, _)| !s[i + 10..].starts_with(|c: char| c.is_ascii_alphabetic()))
+        .count()
+}
+
+fn has_structure_tree(pdf: &[u8]) -> bool {
+    String::from_utf8_lossy(pdf).contains("/StructTreeRoot")
+}
+
+/// The options that need tags to be valid at all.
+fn options_requiring_tags() -> [ConvertOptions; 2] {
+    [
+        ConvertOptions {
+            pdf_ua: true,
+            fallback_title: Some("Three pages".to_string()),
+            ..Default::default()
+        },
+        ConvertOptions {
+            pdf_standard: Some(config::PdfStandard::PdfA2a),
+            ..Default::default()
+        },
+    ]
+}
+
+#[test]
+fn first_pages_writes_only_those_pages_and_counts_them_all() {
+    let bytes = build_three_page_docx();
+
+    let whole = convert_bytes(&bytes, Format::Docx, &ConvertOptions::default()).unwrap();
+    assert_eq!(whole.metrics.as_ref().unwrap().page_count, 3);
+    assert_eq!(pdf_page_object_count(&whole.pdf), 3);
+
+    for limit in [1, 2] {
+        let options = ConvertOptions {
+            first_pages: Some(limit),
+            ..Default::default()
+        };
+        let first = convert_bytes(&bytes, Format::Docx, &options).unwrap();
+        assert_eq!(first.metrics.as_ref().unwrap().page_count, 3);
+        assert_eq!(pdf_page_object_count(&first.pdf), limit as usize);
+    }
+}
+
+/// A limit that leaves nothing out must not cost the output its tags.
+#[test]
+fn first_pages_covering_the_document_changes_nothing() {
+    let bytes = build_three_page_docx();
+    let tagged = ConvertOptions {
+        tagged: true,
+        ..Default::default()
+    };
+    let whole = convert_bytes(&bytes, Format::Docx, &tagged).unwrap();
+    assert!(has_structure_tree(&whole.pdf));
+
+    for limit in [3, 4] {
+        let options = ConvertOptions {
+            first_pages: Some(limit),
+            ..tagged.clone()
+        };
+        let limited = convert_bytes(&bytes, Format::Docx, &options).unwrap();
+        assert!(
+            limited.pdf == whole.pdf,
+            "first_pages: Some({limit}) must give the same PDF as no limit"
+        );
+
+        for options in options_requiring_tags() {
+            let options = ConvertOptions {
+                first_pages: Some(limit),
+                ..options
+            };
+            let result = convert_bytes(&bytes, Format::Docx, &options).unwrap();
+            assert!(has_structure_tree(&result.pdf), "{options:?}");
+            assert_eq!(pdf_page_object_count(&result.pdf), 3, "{options:?}");
+        }
+    }
+}
+
+/// Typst cannot tag part of a document. Tags that were only asked for give way.
+#[test]
+fn first_pages_below_the_page_count_leaves_out_optional_tags() {
+    let bytes = build_three_page_docx();
+    for pdf_standard in [None, Some(config::PdfStandard::PdfA2b)] {
+        let options = ConvertOptions {
+            tagged: true,
+            pdf_standard,
+            first_pages: Some(1),
+            ..Default::default()
+        };
+        let result = convert_bytes(&bytes, Format::Docx, &options).unwrap();
+        assert_eq!(result.metrics.as_ref().unwrap().page_count, 3);
+        assert_eq!(pdf_page_object_count(&result.pdf), 1);
+        assert!(!has_structure_tree(&result.pdf));
+    }
+}
+
+/// Output that must be tagged could not conform, so it is refused by name.
+#[test]
+fn first_pages_below_the_page_count_is_an_error_when_tags_are_required() {
+    let bytes = build_three_page_docx();
+    for options in options_requiring_tags() {
+        let options = ConvertOptions {
+            first_pages: Some(2),
+            ..options
+        };
+        let error = convert_bytes(&bytes, Format::Docx, &options).unwrap_err();
+        assert!(matches!(error, ConvertError::Render(_)), "{error:?}");
+        let message = error.to_string();
+        assert!(message.contains("first_pages"), "{message}");
+        assert!(message.contains("2 of 3 pages"), "{message}");
+    }
+}
+
+/// Both batch and streaming conversions reject a zero-page request.
+#[test]
+fn first_pages_zero_is_an_error() {
+    for (bytes, format, streaming) in [
+        (build_three_page_docx(), Format::Docx, false),
+        (build_test_xlsx(), Format::Xlsx, true),
+    ] {
+        let options = ConvertOptions {
+            first_pages: Some(0),
+            streaming,
+            ..Default::default()
+        };
+        let error = convert_bytes(&bytes, format, &options).unwrap_err();
+        assert!(error.to_string().contains("first_pages"), "{error}");
+    }
+}

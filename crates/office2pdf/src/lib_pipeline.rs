@@ -236,6 +236,13 @@ fn convert_document(
     options: &ConvertOptions,
     file_title: Option<&str>,
 ) -> Result<ConvertResult, ConvertError> {
+    // Zero is reserved for counting a streaming preview’s remaining pages.
+    if options.first_pages == Some(0) {
+        return Err(ConvertError::Render(
+            "ConvertOptions::first_pages must be at least 1; use None to write every page"
+                .to_string(),
+        ));
+    }
     if is_ole2(data) {
         return Err(ConvertError::UnsupportedEncryption);
     }
@@ -373,6 +380,7 @@ fn convert_document(
         &additional_fonts,
         options.tagged,
         options.pdf_ua,
+        options.first_pages,
     )?;
     #[cfg(target_arch = "wasm32")]
     let (pdf, page_count) = render::pdf::compile_to_pdf_with_fonts_counted(
@@ -383,6 +391,7 @@ fn convert_document(
         &in_memory_fonts,
         options.tagged,
         options.pdf_ua,
+        options.first_pages,
     )?;
     let compile_duration = compile_start.elapsed();
 
@@ -838,6 +847,7 @@ fn convert_bytes_streaming_xlsx(
             &additional_fonts,
             options.tagged,
             options.pdf_ua,
+            options.first_pages,
         )?;
         let total_duration = total_start.elapsed();
         let output_size_bytes = pdf.len() as u64;
@@ -864,9 +874,21 @@ fn convert_bytes_streaming_xlsx(
         pages_before: 0,
         page_total: planned_chunks.iter().map(|chunk| chunk.page_count).sum(),
     };
+    // Tagged workbooks keep blank pages, so the plan is already the
+    // final page count whenever tags are required or requested.
+    let page_limit = render::pdf::checked_page_limit(
+        options.first_pages,
+        output_part.page_total,
+        options.requires_descriptions(),
+    )?;
     let mut total_page_count: u32 = 0;
     let mut blank_chunk: Option<(Vec<u8>, u32)> = None;
     for planned_chunk in planned_chunks {
+        let remaining = page_limit.map(|limit| limit.saturating_sub(total_page_count));
+        if remaining == Some(0) && !options.drops_blank_sheet_pages() {
+            total_page_count = output_part.page_total;
+            break;
+        }
         if let Some(font_context) = font_context.as_ref() {
             warnings.extend(
                 render::font_subst::detect_missing_font_fallbacks_with_context(
@@ -903,8 +925,9 @@ fn convert_bytes_streaming_xlsx(
                 .map(|context| context.search_paths())
                 .unwrap_or(&[]),
             &additional_fonts,
-            options.tagged,
+            options.tagged && page_limit.is_none(),
             options.pdf_ua,
+            remaining,
         )?;
         compile_duration_total += compile_start.elapsed();
         // Planning counts laid-out pages; blank sheet pages are left out
@@ -924,7 +947,9 @@ fn convert_bytes_streaming_xlsx(
             continue;
         }
         total_page_count += compiled.page_count;
-        all_pdfs.push(compiled.pdf);
+        if remaining != Some(0) {
+            all_pdfs.push(compiled.pdf);
+        }
     }
     if all_pdfs.is_empty()
         && let Some((pdf, page_count)) = blank_chunk

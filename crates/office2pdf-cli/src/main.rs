@@ -392,6 +392,7 @@ fn build_convert_options(
         tagged: cli.tagged,
         pdf_ua: cli.pdf_ua,
         fallback_title: None,
+        first_pages: None,
         streaming: cli.streaming,
         streaming_chunk_size: cli.streaming_chunk_size,
         max_page_columns: cli.max_page_columns,

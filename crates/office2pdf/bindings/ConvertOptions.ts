@@ -100,9 +100,9 @@ excluded_fallback_font_families: Array<string>,
  */
 landscape: boolean | null, 
 /**
- * Enable tagged PDF output with document structure tags (H1-H6, P, Table, Figure).
- * When `true`, the output PDF includes accessibility tags that map document
- * structure for screen readers and assistive technologies.
+ * Request structure tags (H1-H6, P, Table, Figure) for assistive
+ * technologies. Truncating a preview with `first_pages` disables optional
+ * tags. A standard requiring tags rejects truncation.
  */
 tagged: boolean, 
 /**
@@ -119,6 +119,16 @@ pdf_ua: boolean,
  * is `None`; [`crate::convert_bytes`] knows no file name and returns an error.
  */
 fallback_title: string | null, 
+/**
+ * Write at most the first N pages. Pass `None` for every page. Zero is
+ * invalid. The limit applies across the whole document, including all
+ * chunks of a streamed workbook, after any blank sheet page removal.
+ * [`ConvertMetrics::page_count`](crate::error::ConvertMetrics) reports
+ * the number of pages available before this limit. A truncated PDF has
+ * no structure tags, even with `tagged`. Truncation is an error for
+ * `pdf_ua` and PDF/A levels that require tags (a-1a, a-2a, a-3a).
+ */
+first_pages: number | null, 
 /**
  * Enable bounded-layout mode for large XLSX files.
  * XLSX rows are parsed into IR, then compiled in page-aligned chunks to
@@ -151,9 +161,9 @@ max_page_columns: number | null,
  * footer alone does not count. Excel prints such pages; every page that
  * does print is unchanged, so a header or footer page number (`&P`,
  * `&N`) still counts the blank pages. Off by default. At least one page
- * is kept. A tagged PDF (`tagged`, `pdf_ua`, or an accessible
- * [`PdfStandard`] level: a-1a, a-2a, a-3a) keeps every page, with a
- * warning: the sheet's tagged table runs across its pages.
+ * is kept. Requesting tags (`tagged`, `pdf_ua`, or a PDF/A level that
+ * requires tags) disables blank-page removal with a warning because the
+ * table spans pages. This decision precedes the `first_pages` limit.
  */
 skip_empty_pages: boolean, 
 /**
