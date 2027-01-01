@@ -474,6 +474,7 @@ fn test_gradient_single_stop_fallback_to_solid() {
             stops: vec![GradientStop {
                 position: 0.5,
                 color: Color::new(255, 128, 0),
+                opacity: None,
             }],
             angle: 0.0,
         }),
@@ -507,10 +508,12 @@ fn test_gradient_two_stops_still_works() {
                 GradientStop {
                     position: 0.0,
                     color: Color::new(255, 0, 0),
+                    opacity: None,
                 },
                 GradientStop {
                     position: 1.0,
                     color: Color::new(0, 0, 255),
+                    opacity: None,
                 },
             ],
             angle: 90.0,

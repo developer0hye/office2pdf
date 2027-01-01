@@ -1,5 +1,5 @@
 use super::*;
-use crate::ir::{GradientFill, GradientStop};
+use crate::ir::GradientFill;
 use crate::parser::units;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 
@@ -564,164 +564,33 @@ pub(super) fn parse_background_gradient(
     let mut reader = Reader::from_str(xml);
     let mut in_bg = false;
     let mut in_bg_pr = false;
-    let mut in_grad_fill = false;
-    let mut in_gs_lst = false;
-    let mut in_gs = false;
-    let mut current_pos: f64 = 0.0;
-
-    let mut stops: Vec<GradientStop> = Vec::new();
-    let mut angle: f64 = 0.0;
-
     loop {
         match reader.read_event() {
-            Ok(Event::Start(ref e)) => {
-                let local = e.local_name();
-                match local.as_ref() {
-                    b"bg" => in_bg = true,
-                    b"bgPr" if in_bg => in_bg_pr = true,
-                    b"gradFill" if in_bg_pr => in_grad_fill = true,
-                    b"gsLst" if in_grad_fill => in_gs_lst = true,
-                    b"gs" if in_gs_lst => {
-                        in_gs = true;
-                        current_pos = get_attr_i64(e, b"pos").unwrap_or(0) as f64 / 100_000.0;
-                    }
-                    name if is_color_element(name) && in_gs => {
-                        if let Some(color) =
-                            parse_color_from_start(&mut reader, e, theme, color_map).color
-                        {
-                            stops.push(GradientStop {
-                                position: current_pos,
-                                color,
-                            });
-                        }
-                    }
-                    _ => {}
+            Ok(Event::Start(ref e)) => match e.local_name().as_ref() {
+                b"bg" => in_bg = true,
+                b"bgPr" if in_bg => in_bg_pr = true,
+                b"gradFill" if in_bg_pr => {
+                    return parse_shape_gradient_fill(&mut reader, theme, color_map);
                 }
-            }
-            Ok(Event::Empty(ref e)) => {
-                let local = e.local_name();
-                match local.as_ref() {
-                    name if is_color_element(name) && in_gs => {
-                        if let Some(color) = parse_color_from_empty(e, theme, color_map).color {
-                            stops.push(GradientStop {
-                                position: current_pos,
-                                color,
-                            });
-                        }
-                    }
-                    b"lin" if in_grad_fill => {
-                        if let Some(ang) = get_attr_i64(e, b"ang") {
-                            angle = ang as f64 / 60_000.0;
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            Ok(Event::End(ref e)) => {
-                let local = e.local_name();
-                match local.as_ref() {
-                    b"bg" => {
-                        if !stops.is_empty() {
-                            return Some(GradientFill { stops, angle });
-                        }
-                        return None;
-                    }
-                    b"bgPr" => in_bg_pr = false,
-                    b"gradFill" => in_grad_fill = false,
-                    b"gsLst" => in_gs_lst = false,
-                    b"gs" => in_gs = false,
-                    _ => {}
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
+                _ => {}
+            },
+            Ok(Event::End(ref e)) => match e.local_name().as_ref() {
+                b"bg" => return None,
+                b"bgPr" => in_bg_pr = false,
+                _ => {}
+            },
+            Ok(Event::Eof) | Err(_) => return None,
             _ => {}
         }
     }
-
-    None
 }
 
-/// Parse gradient fill from shape properties XML.
 pub(super) fn parse_shape_gradient_fill(
     reader: &mut Reader<&[u8]>,
     theme: &ThemeData,
     color_map: &ColorMapData,
 ) -> Option<GradientFill> {
-    let mut in_gs_lst = false;
-    let mut in_gs = false;
-    let mut current_pos: f64 = 0.0;
-    let mut stops: Vec<GradientStop> = Vec::new();
-    let mut angle: f64 = 0.0;
-    let mut depth: usize = 1;
-
-    loop {
-        match reader.read_event() {
-            Ok(Event::Start(ref e)) => {
-                depth += 1;
-                let local = e.local_name();
-                match local.as_ref() {
-                    b"gsLst" => in_gs_lst = true,
-                    b"gs" if in_gs_lst => {
-                        in_gs = true;
-                        current_pos = get_attr_i64(e, b"pos").unwrap_or(0) as f64 / 100_000.0;
-                    }
-                    name if is_color_element(name) && in_gs => {
-                        if let Some(color) =
-                            parse_color_from_start(reader, e, theme, color_map).color
-                        {
-                            stops.push(GradientStop {
-                                position: current_pos,
-                                color,
-                            });
-                        }
-                        // `parse_color_from_start` consumes the matching end tag too.
-                        depth = depth.saturating_sub(1);
-                    }
-                    _ => {}
-                }
-            }
-            Ok(Event::Empty(ref e)) => {
-                let local = e.local_name();
-                match local.as_ref() {
-                    name if is_color_element(name) && in_gs => {
-                        if let Some(color) = parse_color_from_empty(e, theme, color_map).color {
-                            stops.push(GradientStop {
-                                position: current_pos,
-                                color,
-                            });
-                        }
-                    }
-                    b"lin" => {
-                        if let Some(ang) = get_attr_i64(e, b"ang") {
-                            angle = ang as f64 / 60_000.0;
-                        }
-                    }
-                    _ => {}
-                }
-            }
-            Ok(Event::End(ref e)) => {
-                depth -= 1;
-                if depth == 0 {
-                    if stops.is_empty() {
-                        return None;
-                    }
-                    return Some(GradientFill { stops, angle });
-                }
-                let local = e.local_name();
-                match local.as_ref() {
-                    b"gsLst" => in_gs_lst = false,
-                    b"gs" => in_gs = false,
-                    _ => {}
-                }
-            }
-            Ok(Event::Eof) => break,
-            Err(_) => break,
-            _ => {}
-        }
-    }
-
-    None
+    drawingml::parse_gradient_fill(reader, &scheme_colors(theme, color_map))
 }
 
 /// Parse a DrawingML `<a:pattFill>` after its start event has been read.

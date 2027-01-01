@@ -2654,12 +2654,14 @@ pub struct GradientStop {
     pub position: f64,
     /// Color at this stop.
     pub color: Color,
+    /// Opacity before any whole-fill mask, from 0.0 to 1.0. `None` means opaque.
+    pub opacity: Option<f64>,
 }
 
 /// A linear gradient fill.
 #[derive(Debug, Clone)]
 pub struct GradientFill {
-    /// Gradient color stops, ordered by position.
+    /// Gradient color stops. The renderer orders them by position.
     pub stops: Vec<GradientStop>,
     /// Angle of the linear gradient in degrees (0 = left-to-right, 90 = top-to-bottom).
     pub angle: f64,

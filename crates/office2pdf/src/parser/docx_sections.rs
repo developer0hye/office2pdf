@@ -2370,53 +2370,13 @@ pub(in crate::parser) fn parse_docx_shape_gradient(
     reader: &mut quick_xml::Reader<&[u8]>,
     theme_colors: &HashMap<String, Color>,
 ) -> Option<crate::ir::GradientFill> {
-    use quick_xml::events::Event;
-
-    let mut stops: Vec<crate::ir::GradientStop> = Vec::new();
-    let mut angle: f64 = 0.0;
-    let mut pending_position: Option<f64> = None;
-    loop {
-        let event = reader.read_event();
-        let is_empty: bool = matches!(event, Ok(Event::Empty(_)));
-        let element = match &event {
-            Ok(Event::Start(element) | Event::Empty(element)) => element,
-            Ok(Event::End(element)) if element.local_name().as_ref() == b"gradFill" => break,
-            Ok(Event::Eof) | Err(_) => break,
-            _ => continue,
-        };
-        match element.local_name().as_ref() {
-            // `a:gs@pos` is in thousandths of a percent.
-            b"gs" => pending_position = attribute_f64(element, b"pos").map(|pos| pos / 100_000.0),
-            name if crate::parser::drawingml::is_color_element(name) => {
-                // `<a:schemeClr val="accent3"><a:lumMod/><a:lumOff/></a:schemeClr>`
-                // is how the invoice states both of its stops, so the nested
-                // transforms are the colour, not decoration on it.
-                let no_aliases: HashMap<String, String> = HashMap::new();
-                let scheme = crate::parser::drawingml::SchemeColors {
-                    colors: theme_colors,
-                    aliases: &no_aliases,
-                };
-                let parsed = if is_empty {
-                    crate::parser::drawingml::parse_color_from_empty(element, &scheme)
-                } else {
-                    crate::parser::drawingml::parse_color_from_start(reader, element, &scheme)
-                };
-                if let (Some(position), Some(color)) = (pending_position, parsed.color) {
-                    stops.push(crate::ir::GradientStop { position, color });
-                    pending_position = None;
-                }
-            }
-            // `a:lin@ang` is in 60000ths of a degree, clockwise from the
-            // positive x axis — the convention `GradientFill::angle` uses.
-            b"lin" => {
-                if let Some(raw) = attribute_f64(element, b"ang") {
-                    angle = (raw / 60_000.0).rem_euclid(360.0);
-                }
-            }
-            _ => {}
-        }
-    }
-    (stops.len() >= 2).then_some(crate::ir::GradientFill { stops, angle })
+    let scheme = crate::parser::drawingml::SchemeColors {
+        colors: theme_colors,
+        aliases: &HashMap::new(),
+    };
+    let mut gradient = crate::parser::drawingml::parse_gradient_fill(reader, &scheme)?;
+    gradient.angle = gradient.angle.rem_euclid(360.0);
+    (gradient.stops.len() >= 2).then_some(gradient)
 }
 
 fn attribute_f64(element: &quick_xml::events::BytesStart<'_>, name: &[u8]) -> Option<f64> {

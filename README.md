@@ -147,6 +147,10 @@ sets the starting label for `&P` (default 1). `&N` counts the pages in the
 full layout. The parser exposes the start as
 `ir::StyleSheet::sheet_first_page_number` (`None` for automatic numbering).
 
+When constructing `ir::GradientStop`, set `opacity` to `None` for an opaque
+stop or `Some(value)` from 0.0 (clear) to 1.0 (opaque). The renderer applies
+any whole-fill opacity to all stops.
+
 ### CLI
 
 ```sh
@@ -535,11 +539,17 @@ fragments even when no cluster is listed.
 
 Picture outlines in PPTX and cached DOCX drawings retain ellipse, rounded-rectangle
 and custom-path geometry, line opacity, and picture flips/rotation.
-PPTX shapes also paint `<a:alpha>` on their outlines and on solid or gradient
-fills, including colours supplied by `<p:style>` fill and line references.
-A shape casts its outer shadow from what it paints, each fill and outline at
-its own alpha, so an unfilled shape's shadow is a ring under its outline. A
-picture that is cut to a shape casts the shadow of that shape.
+PPTX and DOCX shapes and PPTX backgrounds preserve `<a:alpha>` on individual
+linear gradient stops. Opacity changes evenly between stops. PPTX shapes also
+honour opacity on solid fills, outlines and `<p:style>` references. For
+archival output with transparency, use PDF/A-2b or a later compatible profile.
+PDF/A-1a and PDF/A-1b exports fail when a gradient requires transparency.
+
+Outer shadows use the opacity of a solid fill and its outline independently.
+An unfilled shape casts a ring under its outline. Shadows still ignore changes
+in opacity between gradient stops. A picture cut to a shape casts the shadow
+of that shape.
+
 An embedded (OLE) object on a slide prints its preview picture, filling the
 object's frame and turned and mirrored with it; a hidden object prints nothing.
 A preview kept only in the slide's VML drawing is not drawn. A warning reports it,

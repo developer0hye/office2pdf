@@ -14,7 +14,9 @@ use quick_xml::Reader;
 use quick_xml::events::{BytesStart, Event};
 
 use self::preset_colors::preset_color;
-use crate::ir::{Color, DeclaredFontClass, ImageFormat, LineCap, ShapeKind};
+use crate::ir::{
+    Color, DeclaredFontClass, GradientFill, GradientStop, ImageFormat, LineCap, ShapeKind,
+};
 use crate::parser::xml_util::{get_attr_i64, get_attr_str, parse_hex_color};
 
 #[path = "drawingml_preset_colors.rs"]
@@ -209,6 +211,12 @@ fn parse_percentage(raw: &str) -> Option<f64> {
     }
 }
 
+/// Both `a:gs/@pos` and `a:alpha/@val` use `ST_PositiveFixedPercentage`.
+fn fixed_percentage(element: &BytesStart<'_>, name: &[u8]) -> Option<f64> {
+    let value = parse_percentage(get_attr_str(element, name)?.trim())?;
+    value.is_finite().then(|| value.clamp(0.0, 1.0))
+}
+
 pub(crate) fn parse_color_transform(element: &BytesStart<'_>) -> Option<ColorTransform> {
     let raw_value: i64 = get_attr_i64(element, b"val")?;
     match element.local_name().as_ref() {
@@ -348,20 +356,16 @@ pub(crate) fn parse_color_from_start(
     let mut depth: usize = 1;
 
     while depth > 0 {
-        match reader.read_event() {
-            Ok(Event::Start(ref child)) => {
-                depth += 1;
-                if let Some(transform) = parse_color_transform(child) {
-                    transforms.push(transform);
-                } else if child.local_name().as_ref() == b"alpha" {
-                    alpha = get_attr_i64(child, b"val").map(|v| v as f64 / 100_000.0);
+        let event = reader.read_event();
+        match event {
+            Ok(Event::Start(ref child) | Event::Empty(ref child)) => {
+                if matches!(event, Ok(Event::Start(_))) {
+                    depth += 1;
                 }
-            }
-            Ok(Event::Empty(ref child)) => {
-                if let Some(transform) = parse_color_transform(child) {
+                if child.local_name().as_ref() == b"alpha" {
+                    alpha = fixed_percentage(child, b"val");
+                } else if let Some(transform) = parse_color_transform(child) {
                     transforms.push(transform);
-                } else if child.local_name().as_ref() == b"alpha" {
-                    alpha = get_attr_i64(child, b"val").map(|v| v as f64 / 100_000.0);
                 }
             }
             Ok(Event::End(_)) => {
@@ -376,6 +380,64 @@ pub(crate) fn parse_color_from_start(
     let color = base_color.map(|base| apply_color_transforms(base, &transforms));
 
     ParsedColor { color, alpha }
+}
+
+/// Read through the end of `a:gradFill`. Shapes, slide backgrounds and theme
+/// fills all use the same stop colours and transforms, including alpha (#3069).
+pub(crate) fn parse_gradient_fill(
+    reader: &mut Reader<&[u8]>,
+    scheme: &SchemeColors<'_>,
+) -> Option<GradientFill> {
+    let mut stops = Vec::new();
+    let mut angle = 0.0;
+    let mut in_list = false;
+    let mut position = None;
+    loop {
+        let event = reader.read_event().ok()?;
+        let empty = matches!(event, Event::Empty(_));
+        let element = match event {
+            Event::Start(e) | Event::Empty(e) => e,
+            Event::End(e) => {
+                match e.local_name().as_ref() {
+                    b"gradFill" => break,
+                    b"gsLst" => in_list = false,
+                    b"gs" => position = None,
+                    _ => {}
+                }
+                continue;
+            }
+            Event::Eof => return None,
+            _ => continue,
+        };
+        match element.local_name().as_ref() {
+            b"gsLst" if !empty => in_list = true,
+            b"gs" if in_list && !empty => position = fixed_percentage(&element, b"pos"),
+            name if is_color_element(name) => {
+                let Some(position) = position.take() else {
+                    continue;
+                };
+                let parsed = if empty {
+                    parse_color_from_empty(&element, scheme)
+                } else {
+                    parse_color_from_start(reader, &element, scheme)
+                };
+                if let Some(color) = parsed.color {
+                    stops.push(GradientStop {
+                        position,
+                        color,
+                        opacity: parsed.alpha,
+                    });
+                }
+            }
+            b"lin" => {
+                if let Some(raw) = get_attr_i64(&element, b"ang") {
+                    angle = raw as f64 / 60_000.0;
+                }
+            }
+            _ => {}
+        }
+    }
+    (!stops.is_empty()).then_some(GradientFill { stops, angle })
 }
 
 fn rgb_to_hsl(color: Color) -> (f64, f64, f64) {
