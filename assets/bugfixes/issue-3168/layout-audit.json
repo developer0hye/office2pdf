@@ -1,0 +1,198 @@
+{
+ "pages": [
+  {
+   "lines": {
+    "gt": 4,
+    "out": 2,
+    "matched": 2,
+    "missing": 0,
+    "extra": 0,
+    "deviant": 2,
+    "missing_text": [],
+    "extra_text": []
+   },
+   "baseline": {
+    "mean_abs_dy": 0.778557999999992,
+    "worst_dy": 1.5725579999999937,
+    "worst_dy_signed": -1.5725579999999937,
+    "worst_line": "ClassB"
+   },
+   "dx0": {
+    "mean_abs": 0.019000000000003087,
+    "worst": 0.019000000000005457
+   },
+   "width": {
+    "mean_abs_pct": 0.12902002618454264,
+    "worst_pct": 0.19559807188201575
+   },
+   "instances": {
+    "compared": 6,
+    "large_shift_threshold": 5.0,
+    "large_shift_count": 0,
+    "large_shifts": [],
+    "fine_shift_threshold": 0.5,
+    "fine_shift_count": 2,
+    "fine_shifts": [
+     {
+      "label": "ClassB",
+      "gt_x": 131.981,
+      "gt_y": 39.572557999999994,
+      "out_x": 132.0,
+      "out_y": 38.0,
+      "dx": 0.019000000000005457,
+      "dy": -1.5725579999999937,
+      "width_pct": 0.1189944296684026
+     },
+     {
+      "label": "Room1",
+      "gt_x": 23.981,
+      "gt_y": 57.572557999999994,
+      "out_x": 24.0,
+      "out_y": 56.0,
+      "dx": 0.01899999999999835,
+      "dy": -1.5725579999999937,
+      "width_pct": -0.055807785856785815
+     }
+    ]
+   },
+   "visibility": {
+    "mismatch_count": 0,
+    "mismatches": [],
+    "unmatched_hidden_gt": 0,
+    "unmatched_hidden_out": 0,
+    "unmatched_hidden_gt_text": [],
+    "unmatched_hidden_out_text": []
+   },
+   "visible_fills": {
+    "mismatch_count": 0,
+    "mismatches": []
+   },
+   "pitch": {
+    "pairs": 5,
+    "worst_delta": 1.1910000000000025
+   },
+   "wraps": {
+    "count": 0,
+    "samples": []
+   },
+   "topology": {
+    "groups": 2,
+    "gt_lines": 4,
+    "out_lines": 2,
+    "samples": [
+     "ClassA + ClassB + ClassC",
+     "Room1 + Room2 + Room3"
+    ]
+   },
+   "reflow": {
+    "gt_lines": 0,
+    "out_lines": 0,
+    "samples": []
+   },
+   "rects": {
+    "gt_count": 1,
+    "out_count": 1,
+    "canonical_gt_count": 1,
+    "canonical_out_count": 1,
+    "matched": 1,
+    "unmatched_gt": 0,
+    "unmatched_out": 0,
+    "mean_center_delta": 0.019000000000005457,
+    "geometry_threshold": 0.5,
+    "raw_geometry_mismatch_count": 0,
+    "raw_geometry_mismatch_samples": [],
+    "coverage_equivalent_count": 0,
+    "coverage_unmodeled_count": 0,
+    "geometry_mismatch_count": 0,
+    "geometry_mismatch_samples": [],
+    "samples": [
+     {
+      "kind": "fill",
+      "geometry_kind": "rectangle",
+      "gt_indices": [
+       0
+      ],
+      "out_indices": [
+       0
+      ],
+      "gt_bbox": [
+       0.0,
+       0.00055799999999806,
+       335.962,
+       101.96255799999999
+      ],
+      "out_bbox": [
+       0.0,
+       0.0,
+       336.0,
+       102.0
+      ],
+      "dx": 0.0,
+      "dy": -0.00055799999999806,
+      "dwidth": 0.038000000000010914,
+      "dheight": 0.038000000000010914,
+      "edges": {
+       "left": 0.0,
+       "top": -0.00055799999999806,
+       "right": 0.038000000000010914,
+       "bottom": 0.037442000000012854
+      },
+      "center_dx": 0.019000000000005457,
+      "center_dy": 0.018442000000007397,
+      "max_abs_delta": 0.038000000000010914,
+      "visible_coverage": {
+       "status": "equivalent",
+       "mismatch_area_pt2": 0.0,
+       "unmodeled_area_pt2": 0.0,
+       "unmodeled_samples": [],
+       "mismatch_samples": [],
+       "raw_edge_coverage": {
+        "left": "unchanged",
+        "right": "unchanged",
+        "top": "unchanged",
+        "bottom": "unchanged"
+       }
+      }
+     }
+    ],
+    "x": {
+     "mean_abs": 0.0,
+     "worst": 0.0
+    },
+    "y": {
+     "mean_abs": 0.00055799999999806,
+     "worst": -0.00055799999999806
+    },
+    "width": {
+     "mean_abs": 0.038000000000010914,
+     "worst": 0.038000000000010914
+    },
+    "height": {
+     "mean_abs": 0.038000000000010914,
+     "worst": 0.038000000000010914
+    },
+    "edges": {
+     "left": {
+      "mean_abs": 0.0,
+      "worst": 0.0
+     },
+     "top": {
+      "mean_abs": 0.00055799999999806,
+      "worst": -0.00055799999999806
+     },
+     "right": {
+      "mean_abs": 0.038000000000010914,
+      "worst": 0.038000000000010914
+     },
+     "bottom": {
+      "mean_abs": 0.037442000000012854,
+      "worst": 0.037442000000012854
+     }
+    }
+   },
+   "noise_floor": 0.12
+  }
+ ],
+ "gt_pages": 1,
+ "out_pages": 1
+}

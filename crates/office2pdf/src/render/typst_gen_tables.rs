@@ -3904,11 +3904,13 @@ fn generate_cell_paragraph(
     // Keep the signed first-line offset separate from the cell inset so only
     // the first visual line moves while wrapped lines retain the inset origin.
     // A stack of lines on a slide places its first line itself.
-    let uses_line_stack: bool = cell.uses_powerpoint_line_box
-        && powerpoint_hard_breaks_use_line_stack(&para.runs, style, cell.available_measure_pt);
-    let first_line_indent_pt: Option<f64> = style
+    let first_line_indent_pt = style
         .indent_first_line
-        .filter(|indent| indent.abs() > 0.0001 && !para.runs.is_empty() && !uses_line_stack);
+        .filter(|indent| indent.abs() > 0.0001 && !para.runs.is_empty());
+    let stack_places_indent = first_line_indent_pt.is_some()
+        && cell.uses_powerpoint_line_box
+        && powerpoint_hard_breaks_use_line_stack(&para.runs, style, cell.available_measure_pt);
+    let first_line_indent_pt = first_line_indent_pt.filter(|_| !stack_places_indent);
     // Word counts a cell paragraph's stops from the cell's text edge, as it counts a
     // body paragraph's from the margin.
     let tab_lines: Option<WordTabLines> = cell

@@ -9631,14 +9631,6 @@ fn powerpoint_centered_single_line_text_box(
     if paragraph.runs.iter().any(|run| run.footnote.is_some()) {
         return None;
     }
-    if powerpoint_hard_breaks_use_line_stack(
-        &paragraph.runs,
-        &paragraph.style,
-        Some(inner_width_pt),
-    ) {
-        return None;
-    }
-
     let mut has_hard_break: bool = false;
     let mut current_line_is_visible: bool = false;
     let mut visible_line_count: usize = 0;
@@ -9653,6 +9645,13 @@ fn powerpoint_centered_single_line_text_box(
     }
     visible_line_count += usize::from(current_line_is_visible);
     if !has_hard_break || visible_line_count != 1 {
+        return None;
+    }
+    if powerpoint_hard_breaks_use_line_stack(
+        &paragraph.runs,
+        &paragraph.style,
+        Some(inner_width_pt),
+    ) {
         return None;
     }
 
@@ -9754,20 +9753,21 @@ fn generate_fixed_text_paragraph(
         );
         return Ok(());
     }
-    // A stack of lines places its first line itself, from the paragraph's left indent.
-    let uses_line_stack: bool =
-        !no_wrap && powerpoint_hard_breaks_use_line_stack(&para.runs, style, available_width_pt);
-    let inset: Insets = if uses_line_stack {
+    // Only an indent needs to know before rendering whether the stack
+    // will place its first line. Probing the stack measures every line.
+    let first_line_indent_pt = style.indent_first_line.filter(|v| v.abs() > 0.0001);
+    let stack_places_indent = first_line_indent_pt.is_some()
+        && !no_wrap
+        && powerpoint_hard_breaks_use_line_stack(&para.runs, style, available_width_pt);
+    let inset: Insets = if stack_places_indent {
         fixed_text_inset_from_start(style, style.indent_left.unwrap_or(0.0).max(0.0))
     } else {
         fixed_text_paragraph_inset(style)
     };
     let has_inset: bool = inset.left > 0.0 || inset.right > 0.0;
     let hanging_indent_pt: Option<f64> =
-        fixed_text_paragraph_hanging_indent_pt(style).filter(|_| !uses_line_stack);
-    let first_line_indent_pt: Option<f64> = style
-        .indent_first_line
-        .filter(|value| value.abs() > 0.0001 && !uses_line_stack);
+        fixed_text_paragraph_hanging_indent_pt(style).filter(|_| !stack_places_indent);
+    let first_line_indent_pt = first_line_indent_pt.filter(|_| !stack_places_indent);
     // PowerPoint's own line, which supersedes the `size * 0.65` leading this
     // path used to guess with (issue #513).
     let line_height_settings: Option<String> = powerpoint_line_height_settings(&para.runs, style);

@@ -1560,13 +1560,13 @@ impl PowerPointRunLineMetrics {
 
 /// The line-box model used by the measured stack for explicit slide breaks.
 ///
-/// Plain lines round their baseline seat independently at the size of the
-/// physical line they hold (#1252). Explicit spacing keeps the existing
-/// paragraph-relative model: #1254 supplies the measured percentage regimes,
-/// while absolute spacing remains outside #1252's plain no-`lnSpc` probe.
+/// Plain lines round at the size of each physical line (#1252). A point
+/// height is independent of that size, even across a blank line (#3168).
+/// Explicit percentages keep the paragraph's split from #1254.
 #[derive(Clone, Copy)]
 enum PowerPointHardBreakLineMetrics {
     PerLine(PowerPointRunLineMetrics),
+    Exact { height_pt: f64, descent_em: f64 },
     Paragraph { top_em: f64, bottom_em: f64 },
 }
 
@@ -1574,6 +1574,14 @@ impl PowerPointHardBreakLineMetrics {
     fn line_box_pt(self, font_size_pt: f64) -> (f64, f64) {
         match self {
             Self::PerLine(metrics) => metrics.line_box_pt_for_size(font_size_pt),
+            Self::Exact {
+                height_pt,
+                descent_em,
+            } => {
+                let (_, top_pt) =
+                    powerpoint_exact_line_seats_pt(font_size_pt, height_pt, descent_em);
+                (top_pt, height_pt - top_pt)
+            }
             Self::Paragraph { top_em, bottom_em } => {
                 (top_em * font_size_pt, bottom_em * font_size_pt)
             }
@@ -1608,8 +1616,8 @@ impl PowerPointHardBreakLineMetrics {
 ///
 /// `None` when the paragraph carries its own line box or when the font's
 /// metrics are unknown. For `a:spcPts` the paragraph box keeps the stated
-/// point height. The hard-break stack still scales these edges to each
-/// line's size, which changes the pitch in mixed-size text (#3168).
+/// point height. A measured stack of hard breaks uses that same height
+/// with a baseline calculated at each line's own maximum size (#3168).
 fn powerpoint_paragraph_line_box_em(runs: &[Run], style: &ParagraphStyle) -> Option<(f64, f64)> {
     if let Some(LineSpacing::Exact(points) | LineSpacing::AtLeast(points)) = style.line_spacing
         && points > 0.0
@@ -1762,9 +1770,6 @@ fn powerpoint_whole_percent(percent: f64) -> f64 {
     (thousandths_of_percent / 1_000.0).round() / 100.0
 }
 
-/// Raw baseline for story-relative snapping and rounded baseline for layout.
-/// The PowerPoint probes in #2988 place the baseline three quarters down
-/// an expanded line. A shorter line keeps its descent down to that floor.
 fn powerpoint_fixed_line_seats_pt(
     runs: &[Run],
     style: &ParagraphStyle,
@@ -1776,19 +1781,29 @@ fn powerpoint_fixed_line_seats_pt(
     }
     let families = powerpoint_line_families(runs, style);
     let (_, descent_em) = crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
-    let above_pt = height_pt - descent_em * size_pt;
+    if matches!(style.line_spacing, Some(LineSpacing::AtLeast(_))) {
+        let raw_pt = (height_pt - descent_em * size_pt).max(0.0);
+        return Some((raw_pt, raw_pt.round().clamp(0.0, height_pt)));
+    }
+    Some(powerpoint_exact_line_seats_pt(
+        size_pt, height_pt, descent_em,
+    ))
+}
+
+/// Raw baseline for story-relative snapping and rounded baseline for layout.
+/// The PowerPoint probes in #2988 place the baseline three quarters down
+/// an expanded line. A shorter line keeps its descent down to that floor.
+fn powerpoint_exact_line_seats_pt(size_pt: f64, height_pt: f64, descent_em: f64) -> (f64, f64) {
     let natural_pt = crate::render::pdf::POWERPOINT_LINE_HEIGHT_FACTOR * size_pt;
     let floor_pt = 0.75 * height_pt;
     // At equality the product can be one float below the parsed point
     // value, e.g. 36 * 1.2 against `val="4320"`.
-    let raw_pt = if matches!(style.line_spacing, Some(LineSpacing::AtLeast(_))) {
-        above_pt.max(0.0)
-    } else if height_pt > natural_pt.next_up() {
+    let raw_pt = if height_pt > natural_pt.next_up() {
         floor_pt
     } else {
-        above_pt.max(floor_pt)
+        (height_pt - descent_em * size_pt).max(floor_pt)
     };
-    Some((raw_pt, raw_pt.round().clamp(0.0, height_pt)))
+    (raw_pt, raw_pt.round().clamp(0.0, height_pt))
 }
 
 fn powerpoint_top_resized_line_box_seat_em(ascent_em: f64, percent: f64) -> (f64, f64) {
@@ -4269,13 +4284,12 @@ pub(super) fn generate_runs_with_tabs(
 /// Emit fixed-page PowerPoint runs, giving each explicitly broken segment
 /// PowerPoint's own line box when every one of them fits a physical line.
 ///
-/// Every line owns a 1.2em box at **its own** size, so a break advances by the
-/// preceding line's descent plus the following line's seat and a column of
-/// same-size lines paces at exactly `1.2 x size`. The seat is rounded at that
-/// line's size too; rounding once at the paragraph maximum and rescaling its
-/// ratio leaves a mixed-size break up to 0.38pt out (#1252). Typst would
-/// otherwise pace the stack by the *face's* edges, which are not PowerPoint's
-/// box.
+/// With no explicit spacing each line owns a 1.2em box at its own size.
+/// A break advances by the preceding line's descent plus the following
+/// line's seat. Rounding once at the paragraph maximum and rescaling the
+/// seat leaves a mixed-size break up to 0.38pt out (#1252). With `a:spcPts`
+/// the whole box stays at the requested height. Only the seat inside it
+/// depends on the line's font size (#3168).
 ///
 /// A native PowerPoint 16 export of nine-line hard-broken columns measures the
 /// same-size case at `1.2 x size` for every size probed — 6, 6.5, 8, 8.5, 9,
@@ -4363,19 +4377,6 @@ fn generate_powerpoint_runs_on_paragraph_grid(
         return;
     };
 
-    let mut line_sources: Vec<String> = Vec::with_capacity(lines.len());
-    for line in &lines {
-        let mut source: String = String::new();
-        generate_runs_with_tabs(
-            &mut source,
-            &line.runs,
-            tab_stops,
-            default_tab_width_pt,
-            eojeol_wrap,
-        );
-        line_sources.push(source);
-    }
-
     out.push_str("#stack(dir: ttb, spacing: 0pt,\n");
     // The full-measure line box swallows the surrounding paragraph alignment,
     // so each line re-anchors by the paragraph's own: a centred table cell
@@ -4388,7 +4389,8 @@ fn generate_powerpoint_runs_on_paragraph_grid(
         _ => "top + left",
     };
     let first_line_shift_pt: f64 = first_line_shift_at_anchor_pt(style);
-    for (index, (line, source)) in lines.iter().zip(&line_sources).enumerate() {
+    let width = format_f64(measure_pt);
+    for (index, line) in lines.iter().enumerate() {
         let line_size_pt: f64 = line.max_font_size_pt();
         let (top_pt, bottom_pt) = line_metrics.line_box_pt(line_size_pt);
         let line_height_pt: f64 = top_pt + bottom_pt;
@@ -4397,14 +4399,20 @@ fn generate_powerpoint_runs_on_paragraph_grid(
         } else {
             String::new()
         };
-        let _ = writeln!(
+        let _ = write!(
             out,
-            "  box(width: {width}pt, height: {height}pt)[#place({anchor}, {shift}dy: {top}pt)[#text(top-edge: \"baseline\", bottom-edge: \"baseline\")[{source}]]],",
-            width = format_f64(measure_pt),
+            "  box(width: {width}pt, height: {height}pt)[#place({anchor}, {shift}dy: {top}pt)[#text(top-edge: \"baseline\", bottom-edge: \"baseline\")[",
             height = format_f64(line_height_pt),
             top = format_f64(top_pt),
-            anchor = anchor,
         );
+        generate_runs_with_tabs(
+            out,
+            &line.runs,
+            tab_stops,
+            default_tab_width_pt,
+            eojeol_wrap,
+        );
+        out.push_str("]]],\n");
     }
     out.push(')');
 }
@@ -4464,6 +4472,18 @@ fn powerpoint_hard_break_stack_settings(
         PowerPointHardBreakLineMetrics::PerLine(PowerPointRunLineMetrics::for_paragraph(
             runs, style,
         )?)
+    } else if let Some(LineSpacing::Exact(height_pt)) = style.line_spacing
+        && height_pt > 0.0
+        && style.line_box.is_none()
+    {
+        // Resolve the same families as the paragraph once. Converting the
+        // height to ems here would scale it again on each smaller line.
+        let families = powerpoint_line_families(runs, style);
+        let (_, descent_em) = crate::render::pdf::powerpoint_line_box_em_for_families(&families)?;
+        PowerPointHardBreakLineMetrics::Exact {
+            height_pt,
+            descent_em,
+        }
     } else {
         let (top_em, bottom_em): (f64, f64) = powerpoint_paragraph_line_box_em(runs, style)?;
         PowerPointHardBreakLineMetrics::Paragraph { top_em, bottom_em }

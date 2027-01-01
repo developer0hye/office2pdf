@@ -1,0 +1,50 @@
+{
+  "name": "issue-3168-mixed-breaks",
+  "base": "../../tests/fixtures/pptx/issue-3168-mixed-breaks.pptx",
+  "part": "ppt/slides/slide1.xml",
+  "factor": "Line height in points across a hard break",
+  "variants": [
+    {
+      "value": "16",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"1600\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "18.5",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"1850\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "20",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"2000\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "21.6",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"2160\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "21.61",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"2161\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "24",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"2400\"/></a:lnSpc>",
+      "count": 3
+    },
+    {
+      "value": "27",
+      "find": "<a:lnSpc><a:spcPts val=\"1800\"/></a:lnSpc>",
+      "replace": "<a:lnSpc><a:spcPts val=\"2700\"/></a:lnSpc>",
+      "count": 3
+    }
+  ]
+}
