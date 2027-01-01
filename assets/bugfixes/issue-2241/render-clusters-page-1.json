@@ -1,0 +1,39 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 147.6864,
+      "bbox_pt": {
+        "height": 307.68,
+        "width": 0.48,
+        "x": 379.2,
+        "y": 72.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The rightmost grid edge covers one additional device column at 150 DPI. All gray tiles, their orientation and internal boundaries match."
+      },
+      "id": "p1-2f00fa710887",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 1,
+    "duplicate": 0,
+    "total": 1,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}
