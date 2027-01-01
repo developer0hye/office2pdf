@@ -1151,11 +1151,15 @@ fn progressive_docx_picture_keeps_all_scans_without_private_application_data() {
 }
 
 fn parse_docx_jpeg(jpeg: Vec<u8>, width: u32, height: u32) -> Vec<u8> {
-    let picture = docx_rs::Pic::new_with_dimensions(jpeg, width, height);
-    let paragraph = docx_rs::Paragraph::new().add_run(docx_rs::Run::new().add_image(picture));
+    let paragraph = || {
+        let picture = docx_rs::Pic::new_with_dimensions(jpeg.clone(), width, height);
+        docx_rs::Paragraph::new().add_run(docx_rs::Run::new().add_image(picture))
+    };
     let mut docx = Cursor::new(Vec::new());
     docx_rs::Docx::new()
-        .add_paragraph(paragraph)
+        .header(docx_rs::Header::new().add_paragraph(paragraph()))
+        .footer(docx_rs::Footer::new().add_paragraph(paragraph()))
+        .add_paragraph(paragraph())
         .build()
         .pack(&mut docx)
         .unwrap();
@@ -1166,5 +1170,18 @@ fn parse_docx_jpeg(jpeg: Vec<u8>, width: u32, height: u32) -> Vec<u8> {
     let images = find_images(&doc);
     assert_eq!(images.len(), 1);
     assert_eq!(images[0].format, crate::ir::ImageFormat::Jpeg);
+    let Page::Flow(page) = &doc.pages[0] else {
+        panic!("expected a flow page")
+    };
+    for story in [page.header.as_ref().unwrap(), page.footer.as_ref().unwrap()] {
+        let picture = story
+            .paragraphs
+            .iter()
+            .flat_map(|p| &p.elements)
+            .find_map(story_picture)
+            .expect("picture in the header or footer");
+        assert_eq!(picture.format, crate::ir::ImageFormat::Jpeg);
+        assert_eq!(picture.data, images[0].data);
+    }
     images[0].data.clone()
 }
