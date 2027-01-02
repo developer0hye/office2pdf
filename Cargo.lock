@@ -2492,6 +2492,7 @@ dependencies = [
  "typst-kit",
  "typst-layout",
  "typst-pdf",
+ "unicode-bidi",
  "unicode-normalization",
  "wasm-bindgen",
  "wasm-bindgen-test",

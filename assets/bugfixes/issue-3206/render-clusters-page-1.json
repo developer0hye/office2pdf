@@ -1,0 +1,231 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 67.7376,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 12.96,
+        "x": 102.24,
+        "y": 182.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 6. Visual left edge -0.569pt and baseline +0.273pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-40453b1ca953",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 54.6048,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.56,
+        "x": 73.44,
+        "y": 167.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 5. Visual left edge -0.035pt and baseline +0.282pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-01399e9572b9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 6.24,
+        "x": 67.68,
+        "y": 130.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 4. Visual left edge +0.278pt and baseline +0.248pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-f69505f3e267",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 105.6,
+        "y": 82.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 2. Visual left edge -0.010pt and baseline +0.223pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-639eec84e9b7",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 73.92,
+        "y": 132.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 4. Visual left edge +0.278pt and baseline +0.248pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-75efd7358230",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.24,
+        "x": 64.8,
+        "y": 80.64
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 2. Visual left edge -0.010pt and baseline +0.223pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-f5bb67d94574",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 89.28,
+        "y": 82.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 2. Visual left edge -0.010pt and baseline +0.223pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-3cc70a440be4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.76,
+        "x": 86.88,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 4. Visual left edge +0.278pt and baseline +0.248pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-0ca087d33823",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 96.48,
+        "y": 132.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 4. Visual left edge +0.278pt and baseline +0.248pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-2ea2b277194d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.76,
+        "x": 103.2,
+        "y": 132.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 4. Visual left edge +0.278pt and baseline +0.248pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-4b5c8c551dff",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 99.84,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 5. Visual left edge -0.035pt and baseline +0.282pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-12a5a8917e00",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 99.36,
+        "y": 82.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 2. Visual left edge -0.010pt and baseline +0.223pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-aed4c1f6acb1",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 107.52,
+        "y": 168.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "Line 5. Visual left edge -0.035pt and baseline +0.282pt relative to Calc. Minor position and glyph spacing differences. Regular black text remains legible and separate."
+      },
+      "id": "p1-02c89ac4a96e",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 13,
+    "duplicate": 0,
+    "total": 13,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

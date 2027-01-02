@@ -1,8 +1,10 @@
 use crate::config::ConvertOptions;
 use crate::ir::*;
+use crate::parser::Parser;
+use crate::parser::xlsx::XlsxParser;
 use crate::render::font_context::FontSearchContext;
 use crate::render::pdf::{
-    PaintedKind, compiled_glyph_runs, compiled_paint_sequence, compiled_text_runs,
+    PaintedKind, PlacedTextRun, compiled_glyph_runs, compiled_paint_sequence, compiled_text_runs,
 };
 use crate::render::typst_gen::{generate_typst, generate_typst_with_options_and_font_context};
 
@@ -235,6 +237,91 @@ fn runs_of_a_line_follow_each_other_on_whole_points() {
             &native,
             &format!("rich text in {column_pt}pt"),
         );
+    }
+}
+
+fn assert_number_precedes_word(runs: &[PlacedTextRun], digits: &str, word: &str) {
+    let number = runs
+        .iter()
+        .position(|run| run.text.trim() == digits)
+        .unwrap_or_else(|| panic!("missing {digits} in {runs:?}"));
+    let letters = runs
+        .iter()
+        .position(|run| run.text.chars().any(|ch| word.contains(ch)))
+        .unwrap_or_else(|| panic!("missing {word} in {runs:?}"));
+    assert!(
+        letters < number,
+        "the frame must keep logical reading order"
+    );
+    let (word, number) = (&runs[letters], &runs[number]);
+    assert!(
+        number.ink_end_pt <= word.left_pt + 0.001,
+        "the number ends at {}pt but the word starts at {}pt: {runs:?}",
+        number.ink_end_pt,
+        word.left_pt,
+    );
+}
+
+#[test]
+fn centred_bidi_cells_keep_numbers_beside_their_words() {
+    let data = include_bytes!("../../../../tests/fixtures/xlsx/issue-3206-centered-bidi.xlsx");
+    let (doc, _) = XlsxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let markup = generate_typst(&doc).unwrap();
+    let runs = compiled_text_runs(&markup.source, 0).unwrap();
+    for (word, digits) in [("مثال", "03"), ("מספר", "42")] {
+        assert_number_precedes_word(&runs, digits, word);
+    }
+}
+
+#[test]
+fn centred_bidi_runs_with_different_styles_share_one_line() {
+    for scale in [1.0, 0.74] {
+        let mut number = arial("725", scale);
+        number.style.bold = Some(true);
+        number.style.underline = Some(true);
+        let runs = vec![arial("מחיר ", scale), number, arial("\nTotal", scale)];
+        let markup = source(cell_page(runs, 96.0, scale));
+        let placed = compiled_text_runs(&markup, 0).unwrap();
+        assert_number_precedes_word(&placed, "725", "מחיר");
+    }
+}
+
+#[test]
+fn centred_bidi_numbers_keep_their_place_when_raised() {
+    let mut digits = arial("89", 1.0);
+    digits.style.raise_pt = Some(2.0);
+    let runs = vec![arial("سعر ", 1.0), digits, arial("\nRetail", 1.0)];
+    let markup = source(cell_page(runs, 96.0, 1.0));
+    let before = crate::render::pdf::compiled_text_runs_before_line_seating(&markup, 0).unwrap();
+    assert_number_precedes_word(&before, "89", "سعر");
+    let after = compiled_text_runs(&markup, 0).unwrap();
+    assert_number_precedes_word(&after, "89", "سعر");
+}
+
+#[test]
+fn centred_bidi_layout_keeps_the_shaped_positions_across_run_boundaries() {
+    // The base paragraph is left-to-right. These texts can still reorder
+    // within a line, including when the two runs use different fonts.
+    for (start, end) in [
+        ("Item ", "מספר 14"),
+        ("١٢ ", "٣٤"),
+        ("\u{2067}A ", "12\u{2069}"),
+        ("\u{1e900}\u{1e922} ", "03"),
+    ] {
+        let mut last = arial(end, 1.0);
+        last.style.bold = Some(true);
+        let runs = vec![arial(start, 1.0), last, arial("\nTotal", 1.0)];
+        let markup = source(cell_page(runs, 144.0, 1.0));
+        let positions = |passes| {
+            compiled_glyph_runs(&markup, 0, passes)
+                .unwrap()
+                .into_iter()
+                .map(|run| (run.text, run.left_pt))
+                .collect::<Vec<_>>()
+        };
+        let shaped = positions(false);
+        assert!(shaped.len() >= 3, "{shaped:?}");
+        assert_eq!(positions(true), shaped, "{start:?} and {end:?}");
     }
 }
 

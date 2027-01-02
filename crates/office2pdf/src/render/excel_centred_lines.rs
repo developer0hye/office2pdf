@@ -19,9 +19,9 @@
 //!
 //! Typst centres every line on its own and on fractional points. Codegen can
 //! foresee the seat of a cell that holds one line and moves that cell itself
-//! (`centered_sheet_line_start_shift_pt`). Where Typst breaks the others is
-//! known only once they are laid out, so codegen marks their block with a label
-//! and the lines are moved here.
+//! (`centered_sheet_line_start_shift_pt`). Line breaks in other cells are
+//! known only after layout. Codegen marks eligible left-to-right blocks for
+//! this pass. Mixed-direction lines keep their relative run positions (#3206).
 
 use typst::foundations::Label;
 use typst::layout::{Abs, Em, Frame, FrameItem, GroupItem, Point};
@@ -124,9 +124,9 @@ fn line_width_sheet_pt(line: &[Run]) -> f64 {
         .sum()
 }
 
-/// Collect the text runs of `frame`, line by line and from left to right, as
-/// Typst pushes them. `None` when the block holds something that has no place
-/// on the grid.
+/// Collect the text runs of `frame` in logical order. Codegen only marks blocks
+/// where runs on each line progress from left to right. Return `None` when the
+/// block holds something that has no place on the grid.
 fn collect_runs(frame: &Frame, left_pt: f64, scale: f64, runs: &mut Vec<Run>) -> Option<()> {
     for (position, item) in frame.items() {
         let item_left_pt: f64 = left_pt + position.x.to_pt();

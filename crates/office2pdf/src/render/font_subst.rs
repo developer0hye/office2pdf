@@ -2568,7 +2568,7 @@ fn visit_header_footer_fonts(
 /// Walk every text of the document, as [`visit_block_fonts`] does for a block.
 /// The margin line numbers, which take the document's default font, are not
 /// walked.
-fn visit_document_fonts(
+pub(super) fn visit_document_fonts(
     doc: &Document,
     visitor: &mut impl FnMut(Option<&str>, &str) -> bool,
 ) -> bool {

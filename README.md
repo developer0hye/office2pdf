@@ -217,6 +217,11 @@ colour. Cells without an index also use that order for vertical alignment.
 If the resolved format has no vertical setting, the sheet uses bottom alignment.
 The first workbook font still sets the print grid.
 
+In wrapped, centred XLSX cells that mix text directions, the converter
+preserves the relative horizontal positions of text runs on each line.
+This keeps numbers beside Arabic and Hebrew words, including when the
+number has a different style.
+
 An XLSX sheet with no print settings of its own (neither `<pageSetup>` nor
 `<pageMargins>`) prints on Excel's application paper, which follows the default
 printer and locale. The default reproduces A4; pass `--default-paper letter`
