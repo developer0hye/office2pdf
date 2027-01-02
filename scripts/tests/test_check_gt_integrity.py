@@ -102,6 +102,8 @@ class ReportTest(unittest.TestCase):
         )
         self.assertIn("INVALID", report)
         self.assertIn("#616", report)
+        self.assertIn("20 DPI", report)
+        self.assertIn("verify", report.lower())
 
     def test_clean_gt_says_so(self):
         report = render_report(
@@ -110,8 +112,7 @@ class ReportTest(unittest.TestCase):
         )
         self.assertIn("No structural corruption", report)
 
-    def test_font_substitutions_are_marked_gt_side(self):
-        # The whole point: an auditor must not file these as converter defects.
+    def test_declared_fonts_without_name_matches_need_verification(self):
         report = render_report(
             {"pages": 2, "periodicity": None, "printable_worksheets": 1,
              "hidden_worksheets": 0, "font_substitutions": ["Calibri"],
@@ -120,6 +121,9 @@ class ReportTest(unittest.TestCase):
         self.assertIn("not", report)
         self.assertIn("converter defects", report)
         self.assertIn("Calibri", report)
+        self.assertIn("pdffonts", report)
+        self.assertIn("unused", report)
+        self.assertIn("possible", report.lower())
 
     def test_the_page_count_line_names_the_printable_sheets(self):
         # "Worksheets declared by source" would be a lie once the hidden ones
@@ -142,11 +146,116 @@ class ReportTest(unittest.TestCase):
 
 class PeriodicityLimitTest(unittest.TestCase):
     def test_strict_alternation_is_flagged_and_this_is_a_known_limit(self):
-        # Documented in detect_periodicity: pixel-identical alternation trips
-        # the gate. It needs pages with identical ink, which differing text
-        # defeats, so this is pathological rather than ordinary. Pinned so the
-        # behaviour is deliberate rather than a surprise.
+        # Intentional alternation can also repeat the low-resolution hashes.
         self.assertEqual(detect_periodicity(["a", "b"] * 3), 2)
+
+
+class WriterMarginTest(unittest.TestCase):
+    """Only a Writer export can show Writer's default cell inset (#3187)."""
+
+    source = PROJECT_ROOT / "tests/fixtures/docx/issue-3187-implicit-cell-margins.docx"
+    writer = b"Creator:         Writer\nProducer:        LibreOffice 24.2\n"
+    key = "writer_implicit_cell_margins"
+
+    def variant(self, part, old, new):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        out = Path(directory.name) / "manifest.DOCX"
+        with zipfile.ZipFile(self.source) as src, zipfile.ZipFile(out, "w") as dst:
+            self.assertIn(old, src.read(part).decode())
+            for name in src.namelist():
+                data = src.read(name)
+                if name == part:
+                    data = data.replace(old.encode(), new.encode())
+                dst.writestr(name, data)
+        return out
+
+    def gate(self, source, info=writer, pages=1):
+        with (
+            mock.patch.object(check_gt_integrity, "page_hashes", return_value=["a"] * pages),
+            mock.patch.object(check_gt_integrity, "embedded_fonts", return_value=set()),
+            mock.patch.object(check_gt_integrity.subprocess, "run") as pdfinfo,
+        ):
+            if isinstance(info, Exception):
+                pdfinfo.side_effect = info
+            else:
+                pdfinfo.return_value = mock.Mock(returncode=0, stdout=info)
+            return check(Path("manifest.pdf"), source)
+
+    def test_writer_annotates_the_unstyled_table_without_invalidating_the_export(self):
+        result = self.gate(self.source)
+        self.assertEqual(result.get(self.key), [1])
+        self.assertFalse(result["invalid"])
+        report = render_report(result)
+        self.assertIn("LibreOffice Writer", report)
+        self.assertIn("cell margins", report)
+        self.assertIn("Word", report)
+        self.assertTrue(self.gate(self.source, pages=4)["invalid"])
+
+    def test_requires_evidence_of_both_the_creator_and_producer(self):
+        for metadata in (
+            b"Creator: Microsoft Word\nProducer: Microsoft Word\n",
+            b"Creator: Calc\nProducer: LibreOffice 24.2\n",
+            b"Creator: Writer\nProducer: Other\n",
+            b"Title: Writer\nProducer: LibreOffice 24.2\n",
+            FileNotFoundError("pdfinfo"),
+        ):
+            with self.subTest(metadata=metadata):
+                self.assertNotIn(self.key, self.gate(self.source, metadata))
+
+    def test_direct_margins_and_table_styles_prevent_a_warning(self):
+        for tag, child in (
+            ("tblPr", '<w:tblCellMar><w:left w:w="0" w:type="dxa"/></w:tblCellMar>'),
+            ("tcPr", '<w:tcMar><w:start w:w="108" w:type="dxa"/></w:tcMar>'),
+            ("tblPr", '<w:tblStyle w:val="Grid"/>'),
+        ):
+            with self.subTest(child=child):
+                start = f"<w:{tag}>"
+                doc = self.variant("word/document.xml", start, start + child)
+                self.assertNotIn(self.key, self.gate(doc))
+        normal = (
+            '<w:style w:type="table" w:default="1" w:styleId="TableNormal">'
+            '<w:name w:val="Normal Table"/></w:style>'
+        )
+        doc = self.variant("word/styles.xml", "</w:styles>", normal + "</w:styles>")
+        self.assertNotIn(self.key, self.gate(doc))
+
+    def test_only_identifies_the_affected_body_tables_in_source_order(self):
+        first = (
+            '<w:tbl><w:tblPr><w:tblStyle w:val="Grid"/></w:tblPr>'
+            '<w:tr><w:tc><w:p/></w:tc></w:tr></w:tbl>'
+        )
+        doc = self.variant("word/document.xml", "<w:tbl>", first + "<w:tbl>")
+        self.assertEqual(self.gate(doc).get(self.key), [2])
+
+    def test_legacy_modes_shift_the_table_and_omitting_the_mode_does_not(self):
+        part = "word/settings.xml"
+        legacy = self.variant(part, 'w:val="15"', 'w:val="14"')
+        self.assertNotIn(self.key, self.gate(legacy))
+        with zipfile.ZipFile(self.source) as src:
+            xml = src.read(part).decode()
+        compat = xml[xml.index("<w:compat>"):xml.index("</w:compat>") + len("</w:compat>")]
+        self.assertEqual(self.gate(self.variant(part, compat, "")).get(self.key), [1])
+
+    def test_unreadable_table_markup_leaves_the_structural_checks_alone(self):
+        for part, old, new in (
+            ("word/document.xml", "</w:tbl>", ""),
+            ("word/styles.xml", 'encoding="UTF-8"', 'encoding="unknown-encoding"'),
+            ("word/settings.xml", "</w:settings>", ""),
+        ):
+            with self.subTest(part=part):
+                doc = self.variant(part, old, new)
+                self.assertNotIn(self.key, self.gate(doc))
+                self.assertTrue(self.gate(doc, pages=4)["invalid"])
+
+    def test_no_table_wide_inference_from_nested_tables_or_row_overrides(self):
+        for start, child in (
+            ("<w:tr>", "<w:tblPrEx><w:tblCellMar/></w:tblPrEx>"),
+            ("</w:tcPr>", "<w:tbl><w:tr><w:tc><w:p/></w:tc></w:tr></w:tbl>"),
+        ):
+            with self.subTest(child=child):
+                doc = self.variant("word/document.xml", start, start + child)
+                self.assertNotIn(self.key, self.gate(doc))
 
 
 class SheetVisibilityTest(unittest.TestCase):

@@ -560,6 +560,13 @@ CLI build, run `scripts/audit_docxide_corpus.py --help` for repeatable conversio
 page-count, and searchable-text triage. Geometry, pixels, fonts, and direct visual
 inspection remain required before calling a document correct.
 
+For a LibreOffice Writer reference, run
+`python3 scripts/check_gt_integrity.py GT.pdf --source INPUT.docx`.
+With `pdfinfo` available, the check can flag [unstyled tables with implicit cell
+margins](references/writer-cell-margins.md). The optional JSON field
+`writer_implicit_cell_margins` lists one-based table numbers among direct
+children of the document body. The advisory leaves the exit status unchanged.
+
 The render differ labels the raw 5% pixel-difference mask so thin horizontal
 and vertical rules survive the cluster census. Its 20pt² reporting floor does
 not establish materiality: inspect smaller marks and disconnected hairline

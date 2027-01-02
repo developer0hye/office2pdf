@@ -73,6 +73,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | Project | Focus | Detail |
 |---------|-------|--------|
 | [ImageMagick](https://github.com/ImageMagick/ImageMagick) | Raw diff components and thin-rule preservation | [imagemagick-diff-census.md](imagemagick-diff-census.md) |
+| [LibreOffice Writer](https://github.com/LibreOffice/core/blob/ee3885777aa7032db5a9b65deec9457448a91162/writerfilter/source/dmapper/DomainMapperTableHandler.cxx#L248-L251) | Implicit cell margins in DOCX references | [writer-cell-margins.md](writer-cell-margins.md) |
 
 ## OOXML Specification
 
