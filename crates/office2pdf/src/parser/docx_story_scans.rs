@@ -3,10 +3,9 @@
 //! docx-rs drops many properties, so the converter takes them from scans of the raw XML
 //! (`DocxConversionContext`): one entry for each paragraph, run, table or drawing, handed
 //! out in the order in which these are converted. Most of the scans read what is in a
-//! `w:body`, and a header or footer has none. All of them count everything they read, but
-//! the paragraphs of the story itself use only the scan of its pictures, which reads the
-//! whole part. So the others get a document of their own, whose body holds just what is
-//! converted with them.
+//! `w:body`, and a header or footer has none. Only the picture scan reads the whole
+//! part. The other scans get bodies containing just the tables, groups or text boxes
+//! that will consume their entries.
 
 use std::ops::Range;
 
@@ -52,19 +51,20 @@ pub(super) fn text_box_content(story_xml: &str, content: Range<usize>) -> String
     format!("{opening}{content}</w:body>")
 }
 
-/// Like the tables, groups arrive in story order and can share one scan. Leave
-/// off each anchor because the story frame already places it.
+/// Groups of each kind arrive in story order and share a scan. An inline group
+/// keeps its `wp:inline` for the room it takes on the line. An anchored group
+/// leaves off the anchor because the story frame already places it.
 pub(super) fn group_drawings(
     story_xml: &str,
-    groups: impl Iterator<Item = Range<usize>>,
+    contents: impl Iterator<Item = Range<usize>>,
 ) -> String {
     let story_xml = without_byte_order_mark(story_xml);
     let mut reader = NsReader::from_str(story_xml);
     let mut bodies = String::new();
-    for group in groups {
-        bodies.push_str(&body_start_at(&mut reader, group.start));
+    for range in contents {
+        bodies.push_str(&body_start_at(&mut reader, range.start));
         bodies.push_str("<w:drawing>");
-        bodies.push_str(story_xml.get(group).unwrap_or_default());
+        bodies.push_str(story_xml.get(range).unwrap_or_default());
         bodies.push_str("</w:drawing></w:body>");
     }
     bodies

@@ -254,7 +254,7 @@ pub enum PositionedTabRelativeTo {
 /// An inline element within a header or footer paragraph.
 #[derive(Debug, Clone)]
 pub enum HFInline {
-    /// A text run with styling.
+    /// A styled run, including a picture or drawing group in [`Run::inline_box`].
     Run(Run),
     /// A picture without a box on its line: one whose anchor could not be placed, or one
     /// without a stated size. Any other inline picture is a [`HFInline::Run`] with a
@@ -1424,19 +1424,20 @@ pub struct FloatingTextBox {
     pub offset_y: f64,
 }
 
-/// A DrawingML text box anchored inline in a paragraph (`wp:inline`).
+/// An object that occupies one position on a paragraph line.
 ///
-/// Word lays this out as one item on the anchor paragraph's line: the line
-/// grows to hold the box, the box's bottom edge sits on the baseline, and the
+/// For a DrawingML text box (`wp:inline`), the line grows to hold the
+/// box, the box's bottom edge sits on the baseline, and the
 /// box's own paragraphs, tables, and pictures flow inside it. Emitting those
 /// blocks into the body instead gives the box's content its own flow and loses
 /// the outline, so the box travels with the run it was anchored to (issues
 /// #1690, #1889). An inline cached diagram or chart, and every picture without a
 /// position that states a size, ride the line in the same box (issues #2164, #2227,
 /// #2503, #3032).
-/// So does an inline drawing group: the content of its box is the group's
-/// children, [`Block::FloatingShape`] and [`Block::FloatingTextBox`], at their
-/// places in the group (issue #3037).
+///
+/// An inline drawing group holds [`Block::FloatingShape`] and
+/// [`Block::FloatingTextBox`] children at their places in the group.
+/// A transparent group can reserve space with no children (#3037, #3175).
 ///
 /// A box that holds one [`Block::MathEquation`] and nothing else is the
 /// equation itself: it is set in the line without a box, so its size is not
@@ -1487,8 +1488,8 @@ impl InlineTextBox {
         self.content.is_empty() && self.width == 0.0 && self.height == 0.0
     }
 
-    /// Whether the box is a drawing on its line, a cached diagram, a chart or a
-    /// drawing group, and not a text box or a picture.
+    /// Whether the box contains a cached diagram or chart, or a nonempty
+    /// group of positioned children.
     pub(crate) fn is_drawing(&self) -> bool {
         self.is_drawing_group()
             || self
@@ -1497,8 +1498,8 @@ impl InlineTextBox {
                 .any(|block| matches!(block, Block::DrawingGroup(_)))
     }
 
-    /// Whether the box is a DOCX drawing group. It holds nothing but the
-    /// group's children, while the text of a text box ends with a paragraph.
+    /// Whether the content is nonempty and consists solely of
+    /// [`Block::FloatingShape`] or [`Block::FloatingTextBox`] blocks.
     pub(crate) fn is_drawing_group(&self) -> bool {
         !self.content.is_empty()
             && self
@@ -1508,16 +1509,15 @@ impl InlineTextBox {
     }
 }
 
-/// A floating geometric shape (rectangle, line/arrow, ellipse, …) positioned
-/// with an anchor offset. Used for DrawingML word-processing shapes (`wps:wsp`)
-/// that carry geometry but no text box — these have no docx-rs representation
-/// and would otherwise be dropped (issue #176).
+/// A positioned shape (`wps:wsp`) from a standalone drawing or a group.
+/// Standalone shapes use `wp:extent` (#176). A grouped shape uses its own
+/// extent scaled by its parent transforms and can have a separate text box.
 #[derive(Debug, Clone)]
 pub struct FloatingShape {
     pub shape: Shape,
-    /// On-page bounding-box width in points (from `wp:extent`).
+    /// Bounding-box width in points.
     pub width: f64,
-    /// On-page bounding-box height in points (from `wp:extent`).
+    /// Bounding-box height in points.
     pub height: f64,
     /// Reference frame for the source's horizontal position.
     pub horizontal_anchor: FrameAnchor,
@@ -1767,9 +1767,8 @@ pub struct Run {
     /// Its mark stands in the place of the run, whose `text` is empty, in its `style`; a
     /// `color_alpha` of 0.0 leaves the mark out, not the note.
     pub footnote: Option<Box<Footnote>>,
-    /// A DrawingML text box, diagram or picture anchored inline at this run
-    /// (`wp:inline`), or an equation (see [`InlineTextBox`]). Boxed because
-    /// every run carries the field while almost none carries a box.
+    /// An inline text box, picture, diagram, chart, drawing group or equation
+    /// (see [`InlineTextBox`]). Boxing keeps runs without an inline object small.
     pub inline_box: Option<Box<InlineTextBox>>,
 }
 

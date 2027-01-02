@@ -1,0 +1,26 @@
+{
+  "name": "issue-3175-inline-header-group",
+  "base": "../../tests/fixtures/docx/issue-3175-inline-header-group.docx",
+  "part": "word/header1.xml",
+  "factor": "RGB color of the backing behind the two inset rectangles",
+  "variants": [
+    {
+      "value": "995546",
+      "find": "val=\"142F4B\"",
+      "replace": "val=\"995546\"",
+      "count": 1
+    },
+    {
+      "value": "137F76",
+      "find": "val=\"142F4B\"",
+      "replace": "val=\"137F76\"",
+      "count": 1
+    },
+    {
+      "value": "F6EEB4",
+      "find": "val=\"142F4B\"",
+      "replace": "val=\"F6EEB4\"",
+      "count": 1
+    }
+  ]
+}

@@ -7,19 +7,22 @@ use crate::ir::{
     Block, Color, ColumnLayout, EvenPageStories, FloatingTableFrame, FlowPage, FrameAlign,
     FrameAnchor, HFInline, HeaderFooter, HeaderFooterFrame, HeaderFooterParagraph,
     HeaderFooterPicture, HeaderFooterShape, HeaderFooterShapeContent, HorizontalRule, ImageData,
-    Margins, PageNumbering, PageParity, PageSize, PositionedTab, PositionedTabAlignment,
-    PositionedTabRelativeTo, Run, TabLeader, Table, TextBoxVerticalAlign, TextDirection, TextFrame,
-    TextStyle, WordCompatibilityMode, WrapMode,
+    InlineTextBox, Margins, PageNumbering, PageParity, PageSize, PositionedTab,
+    PositionedTabAlignment, PositionedTabRelativeTo, Run, TabLeader, Table, TextBoxVerticalAlign,
+    TextDirection, TextFrame, TextStyle, WordCompatibilityMode, WrapMode,
 };
 
 use super::automatic_colors::{resolve_automatic_colors_in, resolve_in_story_paragraph};
 use super::contexts::{
-    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, PictureCropContext,
-    anchor_frame, anchor_frame_align, doc_pr_states_hidden, horizontal_rule,
-    scan_story_bidi_paragraphs,
+    AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, DrawingMetadata,
+    DrawingShapeContext, InlineGroupExtent, PictureCropContext, anchor_frame, anchor_frame_align,
+    doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
-use super::media::{convert_text_box_content, extract_drawing_image, inline_picture_box};
+use super::media::{
+    convert_text_box_content, describe_group, extract_drawing_image, inline_group_box,
+    inline_picture_box,
+};
 use super::tables::convert_table;
 use super::text::ThemeFonts;
 use super::{
@@ -760,7 +763,7 @@ fn convert_docx_header_with_context(
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
 ) -> Option<HeaderFooter> {
-    let mut conversion_context: DocxConversionContext = parts.table_context(styles);
+    let mut context = parts.story_context(styles);
     let hyperlinks: HashMap<String, String> = HashMap::new();
     let mut shapes = parts.anchored_shapes(anchors, images, styles);
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
@@ -787,7 +790,7 @@ fn convert_docx_header_with_context(
                     images,
                     &hyperlinks,
                     styles.style_map,
-                    &mut conversion_context,
+                    &mut context.tables,
                 ));
                 continue;
             }
@@ -808,7 +811,7 @@ fn convert_docx_header_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
             styles,
-            Some(&conversion_context),
+            Some(&context),
             &mut shapes,
         );
         attach_story_horizontal_rule(
@@ -890,6 +893,38 @@ struct StoryParts<'a> {
     turned_extents_stay_upright: bool,
 }
 
+/// The story and its tables share a picture cursor. The children of groups
+/// on a paragraph line need independent cursors, just like anchored groups.
+struct StoryContext {
+    tables: DocxConversionContext,
+    inline_groups: Option<Box<DocxConversionContext>>,
+}
+
+impl StoryContext {
+    /// Consume the next drawing even for a field instruction or a cached result.
+    /// Otherwise the next visible drawing can receive an earlier group's label.
+    fn next_drawing(
+        &self,
+        images: &ImageMap,
+        style_map: &StyleMap,
+    ) -> (DrawingMetadata, Option<InlineTextBox>) {
+        // Nested drawings use the group's or text box's own scan.
+        let metadata = self.tables.picture_crops.next_drawing(true);
+        let frame = if metadata.word_group
+            && metadata.anchor.is_none()
+            && let Some(groups) = self.inline_groups.as_deref()
+            && let Some((Some(extent), mut content)) =
+                StoryParts::next_group(groups, images, style_map)
+        {
+            describe_group(&mut content, &metadata.description);
+            Some(inline_group_box(extent, content))
+        } else {
+            None
+        };
+        (metadata, frame)
+    }
+}
+
 impl StoryParts<'_> {
     fn anchored_shapes(
         self,
@@ -906,50 +941,73 @@ impl StoryParts<'_> {
                     .iter()
                     .filter(|anchor| anchor.visible_in_story())
                     .filter_map(|anchor| anchor.group.clone());
-                self.context(
-                    &docx_story_scans::group_drawings(self.story_xml, groups),
-                    styles,
-                )
+                self.group_context(groups, styles)
             });
-            Self::group_content(context, images, styles.style_map)
+            let (_, content) = Self::next_group(context, images, styles.style_map)?;
+            Some(HeaderFooterShapeContent::TextBox(
+                crate::ir::HeaderFooterTextBox {
+                    content,
+                    padding: crate::ir::Insets::default(),
+                    vertical_align: TextBoxVerticalAlign::Top,
+                },
+            ))
         })
     }
 
-    /// Read the next visible anchored group's children in drawing order (issue #3173).
-    fn group_content(
+    fn group_context(
+        self,
+        groups: impl Iterator<Item = std::ops::Range<usize>>,
+        styles: HeaderFooterStyleContext<'_>,
+    ) -> DocxConversionContext {
+        let xml = docx_story_scans::group_drawings(self.story_xml, groups);
+        // Only txbxContent can give a group paragraphs, tables or nested runs.
+        // Match the local name regardless of prefix. A false positive just runs
+        // the full set of scans.
+        if xml.contains("txbxContent") {
+            return self.context(&xml, styles);
+        }
+        DocxConversionContext {
+            drawing_shapes: DrawingShapeContext::from_xml_with_theme(Some(&xml), self.theme_xml),
+            ..DocxConversionContext::for_header_footer_story("", None, None, styles)
+        }
+    }
+
+    /// Read one complete group in drawing order (issues #3173 and #3175).
+    fn next_group(
         context: &DocxConversionContext,
         images: &ImageMap,
         style_map: &StyleMap,
-    ) -> Option<HeaderFooterShapeContent> {
-        let drawing = context.drawing_shapes.consume_wpg_drawing()?;
+    ) -> Option<(Option<InlineGroupExtent>, Vec<Block>)> {
+        let drawing = context.drawing_shapes.consume_wpg_drawing();
         // The outer drawing precedes any pictures in the children's own text boxes.
         context.drawing_shapes.consume_next();
         context.drawing_shapes.consume_canvas_image_offset();
         context.picture_crops.next_drawing(false);
         context.wraps.consume_next();
+        let drawing = drawing?;
+        let extent = drawing.inline_extent;
         let content =
             super::convert_wpg_drawing_blocks(drawing, images, &HashMap::new(), style_map, context);
         tracing::debug!(
             blocks = content.len(),
-            "parsed anchored DOCX header/footer group"
+            inline = extent.is_some(),
+            "parsed DOCX header/footer group"
         );
-        (!content.is_empty()).then_some(HeaderFooterShapeContent::TextBox(
-            crate::ir::HeaderFooterTextBox {
-                content,
-                padding: crate::ir::Insets::default(),
-                vertical_align: TextBoxVerticalAlign::Top,
-            },
-        ))
+        // A fully transparent inline group still occupies its place between runs.
+        (extent.is_some() || !content.is_empty()).then_some((extent, content))
     }
 
-    /// What the tables of the story are converted with.
-    fn table_context(self, styles: HeaderFooterStyleContext<'_>) -> DocxConversionContext {
+    fn story_context(self, styles: HeaderFooterStyleContext<'_>) -> StoryContext {
         let tables: String = docx_story_scans::story_tables(self.story_xml);
-        DocxConversionContext {
-            // The paragraphs of the story take their pictures from this scan as well.
-            picture_crops: PictureCropContext::from_xml(Some(self.story_xml))
-                .with_upright_turned_extents(self.turned_extents_stay_upright),
-            ..self.context(&tables, styles)
+        let (pictures, groups) = PictureCropContext::from_story_xml(self.story_xml);
+        StoryContext {
+            tables: DocxConversionContext {
+                picture_crops: pictures
+                    .with_upright_turned_extents(self.turned_extents_stay_upright),
+                ..self.context(&tables, styles)
+            },
+            inline_groups: (!groups.is_empty())
+                .then(|| Box::new(self.group_context(groups.into_iter(), styles))),
         }
     }
 
@@ -991,7 +1049,7 @@ fn convert_docx_footer_with_context(
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
 ) -> Option<HeaderFooter> {
-    let mut conversion_context: DocxConversionContext = parts.table_context(styles);
+    let mut context = parts.story_context(styles);
     let hyperlinks: HashMap<String, String> = HashMap::new();
     let mut shapes = parts.anchored_shapes(anchors, images, styles);
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
@@ -1018,7 +1076,7 @@ fn convert_docx_footer_with_context(
                     images,
                     &hyperlinks,
                     styles.style_map,
-                    &mut conversion_context,
+                    &mut context.tables,
                 ));
                 continue;
             }
@@ -1039,7 +1097,7 @@ fn convert_docx_footer_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
             styles,
-            Some(&conversion_context),
+            Some(&context),
             &mut shapes,
         );
         attach_story_horizontal_rule(
@@ -1669,17 +1727,21 @@ fn hf_inline_picture(image: ImageData, run_style: &TextStyle) -> HFInline {
     let (Some(width), Some(height)) = (image.width, image.height) else {
         return HFInline::Image(image);
     };
+    hf_inline_box(inline_picture_box(image, width, height), run_style)
+}
+
+fn hf_inline_box(frame: InlineTextBox, run_style: &TextStyle) -> HFInline {
     HFInline::Run(Run {
         text: String::new(),
         style: run_style.clone(),
         href: None,
         footnote: None,
-        inline_box: Some(Box::new(inline_picture_box(image, width, height))),
+        inline_box: Some(Box::new(frame)),
     })
 }
 
 /// Convert a docx-rs Paragraph into a HeaderFooterParagraph.
-/// Detects PAGE/NUMPAGES field codes within runs and emits page counter inlines.
+/// Detects PAGE/NUMPAGES field codes and keeps inline groups among the runs.
 /// The pictures it anchors against the page or its margins are drawn in the
 /// page overlay, so they go to `overlays` rather than into its lines
 /// (issue #2327).
@@ -1690,7 +1752,7 @@ fn convert_hf_paragraph(
     simple_fields: &[SimpleFieldMarker],
     styles: HeaderFooterStyleContext<'_>,
     // `None` for a paragraph whose drawings have no entries in a scan of the story.
-    context: Option<&DocxConversionContext>,
+    context: Option<&StoryContext>,
     overlays: &mut Vec<HeaderFooterShape>,
 ) -> HeaderFooterParagraph {
     // A header paragraph resolves `w:pStyle` exactly as a body paragraph
@@ -1743,6 +1805,13 @@ fn convert_hf_paragraph(
             ParagraphItem::Run(run) => {
                 if cached_runs_to_skip > 0 {
                     cached_runs_to_skip -= 1;
+                    if let Some(story) = context {
+                        for child in &run.children {
+                            if matches!(child, docx_rs::RunChild::Drawing(_)) {
+                                story.next_drawing(images, styles.style_map);
+                            }
+                        }
+                    }
                     continue;
                 }
                 let run_style = resolve_run_style(
@@ -1756,8 +1825,8 @@ fn convert_hf_paragraph(
                         read_hf_run_child(run_child, &run_style, &mut fields, &mut elements);
                         continue;
                     };
-                    let metadata = context
-                        .map(DocxConversionContext::next_story_drawing)
+                    let (metadata, group) = context
+                        .map(|story| story.next_drawing(images, styles.style_map))
                         .unwrap_or_default();
                     // A hidden picture is not drawn (issue #2299), nor is one that an
                     // instruction only names.
@@ -1766,6 +1835,10 @@ fn convert_hf_paragraph(
                     }
                     // Anchored groups already draw every member in their own frame.
                     if metadata.word_group && metadata.anchor.is_some() {
+                        continue;
+                    }
+                    if let Some(frame) = group {
+                        fields.put(&mut elements, hf_inline_box(frame, &run_style));
                         continue;
                     }
                     let Some(block) =

@@ -1,4 +1,5 @@
 use std::cell::Cell;
+use std::ops::Range;
 
 use quick_xml::NsReader;
 use quick_xml::events::{BytesStart, Event};
@@ -42,9 +43,9 @@ pub(in super::super) struct DrawingMetadata {
     /// The number of the drawing, if a chart is all that it holds, in line or anchored
     /// outside a table cell and a text box.
     pub(in super::super) chart: Option<usize>,
-    /// What a `wp:inline` drawing states of its one picture or chart; `None` for a
-    /// `wp:anchor` and for a drawing group or canvas. docx-rs keeps the size
-    /// of the transform, not the extent, and rounds the rotation to degrees.
+    /// The `wp:inline` extent and any direct picture's transform. The scan clears
+    /// this when a `pic:pic` has a parent other than `a:graphicData`. A group of
+    /// shapes alone keeps its extent, so use `word_group` to identify groups.
     pub(in super::super) inline: Option<InlinePicture>,
     /// From the drawing's `wp:docPr`, which Word shows and lets the author edit. The
     /// `pic:cNvPr` of a picture often keeps the file name it was inserted from.
@@ -131,9 +132,21 @@ pub(in super::super) struct PictureCropContext {
 impl PictureCropContext {
     pub(in super::super) fn from_xml(xml: Option<&str>) -> Self {
         Self {
-            drawings: xml.map(scan_drawings).unwrap_or_default(),
-            cursor: Cell::new(0),
+            drawings: xml.map(|xml| scan_drawings(xml, None)).unwrap_or_default(),
+            ..Self::default()
         }
+    }
+
+    /// Collect the drawing contents of inline groups in ordinary story paragraphs
+    /// in the same pass that assigns each drawing its picture metadata.
+    pub(in super::super) fn from_story_xml(xml: &str) -> (Self, Vec<Range<usize>>) {
+        let mut groups = Vec::new();
+        let drawings = scan_drawings(xml, Some(&mut groups));
+        let pictures = Self {
+            drawings,
+            ..Self::default()
+        };
+        (pictures, groups)
     }
 
     /// The charts that stand on their line, and those that a `wp:anchor` in the flow of the page
@@ -330,15 +343,20 @@ struct PendingAnchorText {
     is_align: bool,
 }
 
-fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
+fn scan_drawings(
+    xml: &str,
+    mut story_groups: Option<&mut Vec<Range<usize>>>,
+) -> Vec<ScannedDrawing> {
     let mut reader: NsReader<&[u8]> = NsReader::from_str(xml);
     let mut path: Vec<(Vec<u8>, Vec<u8>)> = Vec::new();
     let mut drawings: Vec<ScannedDrawing> = Vec::new();
     let mut open_drawings: Vec<(usize, usize)> = Vec::new();
+    let mut outer_content_start = 0;
     let mut skipped_depth: Option<usize> = None;
     let mut pending_text: Option<PendingAnchorText> = None;
 
     loop {
+        let start = reader.buffer_position() as usize;
         let (element, empty) = match reader.read_event() {
             Ok(Event::Start(element)) => (element, false),
             Ok(Event::Empty(element)) => (element, true),
@@ -373,6 +391,18 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                 {
                     let (index, _) = open_drawings.pop().unwrap();
                     drawings[index].subtree_end = drawings.len();
+                    // Tables and text boxes convert their own drawings. Including
+                    // them here would shift every following group's scan entries.
+                    if let Some(groups) = &mut story_groups
+                        && open_drawings.is_empty()
+                        && drawings[index].metadata.word_group
+                        && drawings[index].metadata.anchor.is_none()
+                        && !path.iter().any(|(ns, name)| {
+                            ns == WORD && matches!(name.as_slice(), b"tbl" | b"txbxContent")
+                        })
+                    {
+                        groups.push(outer_content_start..start);
+                    }
                 }
                 if skipped_depth == Some(path.len()) {
                     skipped_depth = None;
@@ -414,6 +444,9 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
                     subtree_end: index + 1,
                 });
                 if !empty {
+                    if open_drawings.is_empty() {
+                        outer_content_start = reader.buffer_position() as usize;
+                    }
                     open_drawings.push((index, path.len() + 1));
                 }
             } else if uri == DRAWING
@@ -472,8 +505,8 @@ fn scan_drawings(xml: &str) -> Vec<ScannedDrawing> {
     drawings
 }
 
-/// Read what one element inside a `w:drawing` states of a `wp:inline` with one
-/// picture onto `inline`.
+/// Read the inline extent and precise rotation that docx-rs loses when it
+/// keeps the picture's transform size and rounds its rotation to degrees.
 fn scan_inline_picture(
     reader: &NsReader<&[u8]>,
     element: &BytesStart<'_>,
