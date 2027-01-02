@@ -184,6 +184,10 @@ office2pdf report.docx --font-path /usr/share/fonts/custom
 
 Font names such as `Arial Narrow` select the family's width member when available.
 Aptos and its width members require an explicit font input.
+When a font such as `Arial Bold` is missing, the converter can use the base
+family's preferred substitute if it has the requested weight. For example,
+with Arial absent and Liberation Sans Bold installed, `Arial Bold` can use
+the same face as `Arial` with bold formatting.
 
 Native font substitution, text measurement and PDF compilation share the
 default system font catalog. Additional directory lists use separate

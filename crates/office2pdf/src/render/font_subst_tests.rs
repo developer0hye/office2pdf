@@ -2221,11 +2221,17 @@ fn a_variable_font_request_paints_and_measures_through_its_trimmed_family() {
             "{purpose:?}: {candidates:?}"
         );
     }
-    assert_eq!(variable_font_base_family("Inter Var"), Some("Inter"));
+    assert_eq!(
+        family_member("Inter Var"),
+        Some(("Inter", FamilyMember::Variable))
+    );
     // A stretch suffix is not a variable-font one, and a name that merely ends
     // in the letters has no separator before them.
-    assert_eq!(variable_font_base_family("Arial Narrow"), None);
-    assert_eq!(variable_font_base_family("Kovar"), None);
+    assert_eq!(
+        family_member("Arial Narrow"),
+        Some(("Arial", FamilyMember::Width(FontStretch::CONDENSED)))
+    );
+    assert_eq!(family_member("Kovar"), None);
 }
 
 #[test]

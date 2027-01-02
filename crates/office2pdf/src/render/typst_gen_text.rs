@@ -8124,12 +8124,10 @@ pub(super) fn has_text_properties(style: &TextStyle) -> bool {
 /// The Typst weight name a family name's style suffix states, so the run asks
 /// for the member the name denotes: `Calibri Light` for `weight: "light"`.
 ///
-/// Shares its parse with the availability check, so the weight a run states
-/// is the one [`font_subst::is_primary_font_available`] vouched for. A name
-/// stating no weight, or `Regular`, states nothing the run does not already
-/// inherit.
+/// A mapped substitute also needs the weight that the metrics lookup uses.
+/// A name stating no weight, or `Regular`, leaves the inherited weight alone.
 fn inferred_font_weight(font_family: &str) -> Option<&'static str> {
-    let weight: typst::text::FontWeight = font_subst::weight_stated_by_family_name(font_family)?;
+    let weight: typst::text::FontWeight = font_subst::weight_for_paint(font_family)?;
     Some(match weight {
         typst::text::FontWeight::THIN => "thin",
         typst::text::FontWeight::EXTRALIGHT => "extralight",
@@ -8158,17 +8156,7 @@ fn font_weight_rank(weight: &str) -> u8 {
 }
 
 fn effective_font_weight(style: &TextStyle) -> Option<&'static str> {
-    // Only infer weight from font family name when the font (or its alias)
-    // is actually available.  When using fallback fonts, uncommonly heavy
-    // weights (e.g. "extrabold" = 800) may not exist in the substitute,
-    // causing Typst to fall back to its built-in serif font instead.
-    let inferred = style.font_family.as_deref().and_then(|family| {
-        if font_subst::is_primary_font_available(family) {
-            inferred_font_weight(family)
-        } else {
-            None
-        }
-    });
+    let inferred = style.font_family.as_deref().and_then(inferred_font_weight);
     let explicit = matches!(style.bold, Some(true)).then_some("bold");
     match (explicit, inferred) {
         (Some(explicit), Some(inferred)) => {

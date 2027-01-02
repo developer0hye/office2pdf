@@ -1,25 +1,26 @@
 //! Font substitution and fallback chains.
 //!
 //! Explicit family mappings provide preferred alternatives, including
-//! metric-compatible Office substitutes. A name the table does not list is
-//! answered in two further steps: the class the document itself declared for
-//! that family, then — failing that — the name itself, read either as a class
+//! metric-compatible Office substitutes. A missing weight member can share
+//! its base family's entry if the selected replacement has that weight.
+//! For an unlisted family we try the class the document itself declared for
+//! that family, then the name itself, read either as a class
 //! token or, for a short list of brands that carry no such token, as a
 //! known-brand match on its first word. A monospace answer gets a fixed-pitch
 //! chain and a sans-serif one a sans chain, so a missing face keeps its class.
-//! The requested family remains first.
+//! The requested family normally leads. Aptos and its width members
+//! follow the explicit-input policy in [`requested_family_leads`].
 //!
-//! Every name in the table is itself a font a host may not have, so each
-//! listed family also states its own class, and the list Typst paints from
-//! ends on that class's generic faces. Without that a Calibri run on a machine
-//! carrying neither Carlito nor Liberation Sans still landed on the default
-//! serif. A metrics lookup gets no such tail — see [`ChainPurpose`] (issue
-//! #1213).
+//! A host may lack every preferred substitute. For painting, follow those
+//! substitutes with the family's generic class faces before adding any
+//! character coverage or last-resort fallbacks. This keeps Calibri sans
+//! serif even without Carlito and Liberation Sans. A metrics lookup omits
+//! the class tail (see [`ChainPurpose`], issue #1213).
 //!
-//! PPTX and DOCX populate the declared-class map. A DOCX adds the alternate
-//! names of its font table, and a PPTX or XLSX the face that the Office
-//! application takes for the character set of a font. These come right after a
-//! requested family that the table here does not list.
+//! PPTX and DOCX populate the declared-class map. A DOCX supplies alternate
+//! names from its font table. PPTX and XLSX can supply a face for a font's
+//! character set. A direct mapping takes priority over an alternate. An
+//! installed alternate precedes a mapping inherited from the base family.
 //!
 //! A family without any of this, and whose name suggests no class, gets what the
 //! [`Application`] of the document prints: a serif face in Word (issue #2363,
@@ -436,39 +437,66 @@ pub(crate) fn typographic_family(family: &str) -> &str {
     &family[..len]
 }
 
-/// The weight a family name states in its style suffix, as the member of the
-/// base family it denotes: `Calibri Light` is `Calibri` at 300, `Segoe UI
-/// Semibold` is `Segoe UI` at 600, `Arial Black` is `Arial` at 900.
-///
-/// Only the suffix counts, and only a weight suffix: a stretch such as `Arial
-/// Narrow` states no weight, and a weight word inside the name — `Blackadder
-/// ITC`, `Lightning Sans` — names a family, not a member of one.
+/// Typst indexes these names under a base family. A variable suffix
+/// identifies the face itself, without specifying a weight or width.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum FamilyMember {
+    Weight(FontWeight),
+    Width(FontStretch),
+    Variable,
+}
+
+/// Resolve the base and the entire trimmed suffix together. Each fallback
+/// chain needs both. Combined styles such as `Arial Narrow Bold` do not
+/// identify a single axis and keep their original handling.
 ///
 /// TODO(no Typst name for 350): `Semilight` and `Demilight` are trimmed by the
 /// book but have no named weight the emitter can state, so they answer `None`
 /// and keep the pre-#1286 behaviour.
-pub(crate) fn weight_stated_by_family_name(font_family: &str) -> Option<FontWeight> {
+fn family_member(font_family: &str) -> Option<(&str, FamilyMember)> {
+    use FamilyMember::{Variable, Weight, Width};
+
     let requested: &str = font_family.trim();
     let base_family: &str = typographic_family(requested);
     if base_family.len() >= requested.len() {
         return None;
     }
-    let suffix: String = requested[base_family.len()..]
+    let suffix: String = requested
+        .strip_prefix(base_family)?
         .chars()
         .filter(|character| !matches!(character, ' ' | '-' | '_'))
         .map(|character| character.to_ascii_lowercase())
         .collect();
-    Some(match suffix.as_str() {
-        "thin" | "hairline" => FontWeight::THIN,
-        "extralight" | "ultralight" => FontWeight::EXTRALIGHT,
-        "light" => FontWeight::LIGHT,
-        "medium" => FontWeight::MEDIUM,
-        "semibold" | "demibold" | "demi" => FontWeight::SEMIBOLD,
-        "bold" => FontWeight::BOLD,
-        "extrabold" | "ultrabold" | "extb" => FontWeight::EXTRABOLD,
-        "black" | "heavy" => FontWeight::BLACK,
+    let member = match suffix.as_str() {
+        "thin" | "hairline" => Weight(FontWeight::THIN),
+        "extralight" | "ultralight" => Weight(FontWeight::EXTRALIGHT),
+        "light" => Weight(FontWeight::LIGHT),
+        "medium" => Weight(FontWeight::MEDIUM),
+        "semibold" | "demibold" | "demi" => Weight(FontWeight::SEMIBOLD),
+        "bold" => Weight(FontWeight::BOLD),
+        "extrabold" | "ultrabold" | "extb" => Weight(FontWeight::EXTRABOLD),
+        "black" | "heavy" => Weight(FontWeight::BLACK),
+        "ultracondensed" => Width(FontStretch::ULTRA_CONDENSED),
+        "extracondensed" => Width(FontStretch::EXTRA_CONDENSED),
+        "narrow" | "condensed" | "cond" | "cn" | "cd" => Width(FontStretch::CONDENSED),
+        "semicondensed" | "semicond" => Width(FontStretch::SEMI_CONDENSED),
+        "semiexpanded" => Width(FontStretch::SEMI_EXPANDED),
+        "expanded" | "exp" => Width(FontStretch::EXPANDED),
+        "extraexpanded" => Width(FontStretch::EXTRA_EXPANDED),
+        "ultraexpanded" => Width(FontStretch::ULTRA_EXPANDED),
+        "variable" | "var" | "vf" => Variable,
         _ => return None,
-    })
+    };
+    Some((base_family, member))
+}
+
+/// Only a pure weight suffix counts. `Calibri Light` denotes `Calibri`
+/// at 300, and the weight word in `Lightning Sans` is part of the name.
+pub(crate) fn weight_stated_by_family_name(font_family: &str) -> Option<FontWeight> {
+    match family_member(font_family)? {
+        (_, FamilyMember::Weight(weight)) => Some(weight),
+        _ => None,
+    }
 }
 
 /// The width a family name states in its style suffix, as the member of the
@@ -484,27 +512,10 @@ pub(crate) fn weight_stated_by_family_name(font_family: &str) -> Option<FontWeig
 /// Only a pure width suffix counts: `Arial Narrow Bold` states both and is
 /// left alone, as before.
 pub(crate) fn stretch_stated_by_family_name(font_family: &str) -> Option<FontStretch> {
-    let requested: &str = font_family.trim();
-    let base_family: &str = typographic_family(requested);
-    if base_family.len() >= requested.len() {
-        return None;
+    match family_member(font_family)? {
+        (_, FamilyMember::Width(stretch)) => Some(stretch),
+        _ => None,
     }
-    let suffix: String = requested[base_family.len()..]
-        .chars()
-        .filter(|character| !matches!(character, ' ' | '-' | '_'))
-        .map(|character| character.to_ascii_lowercase())
-        .collect();
-    Some(match suffix.as_str() {
-        "ultracondensed" => FontStretch::ULTRA_CONDENSED,
-        "extracondensed" => FontStretch::EXTRA_CONDENSED,
-        "narrow" | "condensed" | "cond" | "cn" | "cd" => FontStretch::CONDENSED,
-        "semicondensed" | "semicond" => FontStretch::SEMI_CONDENSED,
-        "semiexpanded" => FontStretch::SEMI_EXPANDED,
-        "expanded" | "exp" => FontStretch::EXPANDED,
-        "extraexpanded" => FontStretch::EXTRA_EXPANDED,
-        "ultraexpanded" => FontStretch::ULTRA_EXPANDED,
-        _ => return None,
-    })
 }
 
 /// Index into `book` of the face that carries `font_family` as its own name,
@@ -781,37 +792,50 @@ fn holds_repeated_variant(infos: &[typst::text::FontInfo], members: &[usize]) ->
     false
 }
 
-/// The base family a weight-suffixed request has to reach for its member:
-/// `Some("Calibri")` for `Calibri Light`, `None` for a name stating no
-/// weight.
-/// The family a variable-font request is filed under: typst 0.15 trims
-/// `Variable`, `Var` and `VF` from a face's family, so `Pretendard Variable` is
-/// indexed as `Pretendard`. Unlike a weight suffix, the suffix names the face
-/// the request means, not another member of its family.
-fn variable_font_base_family(font_family: &str) -> Option<&str> {
-    let requested: &str = font_family.trim();
-    let base_family: &str = typographic_family(requested);
-    if base_family.len() >= requested.len() {
+/// A missing member can inherit the mapping for `Arial`, for example. A
+/// base such as `Arial Rounded MT` has no entry. Use the same source order
+/// as `fallback_candidates`. A later family with the right weight cannot
+/// supply it when an earlier one already draws the text.
+fn weight_member_mapping(
+    font_family: &str,
+    base: &str,
+    weight: FontWeight,
+    context: Option<&FontSearchContext>,
+) -> Option<(FamilyClass, &'static [&'static str])> {
+    let (class, families) = table_entry(&normalized_lookup_key(base))?;
+    if let Some(context) = context {
+        if context.has_family(base)
+            || alternate_name(font_family)
+                .is_some_and(|name| installed_name(&name, context).is_some())
+        {
+            return None;
+        }
+        let first = families
+            .iter()
+            .min_by_key(|name| context.family_source_rank(name))?;
+        if !context.has_face_weight(first, weight) {
+            return None;
+        }
+    }
+    Some((class, families))
+}
+
+/// Ask for the same weight on an indexed substitute as on the original.
+/// Keep the separate rules for a full-name entry such as `Calibri Light`.
+/// The original font remains reportable as missing.
+pub(crate) fn weight_for_paint(font_family: &str) -> Option<FontWeight> {
+    let (base, FamilyMember::Weight(weight)) = family_member(font_family)? else {
+        return None;
+    };
+    if is_primary_font_available(font_family) {
+        return Some(weight);
+    }
+    if table_entry(&normalized_lookup_key(font_family)).is_some() {
         return None;
     }
-    let suffix: String = requested[base_family.len()..]
-        .chars()
-        .filter(|character| !matches!(character, ' ' | '-' | '_'))
-        .map(|character| character.to_ascii_lowercase())
-        .collect();
-    matches!(suffix.as_str(), "variable" | "var" | "vf").then_some(base_family)
-}
-
-fn weight_member_base_family(font_family: &str) -> Option<&str> {
-    weight_stated_by_family_name(font_family)?;
-    Some(typographic_family(font_family.trim()))
-}
-
-/// The base family a width-suffixed request has to reach for its member:
-/// `Some("Arial")` for `Arial Narrow`, `None` for a name stating no width.
-fn width_member_base_family(font_family: &str) -> Option<&str> {
-    stretch_stated_by_family_name(font_family)?;
-    Some(typographic_family(font_family.trim()))
+    ACTIVE_FONT_CONTEXT.with_borrow(|ctx| {
+        weight_member_mapping(font_family, base, weight, ctx.as_ref()).map(|_| weight)
+    })
 }
 
 /// What a candidate list is being built for.
@@ -826,9 +850,9 @@ fn width_member_base_family(font_family: &str) -> Option<&str> {
 /// Liberation Sans's digit advance, and a Korean footer on a host without a
 /// Korean font reported a Latin line box (issue #1213).
 ///
-/// A weight-suffixed request's base family is *not* one of those differences:
-/// both chains carry it, because the resolver walks them at the weight the
-/// name states and so lands on the same member (issue #1643).
+/// Both chains include the base of a weight member so that an installed
+/// member can supply its own metrics (issue #1643). [`weight_for_paint`]
+/// decides when a substitute should also be drawn at that weight.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum ChainPurpose {
     /// Choosing the faces Typst paints with.
@@ -845,23 +869,15 @@ fn fallback_candidates(
     let mut candidates: Vec<String> = Vec::new();
     let requested = font_family.trim();
 
-    // Typst never finds a family called `Calibri Light`: the book holds that
-    // face as `Calibri` at 300. Both chains follow the base family so the
-    // weight the run states lands on the member it names — the resolver walks
-    // this list at that weight, so a metrics lookup reads the same face the
-    // paint chain shapes with rather than the family's regular member (issues
-    // #1286 and #1643). A variable-font suffix, which typst 0.15 trims too,
-    // names the very face requested, so both follow it as well. A width
-    // member — `Arial Narrow`, filed as `Arial` at 75% — is reached the same
-    // way, at the stretch the run states beside the list.
-    let base_family: Option<&str> = variable_font_base_family(requested)
-        .or_else(|| weight_member_base_family(requested))
-        .or_else(|| {
-            width_member_base_family(requested)
-                .filter(|_| requested_family_leads(requested, context))
-        });
-    if let Some(base_family) = base_family {
-        candidates.push(base_family.to_string());
+    // Typst can index `Calibri Light` under `Calibri` at 300. Both chains
+    // need the base to reach that face (#1286 and #1643). The same applies
+    // to a variable face and to width members such as `Arial Narrow`,
+    // subject to the base family's source policy for width members.
+    let member = family_member(requested);
+    if let Some((base, kind)) = member
+        && (!matches!(kind, FamilyMember::Width(_)) || requested_family_leads(requested, context))
+    {
+        candidates.push(base.to_string());
     }
 
     if let Some(alias) = alias_family(requested)
@@ -913,14 +929,28 @@ fn fallback_candidates(
         candidates.extend(ranked.into_iter().map(|(_, _, sub)| sub.to_string()));
     };
 
-    let own_substitutes: &'static [&'static str] = substitutes(requested).unwrap_or(&[]);
-    if table_entry(&normalized_family).is_some() {
-        // The table is chosen for the look of the face itself, which the author's
-        // Word most likely had; the alternate name only for a host without it.
-        append_ranked_group(&mut candidates, own_substitutes);
+    // An alternate for the requested face comes after a direct mapping,
+    // but before one inherited from its base family (#3193).
+    let direct = table_entry(&normalized_family);
+    if direct.is_none() {
         push_alternate_name(&mut candidates);
+    }
+    let mapping = direct.or_else(|| match member {
+        Some((base, FamilyMember::Weight(weight))) => {
+            weight_member_mapping(requested, base, weight, context)
+        }
+        _ => None,
+    });
+    if let Some((class, families)) = mapping {
+        append_ranked_group(&mut candidates, families);
+        if direct.is_some() {
+            push_alternate_name(&mut candidates);
+        }
+        if purpose == ChainPurpose::Paint {
+            append_ranked_group(&mut candidates, class.substitutes());
+        }
     } else {
-        push_alternate_name(&mut candidates);
+        let own_substitutes: &'static [&'static str] = substitutes(requested).unwrap_or(&[]);
         // The application's own order, wherever the files came from.
         let group_size: usize = if has_measured_substitutes(&normalized_family) {
             1
@@ -931,9 +961,6 @@ fn fallback_candidates(
             append_ranked_group(&mut candidates, group);
         }
     }
-    if purpose == ChainPurpose::Paint {
-        append_ranked_group(&mut candidates, class_tail(&normalized_family));
-    }
 
     candidates
 }
@@ -943,7 +970,7 @@ fn fallback_candidates(
 ///
 /// The class travels with the faces because a chain of real fonts can run out.
 /// Every name here is a font a host may simply not have, and once the last one
-/// is missing the family has nothing left — see [`class_tail`] (issue #1213).
+/// is missing the family has nothing left — see [`ChainPurpose`] (issue #1213).
 fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'static str])> {
     use FamilyClass::{Monospace, SansSerif, Serif};
     Some(match normalized_family {
@@ -959,22 +986,11 @@ fn table_entry(normalized_family: &str) -> Option<(FamilyClass, &'static [&'stat
         // wrap boundaries. Reuse the bundled, reproducible sans face instead
         // of making this result depend on the host font book (issue #1472).
         "segoe ui" => (SansSerif, &["Selawik"]),
-        // `Calibri Light` is the `majorHAnsi` face of every Office theme since
-        // 2013, so it is the face every built-in `Heading N` resolves to. It
-        // needs its own entry even where Office ships it: Typst keys its font
-        // book on the family name with style suffixes trimmed, so `calibril.ttf`
-        // is indexed under `Calibri` at weight 300 and the stated name matches
-        // nothing. Without an entry the run got no chain and, through
-        // `best_face`, no metrics either — so `word_line_height_settings` left
-        // a theme-headed paragraph on Typst's glyph-tight line box and the gap
-        // below the heading came out a descender short (issue #1197).
-        //
-        // `Calibri` leads because the light member declares Calibri's own hhea
-        // line — both are 1950/-550/0 on 2048 upem — so it reproduces the line
-        // box either way. Since #1643 the chain builder adds `Calibri` to both
-        // chains for every weight-suffixed name, and the resolver picks the 300
-        // member off it; this entry stays because it also orders the substitutes
-        // a host without Calibri falls back on.
+        // A theme can specify `Calibri Light` for headings. Typst indexes
+        // that face under `Calibri` at 300, so both chains try the base
+        // family (#1643). Keep the explicit order for hosts missing Calibri.
+        // Falling through to glyph metrics shortened the gap below a
+        // heading by a descender (#1197).
         "calibri light" => (SansSerif, &["Calibri", "Carlito", "Liberation Sans"]),
         "carlito" => (SansSerif, &["Calibri", "Liberation Sans", "Arimo", "Arial"]),
         "cambria" => (Serif, &["Caladea", "Liberation Serif"]),
@@ -1266,21 +1282,6 @@ fn has_measured_substitutes(normalized_family: &str) -> bool {
         .is_some_and(|class| class.substitutes_of(application()).is_some())
 }
 
-/// The generic chain a family's own substitutes end on when Typst paints with
-/// them, so a family that exhausts them lands on its own class instead of on
-/// whatever face the engine takes by itself (issue #1213).
-///
-/// Only a family the table lists has a tail to add. One the table does not
-/// list is already answered with its class chain and nothing else, so there is
-/// nothing left to append. See [`ChainPurpose`] for why a metrics lookup gets
-/// no tail at all.
-fn class_tail(normalized_family: &str) -> &'static [&'static str] {
-    match table_entry(normalized_family) {
-        Some((class, _)) => class.substitutes(),
-        None => &[],
-    }
-}
-
 /// Return metric- or family-class-compatible substitutes for a font family.
 ///
 /// Returns `None` if no substitution is defined and the name provides no
@@ -1295,9 +1296,8 @@ fn class_tail(normalized_family: &str) -> &'static [&'static str] {
 /// document declared for the family, or failing that the one its own name
 /// suggests, except that a PowerPoint document gives a serif family the faces of
 /// a sans-serif one, as PowerPoint does. The generic tail a listed family falls
-/// back on once these are exhausted is [`class_tail`], which the chain builders
-/// append; it stands in for the class rather than for the family, so it is not
-/// reported here.
+/// back on once these are exhausted is appended by [`fallback_candidates`]
+/// for painting. That builder also applies a weight member's inherited mapping.
 pub fn substitutes(font_family: &str) -> Option<&'static [&'static str]> {
     let normalized_family = normalized_lookup_key(font_family);
     if let Some((_, families)) = table_entry(&normalized_family) {
@@ -1402,18 +1402,13 @@ fn installed_name(font_family: &str, context: &FontSearchContext) -> Option<Stri
     if let Some(family) = context.family_stating_name(font_family) {
         return Some(family);
     }
-    let requested: &str = font_family.trim();
-    let base_family: &str = typographic_family(requested);
-    let has_member: bool = if let Some(weight) = weight_stated_by_family_name(requested) {
-        context.has_face_weight(base_family, weight)
-    } else if variable_font_base_family(requested).is_some() {
-        context.has_family(base_family)
-    } else if let Some(stretch) = stretch_stated_by_family_name(requested) {
+    let (base_family, member) = family_member(font_family)?;
+    let has_member = match member {
+        FamilyMember::Weight(weight) => context.has_face_weight(base_family, weight),
+        FamilyMember::Variable => context.has_family(base_family),
         // `Arial Narrow` is `Arial` at 75%, so a face on that side of normal
         // width is enough.
-        context.has_face_toward_stretch(base_family, stretch)
-    } else {
-        false
+        FamilyMember::Width(stretch) => context.has_face_toward_stretch(base_family, stretch),
     };
     has_member.then(|| base_family.to_string())
 }
@@ -1429,7 +1424,10 @@ fn installed_name(font_family: &str, context: &FontSearchContext) -> Option<Stri
 /// members inherit the base family's source policy, so an incidental narrow
 /// face cannot bypass the same restriction.
 fn requested_family_leads(font_family: &str, context: Option<&FontSearchContext>) -> bool {
-    let policy_family: &str = width_member_base_family(font_family).unwrap_or(font_family);
+    let policy_family = match family_member(font_family) {
+        Some((base, FamilyMember::Width(_))) => base,
+        _ => font_family,
+    };
     normalized_lookup_key(policy_family) != "aptos"
         || context.is_none_or(|context| {
             context.is_user_family(policy_family) || context.is_user_family(font_family)
@@ -1774,9 +1772,9 @@ const EAST_ASIAN_FONT_RANGES: [(u32, u32); 7] = [
 
 /// The font list for `family` covering the script `text` is written in.
 ///
-/// The declared family leads, so a run naming a face that does cover its own
-/// text keeps it, followed by the other names under which the font book may
-/// file it ([`own_families`]). The script's faces come next, ahead of the family's
+/// [`own_families`] tries the declared family when permitted by
+/// [`requested_family_leads`], then other names the book may file it under.
+/// The script's faces come next, ahead of the family's
 /// substitute chain: those substitutes preserve the requested family's metrics
 /// or class, which is the wrong priority for a glyph the family does not have.
 /// Placing them first is what sent Korean text through a Chinese face that
@@ -2699,14 +2697,12 @@ pub(crate) fn document_requests_font_families(doc: &Document) -> bool {
     !visit_document_fonts(doc, &mut text_uses_context_free_fallbacks)
 }
 
-/// The face a run declaring `font_family` over `script` actually renders in, or
-/// `None` when the declared family is installed and nothing is substituted.
+/// The fallback to report for a family and script, if any.
 ///
-/// The candidate order mirrors [`font_with_fallbacks_for_text`] exactly — the
-/// script's own faces ahead of the family's substitute chain. Consulting only
-/// the substitutes named a Chinese face for Korean text that renders in Malgun
-/// Gothic, sending anyone reading the log after a substitution that never
-/// happened (issue #617).
+/// As in [`font_with_fallbacks_for_text`], script faces precede the family's
+/// substitutes. Reversing that order reported a Chinese face for Korean
+/// text drawn in Malgun Gothic (#617). Only the painter has the text to
+/// choose additional symbol and per-character fallbacks.
 fn resolve_available_fallback(
     font_family: &str,
     script: TextScript,

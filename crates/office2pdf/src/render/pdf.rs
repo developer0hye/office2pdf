@@ -1991,10 +1991,10 @@ fn best_face(family: &str) -> Option<typst::text::Font> {
 /// 1.1499em. Resolving the chain at the regular variant would read a line box
 /// 18% short (issue #1643).
 ///
-/// `explicit_weight` is the weight the *run* states on top of the name, and
-/// the heavier of the two wins — the composition `write_text_params` already
-/// emits, so the face measured is the face painted. A bold cell in `Segoe UI
-/// Semibold` paints the family's bold member, and so measures it.
+/// Metrics use the heavier of the named weight and the run's
+/// `explicit_weight`. Painting applies the same rule for an available
+/// member or an eligible substitute from the base family. Other fallbacks
+/// can omit the inferred weight (see [`super::font_subst::weight_for_paint`]).
 fn chain_variant(
     family: &str,
     explicit_weight: Option<typst::text::FontWeight>,
