@@ -1,7 +1,9 @@
+use std::collections::HashMap;
+
 use crate::ir::{BorderLineStyle, BorderSide, CellBorder, Color, LineCap, LineJoin, TextStyle};
 use crate::parser::xml_util::parse_argb_color;
 
-use super::xlsx_cells::ThemeFontSlot;
+use super::xlsx_cells::{NormalFont, ThemeFontSlot};
 
 /// Resolve a style colour, following `<color theme="N" tint="T"/>` into the
 /// workbook's colour scheme.
@@ -14,9 +16,8 @@ use super::xlsx_cells::ThemeFontSlot;
 /// including the light/dark swap on slots 0 and 1 — and applies `tint` to the
 /// resolved luminance.
 ///
-/// `theme` is `None` when the workbook ships no readable theme part; an
-/// explicit `rgb` still resolves, and a themed colour is left unset rather
-/// than guessed.
+/// The workbook reader supplies a default theme if the part is absent.
+/// Callers passing `None` here can still resolve explicit RGB values.
 pub(crate) fn resolve_style_color(
     color: &umya_spreadsheet::Color,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
@@ -52,23 +53,72 @@ pub(crate) fn border_style_to_width(style: &str) -> Option<f64> {
     }
 }
 
-/// Extract font styling from a cell's style into an IR TextStyle.
-///
-/// A cell with no style of its own uses `cellXfs[0]`, whose font is the
-/// workbook Normal font; umya reports no font for such a cell, so
-/// `normal_font` carries it in from `styles.xml` directly. Without it the
-/// renderer picks its own default family and size, and a spreadsheet in a
-/// sans-serif Normal font rendered serif (issue #462).
+/// Resolve formatted bands once per sheet. A column lookup in umya scans the
+/// dimension list, and materializing a font for every unstyled cell would grow
+/// with the full sheet even in streaming mode.
+#[derive(Default)]
+pub(super) struct CellFonts {
+    default: TextStyle,
+    rows: HashMap<u32, TextStyle>,
+    columns: HashMap<u32, TextStyle>,
+}
+
+impl CellFonts {
+    pub(super) fn new(
+        sheet: &umya_spreadsheet::Worksheet,
+        formatted_rows: impl Iterator<Item = u32>,
+        default: &TextStyle,
+        normal: Option<&NormalFont>,
+        theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    ) -> Self {
+        let rows = formatted_rows
+            .filter_map(|number| {
+                let font = sheet.get_row_dimension(&number)?.get_style().get_font()?;
+                Some((number, font_text_style(font, normal, theme)))
+            })
+            .collect();
+        let columns = sheet
+            .get_column_dimensions()
+            .iter()
+            .filter_map(|col| {
+                let font = col.get_style().get_font()?;
+                Some((*col.get_col_num(), font_text_style(font, normal, theme)))
+            })
+            .collect();
+        Self {
+            default: default.clone(),
+            rows,
+            columns,
+        }
+    }
+}
+
+/// A direct font, including one selected by an explicit `s="0"`, wins.
+/// With no direct font follow the same row and column order as indentation,
+/// then use the first cell format (issues #462, #3196).
 pub(super) fn extract_cell_text_style(
     cell: &umya_spreadsheet::Cell,
-    normal_font: Option<&super::xlsx_cells::NormalFont>,
+    fonts: &CellFonts,
+    normal_font: Option<&NormalFont>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
 ) -> TextStyle {
-    let style = cell.get_style();
-    let Some(font) = style.get_font() else {
-        return normal_font_text_style(normal_font);
-    };
+    if let Some(font) = cell.get_style().get_font() {
+        return font_text_style(font, normal_font, theme);
+    }
+    let coord = cell.get_coordinate();
+    fonts
+        .rows
+        .get(coord.get_row_num())
+        .or_else(|| fonts.columns.get(coord.get_col_num()))
+        .unwrap_or(&fonts.default)
+        .clone()
+}
 
+fn font_text_style(
+    font: &umya_spreadsheet::Font,
+    normal_font: Option<&NormalFont>,
+    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+) -> TextStyle {
     let bold = if *font.get_bold() { Some(true) } else { None };
     let italic = if *font.get_italic() { Some(true) } else { None };
     // Font::get_underline() reads the raw enum value, whose library default is
@@ -84,11 +134,9 @@ pub(super) fn extract_cell_text_style(
         None
     };
 
-    // A font the cell style names wins; otherwise the cell inherits the
-    // workbook Normal font. Calibri is not special-cased: it is the most
-    // common Normal font, and dropping it left those workbooks to the
-    // renderer's serif default (issue #462). Either way the face is the one
-    // Excel resolves: a `<scheme>` defers it to the theme (issue #1380).
+    // The selected font can omit its family or size. Fill those gaps from
+    // Normal, including Calibri (issue #462). A named scheme font takes the
+    // face of the theme slot when available (issue #1380).
     let font_name: &str = font.get_name();
     let font_family: Option<String> = if font_name.is_empty() {
         normal_font.map(|normal| normal.resolved_family().to_string())
@@ -138,18 +186,6 @@ pub(super) fn extract_cell_text_style(
         pair_kerning: None,
         // Nor any ligature property (issue #2205).
         ligatures: None,
-    }
-}
-
-/// The text style a cell inherits when its own style names no font at all.
-fn normal_font_text_style(normal_font: Option<&super::xlsx_cells::NormalFont>) -> TextStyle {
-    let Some(normal) = normal_font else {
-        return TextStyle::default();
-    };
-    TextStyle {
-        font_family: Some(normal.resolved_family().to_string()),
-        font_size: Some(normal.size_pt),
-        ..TextStyle::default()
     }
 }
 

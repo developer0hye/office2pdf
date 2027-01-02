@@ -125,10 +125,9 @@ fn heading_cell(text: String, text_style: TextStyle, border: CellBorder) -> Tabl
     }
 }
 
-/// GT: heading digits and letters are the workbook Normal face at the Normal
-/// size (Verdana Regular 10pt on the measured sheets), pure black, not bold —
-/// the same face and size as default cell text, so a theme-scheme Normal font
-/// puts them in the face it resolves to (issue #1380).
+/// Heading digits and letters use the resolved Normal face and size (Verdana
+/// Regular 10pt on the measured sheets), in regular black. This follows the
+/// grid font's theme scheme independently of the cell formats (issue #1380).
 fn heading_text_style(normal_font: Option<&NormalFont>) -> TextStyle {
     TextStyle {
         font_family: normal_font.map(|font| font.resolved_family().to_string()),

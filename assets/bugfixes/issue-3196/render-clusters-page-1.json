@@ -1,0 +1,215 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 246.528,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 33.12,
+        "x": 37.44,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-fb5650d2f182",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 242.1504,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 35.52,
+        "x": 37.44,
+        "y": 150.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-1a0ced2bcd22",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 236.8512,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 33.12,
+        "x": 37.44,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-6d92a2256651",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 230.1696,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 35.52,
+        "x": 37.44,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-a861f84752db",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 220.7232,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 32.16,
+        "x": 36.96,
+        "y": 114.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-235f2630ea78",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 208.0512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 32.64,
+        "x": 70.08,
+        "y": 115.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-297f88e2146b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 207.8208,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 31.68,
+        "x": 37.44,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-cff87791bf2f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 200.6784,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 32.64,
+        "x": 70.08,
+        "y": 61.44
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-b1e063432d05",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 99.9936,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 13.44,
+        "x": 77.28,
+        "y": 96.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-10ff47ef2fe4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 94.464,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 13.44,
+        "x": 77.28,
+        "y": 150.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-5aafe88f2585",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 76.032,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 10.08,
+        "x": 71.52,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-ec21fb5c4542",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 55.9872,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.08,
+        "x": 71.52,
+        "y": 78.72
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "All six starts sit 2.008pt right and 1.287pt low against Calc. The same offset occurs on the explicit control. The face and emphasis agree in the inspected crops."
+      },
+      "id": "p1-0be3df14a4d4",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 12,
+    "duplicate": 0,
+    "total": 12,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

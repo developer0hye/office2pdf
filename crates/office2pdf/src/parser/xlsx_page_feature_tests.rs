@@ -1267,7 +1267,7 @@ fn test_hf_code_midway_splits_the_section() {
 }
 
 /// A header/footer run before the format string's first `&"Font"` code takes
-/// the workbook's Normal font, as an unstyled cell does. Leaving it unset sent
+/// the workbook's Normal font. Leaving it unset sent
 /// it to the renderer's ambient default — a serif — so the Gantt template of
 /// issue #841 printed the run ahead of its `&"Aptos"` code in a serif nothing
 /// else on the sheet used (issue #951).
