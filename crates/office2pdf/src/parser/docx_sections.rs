@@ -15,8 +15,9 @@ use crate::ir::{
 use super::automatic_colors::{resolve_automatic_colors_in, resolve_in_story_paragraph};
 use super::contexts::{
     AnchorAxisPlacement, AnchorPlacement, BidiStyles, DocxConversionContext, DrawingMetadata,
-    DrawingShapeContext, InlineGroupExtent, PictureCropContext, anchor_frame, anchor_frame_align,
-    doc_pr_states_hidden, horizontal_rule, scan_story_bidi_paragraphs,
+    DrawingShapeContext, InlineGroupExtent, PictureCropContext, RelativeBoxSize, anchor_frame,
+    anchor_frame_align, doc_pr_states_hidden, horizontal_rule, scan_relative_sizes,
+    scan_story_bidi_paragraphs,
 };
 use super::lists::NumberingContext;
 use super::media::{
@@ -36,11 +37,67 @@ use crate::parser::docx_story_scans;
 use crate::parser::pptx::ThemeLineStyle;
 use crate::parser::units::twips_to_pt;
 
+/// A story can be reused on pages of different sizes. Keep its original
+/// dimensions until the section selects it, including through inheritance.
+#[derive(Debug, Default, Clone)]
+struct StoryTemplate {
+    content: HeaderFooter,
+    relative: Vec<StoryBox>,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct StoryBox {
+    target: StoryTarget,
+    size: RelativeBoxSize,
+    vertical_insets: f64,
+}
+
+#[derive(Debug, Clone, Copy)]
+enum StoryTarget {
+    Shape(usize),
+    Paragraph(usize),
+}
+
+impl StoryTemplate {
+    fn for_section(&self, page: PageSize, margins: Margins) -> HeaderFooter {
+        let mut content = self.content.clone();
+        for item in &self.relative {
+            let frame = match item.target {
+                StoryTarget::Shape(index) => &mut content.shapes[index].frame,
+                StoryTarget::Paragraph(index) => {
+                    let Some(frame) = content.paragraphs[index].frame.as_mut() else {
+                        continue;
+                    };
+                    frame
+                }
+            };
+            let (width, height) = item
+                .size
+                .resolve((page, margins), frame.text_clip_height.is_some());
+            if let Some(width) = width {
+                // Paragraph frames use the inner width. The box behind the
+                // text has zero insets and paints across the full width.
+                frame.width = Some((width - frame.inset_left - frame.inset_right).max(0.0));
+            }
+            if let Some(height) = height {
+                frame.height = Some(height);
+                frame.text_clip_height = Some((height - item.vertical_insets).max(0.0));
+            }
+            if let StoryTarget::Shape(index) = item.target {
+                let shape = &mut content.shapes[index];
+                shape.width = width.unwrap_or(shape.width);
+                shape.height = height.unwrap_or(shape.height);
+            }
+        }
+        content
+    }
+}
+
 /// Parsed header/footer assets addressed by relationship ID.
 #[derive(Default)]
 pub(super) struct HeaderFooterAssets {
-    headers: HashMap<String, HeaderFooter>,
-    footers: HashMap<String, HeaderFooter>,
+    headers: HashMap<String, StoryTemplate>,
+    footers: HashMap<String, StoryTemplate>,
 }
 
 pub(super) struct SectionHeaderFooterInputs<'a> {
@@ -59,12 +116,12 @@ pub(super) struct SectionHeaderFooterInputs<'a> {
 /// `first` story passes through a section without `w:titlePg` (issue #2224).
 #[derive(Debug, Clone, Default)]
 pub(super) struct LinkedStories {
-    header: Option<HeaderFooter>,
-    footer: Option<HeaderFooter>,
-    first_header: Option<HeaderFooter>,
-    first_footer: Option<HeaderFooter>,
-    even_header: Option<HeaderFooter>,
-    even_footer: Option<HeaderFooter>,
+    header: Option<StoryTemplate>,
+    footer: Option<StoryTemplate>,
+    first_header: Option<StoryTemplate>,
+    first_footer: Option<StoryTemplate>,
+    even_header: Option<StoryTemplate>,
+    even_footer: Option<StoryTemplate>,
 }
 
 /// What a header or footer paragraph resolves its unstated paragraph
@@ -515,22 +572,24 @@ pub(super) fn build_flow_page_from_section(
     }
 
     let inherited: &LinkedStories = header_footer.inherited;
-    let finish_header = |header: Option<HeaderFooter>| -> Option<HeaderFooter> {
-        header.map(|mut header| {
+    let finish_header = |template: Option<StoryTemplate>| {
+        template.map(|mut story| {
+            let header = &mut story.content;
             header.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.header));
             header.body_keeps_margin = section_prop.page_margin.top < 0;
-            apply_doc_default_text_style(&mut header, doc_default_style);
-            resolve_hf_overlay_page_positions(&mut header, &size, &margins, false);
-            header
+            apply_doc_default_text_style(header, doc_default_style);
+            resolve_hf_overlay_page_positions(header, &size, &margins, false);
+            story
         })
     };
-    let finish_footer = |footer: Option<HeaderFooter>| -> Option<HeaderFooter> {
-        footer.map(|mut footer| {
+    let finish_footer = |template: Option<StoryTemplate>| {
+        template.map(|mut story| {
+            let footer = &mut story.content;
             footer.distance_from_edge = Some(twips_to_pt(section_prop.page_margin.footer));
             footer.body_keeps_margin = section_prop.page_margin.bottom < 0;
-            apply_doc_default_text_style(&mut footer, doc_default_style);
-            resolve_hf_overlay_page_positions(&mut footer, &size, &margins, true);
-            footer
+            apply_doc_default_text_style(footer, doc_default_style);
+            resolve_hf_overlay_page_positions(footer, &size, &margins, true);
+            story
         })
     };
     let assets: &HeaderFooterAssets = header_footer.assets;
@@ -578,28 +637,32 @@ pub(super) fn build_flow_page_from_section(
             inherited.even_footer.as_ref(),
         )),
     };
+    // A linked table or picture keeps its original page coordinates.
+    // Resolve just the relative text boxes afresh on the selected copy.
+    let select =
+        |story: &Option<StoryTemplate>| story.as_ref().map(|s| s.for_section(size, margins));
     // `w:titlePg` shows the `first` stories on the section's first page. Where
     // none is linked, that page is blank: Word's references print no header or
     // footer there, not the default one (issue #2224).
     let first_header: Option<HeaderFooter> = section_prop
         .title_pg
-        .then(|| linked.first_header.clone().unwrap_or_default());
+        .then(|| select(&linked.first_header).unwrap_or_default());
     let first_footer: Option<HeaderFooter> = section_prop
         .title_pg
-        .then(|| linked.first_footer.clone().unwrap_or_default());
+        .then(|| select(&linked.first_footer).unwrap_or_default());
     // `w:evenAndOddHeaders` does the same for the even pages (issue #2914).
     let even_pages: Option<EvenPageStories> =
         header_footer.even_pages_differ.then(|| EvenPageStories {
-            header: linked.even_header.clone(),
-            footer: linked.even_footer.clone(),
+            header: select(&linked.even_header),
+            footer: select(&linked.even_footer),
         });
 
     let flow_page = FlowPage {
         size,
         margins,
         content,
-        header: linked.header.clone(),
-        footer: linked.footer.clone(),
+        header: select(&linked.header),
+        footer: select(&linked.footer),
         first_header,
         first_footer,
         even_pages,
@@ -740,7 +803,7 @@ fn convert_docx_header(
     simple_fields: &[Vec<SimpleFieldMarker>],
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
-) -> Option<HeaderFooter> {
+) -> Option<StoryTemplate> {
     convert_docx_header_with_context(
         header,
         images,
@@ -762,10 +825,7 @@ fn convert_docx_header_with_context(
     parts: StoryParts<'_>,
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
-) -> Option<HeaderFooter> {
-    let mut context = parts.story_context(styles);
-    let hyperlinks: HashMap<String, String> = HashMap::new();
-    let mut shapes = parts.anchored_shapes(anchors, images, styles);
+) -> Option<StoryTemplate> {
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
     for child in &header.children {
         match child {
@@ -778,78 +838,14 @@ fn convert_docx_header_with_context(
             }
         }
     }
-    let mut source_to_rendered_paragraphs: Vec<usize> = Vec::new();
-    let mut paragraphs: Vec<HeaderFooterParagraph> = Vec::new();
-    let mut index: usize = 0;
-    for child in story_children {
-        let paragraph = match child {
-            StoryChild::Table(table) => {
-                shapes.push(convert_hf_table(
-                    table,
-                    paragraphs.len(),
-                    images,
-                    &hyperlinks,
-                    styles.style_map,
-                    &mut context.tables,
-                ));
-                continue;
-            }
-            StoryChild::Paragraph(paragraph) => paragraph,
-        };
-        source_to_rendered_paragraphs.push(paragraphs.len());
-        let mut converted: HeaderFooterParagraph = convert_hf_paragraph(
-            paragraph,
-            images,
-            paragraph_metadata
-                .bidi_paragraphs
-                .get(index)
-                .copied()
-                .unwrap_or(false),
-            paragraph_metadata
-                .simple_fields
-                .get(index)
-                .map(Vec::as_slice)
-                .unwrap_or(&[]),
-            styles,
-            Some(&context),
-            &mut shapes,
-        );
-        attach_story_horizontal_rule(
-            &mut converted,
-            paragraph_metadata
-                .horizontal_rules
-                .get(index)
-                .map(Vec::as_slice)
-                .unwrap_or(&[]),
-        );
-        let anchor_paragraph_index: usize = paragraphs.len();
-        paragraphs.push(converted);
-        paragraphs.extend(convert_hf_anchored_text_boxes(
-            paragraph,
-            anchor_paragraph_index,
-            anchors
-                .iter()
-                .filter(|anchor| anchor.story_paragraph_index == Some(index)),
-            images,
-            styles,
-            parts,
-            &mut shapes,
-        ));
-        index += 1;
-    }
-    remap_hf_shape_paragraph_indices(&mut shapes, &source_to_rendered_paragraphs);
-    // A story that draws only a decorative banner has no paragraph worth
-    // keeping but is still not empty (issue #961).
-    if paragraphs.is_empty() && shapes.is_empty() {
-        return None;
-    }
-    Some(HeaderFooter {
-        paragraphs,
-        distance_from_edge: None,
-        body_keeps_margin: false,
-        sheet_print_scale: None,
-        shapes,
-    })
+    convert_story_children(
+        story_children,
+        images,
+        paragraph_metadata,
+        parts,
+        anchors,
+        styles,
+    )
 }
 
 fn convert_docx_footer(
@@ -859,7 +855,7 @@ fn convert_docx_footer(
     simple_fields: &[Vec<SimpleFieldMarker>],
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
-) -> Option<HeaderFooter> {
+) -> Option<StoryTemplate> {
     convert_docx_footer_with_context(
         footer,
         images,
@@ -931,11 +927,12 @@ impl StoryParts<'_> {
         anchors: &[HfAnchorBox],
         images: &ImageMap,
         styles: HeaderFooterStyleContext<'_>,
+        relative: &mut Vec<StoryBox>,
     ) -> Vec<HeaderFooterShape> {
         // Group paragraphs and drawings have separate cursors so they cannot
         // take the next table's scan entries. Share theme and style scans across groups.
         let mut context = None;
-        hf_anchored_shapes(anchors, || {
+        hf_anchored_shapes(anchors, relative, || {
             let context = context.get_or_insert_with(|| {
                 let groups = anchors
                     .iter()
@@ -1048,10 +1045,7 @@ fn convert_docx_footer_with_context(
     parts: StoryParts<'_>,
     anchors: &[HfAnchorBox],
     styles: HeaderFooterStyleContext<'_>,
-) -> Option<HeaderFooter> {
-    let mut context = parts.story_context(styles);
-    let hyperlinks: HashMap<String, String> = HashMap::new();
-    let mut shapes = parts.anchored_shapes(anchors, images, styles);
+) -> Option<StoryTemplate> {
     let mut story_children: Vec<StoryChild<'_>> = Vec::new();
     for child in &footer.children {
         match child {
@@ -1064,15 +1058,38 @@ fn convert_docx_footer_with_context(
             }
         }
     }
+    convert_story_children(
+        story_children,
+        images,
+        paragraph_metadata,
+        parts,
+        anchors,
+        styles,
+    )
+}
+
+/// Both story types record relative dimensions against the shapes and
+/// paragraphs that survive conversion, including those inside content controls.
+fn convert_story_children(
+    story_children: Vec<StoryChild<'_>>,
+    images: &ImageMap,
+    paragraph_metadata: StoryParagraphMetadata<'_>,
+    parts: StoryParts<'_>,
+    anchors: &[HfAnchorBox],
+    styles: HeaderFooterStyleContext<'_>,
+) -> Option<StoryTemplate> {
+    let mut context = parts.story_context(styles);
+    let hyperlinks: HashMap<String, String> = HashMap::new();
+    let mut story = StoryTemplate::default();
+    story.content.shapes = parts.anchored_shapes(anchors, images, styles, &mut story.relative);
     let mut source_to_rendered_paragraphs: Vec<usize> = Vec::new();
-    let mut paragraphs: Vec<HeaderFooterParagraph> = Vec::new();
     let mut index: usize = 0;
     for child in story_children {
         let paragraph = match child {
             StoryChild::Table(table) => {
-                shapes.push(convert_hf_table(
+                story.content.shapes.push(convert_hf_table(
                     table,
-                    paragraphs.len(),
+                    story.content.paragraphs.len(),
                     images,
                     &hyperlinks,
                     styles.style_map,
@@ -1082,7 +1099,7 @@ fn convert_docx_footer_with_context(
             }
             StoryChild::Paragraph(paragraph) => paragraph,
         };
-        source_to_rendered_paragraphs.push(paragraphs.len());
+        source_to_rendered_paragraphs.push(story.content.paragraphs.len());
         let mut converted: HeaderFooterParagraph = convert_hf_paragraph(
             paragraph,
             images,
@@ -1098,7 +1115,7 @@ fn convert_docx_footer_with_context(
                 .unwrap_or(&[]),
             styles,
             Some(&context),
-            &mut shapes,
+            &mut story.content.shapes,
         );
         attach_story_horizontal_rule(
             &mut converted,
@@ -1108,9 +1125,9 @@ fn convert_docx_footer_with_context(
                 .map(Vec::as_slice)
                 .unwrap_or(&[]),
         );
-        let anchor_paragraph_index: usize = paragraphs.len();
-        paragraphs.push(converted);
-        paragraphs.extend(convert_hf_anchored_text_boxes(
+        let anchor_paragraph_index: usize = story.content.paragraphs.len();
+        story.content.paragraphs.push(converted);
+        append_hf_anchored_text_boxes(
             paragraph,
             anchor_paragraph_index,
             anchors
@@ -1119,23 +1136,17 @@ fn convert_docx_footer_with_context(
             images,
             styles,
             parts,
-            &mut shapes,
-        ));
+            &mut story,
+        );
         index += 1;
     }
-    remap_hf_shape_paragraph_indices(&mut shapes, &source_to_rendered_paragraphs);
+    remap_hf_shape_paragraph_indices(&mut story.content.shapes, &source_to_rendered_paragraphs);
     // A story that draws only a decorative banner has no paragraph worth
     // keeping but is still not empty (issue #961).
-    if paragraphs.is_empty() && shapes.is_empty() {
+    if story.content.paragraphs.is_empty() && story.content.shapes.is_empty() {
         return None;
     }
-    Some(HeaderFooter {
-        paragraphs,
-        distance_from_edge: None,
-        body_keeps_margin: false,
-        sheet_print_scale: None,
-        shapes,
-    })
+    Some(story)
 }
 
 /// Give a header or footer paragraph whose only content is one horizontal
@@ -1654,8 +1665,8 @@ fn linked_header(
     own: Option<&(String, docx_rs::Header)>,
     assets: &HeaderFooterAssets,
     styles: HeaderFooterStyleContext<'_>,
-    inherited: Option<&HeaderFooter>,
-) -> Option<HeaderFooter> {
+    inherited: Option<&StoryTemplate>,
+) -> Option<StoryTemplate> {
     reference
         .and_then(|reference| assets.headers.get(&reference.id).cloned())
         .or_else(|| {
@@ -1672,8 +1683,8 @@ fn linked_footer(
     own: Option<&(String, docx_rs::Footer)>,
     assets: &HeaderFooterAssets,
     styles: HeaderFooterStyleContext<'_>,
-    inherited: Option<&HeaderFooter>,
-) -> Option<HeaderFooter> {
+    inherited: Option<&StoryTemplate>,
+) -> Option<StoryTemplate> {
     reference
         .and_then(|reference| assets.footers.get(&reference.id).cloned())
         .or_else(|| {
@@ -2028,6 +2039,7 @@ const DEFAULT_VERTICAL_INSET_PT: f64 = 3.6;
 /// drawings of the story paragraph that holds them (issues #847, #2852).
 #[derive(Debug, Clone, Default)]
 struct HfAnchorBox {
+    relative_size: RelativeBoxSize,
     width_pt: Option<f64>,
     height_pt: Option<f64>,
     horizontal: HfAnchorAxis,
@@ -2255,6 +2267,18 @@ impl HfAnchorBox {
         self.shape.as_ref().and_then(|shape| shape.fill)
     }
 
+    /// An anchor contributes its paint, text, or both. Record only items
+    /// actually emitted, as skipped drawings have no corresponding frame.
+    fn record_size(&self, relative: &mut Vec<StoryBox>, target: StoryTarget) {
+        if self.relative_size.is_set() && self.text_box_content.is_some() {
+            relative.push(StoryBox {
+                target,
+                size: self.relative_size,
+                vertical_insets: self.top_inset_pt + self.bottom_inset_pt,
+            });
+        }
+    }
+
     /// The frame of this drawing's text, whose column the box's own padding
     /// narrows and shifts.
     fn to_text_frame(&self, anchor_paragraph_index: usize) -> HeaderFooterFrame {
@@ -2309,6 +2333,7 @@ impl HfAnchorBox {
 /// drawn there, with its table.
 fn hf_anchored_shapes(
     anchors: &[HfAnchorBox],
+    relative: &mut Vec<StoryBox>,
     mut next_group: impl FnMut() -> Option<HeaderFooterShapeContent>,
 ) -> Vec<HeaderFooterShape> {
     anchors
@@ -2319,14 +2344,22 @@ fn hf_anchored_shapes(
                 Some(_) => next_group()?,
                 None => HeaderFooterShapeContent::Shape(anchor.shape.clone()?),
             };
-            Some(HeaderFooterShape {
-                content,
-                width: anchor.width_pt?,
-                height: anchor.height_pt?,
-                frame: anchor.to_shape_frame(),
-                behind_text: anchor.behind_doc,
-                story_position: None,
-            })
+            Some((
+                anchor,
+                HeaderFooterShape {
+                    content,
+                    width: anchor.width_pt?,
+                    height: anchor.height_pt?,
+                    frame: anchor.to_shape_frame(),
+                    behind_text: anchor.behind_doc,
+                    story_position: None,
+                },
+            ))
+        })
+        .enumerate()
+        .map(|(index, (anchor, shape))| {
+            anchor.record_size(relative, StoryTarget::Shape(index));
+            shape
         })
         .collect()
 }
@@ -2362,16 +2395,15 @@ fn remap_hf_shape_paragraph_index(
 ///
 /// A box that holds a table goes to `shapes` instead, whole: its paragraphs and
 /// tables follow one another inside it (issue #2932).
-fn convert_hf_anchored_text_boxes<'a>(
+fn append_hf_anchored_text_boxes<'a>(
     paragraph: &docx_rs::Paragraph,
     anchor_paragraph_index: usize,
     mut anchors: impl Iterator<Item = &'a HfAnchorBox>,
     images: &ImageMap,
     styles: HeaderFooterStyleContext<'_>,
     parts: StoryParts<'_>,
-    shapes: &mut Vec<HeaderFooterShape>,
-) -> Vec<HeaderFooterParagraph> {
-    let mut framed: Vec<HeaderFooterParagraph> = Vec::new();
+    story: &mut StoryTemplate,
+) {
     for child in &paragraph.children {
         let docx_rs::ParagraphChild::Run(run) = child else {
             continue;
@@ -2400,7 +2432,13 @@ fn convert_hf_anchored_text_boxes<'a>(
                 .iter()
                 .any(|child| matches!(child, docx_rs::TextBoxContentChild::Table(_)))
             {
-                shapes.extend(convert_hf_text_box(text_box, anchor, images, styles, parts));
+                if let Some(shape) = convert_hf_text_box(text_box, anchor, images, styles, parts) {
+                    anchor.record_size(
+                        &mut story.relative,
+                        StoryTarget::Shape(story.content.shapes.len()),
+                    );
+                    story.content.shapes.push(shape);
+                }
                 continue;
             }
             let frame: HeaderFooterFrame = anchor.to_text_frame(anchor_paragraph_index);
@@ -2424,11 +2462,12 @@ fn convert_hf_anchored_text_boxes<'a>(
                 }
                 resolve_in_story_paragraph(&mut converted, anchor.fill());
                 converted.frame = Some(frame.clone());
-                framed.push(converted);
+                let index = story.content.paragraphs.len();
+                anchor.record_size(&mut story.relative, StoryTarget::Paragraph(index));
+                story.content.paragraphs.push(converted);
             }
         }
     }
-    framed
 }
 
 /// The text box of one anchored drawing with everything in it.
@@ -2602,6 +2641,7 @@ fn scan_hf_anchors(
 
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut anchors: Vec<HfAnchorBox> = Vec::new();
+    let sizes = scan_relative_sizes(xml);
     let links = super::contexts::linked_text_box_ids(xml);
     let mut current: Option<HfAnchorBox> = None;
     // Which of the two `<wp:positionH>`/`<wp:positionV>` subtrees the scan is
@@ -2636,6 +2676,7 @@ fn scan_hf_anchors(
                             && matches!(attribute.value.as_ref(), b"1" | b"true")
                     });
                     current = Some(HfAnchorBox {
+                        relative_size: sizes.get(&start).copied().unwrap_or_default(),
                         behind_doc,
                         story_paragraph_index,
                         // Only `wrap="none"` turns wrapping off, so a box that
@@ -3179,7 +3220,7 @@ fn read_hf_run_child(
 }
 
 /// Extract page size and margins from DOCX section properties.
-fn extract_page_setup(
+pub(super) fn extract_page_setup(
     section_prop: &docx_rs::SectionProperty,
     gutter_at_top: bool,
 ) -> (PageSize, Margins) {
@@ -3401,7 +3442,7 @@ mod anchor_tests {
     fn a_fill_only_header_banner_is_scanned_as_a_shape() {
         let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme(), &[]);
         assert_eq!(anchors.len(), 1, "one anchored shape: {anchors:?}");
-        let shapes = hf_anchored_shapes(&anchors, || unreachable!());
+        let shapes = hf_anchored_shapes(&anchors, &mut Vec::new(), || unreachable!());
         assert_eq!(shapes.len(), 1, "the banner is drawable: {shapes:?}");
         let banner = &shapes[0];
 
@@ -3450,7 +3491,7 @@ mod anchor_tests {
             ..ThemeLineStyle::default()
         });
         let anchors = scan_hf_anchors(&footer, &accent_theme(), &theme_lines);
-        let shapes = hf_anchored_shapes(&anchors, || unreachable!());
+        let shapes = hf_anchored_shapes(&anchors, &mut Vec::new(), || unreachable!());
         let HeaderFooterShapeContent::Shape(shape) = &shapes.first()?.content else {
             panic!("a drawing shape");
         };
@@ -3622,7 +3663,7 @@ mod anchor_tests {
     #[test]
     fn the_banner_gradient_resolves_its_scheme_stops() {
         let anchors = scan_hf_anchors(HEADER_BANNER, &accent_theme(), &[]);
-        let shapes = hf_anchored_shapes(&anchors, || unreachable!());
+        let shapes = hf_anchored_shapes(&anchors, &mut Vec::new(), || unreachable!());
         let HeaderFooterShapeContent::Shape(shape) = &shapes[0].content else {
             panic!("a decorative banner shape");
         };
@@ -3811,7 +3852,7 @@ mod structured_tag_tests {
         let converted = convert_docx_header(&header, &ImageMap::new(), &[], &[], styles)
             .expect("header SDT paragraph should be retained");
 
-        assert!(contains_page_number(&converted));
+        assert!(contains_page_number(&converted.content));
     }
 
     #[test]
@@ -3836,7 +3877,7 @@ mod structured_tag_tests {
         let converted = convert_docx_footer(&footer, &ImageMap::new(), &[], &[], &[], styles)
             .expect("footer SDT paragraph should be retained");
 
-        assert!(contains_page_number(&converted));
+        assert!(contains_page_number(&converted.content));
     }
 }
 

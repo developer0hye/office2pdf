@@ -1,0 +1,26 @@
+{
+  "name": "issue-3218-outside-text-box",
+  "base": "../../tests/fixtures/docx/issue-3218-outside-text-box.docx",
+  "part": "word/document.xml",
+  "factor": "Left margin in twips",
+  "variants": [
+    {
+      "value": "960",
+      "find": "w:left=\"720\"",
+      "replace": "w:left=\"960\"",
+      "count": 1
+    },
+    {
+      "value": "1200",
+      "find": "w:left=\"720\"",
+      "replace": "w:left=\"1200\"",
+      "count": 1
+    },
+    {
+      "value": "1440",
+      "find": "w:left=\"720\"",
+      "replace": "w:left=\"1440\"",
+      "count": 1
+    }
+  ]
+}

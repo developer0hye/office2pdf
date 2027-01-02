@@ -1,0 +1,26 @@
+{
+  "name": "issue-3216-page-text-box",
+  "base": "../../tests/fixtures/docx/issue-3216-page-text-box.docx",
+  "part": "word/document.xml",
+  "factor": "Relative page width in thousandths of a percent",
+  "variants": [
+    {
+      "value": "0",
+      "find": "<wp14:pctWidth>50000</wp14:pctWidth>",
+      "replace": "<wp14:pctWidth>0</wp14:pctWidth>",
+      "count": 1
+    },
+    {
+      "value": "40000",
+      "find": "<wp14:pctWidth>50000</wp14:pctWidth>",
+      "replace": "<wp14:pctWidth>40000</wp14:pctWidth>",
+      "count": 1
+    },
+    {
+      "value": "100000",
+      "find": "<wp14:pctWidth>50000</wp14:pctWidth>",
+      "replace": "<wp14:pctWidth>100000</wp14:pctWidth>",
+      "count": 1
+    }
+  ]
+}

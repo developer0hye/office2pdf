@@ -1,0 +1,26 @@
+{
+  "name": "issue-3219-linked-header-box",
+  "base": "../../tests/fixtures/docx/issue-3219-linked-header-box.docx",
+  "part": "word/document.xml",
+  "factor": "Final section page width in twips",
+  "variants": [
+    {
+      "value": "7200",
+      "find": "w:w=\"10800\"",
+      "replace": "w:w=\"7200\"",
+      "count": 1
+    },
+    {
+      "value": "8640",
+      "find": "w:w=\"10800\"",
+      "replace": "w:w=\"8640\"",
+      "count": 1
+    },
+    {
+      "value": "12600",
+      "find": "w:w=\"10800\"",
+      "replace": "w:w=\"12600\"",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "issue-3215-relative-text-box",
+  "base": "../../tests/fixtures/docx/issue-3215-relative-text-box.docx",
+  "part": "word/document.xml",
+  "factor": "Relative width in thousandths of a percent",
+  "variants": [
+    {
+      "value": "0",
+      "find": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>50000</wp14:pctWidth></wp14:sizeRelH>",
+      "replace": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>0</wp14:pctWidth></wp14:sizeRelH>",
+      "count": 1
+    },
+    {
+      "value": "25000",
+      "find": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>50000</wp14:pctWidth></wp14:sizeRelH>",
+      "replace": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>25000</wp14:pctWidth></wp14:sizeRelH>",
+      "count": 1
+    },
+    {
+      "value": "75000",
+      "find": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>50000</wp14:pctWidth></wp14:sizeRelH>",
+      "replace": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>75000</wp14:pctWidth></wp14:sizeRelH>",
+      "count": 1
+    },
+    {
+      "value": "100000",
+      "find": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>50000</wp14:pctWidth></wp14:sizeRelH>",
+      "replace": "<wp14:sizeRelH relativeFrom=\"margin\"><wp14:pctWidth>100000</wp14:pctWidth></wp14:sizeRelH>",
+      "count": 1
+    }
+  ]
+}

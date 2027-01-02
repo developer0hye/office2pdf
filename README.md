@@ -374,6 +374,15 @@ boxes in the body, grouped labels and anchored boxes in headers and
 footers. Linked boxes still keep the story in the first box (#2970).
 Growing a shape to fit its text remains open (#2965).
 
+Top-level anchored DOCX text boxes in the body, headers and footers can
+use a percentage of the page, the area between its margins or a named
+left, right, top or bottom margin. Each section uses its own page setup.
+A positive percentage in `wp14:sizeRelH` sets the width before text wraps.
+`wp14:sizeRelV` sets the height only for unlinked `a:noAutofit` boxes.
+Linked boxes keep their stored height (#2970). A missing or zero percentage
+leaves that dimension unchanged. Inside and outside margin sizes still
+use the stored dimension (#3218).
+
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit the rotation of anchored DOCX pictures.

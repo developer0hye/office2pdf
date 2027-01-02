@@ -31,9 +31,9 @@ pub struct HeaderFooter {
 pub struct HeaderFooterShape {
     pub content: HeaderFooterShapeContent,
     pub frame: HeaderFooterFrame,
-    /// On-page size in points. Drawing shapes use `wp:extent`; pictures
-    /// their image's size; tables converted column widths and declared row
-    /// heights.
+    /// On-page size in points. Drawings use `wp:extent` with supported
+    /// relative text box dimensions resolved for this section. Pictures use the
+    /// image size and tables use converted column widths and row heights.
     pub width: f64,
     pub height: f64,
     /// Drawing-shape and picture z-order from `<wp:anchor behindDoc="1">`,
@@ -1395,7 +1395,9 @@ impl FloatingImageVerticalAnchor {
 pub struct FloatingTextBox {
     pub content: Vec<Block>,
     pub wrap_mode: WrapMode,
+    /// On-page width in points after applying a supported relative width.
     pub width: f64,
+    /// On-page height in points after applying a supported fixed-box percentage.
     pub height: f64,
     /// Single background colour. Standalone Word text boxes use the pattern
     /// background or the first gradient stop for complex fills.

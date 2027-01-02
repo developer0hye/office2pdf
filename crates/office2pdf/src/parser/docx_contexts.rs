@@ -34,6 +34,8 @@ mod paragraph_mark;
 mod paragraph_shading;
 #[path = "docx_context_picture.rs"]
 mod picture;
+#[path = "docx_context_relative_size.rs"]
+mod relative_size;
 #[path = "docx_context_run_scan.rs"]
 mod run_scan;
 #[path = "docx_context_table_header.rs"]
@@ -76,6 +78,7 @@ pub(super) use paragraph_shading::{ParagraphShadingContext, scan_style_paragraph
 pub(super) use picture::{
     AnchorAxisPlacement, AnchorPlacement, DrawingMetadata, PictureCropContext, doc_pr_states_hidden,
 };
+pub(super) use relative_size::{RelativeBoxSize, scan_relative_sizes};
 pub(super) use run_scan::{
     ParagraphRunScan, RunScan, RunScanContext, ScannedNoteReference, content_length,
 };

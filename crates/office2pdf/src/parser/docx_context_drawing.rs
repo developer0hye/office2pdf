@@ -1,6 +1,8 @@
 use std::cell::Cell;
 
-use crate::ir::{BorderSide, Color, FrameAlign, FrameAnchor, Insets, TextBoxVerticalAlign};
+use crate::ir::{
+    BorderSide, Color, FrameAlign, FrameAnchor, Insets, Margins, PageSize, TextBoxVerticalAlign,
+};
 use crate::parser::pptx::ThemeLineStyle;
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::events::BytesStart;
@@ -8,9 +10,11 @@ use quick_xml::events::BytesStart;
 use super::anchor::{frame_align, frame_anchor};
 use super::docx_context_shape::{ShapeBuilder, ShapeScanState, ShapeTheme, linked_text_box_ids};
 use super::paragraph_cursor::hides_its_drawings;
+use super::relative_size::{RelativeBoxSize, scan_relative_sizes};
 
 #[derive(Debug, Clone, Default)]
 pub(in super::super) struct DrawingTextBoxInfo {
+    relative_size: RelativeBoxSize,
     pub(in super::super) width_pt: Option<f64>,
     pub(in super::super) height_pt: Option<f64>,
     /// Outline from the shape's `a:ln` or the `a:lnRef` of its style, `None` when it
@@ -32,6 +36,7 @@ pub(in super::super) struct DrawingTextBoxInfo {
 pub(in super::super) struct DrawingTextBoxContext {
     text_boxes: Vec<DrawingTextBoxInfo>,
     cursor: Cell<usize>,
+    pub(in super::super) page_setup: Option<(PageSize, Margins)>,
 }
 
 impl DrawingTextBoxContext {
@@ -43,30 +48,48 @@ impl DrawingTextBoxContext {
         xml: Option<&str>,
         theme_xml: Option<&str>,
     ) -> Self {
-        let theme = ShapeTheme::from_xml(theme_xml);
         Self {
+            // Pictures also carry sizeRel. Only a txbx element can give a
+            // body shape a text box ID, so skip both scans without one.
             text_boxes: xml
-                .map(|xml| scan_drawing_text_boxes(xml, &theme))
+                .filter(|xml| xml.contains("txbx"))
+                .map(|xml| scan_drawing_text_boxes(xml, &ShapeTheme::from_xml(theme_xml)))
                 .unwrap_or_default(),
             cursor: Cell::new(0),
+            page_setup: None,
         }
+    }
+
+    pub(in super::super) fn needs_page_setup(&self) -> bool {
+        self.text_boxes
+            .iter()
+            .any(|info| info.relative_size.is_set())
     }
 
     pub(in super::super) fn consume_next(&self) -> DrawingTextBoxInfo {
         let index = self.cursor.get();
         self.cursor.set(index + 1);
-        self.text_boxes.get(index).cloned().unwrap_or_default()
+        let mut info = self.text_boxes.get(index).cloned().unwrap_or_default();
+        if let Some(setup) = self.page_setup {
+            let (width, height) = info.relative_size.resolve(setup, info.clip_text);
+            info.width_pt = width.or(info.width_pt);
+            info.height_pt = height.or(info.height_pt);
+        }
+        info
     }
 }
 
-/// Scan `word/document.xml` for every `wps:wsp` text box drawing, in document
-/// order, retaining its extent, frame styles, and horizontal/vertical position metadata.
+/// Collect eligible top-level `wps:wsp` body text boxes in document order.
+/// Keep their stored and relative dimensions, frame styles and placement
+/// together until the owning section supplies the page setup.
 ///
 /// The shared [`ShapeScanState`] reads the extent, outline, fills and body
 /// properties. This scan preserves the alignment and reference frame of
 /// `wp:positionH` and `wp:positionV`.
 fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxInfo> {
     let links = linked_text_box_ids(xml);
+    let sizes = scan_relative_sizes(xml);
+    let mut relative_size = RelativeBoxSize::default();
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut buffer: Vec<u8> = Vec::new();
     let mut result: Vec<DrawingTextBoxInfo> = Vec::new();
@@ -86,6 +109,7 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
     // docx-rs reduces `<wp:align>` to a zero offset; keep its text and
     // reference frame alongside the drawing metadata it already omits.
     loop {
+        let start = reader.buffer_position() as usize;
         match reader.read_event_into(&mut buffer) {
             Ok(quick_xml::events::Event::Start(ref element)) if hides_its_drawings(element) => {
                 if reader
@@ -101,6 +125,7 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
                     b"drawing" if in_body => {
                         if drawing_depth == 0 {
                             builder = Some(ShapeBuilder::default());
+                            relative_size = RelativeBoxSize::default();
                             state.reset();
                             horizontal_anchor = FrameAnchor::Text;
                             horizontal_align = None;
@@ -112,6 +137,11 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
                             in_vertical_align = false;
                         }
                         drawing_depth += 1;
+                    }
+                    b"anchor" if drawing_depth == 1 => {
+                        if let Some(size) = sizes.get(&start) {
+                            relative_size = *size;
+                        }
                     }
                     b"positionH" if drawing_depth == 1 => {
                         horizontal_anchor = drawing_position_anchor(element);
@@ -184,6 +214,7 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
                         builder.preserve_linked_story(&links);
                         result.push(text_box_info(
                             &builder,
+                            relative_size,
                             horizontal_anchor,
                             horizontal_align,
                             vertical_anchor,
@@ -219,6 +250,7 @@ fn drawing_position_anchor(element: &BytesStart<'_>) -> FrameAnchor {
 
 fn text_box_info(
     builder: &ShapeBuilder,
+    relative_size: RelativeBoxSize,
     horizontal_anchor: FrameAnchor,
     horizontal_align: Option<FrameAlign>,
     vertical_anchor: FrameAnchor,
@@ -228,6 +260,7 @@ fn text_box_info(
     let (width_pt, height_pt) = builder.box_size_pt();
     let (stroke, fill) = builder.text_box_frame(theme_line_styles);
     DrawingTextBoxInfo {
+        relative_size,
         width_pt,
         height_pt,
         stroke,
