@@ -1090,6 +1090,74 @@ fn continuous_section_paginates_after_a_one_twip_margin_change() {
 
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
+fn wider_continuous_section_keeps_the_inventory_on_the_open_sheet() {
+    use crate::parser::{Parser, docx::DocxParser};
+    use crate::render::pdf::compiled_text_runs;
+
+    let bytes =
+        include_bytes!("../../../../tests/fixtures/docx/issue-3226-continuous-sheet-width.docx");
+    let (document, _) = DocxParser.parse(bytes, &ConvertOptions::default()).unwrap();
+    let output = generate_typst(&document).unwrap();
+    let runs = compiled_text_runs(&output.source, 0).unwrap();
+    let label = runs.iter().find(|run| run.text.contains("pears")).unwrap();
+    // The PDF can contain the text operator even when all its ink is off-page.
+    assert!(
+        (label.ink_end_pt - (432.0 - 24.0)).abs() < 0.01,
+        "{label:?}"
+    );
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn wider_continuous_section_uses_its_full_width_only_after_a_page_break() {
+    use crate::render::pdf::compiled_text_runs;
+
+    let Page::Flow(mut first) = make_flow_page(vec![make_paragraph("Inventory")]) else {
+        unreachable!()
+    };
+    first.size.width = 318.0;
+    first.margins.left = 30.0;
+    first.margins.right = 30.0;
+    let mut section = first.clone();
+    section.size.width = 462.0;
+    section.margins.left = 20.0;
+    section.margins.right = 35.0;
+    let right = |text| {
+        let Block::Paragraph(mut p) = make_paragraph(text) else {
+            unreachable!()
+        };
+        p.style.alignment = Some(Alignment::Right);
+        Block::Paragraph(p)
+    };
+    section.content = vec![right("Pears"), Block::PageBreak, right("Apples")];
+    for columns in [1, 2] {
+        section.columns = (columns == 2).then_some(ColumnLayout {
+            num_columns: 2,
+            spacing: 16.0,
+            column_widths: None,
+            column_gaps: None,
+            has_separator: false,
+        });
+        let doc = make_doc(vec![
+            Page::Flow(first.clone()),
+            Page::FlowContinuous(section.clone()),
+        ]);
+        let output = generate_typst(&doc).unwrap();
+        for (index, name, width) in [(0, "Pears", 318.0), (1, "Apples", 462.0)] {
+            let runs = compiled_text_runs(&output.source, index).unwrap();
+            let label = runs.iter().find(|run| run.text == name).unwrap();
+            let expected = if columns == 1 {
+                width - 35.0
+            } else {
+                20.0 + (width - 20.0 - 35.0 - 16.0) / 2.0
+            };
+            assert!((label.ink_end_pt - expected).abs() < 0.01, "{label:?}");
+        }
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
 fn continuous_section_keeps_both_edges_on_automatic_page_breaks() {
     use crate::render::pdf::{compile_page_count_with_fonts, compiled_text_runs};
 
