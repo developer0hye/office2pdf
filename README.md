@@ -376,8 +376,9 @@ footers. Linked boxes still keep the story in the first box (#2970).
 Growing a shape to fit its text remains open (#2965).
 
 For DOCX, `--paper` and `--landscape` apply before each section lays out
-text boxes, paragraph frames and floating tables. Continuous sections use
-the requested sheet width too. Each section keeps its margins and gutter.
+text boxes, paragraph frames and floating tables. Each section keeps its
+margins and gutter. The current sheet limits the body width of a
+continuous section.
 Named paper sizes are portrait unless you also pass `--landscape`.
 The library options are `ConvertOptions::paper_size` and `ConvertOptions::landscape`.
 
@@ -525,10 +526,13 @@ warns. Vertical justification (`both`) warns and retains top-aligned content.
 Custom `FlowPage` values use `vertical_alignment: None` for top alignment.
 
 DOCX continuous sections can change the body width and side margins mid-page.
-Text and splittable rows in a single-column body continue across automatic page
-breaks. A later explicit page break applies the section's page setup. Automatic
-breaks can still retain the preceding section's vertical margins, header and
-footer (#2373).
+The converter uses the narrower of the current sheet and the section's
+requested width, then subtracts the section's margins. An explicit page
+break applies the section's full page setup. Explicit column widths
+(`w:col`) can still push text off the shared sheet (#3230).
+Text and splittable rows in a single-column body continue across automatic
+page breaks, which can retain the preceding section's vertical margins,
+header and footer (#2373).
 
 DOCX section line numbering supports intervals, starts, page/section restarts,
 continuous numbering and margin clearance. The start is a zero-based offset

@@ -1,0 +1,38 @@
+{
+  "name": "issue-3226-continuous-sheet-width",
+  "base": "../../tests/fixtures/docx/issue-3226-continuous-sheet-width.docx",
+  "part": "word/document.xml",
+  "factor": "Physical size of the second section",
+  "variants": [
+    {
+      "value": "narrow",
+      "find": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"11520\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "replace": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"6720\" w:h=\"4320\" w:orient=\"landscape\"/>"
+    },
+    {
+      "value": "small-increase",
+      "find": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"11520\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "replace": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"8880\" w:h=\"4320\" w:orient=\"landscape\"/>"
+    },
+    {
+      "value": "same",
+      "find": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"11520\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "replace": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"8640\" w:h=\"4320\" w:orient=\"landscape\"/>"
+    },
+    {
+      "value": "taller",
+      "find": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"11520\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "replace": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"8640\" w:h=\"6240\" w:orient=\"landscape\"/>"
+    },
+    {
+      "value": "turn",
+      "find": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"11520\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "replace": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"4320\" w:h=\"8640\" w:orient=\"portrait\"/>"
+    },
+    {
+      "value": "tall-portrait",
+      "find": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"11520\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "replace": "<w:type w:val=\"continuous\"/><w:pgSz w:w=\"8640\" w:h=\"11520\" w:orient=\"portrait\"/>"
+    }
+  ]
+}

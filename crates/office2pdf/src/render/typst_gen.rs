@@ -1025,10 +1025,14 @@ fn generate_flow_page(
     let changes_page_format: bool = page_format != ctx.page_fields.format;
     ctx.page_fields.format = page_format;
     ctx.breaks_hangul_at_eojeol = true;
-    // Word's text column: what `#set page(margin:)` below leaves between the
-    // left and right margins.
-    ctx.available_measure_pt =
-        Some(size.width - page.margins.left - page.margins.right).filter(|measure| *measure > 0.0);
+    // A continuous section may narrow the frame or extend into the old
+    // margins. It cannot enlarge the sheet that is already open (#3226).
+    let width = if begins_continuously {
+        size.width.min(ctx.active_page_size.unwrap_or(size).width)
+    } else {
+        size.width
+    };
+    ctx.available_measure_pt = flow_measure_pt(page, width);
     // Absent w:defaultTabStop: East Asian Word editions (signalled by the
     // section's w:docGrid) default to 800 twips = 40pt where Western
     // editions use the ECMA 720 twips = 36pt (issue #393). Set before the
@@ -1124,13 +1128,7 @@ fn generate_flow_page(
     // Typst distributes each page's flow, preserving page breaks and horizontal alignment.
     ctx.in_flow_body = true;
     write_flow_body_alignment(out, ctx);
-    let text_height_pt: f64 = size.height - page.margins.top - page.margins.bottom;
-    // TODO(floats wrap in one column only): a floating table or text frame
-    // placed in a multi-column section still excludes no text.
-    let text_area_pt: Option<(f64, f64)> = ctx
-        .available_measure_pt
-        .filter(|_| page.columns.is_none() && text_height_pt > 0.0)
-        .map(|width_pt| (width_pt, text_height_pt));
+    let text_area_pt = float_text_area_pt(page, &size, ctx);
     // A float still excludes text in a continuous section laid out in the
     // same text area. In Word's exports of docxide-pdf's
     // `paragraph-offset-frame-immediate-long` (a text frame, issue #2231) and
@@ -1226,6 +1224,19 @@ fn generate_flow_page(
     Ok(())
 }
 
+fn flow_measure_pt(page: &FlowPage, width: f64) -> Option<f64> {
+    Some(width - page.margins.left - page.margins.right).filter(|measure| *measure > 0.0)
+}
+
+fn float_text_area_pt(page: &FlowPage, size: &PageSize, ctx: &GenCtx) -> Option<(f64, f64)> {
+    // TODO(floats wrap in one column only): a floating table or text frame
+    // placed in a multi-column section still excludes no text.
+    let height = size.height - page.margins.top - page.margins.bottom;
+    ctx.available_measure_pt
+        .filter(|_| page.columns.is_none() && height > 0.0)
+        .map(|width| (width, height))
+}
+
 fn reset_flow_body_alignment(out: &mut String, ctx: &mut GenCtx) {
     if ctx.flow_current_alignment != crate::ir::PageVerticalAlignment::Top {
         out.push_str("#set align(top)\n");
@@ -1269,9 +1280,13 @@ fn write_continuation_flow_setup(
     ctx.in_flow_body = false;
     ctx.preserve_page_after_spacing = false;
     reset_flow_body_alignment(out, ctx);
+    // This explicit break activates the new sheet before laying out its
+    // headers and body. The shared page's width no longer limits either.
+    ctx.available_measure_pt = flow_measure_pt(page, size.width);
     descriptions::write_covered(out, ctx, |out, ctx| {
         write_flow_page_setup(out, page, size, true, ctx)
     })?;
+    ctx.float_wrap_text_area_pt = float_text_area_pt(page, size, ctx);
     ctx.in_flow_body = true;
     Ok(())
 }
@@ -1383,17 +1398,15 @@ fn write_continuous_flow_frame_open(out: &mut String, page: &FlowPage, ctx: &mut
         .map(|size| size.width)
         .unwrap_or(page.size.width);
     let active_content_width: f64 = active_page_width - active_margins.left - active_margins.right;
-    let section_content_width: f64 = page.size.width - page.margins.left - page.margins.right;
+    let Some(section_content_width) = ctx.available_measure_pt else {
+        return false;
+    };
     let horizontal_offset: f64 = page.margins.left - active_margins.left;
     if horizontal_offset.abs() < 0.0001
         && (active_content_width - section_content_width).abs() < 0.0001
     {
         return false;
     }
-    if section_content_width <= 0.0 {
-        return false;
-    }
-
     // Typst's `move` lays out a single frame. Signed insets let `block` use
     // every page region, even when the section extends past the old margins.
     // Include the difference in sheet widths in the right inset (#3183).
@@ -1478,7 +1491,6 @@ fn generate_flow_page_columns(
     options: FlowColumnRenderOptions,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
-    let are_unequal: bool = unequal_columns::are_unequal(cols, ctx.available_measure_pt);
     let cols: &ColumnLayout = &ColumnLayout {
         spacing: unequal_columns::column_gaps_pt(cols, cols.num_columns as usize)
             .first()
@@ -1486,6 +1498,7 @@ fn generate_flow_page_columns(
             .unwrap_or(cols.spacing),
         ..cols.clone()
     };
+    let mut are_unequal = unequal_columns::are_unequal(cols, ctx.available_measure_pt);
     let has_leading_page_break: bool =
         ctx.at_document_start && starts_with_page_break_before_content(content);
     let segments: Vec<(usize, &[Block])> = split_at_page_breaks(content);
@@ -1494,14 +1507,22 @@ fn generate_flow_page_columns(
         if index > 0 {
             out.push_str("#pagebreak()\n");
             if options.begins_continuously {
+                let previous_width = ctx.available_measure_pt;
                 write_continuation_flow_setup(out, page, size, ctx)?;
+                // Equal columns and their gaps may fill the text area
+                // on just one of the two sheets.
+                if ctx.available_measure_pt != previous_width {
+                    are_unequal = unequal_columns::are_unequal(cols, ctx.available_measure_pt);
+                }
             }
             advance_flow_body_alignment(out, ctx);
         }
         if segment.is_empty() {
             continue;
         }
-        let mut page_content: Vec<Block> = segment.to_vec();
+        // A segment may span many automatic pages. Only the spacing
+        // adjustments at a column or page top need a writable copy.
+        let mut page_content = Cow::Borrowed(*segment);
         // A page-top paragraph consumes space only in the column where it
         // starts; writing this gap before `#columns` would shift every column.
         let mut layout_break_space_before: Option<(usize, f64)> = None;
@@ -1514,7 +1535,7 @@ fn generate_flow_page_columns(
                     0.0
                 };
                 layout_break_space_before =
-                    unequal_columns::take_opening_space(&mut page_content, space_above_pt);
+                    unequal_columns::take_opening_space(page_content.to_mut(), space_above_pt);
             }
         } else {
             let has_content_before_page_break: bool = segments[..index]
@@ -1527,7 +1548,7 @@ fn generate_flow_page_columns(
             if has_leading_page_break && index == 1 {
                 if let Some(first_content_index) = first_content_index {
                     let space_before: f64 = take_layout_break_space_before(
-                        &mut page_content[first_content_index],
+                        &mut page_content.to_mut()[first_content_index],
                         has_content_before_page_break,
                     )
                     .unwrap_or_default()
@@ -1539,7 +1560,7 @@ fn generate_flow_page_columns(
             } else if let Some(first_content_index) = first_content_index {
                 if block_starts_after_layout_break(&page_content[first_content_index]) {
                     layout_break_space_before = take_layout_break_space_before(
-                        &mut page_content[first_content_index],
+                        &mut page_content.to_mut()[first_content_index],
                         has_content_before_page_break,
                     )
                     .map(|space_before| (first_content_index, space_before));
@@ -1548,7 +1569,7 @@ fn generate_flow_page_columns(
                     // a later page top unless the break continued that same
                     // source paragraph. A marker on a later block belongs to
                     // its own column break and must not affect this page top.
-                    suppress_block_space_before(&mut page_content[first_content_index]);
+                    suppress_block_space_before(&mut page_content.to_mut()[first_content_index]);
                 }
             }
         }
@@ -1693,8 +1714,8 @@ struct PageSegmentBoundaries {
     balance_at_section_end: bool,
 }
 
-/// Generate one page's worth of a section with equal columns:
-/// `#columns(n, gutter: Xpt)[content]`.
+/// Lay out the equal-column segment between explicit page breaks.
+/// Typst can carry the segment across several physical pages.
 fn generate_column_section_page(
     out: &mut String,
     content: &[Block],
