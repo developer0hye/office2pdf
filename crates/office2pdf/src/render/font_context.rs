@@ -36,7 +36,7 @@ pub(crate) struct FontSearchContext {
     family_weights: HashMap<String, HashSet<u16>>,
     /// Native fallback-book metadata and Unicode coverage. The active
     /// conversion context is cloned, so this index is shared.
-    font_book: Arc<typst::text::FontBook>,
+    font_book: Arc<typst::utils::LazyHash<typst::text::FontBook>>,
     /// Whether [`Self::font_book`] lists the fonts found on this host, so that
     /// their files can be asked for the other names they state.
     indexes_installed_fonts: bool,
@@ -138,15 +138,12 @@ impl FontSearchContext {
             return false;
         }
         let key: String = normalize_family_name(family);
-        [self.font_book.as_ref(), &self.in_memory_book]
-            .into_iter()
-            .any(|book| {
-                book.select_family(&key)
-                    .filter_map(|index| book.info(index))
-                    .any(|info| {
-                        info.variant.stretch.cmp(&typst::text::FontStretch::NORMAL) == wanted
-                    })
-            })
+        let books: [&typst::text::FontBook; 2] = [&self.font_book, &self.in_memory_book];
+        books.into_iter().any(|book| {
+            book.select_family(&key)
+                .filter_map(|index| book.info(index))
+                .any(|info| info.variant.stretch.cmp(&typst::text::FontStretch::NORMAL) == wanted)
+        })
     }
 
     pub(crate) fn knows_script_coverage(&self, family: &str) -> bool {
@@ -335,7 +332,7 @@ impl FontSearchContext {
             italic_families: HashSet::new(),
             family_scripts: HashMap::new(),
             family_weights: HashMap::new(),
-            font_book: Arc::new(typst::text::FontBook::new()),
+            font_book: Arc::default(),
             indexes_installed_fonts: false,
             #[cfg(not(target_arch = "wasm32"))]
             installed_fonts: OnceLock::new(),
@@ -450,7 +447,7 @@ const SCRIPT_PROBES: [(TextScript, char); 5] = [
 
 // Test-only probe counting full context resolutions, so the contract that a
 // default-path lookup never re-indexes the host's fonts is assertable: one
-// resolution parses every face on the host, and the fallback metric path
+// resolution indexes every face on the host, and the fallback metric path
 // once paid that per measured run. (A regular comment: rustc discards doc
 // comments attached to macro invocations.)
 #[cfg(test)]
@@ -514,7 +511,7 @@ pub(crate) fn resolve_font_search_context(user_font_paths: &[PathBuf]) -> FontSe
         italic_families,
         family_scripts,
         family_weights,
-        font_book: Arc::new(font_book),
+        font_book,
         indexes_installed_fonts: true,
         installed_fonts: OnceLock::new(),
         in_memory_book: typst::text::FontBook::new(),

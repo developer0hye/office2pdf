@@ -12,3 +12,11 @@ compilation. With no extra paths, measurement and compilation each called
 slot. Native callers that need ownership clone its `Arc`. The compiler
 can still borrow the same book. Nonempty path lists retain their original
 priority and cache keys. Embedded-only fonts use a separate catalog.
+
+The picture mark in #3184 needs line metrics after substitution has
+indexed the named body font. `discover_font_book` shares the same
+metadata via `Arc` when the search includes system and bundled fonts
+and no extra paths. Directory-specific and partial searches still
+build their own indexes. Discovery reads the files for face metadata.
+`FontSlot::get` constructs on-disk `Font` instances on first use.
+Bundled faces are loaded when the catalog is built.

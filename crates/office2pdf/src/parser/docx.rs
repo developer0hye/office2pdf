@@ -2192,8 +2192,8 @@ struct ParagraphPlace {
 /// If the paragraph starts a page through `w:pageBreakBefore`, a `Block::PageBreak` is emitted
 /// first.
 /// A picture without a position that states a size rides the paragraph's runs as
-/// `Run::inline_box` (issues #2227, #3032). The pictures that stay blocks are kept
-/// in one wrapping flow container where they are consecutive.
+/// `Run::inline_box` (issues #2227, #3032). Consecutive `Block::Image` values
+/// share one wrapping container. Floating pictures keep their own positions.
 /// Style formatting from the document's style definitions is merged with explicit formatting.
 fn convert_paragraph_blocks(
     para: &docx_rs::Paragraph,
@@ -2417,11 +2417,9 @@ fn convert_paragraph_blocks(
                         anchor_run,
                     );
 
-                    // A picture is the paragraph's content, so its paragraph mark
-                    // belongs to the picture rather than to a blank line. Counting
-                    // only text boxes here left a picture-only paragraph emitting an
-                    // empty paragraph as well, adding a full line box below every
-                    // figure (issue #496).
+                    // A picture that takes space in the flow already accounts
+                    // for its paragraph's line (#496). Check for unwrapped
+                    // anchors once all the pictures on the line are known.
                     emitted_media_blocks |= !inline_images.is_empty();
 
                     if !media.text_box_blocks.is_empty() {
@@ -2515,6 +2513,16 @@ fn convert_paragraph_blocks(
         }
     }
 
+    // Unwrapped pictures are placed independently of the body text. If
+    // they are alone on a line, its height still comes from the single
+    // paragraph mark, even when several pictures share it (#3184).
+    emitted_floating_anchor |= place.is_in_page_flow
+        && runs.is_empty()
+        && !inline_images.is_empty()
+        && inline_images.iter().all(|block| {
+            matches!(block, Block::FloatingImage(picture)
+                if matches!(picture.wrap_mode, WrapMode::Behind | WrapMode::InFront | WrapMode::None))
+        });
     push_inline_images(out, &mut inline_images, para, resolved_style, flow);
 
     // A rule alone behind the last break is a line there, and the paragraph's mark ends it.

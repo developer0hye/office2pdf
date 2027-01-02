@@ -70,7 +70,7 @@ fn test_default_font_search_paths_match_the_resolved_context() {
 
 #[test]
 fn test_fallback_glyph_advances_do_not_resolve_a_font_context() {
-    // Each resolution of a full font search context parses every face on
+    // Each resolution of a full font search context indexes every face on
     // the host, and the fallback metric runs once per measured run: a
     // 35-page report spent 111 s of a 112 s conversion re-indexing fonts.
     // Outside an active context the lookup needs only the default paths.
@@ -251,13 +251,34 @@ fn test_system_fonts_enabled() {
 }
 
 #[test]
+fn font_substitution_reuses_only_the_matching_system_book() {
+    // A named font needs a family index before a picture paragraph's
+    // blank line requests metrics. Both should use the compiler's faces.
+    let world = MinimalWorld::new("", &[], &[]);
+    let compiled: &typst::text::FontBook = world.font_source.book();
+    let substitution: &typst::text::FontBook = &discover_font_book(&[], true, true);
+    assert!(std::ptr::eq(substitution, compiled));
+
+    let no_sources = discover_font_book(&[], false, false);
+    assert!(no_sources.info(0).is_none());
+    let system_only: &typst::text::FontBook = &discover_font_book(&[], true, false);
+    assert!(!std::ptr::eq(system_only, compiled));
+    let dirs = [PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fonts")];
+    let with_extras: &typst::text::FontBook = &discover_font_book(&dirs, true, true);
+    assert!(!std::ptr::eq(with_extras, compiled));
+}
+
+#[test]
 fn measurement_and_compilation_share_the_same_system_font_book() {
     // A repeating Word table header can request advances before compilation.
     // Both stages should see the same discovered faces and lazy font slots.
     let measured = get_fonts_for_extra_paths(&[]);
     let world = MinimalWorld::new("", &[], &[]);
-    assert!(std::ptr::eq(&measured.book, world.font_source.book()));
-    assert!(!std::ptr::eq(&measured.book, &get_embedded_fonts().book));
+    assert!(std::ptr::eq(
+        measured.book.as_ref(),
+        world.font_source.book()
+    ));
+    assert!(!Arc::ptr_eq(&measured.book, &get_embedded_fonts().book));
 
     let face = Font::new(Bytes::new(tracked_noto_serif_bytes()), 0).unwrap();
     let with_document_face = MinimalWorld::new_with_in_memory_fonts("", &[], &[], &[face]);
@@ -270,7 +291,10 @@ fn measurement_and_compilation_share_the_same_system_font_book() {
     let extra = get_fonts_for_extra_paths(&paths);
     assert!(!Arc::ptr_eq(&measured, &extra));
     let custom_world = MinimalWorld::new("", &[], &paths);
-    assert!(std::ptr::eq(&extra.book, custom_world.font_source.book()));
+    assert!(std::ptr::eq(
+        extra.book.as_ref(),
+        custom_world.font_source.book()
+    ));
 }
 
 #[test]

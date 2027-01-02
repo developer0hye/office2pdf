@@ -185,8 +185,8 @@ office2pdf report.docx --font-path /usr/share/fonts/custom
 Font names such as `Arial Narrow` select the family's width member when available.
 Aptos and its width members require an explicit font input.
 
-Native text measurement and PDF compilation share the system font catalog
-when neither has extra search paths. Additional directory lists use separate
+Native font substitution, text measurement and PDF compilation share the
+default system font catalog. Additional directory lists use separate
 catalogs, preserving their font priority.
 
 On macOS, `office2pdf` automatically searches fonts bundled in Microsoft Office
@@ -348,6 +348,10 @@ tables are unsupported. Rotation and flip of the whole group are also unsupporte
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit the rotation of anchored DOCX pictures.
+
+When a DOCX body paragraph contains only pictures anchored in front of or
+behind the text without wrapping, it keeps one line. Its paragraph mark
+supplies the font size for that line. Paragraph spacing still applies.
 
 DOCX cells inherit line spacing and space after paragraphs from table styles,
 including conditional rows and columns. Paragraph styles and direct formatting

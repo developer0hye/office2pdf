@@ -95,7 +95,7 @@ fn build_docx_with_custom_media_document(
     zip.finish().unwrap().into_inner()
 }
 
-/// The pictures of the first section's body, on their lines and as blocks of their own.
+/// Single `Block::Image` pictures in the first section's body and its inline boxes.
 fn find_images(doc: &Document) -> Vec<&ImageData> {
     let page = match &doc.pages[0] {
         Page::Flow(flow) => flow,
@@ -574,6 +574,67 @@ fn test_docx_floating_image_behind_wrap() {
 }
 
 #[test]
+fn unwrapped_picture_keeps_the_formatting_of_the_body_paragraph_mark() {
+    // The picture run is 3pt. The intervening line takes the 48pt mark in
+    // w:pPr/w:rPr, just as it would with the picture removed (#3184).
+    let data =
+        include_bytes!("../../../../tests/fixtures/docx/issue-3184-floating-picture-mark.docx");
+    let (doc, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+    let [
+        Block::Paragraph(_),
+        Block::FloatingImage(picture),
+        Block::Paragraph(line),
+        Block::Paragraph(caption),
+    ] = all_blocks(&doc)
+    else {
+        panic!("expected the picture and its own line between title and caption");
+    };
+    assert_eq!(picture.wrap_mode, WrapMode::Behind);
+    assert!(line.runs.is_empty());
+    let mark = line.style.paragraph_mark_text_style.as_deref().unwrap();
+    assert_eq!(mark.font_size, Some(48.0));
+    assert!(matches!(
+        line.style.line_spacing,
+        Some(LineSpacing::Proportional(1.0))
+    ));
+    assert_eq!(caption.runs[0].text, "Deep blue");
+}
+
+#[test]
+fn unwrapped_picture_anchors_share_one_line_with_each_other_or_text() {
+    let bmp = make_test_bmp();
+    let anchor = || {
+        docx_rs::Run::new().add_image(
+            docx_rs::Pic::new(&bmp)
+                .size(457_200, 228_600)
+                .floating()
+                .overlapping(),
+        )
+    };
+    let data = build_docx_bytes(vec![
+        docx_rs::Paragraph::new()
+            .add_run(anchor())
+            .add_run(anchor()),
+        docx_rs::Paragraph::new()
+            .add_run(docx_rs::Run::new().add_text("In the same paragraph"))
+            .add_run(anchor()),
+    ]);
+    let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let [
+        Block::FloatingImage(_),
+        Block::FloatingImage(_),
+        Block::Paragraph(empty),
+        Block::FloatingImage(_),
+        Block::Paragraph(text),
+    ] = all_blocks(&doc)
+    else {
+        panic!("expected exactly one line per source paragraph");
+    };
+    assert!(empty.runs.is_empty());
+    assert_eq!(text.runs[0].text, "In the same paragraph");
+}
+
+#[test]
 fn test_docx_floating_image_position_offset() {
     let bmp_data = make_test_bmp();
     let pic = docx_rs::Pic::new(&bmp_data)
@@ -975,8 +1036,8 @@ fn line_items(paragraph: &Paragraph) -> Vec<String> {
         .collect()
 }
 
-/// Every picture block and every paragraph in `blocks`, descending into
-/// table cells.
+/// Count `Image` and `InlineImages` blocks and collect paragraphs, including
+/// those in table cells. Floating pictures have their own placement.
 fn picture_blocks_and_paragraphs(blocks: &[Block]) -> (usize, Vec<&Paragraph>) {
     let mut picture_blocks: usize = 0;
     let mut paragraphs: Vec<&Paragraph> = Vec::new();
@@ -1075,9 +1136,8 @@ fn an_inline_picture_rides_the_runs_of_its_paragraph() {
         }
     }
 
-    // A picture alone in its paragraph stands on a line as well, whose height
-    // the paragraph mark gives, and so does one that a page break separates
-    // from the paragraph's text (issue #3032).
+    // An inline picture alone on its line keeps a mark, including when a
+    // page break separates it from the paragraph's text (issue #3032).
     let alone = docx_rs::Paragraph::new().add_run(picture());
     let split_by_break = docx_rs::Paragraph::new()
         .add_run(picture())
