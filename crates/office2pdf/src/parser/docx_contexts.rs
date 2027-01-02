@@ -56,6 +56,7 @@ pub(super) use columns::{extract_column_layout_from_section_property, scan_colum
 pub(super) use contextual_spacing::{ContextualSpacingContext, ParagraphContextualSpacing};
 pub(super) use docx_context_shape::{
     DrawingShapeContext, InlineGroupExtent, WpgDrawingInfo, WpgPicture, WpgShapeInfo,
+    linked_text_box_ids, read_fixed_text_box, text_box_id,
 };
 pub(super) use drawing::{DrawingTextBoxContext, DrawingTextBoxInfo};
 pub(super) use fields::{

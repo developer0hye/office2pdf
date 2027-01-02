@@ -1600,6 +1600,7 @@ fn hf_table_frame(
         inset_left: 0.0,
         inset_right: 0.0,
         inset_top: 0.0,
+        text_clip_height: None,
         bottom_offset: None,
         wraps_text: true,
         anchor_paragraph_index: None,
@@ -1959,6 +1960,7 @@ fn hf_picture_frame(image: &ImageData, anchor: &AnchorPlacement) -> Option<Heade
         inset_left: 0.0,
         inset_right: 0.0,
         inset_top: 0.0,
+        text_clip_height: None,
         bottom_offset: None,
         wraps_text: true,
         anchor_paragraph_index: None,
@@ -2000,6 +2002,7 @@ fn extract_hf_frame(property: &docx_rs::ParagraphProperty) -> Option<HeaderFoote
         inset_left: 0.0,
         inset_right: 0.0,
         inset_top: 0.0,
+        text_clip_height: None,
         bottom_offset: None,
         // A `w:framePr` frame states no wrapping mode of its own.
         wraps_text: true,
@@ -2038,6 +2041,8 @@ struct HfAnchorBox {
     right_inset_pt: f64,
     top_inset_pt: f64,
     bottom_inset_pt: f64,
+    linked_story: bool,
+    clip_text: bool,
     /// `<wp:anchor behindDoc="1">` — the shape sits under the story's other
     /// drawings; all of them sit under the page's body.
     behind_doc: bool,
@@ -2285,6 +2290,10 @@ impl HfAnchorBox {
             inset_left: 0.0,
             inset_right: 0.0,
             inset_top: 0.0,
+            text_clip_height: self
+                .height_pt
+                .filter(|_| self.clip_text)
+                .map(|height| (height - self.top_inset_pt - self.bottom_inset_pt).max(0.0)),
             bottom_offset: None,
             wraps_text: self.wraps_text,
             anchor_paragraph_index: self.story_paragraph_index,
@@ -2593,6 +2602,7 @@ fn scan_hf_anchors(
 
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut anchors: Vec<HfAnchorBox> = Vec::new();
+    let links = super::contexts::linked_text_box_ids(xml);
     let mut current: Option<HfAnchorBox> = None;
     // Which of the two `<wp:positionH>`/`<wp:positionV>` subtrees the scan is
     // inside, so `<wp:align>` and `<wp:posOffset>` land on the right axis.
@@ -2651,6 +2661,12 @@ fn scan_hf_anchors(
                             &mut anchor.vertical
                         };
                         target.relative_from = relative_from;
+                    }
+                }
+                b"txbx" => {
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.linked_story =
+                            links.contains(&super::contexts::text_box_id(element));
                     }
                 }
                 // The text of a box has pictures with extents, lines and fills
@@ -2769,7 +2785,13 @@ fn scan_hf_anchors(
                         anchor.set_color(target, color, parsed.alpha);
                     }
                 }
-                b"bodyPr" => read_body_insets(element, current.as_mut()),
+                b"bodyPr" => {
+                    read_body_insets(element, current.as_mut());
+                    if let Some(anchor) = current.as_mut() {
+                        anchor.clip_text = super::contexts::read_fixed_text_box(&mut reader)
+                            && !anchor.linked_story;
+                    }
+                }
                 // Geometry and paint are independent in `wps:spPr`. Geometry
                 // defaults to a rectangle. A fill or an outline makes it visible.
                 // `<a:xfrm rot>` is in 60000ths of a degree. The footer band

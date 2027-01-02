@@ -222,6 +222,7 @@ fn a_page_anchored_footer_frame_paints_below_body_content() {
                     inset_left: 0.0,
                     inset_right: 0.0,
                     inset_top: 0.0,
+                    text_clip_height: None,
                     bottom_offset: None,
                 }),
             }],
@@ -290,6 +291,7 @@ fn test_page_anchored_frame_page_number_compiles() {
                     inset_left: 0.0,
                     inset_right: 0.0,
                     inset_top: 0.0,
+                    text_clip_height: None,
                     bottom_offset: None,
                 }),
             }],
@@ -2414,8 +2416,32 @@ fn test_a_chart_clipped_to_a_page_column_keeps_only_text_inked_inside_the_window
     }
 }
 
-/// The clip is the chart window's own: any other clipped box keeps the text
-/// it hides, which no native rule covered by #1736 removes.
+/// Each inner label has its own clip, and the outer box can hide it again.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn fixed_text_box_honors_both_edges_in_nested_boxes() {
+    let source = format!(
+        r#"#box(width: 200pt, height: 80pt, clip: true)[
+            #place(top + left, dy: 10pt)[
+                #box(width: 100pt, height: 25pt, clip: true)[
+                    #place(top + left)[Visible]
+                    #place(top + left, dy: 35pt)[Inner]
+                ]<{label}>
+            ]
+            #place(top + left, dy: 100pt)[
+                #box(width: 100pt, height: 25pt, clip: true)[Outer]<{label}>
+            ]
+        ]<{label}>"#,
+        label = crate::render::clipped_text::WORD_TEXT_BOX_LABEL
+    );
+    let runs = crate::render::pdf::compiled_text_runs(&source, 0).unwrap();
+    assert_eq!(
+        runs.iter().map(|r| r.text.as_str()).collect::<Vec<_>>(),
+        ["Visible"]
+    );
+}
+
+/// Unmarked clips keep the text they hide.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn test_an_unrelated_clipped_box_keeps_its_hidden_text() {
@@ -5313,6 +5339,7 @@ fn header_table(
             inset_left: 0.0,
             inset_right: 0.0,
             inset_top: 0.0,
+            text_clip_height: None,
             bottom_offset: None,
             wraps_text: true,
             anchor_paragraph_index: None,
@@ -7018,6 +7045,7 @@ fn a_page_anchored_header_shape_reserves_space_without_measurable_text_metrics()
                 inset_left: 0.0,
                 inset_right: 0.0,
                 inset_top: 0.0,
+                text_clip_height: None,
                 bottom_offset: None,
                 wraps_text: true,
                 anchor_paragraph_index: None,
@@ -7534,6 +7562,7 @@ fn a_behind_text_header_banner_is_drawn_on_the_background_layer() {
             inset_left: 0.0,
             inset_right: 0.0,
             inset_top: 0.0,
+            text_clip_height: None,
             bottom_offset: None,
         },
         behind_text: true,
@@ -7651,6 +7680,7 @@ fn a_page_setup_clears_what_the_one_before_it_drew() {
             inset_left: 0.0,
             inset_right: 0.0,
             inset_top: 0.0,
+            text_clip_height: None,
             bottom_offset: None,
         },
         behind_text: true,
@@ -7761,6 +7791,7 @@ fn a_non_wrapping_anchored_frame_sizes_to_its_content() {
         inset_left: 0.0,
         inset_right: 0.0,
         inset_top: 0.0,
+        text_clip_height: None,
         bottom_offset: None,
         wraps_text,
         anchor_paragraph_index: None,
@@ -7867,6 +7898,7 @@ fn a_bottom_seated_anchored_frame_keeps_one_em_above_its_bottom_inset() {
                         inset_left: 20.0,
                         inset_right: 0.0,
                         inset_top: 0.0,
+                        text_clip_height: None,
                         bottom_offset: Some(15.0),
                         wraps_text: false,
                         anchor_paragraph_index: None,
@@ -7942,6 +7974,7 @@ fn a_page_left_aligned_wps_footer_uses_the_writer_text_origin_seat() {
                     inset_left: 20.0,
                     inset_right: 0.0,
                     inset_top: 0.0,
+                    text_clip_height: None,
                     bottom_offset: Some(15.0),
                     wraps_text: false,
                     anchor_paragraph_index: None,
@@ -7994,6 +8027,7 @@ fn an_explicit_header_footer_x_offset_does_not_take_the_writer_aligned_seat() {
         inset_left: 20.0,
         inset_right: 0.0,
         inset_top: 0.0,
+        text_clip_height: None,
         bottom_offset: None,
         wraps_text: false,
         anchor_paragraph_index: None,

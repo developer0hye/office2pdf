@@ -285,6 +285,7 @@ fn a_text_box_keeps_the_leader_of_a_line_that_holds_only_a_tab() {
         shape_rotation_deg: None,
         padding: Insets::default(),
         vertical_align: TextBoxVerticalAlign::Top,
+        clip_text: false,
         vertical_anchor: FrameAnchor::Text,
         vertical_position_align: None,
         horizontal_align: None,

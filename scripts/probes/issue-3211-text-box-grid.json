@@ -1,0 +1,32 @@
+{
+  "name": "issue-3211-text-box-grid",
+  "base": "../../tests/fixtures/docx/issue-3211-text-box-grid.docx",
+  "part": "word/document.xml",
+  "factor": "Line grid pitch in points",
+  "variants": [
+    {
+      "value": "off",
+      "find": "<w:docGrid w:type=\"lines\" w:linePitch=\"320\"/>",
+      "replace": "",
+      "count": 1
+    },
+    {
+      "value": "14",
+      "find": "w:linePitch=\"320\"",
+      "replace": "w:linePitch=\"280\"",
+      "count": 1
+    },
+    {
+      "value": "18",
+      "find": "w:linePitch=\"320\"",
+      "replace": "w:linePitch=\"360\"",
+      "count": 1
+    },
+    {
+      "value": "20",
+      "find": "w:linePitch=\"320\"",
+      "replace": "w:linePitch=\"400\"",
+      "count": 1
+    }
+  ]
+}

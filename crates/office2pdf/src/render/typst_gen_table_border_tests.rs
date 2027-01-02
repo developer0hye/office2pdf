@@ -223,6 +223,7 @@ fn word_auto_header_story_table_paints_continuous_vertical_borders() {
                     inset_left: 0.0,
                     inset_right: 0.0,
                     inset_top: 0.0,
+                    text_clip_height: None,
                     bottom_offset: None,
                     wraps_text: true,
                     anchor_paragraph_index: None,

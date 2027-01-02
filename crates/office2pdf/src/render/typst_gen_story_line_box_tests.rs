@@ -463,6 +463,7 @@ fn picture_across(top_pt: f64, height_pt: f64) -> HeaderFooterShape {
             inset_left: 0.0,
             inset_right: 0.0,
             inset_top: 0.0,
+            text_clip_height: None,
             bottom_offset: None,
             wraps_text: true,
             anchor_paragraph_index: None,

@@ -2820,6 +2820,7 @@ fn test_docx_page_borders_back_layer_stays_behind_header_artwork() {
                 inset_left: 0.0,
                 inset_right: 0.0,
                 inset_top: 0.0,
+                text_clip_height: None,
                 bottom_offset: None,
                 wraps_text: true,
                 anchor_paragraph_index: None,

@@ -1833,6 +1833,7 @@ fn convert_wpg_drawing_blocks(
                 shape_rotation_deg: child.rotation_deg,
                 padding: child.padding,
                 vertical_align: child.vertical_align,
+                clip_text: child.clip_text,
                 vertical_anchor: FrameAnchor::Text,
                 vertical_position_align: None,
                 horizontal_align: None,
