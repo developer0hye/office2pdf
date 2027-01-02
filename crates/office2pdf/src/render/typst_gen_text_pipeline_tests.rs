@@ -3885,6 +3885,55 @@ fn a_run_naming_a_light_member_states_its_weight_where_the_face_is_indexed() {
     );
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn missing_weight_members_keep_the_weight_on_the_substitute() {
+    use crate::render::font_context::resolve_font_search_context_from_fonts;
+    use crate::render::font_context::test_faces::noto_serif_stating_names;
+    use typst::foundations::Bytes;
+    use typst::text::Font;
+
+    let fonts = [400, 700].map(|weight| {
+        let bytes = noto_serif_stating_names(&["Liberation Sans"], weight, 1069);
+        Font::new(Bytes::new(bytes), 0).unwrap()
+    });
+    let context = resolve_font_search_context_from_fonts(&fonts);
+    let source = |family: &str, bold: Option<bool>| {
+        let run = Run {
+            text: "Planned departure".into(),
+            style: TextStyle {
+                font_family: Some(family.into()),
+                font_size: Some(14.0),
+                bold,
+                ..TextStyle::default()
+            },
+            href: None,
+            footnote: None,
+            inline_box: None,
+        };
+        generated_source(&[run], &context)
+    };
+
+    for (family, bold) in [
+        ("Arial", Some(true)),
+        ("Arial Bold", None),
+        ("Arial-Bold", Some(true)),
+    ] {
+        let markup = source(family, bold);
+        assert!(markup.contains("weight: \"bold\""), "{markup}");
+        assert!(markup.contains("\"Liberation Sans\""), "{markup}");
+    }
+    for family in [
+        "Arial",
+        "Arial Rounded MT Bold",
+        "The Hand Black",
+        "Calibri Light",
+    ] {
+        let markup = source(family, None);
+        assert!(!markup.contains("weight:"), "{markup}");
+    }
+}
+
 // ── Width-suffixed family names state their stretch ──
 
 /// A run naming the narrow member of a family asks for the base family at
