@@ -2459,8 +2459,8 @@ fn test_a_distributed_paragraph_keeps_its_own_alignment() {
     );
 }
 
-/// `w:trHeight/@w:hRule` defaults to `atLeast` when the attribute is absent,
-/// which makes `w:val` a floor rather than a fixed height. Reading only the
+/// Word treats an absent `w:trHeight/@w:hRule` as `atLeast`,
+/// which makes `w:val` a minimum height. Reading only the
 /// `exact` case dropped the floor outright, collapsing the row to its content
 /// (issue #965).
 #[test]

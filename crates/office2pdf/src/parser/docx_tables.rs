@@ -491,9 +491,8 @@ fn extract_raw_rows(
             .and_then(|j| j.get("rowHeight"))
             .and_then(|v| v.as_f64())
             .map(twips_to_pt);
-        // `@w:hRule` decides what that value means. `exact` pins the row;
-        // `auto` discards it; anything else — including the absent attribute,
-        // whose schema default is `atLeast` — makes it a floor (issue #965).
+        // `exact` pins the row and `auto` ignores the value. Word treats an
+        // omitted `@w:hRule` as `atLeast` (MS-OI29500, trHeight, issue #965).
         let height_rule: Option<&str> = row_prop_json
             .as_ref()
             .and_then(|j| j.get("heightRule"))

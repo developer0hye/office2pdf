@@ -318,7 +318,7 @@ impl FallbackFontData {
 /// Cached system fonts (with system font search). Used when no custom
 /// font paths are provided, which is the common case.
 #[cfg(not(target_arch = "wasm32"))]
-static SYSTEM_FONTS: OnceLock<CachedFontData> = OnceLock::new();
+static SYSTEM_FONTS: OnceLock<Arc<CachedFontData>> = OnceLock::new();
 
 /// Cached font data for resolved extra font path sets.
 #[cfg(not(target_arch = "wasm32"))]
@@ -391,13 +391,18 @@ impl Drop for TypstCompilationGuard {
 
 /// Get or initialize cached system fonts (with system font discovery).
 #[cfg(not(target_arch = "wasm32"))]
-fn get_system_fonts() -> &'static CachedFontData {
-    SYSTEM_FONTS.get_or_init(|| CachedFontData::new(discover_fonts(&[], true, true)))
+fn get_system_fonts() -> &'static Arc<CachedFontData> {
+    SYSTEM_FONTS.get_or_init(|| Arc::new(CachedFontData::new(discover_fonts(&[], true, true))))
 }
 
 /// Get or initialize cached fonts for a resolved extra font path set.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn get_fonts_for_extra_paths(font_paths: &[PathBuf]) -> Arc<CachedFontData> {
+    // Measuring a table heading can discover the system faces before the
+    // compiler needs them. An empty path list must share its font book.
+    if font_paths.is_empty() {
+        return Arc::clone(get_system_fonts());
+    }
     let cache = EXTRA_FONT_PATHS_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
     {
         let cache_guard = cache
@@ -988,8 +993,7 @@ fn compiled_text_runs_with_line_seating(
         (left <= right).then(|| (on_page(left), on_page(right)))
     }
 
-    // The same font set the conversion pipeline compiles with, so a probe sees
-    // the faces `font_hhea_ascender_em` measured rather than a substitute.
+    // Use the default search paths together with the probe's in-memory faces.
     let font_paths: &[PathBuf] = super::font_context::default_font_search_paths();
     let world = MinimalWorld::new_with_in_memory_fonts(typst_source, images, font_paths, fonts);
     let warned = typst::compile::<PagedDocument>(&world);
@@ -1696,8 +1700,7 @@ fn utc_datetime_from_unix_secs(secs: i64) -> Datetime {
         .expect("valid civil date derived from a Unix timestamp")
 }
 
-/// Font data source: either a static reference to cached fonts or owned
-/// data for custom font path searches.
+/// Fonts available to one compilation, including any in-memory faces.
 enum FontSource {
     /// Reference to globally cached font data (common case).
     Cached(&'static CachedFontData),
@@ -1950,13 +1953,12 @@ impl World for MinimalWorld {
 #[path = "pdf_tests.rs"]
 mod tests;
 
-/// The face the compiler will shape `family` with.
+/// The preferred face for `family` in the current measurement context.
 ///
 /// The declared name may be one the font book does not register — a localized
 /// East Asian family, or a face the machine does not have — so the same alias
 /// and substitute chain rendering resolves through is walked here (issue #575).
-/// Resolving through the same font set the compiler uses also primes the
-/// compile-time cache.
+/// Compilation reuses the cached catalog when the search paths match.
 #[cfg(not(target_arch = "wasm32"))]
 fn best_face(family: &str) -> Option<typst::text::Font> {
     let data = active_font_data();
@@ -2064,8 +2066,8 @@ fn select_face_index(
     .or_else(|| data.book.select(&candidate.to_lowercase(), variant))
 }
 
-/// The font set the compiler shapes with: the caller's search paths when a
-/// conversion has set them, else the Office bundle, each ahead of the system.
+/// Use the active search paths if available, otherwise the default Office
+/// directories. Both take priority over system fonts.
 #[cfg(not(target_arch = "wasm32"))]
 fn active_font_data() -> Arc<CachedFontData> {
     let search_paths = super::font_subst::active_font_search_paths()
@@ -2759,9 +2761,8 @@ type FaceAdvanceCache = std::sync::Mutex<std::collections::HashMap<(String, bool
 /// of the key, so two weight-suffixed members of one family — resolved at
 /// different weights by [`chain_variant`] — never share an entry.
 ///
-/// Shared by the digit and space metrics so both walk the same resolution
-/// order as [`best_face`]: the conversion's in-memory fonts and search paths
-/// when one is active, else the font set the compiler itself will use.
+/// Digit and space metrics follow the active conversion's in-memory fonts
+/// and search paths. Outside a conversion they use the default paths.
 #[cfg(not(target_arch = "wasm32"))]
 fn face_advance_em(
     family: &str,
@@ -2801,8 +2802,7 @@ fn face_advance_em(
         return *cached;
     }
 
-    // Use the same font set the compiler will use (system + discovered
-    // Office font dirs); this also primes the compile-time cache.
+    // Only default-path measurements are safe to cache by family and weight.
     let data = get_fonts_for_extra_paths(super::font_context::default_font_search_paths());
     let advance: Option<f64> = super::font_subst::family_candidates(family)
         .iter()
@@ -2878,8 +2878,8 @@ pub(crate) fn glyph_advances_em(family: &str, bold: bool, text: &str) -> Option<
         None => match cached_font {
             Some(font) => font,
             None => {
-                // Use the same font set the compiler will use (system + discovered
-                // Office font dirs); this also primes the compile-time cache.
+                // These are the default paths, even when the compiler will
+                // also have caller-provided directories (issue #624).
                 let data =
                     get_fonts_for_extra_paths(super::font_context::default_font_search_paths());
                 let resolved: Option<typst::text::Font> =

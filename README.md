@@ -185,6 +185,10 @@ office2pdf report.docx --font-path /usr/share/fonts/custom
 Font names such as `Arial Narrow` select the family's width member when available.
 Aptos and its width members require an explicit font input.
 
+Native text measurement and PDF compilation share the system font catalog
+when neither has extra search paths. Additional directory lists use separate
+catalogs, preserving their font priority.
+
 On macOS, `office2pdf` automatically searches fonts bundled in Microsoft Office
 applications before falling back to regular system fonts. Where a face under
 `/System/Library/Fonts` shares the PostScript name of the bundled face, line
@@ -348,6 +352,13 @@ Published library builds can omit the rotation of anchored DOCX pictures.
 DOCX cells inherit line spacing and space after paragraphs from table styles,
 including conditional rows and columns. Paragraph styles and direct formatting
 take precedence for each setting.
+
+In top-level tables flowing in a single-column DOCX body, a minimum row
+height reserves space where the row starts. Longer content can continue
+across pages unless the row sets `w:cantSplit`. A minimum taller than the
+space left on a fresh page after repeating headings and horizontal rules
+can also span pages. Rows in nested tables and tables placed in a frame
+stay whole.
 
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
 bounds, including split rows and continuation fragments of merged cells.

@@ -2406,8 +2406,8 @@ fn continuous_section_splits_an_oversized_table_row() {
     }
 }
 
-/// Placed and nested tables still sit in one frame. A breakable row piles
-/// the rest of its lines onto one baseline at that frame's bottom (#2217).
+/// Placed and nested tables wrap each cell's content in a single frame.
+/// A breakable row can pile its lines onto the frame's last baseline (#2217).
 #[test]
 fn test_word_rows_stay_whole_inside_single_frame_containers() {
     const WHOLE_SEAT: &str = "#move(dx: 0.1pt, dy: 0pt)[";
@@ -2483,21 +2483,215 @@ fn test_word_rows_stay_whole_inside_single_frame_containers() {
     }
 }
 
-/// A row with a `w:trHeight` floor stays whole: its strut is one frame, and
-/// a breakable row whose strut is taller than the page body leaves a blank
-/// page before Typst lays it out anyway (issue #2217).
+/// A 32.3pt minimum fits below the heading. Reserve it only once while
+/// keeping the last of the 17 lines above the bottom margin (#3185).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_minimum_row_uses_the_space_below_the_heading() {
+    let pages = word_fixture_pages(include_bytes!(
+        "../../../../tests/fixtures/docx/issue-3185-minimum-row.docx"
+    ));
+    assert_eq!(pages.len(), 3);
+    for (index, range) in [(0, 1..=8), (1, 9..=17)] {
+        let mut expected = if index == 0 {
+            "Deliverymanifest".to_string()
+        } else {
+            String::new()
+        };
+        for n in range {
+            expected.push_str(&format!("Parcel{n:02}"));
+        }
+        assert_eq!(painted_words(&pages[index]).concat(), expected);
+        let mut baselines: Vec<_> = pages[index].iter().map(|run| run.baseline_pt).collect();
+        baselines.dedup_by(|a, b| (*a - *b).abs() < 0.01);
+        assert_eq!(baselines.len(), 9);
+        assert!(baselines[0] >= 18.0 && baselines[8] <= 166.0);
+        assert!(
+            baselines
+                .windows(2)
+                .all(|p| (p[1] - p[0] - 16.0).abs() < 0.01)
+        );
+    }
+    assert_eq!(painted_words(&pages[2]).concat(), "Checkedbydispatch");
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn word_fixture_pages(bytes: &[u8]) -> Vec<Vec<crate::render::pdf::PlacedTextRun>> {
+    let (document, _) = crate::parser::Parser::parse(
+        &crate::parser::docx::DocxParser,
+        bytes,
+        &crate::config::ConvertOptions::default(),
+    )
+    .unwrap();
+    let output = generate_typst(&document).unwrap();
+    compiled_pages(&output.source)
+}
+
+/// Word's 350pt minimum cannot start below the tall first-page header, but
+/// once the row starts its 62 paragraphs span three pages (#2217, #3185).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_minimum_row_starts_on_the_next_page_then_continues() {
+    let pages = word_fixture_pages(include_bytes!(
+        "../../../../tests/fixtures/docx/docxide/first_header_minimum_overflow.docx"
+    ));
+    assert_eq!(pages.len(), 4);
+    assert_eq!(painted_words(&pages[0]), ["Header", "Before"]);
+    for (page, count) in pages[1..].iter().zip([24, 26, 10]) {
+        let words = painted_words(page);
+        assert_eq!(
+            words.iter().filter(|w| **w == "Continuation").count(),
+            count
+        );
+        assert!(
+            page.iter()
+                .all(|run| (36.0..=464.0).contains(&run.baseline_pt))
+        );
+        assert!(
+            page.windows(2)
+                .all(|p| p[1].baseline_pt - p[0].baseline_pt > 1.0)
+        );
+    }
+    assert_eq!(&painted_words(&pages[1])[..2], ["Minimum", "Second"]);
+}
+
+/// A short first cell carries the minimum. A second cell must still be
+/// able to split, except when the row explicitly forbids it.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_minimum_row_can_break_inside_another_cell() {
+    let fixed_lines = |prefix, count| {
+        let mut lines = numbered_lines(prefix, count);
+        for line in &mut lines {
+            let Block::Paragraph(paragraph) = line else {
+                unreachable!("numbered lines are paragraphs");
+            };
+            paragraph.style.line_spacing = Some(crate::ir::LineSpacing::Exact(14.0));
+        }
+        lines
+    };
+    let render = |floor, cant_split| {
+        let cell = TableCell {
+            content: fixed_lines("Batch", 11),
+            ..TableCell::default()
+        };
+        let table = seated_table(
+            TableBorderPaintModel::WordPositiveAxisBands,
+            vec![TableRow {
+                minimum_height: floor,
+                cant_split,
+                ..auto_row(vec![make_text_cell("Code"), cell])
+            }],
+            2,
+        );
+        let mut content = fixed_lines("Above", 10);
+        content.push(Block::Table(table));
+        let output = generate_typst(&make_doc(vec![short_flow_page(content)])).unwrap();
+        let pages = compiled_pages(&output.source);
+        assert_eq!(pages.len(), 2, "{floor:?} {cant_split} {pages:?}");
+        let lines: Vec<_> = pages
+            .iter()
+            .map(|p| painted_words(p).concat().matches("Batch").count())
+            .collect();
+        assert_eq!(lines.iter().sum::<usize>(), 11);
+        lines
+    };
+    let control = render(None, false);
+    // Six of the eleven 14pt lines fit in the 88pt below the opening text.
+    assert_eq!(control, [6, 5]);
+    assert_eq!(render(Some(24.0), false), control);
+    assert_eq!(render(Some(24.0), true), [0, 11]);
+    assert_eq!(render(Some(180.0), false), [0, 11]);
+}
+
+/// The header repeats on each fresh page and its lower rule takes another
+/// point inside the following row. A 203pt minimum just fits, but any larger
+/// minimum must itself be breakable for the text to continue.
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn a_minimum_row_accounts_for_a_repeated_header_and_its_rule() {
+    let header = bordered_text_cell(
+        "Item",
+        CellBorder {
+            bottom: Some(solid_side(1.0)),
+            top: None,
+            left: None,
+            right: None,
+        },
+    );
+    for (floor, first) in [(203.0, 1), (203.05, 0), (212.0, 0)] {
+        let mut table = seated_table(
+            TableBorderPaintModel::WordPositiveAxisBands,
+            vec![
+                TableRow {
+                    height: Some(24.0),
+                    ..auto_row(vec![header.clone()])
+                },
+                TableRow {
+                    minimum_height: Some(floor),
+                    ..auto_row(vec![lines_cell("Line", 40)])
+                },
+            ],
+            1,
+        );
+        table.header_row_count = 1;
+        let source = generate_typst(&make_doc(vec![short_flow_page(vec![
+            make_paragraph("Before"),
+            Block::Table(table),
+        ])]))
+        .unwrap()
+        .source;
+        let pages = compiled_pages(&source);
+        let mut contents = String::new();
+        for (index, page) in pages.iter().enumerate() {
+            let words = painted_words(page).concat();
+            let words = if index == 0 {
+                words.strip_prefix("Before").unwrap()
+            } else {
+                &words
+            };
+            if index < first {
+                assert!(words.is_empty());
+                continue;
+            }
+            let lines = words.strip_prefix("Item").expect("the header repeats");
+            assert!(lines.starts_with("Line"), "header alone at {floor}pt");
+            contents.push_str(lines);
+            assert!(
+                page.iter()
+                    .all(|r| r.baseline_pt <= SHORT_PAGE_HEIGHT_PT - SHORT_PAGE_MARGIN_PT)
+            );
+        }
+        let expected: String = (1..=40).map(|n| format!("Line{n}")).collect();
+        assert_eq!(contents, expected);
+    }
+}
+
+/// A minimum taller than a whole page must not cause an empty page or
+/// hide the remaining content below the bottom margin (#2217).
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
 fn test_word_floored_row_taller_than_a_page_leaves_no_blank_page() {
-    const LINE_COUNT: usize = 40;
-    let table = seated_table(
+    let body = SHORT_PAGE_HEIGHT_PT - 2.0 * SHORT_PAGE_MARGIN_PT;
+    assert_overheight_minimum_continues(body + 36.0, 0.0, 40);
+    assert_overheight_minimum_continues(body + 6.0, 6.0, 40);
+    // More than 22 inches of content, with a minimum outside Word's range.
+    assert_overheight_minimum_continues(4000.0, 0.0, 160);
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn assert_overheight_minimum_continues(floor: f64, padding: f64, count: usize) {
+    let mut table = seated_table(
         TableBorderPaintModel::WordPositiveAxisBands,
         vec![TableRow {
-            minimum_height: Some(SHORT_PAGE_HEIGHT_PT - SHORT_PAGE_MARGIN_PT),
-            ..auto_row(vec![lines_cell("Line", LINE_COUNT)])
+            minimum_height: Some(floor),
+            ..auto_row(vec![lines_cell("Line", count)])
         }],
         1,
     );
+    let insets = table.default_cell_padding.as_mut().unwrap();
+    insets.top = padding;
+    insets.bottom = padding;
     let source = generate_typst(&make_doc(vec![short_flow_page(vec![
         make_paragraph("Before"),
         Block::Table(table),
@@ -2510,7 +2704,15 @@ fn test_word_floored_row_taller_than_a_page_leaves_no_blank_page() {
             !runs.is_empty(),
             "page {page_index} must not be left blank\n{source}"
         );
+        assert!(
+            runs.iter()
+                .all(|r| r.baseline_pt <= SHORT_PAGE_HEIGHT_PT - SHORT_PAGE_MARGIN_PT),
+            "page {page_index} overflows its bottom margin"
+        );
     }
+    let contents: String = pages.iter().flat_map(|page| painted_words(page)).collect();
+    let expected: String = (1..=count).map(|n| format!("Line{n}")).collect();
+    assert_eq!(contents, format!("Before{expected}"));
 }
 
 /// docxide-pdf `first-header-no-minimum-overflow`, unmodified. Native Word
