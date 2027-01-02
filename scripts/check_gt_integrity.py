@@ -6,33 +6,30 @@ baselines and pixel deltas all inherit the corruption and look like converter
 defects. The workbook-per-sheet duplication of issue #616 survived undetected
 for exactly this reason — nothing validated the export itself.
 
-Three checks, each aimed at a failure this corpus has actually seen:
+Four checks cover problems seen in the reference corpus:
 
 1. **Page periodicity** — render at low DPI, hash each page, and look for an
    exact repeating cycle. A GT exported once per worksheet but containing every
    worksheet produces a perfectly periodic page sequence. This is what would
    have caught #616 the day it was written.
-2. **Page-count plausibility** — for XLSX, compare the GT page count against the
-   worksheets the workbook would actually print. A GT with fewer pages than
-   those cannot be complete; an exact multiple is the duplication signature
-   again. Sheets marked `hidden` or `veryHidden` are excluded, because Excel
-   never pages them (issue #1065) and counting them failed correct exports of
-   every workbook carrying a hidden lookup sheet (issue #1211).
-3. **Font census** — list the fonts the GT actually embeds and compare against
-   the families the source declares. A substitution (Calibri rendered as Malgun
-   Gothic) or lost emphasis is a *GT-side* artefact; reporting it here stops an
-   auditor filing it as a converter defect, which has already cost audit time
-   twice.
+2. **Page-count plausibility** — compare the page count against the number of
+   visible XLSX sheets, assuming at least one page per visible sheet. Exclude
+   hidden and very hidden sheets (#1065, #1211). Flag exact multiples of two
+   or more visible sheets for inspection.
+3. **Font census** — flag declared families without a matching name in the
+   ``pdffonts`` listing. A name mismatch alone cannot establish substitution,
+   embedding or lost emphasis.
+4. **Implicit DOCX cell margins** — Writer can shift text horizontally in
+   unstyled tables. Flag affected body tables for comparison with Word (#3187).
 
-Findings are annotations, not automatic failures, except where the GT cannot be
-trusted at all: only periodicity and an impossible page count exit non-zero,
-because those mean every derived metric is invalid. A font substitution is
-worth knowing but does not invalidate geometry.
+The gate rejects repeating page sequences and exports with fewer pages than
+visible sheets. Other findings are advisory.
 
 Usage:
     check_gt_integrity.py GT.pdf [--source FILE.xlsx|.docx|.pptx] [--json]
 
-Requires ``pdftoppm`` and ``pdffonts`` (both poppler-utils).
+Uses ``pdftoppm``, ``pdffonts`` and, for the Writer advisory, ``pdfinfo``
+from poppler-utils.
 """
 
 from __future__ import annotations
@@ -46,9 +43,9 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
-# Low enough to be fast and to ignore antialiasing noise, high enough that two
-# genuinely different pages never collide.
+# A low-resolution raster makes the scan fast but can hide fine differences.
 PERIODICITY_DPI = 20
 
 
@@ -75,15 +72,9 @@ def page_hashes(pdf: Path, dpi: int = PERIODICITY_DPI) -> list[str]:
 def detect_periodicity(hashes: list[str]) -> int | None:
     """The smallest cycle length the page sequence repeats on, if it repeats.
 
-    Only an *exact* whole-sequence repeat counts. A deck that happens to reuse
-    one layout is not periodic; a workbook exported once per sheet is.
-
-    Known limit: a document whose pages are *pixel-identical* in a strict
-    alternation — [A, B, A, B, ...] with A and B each byte-identical to their
-    counterparts — would be flagged. That needs pages carrying identical ink at
-    the render DPI, which differing text defeats, so it is a pathological case
-    rather than an ordinary repeated template. Treat a flag as "inspect this
-    GT", not as proof of corruption.
+    Require at least four pages and an exact repeat of the entire sequence
+    of raster hashes. An intentional alternation such as [A, B, A, B] also
+    triggers this check if the corresponding low-resolution images match.
     """
     count = len(hashes)
     if count < 4:
@@ -171,7 +162,7 @@ def declared_fonts(source: Path) -> set[str]:
 
 
 def embedded_fonts(pdf: Path) -> set[str]:
-    """Font families the GT actually embeds, with subset prefixes stripped.
+    """PDF font names without subset prefixes, regardless of embedding status.
 
     Read from ``pdffonts`` rather than ``mutool info -F``: the latter prints
     document metadata alongside the font list, and scraping names out of that
@@ -191,6 +182,52 @@ def embedded_fonts(pdf: Path) -> set[str]:
         # `BAAAAA+LiberationSerif` -> `LiberationSerif`
         families.add(name.split("+", 1)[-1])
     return families
+
+
+def is_writer_export(pdf: Path) -> bool:
+    """The producer alone also identifies exports from Calc and Impress."""
+    try:
+        info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return bool(
+        re.search(rb"^Creator:[ \t]+Writer[ \t]*\r?$", info.stdout, re.MULTILINE)
+        and re.search(rb"^Producer:[ \t]+LibreOffice\b", info.stdout, re.MULTILINE)
+    )
+
+
+def implicit_margin_tables(source: Path) -> list[int]:
+    """One-based indices among direct body tables, limited to the probed case."""
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    try:
+        with zipfile.ZipFile(source) as archive:
+            # Writer offsets the entire table in older compatibility modes.
+            # See references/writer-cell-margins.md for the mode and style probes.
+            parts = archive.namelist()
+            if "word/settings.xml" in parts:
+                settings = ElementTree.fromstring(archive.read("word/settings.xml"))
+                modes = settings.findall(f".//{w}compatSetting[@{w}name='compatibilityMode']")
+                if any(mode.get(w + "val") != "15" for mode in modes):
+                    return []
+            if "word/styles.xml" in parts:
+                styles = ElementTree.fromstring(archive.read("word/styles.xml"))
+                table_styles = styles.findall(f"{w}style[@{w}type='table']")
+                if any(s.get(w + "default") in ("1", "true", "on") for s in table_styles):
+                    return []
+            document = ElementTree.fromstring(archive.read("word/document.xml"))
+    except (OSError, LookupError, ValueError, zipfile.BadZipFile, ElementTree.ParseError):
+        return []
+
+    # A cell or row override makes a table-wide inference unsafe. Skip nested
+    # tables too, since their insets have a different frame of reference.
+    tables = document.findall(f"{w}body/{w}tbl")
+    exclusions = ("tbl", "tblStyle", "tblCellMar", "tcMar")
+    return [
+        index
+        for index, table in enumerate(tables, 1)
+        if table.find(f"{w}tr/{w}tc") is not None
+        and all(table.find(f".//{w}{tag}") is None for tag in exclusions)
+    ]
 
 
 def check(gt: Path, source: Path | None) -> dict:
@@ -225,10 +262,17 @@ def check(gt: Path, source: Path | None) -> dict:
                 ):
                     result["suspicious_multiple"] = len(hashes) // sheets
         declared = declared_fonts(source)
-        embedded = embedded_fonts(gt)
-        if declared and embedded:
-            missing = sorted(d for d in declared if not any(d.replace(" ", "") in e for e in embedded))
-            result["font_substitutions"] = missing
+        listed = embedded_fonts(gt)
+        if declared and listed:
+            # Retain the existing JSON key for possible family mismatches.
+            result["font_substitutions"] = sorted(
+                family for family in declared
+                if not any(family.replace(" ", "") in name for name in listed)
+            )
+        if source.suffix.lower() == ".docx" and is_writer_export(gt):
+            tables = implicit_margin_tables(source)
+            if tables:
+                result["writer_implicit_cell_margins"] = tables
     return result
 
 
@@ -246,9 +290,9 @@ def render_report(result: dict) -> str:
         lines += [
             f"**INVALID — page sequence repeats on a cycle of {result['periodicity']}.**",
             "",
-            "Every page is a duplicate of one in the first cycle, which is the",
-            "signature of a per-sheet export that contained the whole workbook",
-            "(issue #616). Do not derive any metric from this GT.",
+            f"The page images repeat at {PERIODICITY_DPI} DPI, as in the duplicated",
+            "workbook export in #616. Fine differences can disappear at this",
+            "resolution. Verify the original pages before measuring.",
         ]
     elif result["invalid"]:
         lines += [
@@ -271,14 +315,25 @@ def render_report(result: dict) -> str:
     if result["font_substitutions"]:
         lines += [
             "",
-            "## GT-side font substitutions",
+            "## Possible font mismatches in the reference",
             "",
-            "These families are declared by the source but absent from the GT's",
-            "embedded fonts. They are artefacts of the exporting application, not",
-            "converter defects — do not file them as such.",
+            "These declared families had no name match in the pdffonts listing.",
+            "Some declarations may be unused. Name differences alone do not prove",
+            "font substitutions or converter defects. Check the affected runs.",
             "",
         ]
         lines += [f"- {name}" for name in result["font_substitutions"]]
+    if tables := result.get("writer_implicit_cell_margins"):
+        label = "table" if len(tables) == 1 else "tables"
+        lines += [
+            "",
+            "## LibreOffice Writer cell margins",
+            "",
+            f"Review body {label} {', '.join(map(str, tables))} (source order).",
+            "Writer and Word can use different default cell margins in unstyled tables",
+            "(#3187). Verify horizontal shifts against a Word export or a copy with",
+            "explicit margins before attributing them to the converter.",
+        ]
     return "\n".join(lines)
 
 
