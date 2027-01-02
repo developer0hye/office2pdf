@@ -63,7 +63,7 @@ fn parse_worksheet_row_properties(xml: &str) -> RowProperties {
                     continue;
                 };
                 // Some exporters style thousands of empty rows. Their boundary
-                // flags still count, but only a child cell can use the font.
+                // flags still count, but only a child cell can use the style.
                 if start && attr_is_true(&reader, &element, b"customFormat") {
                     formatted_row = Some(row_idx);
                 }

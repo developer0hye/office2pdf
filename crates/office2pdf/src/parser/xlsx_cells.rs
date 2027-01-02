@@ -15,12 +15,13 @@ use super::cell_text::{
     holds_text, section_color,
 };
 use super::xlsx_style::{
-    CellFonts, apply_rich_run_font, centers_across_cells, extract_cell_alignment,
-    extract_cell_background, extract_cell_borders, extract_cell_text_style,
-    extract_style_background, resolve_style_color,
+    CellStyles, apply_rich_run_font, centers_across_cells, extract_cell_background,
+    extract_cell_borders, extract_cell_text_style, extract_style_background, horizontal_alignment,
+    resolve_style_color,
 };
 use crate::ir::{
-    BorderSide, CellBorder, Color, Insets, SheetLineExtent, StyleSheet, TableCell, TextStyle,
+    BorderSide, CellBorder, CellVerticalAlign, Color, Insets, SheetLineExtent, StyleSheet,
+    TableCell, TextStyle,
 };
 
 /// The last addressable spreadsheet column (XFD), bounding how far a text
@@ -63,31 +64,45 @@ pub(super) fn round_half_up_pt(value: f64) -> f64 {
 }
 
 #[derive(Default)]
-pub(super) struct WorkbookFonts {
+pub(super) struct WorkbookDefaults {
     pub(super) normal: Option<NormalFont>,
     pub(super) default_cell: TextStyle,
+    pub(super) vertical: Option<CellVerticalAlign>,
 }
 
-/// The first cell format can name a different font than the one pricing the
-/// grid. Ignore the identically named entries in `cellStyleXfs` (issue #3196).
-fn default_cell_font_id(xml: &str) -> usize {
+/// An omitted cell index defaults to zero in `cellXfs`. The identically
+/// named elements in `cellStyleXfs` describe named styles (#3196, #3199).
+fn first_cell_format(xml: &str) -> (usize, Option<CellVerticalAlign>) {
     use quick_xml::events::Event;
     let mut reader = quick_xml::Reader::from_str(xml);
+    reader.config_mut().expand_empty_elements = true;
     let mut in_cell_xfs = false;
+    let mut font_id = 0;
     loop {
         match reader.read_event() {
             Ok(Event::Start(e)) if e.local_name().as_ref() == b"cellXfs" => in_cell_xfs = true,
-            Ok(Event::End(e)) if e.local_name().as_ref() == b"cellXfs" => break,
-            Ok(Event::Start(e) | Event::Empty(e))
-                if in_cell_xfs && e.local_name().as_ref() == b"xf" =>
+            Ok(Event::Start(e)) if in_cell_xfs && e.local_name().as_ref() == b"xf" => {
+                font_id = super::indent::attr_number(&reader, &e, b"fontId").unwrap_or_default();
+            }
+            Ok(Event::Start(e)) if in_cell_xfs && e.local_name().as_ref() == b"alignment" => {
+                let vertical = crate::parser::xml_util::get_attr_str(&e, b"vertical");
+                let alignment = match vertical.as_deref() {
+                    Some("center") => Some(CellVerticalAlign::Center),
+                    Some("top") => Some(CellVerticalAlign::Top),
+                    _ => None,
+                };
+                return (font_id, alignment);
+            }
+            Ok(Event::End(e))
+                if in_cell_xfs && matches!(e.local_name().as_ref(), b"xf" | b"cellXfs") =>
             {
-                return super::indent::attr_number(&reader, &e, b"fontId").unwrap_or_default();
+                break;
             }
             Ok(Event::Eof) | Err(_) => break,
             _ => {}
         }
     }
-    0
+    (font_id, None)
 }
 
 /// Read just the requested font. Differential formats also have `<font>`
@@ -144,28 +159,31 @@ fn read_workbook_font(
     }
 }
 
-/// Read the Normal grid font and the font for cells with no style. The
+/// Read the Normal grid font and the defaults for unindexed cells. The
 /// pinned umya release does not expose the workbook's style table.
 ///
 /// Excel for Mac uses the first `<font>` for the grid. Repointing Normal's
 /// `cellStyleXfs` entry left the tracks unchanged in the #1094 probe. Editing
 /// the first font moved them. Cell text separately follows `cellXfs[0]`.
-pub(super) fn extract_workbook_fonts(
+pub(super) fn extract_workbook_defaults(
     data: &[u8],
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     ui_script: XlsxUiScript,
-) -> WorkbookFonts {
+) -> WorkbookDefaults {
     let Ok(mut archive) = crate::parser::open_zip(data) else {
-        return WorkbookFonts::default();
+        return WorkbookDefaults::default();
     };
     let Some(xml) = super::cond_fmt_raw::read_zip_text(&mut archive, "xl/styles.xml") else {
-        return WorkbookFonts::default();
+        return WorkbookDefaults::default();
     };
+    let (index, vertical) = first_cell_format(&xml);
     let Some((first, scheme)) = read_workbook_font(&xml, 0, theme) else {
-        return WorkbookFonts::default();
+        return WorkbookDefaults {
+            vertical,
+            ..Default::default()
+        };
     };
     let faces = read_theme_ui_script_faces(&mut archive, ui_script);
-    let index = default_cell_font_id(&xml);
     let (mut default_cell, cell_scheme) = (index != 0)
         .then(|| read_workbook_font(&xml, index, theme))
         .flatten()
@@ -201,9 +219,10 @@ pub(super) fn extract_workbook_fonts(
     }
     // Ordinary black leaves a table header free to supply its own ink.
     default_cell.color = default_cell.color.filter(|c| *c != Color::black());
-    WorkbookFonts {
+    WorkbookDefaults {
         normal,
         default_cell,
+        vertical,
     }
 }
 
@@ -1320,9 +1339,9 @@ pub(super) struct SheetContext {
     pub(super) cond_fmt_overrides: HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
     /// Render-ready x14 sparklines keyed by their destination cell.
     pub(super) sparklines: HashMap<(u32, u32), crate::ir::SparklineInfo>,
-    /// The workbook's print grid and the inherited fonts used for cell text.
+    /// The workbook's grid font and the sheet's inherited cell formatting.
     pub(super) normal_font: Option<NormalFont>,
-    pub(super) cell_fonts: CellFonts,
+    pub(super) cell_styles: CellStyles,
     /// The paint the sheet's tables take from their built-in style: banded-row
     /// shading (issue #532), header and foot rules, and a bold header row
     /// (issue #1080).
@@ -1756,7 +1775,7 @@ pub(super) fn cell_line_width_pt(
 ) -> Option<f64> {
     let theme = ctx.theme.as_ref();
     let normal_font = ctx.normal_font.as_ref();
-    let style: TextStyle = extract_cell_text_style(cell, &ctx.cell_fonts, normal_font, theme);
+    let style: TextStyle = extract_cell_text_style(cell, &ctx.cell_styles, normal_font, theme);
     let runs: Vec<Run> = match cell.get_cell_value().get_raw_value().get_rich_text() {
         Some(rich_text) => rich_text
             .get_rich_text_elements()
@@ -2586,7 +2605,7 @@ fn measured_named_face_printed_grid_row_height(
 /// tracked workbook declares one, so those compact at 0.92, a point short at
 /// `ht=40`), and a scheme font naming no face at all, which resolves to the UI
 /// face whatever the theme lists — that workbook has no `<name>` for
-/// `extract_workbook_fonts` to return, so it lands on the `None` arm here and
+/// `extract_workbook_defaults` to return, so it lands on the `None` arm here and
 /// compacts. No tracked workbook writes one.
 ///
 fn measured_printed_grid_row_height(height: f64, normal_font: Option<&NormalFont>) -> Option<f64> {
@@ -3305,7 +3324,7 @@ pub(super) fn build_rows_for_range(
                 .map(|cell| {
                     extract_cell_text_style(
                         cell,
-                        &ctx.cell_fonts,
+                        &ctx.cell_styles,
                         ctx.normal_font.as_ref(),
                         ctx.theme.as_ref(),
                     )
@@ -3351,9 +3370,9 @@ pub(super) fn build_rows_for_range(
             // use the same box for the width the line has and where either
             // aligned edge sits (issues #1165, #1232).
             let cell_padding: Insets = styled_cell_padding(&text_style, ctx.normal_font.as_ref());
-            let (cell_alignment, cell_vertical_align) = umya_cell
-                .map(extract_cell_alignment)
-                .unwrap_or((None, None));
+            let cell_alignment = umya_cell.and_then(horizontal_alignment);
+            let cell_vertical_align =
+                umya_cell.and_then(|cell| ctx.cell_styles.vertical_alignment(cell));
             // Excel rests every bottom-aligned line of a `thickBot` row one
             // sheet point higher; the flag belongs to the row, so every cell
             // in it carries the lift (issue #1545).
@@ -3842,7 +3861,7 @@ fn any_printed_cell_shows(
 fn spill_reach_max_col(
     sheet: &umya_spreadsheet::Worksheet,
     max_col: u32,
-    cell_fonts: &CellFonts,
+    cell_styles: &CellStyles,
     normal_font: Option<&NormalFont>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     merge_tops: &HashMap<(u32, u32), MergeInfo>,
@@ -3908,13 +3927,12 @@ fn spill_reach_max_col(
         // The same alignment resolution the cell loop applies: explicit
         // horizontal alignment, else RTL text prints right-aligned — and only
         // general/left spills right.
-        let alignment: Option<crate::ir::Alignment> =
-            extract_cell_alignment(cell).0.or_else(|| {
-                text.chars()
-                    .find_map(strong_direction)
-                    .filter(|is_rtl| *is_rtl)
-                    .map(|_| crate::ir::Alignment::Right)
-            });
+        let alignment: Option<crate::ir::Alignment> = horizontal_alignment(cell).or_else(|| {
+            text.chars()
+                .find_map(strong_direction)
+                .filter(|is_rtl| *is_rtl)
+                .map(|_| crate::ir::Alignment::Right)
+        });
         if !matches!(alignment, None | Some(crate::ir::Alignment::Left)) {
             continue;
         }
@@ -3926,7 +3944,7 @@ fn spill_reach_max_col(
             continue;
         }
 
-        let style: TextStyle = extract_cell_text_style(cell, cell_fonts, normal_font, theme);
+        let style: TextStyle = extract_cell_text_style(cell, cell_styles, normal_font, theme);
         let estimate: f64 = estimate_line_width_pt(
             &text,
             style.font_family.as_deref(),
@@ -3963,7 +3981,7 @@ fn spill_reach_max_col(
 #[allow(clippy::too_many_arguments)]
 pub(super) fn prepare_sheet_context(
     sheet: &umya_spreadsheet::Worksheet,
-    fonts: &WorkbookFonts,
+    defaults: &WorkbookDefaults,
     cond_fmts: Option<&SheetCondFmts<'_>>,
     defined_names: &HashMap<String, String>,
     table_styles: Vec<crate::parser::xlsx::tables::TableStyleRange>,
@@ -3977,7 +3995,7 @@ pub(super) fn prepare_sheet_context(
     hidden: HiddenTracks,
     number_formats: &Rc<NumberFormats>,
 ) -> Option<(SheetContext, u32, u32)> {
-    let normal_font = fonts.normal.as_ref();
+    let normal_font = defaults.normal.as_ref();
     let (worksheet_max_col, mut max_row) = sheet.get_highest_column_and_row();
     let sparklines = sparklines.cloned().unwrap_or_default();
     let sparkline_max_col = sparklines.keys().map(|(col, _)| *col).max().unwrap_or(0);
@@ -4028,13 +4046,12 @@ pub(super) fn prepare_sheet_context(
     let row_boundary_points = row_properties
         .map(|rows| rows.points.clone())
         .unwrap_or_default();
-    let cell_fonts = CellFonts::new(
+    let cell_styles = CellStyles::new(
         sheet,
         row_properties
             .into_iter()
             .flat_map(|rows| rows.formatted.iter().copied()),
-        &fonts.default_cell,
-        normal_font,
+        defaults,
         theme,
     );
     let indent_unit_pt: f64 = resolve_indent_unit_pt(normal_font);
@@ -4067,7 +4084,7 @@ pub(super) fn prepare_sheet_context(
         let max_col: u32 = spill_reach_max_col(
             sheet,
             max_col,
-            &cell_fonts,
+            &cell_styles,
             normal_font,
             theme,
             &merge_tops,
@@ -4118,7 +4135,7 @@ pub(super) fn prepare_sheet_context(
             cond_fmt_overrides,
             sparklines,
             normal_font: normal_font.cloned(),
-            cell_fonts,
+            cell_styles,
             table_styles,
             theme: theme.cloned(),
             indexed_colors: indexed_colors.map(|colors| colors.to_vec()),

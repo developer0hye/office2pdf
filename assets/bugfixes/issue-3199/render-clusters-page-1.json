@@ -1,0 +1,231 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 200.9088,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 34.08,
+        "x": 37.44,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A6 label is 2.008pt right of Calc. Signed baseline difference +0.282pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-6fb8060ea33f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 195.6096,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 30.72,
+        "x": 37.44,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A2 label is 2.008pt right of Calc. Signed baseline difference +0.182pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-9c31fde0a84e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 195.6096,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 30.72,
+        "x": 37.44,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A5 label is 2.008pt right of Calc. Signed baseline difference +0.257pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-4e77b29fb419",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 192.6144,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 34.08,
+        "x": 37.44,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A3 label is 2.008pt right of Calc. Signed baseline difference +0.207pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-4d8169287289",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 163.584,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 29.28,
+        "x": 37.44,
+        "y": 65.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A1 label is 2.008pt right of Calc. Signed baseline difference +0.156pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-93afd10c97ae",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 163.584,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 29.28,
+        "x": 37.44,
+        "y": 161.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A4 label is 2.008pt right of Calc. Signed baseline difference +0.232pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-664be6f1a491",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 157.824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 29.28,
+        "x": 67.68,
+        "y": 66.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A1 label is 2.008pt right of Calc. Signed baseline difference +0.156pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-6b56d9983da3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 157.824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 29.28,
+        "x": 67.68,
+        "y": 162.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A4 label is 2.008pt right of Calc. Signed baseline difference +0.232pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-2b6b8ed8e67e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 91.2384,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 13.92,
+        "x": 75.84,
+        "y": 130.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A3 label is 2.008pt right of Calc. Signed baseline difference +0.207pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-b22f21de5cc0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 79.9488,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 14.4,
+        "x": 75.36,
+        "y": 225.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A6 label is 2.008pt right of Calc. Signed baseline difference +0.282pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-709db8ef209b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 69.12,
+        "y": 97.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A2 label is 2.008pt right of Calc. Signed baseline difference +0.182pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-a7af7c65cbcb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 73.44,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A5 label is 2.008pt right of Calc. Signed baseline difference +0.257pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-9f8f3811b833",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 2.88,
+        "x": 70.08,
+        "y": 193.92
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "A5 label is 2.008pt right of Calc. Signed baseline difference +0.257pt. Same alignment and emphasis. Small residual also on explicit control."
+      },
+      "id": "p1-d439e613df7d",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 13,
+    "duplicate": 0,
+    "total": 13,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

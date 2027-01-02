@@ -4724,6 +4724,14 @@ fn centered_fixed_sheet_rows_share_one_center_across_two_and_three_wrapped_lines
         "Excel gives an odd three-line block the residual point below its geometric centre \
          while the two-line peer stays centred; baselines={baselines:?}"
     );
+    assert_eq!(
+        output
+            .source
+            .matches("let o2p-centered-sheet-lines =")
+            .count(),
+        1,
+        "the two paragraphs should share one line-count calculation in the source"
+    );
 }
 
 /// The dynamic line-count wrapper is a spreadsheet fixed-row rule. Word uses
@@ -4739,7 +4747,7 @@ fn odd_wrapped_center_seat_is_scoped_to_spreadsheet_cells() {
 
     assert!(
         sheet_source.contains("let o2p-centered-sheet-lines = calc.round("),
-        "a centred fixed spreadsheet cell must count its actual wrapped lines: {sheet_source}"
+        "the long centred paragraph must count its actual wrapped lines: {sheet_source}"
     );
     assert!(
         !word_source.contains("o2p-centered-sheet-lines"),
@@ -4800,11 +4808,21 @@ fn word_table_paragraph_source(family: &str, font_size_pt: f64) -> String {
 }
 
 fn wrapping_cell_source(family: &str, font_size_pt: f64, in_sheet: bool) -> String {
+    let doc = centered_cell_doc(
+        family,
+        font_size_pt,
+        in_sheet,
+        "Fill out as much as you can at the beginning of each new year.",
+    );
+    generate_typst(&doc).unwrap().source
+}
+
+fn centered_cell_doc(family: &str, font_size_pt: f64, in_sheet: bool, text: &str) -> Document {
     let cell = TableCell {
         content: vec![Block::Paragraph(Paragraph {
             style: ParagraphStyle::default(),
             runs: vec![Run {
-                text: "Fill out as much as you can at the beginning of each new year.".to_string(),
+                text: text.to_string(),
                 style: TextStyle {
                     font_family: Some(family.to_string()),
                     font_size: Some(font_size_pt),
@@ -4831,8 +4849,44 @@ fn wrapping_cell_source(family: &str, font_size_pt: f64, in_sheet: bool) -> Stri
         seats_bottom_aligned_text_on_descender: in_sheet,
         ..Table::default()
     };
-    let doc = make_doc(vec![make_flow_page(vec![Block::Table(table)])]);
-    generate_typst(&doc).unwrap().source
+    make_doc(vec![make_flow_page(vec![Block::Table(table)])])
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn centered_sheet_labels_skip_measurement_only_when_a_third_line_is_impossible() {
+    let source = |text: &str, hyphenate: bool| {
+        let mut doc = centered_cell_doc("Libertinus Serif", 11.0, true, text);
+        doc.styles.hyphenates_automatically = hyphenate;
+        generate_typst(&doc).unwrap().source
+    };
+    for (label, lines) in [("245", 1), ("Open 17", 1), ("Warehouse Warehouse", 2)] {
+        let plain = source(label, false);
+        let measured = source(label, true);
+        assert!(!plain.contains("o2p-centered-sheet-lines"), "{plain}");
+        assert!(measured.contains("o2p-centered-sheet-lines"), "{measured}");
+        let baselines = |markup: &str| {
+            crate::render::pdf::compiled_text_runs(markup, 0)
+                .unwrap()
+                .into_iter()
+                .map(|run| run.baseline_pt)
+                .collect::<Vec<_>>()
+        };
+        let unmeasured = baselines(&plain);
+        assert_eq!(unmeasured.len(), lines, "{label}");
+        assert_eq!(unmeasured, baselines(&measured), "{label}");
+    }
+    for label in [
+        "First second third",
+        "A\nB\nC",
+        "RED-GREEN-BLUE",
+        "상품재고관리",
+    ] {
+        assert!(
+            source(label, false).contains("o2p-centered-sheet-lines"),
+            "{label}"
+        );
+    }
 }
 
 /// Excel seats a **top-aligned** fixed-track line a whole number of sheet
