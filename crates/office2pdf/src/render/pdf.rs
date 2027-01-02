@@ -970,7 +970,8 @@ pub(crate) fn compiled_text_runs_with_images(
     compiled_text_runs_with_line_seating(typst_source, page_index, true, &[], images)
 }
 
-/// Inspect placement with caller-provided faces, independent of host fonts.
+/// Inspect placement with caller-provided faces taking priority. System
+/// and configured fonts remain available for fallback.
 #[cfg(all(test, not(target_arch = "wasm32")))]
 pub(crate) fn compiled_text_runs_with_fonts(
     typst_source: &str,

@@ -827,6 +827,25 @@ pub(crate) mod test_faces {
         bytes
     }
 
+    /// Set the same line metrics in both tables. The tracked face asks
+    /// readers to prefer the typographic metrics in `OS/2` over `hhea`.
+    pub(crate) fn noto_serif_with_line_metrics(
+        family: &str,
+        ascent: i16,
+        descent: i16,
+        gap: i16,
+    ) -> Font {
+        let mut bytes = noto_serif_stating_names(&[family], 400, ascent);
+        for start in [
+            table_offset(&bytes, b"hhea") + 6,
+            table_offset(&bytes, b"OS/2") + 70,
+        ] {
+            bytes[start..start + 2].copy_from_slice(&descent.to_be_bytes());
+            bytes[start + 2..start + 4].copy_from_slice(&gap.to_be_bytes());
+        }
+        Font::new(Bytes::new(bytes), 0).expect("the test face parses")
+    }
+
     /// Overwrite every `name` table family record (ID 1) with `family`.
     ///
     /// Every record is rewritten rather than the first, because Typst reads

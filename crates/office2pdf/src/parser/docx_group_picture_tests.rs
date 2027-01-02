@@ -221,9 +221,11 @@ mod anchored_story_group {
     #[test]
     fn fixed_text_box_in_a_group_clips_only_its_own_label() {
         let size = (240.0, 52.0);
+        // With automatic spacing a substitute font can put the top of
+        // the third line inside the short box, keeping that run searchable.
         let rows = |last| {
             ["First", "Second", last]
-                .map(|s| paragraph("", &text(s)))
+                .map(|s| paragraph(r#"w:line="240" w:lineRule="exact""#, &text(s)))
                 .concat()
         };
         let left = shape((4.0, 4.0), (104.0, 17.0), &rows("Hidden"))
@@ -233,7 +235,7 @@ mod anchored_story_group {
         let header = paragraph("", &on_page((24.0, 16.0), size, &pair));
         let footer = paragraph("", &inline(size, [0.0; 4], &pair));
         let page = Page::of_package(&build_package(&header, &footer));
-        for (word, expected) in [("First", 4), ("Visible", 2), ("Hidden", 0)] {
+        for (word, expected) in [("First", 4), ("Second", 4), ("Visible", 2), ("Hidden", 0)] {
             assert_eq!(
                 page.texts.iter().filter(|run| run.0 == word).count(),
                 expected,

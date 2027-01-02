@@ -16,6 +16,26 @@ fn runs(data: &[u8]) -> Vec<crate::render::pdf::PlacedTextRun> {
     crate::render::pdf::compiled_text_runs(&source.source, 0).unwrap()
 }
 
+/// Whether a line crosses the cut depends on the font's ascent and pitch.
+/// Scale Arial's 1854/-434/67 metrics from 2048 units to the tracked
+/// face's 1000 units per em (#508).
+fn fixed_box_runs(data: &[u8]) -> Vec<crate::render::pdf::PlacedTextRun> {
+    use crate::render::font_context::{
+        resolve_font_search_context_from_fonts, test_faces::noto_serif_with_line_metrics,
+    };
+    let fonts = [noto_serif_with_line_metrics("Arial", 905, -212, 33)];
+    let context = resolve_font_search_context_from_fonts(&fonts);
+    let options = ConvertOptions::default();
+    let (document, _) = DocxParser.parse(data, &options).unwrap();
+    let output = crate::render::typst_gen::generate_typst_with_options_and_font_context(
+        &document,
+        &options,
+        Some(&context),
+    )
+    .unwrap();
+    crate::render::pdf::compiled_text_runs_with_fonts(&output.source, 0, &fonts).unwrap()
+}
+
 /// The left edge and the baseline of the first run whose text starts with `text`.
 fn place(runs: &[crate::render::pdf::PlacedTextRun], text: &str) -> (f64, f64) {
     let run = runs
@@ -170,7 +190,7 @@ fn text_taller_than_its_box_starts_at_the_top_and_keeps_its_lines_apart() {
 #[test]
 fn fixed_text_box_cuts_a_line_at_the_inset_and_omits_the_hidden_line() {
     let data = include_bytes!("../../../../tests/fixtures/docx/issue-2964-fixed-text-box.docx");
-    let runs = runs(data);
+    let runs = fixed_box_runs(data);
     let line = runs
         .iter()
         .find(|run| run.text.starts_with("Lower"))
@@ -207,7 +227,7 @@ fn fixed_text_box_stops_at_its_own_inset_for_all_three_anchors() {
             anchored_box(i as f64 * 150.0, 24.0, &body, &lines)
         })
         .collect();
-    let runs = runs(&docx(&boxes));
+    let runs = fixed_box_runs(&docx(&boxes));
     for (i, word) in ["First", "Second"].iter().enumerate() {
         let row: Vec<_> = runs.iter().filter(|run| run.text == *word).collect();
         assert_eq!(row.len(), 3);
@@ -251,7 +271,7 @@ fn fixed_text_box_clip_follows_the_inline_box_on_the_line() {
     let inline =
         format!("<w:r><w:drawing><wp:inline><wp:extent{drawing}</wp:inline></w:drawing></w:r>")
             .replace("<wp:wrapNone/>", "");
-    let runs = runs(&docx(&format!("{inline}<w:r><w:t>Outside</w:t></w:r>")));
+    let runs = fixed_box_runs(&docx(&format!("{inline}<w:r><w:t>Outside</w:t></w:r>")));
     let bridge = runs.iter().find(|run| run.text == "Bridge").unwrap();
     // The line's baseline belongs to the outside of the box. Its clip
     // ends 2pt higher, with no effect on the text beside the drawing.
