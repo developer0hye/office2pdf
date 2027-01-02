@@ -168,6 +168,10 @@ struct GenCtx {
     descriptions: descriptions::Descriptions,
     /// Whether an equation was written, which needs [`text::write_equation_preamble`].
     sets_equations: bool,
+    /// Fixed-height sheet paragraphs share the wrapped-line measurement code.
+    measures_centered_sheet_lines: bool,
+    /// Automatic hyphenation can introduce breaks inside a single word.
+    hyphenates_automatically: bool,
     /// Whether tabs of a Word paragraph were written, which needs
     /// [`text::write_word_tabs_preamble`].
     sets_word_tabs: bool,
@@ -412,6 +416,8 @@ impl GenCtx {
         Self {
             descriptions: descriptions::Descriptions::default(),
             sets_equations: false,
+            measures_centered_sheet_lines: false,
+            hyphenates_automatically: false,
             sets_word_tabs: false,
             sets_unequal_columns: false,
             unequal_columns: None,
@@ -890,6 +896,7 @@ fn generate_pages(
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
     ctx.word_trailing_spaces = doc.styles.word_trailing_spaces;
     ctx.document_default_text = doc.styles.default_text.clone();
+    ctx.hyphenates_automatically = doc.styles.hyphenates_automatically;
     let alignment_plan = section_alignment::alignment_plan(&doc.pages);
     let linkable_pages: usize = doc
         .pages
@@ -909,6 +916,9 @@ fn generate_pages(
         text::write_note_preamble(&mut helpers, &out[preamble_end..]);
     }
     descriptions::write_described_function(&mut helpers, &ctx);
+    if ctx.measures_centered_sheet_lines {
+        tables::write_centered_sheet_helper(&mut helpers);
+    }
     out.insert_str(preamble_end, &helpers);
     if ctx.sets_equations || ctx.sets_word_tabs || ctx.sets_unequal_columns {
         let pages: String = out.split_off(preamble_end);

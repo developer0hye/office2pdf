@@ -947,7 +947,7 @@ fn empty_sheet_context(
         cond_fmt_overrides: std::collections::HashMap::new(),
         sparklines: std::collections::HashMap::new(),
         normal_font: normal_font.cloned(),
-        cell_fonts: Default::default(),
+        cell_styles: Default::default(),
         table_styles: Vec::new(),
         theme: theme.cloned(),
         indexed_colors: None,
@@ -1258,8 +1258,9 @@ impl XlsxParser {
         let format_properties_less_sheets = sheet_format::sheets_without_format_properties(data);
         let print_options_by_sheet = print_options::sheets_print_options(data);
         let mut table_styles = tables::extract_table_styles(data);
-        let fonts = extract_workbook_fonts(data, Some(book.get_theme()), options.xlsx_ui_script);
-        let normal_font = &fonts.normal;
+        let defaults =
+            extract_workbook_defaults(data, Some(book.get_theme()), options.xlsx_ui_script);
+        let normal_font = &defaults.normal;
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
         let number_formats = Rc::new(NumberFormats::new(date_system::uses_1904_dates(data)));
@@ -1315,7 +1316,7 @@ impl XlsxParser {
             );
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
-                &fonts,
+                &defaults,
                 cond_fmts.get(sheet.get_name()),
                 &defined_names,
                 table_styles.remove(sheet.get_name()).unwrap_or_default(),
@@ -1740,8 +1741,9 @@ impl Parser for XlsxParser {
         let format_properties_less_sheets = sheet_format::sheets_without_format_properties(data);
         let print_options_by_sheet = print_options::sheets_print_options(data);
         let mut table_styles = tables::extract_table_styles(data);
-        let fonts = extract_workbook_fonts(data, Some(book.get_theme()), options.xlsx_ui_script);
-        let normal_font = &fonts.normal;
+        let defaults =
+            extract_workbook_defaults(data, Some(book.get_theme()), options.xlsx_ui_script);
+        let normal_font = &defaults.normal;
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
         let number_formats = Rc::new(NumberFormats::new(date_system::uses_1904_dates(data)));
@@ -1795,7 +1797,7 @@ impl Parser for XlsxParser {
             );
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
-                &fonts,
+                &defaults,
                 cond_fmts.get(sheet.get_name()),
                 &defined_names,
                 table_styles.remove(sheet.get_name()).unwrap_or_default(),

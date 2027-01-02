@@ -3977,7 +3977,7 @@ fn generate_cell_paragraph(
     // odd stacks longer than one line; `move` preserves the row, width, wrap,
     // and following content geometry (issue #1494).
     let centered_sheet_odd_line_seat: Option<(f64, f64, f64, f64)> =
-        centered_sheet_odd_line_seat(para, cell);
+        centered_sheet_odd_line_seat(para, cell, ctx.hyphenates_automatically);
     // Excel seats a centred sheet line's origin on a whole sheet point, one
     // point apart for a wrapped and an unwrapped cell, where Typst centres the
     // tracked line exactly (issue #1600). The seat is a translation of the
@@ -3991,8 +3991,18 @@ fn generate_cell_paragraph(
     if let Some(shift_pt) = centered_sheet_line_start_shift_pt {
         let _ = write!(out, "#move(dx: {}pt)[", format_geometry(shift_pt));
     }
-    if centered_sheet_odd_line_seat.is_some() {
-        out.push_str("#context {\n  let o2p-centered-sheet-body = [");
+    if let Some((line_advance_pt, leading_pt, shift_pt, measure_width_pt)) =
+        centered_sheet_odd_line_seat
+    {
+        ctx.measures_centered_sheet_lines = true;
+        let _ = write!(
+            out,
+            "#{CENTERED_SHEET_FUNCTION}({}pt, {}pt, {}pt, {}pt)[",
+            format_geometry(measure_width_pt),
+            format_geometry(leading_pt),
+            format_geometry(line_advance_pt),
+            format_geometry(shift_pt),
+        );
     }
 
     if has_block_wrapper {
@@ -4168,22 +4178,27 @@ fn generate_cell_paragraph(
         }
     }
 
-    if let Some((line_advance_pt, leading_pt, shift_pt, measure_width_pt)) =
-        centered_sheet_odd_line_seat
-    {
-        let _ = write!(
-            out,
-            "];\n  let o2p-centered-sheet-lines = calc.round((measure(o2p-centered-sheet-body, width: {}pt).height + {}pt) / {}pt);\n  move(dy: if o2p-centered-sheet-lines > 1 and calc.rem-euclid(o2p-centered-sheet-lines, 2) == 1 {{ {}pt }} else {{ 0pt }}, o2p-centered-sheet-body)\n}}",
-            format_geometry(measure_width_pt),
-            format_geometry(leading_pt),
-            format_geometry(line_advance_pt),
-            format_geometry(shift_pt),
-        );
+    if centered_sheet_odd_line_seat.is_some() {
+        out.push(']');
     }
     if centered_sheet_line_start_shift_pt.is_some() {
         out.push(']');
     }
     Ok(())
+}
+
+const CENTERED_SHEET_FUNCTION: &str = "o2p-centered-sheet";
+
+// Share the expression across the document. Each paragraph still measures
+// its own wrapped lines in the cell's layout context (#1494, #3199).
+pub(super) fn write_centered_sheet_helper(out: &mut String) {
+    let _ = writeln!(
+        out,
+        "#let {CENTERED_SHEET_FUNCTION}(width, leading, advance, shift, body) = context {{\n  \
+         let o2p-centered-sheet-lines = calc.round((measure(body, width: width).height + leading) / advance)\n  \
+         let odd = o2p-centered-sheet-lines > 1 and calc.rem-euclid(o2p-centered-sheet-lines, 2) == 1\n  \
+         move(dy: if odd {{ shift }} else {{ 0pt }}, body)\n}}"
+    );
 }
 
 /// The measured line model needed to distinguish an odd wrapped spreadsheet
@@ -4193,6 +4208,7 @@ fn generate_cell_paragraph(
 fn centered_sheet_odd_line_seat(
     para: &Paragraph,
     cell: &CellParagraphCtx,
+    hyphenates_automatically: bool,
 ) -> Option<(f64, f64, f64, f64)> {
     if cell.vertical_align != Some(CellVerticalAlign::Center)
         || cell.sheet_seat.is_none()
@@ -4202,6 +4218,27 @@ fn centered_sheet_odd_line_seat(
         || para.runs.is_empty()
         || para.style.space_before.is_some()
         || para.style.space_after.is_some()
+    {
+        return None;
+    }
+
+    // The first stack that can move has three lines. With hyphenation off,
+    // a plain run of ASCII letters and digits can break only at a space.
+    // Keep measuring multi-run text, shared row metrics and other scripts (#3199).
+    if !hyphenates_automatically
+        && cell.sheet_row_line.is_none()
+        && let [run] = para.runs.as_slice()
+        && run.inline_box.is_none()
+        && run.footnote.is_none()
+        && run.style.line_box.is_none()
+        && run.style.vertical_align.is_none()
+        && run.style.baseline_shift.is_none()
+        && run.style.raise_pt.is_none()
+        && run
+            .text
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b' ')
+        && run.text.matches(' ').nth(1).is_none()
     {
         return None;
     }

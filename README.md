@@ -213,7 +213,9 @@ For XLSX cell text, a direct font takes precedence, including one selected by
 an explicit `s="0"`. Otherwise the converter checks the formatted row
 (`customFormat` enabled), then the column, then the first cell format.
 This preserves the inherited face, size, emphasis, underline, strike and
-colour. The first workbook font still sets the print grid.
+colour. Cells without an index also use that order for vertical alignment.
+If the resolved format has no vertical setting, the sheet uses bottom alignment.
+The first workbook font still sets the print grid.
 
 An XLSX sheet with no print settings of its own (neither `<pageSetup>` nor
 `<pageMargins>`) prints on Excel's application paper, which follows the default

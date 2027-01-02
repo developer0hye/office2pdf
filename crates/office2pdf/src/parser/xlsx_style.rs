@@ -1,9 +1,11 @@
 use std::collections::HashMap;
 
-use crate::ir::{BorderLineStyle, BorderSide, CellBorder, Color, LineCap, LineJoin, TextStyle};
+use crate::ir::{
+    BorderLineStyle, BorderSide, CellBorder, CellVerticalAlign, Color, LineCap, LineJoin, TextStyle,
+};
 use crate::parser::xml_util::parse_argb_color;
 
-use super::xlsx_cells::{NormalFont, ThemeFontSlot};
+use super::xlsx_cells::{NormalFont, ThemeFontSlot, WorkbookDefaults};
 
 /// Resolve a style colour, following `<color theme="N" tint="T"/>` into the
 /// workbook's colour scheme.
@@ -53,43 +55,80 @@ pub(crate) fn border_style_to_width(style: &str) -> Option<f64> {
     }
 }
 
-/// Resolve formatted bands once per sheet. A column lookup in umya scans the
-/// dimension list, and materializing a font for every unstyled cell would grow
-/// with the full sheet even in streaming mode.
-#[derive(Default)]
-pub(super) struct CellFonts {
-    default: TextStyle,
-    rows: HashMap<u32, TextStyle>,
-    columns: HashMap<u32, TextStyle>,
+struct BandStyle {
+    font: Option<TextStyle>,
+    vertical: Option<CellVerticalAlign>,
 }
 
-impl CellFonts {
+/// Resolve formatted bands once per sheet. A column lookup in umya scans the
+/// dimension list, and per-cell defaults would grow with the full sheet even
+/// in streaming mode.
+#[derive(Default)]
+pub(super) struct CellStyles {
+    font: TextStyle,
+    vertical: Option<CellVerticalAlign>,
+    rows: HashMap<u32, BandStyle>,
+    columns: HashMap<u32, BandStyle>,
+}
+
+impl CellStyles {
     pub(super) fn new(
         sheet: &umya_spreadsheet::Worksheet,
         formatted_rows: impl Iterator<Item = u32>,
-        default: &TextStyle,
-        normal: Option<&NormalFont>,
+        defaults: &WorkbookDefaults,
         theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     ) -> Self {
+        let band = |style: &umya_spreadsheet::Style| {
+            (style != &umya_spreadsheet::Style::default()).then(|| BandStyle {
+                font: style
+                    .get_font()
+                    .map(|font| font_text_style(font, defaults.normal.as_ref(), theme)),
+                vertical: style.get_alignment().and_then(vertical_alignment),
+            })
+        };
         let rows = formatted_rows
             .filter_map(|number| {
-                let font = sheet.get_row_dimension(&number)?.get_style().get_font()?;
-                Some((number, font_text_style(font, normal, theme)))
+                let style = sheet.get_row_dimension(&number)?.get_style();
+                Some((number, band(style)?))
             })
             .collect();
         let columns = sheet
             .get_column_dimensions()
             .iter()
-            .filter_map(|col| {
-                let font = col.get_style().get_font()?;
-                Some((*col.get_col_num(), font_text_style(font, normal, theme)))
-            })
+            .filter_map(|col| Some((*col.get_col_num(), band(col.get_style())?)))
             .collect();
         Self {
-            default: default.clone(),
+            font: defaults.default_cell.clone(),
+            vertical: defaults.vertical,
             rows,
             columns,
         }
+    }
+
+    fn bands(&self, cell: &umya_spreadsheet::Cell) -> impl Iterator<Item = &BandStyle> {
+        let coord = cell.get_coordinate();
+        [
+            self.rows.get(coord.get_row_num()),
+            self.columns.get(coord.get_col_num()),
+        ]
+        .into_iter()
+        .flatten()
+    }
+
+    pub(super) fn vertical_alignment(
+        &self,
+        cell: &umya_spreadsheet::Cell,
+    ) -> Option<CellVerticalAlign> {
+        let style = cell.get_style();
+        if let Some(alignment) = style.get_alignment() {
+            return vertical_alignment(alignment);
+        }
+        // umya sets a format ID even for explicit zero. If the resolved format
+        // has no vertical setting, use bottom and stop the search (#3199).
+        self.bands(cell)
+            .next()
+            .map_or(self.vertical, |band| band.vertical)
+            .filter(|_| style == &umya_spreadsheet::Style::default())
     }
 }
 
@@ -98,19 +137,17 @@ impl CellFonts {
 /// then use the first cell format (issues #462, #3196).
 pub(super) fn extract_cell_text_style(
     cell: &umya_spreadsheet::Cell,
-    fonts: &CellFonts,
+    styles: &CellStyles,
     normal_font: Option<&NormalFont>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
 ) -> TextStyle {
     if let Some(font) = cell.get_style().get_font() {
         return font_text_style(font, normal_font, theme);
     }
-    let coord = cell.get_coordinate();
-    fonts
-        .rows
-        .get(coord.get_row_num())
-        .or_else(|| fonts.columns.get(coord.get_col_num()))
-        .unwrap_or(&fonts.default)
+    styles
+        .bands(cell)
+        .find_map(|band| band.font.as_ref())
+        .unwrap_or(&styles.font)
         .clone()
 }
 
@@ -406,31 +443,24 @@ pub(super) fn centers_across_cells(cell: &umya_spreadsheet::Cell) -> bool {
     })
 }
 
-/// Extract explicit cell alignment into IR values: (horizontal, vertical).
-/// Excel's "general" horizontal default maps to None (renderer default).
-pub(super) fn extract_cell_alignment(
-    cell: &umya_spreadsheet::Cell,
-) -> (
-    Option<crate::ir::Alignment>,
-    Option<crate::ir::CellVerticalAlign>,
-) {
-    let Some(alignment) = cell.get_style().get_alignment() else {
-        return (None, None);
-    };
-
-    use umya_spreadsheet::{HorizontalAlignmentValues as H, VerticalAlignmentValues as V};
-    let horizontal = match alignment.get_horizontal() {
+/// Excel's general alignment leaves the decision to the cell's content.
+pub(super) fn horizontal_alignment(cell: &umya_spreadsheet::Cell) -> Option<crate::ir::Alignment> {
+    use umya_spreadsheet::HorizontalAlignmentValues as H;
+    match cell.get_style().get_alignment()?.get_horizontal() {
         H::Center | H::CenterContinuous => Some(crate::ir::Alignment::Center),
         H::Right => Some(crate::ir::Alignment::Right),
         H::Left => Some(crate::ir::Alignment::Left),
         H::Justify => Some(crate::ir::Alignment::Justify),
         _ => None,
-    };
-    let vertical = match alignment.get_vertical() {
-        V::Center => Some(crate::ir::CellVerticalAlign::Center),
-        V::Top => Some(crate::ir::CellVerticalAlign::Top),
-        // "bottom" is Excel's default; leave None so the renderer default applies.
+    }
+}
+
+fn vertical_alignment(alignment: &umya_spreadsheet::Alignment) -> Option<CellVerticalAlign> {
+    use umya_spreadsheet::VerticalAlignmentValues as V;
+    match alignment.get_vertical() {
+        V::Center => Some(CellVerticalAlign::Center),
+        V::Top => Some(CellVerticalAlign::Top),
+        // The worksheet table already defaults to bottom.
         _ => None,
-    };
-    (horizontal, vertical)
+    }
 }
