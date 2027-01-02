@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::fmt::Write;
 use std::io::Cursor;
 
@@ -190,9 +191,8 @@ struct GenCtx {
     in_flow_body: bool,
     /// Descent of the line that reserves room for the following paragraph.
     keep_next_descent: Option<f64>,
-    /// The section body is written straight into the page flow, with no
-    /// single-frame wrapper around it, so a table row there can continue on
-    /// the next page (issue #2217).
+    /// Root tables can split rows in a single-column body, including one
+    /// inset for a continuous section's margins (issues #2217, #3183).
     flow_body_is_breakable: bool,
     flow_page_alignments: Vec<crate::ir::PageVerticalAlignment>,
     flow_alignment_index: usize,
@@ -1042,26 +1042,27 @@ fn generate_flow_page(
             } else {
                 DEFAULT_TAB_WIDTH_PT
             });
-    let mut section_content: Vec<Block> = page.content.clone();
     // A page break that ends the section starts no page of its own where the
     // next section starts one anyway or the document ends (issue #2907). Where
     // the next section continues on the same page, the break moves it to a new
     // one (issue #2370).
-    if !ends_continuously {
-        section_content.pop_if(|block| matches!(block, Block::PageBreak));
-    }
+    let mut section_content = Cow::Borrowed(match page.content.as_slice() {
+        [body @ .., Block::PageBreak] if !ends_continuously => body,
+        body => body,
+    });
     let mut section_mark_space: Option<(usize, f64)> = None;
-    if std::mem::take(&mut ctx.follows_unequal_columns) && begins_continuously {
-        unequal_columns::collapse_opening_space(
-            &mut section_content,
-            ctx.previous_section_after_pt,
-        );
-    }
+    let follows_unequal_columns = std::mem::take(&mut ctx.follows_unequal_columns);
     if begins_continuously {
-        suppress_typst_spacing_at_continuous_section_start(&mut section_content);
-        section_mark_space = take_section_mark_space(&mut section_content);
+        // Only a continuous start needs mutable access to this slice.
+        // Borrow other sections to avoid an unconditional deep copy.
+        let body = section_content.to_mut();
+        if follows_unequal_columns {
+            unequal_columns::collapse_opening_space(body, ctx.previous_section_after_pt);
+        }
+        suppress_typst_spacing_at_continuous_section_start(body);
+        section_mark_space = take_section_mark_space(body);
         if page.columns.is_none() && !ctx.previous_flow_ends_at_layout_break {
-            keep_opening_space_before_at_page_top(&mut section_content);
+            keep_opening_space_before_at_page_top(body);
         }
     }
     if !begins_continuously {
@@ -1203,9 +1204,7 @@ fn generate_flow_page(
     } else {
         let has_continuous_frame: bool =
             begins_continuously && write_continuous_flow_frame_open(out, page, ctx);
-        // The continuous-section frame is a `#move`, which lays its body out
-        // as one frame that cannot continue on the next page.
-        ctx.flow_body_is_breakable = !has_continuous_frame;
+        ctx.flow_body_is_breakable = true;
         generate_blocks_with_layout_space_before(
             out,
             &section_content,
@@ -1376,7 +1375,7 @@ fn take_section_mark_space(content: &mut [Block]) -> Option<(usize, f64)> {
 
 /// Open the new section's horizontal text frame inside the page that is
 /// already using the previous section's page margins.
-fn write_continuous_flow_frame_open(out: &mut String, page: &FlowPage, ctx: &GenCtx) -> bool {
+fn write_continuous_flow_frame_open(out: &mut String, page: &FlowPage, ctx: &mut GenCtx) -> bool {
     let Some(active_margins) = ctx.active_page_margins else {
         return false;
     };
@@ -1396,21 +1395,27 @@ fn write_continuous_flow_frame_open(out: &mut String, page: &FlowPage, ctx: &Gen
         return false;
     }
 
+    // Typst's `move` lays out a single frame. Signed insets let `block` use
+    // every page region, even when the section extends past the old margins.
+    // Include the difference in sheet widths in the right inset (#3183).
+    let right_inset = active_content_width - section_content_width - horizontal_offset;
     let _ = writeln!(
         out,
-        "#move(dx: {}pt)[\n#block(width: {}pt)[",
+        "#block(width: 100%, above: 0pt, below: 0pt, inset: (left: {}pt, right: {}pt))[",
         format_f64(horizontal_offset),
-        format_f64(section_content_width)
+        format_f64(right_inset)
     );
+    // A placed box here is relative to the section, not the page's text top.
+    ctx.clears_top_margin_frame_boxes = false;
     true
 }
 
 fn write_continuous_flow_frame_close(out: &mut String) {
-    out.push_str("]\n]\n");
+    out.push_str("]\n");
 }
 
-/// Keep page breaks at the top level while applying continuous-section page
-/// setup to each continuation page.
+/// Keep explicit page breaks at the top level and apply the continuous
+/// section's page setup after each one.
 fn generate_continuous_flow_blocks(
     out: &mut String,
     page: &FlowPage,
@@ -1436,6 +1441,7 @@ fn generate_continuous_flow_blocks(
             paragraph_borders_join_across_layout_boundary(&content[..*segment_start], segment);
         let joins_next_at_page_boundary: bool =
             paragraph_borders_join_across_layout_boundary(segment, &content[segment_end..]);
+        ctx.flow_body_is_breakable = true;
         generate_blocks_with_layout_space_before(
             out,
             segment,
@@ -1445,6 +1451,7 @@ fn generate_continuous_flow_blocks(
             joins_next_at_page_boundary,
             segment_end < content.len(),
         )?;
+        ctx.flow_body_is_breakable = false;
         if has_continuous_frame {
             write_continuous_flow_frame_close(out);
         }
@@ -1452,17 +1459,6 @@ fn generate_continuous_flow_blocks(
     Ok(())
 }
 
-/// Generate Typst markup for multi-column content, one page at a time.
-///
-/// Typst refuses `#pagebreak()` anywhere below the top level, so a section
-/// whose content carries one cannot be emitted as a single column wrapper: the
-/// engine rejects the whole document with "pagebreaks are not allowed inside of
-/// containers" and no PDF is produced at all (issue #1695). Word ends the page
-/// at such a break and restarts the section's columns in column 1 on the next
-/// page, which is one wrapper per page's slice of the content with a top-level
-/// break between the slices. A break at either end of the section leaves an
-/// empty slice, and an empty wrapper would paint nothing while still claiming
-/// vertical space, so only the break itself is emitted for those.
 struct FlowColumnRenderOptions {
     begins_continuously: bool,
     balance_final_segment: bool,
@@ -1470,6 +1466,10 @@ struct FlowColumnRenderOptions {
     section_mark_space: Option<(usize, f64)>,
 }
 
+/// Typst rejects `#pagebreak()` inside a column wrapper (#1695). Restart
+/// columns after each explicit page break so text resumes in column one.
+/// An empty wrapper would still claim space, so emit only the break for
+/// an empty segment.
 fn generate_flow_page_columns(
     out: &mut String,
     page: &FlowPage,
@@ -1807,8 +1807,8 @@ fn column_separator_markup(cols: &ColumnLayout, column_width: f64) -> String {
 
 /// Split content blocks at `PageBreak` boundaries into contiguous slices.
 ///
-/// One slice per page the section spans. A leading, trailing or repeated break
-/// yields an empty slice, which the caller emits as the bare break.
+/// Each slice between explicit breaks can span several pages. Leading,
+/// trailing and repeated breaks yield empty slices.
 fn split_at_page_breaks(content: &[Block]) -> Vec<(usize, &[Block])> {
     let mut segments: Vec<(usize, &[Block])> = Vec::new();
     let mut start: usize = 0;
@@ -9168,11 +9168,9 @@ fn generate_top_margin_frame_box(
     frame: &TextFrame,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
-    // A continuous section's frame is a `#move` whose top is not the page's
-    // text area top.
     let labelled: bool = ctx.in_flow_body
         && ctx.block_depth == 1
-        && ctx.flow_body_is_breakable
+        && ctx.clears_top_margin_frame_boxes
         && ctx.float_wrap_text_area_pt.is_some();
     let carry_text_bottom_pt: Option<f64> = ctx
         .frame_box_carry_text_bottom_pt

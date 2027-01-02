@@ -1049,6 +1049,123 @@ fn continuous_section_uses_its_horizontal_margins_on_the_current_page() {
 
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
+fn continuous_section_paginates_after_a_one_twip_margin_change() {
+    use crate::parser::{Parser, docx::DocxParser};
+    use crate::render::pdf::{compile_page_count_with_fonts, compiled_text_runs};
+
+    let bytes =
+        include_bytes!("../../../../tests/fixtures/docx/issue-3183-continuous-section.docx");
+    let (document, _) = DocxParser.parse(bytes, &ConvertOptions::default()).unwrap();
+    let output = generate_typst(&document).unwrap();
+    let pages = compile_page_count_with_fonts(&output.source, &output.images, &[], &[]).unwrap();
+    assert_eq!(pages, 2);
+
+    // The heading and fifteen numbered lines fill two eight-line pages.
+    // Extracting the PDF text alone would also find overprinted labels.
+    let mut labels = Vec::new();
+    for index in 0..2 {
+        let runs = compiled_text_runs(&output.source, index).unwrap();
+        let mut baselines = Vec::new();
+        for run in &runs {
+            if let Some(number) = run
+                .text
+                .split_whitespace()
+                .next()
+                .and_then(|s| s.parse::<u8>().ok())
+            {
+                labels.push(number);
+                baselines.push(run.baseline_pt);
+            } else if run.text.starts_with("Market") {
+                baselines.push(run.baseline_pt);
+            }
+        }
+        assert_eq!(baselines.len(), 8, "page {}, {baselines:?}", index + 1);
+        assert!(baselines[0] >= 18.0 && baselines[7] <= 172.0 - 18.0);
+        for pair in baselines.windows(2) {
+            assert!((pair[1] - pair[0] - 16.0).abs() < 0.01, "{baselines:?}");
+        }
+    }
+    assert_eq!(labels, (1..=15).collect::<Vec<_>>());
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn continuous_section_keeps_both_edges_on_automatic_page_breaks() {
+    use crate::render::pdf::{compile_page_count_with_fonts, compiled_text_runs};
+
+    let Page::Flow(mut first) = make_flow_page(vec![make_paragraph("Inventory")]) else {
+        unreachable!()
+    };
+    first.size = PageSize {
+        width: 300.0,
+        height: 180.0,
+    };
+    first.margins = Margins {
+        top: 20.0,
+        bottom: 20.0,
+        left: 30.0,
+        right: 30.0,
+    };
+    for (width, left, right) in [
+        (300.0, 15.0, 20.0),
+        (300.0, 48.0, 42.0),
+        (280.0, 45.0, 15.0),
+    ] {
+        let mut section = first.clone();
+        section.size.width = width;
+        section.margins.left = left;
+        section.margins.right = right;
+        section.content = (0..26)
+            .map(|i| {
+                let Block::Paragraph(mut p) =
+                    make_paragraph(if i % 2 == 0 { "Item" } else { "Price" })
+                else {
+                    unreachable!()
+                };
+                p.style.line_spacing = Some(LineSpacing::Exact(16.0));
+                p.style.alignment = Some(if i % 2 == 0 {
+                    Alignment::Left
+                } else {
+                    Alignment::Right
+                });
+                Block::Paragraph(p)
+            })
+            .collect();
+        let doc = make_doc(vec![
+            Page::Flow(first.clone()),
+            Page::FlowContinuous(section),
+        ]);
+        let output = generate_typst(&doc).unwrap();
+        let pages =
+            compile_page_count_with_fonts(&output.source, &output.images, &[], &[]).unwrap();
+        assert!(pages >= 3, "expected automatic breaks, got {pages} pages");
+        let mut lines = 0;
+        for index in 0..pages {
+            let runs = compiled_text_runs(&output.source, index as usize).unwrap();
+            let previous = lines;
+            for run in runs.iter().filter(|run| run.text != "Inventory") {
+                assert!((20.0..=160.0).contains(&run.baseline_pt), "{run:?}");
+                if lines % 2 == 0 {
+                    assert_eq!(run.text, "Item");
+                    assert!((run.left_pt - left).abs() < 0.01, "{run:?}");
+                } else {
+                    assert_eq!(run.text, "Price");
+                    assert!((run.ink_end_pt - (width - right)).abs() < 0.01, "{run:?}");
+                }
+                lines += 1;
+            }
+            assert!(
+                lines > previous,
+                "section must use available space on page {}",
+                index + 1
+            );
+        }
+        assert_eq!(lines, 26);
+    }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
 fn continuous_section_updates_margins_after_an_explicit_page_break() {
     let mut first_section: FlowPage = match make_flow_page(vec![make_paragraph("before")]) {
         Page::Flow(page) => page,
