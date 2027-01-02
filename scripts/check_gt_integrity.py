@@ -6,7 +6,7 @@ baselines and pixel deltas all inherit the corruption and look like converter
 defects. The workbook-per-sheet duplication of issue #616 survived undetected
 for exactly this reason — nothing validated the export itself.
 
-Four checks cover problems seen in the reference corpus:
+Five checks cover problems seen in the reference corpus:
 
 1. **Page periodicity** — render at low DPI, hash each page, and look for an
    exact repeating cycle. A GT exported once per worksheet but containing every
@@ -21,6 +21,8 @@ Four checks cover problems seen in the reference corpus:
    embedding or lost emphasis.
 4. **Implicit DOCX cell margins** — Writer can shift text horizontally in
    unstyled tables. Flag affected body tables for comparison with Word (#3187).
+5. **Reduced DOCX line spacing** — Writer can change the height of a blank
+   paragraph depending on alignment and floating pictures (#3190).
 
 The gate rejects repeating page sequences and exports with fewer pages than
 visible sheets. Other findings are advisory.
@@ -28,7 +30,7 @@ visible sheets. Other findings are advisory.
 Usage:
     check_gt_integrity.py GT.pdf [--source FILE.xlsx|.docx|.pptx] [--json]
 
-Uses ``pdftoppm``, ``pdffonts`` and, for the Writer advisory, ``pdfinfo``
+Uses ``pdftoppm``, ``pdffonts`` and, for the Writer advisories, ``pdfinfo``
 from poppler-utils.
 """
 
@@ -196,38 +198,140 @@ def is_writer_export(pdf: Path) -> bool:
     )
 
 
-def implicit_margin_tables(source: Path) -> list[int]:
-    """One-based indices among direct body tables, limited to the probed case."""
-    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
+A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+PIC = "{http://schemas.openxmlformats.org/drawingml/2006/picture}"
+
+
+def writer_advisories(source: Path) -> dict[str, list[int]]:
+    """Read the shared body and style definitions once for both checks."""
     try:
         with zipfile.ZipFile(source) as archive:
-            # Writer offsets the entire table in older compatibility modes.
-            # See references/writer-cell-margins.md for the mode and style probes.
+            document = ElementTree.fromstring(archive.read("word/document.xml"))
             parts = archive.namelist()
-            if "word/settings.xml" in parts:
-                settings = ElementTree.fromstring(archive.read("word/settings.xml"))
-                modes = settings.findall(f".//{w}compatSetting[@{w}name='compatibilityMode']")
-                if any(mode.get(w + "val") != "15" for mode in modes):
-                    return []
+            styles = ElementTree.Element(W + "styles")
+            settings = ElementTree.Element(W + "settings")
             if "word/styles.xml" in parts:
                 styles = ElementTree.fromstring(archive.read("word/styles.xml"))
-                table_styles = styles.findall(f"{w}style[@{w}type='table']")
-                if any(s.get(w + "default") in ("1", "true", "on") for s in table_styles):
-                    return []
-            document = ElementTree.fromstring(archive.read("word/document.xml"))
+            if "word/settings.xml" in parts:
+                settings = ElementTree.fromstring(archive.read("word/settings.xml"))
     except (OSError, LookupError, ValueError, zipfile.BadZipFile, ElementTree.ParseError):
+        return {}
+
+    notes = {}
+    if tables := implicit_margin_tables(document, styles, settings):
+        notes["writer_implicit_cell_margins"] = tables
+    if paragraphs := reduced_blank_lines(document, styles):
+        notes["writer_reduced_line_spacing"] = paragraphs
+    return notes
+
+
+def implicit_margin_tables(document, styles, settings) -> list[int]:
+    """One-based indices among direct body tables, limited to the probed case."""
+    # Writer offsets the entire table in older compatibility modes.
+    # See references/writer-cell-margins.md for the mode and style probes.
+    modes = settings.findall(f".//{W}compatSetting[@{W}name='compatibilityMode']")
+    if any(mode.get(W + "val") != "15" for mode in modes):
+        return []
+    table_styles = styles.findall(f"{W}style[@{W}type='table']")
+    if any(s.get(W + "default") in ("1", "true", "on") for s in table_styles):
         return []
 
     # A cell or row override makes a table-wide inference unsafe. Skip nested
     # tables too, since their insets have a different frame of reference.
-    tables = document.findall(f"{w}body/{w}tbl")
+    tables = document.findall(f"{W}body/{W}tbl")
     exclusions = ("tbl", "tblStyle", "tblCellMar", "tcMar")
     return [
         index
         for index, table in enumerate(tables, 1)
-        if table.find(f"{w}tr/{w}tc") is not None
-        and all(table.find(f".//{w}{tag}") is None for tag in exclusions)
+        if table.find(f"{W}tr/{W}tc") is not None
+        and all(table.find(f".//{W}{tag}") is None for tag in exclusions)
     ]
+
+
+def blank_line_kind(paragraph) -> str | None:
+    """Only plain blanks and a single unwrapped picture were calibrated."""
+    kind = "empty"
+    for child in paragraph:
+        if child.tag == W + "pPr":
+            continue
+        if child.tag != W + "r":
+            return None
+        for item in child:
+            if item.tag == W + "rPr" or (item.tag == W + "t" and not item.text):
+                continue
+            if item.tag != W + "drawing" or len(item) != 1 or kind == "picture":
+                return None
+            anchor = item.find(WP + "anchor")
+            if (
+                anchor is None
+                or anchor.find(WP + "wrapNone") is None
+                or anchor.find(f"{A}graphic/{A}graphicData/{PIC}pic") is None
+            ):
+                return None
+            kind = "picture"
+    return kind
+
+
+def reduced_spacing(props: list[ElementTree.Element], kind: str) -> bool:
+    """Check explicit multiples in order of precedence, ignoring margin-only overrides."""
+    if any(p.find(W + tag) is not None for p in props for tag in ("numPr", "framePr", "bidi")):
+        return False
+    align = next((jc.get(W + "val") for p in props for jc in p.findall(W + "jc")), "left")
+    # Writer treats leading blanks and unwrapped anchors differently.
+    # Other alignments agreed down to half a line in the probes.
+    # See references/writer-blank-line-spacing.md.
+    limit = 240 if kind == "picture" or align in ("left", "start") else 120
+    for prop in props:
+        spacing = prop.find(W + "spacing")
+        if spacing is None:
+            continue
+        rule = spacing.get(W + "lineRule")
+        line = spacing.get(W + "line")
+        if rule is None and line is None:
+            continue
+        # A valid candidate is a positive decimal below 240. Bound conversion
+        # even for a malformed document containing an oversized integer.
+        match = re.fullmatch(r"\+?0*([1-9][0-9]{0,2})", (line or "").strip())
+        return rule == "auto" and match is not None and int(match[1]) < limit
+    return False
+
+
+def reduced_blank_lines(document, styles) -> list[int]:
+    """Review candidates among direct body paragraphs, in source order."""
+    by_id = {}
+    default = None
+    for style in styles.findall(f"{W}style[@{W}type='paragraph']"):
+        style_id = style.get(W + "styleId")
+        if style_id:
+            by_id[style_id] = style
+            if style.get(W + "default") in ("1", "true", "on"):
+                default = style_id
+    defaults = styles.find(f"{W}docDefaults/{W}pPrDefault/{W}pPr")
+    findings = []
+    for index, paragraph in enumerate(document.findall(f"{W}body/{W}p"), 1):
+        kind = blank_line_kind(paragraph)
+        if kind is None:
+            continue
+        # Resolve the nearest declaration first. Skip incomplete style chains
+        # rather than assuming a missing definition uses leading alignment.
+        props = paragraph.findall(W + "pPr")
+        selected = paragraph.find(f"{W}pPr/{W}pStyle")
+        name = selected.get(W + "val") if selected is not None else default
+        seen = set()
+        while name in by_id and name not in seen:
+            seen.add(name)
+            props.extend(by_id[name].findall(W + "pPr"))
+            parent = by_id[name].find(W + "basedOn")
+            name = parent.get(W + "val") if parent is not None else None
+        if name is not None:
+            continue
+        if defaults is not None:
+            props.append(defaults)
+        if reduced_spacing(props, kind):
+            findings.append(index)
+    return findings
 
 
 def check(gt: Path, source: Path | None) -> dict:
@@ -270,9 +374,7 @@ def check(gt: Path, source: Path | None) -> dict:
                 if not any(family.replace(" ", "") in name for name in listed)
             )
         if source.suffix.lower() == ".docx" and is_writer_export(gt):
-            tables = implicit_margin_tables(source)
-            if tables:
-                result["writer_implicit_cell_margins"] = tables
+            result.update(writer_advisories(source))
     return result
 
 
@@ -333,6 +435,17 @@ def render_report(result: dict) -> str:
             "Writer and Word can use different default cell margins in unstyled tables",
             "(#3187). Verify horizontal shifts against a Word export or a copy with",
             "explicit margins before attributing them to the converter.",
+        ]
+    if paragraphs := result.get("writer_reduced_line_spacing"):
+        label = "paragraph" if len(paragraphs) == 1 else "paragraphs"
+        lines += [
+            "",
+            "## LibreOffice Writer blank line spacing",
+            "",
+            f"Review body {label} {', '.join(map(str, paragraphs))} (source order).",
+            "With less than single spacing, Writer can change a blank line's height",
+            "depending on its alignment and any floating picture (#3190). Verify",
+            "vertical shifts against a Word export before assigning a cause.",
         ]
     return "\n".join(lines)
 

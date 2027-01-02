@@ -150,18 +150,14 @@ class PeriodicityLimitTest(unittest.TestCase):
         self.assertEqual(detect_periodicity(["a", "b"] * 3), 2)
 
 
-class WriterMarginTest(unittest.TestCase):
-    """Only a Writer export can show Writer's default cell inset (#3187)."""
-
-    source = PROJECT_ROOT / "tests/fixtures/docx/issue-3187-implicit-cell-margins.docx"
+class WriterTestCase(unittest.TestCase):
     writer = b"Creator:         Writer\nProducer:        LibreOffice 24.2\n"
-    key = "writer_implicit_cell_margins"
 
-    def variant(self, part, old, new):
+    def variant(self, part, old, new, source=None):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         out = Path(directory.name) / "manifest.DOCX"
-        with zipfile.ZipFile(self.source) as src, zipfile.ZipFile(out, "w") as dst:
+        with zipfile.ZipFile(source or self.source) as src, zipfile.ZipFile(out, "w") as dst:
             self.assertIn(old, src.read(part).decode())
             for name in src.namelist():
                 data = src.read(name)
@@ -181,6 +177,123 @@ class WriterMarginTest(unittest.TestCase):
             else:
                 pdfinfo.return_value = mock.Mock(returncode=0, stdout=info)
             return check(Path("manifest.pdf"), source)
+
+
+class WriterBlankLineTest(WriterTestCase):
+    source = PROJECT_ROOT / "tests/fixtures/docx/issue-3190-writer-short-blank.docx"
+    key = "writer_reduced_line_spacing"
+    part = "word/document.xml"
+    spacing = 'w:line="120" w:lineRule="auto"'
+
+    def test_writer_flags_the_blank_line_without_changing_structural_checks(self):
+        result = self.gate(self.source)
+        self.assertEqual(result.get(self.key), [2])
+        self.assertFalse(result["invalid"])
+        report = render_report(result)
+        self.assertIn("LibreOffice Writer", report)
+        self.assertIn("body paragraph 2", report)
+        self.assertIn("Word", report)
+        self.assertIn("#3190", report)
+        self.assertTrue(self.gate(self.source, pages=4)["invalid"])
+        self.assertNotIn(self.key, self.gate(self.source, b"Creator: Word\nProducer: Word\n"))
+
+    def test_only_positive_explicit_multiples_below_one_line(self):
+        for rule in ("exact", "atLeast"):
+            doc = self.variant(self.part, self.spacing, self.spacing.replace("auto", rule))
+            self.assertNotIn(self.key, self.gate(doc))
+        for line in ("0", "-5", "240", "264", "invalid", "1_20", "9" * 5000):
+            doc = self.variant(self.part, self.spacing, self.spacing.replace("120", line))
+            self.assertNotIn(self.key, self.gate(doc))
+        doc = self.variant(self.part, self.spacing, 'w:line="120"')
+        self.assertNotIn(self.key, self.gate(doc))
+        doc = self.variant(self.part, self.spacing, self.spacing.replace("120", "239"))
+        self.assertEqual(self.gate(doc).get(self.key), [2])
+
+    def test_alignment_changes_which_blank_lines_need_review(self):
+        for align in ("center", "both", "right", "end", "distribute"):
+            with self.subTest(align=align):
+                mark = '<w:rPr><w:sz w:val="96"/>'
+                doc = self.variant(self.part, mark, f'<w:jc w:val="{align}"/>' + mark)
+                self.assertNotIn(self.key, self.gate(doc))
+                short = self.variant(self.part, 'w:line="120"', 'w:line="60"', doc)
+                self.assertEqual(self.gate(short).get(self.key), [2])
+
+    def test_unwrapped_picture_alone_can_move_the_next_line_in_the_other_direction(self):
+        picture = self.source.with_name("issue-3184-floating-picture-mark.docx")
+        self.assertNotIn(self.key, self.gate(picture))
+        doc = self.variant(self.part, 'w:line="240"', 'w:line="120"', picture)
+        self.assertEqual(self.gate(doc).get(self.key), [2])
+        with zipfile.ZipFile(doc) as src:
+            xml = src.read(self.part).decode()
+        pic = xml[xml.index("<pic:pic>"):xml.index("</pic:pic>") + len("</pic:pic>")]
+        for old, new in (
+            ("<w:drawing>", "<w:t>On this line</w:t><w:drawing>"),
+            ("<wp:wrapNone/>", '<wp:wrapSquare wrapText="bothSides"/>'),
+            ("wp:anchor", "wp:inline"),
+            (pic, f"<wpg:wgp>{pic}</wpg:wgp>"),
+        ):
+            with self.subTest(new=new[:30]):
+                self.assertNotIn(self.key, self.gate(self.variant(self.part, old, new, doc)))
+
+    def test_excludes_paragraphs_with_content_and_complex_layout(self):
+        end = "</w:pPr></w:p>"
+        empty = self.variant(self.part, end, "</w:pPr><w:r><w:t/></w:r></w:p>")
+        self.assertEqual(self.gate(empty).get(self.key), [2])
+        for run in ("<w:br/>", "<w:tab/>", '<w:t xml:space="preserve"> </w:t>',
+                    "<w:t>Note</w:t>", "<w:instrText> PAGE </w:instrText>"):
+            with self.subTest(run=run):
+                doc = self.variant(self.part, end, f"</w:pPr><w:r>{run}</w:r></w:p>")
+                self.assertNotIn(self.key, self.gate(doc))
+        for prop in ("<w:numPr/>", "<w:framePr/>", "<w:bidi/>"):
+            doc = self.variant(self.part, "<w:pPr>", "<w:pPr>" + prop)
+            self.assertNotIn(self.key, self.gate(doc))
+
+    def test_counts_only_direct_paragraphs_and_keeps_both_writer_findings(self):
+        blank = f"<w:p><w:pPr><w:spacing {self.spacing}/></w:pPr></w:p>"
+        table = f"<w:tbl><w:tr><w:tc>{blank}</w:tc></w:tr></w:tbl>"
+        doc = self.variant(self.part, "<w:body>", "<w:body>" + table + blank)
+        result = self.gate(doc)
+        self.assertEqual(result.get(self.key), [1, 3])
+        self.assertEqual(result.get("writer_implicit_cell_margins"), [1])
+        self.assertIn("body paragraphs 1, 3", render_report(result))
+        legacy = self.variant("word/settings.xml", 'w:val="15"', 'w:val="12"', doc)
+        result = self.gate(legacy)
+        self.assertEqual(result.get(self.key), [1, 3])
+        self.assertNotIn("writer_implicit_cell_margins", result)
+
+    def test_respects_inherited_alignment_spacing_and_direct_overrides(self):
+        base = (
+            '<w:style w:type="paragraph" w:styleId="Base">'
+            '<w:pPr><w:spacing w:line="60" w:lineRule="auto"/>'
+            '<w:jc w:val="both"/></w:pPr></w:style>'
+        )
+        styles = self.variant(
+            "word/styles.xml", "</w:style>", '<w:basedOn w:val="Base"/></w:style>' + base
+        )
+        self.assertNotIn(self.key, self.gate(styles))
+        inherited = self.variant(self.part, self.spacing, "", styles)
+        self.assertEqual(self.gate(inherited).get(self.key), [2])
+        mark = '<w:rPr><w:sz w:val="96"/>'
+        left = self.variant(self.part, mark, '<w:jc w:val="start"/>' + mark, styles)
+        self.assertEqual(self.gate(left).get(self.key), [2])
+
+    def test_document_defaults_and_incomplete_style_chains(self):
+        blank = self.variant(self.part, self.spacing, "")
+        defaults = f"<w:pPrDefault><w:pPr><w:spacing {self.spacing}/></w:pPr></w:pPrDefault>"
+        doc = self.variant("word/styles.xml", "<w:pPrDefault/>", defaults, blank)
+        self.assertEqual(self.gate(doc).get(self.key), [2])
+        for name in ("Normal", "Missing"):
+            broken = self.variant(
+                "word/styles.xml", "</w:style>", f'<w:basedOn w:val="{name}"/></w:style>', doc
+            )
+            self.assertNotIn(self.key, self.gate(broken))
+
+
+class WriterMarginTest(WriterTestCase):
+    """Only a Writer export can show Writer's default cell inset (#3187)."""
+
+    source = PROJECT_ROOT / "tests/fixtures/docx/issue-3187-implicit-cell-margins.docx"
+    key = "writer_implicit_cell_margins"
 
     def test_writer_annotates_the_unstyled_table_without_invalidating_the_export(self):
         result = self.gate(self.source)

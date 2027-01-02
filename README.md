@@ -566,10 +566,12 @@ inspection remain required before calling a document correct.
 
 For a LibreOffice Writer reference, run
 `python3 scripts/check_gt_integrity.py GT.pdf --source INPUT.docx`.
-With `pdfinfo` available, the check can flag [unstyled tables with implicit cell
-margins](references/writer-cell-margins.md). The optional JSON field
-`writer_implicit_cell_margins` lists one-based table numbers among direct
-children of the document body. The advisory leaves the exit status unchanged.
+With `pdfinfo` available, the check can flag [implicit cell margins in unstyled
+tables](references/writer-cell-margins.md) and [reduced spacing on blank
+lines](references/writer-blank-line-spacing.md). The optional JSON fields
+`writer_implicit_cell_margins` and `writer_reduced_line_spacing` give one-based
+table and paragraph numbers respectively. Each counts only direct children
+of the document body of that type. Both advisories leave the exit status unchanged.
 
 The render differ labels the raw 5% pixel-difference mask so thin horizontal
 and vertical rules survive the cluster census. Its 20pt² reporting floor does
