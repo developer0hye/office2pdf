@@ -1,0 +1,83 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 120.96,
+      "bbox_pt": {
+        "height": 56.16,
+        "width": 196.32,
+        "x": 24.0,
+        "y": 10.08
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-ffe11ca7daa7",
+      "region": "center"
+    },
+    {
+      "area_pt2": 94.0032,
+      "bbox_pt": {
+        "height": 0.48,
+        "width": 195.84,
+        "x": 24.0,
+        "y": 9.6
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-fec732b42682",
+      "region": "top"
+    },
+    {
+      "area_pt2": 64.2816,
+      "bbox_pt": {
+        "height": 40.32,
+        "width": 94.08,
+        "x": 118.08,
+        "y": 17.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-504eb02fee76",
+      "region": "top"
+    },
+    {
+      "area_pt2": 55.7568,
+      "bbox_pt": {
+        "height": 40.32,
+        "width": 76.32,
+        "x": 31.68,
+        "y": 17.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-e559d2f977ee",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 4,
+    "duplicate": 0,
+    "total": 4,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

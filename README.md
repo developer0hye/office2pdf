@@ -360,13 +360,12 @@ paragraph holds nothing else; in the IR it rides `Run::inline_box`. So does the
 picture of an embedded object without a position, except in header and footer
 paragraphs outside a table.
 An inline picture is scaled evenly into its extent, which is its room on the line,
-and is turned and mirrored in it. An inline DOCX drawing group rides a run in the
-same way, with its shapes and pictures at their places in the group. In headers
-and footers, anchored Word drawing groups keep their child shapes, labels and
-pictures in one frame. Grouped text boxes retain the paragraphs and tables
-stored inside block-level content controls, including nested controls.
-Inline groups in header and footer paragraphs outside
-tables are unsupported. Rotation and flip of the whole group are also unsupported.
+and is turned and mirrored in it. An inline Word drawing group occupies one
+position on the line in body, header and footer paragraphs. The group's shapes,
+labels and pictures keep their relative positions. Anchored groups in headers
+and footers use a single frame. Grouped text boxes retain paragraphs and tables
+inside block-level content controls, including nested controls. Rotation and
+flipping of the whole group are unsupported.
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit the rotation of anchored DOCX pictures.

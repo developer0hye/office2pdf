@@ -16,3 +16,17 @@ The [header probe](../scripts/probes/issue-3173-header-group.json) changes the
 backing under two badges and a transparent gradient. Writer on Linux provides
 a comparison for child paint. Word placement of labels in these stories still
 needs a native export.
+
+For #3175, keep `wp:inline` around the ordered children. Its extent and
+effect margins reserve one position between adjacent runs. The picture
+scan identifies each outer drawing, while the contents of a group and
+the tables in a story have separate scans. A drawing inside a table must
+not advance the group scan of the next ordinary paragraph.
+
+The [inline probe](../scripts/probes/issue-3175-inline-header-group.json)
+changes just the backing color under two smaller panels. Writer shows
+all three layers. The [inset probe](../scripts/probes/issue-3209-inset-group.json)
+changes only the backing height. Writer rescales the other panels to fill
+the declared group. Keep the coordinate transform measured for
+[body groups in Word](https://github.com/developer0hye/office2pdf/pull/3117)
+pending a native header and footer comparison in #3209.

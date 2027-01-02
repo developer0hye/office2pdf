@@ -1,0 +1,32 @@
+{
+  "name": "issue-3209-inset-group",
+  "base": "../../tests/fixtures/docx/issue-3209-inset-group.docx",
+  "part": "word/header1.xml",
+  "factor": "Height of the backing in a 28 pt group with a fixed coordinate transform",
+  "variants": [
+    {
+      "value": "short",
+      "find": "cy=\"177800\"",
+      "replace": "cy=\"127000\"",
+      "count": 1
+    },
+    {
+      "value": "tight",
+      "find": "cy=\"177800\"",
+      "replace": "cy=\"304800\"",
+      "count": 1
+    },
+    {
+      "value": "full",
+      "find": "cy=\"177800\"",
+      "replace": "cy=\"355600\"",
+      "count": 1
+    },
+    {
+      "value": "tall",
+      "find": "cy=\"177800\"",
+      "replace": "cy=\"431800\"",
+      "count": 1
+    }
+  ]
+}

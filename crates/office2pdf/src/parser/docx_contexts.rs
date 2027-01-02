@@ -191,14 +191,6 @@ impl DocxConversionContext {
             word_compatibility_mode: styles.word_compatibility_mode,
         }
     }
-
-    /// Crop, anchor and visibility of the next drawing of a header or footer paragraph.
-    ///
-    /// The paragraph converter shares the picture scan with the story's tables.
-    /// The contents of anchored text boxes and groups use independent scans.
-    pub(super) fn next_story_drawing(&self) -> DrawingMetadata {
-        self.picture_crops.next_drawing(true)
-    }
 }
 
 #[path = "docx_context_line_numbering.rs"]

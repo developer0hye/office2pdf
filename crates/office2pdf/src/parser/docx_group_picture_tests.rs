@@ -1,7 +1,7 @@
 //! A drawing group in the body draws its pictures at their places, and one on a line takes
 //! the room of its extent and its effect extent there (issue #3037). The picture placements
-//! for #3037 are from Word 16.118 for Mac. Header and footer groups use their own anchor
-//! (issue #3173). Content control tests use the stored text and group offsets (#3178).
+//! for #3037 are from Word 16.118 for Mac. Header and footer groups can use an anchor
+//! (#3173) or share a line with text (#3175). Content controls keep their labels (#3178).
 use super::inline_picture_tests::{
     LEFT_PT, Page, TEXT_DESCENT_PT, emu, is_near, paragraph, text, transform,
 };
@@ -253,6 +253,210 @@ mod anchored_story_group {
             assert!(is_near(page.text(name).0, x), "{:?}", page.texts);
         }
         assert!(page.texts.iter().all(|run| run.0 != "Hidden"));
+    }
+}
+
+mod inline_story_group {
+    use super::super::story_picture_tests::{build_package, flow_page};
+    use super::super::{Block, Color, ConvertOptions, DocxParser, Parser};
+    use super::*;
+    use crate::ir::HFInline;
+
+    #[test]
+    fn header_group_occupies_one_run_and_keeps_the_order_of_its_panels() {
+        let data =
+            include_bytes!("../../../../tests/fixtures/docx/issue-3175-inline-header-group.docx");
+        let (doc, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+        let header = flow_page(&doc).header.as_ref().unwrap();
+        assert!(header.shapes.is_empty());
+        let [HFInline::Run(run)] = header.paragraphs[0].elements.as_slice() else {
+            panic!("the three shapes need a single place on the line");
+        };
+        let frame = run.inline_box.as_ref().unwrap();
+        assert_eq!((frame.width, frame.height), (196.0, 56.0));
+        let panels: Vec<_> = frame
+            .content
+            .iter()
+            .map(|part| {
+                let Block::FloatingShape(panel) = part else {
+                    panic!("expected a filled rectangle");
+                };
+                (
+                    panel.offset_x,
+                    panel.offset_y,
+                    panel.width,
+                    panel.height,
+                    panel.shape.fill,
+                )
+            })
+            .collect();
+        assert_eq!(
+            panels,
+            [
+                (0.0, 0.0, 196.0, 56.0, Some(Color::new(20, 47, 75))),
+                (8.0, 8.0, 76.0, 40.0, Some(Color::new(80, 195, 172))),
+                (94.0, 8.0, 94.0, 40.0, Some(Color::new(219, 129, 69))),
+            ]
+        );
+    }
+
+    #[test]
+    fn footer_counts_effect_extents_once_and_places_both_pictures_from_the_baseline() {
+        let size = (150.0, 48.0);
+        let children = [
+            picture((8.0, 5.0), (28.0, 16.0), ""),
+            picture((70.0, 18.0), (44.0, 22.0), ""),
+        ]
+        .concat();
+        let drawing = inline(size, [7.0, 6.0, 9.0, 4.0], &plain_group(size, &children));
+        let footer = paragraph("", &[drawing, text("Next")].concat());
+        let page = Page::of_package(&build_package("<w:p/>", &footer));
+        let (next, baseline) = page.text("Next");
+        // 72pt page margin, 7pt left effect, 150pt drawing, 9pt right effect.
+        assert!(is_near(next, 238.0), "{next}");
+        let placed = corners(&page, (72.0, baseline));
+        let expected = [
+            upright((15.0, -47.0), (43.0, -31.0)),
+            upright((77.0, -34.0), (121.0, -12.0)),
+        ];
+        assert!(are_near(&placed, &expected), "{placed:?}");
+    }
+
+    #[test]
+    fn transparent_groups_still_reserve_their_width_and_effect_margins() {
+        let size = (88.0, 32.0);
+        let clear = shape((8.0, 2.0), (68.0, 28.0), "").replace(
+            r#"<a:solidFill><a:srgbClr val="D0D0D0"/></a:solidFill>"#,
+            "<a:noFill/><a:ln><a:noFill/></a:ln>",
+        );
+        let group = inline(size, [4.0, 0.0, 6.0, 0.0], &plain_group(size, &clear));
+        let header = paragraph("", &[group, text("After")].concat());
+        let page = Page::of_package(&build_package(&header, "<w:p/>"));
+        let (after, _) = page.text("After");
+        // The 72pt margin precedes the entire 98pt inline frame.
+        assert!(is_near(after, 170.0), "{after}");
+    }
+
+    fn label(name: &str, width: f64) -> String {
+        let size = (width, 24.0);
+        let child = shape((4.0, 1.0), (width - 8.0, 22.0), &paragraph("", &text(name)));
+        inline(size, [0.0; 4], &plain_group(size, &child))
+    }
+
+    #[test]
+    fn a_group_inside_a_story_table_cannot_take_the_next_paragraphs_label() {
+        let cell = paragraph("", &label("Middle", 86.0));
+        let table = format!(
+            r#"<w:tbl><w:tblPr><w:tblW w:w="4400" w:type="dxa"/></w:tblPr><w:tblGrid><w:gridCol w:w="4400"/></w:tblGrid><w:tr><w:tc>{cell}</w:tc></w:tr></w:tbl>"#
+        );
+        let header = [
+            paragraph("", &label("First", 60.0)),
+            table,
+            paragraph("", &[label("Last", 108.0), text("End")].concat()),
+        ]
+        .concat();
+        let page = Page::of_package(&build_package(&header, "<w:p/>"));
+        for name in ["First", "Middle", "Last", "End"] {
+            assert_eq!(
+                page.texts.iter().filter(|r| r.0 == name).count(),
+                1,
+                "{:?}",
+                page.texts
+            );
+        }
+        assert!(page.text("First").1 < page.text("Middle").1);
+        assert!(page.text("Middle").1 < page.text("Last").1);
+        assert!(is_near(page.text("End").0, 180.0));
+    }
+
+    #[test]
+    fn a_field_instruction_does_not_print_or_replace_a_group_in_the_result() {
+        let instruction = label("Ignore", 72.0);
+        let result = label("Print", 96.0);
+        let field = format!(
+            r#"<w:r><w:fldChar w:fldCharType="begin"/><w:instrText> IF </w:instrText></w:r>{instruction}<w:r><w:fldChar w:fldCharType="separate"/></w:r>{result}<w:r><w:fldChar w:fldCharType="end"/></w:r>"#
+        );
+        let footer = paragraph("", &[text("Before"), field, label("Tail", 80.0)].concat());
+        let page = Page::of_package(&build_package("<w:p/>", &footer));
+        assert!(page.texts.iter().all(|r| r.0 != "Ignore"));
+        assert!(page.text("Before").0 < page.text("Print").0);
+        assert!(is_near(page.text("Tail").0 - page.text("Print").0, 96.0));
+    }
+
+    #[test]
+    fn a_cached_page_field_cannot_donate_a_drawing_to_the_next_run() {
+        let cached = label("Stored", 64.0);
+        let field = format!(r#"<w:fldSimple w:instr=" PAGE ">{cached}</w:fldSimple>"#);
+        let header = paragraph("", &[field, label("Current", 90.0)].concat());
+        let page = Page::of_package(&build_package(&header, "<w:p/>"));
+        assert!(page.texts.iter().any(|r| r.0 == "1"), "{:?}", page.texts);
+        assert!(
+            page.texts.iter().any(|r| r.0 == "Current"),
+            "{:?}",
+            page.texts
+        );
+        assert!(page.texts.iter().all(|r| r.0 != "Stored"));
+    }
+
+    #[test]
+    fn nested_pictures_and_the_following_drawing_keep_their_own_offsets_and_descriptions() {
+        let size = (156.0, 48.0);
+        let nested = inner_group(
+            &group_transform((36.0, 8.0), (80.0, 32.0), (4.0, 2.0), (40.0, 16.0)),
+            &picture((10.0, 4.0), (12.0, 7.0), ""),
+        );
+        let group = inline(size, [0.0; 4], &plain_group(size, &nested))
+            .replace("<wp:docPr ", r#"<wp:docPr descr="Route" "#);
+        let logo = inline(
+            (22.0, 22.0),
+            [0.0; 4],
+            &picture((0.0, 0.0), (22.0, 22.0), ""),
+        )
+        .replace(
+            GROUP,
+            "http://schemas.openxmlformats.org/drawingml/2006/picture",
+        )
+        .replace("<wp:docPr ", r#"<wp:docPr descr="Logo" "#);
+        let header = paragraph("", &[group, logo, text("Key")].concat());
+        let package = build_package(&header, "<w:p/>");
+        let page = Page::of_package(&package);
+        let (left, baseline) = page.text("Key");
+        assert!(is_near(left, 250.0), "{left}");
+        let placed = corners(&page, (72.0, baseline));
+        assert!(
+            are_near(
+                &placed,
+                &[
+                    upright((48.0, -36.0), (72.0, -22.0)),
+                    upright((156.0, -22.0), (178.0, 0.0)),
+                ]
+            ),
+            "{placed:?}"
+        );
+        let (doc, _) = DocxParser
+            .parse(&package, &ConvertOptions::default())
+            .unwrap();
+        let header = flow_page(&doc).header.as_ref().unwrap();
+        let descriptions: Vec<_> = header.paragraphs[0]
+            .elements
+            .iter()
+            .filter_map(|element| {
+                let HFInline::Run(run) = element else {
+                    return None;
+                };
+                let frame = run.inline_box.as_ref()?;
+                let picture = match frame.content.as_slice() {
+                    [Block::FloatingTextBox(child)] => child.content.first()?,
+                    [block] => block,
+                    _ => return None,
+                };
+                let Block::Image(image) = picture else {
+                    return None;
+                };
+                image.description.alt_text.as_deref()
+            })
+            .collect();
+        assert_eq!(descriptions, ["Route", "Logo"]);
     }
 }
 
