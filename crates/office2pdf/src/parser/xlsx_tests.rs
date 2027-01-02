@@ -1015,7 +1015,8 @@ fn test_extract_normal_font_reads_first_styles_font() {
     umya_spreadsheet::writer::xlsx::write_writer(&book, &mut cursor).unwrap();
     let data = cursor.into_inner();
 
-    let normal_font = extract_normal_font(&data, Some(book.get_theme()), XlsxUiScript::Hangul)
+    let normal_font = extract_workbook_fonts(&data, Some(book.get_theme()), XlsxUiScript::Hangul)
+        .normal
         .expect("styles.xml has a Normal font");
     assert_eq!(normal_font.family, "Calibri");
     assert_eq!(normal_font.size_pt, 11.0);
@@ -1032,7 +1033,8 @@ fn test_extract_normal_font_resolves_its_theme_colour() {
     let book = umya_spreadsheet::reader::xlsx::read_reader(Cursor::new(&data), true)
         .expect("readable workbook");
 
-    let normal_font = extract_normal_font(&data, Some(book.get_theme()), XlsxUiScript::Hangul)
+    let normal_font = extract_workbook_fonts(&data, Some(book.get_theme()), XlsxUiScript::Hangul)
+        .normal
         .expect("styles.xml has a Normal font");
     assert_eq!(normal_font.family, "Segoe UI");
     assert_eq!(normal_font.size_pt, 10.0);
@@ -1728,6 +1730,9 @@ mod condfmt_tests;
 #[path = "xlsx_indent_tests.rs"]
 mod indent_tests;
 
+#[path = "xlsx_cell_font_tests.rs"]
+mod cell_font_tests;
+
 #[path = "xlsx_cell_inset_tests.rs"]
 mod cell_inset_tests;
 
@@ -1764,8 +1769,8 @@ fn first_cell_text_style(data: &[u8]) -> crate::ir::TextStyle {
 
 #[test]
 fn test_unstyled_cell_carries_the_workbook_normal_font() {
-    // A cell with no `s` attribute uses cellXfs[0], whose font is the
-    // workbook's Normal font. umya reports no font for such a cell, so the
+    // This workbook's cellXfs[0] selects the Normal font.
+    // umya reports no font for a cell without an index, so the
     // style path has to fall back to styles.xml itself or the renderer picks
     // its own default family and size (issue #462).
     let data = build_xlsx_with_normal_font("Malgun Gothic", 12.0);
@@ -1805,7 +1810,8 @@ fn a_theme_scheme_normal_font_paints_and_prices_columns_in_the_ui_script_face() 
     let book = umya_spreadsheet::reader::xlsx::read_reader(Cursor::new(data), true)
         .expect("the customer fixture should load");
     let normal_font: NormalFont =
-        extract_normal_font(data, Some(book.get_theme()), XlsxUiScript::Hangul)
+        extract_workbook_fonts(data, Some(book.get_theme()), XlsxUiScript::Hangul)
+            .normal
             .expect("a Normal font");
 
     assert_eq!(normal_font.family, "Calibri", "the declared name is kept");
@@ -1846,7 +1852,8 @@ fn a_theme_scheme_normal_font_resolves_through_the_theme_it_ships_with() {
                 umya_spreadsheet::reader::xlsx::read_reader(Cursor::new(data.as_slice()), true)
                     .expect("the built workbook should load");
             let normal_font: NormalFont =
-                extract_normal_font(data, Some(book.get_theme()), XlsxUiScript::Hangul)
+                extract_workbook_fonts(data, Some(book.get_theme()), XlsxUiScript::Hangul)
+                    .normal
                     .expect("a Normal font");
             assert_eq!(normal_font.family, "Calibri", "Calibri {size_pt}");
             assert_eq!(
@@ -1887,7 +1894,8 @@ fn a_theme_scheme_normal_font_falls_back_to_the_east_asian_theme_face() {
         let book = umya_spreadsheet::reader::xlsx::read_reader(Cursor::new(data.as_slice()), true)
             .expect("the built workbook should load");
         let normal_font: NormalFont =
-            extract_normal_font(data, Some(book.get_theme()), XlsxUiScript::Hangul)
+            extract_workbook_fonts(data, Some(book.get_theme()), XlsxUiScript::Hangul)
+                .normal
                 .expect("a Normal font");
 
         assert_eq!(normal_font.resolved_family(), expected_face);
@@ -1913,7 +1921,8 @@ fn a_theme_scheme_font_uses_the_theme_named_by_the_workbook_relationship() {
     let book = umya_spreadsheet::reader::xlsx::read_reader(Cursor::new(data.as_slice()), true)
         .expect("the built workbook should load");
     let normal_font: NormalFont =
-        extract_normal_font(&data, Some(book.get_theme()), XlsxUiScript::Hangul)
+        extract_workbook_fonts(&data, Some(book.get_theme()), XlsxUiScript::Hangul)
+            .normal
             .expect("a Normal font");
 
     assert_eq!(normal_font.resolved_family(), "Arial");
@@ -4500,9 +4509,12 @@ fn thick_row_borders_expand_the_printed_boundary() {
 #[test]
 fn custom_row_heights_already_include_thick_border_reservations() {
     let data = include_bytes!("../../../../tests/fixtures/xlsx/issue_1181_fit_to_height.xlsx");
-    let points = row_boundaries::extract_row_boundary_points(data);
+    let rows = row_boundaries::extract_row_properties(data);
 
-    assert!(!points.contains_key("Monthly college budget"));
+    assert!(
+        rows.get("Monthly college budget")
+            .is_none_or(|r| r.points.is_empty())
+    );
 }
 
 // ── Theme-resolved scheme Normal fonts (issue #1094) ─────────────────

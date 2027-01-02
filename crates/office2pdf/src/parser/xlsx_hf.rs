@@ -120,13 +120,10 @@ fn xstring_escape_at(chars: &[char], index: usize) -> Option<char> {
 /// `sheet_name` resolves `&A`. It is a component of Excel's built-in "Sheet
 /// name" header, so it turns up in files nobody customised.
 ///
-/// `normal_font` is the workbook's Normal font, which every run before the
-/// string's first face, size, or colour code takes — the same style an
-/// unstyled cell inherits. Leaving the family unstated sent those runs to a
-/// serif that nothing else on the sheet used (issue #951); leaving size and
-/// colour unstated made a 10pt themed prefix print at the renderer's ambient
-/// 11pt in black (issue #1210). `None` when `xl/styles.xml` could not be read,
-/// which leaves the style unstated rather than inventing one.
+/// `normal_font` supplies the initial header or footer face, size and colour.
+/// Omitting the family sent the prefix to an unrelated serif (issue #951).
+/// Omitting size and colour made a 10pt themed prefix print at 11pt in black
+/// (issue #1210). A missing Normal font leaves those defaults unspecified.
 ///
 /// Codes naming data this parser does not hold now warn instead of vanishing
 /// (issue #690). `&F` and `&Z` want the workbook's file name and path, which

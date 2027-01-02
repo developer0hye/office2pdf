@@ -14,6 +14,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [.NET / Apache POI compatibility readers](https://source.dot.net/System.IO.Packaging/System/IO/Packaging/XmlCompatibilityReader.cs.html) | C# / Java | PPTX alternate-content branch selection | [pptx-alternate-content.md](pptx-alternate-content.md) |
 | [openpyxl](https://github.com/ericgazoni/openpyxl) | Python | XLSX reader/writer and indexed color palette | [openpyxl.md](openpyxl.md) |
 | [excelize](https://github.com/qax-os/excelize) | Go | XLSX (most complete impl) | [excelize.md](excelize.md) |
+| [Excelize and Apache POI](https://github.com/qax-os/excelize) | Go / Java | XLSX default cell fonts and row or column overrides | [xlsx-cell-fonts.md](xlsx-cell-fonts.md) |
 | [Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK) | C# | Microsoft's official OOXML SDK | [open-xml-sdk.md](open-xml-sdk.md) |
 | [docxjs](https://github.com/VolodymyrBaydalka/docxjs) | TS | DOCX → HTML renderer | [docxjs.md](docxjs.md) |
 | [PptxGenJS](https://github.com/gitbrent/PptxGenJS) | TS | PPTX table text layout heuristics | [pptxgenjs.md](pptxgenjs.md) |

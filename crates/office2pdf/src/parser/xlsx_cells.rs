@@ -15,8 +15,9 @@ use super::cell_text::{
     holds_text, section_color,
 };
 use super::xlsx_style::{
-    apply_rich_run_font, centers_across_cells, extract_cell_alignment, extract_cell_background,
-    extract_cell_borders, extract_cell_text_style, extract_style_background, resolve_style_color,
+    CellFonts, apply_rich_run_font, centers_across_cells, extract_cell_alignment,
+    extract_cell_background, extract_cell_borders, extract_cell_text_style,
+    extract_style_background, resolve_style_color,
 };
 use crate::ir::{
     BorderSide, CellBorder, Color, Insets, SheetLineExtent, StyleSheet, TableCell, TextStyle,
@@ -61,86 +62,149 @@ pub(super) fn round_half_up_pt(value: f64) -> f64 {
     (value + 0.5).floor()
 }
 
-/// Read the workbook's Normal font (the first `<font>` in `xl/styles.xml`)
-/// straight from the archive; umya does not expose the stylesheet. Excel
-/// derives all column print metrics from this font, not from cell fonts.
-///
-/// The first `<font>` is the Normal font as Excel reads it, not the one the
-/// `Normal` cell style's `cellStyleXfs` entry points at: repointing that
-/// entry at another `fontId`, one factor with a byte-identical re-zip control,
-/// left both the probe workbook of issue #1094 and `03_inventory_en.xlsx`
-/// exporting identically, while editing the first `<font>` moved every track.
-///
-/// `ui_script` is the user-interface script of the Excel being reproduced; it
-/// picks the theme face a `<scheme>` font resolves to.
-pub(super) fn extract_normal_font(
-    data: &[u8],
-    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
-    ui_script: XlsxUiScript,
-) -> Option<NormalFont> {
+#[derive(Default)]
+pub(super) struct WorkbookFonts {
+    pub(super) normal: Option<NormalFont>,
+    pub(super) default_cell: TextStyle,
+}
+
+/// The first cell format can name a different font than the one pricing the
+/// grid. Ignore the identically named entries in `cellStyleXfs` (issue #3196).
+fn default_cell_font_id(xml: &str) -> usize {
     use quick_xml::events::Event;
-    use std::io::Read;
-
-    let mut archive = zip::ZipArchive::new(std::io::Cursor::new(data)).ok()?;
-    let theme_ui_script_faces: ThemeUiScriptFaces =
-        read_theme_ui_script_faces(&mut archive, ui_script);
-    let mut file = archive.by_name("xl/styles.xml").ok()?;
-    let mut xml = String::new();
-    file.read_to_string(&mut xml).ok()?;
-
-    let mut reader = quick_xml::Reader::from_str(&xml);
-    let mut in_first_font = false;
-    let mut name: Option<String> = None;
-    let mut size: Option<f64> = None;
-    let mut font_color: Option<Color> = None;
-    let mut theme_scheme: Option<ThemeFontSlot> = None;
+    let mut reader = quick_xml::Reader::from_str(xml);
+    let mut in_cell_xfs = false;
     loop {
         match reader.read_event() {
-            Ok(Event::Start(ref e)) if e.local_name().as_ref() == b"font" => {
-                in_first_font = true;
-            }
-            Ok(Event::End(ref e)) if e.local_name().as_ref() == b"font" => break,
-            Ok(Event::Empty(ref e)) if in_first_font => {
-                let val = e
-                    .try_get_attribute("val")
-                    .ok()
-                    .flatten()
-                    .and_then(|a| String::from_utf8(a.value.into_owned()).ok());
-                match e.local_name().as_ref() {
-                    b"name" => name = val,
-                    b"sz" => size = val.and_then(|v| v.parse::<f64>().ok()),
-                    b"color" => font_color = normal_font_color(e, theme),
-                    b"scheme" => theme_scheme = val.as_deref().and_then(ThemeFontSlot::parse),
-                    _ => {}
-                }
+            Ok(Event::Start(e)) if e.local_name().as_ref() == b"cellXfs" => in_cell_xfs = true,
+            Ok(Event::End(e)) if e.local_name().as_ref() == b"cellXfs" => break,
+            Ok(Event::Start(e) | Event::Empty(e))
+                if in_cell_xfs && e.local_name().as_ref() == b"xf" =>
+            {
+                return super::indent::attr_number(&reader, &e, b"fontId").unwrap_or_default();
             }
             Ok(Event::Eof) | Err(_) => break,
             _ => {}
         }
     }
-    let declared_family: String = name?;
-    let (family, theme_scheme): (String, Option<ThemeFontSlot>) = match ui_script {
-        XlsxUiScript::Hangul => (declared_family, theme_scheme),
-        // A Latin UI resolves the scheme to the theme's Latin face, and that
-        // face then behaves like one the font names outright: the issue #1094
-        // probe prints the grid of a named Calibri once its theme points the
-        // UI-script entry at Calibri. Folding it into `family` keeps every
-        // measured named-face rule (row series, grid compaction, descent
-        // floor) on the resolved face instead of the Hang face's series.
-        XlsxUiScript::Latin => (
-            theme_scheme
-                .and_then(|slot| theme_ui_script_faces.face(slot))
-                .map_or(declared_family, str::to_string),
-            None,
-        ),
+    0
+}
+
+/// Read just the requested font. Differential formats also have `<font>`
+/// children and must never participate in the workbook's font numbering.
+fn read_workbook_font(
+    xml: &str,
+    mut index: usize,
+    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+) -> Option<(TextStyle, Option<ThemeFontSlot>)> {
+    use crate::parser::xml_util::get_attr_str;
+    use quick_xml::events::Event;
+    let mut reader = quick_xml::Reader::from_str(xml);
+    reader.config_mut().expand_empty_elements = true;
+    let mut in_fonts = false;
+    let mut selected = false;
+    let mut style = TextStyle::default();
+    let mut scheme = None;
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(e)) if e.local_name().as_ref() == b"fonts" => in_fonts = true,
+            Ok(Event::End(e)) if e.local_name().as_ref() == b"fonts" => return None,
+            Ok(Event::Start(e)) if in_fonts && e.local_name().as_ref() == b"font" => {
+                if index == 0 {
+                    selected = true;
+                } else {
+                    index -= 1;
+                }
+            }
+            Ok(Event::End(e)) if selected && e.local_name().as_ref() == b"font" => {
+                return Some((style, scheme));
+            }
+            Ok(Event::Start(e)) if selected => {
+                let val = get_attr_str(&e, b"val");
+                let on = matches!(val.as_deref(), None | Some("1" | "true")).then_some(true);
+                match e.local_name().as_ref() {
+                    b"name" => style.font_family = val.filter(|v| !v.is_empty()),
+                    b"sz" => {
+                        style.font_size = val
+                            .and_then(|v| v.parse::<f64>().ok())
+                            .filter(|v| v.is_finite() && *v > 0.0)
+                    }
+                    b"color" => style.color = normal_font_color(&e, theme),
+                    b"scheme" => scheme = val.as_deref().and_then(ThemeFontSlot::parse),
+                    b"b" => style.bold = on,
+                    b"i" => style.italic = on,
+                    b"strike" => style.strikethrough = on,
+                    b"u" => style.underline = (val.as_deref() != Some("none")).then_some(true),
+                    _ => {}
+                }
+            }
+            Ok(Event::Eof) | Err(_) => return None,
+            _ => {}
+        }
+    }
+}
+
+/// Read the Normal grid font and the font for cells with no style. The
+/// pinned umya release does not expose the workbook's style table.
+///
+/// Excel for Mac uses the first `<font>` for the grid. Repointing Normal's
+/// `cellStyleXfs` entry left the tracks unchanged in the #1094 probe. Editing
+/// the first font moved them. Cell text separately follows `cellXfs[0]`.
+pub(super) fn extract_workbook_fonts(
+    data: &[u8],
+    theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
+    ui_script: XlsxUiScript,
+) -> WorkbookFonts {
+    let Ok(mut archive) = crate::parser::open_zip(data) else {
+        return WorkbookFonts::default();
     };
-    Some(NormalFont {
-        family,
-        size_pt: size.unwrap_or(11.0),
-        color: font_color,
-        theme_scheme,
-        theme_ui_script_faces,
-    })
+    let Some(xml) = super::cond_fmt_raw::read_zip_text(&mut archive, "xl/styles.xml") else {
+        return WorkbookFonts::default();
+    };
+    let Some((first, scheme)) = read_workbook_font(&xml, 0, theme) else {
+        return WorkbookFonts::default();
+    };
+    let faces = read_theme_ui_script_faces(&mut archive, ui_script);
+    let index = default_cell_font_id(&xml);
+    let (mut default_cell, cell_scheme) = (index != 0)
+        .then(|| read_workbook_font(&xml, index, theme))
+        .flatten()
+        .unwrap_or_else(|| (first.clone(), scheme));
+    if let Some(face) = cell_scheme.and_then(|slot| faces.face(slot)) {
+        default_cell.font_family = Some(face.to_owned());
+    }
+    let normal = first.font_family.map(|declared| {
+        // On Latin UIs the resolved face uses the grid metrics of a font
+        // named outright. Keep the Hangul scheme for its measured grid rules.
+        let (family, theme_scheme) = match ui_script {
+            XlsxUiScript::Hangul => (declared, scheme),
+            XlsxUiScript::Latin => (
+                scheme
+                    .and_then(|slot| faces.face(slot))
+                    .map_or(declared, str::to_string),
+                None,
+            ),
+        };
+        NormalFont {
+            family,
+            size_pt: first.font_size.unwrap_or(11.0),
+            color: first.color,
+            theme_scheme,
+            theme_ui_script_faces: faces,
+        }
+    });
+    if let Some(grid) = &normal {
+        default_cell
+            .font_family
+            .get_or_insert_with(|| grid.resolved_family().to_string());
+        default_cell.font_size.get_or_insert(grid.size_pt);
+    }
+    // Ordinary black leaves a table header free to supply its own ink.
+    default_cell.color = default_cell.color.filter(|c| *c != Color::black());
+    WorkbookFonts {
+        normal,
+        default_cell,
+    }
 }
 
 /// What Excel for Mac 16.118 prints in place of a missing font of the East Asian
@@ -308,7 +372,7 @@ const HANGUL_SCRIPT_TAG: &str = "Hang";
 pub(super) enum ThemeFontSlot {
     /// `<a:majorFont>`, the headings scheme.
     Major,
-    /// `<a:minorFont>`, the body scheme every Normal font defers to.
+    /// `<a:minorFont>`, the body scheme.
     Minor,
 }
 
@@ -560,9 +624,8 @@ fn set_theme_font_face(
     }
 }
 
-/// The workbook's Normal font: the `xl/styles.xml` font that cells and
-/// header/footer prefixes with no style of their own inherit, and the font
-/// Excel derives every column print metric from.
+/// The first workbook font sets the print grid, row and column headings, and
+/// header/footer defaults. Cell text has its own format selection (#3196).
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct NormalFont {
     /// The family the font declares — or, under a Latin UI script, the
@@ -575,9 +638,8 @@ pub(super) struct NormalFont {
     /// Under a Latin UI script it is always `None`: the scheme's Latin face
     /// is already folded into `family` and lays out as a named face would.
     ///
-    /// Excel then lays rows out, paints cells and prices columns against
-    /// whatever the scheme resolves to, which is not necessarily `family`:
-    /// on the reference machine the minor scheme of the standard Office
+    /// Excel lays rows and columns out using the resolved grid face.
+    /// On the reference machine the minor scheme of the standard Office
     /// theme resolves to the locale UI face (Malgun Gothic), so the same
     /// declared Calibri 11 gives a 17pt default row against a scheme-less
     /// 15pt (issue #1047), and a declared Calibri 12 embeds Malgun Gothic and
@@ -799,12 +861,10 @@ pub(super) fn cell_left_inset_pt(family: &str, size_pt: f64, bold: bool) -> f64 
     left_inset_for_unit_pt(column_unit_pt(family, size_pt, bold))
 }
 
-/// The box of a cell laid out in `style`: the font the cell states, else the
-/// workbook Normal font it inherits, else Excel's own Calibri 11 default — the
-/// same fallback order the cell's runs resolve through. The vertical sides do
-/// not vary with the font; only the horizontal pair does (issues #1165, #1232),
-/// and the horizontal pair also varies with the cell's own bold flag for a
-/// family whose digit advance changes with weight (issue #1623).
+/// Price horizontal padding from the resolved cell text style, falling back to
+/// Normal and then Calibri 11 for missing family or size. Only the horizontal
+/// sides vary with the font (issues #1165, #1232), including weight where the
+/// digit advance changes when bold (issue #1623).
 fn styled_cell_padding(style: &TextStyle, normal_font: Option<&NormalFont>) -> Insets {
     let family: &str = style
         .font_family
@@ -1023,10 +1083,8 @@ pub(super) fn declared_base_column_width(sheet: &umya_spreadsheet::Worksheet) ->
     (base_width_chars > 0).then_some(base_width_chars)
 }
 
-/// Fallback when `xl/styles.xml` is unreadable: infer the column unit from
-/// the dominant cell font. umya resolves each cell's effective style while
-/// reading, so the dominant family is a stable approximation. The Normal
-/// size is unknown too, so Excel's default of 11pt is assumed.
+/// In the absence of a readable Normal font, estimate the column unit from
+/// the most frequent directly assigned font family and an assumed 11pt size.
 pub(super) fn sheet_column_unit_pt(sheet: &umya_spreadsheet::Worksheet) -> f64 {
     let mut family_counts: HashMap<String, usize> = HashMap::new();
     for cell in sheet.get_cell_collection() {
@@ -1262,9 +1320,9 @@ pub(super) struct SheetContext {
     pub(super) cond_fmt_overrides: HashMap<(u32, u32), crate::parser::cond_fmt::CondFmtOverride>,
     /// Render-ready x14 sparklines keyed by their destination cell.
     pub(super) sparklines: HashMap<(u32, u32), crate::ir::SparklineInfo>,
-    /// The workbook Normal font, which every cell without its own font
-    /// inherits (issue #462). `None` when `styles.xml` is unreadable.
+    /// The workbook's print grid and the inherited fonts used for cell text.
     pub(super) normal_font: Option<NormalFont>,
+    pub(super) cell_fonts: CellFonts,
     /// The paint the sheet's tables take from their built-in style: banded-row
     /// shading (issue #532), header and foot rules, and a bold header row
     /// (issue #1080).
@@ -1280,8 +1338,7 @@ pub(super) struct SheetContext {
     /// the raw package because umya drops the attribute (issue #1109).
     pub(super) cell_indents: super::indent::CellIndentLevels,
     /// Fixed printed points reserved by automatic-row `thickTop` and
-    /// `thickBot` flags, read from the raw package because the crates.io v2
-    /// umya release drops `thickTop` (issue #1228).
+    /// `thickBot` flags, read alongside `customFormat` (issue #1228).
     pub(super) row_boundary_points: super::row_boundaries::RowBoundaryPoints,
     /// Points one indent level insets a cell's text by, from the workbook
     /// Normal font.
@@ -1699,7 +1756,7 @@ pub(super) fn cell_line_width_pt(
 ) -> Option<f64> {
     let theme = ctx.theme.as_ref();
     let normal_font = ctx.normal_font.as_ref();
-    let style: TextStyle = extract_cell_text_style(cell, normal_font, theme);
+    let style: TextStyle = extract_cell_text_style(cell, &ctx.cell_fonts, normal_font, theme);
     let runs: Vec<Run> = match cell.get_cell_value().get_raw_value().get_rich_text() {
         Some(rich_text) => rich_text
             .get_rich_text_elements()
@@ -2529,7 +2586,7 @@ fn measured_named_face_printed_grid_row_height(
 /// tracked workbook declares one, so those compact at 0.92, a point short at
 /// `ht=40`), and a scheme font naming no face at all, which resolves to the UI
 /// face whatever the theme lists — that workbook has no `<name>` for
-/// `extract_normal_font` to return, so it lands on the `None` arm here and
+/// `extract_workbook_fonts` to return, so it lands on the `None` arm here and
 /// compacts. No tracked workbook writes one.
 ///
 fn measured_printed_grid_row_height(height: f64, normal_font: Option<&NormalFont>) -> Option<f64> {
@@ -3246,7 +3303,12 @@ pub(super) fn build_rows_for_range(
             // Extract formatting from the cell
             let mut text_style = umya_cell
                 .map(|cell| {
-                    extract_cell_text_style(cell, ctx.normal_font.as_ref(), ctx.theme.as_ref())
+                    extract_cell_text_style(
+                        cell,
+                        &ctx.cell_fonts,
+                        ctx.normal_font.as_ref(),
+                        ctx.theme.as_ref(),
+                    )
                 })
                 .unwrap_or_default();
             // A table style prints its header row bold. The cell's own font
@@ -3780,6 +3842,7 @@ fn any_printed_cell_shows(
 fn spill_reach_max_col(
     sheet: &umya_spreadsheet::Worksheet,
     max_col: u32,
+    cell_fonts: &CellFonts,
     normal_font: Option<&NormalFont>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     merge_tops: &HashMap<(u32, u32), MergeInfo>,
@@ -3863,7 +3926,7 @@ fn spill_reach_max_col(
             continue;
         }
 
-        let style: TextStyle = extract_cell_text_style(cell, normal_font, theme);
+        let style: TextStyle = extract_cell_text_style(cell, cell_fonts, normal_font, theme);
         let estimate: f64 = estimate_line_width_pt(
             &text,
             style.font_family.as_deref(),
@@ -3900,13 +3963,13 @@ fn spill_reach_max_col(
 #[allow(clippy::too_many_arguments)]
 pub(super) fn prepare_sheet_context(
     sheet: &umya_spreadsheet::Worksheet,
-    normal_font: Option<&NormalFont>,
+    fonts: &WorkbookFonts,
     cond_fmts: Option<&SheetCondFmts<'_>>,
     defined_names: &HashMap<String, String>,
     table_styles: Vec<crate::parser::xlsx::tables::TableStyleRange>,
     theme: Option<&umya_spreadsheet::structs::drawing::Theme>,
     cell_indents: Option<&super::indent::CellIndentLevels>,
-    row_boundary_points: Option<&super::row_boundaries::RowBoundaryPoints>,
+    row_properties: Option<&super::row_boundaries::RowProperties>,
     sparklines: Option<&HashMap<(u32, u32), crate::ir::SparklineInfo>>,
     indexed_colors: Option<&[Option<Color>]>,
     has_sheet_format_properties: bool,
@@ -3914,6 +3977,7 @@ pub(super) fn prepare_sheet_context(
     hidden: HiddenTracks,
     number_formats: &Rc<NumberFormats>,
 ) -> Option<(SheetContext, u32, u32)> {
+    let normal_font = fonts.normal.as_ref();
     let (worksheet_max_col, mut max_row) = sheet.get_highest_column_and_row();
     let sparklines = sparklines.cloned().unwrap_or_default();
     let sparkline_max_col = sparklines.keys().map(|(col, _)| *col).max().unwrap_or(0);
@@ -3961,8 +4025,18 @@ pub(super) fn prepare_sheet_context(
         unit_pt,
     );
     let cell_indents: super::indent::CellIndentLevels = cell_indents.cloned().unwrap_or_default();
-    let row_boundary_points: super::row_boundaries::RowBoundaryPoints =
-        row_boundary_points.cloned().unwrap_or_default();
+    let row_boundary_points = row_properties
+        .map(|rows| rows.points.clone())
+        .unwrap_or_default();
+    let cell_fonts = CellFonts::new(
+        sheet,
+        row_properties
+            .into_iter()
+            .flat_map(|rows| rows.formatted.iter().copied()),
+        &fonts.default_cell,
+        normal_font,
+        theme,
+    );
     let indent_unit_pt: f64 = resolve_indent_unit_pt(normal_font);
     let (merge_tops, merge_skips) = build_merge_maps(sheet);
 
@@ -3993,6 +4067,7 @@ pub(super) fn prepare_sheet_context(
         let max_col: u32 = spill_reach_max_col(
             sheet,
             max_col,
+            &cell_fonts,
             normal_font,
             theme,
             &merge_tops,
@@ -4043,6 +4118,7 @@ pub(super) fn prepare_sheet_context(
             cond_fmt_overrides,
             sparklines,
             normal_font: normal_font.cloned(),
+            cell_fonts,
             table_styles,
             theme: theme.cloned(),
             indexed_colors: indexed_colors.map(|colors| colors.to_vec()),

@@ -947,6 +947,7 @@ fn empty_sheet_context(
         cond_fmt_overrides: std::collections::HashMap::new(),
         sparklines: std::collections::HashMap::new(),
         normal_font: normal_font.cloned(),
+        cell_fonts: Default::default(),
         table_styles: Vec::new(),
         theme: theme.cloned(),
         indexed_colors: None,
@@ -1245,9 +1246,7 @@ impl XlsxParser {
         // umya drops `<alignment indent="N"/>`, so the levels come from the
         // package itself (issue #1109).
         let cell_indents = indent::extract_cell_indents(data);
-        // crates.io umya v2 drops `thickTop`, so read both row-boundary flags
-        // from the package as one printed-track input (issue #1228).
-        let row_boundary_points = row_boundaries::extract_row_boundary_points(data);
+        let row_properties = row_boundaries::extract_row_properties(data);
         // A `cfRule type="expression"` names the workbook's defined names
         // rather than repeating their formulas (issue #852).
         let defined_names = cond_fmt_raw::extract_defined_names(data);
@@ -1259,7 +1258,8 @@ impl XlsxParser {
         let format_properties_less_sheets = sheet_format::sheets_without_format_properties(data);
         let print_options_by_sheet = print_options::sheets_print_options(data);
         let mut table_styles = tables::extract_table_styles(data);
-        let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
+        let fonts = extract_workbook_fonts(data, Some(book.get_theme()), options.xlsx_ui_script);
+        let normal_font = &fonts.normal;
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
         let number_formats = Rc::new(NumberFormats::new(date_system::uses_1904_dates(data)));
@@ -1315,13 +1315,13 @@ impl XlsxParser {
             );
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
-                normal_font.as_ref(),
+                &fonts,
                 cond_fmts.get(sheet.get_name()),
                 &defined_names,
                 table_styles.remove(sheet.get_name()).unwrap_or_default(),
                 Some(book.get_theme()),
                 cell_indents.get(sheet.get_name()),
-                row_boundary_points.get(sheet.get_name()),
+                row_properties.get(sheet.get_name()),
                 sparklines_by_sheet.get(sheet.get_name()),
                 indexed_colors.as_deref(),
                 !format_properties_less_sheets.contains(sheet.get_name()),
@@ -1351,7 +1351,9 @@ impl XlsxParser {
                         sheet,
                         normal_font.as_ref(),
                         Some(book.get_theme()),
-                        row_boundary_points.get(sheet.get_name()),
+                        row_properties
+                            .get(sheet.get_name())
+                            .map(|props| &props.points),
                         !format_properties_less_sheets.contains(sheet.get_name()),
                         hidden,
                     );
@@ -1726,9 +1728,7 @@ impl Parser for XlsxParser {
         // umya drops `<alignment indent="N"/>`, so the levels come from the
         // package itself (issue #1109).
         let cell_indents = indent::extract_cell_indents(data);
-        // crates.io umya v2 drops `thickTop`, so read both row-boundary flags
-        // from the package as one printed-track input (issue #1228).
-        let row_boundary_points = row_boundaries::extract_row_boundary_points(data);
+        let row_properties = row_boundaries::extract_row_properties(data);
         // A `cfRule type="expression"` names the workbook's defined names
         // rather than repeating their formulas (issue #852).
         let defined_names = cond_fmt_raw::extract_defined_names(data);
@@ -1740,7 +1740,8 @@ impl Parser for XlsxParser {
         let format_properties_less_sheets = sheet_format::sheets_without_format_properties(data);
         let print_options_by_sheet = print_options::sheets_print_options(data);
         let mut table_styles = tables::extract_table_styles(data);
-        let normal_font = extract_normal_font(data, Some(book.get_theme()), options.xlsx_ui_script);
+        let fonts = extract_workbook_fonts(data, Some(book.get_theme()), options.xlsx_ui_script);
+        let normal_font = &fonts.normal;
         let indexed_colors = extract_indexed_colors(data);
         let declared_fonts: StyleSheet = extract_declared_fonts(data);
         let number_formats = Rc::new(NumberFormats::new(date_system::uses_1904_dates(data)));
@@ -1794,13 +1795,13 @@ impl Parser for XlsxParser {
             );
             let Some((mut ctx, row_start, row_end)) = prepare_sheet_context(
                 sheet,
-                normal_font.as_ref(),
+                &fonts,
                 cond_fmts.get(sheet.get_name()),
                 &defined_names,
                 table_styles.remove(sheet.get_name()).unwrap_or_default(),
                 Some(book.get_theme()),
                 cell_indents.get(sheet.get_name()),
-                row_boundary_points.get(sheet.get_name()),
+                row_properties.get(sheet.get_name()),
                 sparklines_by_sheet.get(sheet.get_name()),
                 indexed_colors.as_deref(),
                 !format_properties_less_sheets.contains(sheet.get_name()),
@@ -1830,7 +1831,9 @@ impl Parser for XlsxParser {
                         sheet,
                         normal_font.as_ref(),
                         Some(book.get_theme()),
-                        row_boundary_points.get(sheet.get_name()),
+                        row_properties
+                            .get(sheet.get_name())
+                            .map(|props| &props.points),
                         !format_properties_less_sheets.contains(sheet.get_name()),
                         hidden,
                     );
