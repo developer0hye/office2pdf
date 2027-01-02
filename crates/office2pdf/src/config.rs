@@ -246,7 +246,8 @@ pub struct ConvertOptions {
     pub include_hidden_slides: bool,
     /// PDF/A level to enforce. If `None`, produces a standard PDF 1.7.
     pub pdf_standard: Option<PdfStandard>,
-    /// Override paper size for the output PDF. If `None`, uses the source document's size.
+    /// Replace the page dimensions before applying `landscape`. If `None`,
+    /// keep the dimensions determined by the input format.
     pub paper_size: Option<PaperSize>,
     /// Paper for an XLSX worksheet with no print state of its own (neither
     /// `<pageSetup>` nor `<pageMargins>`). Excel prints such a sheet on its
@@ -279,8 +280,9 @@ pub struct ConvertOptions {
     /// keep decorative faces out of body text. A declared family and the
     /// configured last resort remain available.
     pub excluded_fallback_font_families: Vec<String>,
-    /// Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
-    /// If `Some(false)`, forces portrait. If `None`, uses source document orientation.
+    /// Orient the selected paper. `Some(true)` requests landscape and
+    /// `Some(false)` requests portrait. Square pages stay square. `None`
+    /// keeps the width and height selected by `paper_size` or the input format.
     pub landscape: Option<bool>,
     /// Request structure tags (H1-H6, P, Table, Figure) for assistive
     /// technologies. Truncating a preview with `first_pages` disables optional
@@ -351,6 +353,22 @@ pub struct ConvertOptions {
 pub const DEFAULT_MAX_PAGE_COLUMNS: usize = 12;
 
 impl ConvertOptions {
+    /// Apply paper and orientation before resolving section-relative coordinates.
+    /// Reapplying the same options when emitting the sheet leaves its size unchanged.
+    pub(crate) fn resolve_page_size(&self, original: crate::ir::PageSize) -> crate::ir::PageSize {
+        let (mut width, mut height) = self
+            .paper_size
+            .as_ref()
+            .map(PaperSize::dimensions)
+            .unwrap_or((original.width, original.height));
+        if let Some(landscape) = self.landscape
+            && ((landscape && width < height) || (!landscape && width > height))
+        {
+            std::mem::swap(&mut width, &mut height);
+        }
+        crate::ir::PageSize { width, height }
+    }
+
     /// Requested or required tags keep the table intact across sheet
     /// pages during layout, even if a preview later drops optional tags.
     pub(crate) fn drops_blank_sheet_pages(&self) -> bool {

@@ -1,0 +1,32 @@
+{
+  "name": "issue-3224-footer-cell-margin",
+  "base": "../../tests/fixtures/docx/issue-3224-footer-cell-margin.docx",
+  "part": "word/footer1.xml",
+  "factor": "Left cell margin in twips in the footer",
+  "variants": [
+    {
+      "value": "0",
+      "find": "</w:tblPr>",
+      "replace": "<w:tblCellMar><w:left w:w=\"0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr>",
+      "count": 1
+    },
+    {
+      "value": "50",
+      "find": "</w:tblPr>",
+      "replace": "<w:tblCellMar><w:left w:w=\"50\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr>",
+      "count": 1
+    },
+    {
+      "value": "108",
+      "find": "</w:tblPr>",
+      "replace": "<w:tblCellMar><w:left w:w=\"108\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr>",
+      "count": 1
+    },
+    {
+      "value": "220",
+      "find": "</w:tblPr>",
+      "replace": "<w:tblCellMar><w:left w:w=\"220\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr>",
+      "count": 1
+    }
+  ]
+}

@@ -684,28 +684,6 @@ fn encode_png(pixels: &image::DynamicImage) -> Option<Vec<u8>> {
     Some(png.into_inner())
 }
 
-/// Resolve the effective page size, applying paper_size and landscape overrides.
-pub(crate) fn resolve_page_size(original: &PageSize, options: &ConvertOptions) -> PageSize {
-    let (mut w, mut h) = if let Some(ref ps) = options.paper_size {
-        let (pw, ph) = ps.dimensions();
-        (pw, ph)
-    } else {
-        (original.width, original.height)
-    };
-
-    if let Some(landscape) = options.landscape {
-        let needs_swap = (landscape && w < h) || (!landscape && w > h);
-        if needs_swap {
-            std::mem::swap(&mut w, &mut h);
-        }
-    }
-
-    PageSize {
-        width: w,
-        height: h,
-    }
-}
-
 /// Emit `#set document(title: ..., author: ..., date: ...)` if metadata is present.
 fn generate_document_metadata(out: &mut String, metadata: &Metadata) {
     let has_title = metadata.title.is_some();
@@ -968,7 +946,7 @@ fn generate_page_sequence(
                     .page_numbering
                     .and_then(|numbering| numbering.first_page_parity)
             {
-                let size: PageSize = resolve_page_size(&flow.size, options);
+                let size = options.resolve_page_size(flow.size);
                 page_numbers::write_break_to_parity(out, &size, wanted, ctx.number_phase);
                 ctx.page_parts_in_force = PageParts::default();
             }
@@ -1027,7 +1005,7 @@ fn generate_flow_page(
     ctx: &mut GenCtx,
     options: &ConvertOptions,
 ) -> Result<(), ConvertError> {
-    let size = resolve_page_size(&page.size, options);
+    let size = options.resolve_page_size(page.size);
     ctx.in_flow_body = false;
     ctx.flow_page_alignments = vertical_alignments.to_vec();
     ctx.flow_alignment_index = 0;
@@ -1531,8 +1509,8 @@ fn generate_flow_page_columns(
             if options.begins_continuously {
                 let previous_width = ctx.available_measure_pt;
                 write_continuation_flow_setup(out, page, size, ctx)?;
-                // Equal stated columns can start filling the text area
-                // only once the section has its own sheet.
+                // Equal columns and their gaps may fill the text area
+                // on just one of the two sheets.
                 if ctx.available_measure_pt != previous_width {
                     are_unequal = unequal_columns::are_unequal(cols, ctx.available_measure_pt);
                 }
@@ -1870,7 +1848,7 @@ fn generate_fixed_page(
     ctx: &mut GenCtx,
     options: &ConvertOptions,
 ) -> Result<(), ConvertError> {
-    let size = resolve_page_size(&page.size, options);
+    let size = options.resolve_page_size(page.size);
     ctx.breaks_hangul_at_eojeol = false;
     ctx.available_measure_pt = None;
     ctx.default_tab_width_pt = SLIDE_DEFAULT_TAB_WIDTH_PT;
@@ -2023,7 +2001,7 @@ fn generate_table_page(
     ctx: &mut GenCtx,
     options: &ConvertOptions,
 ) -> Result<(), ConvertError> {
-    let size = resolve_page_size(&page.size, options);
+    let size = options.resolve_page_size(page.size);
     ctx.breaks_hangul_at_eojeol = false;
     ctx.available_measure_pt = None;
 

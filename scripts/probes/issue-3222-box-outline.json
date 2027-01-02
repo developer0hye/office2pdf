@@ -1,0 +1,32 @@
+{
+  "name": "issue-3222-box-outline",
+  "base": "../../tests/fixtures/docx/issue-3222-box-outline.docx",
+  "part": "word/document.xml",
+  "factor": "Text box outline width in EMUs",
+  "variants": [
+    {
+      "value": "none",
+      "find": "<a:ln w=\"9525\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "replace": "<a:ln w=\"0\"><a:noFill/></a:ln>",
+      "count": 1
+    },
+    {
+      "value": "6350",
+      "find": "<a:ln w=\"9525\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "replace": "<a:ln w=\"6350\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "count": 1
+    },
+    {
+      "value": "12700",
+      "find": "<a:ln w=\"9525\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "replace": "<a:ln w=\"12700\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "count": 1
+    },
+    {
+      "value": "25400",
+      "find": "<a:ln w=\"9525\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "replace": "<a:ln w=\"25400\"><a:solidFill><a:srgbClr val=\"1F4E79\"/></a:solidFill></a:ln>",
+      "count": 1
+    }
+  ]
+}

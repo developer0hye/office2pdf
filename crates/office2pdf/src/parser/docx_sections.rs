@@ -450,11 +450,7 @@ fn resolve_part_target(directory: &str, target: &str) -> String {
     parts.join("/")
 }
 
-/// The per-section values scanned out of `document.xml` directly.
-///
-/// Both are things docx-rs's `SectionProperty` does not carry in the form the
-/// IR needs: the column layout it reports without the separator, and the page
-/// numbering it reports without `w:fmt`.
+/// Section settings that also depend on raw XML, document settings or conversion options.
 #[derive(Debug, Clone, Default)]
 pub(super) struct SectionOverrides {
     pub(super) column_layout: Option<ColumnLayout>,
@@ -462,8 +458,8 @@ pub(super) struct SectionOverrides {
     pub(super) page_borders: Option<crate::ir::PageBorders>,
     pub(super) line_numbering: Option<crate::ir::LineNumbering>,
     pub(super) vertical_alignment: Option<crate::ir::PageVerticalAlignment>,
-    /// Whether the binding gutter lies above the text (`w:gutterAtTop`).
-    pub(super) gutter_at_top: bool,
+    /// The sheet used for positioning, with the binding gutter included in its margins.
+    pub(super) page_setup: (PageSize, Margins),
     /// Whether the lines in table cells follow the section's document grid.
     pub(super) line_grid_snaps_cell_lines: bool,
 }
@@ -531,7 +527,7 @@ pub(super) fn build_flow_page_from_section(
     styles: HeaderFooterStyleContext<'_>,
     warnings: &mut Vec<ConvertWarning>,
 ) -> (FlowPage, LinkedStories) {
-    let (size, margins) = extract_page_setup(section_prop, overrides.gutter_at_top);
+    let (size, margins) = overrides.page_setup;
     let doc_default_style: Option<&ResolvedStyle> = styles.style_map.get(DOC_DEFAULT_STYLE_ID);
     let mut content = group_into_lists(elements, numberings);
     resolve_body_floating_table_positions(&mut content, &size, &margins);

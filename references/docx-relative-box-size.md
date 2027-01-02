@@ -27,3 +27,16 @@ The [page](../scripts/probes/issue-3216-page-text-box.json),
 [outside margin](../scripts/probes/issue-3218-outside-text-box.json)
 and [inherited header](../scripts/probes/issue-3219-linked-header-box.json)
 probes isolate differences with Writer 24.2 that still need Word exports.
+
+## Paper overrides
+
+[docx4j](https://github.com/plutext/docx4j/blob/0eec2587ab38db5265ce66c12423849c1bea2c60/docx4j-core/src/main/java/org/docx4j/model/structure/PageDimensions.java#L231-L320)
+sets both `w:pgSz` dimensions for the requested paper and orientation.
+[Writer](https://github.com/LibreOffice/core/blob/fb774c058e76b6e315555880985ecbae865e1a4e/sw/source/core/objectpositioning/anchoredobjectposition.cxx#L818-L855)
+distinguishes the page frame from its printable area when aligning an object.
+Resolve the sheet before computing either span. On a 216 × 432 pt page
+with 36 and 60 pt side margins, rotating to landscape changes half the
+printable width from 60 to 168 pt. Compare `--landscape` on the
+[portrait source](../scripts/probes/issue-3221-paper-text-box.json)
+with the landscape variant. The [continuous-section probe](../scripts/probes/issue-3221-continuous-paper.json)
+checks the same choice for a right-aligned paragraph on a shared page.

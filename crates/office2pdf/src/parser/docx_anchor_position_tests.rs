@@ -4,13 +4,16 @@
 use super::*;
 use std::io::{Cursor, Write};
 
+#[path = "docx_paper_override_tests.rs"]
+mod paper_override;
+
 const NAMESPACES: &str = r#"xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="wp14""#;
 
 /// A page of 595pt by 842pt with margins of 90pt above, 60pt on the right, 50pt below and 100pt
 /// on the left. The second section of a test has others.
 const PAGE: &str = r#"<w:pgSz w:w="11900" w:h="16840"/><w:pgMar w:top="1800" w:right="1200" w:bottom="1000" w:left="2000" w:header="720" w:footer="500" w:gutter="0"/>"#;
 
-/// The size of every drawing here, which tells its paint from everything else.
+/// The default drawing size that `places` uses to find the test objects.
 const WIDTH_PT: f64 = 40.0;
 const HEIGHT_PT: f64 = 16.0;
 
@@ -203,11 +206,24 @@ fn package(body: &str, section: &str, stories: &[(&str, &str, String)]) -> Vec<u
 /// The page and the top left corner of a drawing.
 type Place = (usize, f64, f64);
 
-/// The places of the rectangles and pictures of `size_pt`, in the order of the document.
-fn places_of(data: &[u8], (width, height): (f64, f64)) -> Vec<Place> {
+fn render_with_options(
+    data: &[u8],
+    options: &ConvertOptions,
+) -> crate::render::typst_gen::TypstOutput {
+    let (document, _) = DocxParser.parse(data, options).unwrap();
+    crate::render::typst_gen::generate_typst_with_options(&document, options).unwrap()
+}
+
+fn places_of(data: &[u8], size: (f64, f64)) -> Vec<Place> {
+    places_in(&render_with_options(data, &ConvertOptions::default()), size)
+}
+
+/// Solid-filled rectangles and images of the requested size, in page and paint order.
+fn places_in(
+    output: &crate::render::typst_gen::TypstOutput,
+    (width, height): (f64, f64),
+) -> Vec<Place> {
     use crate::render::pdf::{PaintedKind, compiled_page_paint_sequences};
-    let (document, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
-    let output = crate::render::typst_gen::generate_typst(&document).unwrap();
     let round = |points: f64| (points * 10.0).round() / 10.0;
     compiled_page_paint_sequences(&output.source, &output.images)
         .unwrap()
