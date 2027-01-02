@@ -31,10 +31,13 @@
 //!
 //! ```no_run
 //! use office2pdf::config::{ConvertOptions, Format};
+//! use office2pdf::error::ConvertError;
 //!
-//! let docx_bytes = std::fs::read("report.docx").unwrap();
-//! let result = office2pdf::convert_bytes(&docx_bytes, Format::Docx, &ConvertOptions::default()).unwrap();
-//! std::fs::write("report.pdf", &result.pdf).unwrap();
+//! fn docx_to_pdf(docx: &[u8]) -> Result<Vec<u8>, ConvertError> {
+//!     let options = ConvertOptions::default();
+//!     let result = office2pdf::convert_bytes(docx, Format::Docx, &options)?;
+//!     Ok(result.pdf)
+//! }
 //! ```
 
 pub(crate) mod bundled_fonts;
@@ -53,8 +56,8 @@ pub mod wasm;
 
 /// Implementation details re-exported for this crate's own integration tests.
 ///
-/// Not part of the public API — no semver guarantees. Use [`convert`],
-/// [`convert_bytes`], or [`render_document`] instead.
+/// These helpers have no semver guarantees. Use [`convert_bytes`] or
+/// [`render_document`] for portable conversion, or `convert` for native files.
 #[doc(hidden)]
 pub mod internal {
     pub use crate::parser::Parser;
@@ -139,12 +142,7 @@ pub fn convert_bytes(
     pipeline::convert_bytes(data, format, options)
 }
 
-/// Render an IR Document to PDF bytes.
-///
-///// Render an IR [`Document`](ir::Document) directly to PDF bytes.
-///
-/// Takes a fully constructed [`ir::Document`] and runs it through
-/// the Typst codegen → PDF compilation pipeline.
+/// Render a fully constructed [`ir::Document`] to PDF bytes using Typst.
 ///
 /// # Errors
 ///

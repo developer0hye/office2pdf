@@ -263,7 +263,7 @@ pub enum HFInline {
     /// Current page number field, carrying the run properties of the `w:r`
     /// that holds it so the number matches the surrounding literals.
     PageNumber(TextStyle),
-    /// Total page count field, styled like [`HFInline::PageNumber(TextStyle::default())`].
+    /// Total page count. Like [`Self::PageNumber`], the field carries its text style.
     TotalPages(TextStyle),
     /// Alignment tab positioned relative to the paragraph indent or page margin.
     PositionedTab(PositionedTab),
@@ -2253,12 +2253,10 @@ impl SheetLineExtent {
     /// How far the line may be taken to paint from its cell's own left
     /// gridline.
     ///
-    /// A measured extent is that distance outright: Excel's whole-point
-    /// advance grid ends the line exactly where the native export does, down
-    /// to a page-column boundary that grants no slack at all (issue #1659).
-    /// An estimate cannot settle such a case on its own, so it carries
-    /// [`ESTIMATED_LINE_REACH_TOLERANCE_PT`] for the width it is known to be
-    /// missing.
+    /// [`Self::Measured`] uses the whole-point advance sum directly, even
+    /// at a page-column boundary (#1659). [`Self::Estimated`] adds 6pt of
+    /// slack because the ASCII width estimate can fall short of the actual
+    /// advances (#1714).
     #[must_use]
     pub fn reach_pt(self) -> f64 {
         match self {

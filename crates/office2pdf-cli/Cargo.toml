@@ -13,6 +13,8 @@ categories = ["command-line-utilities"]
 [[bin]]
 name = "office2pdf"
 path = "src/main.rs"
+# Reserve doc/office2pdf for the library in workspace documentation.
+doc = false
 
 [features]
 default = ["embedded-fonts"]

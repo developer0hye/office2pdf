@@ -562,6 +562,12 @@ item into every cell referencing it.
 | `ooxml-package` | not yet | Lossless OPC (OOXML container) model: byte-for-byte round trip, dirty-part tracking, surgical save |
 | `pptx-model` | not yet | Lossless, editable PPTX model over `ooxml-package`: slide enumeration, surgical text-run edits |
 
+From the repository root, `cargo doc --locked --workspace --no-deps` builds
+the library indexes. The default output for the conversion API is
+`target/doc/office2pdf/index.html`. The CLI has the same target name.
+To inspect its implementation separately, run
+`cargo doc --locked -p office2pdf-cli --bin office2pdf --no-deps --target-dir target/cli-docs`.
+
 `ooxml-package` and `pptx-model` are the foundation for round-trip OOXML
 editing: a load/save cycle preserves every package part — including parts and
 XML they do not model — and saving rewrites only edited entries. The

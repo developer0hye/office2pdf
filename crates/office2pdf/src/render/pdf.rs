@@ -2279,17 +2279,17 @@ fn best_face(family: &str) -> Option<typst::text::Font> {
     )
 }
 
-/// The family of the face [`best_face`] resolves for `family` when that face
-/// belongs to another family: a substitute its chain reached.
+/// Returns the substitute family selected for `family` in the current
+/// measurement context.
 ///
-/// `None` when `family`'s own face answers — a weight-suffixed name answered
-/// by its base family's member included — and when no face resolves at all.
-/// A substitute answers metric lookups with its own numbers — all but the Word
-/// line metrics of a family [`reference_hhea`] lists (issue #2247) — so a test
-/// that pins a native Office measurement of `family` reads this to skip on a
-/// host where the measured face is absent but a substitute is installed: there
-/// `font_line_metrics_em(family).is_some()` holds, yet measures the substitute
-/// (issue #2208). Exported to integration tests through [`crate::internal`].
+/// Returns `None` if no face resolves or the selected face belongs to the
+/// requested family. A style name resolved through its base family also
+/// counts as a match.
+///
+/// Integration tests use this to detect substitutions before comparing
+/// native Office measurements (#2208). Line metrics alone can be misleading.
+/// A substitute can supply its own metrics, and Word layout can use stored
+/// reference metrics for an absent family such as Tahoma (#2247).
 pub fn substitute_face_family(family: &str) -> Option<String> {
     let resolved: String = best_face(family)?.info().family.clone();
     (!is_own_family(family, &resolved)).then_some(resolved)

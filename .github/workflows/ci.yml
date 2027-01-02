@@ -382,6 +382,14 @@ jobs:
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Check workspace documentation and the library index
+        env:
+          RUSTDOCFLAGS: -D rustdoc::broken_intra_doc_links -D rustdoc::private_intra_doc_links
+        run: |
+          cargo doc --locked --workspace --no-deps
+          # The CLI and the library share a target name. Catch the CLI
+          # overwriting the public API even when rustdoc itself succeeds.
+          grep -Fq 'fn.convert_bytes.html' "${CARGO_TARGET_DIR:-target}/doc/office2pdf/index.html"
 
   wasm-check:
     # One leg per browser feature: the two package builds share nothing but
@@ -406,10 +414,14 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' && matrix.feature == 'wasm' }}
       - name: Check wasm32 feature combinations
         if: matrix.feature == 'wasm'
+        env:
+          RUSTDOCFLAGS: -D rustdoc::broken_intra_doc_links -D rustdoc::private_intra_doc_links
         run: |
           cargo check --locked --target wasm32-unknown-unknown -p office2pdf
           cargo check --locked --target wasm32-unknown-unknown -p office2pdf --features wasm
           cargo check --locked --target wasm32-unknown-unknown -p office2pdf --no-default-features --features wasm
+          # File-based conversion functions are absent on wasm32.
+          cargo doc --locked --target wasm32-unknown-unknown -p office2pdf --features wasm --no-deps
       - name: Check wasm32 with bundled Chinese font
         if: matrix.feature == 'wasm-cjk-font'
         run: cargo check --locked --target wasm32-unknown-unknown -p office2pdf --features wasm-cjk-font

@@ -292,9 +292,10 @@ pub struct ConvertOptions {
     /// of every picture: one that the document does not describe gets its name there, or
     /// "Picture", and a [`crate::error::ConvertWarning`] names it.
     pub pdf_ua: bool,
-    /// Title of the PDF when the document states none, or only spaces. With `pdf_ua`,
-    /// [`crate::convert_with_options`] uses the file name without its extension if this
-    /// is `None`; [`crate::convert_bytes`] knows no file name and returns an error.
+    /// Title to use when the document title is missing or blank.
+    /// With [`Self::pdf_ua`], if both titles are missing or blank, the native
+    /// `convert_with_options` function tries the file name without its extension.
+    /// [`crate::convert_bytes`] has no file name and returns an error in that case.
     pub fallback_title: Option<String>,
     /// Write at most the first N pages. Pass `None` for every page. Zero is
     /// invalid. The limit applies across the whole document, including all
