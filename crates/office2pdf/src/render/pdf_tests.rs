@@ -528,6 +528,26 @@ fn test_compile_with_caller_provided_in_memory_font() {
 }
 
 #[test]
+fn native_baseline_checks_distinguish_the_requested_face_from_a_last_resort() {
+    let carrier = include_bytes!("../../../../tests/fixtures/docx/wasm_embedded_cjk.docx");
+    let embedded = crate::parser::embedded_fonts::extract_embedded_font_data(
+        carrier,
+        crate::config::Format::Docx,
+    )
+    .unwrap();
+    let fonts = load_fonts_from_bytes(embedded.font_bytes());
+    let own = &fonts.first().unwrap().info().family;
+    let missing = "office2pdf absent native face";
+    let context = crate::render::font_context::resolve_font_search_context_from_fonts(&fonts)
+        .with_last_resort_family(Some(own));
+    crate::render::font_subst::with_font_search_context(Some(&context), || {
+        assert!(font_line_metrics_em(missing).is_some());
+        assert!(!crate::test_support::has_own_face(missing));
+        assert!(crate::test_support::has_own_face(own));
+    });
+}
+
+#[test]
 fn test_in_memory_last_resort_bypasses_process_metric_cache() {
     let carrier = include_bytes!("../../../../tests/fixtures/docx/wasm_embedded_cjk.docx");
     let embedded = crate::parser::embedded_fonts::extract_embedded_font_data(
