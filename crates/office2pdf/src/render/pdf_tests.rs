@@ -251,6 +251,29 @@ fn test_system_fonts_enabled() {
 }
 
 #[test]
+fn measurement_and_compilation_share_the_same_system_font_book() {
+    // A repeating Word table header can request advances before compilation.
+    // Both stages should see the same discovered faces and lazy font slots.
+    let measured = get_fonts_for_extra_paths(&[]);
+    let world = MinimalWorld::new("", &[], &[]);
+    assert!(std::ptr::eq(&measured.book, world.font_source.book()));
+    assert!(!std::ptr::eq(&measured.book, &get_embedded_fonts().book));
+
+    let face = Font::new(Bytes::new(tracked_noto_serif_bytes()), 0).unwrap();
+    let with_document_face = MinimalWorld::new_with_in_memory_fonts("", &[], &[], &[face]);
+    let FontSource::InMemory(fonts) = &with_document_face.font_source else {
+        panic!("document faces must precede the system fonts");
+    };
+    assert!(std::ptr::eq(fonts.fallback.data(), measured.as_ref()));
+
+    let paths = [PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fonts")];
+    let extra = get_fonts_for_extra_paths(&paths);
+    assert!(!Arc::ptr_eq(&measured, &extra));
+    let custom_world = MinimalWorld::new("", &[], &paths);
+    assert!(std::ptr::eq(&extra.book, custom_world.font_source.book()));
+}
+
+#[test]
 fn test_compile_with_system_font_name() {
     // A document specifying a common system font should compile successfully.
     // If Arial is unavailable, another installed font or the optional

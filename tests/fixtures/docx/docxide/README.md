@@ -122,6 +122,13 @@ below `Before` and continues it over three pages. A compiled-layout regression
 checks that the row starts on page 1 and paints every line once, above the
 bottom margin.
 
+`first_header_minimum_overflow.docx` is the unmodified synthetic
+`cases/first-header-minimum-overflow/input.docx` from
+[docxide-pdf at fe7b8bea](https://github.com/sverrejb/docxide-pdf/tree/fe7b8beafa7612cc89ad62a7d27b2c6141c4d6ed/tests/fixtures/cases/first-header-minimum-overflow),
+Apache-2.0. With a 350pt minimum the row starts on the second page.
+Word fits 26 paragraphs there, 26 on the third page and ten on the fourth.
+The compiled-layout test checks that distribution and the bottom margin.
+
 `page_header_ordinary_marker.docx` is the unmodified synthetic
 `cases/page-header-ordinary-marker/input.docx` from
 [docxide-pdf at fe7b8bea](https://github.com/sverrejb/docxide-pdf/tree/fe7b8beafa7612cc89ad62a7d27b2c6141c4d6ed/tests/fixtures/cases/page-header-ordinary-marker),

@@ -1995,11 +1995,12 @@ pub struct TableRow {
     /// widest lower margin of its cells comes on top.
     pub height: Option<f64>,
     /// The row's floor in points. Word supplies it through a `w:trHeight`
-    /// whose `@w:hRule` is `atLeast` (the schema default); PowerPoint supplies
-    /// the same growable constraint through `a:tr/@h`. The row is at least
-    /// this tall and grows past it for taller content, which separates it from
-    /// [`Self::height`] (issues #965 and #1253). The margins of the cells are part of
-    /// it, the rule above a Word row is not.
+    /// whose `@w:hRule` is `atLeast` or omitted. PowerPoint supplies
+    /// the same growable constraint through `a:tr/@h`. A row can grow past
+    /// its minimum for taller content (issues #965 and #1253). The minimum
+    /// includes the cell margins and excludes the rule above a Word row.
+    /// When the minimum itself spans pages, the renderer limits the space
+    /// reserved inside the margins to Word's maximum of 1,584pt (#3185).
     pub minimum_height: Option<f64>,
     /// Word's `w:cantSplit`: the row moves whole to the next page rather
     /// than continuing there (issue #2217).

@@ -153,6 +153,10 @@ fn generate_table_inner(
     });
 
     let fixed_row_heights = !table.use_content_driven_row_heights;
+    let split_height_pt = (ctx.table_rows_may_split && ctx.table_depth == 1).then(|| {
+        ctx.float_wrap_text_area_pt
+            .map_or(f64::INFINITY, |(_, height)| height)
+    });
 
     // Rows above a print-title range belong to the header block but print only
     // once, so they go in a `repeat: false` header. The repeating title rows
@@ -237,6 +241,7 @@ fn generate_table_inner(
             "    ",
             default_cell_padding,
             fixed_row_heights,
+            split_height_pt,
             &mut word_borders,
             ctx,
         )?;
@@ -264,6 +269,7 @@ fn generate_table_inner(
             "    ",
             default_cell_padding,
             fixed_row_heights,
+            split_height_pt,
             &mut word_borders,
             ctx,
         )?;
@@ -297,6 +303,7 @@ fn generate_table_inner(
             "    ",
             default_cell_padding,
             fixed_row_heights,
+            split_height_pt,
             &mut word_borders,
             ctx,
         )?;
@@ -304,13 +311,24 @@ fn generate_table_inner(
         out.push_str("  ),\n");
     }
 
+    let body_start = title_start + header_row_count;
+    let body = &table.rows[body_start..];
+    // A recurring heading leaves less room even on a fresh page. Only the
+    // minimum-height check needs its measured height (#3185).
+    let mut body_height_pt = split_height_pt;
+    if header_row_count > 0
+        && let (Some(height), Some(rules)) = (&mut body_height_pt, &word_row_rules)
+        && body
+            .iter()
+            .any(|row| !row.cant_split && row.minimum_height.is_some())
+    {
+        *height -= word_rows_height_pt(table, title_start..body_start, default_cell_padding, rules);
+    }
     generate_table_rows(
         out,
-        &table.rows[title_start + header_row_count..],
-        title_start + header_row_count,
-        painted_borders
-            .as_deref()
-            .map(|p| &p[title_start + header_row_count..]),
+        body,
+        body_start,
+        painted_borders.as_deref().map(|p| &p[body_start..]),
         boundary_band_model,
         word_row_rules.as_ref(),
         &table.column_widths,
@@ -319,6 +337,7 @@ fn generate_table_inner(
         "  ",
         default_cell_padding,
         fixed_row_heights,
+        body_height_pt,
         &mut word_borders,
         ctx,
     )?;
@@ -409,6 +428,7 @@ fn generate_table_rows(
     indent: &str,
     default_cell_padding: Insets,
     fixed_row_heights: bool,
+    split_height_pt: Option<f64>,
     word_borders: &mut WordAutoBorderEmitter,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
@@ -472,16 +492,9 @@ fn generate_table_rows(
         // shared by every cell that needs a vertical band length (issue #619
         // review, remediation 3).
         let mut row_frame_estimate_cache: Option<Option<f64>> = None;
-        // Word continues a row on the next page unless `w:cantSplit` keeps it
-        // whole. A nested table stays whole inside its outer cell. A floor
-        // stays whole too: its strut is a single frame, and Typst leaves a
-        // blank page and stacks the row's lines when that frame is taller
-        // than a page body.
-        // TODO(#2217): continue a floored row whose content outgrows a page.
-        let row_may_split: bool = ctx.table_rows_may_split
-            && ctx.table_depth == 1
-            && !row.cant_split
-            && row.minimum_height.is_none();
+        // A minimum reserves space for the start of the row. Content past
+        // that minimum can still continue on the next page (#3185).
+        let row_split_height_pt = split_height_pt.filter(|_| !row.cant_split);
         let mut col_pos: usize = 0;
         for (cell_index, cell) in row.cells.iter().enumerate() {
             if cell.col_span == 0 || cell.row_span == 0 {
@@ -606,7 +619,7 @@ fn generate_table_rows(
                 // it in every cell would only repeat the same constraint.
                 row.minimum_height.filter(|_| cell_index == 0),
                 row_shared_line.as_ref(),
-                row_may_split,
+                row_split_height_pt.map(|h| h - word_rules.above_pt - word_rules.below_pt),
                 ctx,
             )?;
             ctx.available_measure_pt = enclosing_measure_pt;
@@ -831,7 +844,7 @@ fn generate_table_cell(
     cell_track_height: Option<f64>,
     row_minimum_height: Option<f64>,
     row_shared_line: Option<&SheetRowLine>,
-    row_may_split: bool,
+    row_split_height_pt: Option<f64>,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
     // Unmerged cells retain distinct native seats even in a tight track
@@ -1036,7 +1049,7 @@ fn generate_table_cell(
     let seat_shortfall_pt: f64 = sheet_cell_seat_shortfall_pt(&cell.content, ctx);
     if wraps_content_shift {
         let (dx, dy) = content_shift.expect("the content-shift wrapper requires a seat");
-        if row_may_split {
+        if row_split_height_pt.is_some() {
             // Opposite paddings translate each laid-out fragment like `move`,
             // but `pad` is breakable. A `move` lays its body out as one frame,
             // which cut a row taller than the space left on the page off at
@@ -1245,21 +1258,29 @@ fn generate_table_cell(
         // A `w:trHeight` floor is `max(floor, content)`, which no Typst row
         // length expresses — a stated length pins the row, and `auto` drops
         // the floor. A one-row grid beside a strut of the floor's height is
-        // exactly that maximum, and it costs nothing when the content already
-        // wins (issue #965).
-        let strut_height_pt: Option<f64> = row_minimum_height.map(|floor| {
+        // exactly that maximum (issue #965).
+        if let Some(floor) = row_minimum_height {
             let inset: Insets = cell.padding.unwrap_or(default_cell_padding);
-            (floor - inset.top - inset.bottom).max(0.0)
-        });
-        if let Some(height) = strut_height_pt {
+            let height = (floor - inset.top - inset.bottom).max(0.0);
+            // An indivisible strut moves the row to the next page when the
+            // minimum cannot fit here. If it cannot fit even a fresh body,
+            // let Typst distribute the strut too, avoiding a blank page.
+            let (strut, height) = if row_split_height_pt.is_some_and(|body| floor > body) {
+                // Bound the reservation to Word's 31,680 twips (MS-OI29500
+                // section 2.1.180). Typst allocates one region per page of a block.
+                const MAX_WORD_ROW_PT: f64 = 31_680.0 / 20.0;
+                ("block", height.min(MAX_WORD_ROW_PT))
+            } else {
+                ("box", height)
+            };
             let _ = write!(
                 out,
-                "#grid(columns: (0pt, 1fr), rows: (auto,), box(width: 0pt, height: {}pt), [",
+                "#grid(columns: (0pt, 1fr), rows: (auto,), {strut}(width: 0pt, height: {}pt), [",
                 format_f64(height)
             );
         }
         generate_sheet_cell_content(out, &cell.content, ctx, seat_shortfall_pt)?;
-        if strut_height_pt.is_some() {
+        if row_minimum_height.is_some() {
             out.push_str("])");
         }
     }
@@ -2265,19 +2286,36 @@ pub(super) fn word_story_table_height_pt(table: &Table) -> f64 {
         &resolve_boundary_painted_borders(table, num_cols, &[]),
         num_cols,
     );
-    let mut rows_pt: Vec<f64> = Vec::with_capacity(table.rows.len());
+    word_rows_height_pt(
+        table,
+        0..table.rows.len(),
+        default_cell_padding,
+        &word_row_rules,
+    ) + word_row_rules.below_table_pt()
+}
+
+/// Rows in a story table or a repeating heading, excluding the following rule.
+fn word_rows_height_pt(
+    table: &Table,
+    range: std::ops::Range<usize>,
+    default_cell_padding: Insets,
+    word_row_rules: &WordRowRules,
+) -> f64 {
+    let offset = range.start;
+    let rows = &table.rows[range];
+    let mut rows_pt: Vec<f64> = Vec::with_capacity(rows.len());
     // For each column the rows that a merged cell above still covers.
     let mut covered_rows: Vec<usize> = vec![0; table.column_widths.len()];
     // Of each merged cell its first row, the row below its last, and its height.
     let mut merged_cells: Vec<(usize, usize, f64)> = Vec::new();
-    for (row_index, row) in table.rows.iter().enumerate() {
+    for (row_index, row) in rows.iter().enumerate() {
         let has_east_asian_text: bool = row_has_east_asian_text(row);
         let row_east_asian = RowEastAsianMetrics {
             has_east_asian_text,
             takes_east_asian_metrics: !table.seats_bottom_aligned_text_on_descender
                 && (has_east_asian_text || row_is_set_in_east_asian_face(row)),
         };
-        let rule_above_pt: f64 = word_row_rules.of_cell(row_index, 1).above_pt;
+        let rule_above_pt: f64 = word_row_rules.of_cell(offset + row_index, 1).above_pt;
         let mut row_pt: f64 = row.minimum_height.unwrap_or(0.0);
         let mut column: usize = 0;
         for cell in &row.cells {
@@ -2304,7 +2342,7 @@ pub(super) fn word_story_table_height_pt(table: &Table) -> f64 {
             );
             let cell_pt: f64 = inset.top + content_pt + inset.bottom;
             if cell.row_span > 1 {
-                let end: usize = (row_index + cell.row_span as usize).min(table.rows.len());
+                let end: usize = (row_index + cell.row_span as usize).min(rows.len());
                 merged_cells.push((row_index, end, cell_pt + rule_above_pt));
                 if let Some(covered) = covered_rows.get_mut(columns) {
                     covered.fill(cell.row_span as usize);
@@ -2321,7 +2359,7 @@ pub(super) fn word_story_table_height_pt(table: &Table) -> f64 {
             let missing_pt: f64 = cell_pt - rows_pt[*first..*end].iter().sum::<f64>();
             let last_growing_row = (*first..*end)
                 .rev()
-                .find(|index| table.rows[*index].height.is_none());
+                .find(|index| rows[*index].height.is_none());
             if missing_pt > 0.0
                 && let Some(index) = last_growing_row
             {
@@ -2332,7 +2370,7 @@ pub(super) fn word_story_table_height_pt(table: &Table) -> f64 {
             *rows = rows.saturating_sub(1);
         }
     }
-    rows_pt.iter().sum::<f64>() + word_row_rules.below_table_pt()
+    rows_pt.iter().sum()
 }
 
 /// The height of what a story table's cell holds, as
@@ -3227,10 +3265,8 @@ fn generate_sheet_cell_content(
 /// The gate is therefore the *run's* font availability, not a
 /// per-character script split within it (issue #1627).
 ///
-/// Scoped to sheet cells only: this is a fact about Excel's own text
-/// engine, not a general Hangul-bold rule, so it must not reach the
-/// DOCX/PPTX paths that route through the shared [`generate_cell_content`]
-/// without going through this wrapper.
+/// [`sheet_run_needs_hangul_bold_rewrite`] checks for an Excel grid because
+/// DOCX and PPTX cells also pass through this wrapper.
 fn rewrite_blocks_for_unavailable_hangul_bold(blocks: &[Block]) -> Option<Vec<Block>> {
     if !blocks.iter().any(sheet_block_needs_hangul_bold_rewrite) {
         return None;

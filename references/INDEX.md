@@ -56,6 +56,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | Project | Lang | Focus | Detail |
 |---------|------|-------|--------|
 | [rustybuzz](https://github.com/harfbuzz/rustybuzz) | Rust | Text shaping (used by Typst) | [rustybuzz.md](rustybuzz.md) |
+| [Typst Kit and PDFBox](system-font-discovery.md) | Rust / Java | Sharing discovered fonts between measurement and compilation |
 | [allsorts](https://github.com/yeslogic/allsorts) | Rust | Font parsing, shaping, subsetting | [allsorts.md](allsorts.md) |
 | [LibreOffice VCL.xcu](https://github.com/LibreOffice/core/blob/a11496e66e08c820df21e7985ba79e6a9bd6d7f0/officecfg/registry/data/org/openoffice/VCL.xcu) | XML/C++ | Missing-font substitution table | [libreoffice-vcl-font-substitution.md](libreoffice-vcl-font-substitution.md) |
 
@@ -80,6 +81,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/) | Official spec (free download) |
 | [officeopenxml.com](http://officeopenxml.com/) | Readable OOXML reference |
 | [Word table paragraph spacing](docx-table-paragraph-spacing.md) | Style hierarchy and line units in ordinary and conditional table styles |
+| [Word minimum row heights](docx-minimum-row-height.md) | First-fragment reservation and pagination of long rows |
 | [DrawingML bracePair](https://github.com/sverrejb/docxide-pdf/blob/1bb140b662a69f8786015c1b532d37d6084d0934/tools/data/presetShapeDefinitions.xml) | Independent fill/stroke contours and adjustment ([detail](drawingml-brace-pair.md)) |
 | [DrawingML fillRef](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.fillreference) | No-fill indices and style-matrix indexing ([detail](drawingml-fill-reference.md)) |
 | [DrawingML gradient stops](https://ooxml.info/docs/20/20.1/20.1.8/20.1.8.36/) | Stop position, alpha and whole-fill opacity ([detail](drawingml-gradient-opacity.md)) |
