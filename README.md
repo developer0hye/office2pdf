@@ -328,6 +328,11 @@ configured last resort remain available.
 | `--include-hidden-slides` | Include PPTX slides marked `show="0"` or `show="false"` (default: omitted) |
 | `--font-path <DIR>` | Additional font directory override (repeatable) |
 
+With `--pdf-ua`, text that is both underlined and struck through keeps both
+visible lines. The PDF structure records the strike because it can indicate a
+deletion. PDF/A-1 uses PDF 1.4, so combining it with `--pdf-ua` keeps the
+tagged text and both lines but omits the decoration attribute.
+
 ## Supported Formats
 
 | Format | Status | Key Features |

@@ -685,14 +685,16 @@ pub(crate) fn compile_page_count_with_fonts(
 
 /// The passes over Typst's completed frames.
 ///
-/// Typst supplies the shaping, wrapping and line boxes; each pass changes only
-/// what its codegen marker, or for the text layer its characters, picks out, so
-/// their order only has to be the same wherever a compiled document is inspected
-/// or exported.
-fn apply_completed_frame_passes(document: &mut PagedDocument) {
+/// Typst supplies shaping, wrapping and line boxes. Keep the visual passes
+/// in the same order for inspection and export. PDF/UA also needs the
+/// original decoration scopes for its structure attributes.
+fn apply_completed_frame_passes(document: &mut PagedDocument, pdf_ua: bool) {
     // typst 0.15 hands pages out read-only, so the edited pages make a new
     // document, whose introspector is rebuilt from them.
     let mut pages: Vec<Page> = document.pages().to_vec();
+    if pdf_ua {
+        tag_combined_decorations(document, &mut pages);
+    }
     super::powerpoint_line_paint::adjust_paragraph_marks(&mut pages);
     super::excel_fill_paint::adjust_cell_fills(&mut pages);
     super::word_table_border_paint::paint_auto_cell_edges(&mut pages);
@@ -709,6 +711,67 @@ fn apply_completed_frame_passes(document: &mut PagedDocument) {
     super::excel_paper_map::map_marked_pages(&mut pages);
     let info: typst::model::DocumentInfo = typst::model::Document::info(document).clone();
     *document = PagedDocument::new(pages.into_iter().collect(), info);
+}
+
+/// Typst resolves at most one decoration per span. Select the strike for
+/// tagging because it can mark deleted text. PDF 1.4 omits TextDecorationType.
+/// Both lines are already painted shapes in every version.
+fn tag_combined_decorations(document: &PagedDocument, pages: &mut [Page]) {
+    use std::collections::HashSet;
+    use typst::foundations::{LocatableSelector, NativeElement};
+    use typst::introspection::{Introspector, Location, Tag};
+    use typst::layout::{Frame, FrameItem};
+    use typst::text::{StrikeElem, UnderlineElem};
+
+    // collect_formatting_wrappers nests the underline inside the strike.
+    // Match both ends by location, even across groups or a page break.
+    let selector = UnderlineElem::ELEM
+        .select()
+        .within(LocatableSelector(StrikeElem::ELEM.select()));
+    let underlines: HashSet<Location> = document
+        .introspector()
+        .query(&selector)
+        .iter()
+        .filter_map(|elem| elem.location())
+        .collect();
+    if underlines.is_empty() {
+        return;
+    }
+    tracing::debug!(
+        count = underlines.len(),
+        "Selecting the strike for tagging doubly decorated PDF/UA text"
+    );
+
+    // A mutable walk would copy the full page even for a single mark
+    // elsewhere in the document. Either endpoint may occupy its own page.
+    fn contains_endpoint(frame: &Frame, underlines: &HashSet<Location>) -> bool {
+        frame.items().any(|(_, item)| match item {
+            FrameItem::Group(group) => contains_endpoint(&group.frame, underlines),
+            FrameItem::Tag(tag) => underlines.contains(&tag.location()),
+            _ => false,
+        })
+    }
+
+    fn adjust(frame: &mut Frame, underlines: &HashSet<Location>) {
+        // Frame exposes mutable items through retain. Preserve introspection,
+        // marked text and all graphics while excluding the underline from tagging.
+        frame.retain(|item| {
+            match item {
+                FrameItem::Group(group) => adjust(&mut group.frame, underlines),
+                FrameItem::Tag(tag) if underlines.contains(&tag.location()) => {
+                    let (Tag::Start(_, flags) | Tag::End(_, _, flags)) = tag;
+                    flags.tagged = false;
+                }
+                _ => {}
+            }
+            true
+        });
+    }
+    for page in pages {
+        if contains_endpoint(&page.frame, &underlines) {
+            adjust(&mut page.frame, &underlines);
+        }
+    }
 }
 
 fn typst_pdf_standard(standard: PdfStandard) -> typst_pdf::PdfStandard {
@@ -767,7 +830,7 @@ fn compile_to_pdf_inner(
     })?;
 
     let laid_out_page_count = document.pages().len() as u32;
-    apply_completed_frame_passes(&mut document);
+    apply_completed_frame_passes(&mut document, pdf_ua);
     let only_blank_sheet_pages: bool = document.pages().len() == 1
         && super::sheet_blank_pages::is_blank_sheet_page(&document.pages()[0].frame);
 
@@ -1008,7 +1071,7 @@ fn compiled_text_runs_with_line_seating(
         ConvertError::Render(format!("Typst compilation failed: {}", messages.join("; ")))
     })?;
     if apply_line_seating {
-        apply_completed_frame_passes(&mut document);
+        apply_completed_frame_passes(&mut document, false);
     }
     let page = document.pages().get(page_index).ok_or_else(|| {
         ConvertError::Render(format!(
@@ -1184,7 +1247,7 @@ pub(crate) fn compiled_glyph_runs(
         ConvertError::Render(format!("Typst compilation failed: {}", messages.join("; ")))
     })?;
     if apply_frame_passes {
-        apply_completed_frame_passes(&mut document);
+        apply_completed_frame_passes(&mut document, false);
     }
     let page = document.pages().get(page_index).ok_or_else(|| {
         ConvertError::Render(format!(
@@ -1325,7 +1388,7 @@ pub(crate) fn compiled_image_boxes(
         let messages: Vec<String> = errors.iter().map(|e| e.message.to_string()).collect();
         ConvertError::Render(format!("Typst compilation failed: {}", messages.join("; ")))
     })?;
-    apply_completed_frame_passes(&mut document);
+    apply_completed_frame_passes(&mut document, false);
     let page = document.pages().get(page_index).ok_or_else(|| {
         ConvertError::Render(format!(
             "page {page_index} is past the document's {} pages",
@@ -1566,7 +1629,7 @@ pub(crate) fn compiled_page_paint_sequences_with_fonts(
         let messages: Vec<String> = errors.iter().map(|e| e.message.to_string()).collect();
         ConvertError::Render(format!("Typst compilation failed: {}", messages.join("; ")))
     })?;
-    apply_completed_frame_passes(&mut document);
+    apply_completed_frame_passes(&mut document, false);
     Ok(document
         .pages()
         .iter()
@@ -1628,7 +1691,7 @@ fn powerpoint_line_seating_keeps_links_and_underlines_with_text() {
             Transform::identity(),
             &mut before,
         );
-        apply_completed_frame_passes(&mut document);
+        apply_completed_frame_passes(&mut document, false);
         let mut after = [Vec::new(), Vec::new(), Vec::new()];
         positions(
             &document.pages()[0].frame,
