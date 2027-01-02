@@ -638,6 +638,33 @@ fn test_convert_bytes_with_pdf_ua_option() {
     );
 }
 
+#[test]
+fn pdf_ua_combined_decorations_keep_both_rules_and_one_copy_of_each_cell() {
+    let workbook =
+        include_bytes!("../../../tests/fixtures/xlsx/issue-3197-combined-decorations.xlsx");
+    let options = ConvertOptions {
+        pdf_ua: true,
+        fallback_title: Some("Stock report".into()),
+        ..Default::default()
+    };
+    let result = convert_bytes(workbook, Format::Xlsx, &options).unwrap();
+    let pdf = pdf_extract::Document::load_mem(&result.pdf).unwrap();
+    assert!(pdf.catalog().unwrap().has(b"StructTreeRoot"));
+    let raw = String::from_utf8_lossy(&result.pdf);
+    assert!(raw.contains("<pdfuaid:part>1</pdfuaid:part>"));
+    assert_eq!(raw.matches("/TextDecorationType/LineThrough").count(), 6);
+    let text = pdf_extract::extract_text_from_mem(&result.pdf).unwrap();
+    assert_eq!(
+        text.split_whitespace().collect::<String>(),
+        "StockcountDepotACrates28StockcountDepotBCrates42"
+    );
+    let pages = pdf.get_pages();
+    assert_eq!(pages.len(), 1);
+    let content = pdf.get_and_decode_page_content(pages[&1]).unwrap();
+    let strokes = content.operations.iter().filter(|op| op.operator == "S");
+    assert_eq!(strokes.count(), 12, "two solid rules per cell");
+}
+
 /// The title in the PDF's own metadata, as a reader shows it.
 fn pdf_title(pdf: &[u8]) -> Option<String> {
     let text = String::from_utf8_lossy(pdf);

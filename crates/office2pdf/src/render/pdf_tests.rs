@@ -1576,6 +1576,55 @@ fn test_pdf_ua_produces_valid_pdf() {
 }
 
 #[test]
+fn pdf_ua_combined_decorations_leave_neighbouring_single_marks_intact() {
+    let source = r#"#set document(title: "Price history")
+#underline[Retail] #strike[#underline(evade: false)[Old price]] #strike[VAT] #underline[Total]"#;
+    let pdf = compile_to_pdf(source, &[], Some(PdfStandard::PdfA2a), &[], false, true).unwrap();
+    let raw = String::from_utf8_lossy(&pdf);
+    assert!(raw.contains("<pdfuaid:part>1</pdfuaid:part>"));
+    assert!(raw.contains("<pdfaid:part>2</pdfaid:part>"));
+    assert_eq!(raw.matches("/TextDecorationType/LineThrough").count(), 2);
+    assert_eq!(raw.matches("/TextDecorationType/Underline").count(), 2);
+}
+
+#[test]
+fn pdf_ua_combined_decorations_can_span_several_pages() {
+    let source = r#"#set document(title: "Archived terms")
+#strike[#underline(evade: false)[First clause #pagebreak() Last clause]]
+#underline[Current terms]"#;
+    let pdf = compile_to_pdf(source, &[], None, &[], false, true).unwrap();
+    let pages = pdf_extract::extract_text_from_mem_by_pages(&pdf).unwrap();
+    assert_eq!(pages.len(), 2);
+    assert!(pages[0].contains("First clause"));
+    assert!(pages[1].contains("Last clause"));
+    let raw = String::from_utf8_lossy(&pdf);
+    assert!(raw.contains("/TextDecorationType/LineThrough"));
+    assert_eq!(raw.matches("/TextDecorationType/Underline").count(), 1);
+}
+
+#[test]
+fn pdf_ua_combined_decorations_share_unaffected_pages() {
+    let source = r#"#underline[Header] #pagebreak()
+#strike[#underline(evade: false)[Old price]] #pagebreak() #strike[Previous total]"#;
+    let paths = super::super::font_context::default_font_search_paths();
+    let world = MinimalWorld::new_with_in_memory_fonts(source, &[], paths, &[]);
+    let document = typst::compile::<PagedDocument>(&world).output.unwrap();
+    let mut pages = document.pages().to_vec();
+    assert_eq!(pages.len(), 3);
+    tag_combined_decorations(&document, &mut pages);
+
+    // Mutating a shared frame clones its text and graphics. Only the middle
+    // page should pay that cost, even when its neighbours have single marks.
+    for (index, page) in pages.iter().enumerate() {
+        let original = &document.pages()[index].frame;
+        assert_eq!(
+            std::ptr::eq(original.items().as_slice(), page.frame.items().as_slice()),
+            index != 1
+        );
+    }
+}
+
+#[test]
 fn test_pdf_ua_implies_tagged() {
     // PDF/UA should produce a tagged PDF even if tagged=false.
     // PDF/UA-1 requires a document title.
@@ -2139,7 +2188,7 @@ fn compile_first_line_gaps(source: &str) -> (Vec<CompiledGap>, Vec<CompiledGap>)
     let world = MinimalWorld::new(source, &[], &[]);
     let mut document = typst::compile::<PagedDocument>(&world).output.unwrap();
     let before: Vec<CompiledGap> = first_line_gaps(&document.pages()[0].frame);
-    apply_completed_frame_passes(&mut document);
+    apply_completed_frame_passes(&mut document, false);
     let after: Vec<CompiledGap> = first_line_gaps(&document.pages()[0].frame);
     (before, after)
 }
@@ -2302,7 +2351,7 @@ fn the_re_spread_line_moves_links_and_underlines_with_their_text() {
         Transform::identity(),
         &mut before,
     );
-    apply_completed_frame_passes(&mut document);
+    apply_completed_frame_passes(&mut document, false);
     let mut after = [Vec::new(), Vec::new(), Vec::new()];
     anchors(
         &document.pages()[0].frame,
