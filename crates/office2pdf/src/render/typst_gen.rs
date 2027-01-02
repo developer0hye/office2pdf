@@ -263,9 +263,9 @@ struct GenCtx {
     /// bottom boundary ([`Table::bottom_aligned_descent_floor_pt`], issues
     /// #1097 and #1199).
     table_bottom_aligned_descent_floor_pt: f64,
-    /// The fit-to-page scale already folded into this table's sizes, from
-    /// [`Table::print_scale`]. `None` on an unscaled sheet and off a sheet
-    /// entirely; [`GenCtx::sheet_print_scale`] resolves the two apart.
+    /// The print scale already folded into this table's sizes, from
+    /// [`Table::print_scale`]. [`GenCtx::sheet_print_scale`] distinguishes
+    /// unscaled sheets from other tables when this is `None`.
     table_print_scale: Option<f64>,
     /// Whether the cell being generated seats its line box on the descender:
     /// the enclosing table is a spreadsheet and the cell's effective vertical
@@ -402,9 +402,9 @@ struct GenCtx {
 }
 
 impl GenCtx {
-    /// The scale a spreadsheet cell's declared-space metrics must be read
-    /// through: `Some(1.0)` on an unscaled sheet, `Some(the fit-to-page
-    /// factor)` on a fitted one, and `None` off a sheet. This covers the
+    /// A sheet's print scale from an explicit percentage or page fitting,
+    /// defaulting to `Some(1.0)` on an unscaled sheet and `None` off a sheet.
+    /// Apply it after measuring the cell at its declared size. This covers the
     /// measured wrapped-line advance (#1163), whole-point seats (#1238), and
     /// the declared-width border bands Excel scales with the page (#1564).
     fn sheet_print_scale(&self) -> Option<f64> {
@@ -825,17 +825,23 @@ pub(crate) fn generate_typst_for_output_part(
     super::font_subst::with_fonts_of(doc, || {
         super::font_subst::with_font_search_context(font_context, || {
             text::with_word_justification(justification, || {
-                let first_pass: TypstOutput =
-                    text::with_rtl_shaping_exemption(false, || generate_pages(doc, options, part))?;
-                // Whether the document shapes right-to-left is answered by the
-                // markup itself, so nothing about the IR has to be modelled to find
-                // it — see `with_rtl_shaping_exemption`. The pass costs one more
-                // walk of the IR for the documents that do, and nothing for the
-                // ones that do not.
-                if !text::source_shapes_right_to_left(&first_pass.source) {
+                // A mixed sheet used to generate every cell twice (#3206).
+                // Use the font walk to predict the first pass. The emitted
+                // source still decides, since merged cells can hide text and
+                // a direction setting can make neutral characters RTL.
+                let likely_rtl = !super::font_subst::visit_document_fonts(doc, &mut |_, run| {
+                    run.is_ascii() || !text::source_shapes_right_to_left(run)
+                });
+                let generate = |rtl| {
+                    text::with_rtl_shaping_exemption(rtl, || generate_pages(doc, options, part))
+                };
+                let first_pass = generate(likely_rtl)?;
+                let rtl = text::source_shapes_right_to_left(&first_pass.source);
+                if rtl == likely_rtl {
                     return Ok(first_pass);
                 }
-                text::with_rtl_shaping_exemption(true, || generate_pages(doc, options, part))
+                drop(first_pass);
+                generate(rtl)
             })
         })
     })

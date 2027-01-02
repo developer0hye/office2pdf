@@ -79,9 +79,8 @@ pub(super) fn pace_sheet_glyphs_on_whole_points(pages: &mut [Page]) {
 /// The print scale a sheet grid's table label states, or `None` for any
 /// other table.
 ///
-/// Pagination only ever scales a sheet *down* to fit — `fit_page_to_pages`
-/// returns the page unchanged at 1.0 or above — so the label's `(0, 1)`
-/// filter carries every scale a sheet can print at.
+/// An explicit print percentage can enlarge a sheet, so accept every
+/// finite positive scale, including values above 1.0.
 fn sheet_table_scale(content: &Content) -> Option<f64> {
     content.to_packed::<TableElem>()?;
     let label: String = content.label()?.resolve().to_string();

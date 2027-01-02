@@ -2744,10 +2744,16 @@ fn tight_sheet_row_resolves_one_metric_family_for_centered_cells() {
         ..Table::default()
     };
     let doc = make_doc(vec![make_flow_page(vec![Block::Table(table)])]);
+    text::SHEET_CELL_METRIC_LOOKUPS.set(0);
     let result = generate_typst(&doc).unwrap().source;
 
     let boxes: Vec<(f64, f64)> = cell_line_boxes_em(&result);
     assert_eq!(boxes.len(), 4, "four cells, four line boxes: {result}");
+    assert_eq!(
+        text::SHEET_CELL_METRIC_LOOKUPS.get(),
+        0,
+        "the row has already supplied the metric face for all four cells"
+    );
     for line_box in &boxes {
         assert!(
             (line_box.0 - boxes[0].0).abs() < 1e-9 && (line_box.1 - boxes[0].1).abs() < 1e-9,
@@ -4850,6 +4856,44 @@ fn centered_cell_doc(family: &str, font_size_pt: f64, in_sheet: bool, text: &str
         ..Table::default()
     };
     make_doc(vec![make_flow_page(vec![Block::Table(table)])])
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn centered_sheet_labels_resolve_their_metric_face_once_per_paragraph() {
+    for label in ["مثال 03\nShipping", "מספר 42\nPacking", "Order 17"] {
+        let doc = centered_cell_doc("Libertinus Serif", 11.0, true, label);
+        text::SHEET_CELL_METRIC_LOOKUPS.set(0);
+        let source = generate_typst(&doc).unwrap().source;
+        assert_eq!(
+            text::SHEET_CELL_METRIC_LOOKUPS.get(),
+            1,
+            "one font lookup should supply the line edges and centring of {label:?}"
+        );
+        assert_eq!(
+            source.contains("o2p-centered-sheet-lines"),
+            label.contains('\n')
+        );
+    }
+}
+
+#[test]
+fn hidden_text_in_a_merged_cell_does_not_change_the_printed_kerning() {
+    let render = |hidden: &str| {
+        let mut table = make_simple_table(vec![vec!["AV Cartons", hidden]]);
+        let cells = &mut table.rows[0].cells;
+        cells[0].col_span = 2;
+        cells[1].col_span = 0;
+        let Block::Paragraph(p) = &mut cells[0].content[0] else {
+            unreachable!()
+        };
+        p.runs[0].style.pair_kerning = Some(PairKerning::Never);
+        let page = make_sheet_page("Stock", 420.0, 595.0, Margins::default(), table);
+        generate_typst(&make_doc(vec![page])).unwrap().source
+    };
+    let visible = render("");
+    assert!(visible.contains("kerning: false"), "{visible}");
+    assert_eq!(render("פריט"), visible);
 }
 
 #[cfg(not(target_arch = "wasm32"))]

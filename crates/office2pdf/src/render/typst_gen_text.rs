@@ -1591,9 +1591,9 @@ impl PowerPointHardBreakLineMetrics {
     }
 }
 
-/// Line-box settings for a slide's text: PowerPoint's flat 1.2em line, split
-/// by [`crate::render::pdf::powerpoint_line_box_split_em`], and zero leading
-/// between lines.
+/// Line-box settings for a slide's text. PowerPoint's default 1.2em line
+/// uses [`crate::render::pdf::powerpoint_line_box_split_em`] and zero leading.
+/// Explicit point spacing sets the height directly.
 ///
 /// This is the PPTX counterpart of [`word_line_height_settings`], and the two
 /// models genuinely differ. Word's line is the font's own hhea pitch;
@@ -2207,6 +2207,13 @@ pub(super) fn word_paragraph_metric_family<'a>(
     })
 }
 
+// A lookup resolves a font chain and checks the coverage of its faces.
+#[cfg(test)]
+thread_local! {
+    pub(super) static SHEET_CELL_METRIC_LOOKUPS: std::cell::Cell<usize> =
+        const { std::cell::Cell::new(0) };
+}
+
 /// The family that actually paints a spreadsheet cell's representative run.
 ///
 /// Sheet line seats are measured from the painted face, not from a declared
@@ -2215,6 +2222,8 @@ pub(super) fn word_paragraph_metric_family<'a>(
 /// fallback even though a family-only metric lookup can resolve it (issue
 /// #1239).
 fn sheet_cell_metric_family(runs: &[Run]) -> Option<String> {
+    #[cfg(test)]
+    SHEET_CELL_METRIC_LOOKUPS.with(|count| count.set(count.get() + 1));
     let run: &Run = sheet_cell_metric_run(runs)?;
     let latin_family: &str = run
         .style
@@ -2370,7 +2379,7 @@ pub(super) fn word_line_box_descent_em(runs: &[Run]) -> Option<f64> {
 /// Normal font ahead of the 8pt Aptos text — had taken the marker's face for
 /// the label's descent (issue #1552).
 ///
-/// `scale` is the fit-to-page factor already multiplied into the runs' sizes
+/// `scale` is the print scale already multiplied into the runs' sizes
 /// (issue #940), divided back out so the result is in the sheet points the
 /// seat is rounded in. `None` when no run's face has metrics, which leaves the
 /// story on the renderer's own seat.
@@ -2884,7 +2893,7 @@ pub(super) fn sheet_cell_baseline_from_track_top_pt(
     is_horizontally_merged: bool,
     print_scale: Option<f64>,
 ) -> f64 {
-    // The parser has already folded a fit-to-page scale into the track and
+    // The parser has already folded the print scale into the track and
     // font. Excel instead snaps their declared sheet-space values, then
     // scales that answer onto the printed page (issue #1238).
     let scale: f64 = print_scale.filter(|scale| *scale > 0.0).unwrap_or(1.0);
@@ -3028,7 +3037,7 @@ pub(super) fn sheet_cell_descent_pt(
     descent_floor_pt: f64,
 ) -> f64 {
     // Excel reads every seat component at the size the cell declares and
-    // prints the result through the sheet's fit-to-page scale, which the
+    // prints the result through the sheet's print scale, which the
     // parser has already folded into `font_size_pt`. That includes both the
     // measured face series and the rounded hhea descent/floor (issue #1238).
     let scale: f64 = print_scale.filter(|scale| *scale > 0.0).unwrap_or(1.0);
@@ -3169,7 +3178,38 @@ pub(super) struct CellLineBox {
     pub seat_shortfall_pt: f64,
 }
 
-/// Line-box settings for a **Word or sheet** table cell: a fixed box spanning
+/// Format the paragraph's measured line. Word's exact line heights and
+/// grid pitches keep their point units regardless of the font size.
+pub(super) fn word_cell_line_box_settings(
+    line_box: Option<&CellLineBox>,
+    runs: &[Run],
+    style: &ParagraphStyle,
+    line_grid_pitch: Option<f64>,
+    sheet_print_scale: Option<f64>,
+) -> Option<String> {
+    if sheet_print_scale.is_none()
+        && style.line_box.is_none()
+        && let Some(line_box_pt) = fixed_line_box_pt(runs, style, line_grid_pitch)
+    {
+        return Some(fixed_line_settings(line_box_pt));
+    }
+    let line_box = line_box?;
+    Some(format!(
+        // The descent is negated here rather than written behind a literal
+        // `-`: a Word cell's box can carry a negative descent, and a negative
+        // edge behind that sign emitted `--0.02em`. A sheet cell's descender
+        // seat never goes below zero here — Typst clamps a positive
+        // `bottom-edge` at the content box, so a seat inside the cell's
+        // bottom inset rides in `CellLineBox::seat_shortfall_pt` instead
+        // (issue #1545).
+        "#set text(top-edge: {}em, bottom-edge: {}em)\n#set par(leading: {}pt)\n",
+        format_f64(line_box.top_em),
+        format_f64(-line_box.bottom_em),
+        format_f64(line_box.leading_pt)
+    ))
+}
+
+/// A **Word or sheet** table cell uses a fixed line box spanning
 /// the font's full single-spacing (hhea) line — 1.3 times it for an East Asian
 /// row — seated at the same constant ascent the body path uses. In the default
 /// emission the box carries the whole line advance below the
@@ -3203,66 +3243,14 @@ pub(super) struct CellLineBox {
 /// boundary (issue #1606). The box's height, and with it the row's advance,
 /// is unchanged (issue #1063).
 ///
-/// When `sheet_print_scale` is `Some` — any cell of a spreadsheet, carrying
-/// the sheet's `fitToWidth` factor — a face and size
-/// [`sheet_wrapped_line_advance_pt`] measured pace their *lines* on Excel's
-/// own pitch instead of on that box, and the difference leaves the box
-/// untouched and rides as leading. So a sheet cell's leading is non-zero
-/// whatever its vertical alignment (issue #1163).
+/// For a sheet with a known print scale, use [`sheet_wrapped_line_advance_pt`]
+/// when the workbook's face and size have a measured pitch. The difference
+/// between the scaled pitch and the box height becomes leading. Without
+/// a measured pitch, the box keeps its existing leading, which can be zero
+/// (#1163).
 ///
-/// A **slide's** table cell does not come here: it paces on PowerPoint's flat
-/// 1.2em line via [`powerpoint_line_height_settings`], like the slide's own
-/// text boxes (issue #663).
-// Same shape as `word_cell_line_box`, which this only formats the result of;
-// grouping the arguments would have to split both, and the sheet's three are
-// each read on their own inside the box.
-#[allow(clippy::too_many_arguments)]
-pub(super) fn word_cell_line_box_settings(
-    runs: &[Run],
-    style: &ParagraphStyle,
-    line_grid_pitch: Option<f64>,
-    row_east_asian: RowEastAsianMetrics,
-    vertical_align: Option<CellVerticalAlign>,
-    seats_text_on_descender: bool,
-    sheet_row_line: Option<&SheetRowLine>,
-    sheet_seat: Option<SheetCellSeat>,
-    sheet_print_scale: Option<f64>,
-) -> Option<String> {
-    if sheet_print_scale.is_none()
-        && style.line_box.is_none()
-        && let Some(line_box_pt) = fixed_line_box_pt(runs, style, line_grid_pitch)
-    {
-        return Some(fixed_line_settings(line_box_pt));
-    }
-    let line_box: CellLineBox = word_cell_line_box(
-        runs,
-        style,
-        line_grid_pitch,
-        row_east_asian,
-        vertical_align,
-        seats_text_on_descender,
-        sheet_row_line,
-        sheet_seat,
-        sheet_print_scale,
-    )?;
-    Some(format!(
-        // The descent is negated here rather than written behind a literal
-        // `-`: a Word cell's box can carry a negative descent, and a negative
-        // edge behind that sign emitted `--0.02em`. A sheet cell's descender
-        // seat never goes below zero here — Typst clamps a positive
-        // `bottom-edge` at the content box, so a seat inside the cell's
-        // bottom inset rides in `CellLineBox::seat_shortfall_pt` instead
-        // (issue #1545).
-        "#set text(top-edge: {}em, bottom-edge: {}em)\n#set par(leading: {}pt)\n",
-        format_f64(line_box.top_em),
-        format_f64(-line_box.bottom_em),
-        format_f64(line_box.leading_pt)
-    ))
-}
-
-/// The line box behind [`word_cell_line_box_settings`], exposed so the spill
-/// wrapper can size its clip box and strut from the same numbers the block
-/// emits (issue #618).
+/// Slide cells use [`powerpoint_line_height_settings`] for their paragraph
+/// spacing even when the shared cell code computes a box here (#663).
 #[allow(clippy::too_many_arguments)]
 pub(super) fn word_cell_line_box(
     runs: &[Run],
@@ -3294,9 +3282,10 @@ pub(super) fn word_cell_line_box(
     // (#839); unmerged top/bottom cells keep their own seats (#1721). Other
     // centered fixed-track cells use the painted face (#1239), while bottom
     // cells retain the separately measured descender-seat model.
-    let painted_sheet_family: Option<String> = (sheet_seat.is_some() && !seats_text_on_descender)
-        .then(|| sheet_cell_metric_family(runs))
-        .flatten();
+    let painted_sheet_family: Option<String> =
+        (sheet_row_line.is_none() && sheet_seat.is_some() && !seats_text_on_descender)
+            .then(|| sheet_cell_metric_family(runs))
+            .flatten();
     let declared_sheet_family: Option<&str> = sheet_print_scale
         .is_some()
         .then(|| sheet_cell_declared_metric_family(runs))
@@ -3501,8 +3490,8 @@ pub(super) fn word_cell_line_box(
     // Excel's Segoe UI pitch does not become Selawik's just because a host
     // needs the bundled Selawik substitute (issue #1498).
     // Excel evaluates that advance at the size the cell *declares* and prints
-    // it through the sheet's `fitToWidth` scale, which the parser has already
-    // folded into `font_size`; the scaled advance is no whole number of points.
+    // it at the sheet's print scale, already folded into `font_size` by the
+    // parser. The scaled advance can be fractional.
     let leading_pt: f64 = match sheet_print_scale
         .filter(|scale| *scale > 0.0)
         .and_then(|scale| {
@@ -8750,10 +8739,11 @@ pub(super) struct SheetCellBox {
 /// Typst centres the tracked line — the rounded gap advances plus the last
 /// glyph's natural one, see [`sheet_advance_grid_tracking_pt`] — inside the
 /// inset measure, so the seat is the difference between the two origins,
-/// evaluated at the declared size and scaled like the grid (issue #1238). In a
-/// wrapped cell, the lines of a hard-broken block, and of text the measure cannot
-/// hold, are seated on the completed frame instead, see [`centered_sheet_lines_label`]. A
-/// small-caps run keeps its symmetric centring. So does a cell whose inset pair
+/// evaluated at the declared size and scaled like the grid (issue #1238).
+/// In wrapped cells with hard breaks or text wider than the measure,
+/// [`centered_sheet_lines_label`] selects eligible left-to-right blocks
+/// for adjustment on the completed frame. A small-caps run keeps its
+/// symmetric centring. So does a cell whose inset pair
 /// is not the symmetric split the XLSX parser gives a centred cell: an icon-set
 /// cell reserves the icon's advance on its left (issue #652), and where Excel
 /// seats a centred value beside an icon is unmeasured.
@@ -8838,9 +8828,11 @@ pub(super) fn centered_sheet_lines_label(
         && matches!(style.alignment, Some(Alignment::Center))
         && !matches!(style.direction, Some(TextDirection::Rtl))
         && (cell_box.inset_left_pt - cell_box.inset_right_pt).abs() <= 1e-6
-        && !runs
-            .iter()
-            .any(|run| matches!(run.style.small_caps, Some(true)) || run.text.contains('\t'));
+        && !runs.iter().any(|run| {
+            matches!(run.style.small_caps, Some(true))
+                || run.text.contains('\t')
+                || needs_bidi_layout(&run.text)
+        });
     is_centred_block.then(|| {
         format!(
             "{}{}",
@@ -8848,6 +8840,22 @@ pub(super) fn centered_sheet_lines_label(
             format_f64(cell_box.width_pt)
         )
     })
+}
+
+/// Typst stores runs in logical order. If a line can reorder, a run to the
+/// left of its predecessor need not start a new line. Keep the shaped block
+/// intact in that case (#3206). Follow unicode-bidi's pure LTR check without
+/// resolving the paragraph a second time.
+fn needs_bidi_layout(text: &str) -> bool {
+    use unicode_bidi::BidiClass::{AL, AN, FSI, LRE, LRI, LRO, R, RLE, RLI, RLO};
+
+    !text.is_ascii()
+        && text.chars().any(|ch| {
+            matches!(
+                unicode_bidi::bidi_class(ch),
+                R | AL | AN | LRE | RLE | LRO | RLO | LRI | RLI | FSI
+            )
+        })
 }
 
 fn sheet_advance_grid_glyph_advances_em(style: &TextStyle, text: &str) -> Option<Vec<f64>> {
@@ -9010,8 +9018,8 @@ fn powerpoint_advance_grid_is_active() -> bool {
 /// characters and up; a single character, Latin, Hangul, Han, Thai and
 /// Devanagari all shape correctly, and every one of them is fine with the
 /// feature left on. Word's own kerning rule is therefore honoured everywhere
-/// except in documents that shape right-to-left, where it would cost correct
-/// text to gain at most a fraction of a point of advance. The defect is
+/// except in documents the heuristic flags for right-to-left shaping, where
+/// a small change in advance can cost correct text. The defect is
 /// upstream's, not ours — per the reference-project rule it belongs in a typst
 /// issue with this reproduction, and the exemption here should be removed once
 /// a release carries the fix.
@@ -9022,8 +9030,8 @@ fn powerpoint_advance_grid_is_active() -> bool {
 /// enough that a sibling run does (`مرحبا` between two Latin runs), or that
 /// the paragraph's base direction is right-to-left and the run holds two
 /// neutral characters — `w:bidi` plus a row of full stops, which is exactly
-/// FDO76312.docx. Narrower scopes have to model which emissions end up in one
-/// shaped paragraph; this one does not, so no emission site can bypass it.
+/// FDO76312.docx. Once triggered, the rule covers the whole document,
+/// including neutral text shaped alongside the detected segment.
 pub(super) fn with_rtl_shaping_exemption<T>(active: bool, operation: impl FnOnce() -> T) -> T {
     RTL_SHAPING_EXEMPTION.with(|exemption| {
         let previous: bool = exemption.replace(active);
@@ -9040,17 +9048,13 @@ fn rtl_shaping_exemption_is_active() -> bool {
     RTL_SHAPING_EXEMPTION.with(std::cell::Cell::get)
 }
 
-/// Whether generated Typst markup will be shaped right-to-left anywhere.
+/// The document-wide kerning and ligature heuristic. A run can predict the
+/// first pass. The generated markup makes the final decision, including
+/// `dir: rtl` on a paragraph that contains only neutral text. A literal
+/// occurrence of that string also triggers the exemption.
 ///
-/// This reads the emitted source rather than the IR it came from, because the
-/// source is what the engine shapes: no IR shape, and no future emission site,
-/// can carry a right-to-left segment past it. Both routes to one are visible
-/// there — a `dir: rtl` the emitter wrote for a paragraph whose base direction
-/// is right-to-left, and the strong right-to-left codepoints themselves, which
-/// `escape_typst` passes through unchanged.
-///
-/// Text that merely *reads* `dir: rtl` costs the document its kerning rule and
-/// nothing else, which is the side to be wrong on.
+/// These ranges miss scripts such as Adlam. The separate spreadsheet
+/// placement check [`needs_bidi_layout`] uses Unicode direction classes.
 pub(super) fn source_shapes_right_to_left(source: &str) -> bool {
     source.chars().any(is_right_to_left_char) || source.contains("dir: rtl")
 }

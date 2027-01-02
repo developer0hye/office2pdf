@@ -2087,8 +2087,7 @@ struct BoundaryBandCell<'a> {
     paint_model: TableBorderPaintModel,
     /// How far this cell's vertical bands may extend.
     vertical_extent: VerticalBandExtent,
-    /// The factor every painted band is multiplied by: a fitted sheet's
-    /// print scale, or 1 everywhere else.
+    /// Multiply each painted band by the sheet's print scale, or 1 elsewhere.
     ///
     /// Excel evaluates the band convention at the declared size and scales
     /// the paint with the page. The native export of the 0.78-scaled budget
@@ -3610,10 +3609,10 @@ struct CellParagraphCtx<'a> {
     /// The fixed sheet track the cell sits in, so its line seats where Excel
     /// prints it (issue #1063). `None` outside that regime.
     sheet_seat: Option<SheetCellSeat>,
-    /// `Some(fit-to-page scale)` when this cell belongs to a spreadsheet.
+    /// The sheet's print scale, defaulting to `Some(1.0)` on an unscaled sheet.
     /// Excel reads its measured line pitch (#1163) and whole-point line seats
     /// (#1238) at the cell's declared size before scaling them. `None` off a
-    /// sheet; the marker is the same one the descender seat keys on.
+    /// sheet, as for the descender seat.
     sheet_print_scale: Option<f64>,
     /// Whether this paragraph is inside a spill cell's clipped wrapper, where
     /// the `#place` anchor already carries the cell's horizontal alignment.
@@ -3637,9 +3636,8 @@ struct CellParagraphCtx<'a> {
     /// break only at eojeol boundaries (issue #626). False for a slide or a
     /// sheet, which keep the engine's syllable breaking.
     breaks_hangul_at_eojeol: bool,
-    /// Whether this cell paces its lines on PowerPoint's flat 1.2em line
-    /// instead of Word's hhea one — true inside a slide's `<a:tbl>`
-    /// (issue #663).
+    /// Inside a slide's `<a:tbl>`, use PowerPoint's line spacing, with a
+    /// default of 1.2em and support for percentage and point values (#663).
     uses_powerpoint_line_box: bool,
     /// The width one line of this cell has, in points: the column width less
     /// the cell's own inset. Bounds how wide a framed eojeol may be.
@@ -3792,6 +3790,20 @@ fn generate_cell_paragraph(
         }
         _ => None,
     };
+    // The block, inline frames and odd-line adjustment use the same
+    // metrics. Resolving the painted face for each one repeats the font
+    // coverage checks for the same run (#3206).
+    let word_line_box: Option<CellLineBox> = word_cell_line_box(
+        metric_runs,
+        style,
+        cell.line_grid_pitch,
+        cell.row_east_asian,
+        cell.vertical_align,
+        cell.seats_text_on_descender,
+        cell.sheet_row_line.as_ref(),
+        cell.sheet_seat,
+        cell.sheet_print_scale,
+    );
     let line_height_settings: Option<String> = if cell.uses_powerpoint_line_box {
         powerpoint_line_height_settings(metric_runs, style)
     } else {
@@ -3804,14 +3816,10 @@ fn generate_cell_paragraph(
         // numeric ones included (issues #498, #518). On a document grid each
         // cell takes the grid lines of its own text (issue #2972).
         word_cell_line_box_settings(
+            word_line_box.as_ref(),
             metric_runs,
             style,
             cell.line_grid_pitch,
-            cell.row_east_asian,
-            cell.vertical_align,
-            cell.seats_text_on_descender,
-            cell.sheet_row_line.as_ref(),
-            cell.sheet_seat,
             cell.sheet_print_scale,
         )
     };
@@ -3820,17 +3828,6 @@ fn generate_cell_paragraph(
     // framed eojeol has to restore inside itself (issue #626). The two are
     // mutually exclusive: `word_cell_line_box` bails on a paragraph that
     // declares a `LineBox`.
-    let word_line_box: Option<CellLineBox> = word_cell_line_box(
-        metric_runs,
-        style,
-        cell.line_grid_pitch,
-        cell.row_east_asian,
-        cell.vertical_align,
-        cell.seats_text_on_descender,
-        cell.sheet_row_line.as_ref(),
-        cell.sheet_seat,
-        cell.sheet_print_scale,
-    );
     let cell_line_box_em: Option<(f64, f64)> = word_line_box
         .as_ref()
         .map(|line_box| (line_box.top_em, line_box.bottom_em))
@@ -3976,8 +3973,12 @@ fn generate_cell_paragraph(
     // laid-out paragraph so automatic wraps participate, then translate only
     // odd stacks longer than one line; `move` preserves the row, width, wrap,
     // and following content geometry (issue #1494).
-    let centered_sheet_odd_line_seat: Option<(f64, f64, f64, f64)> =
-        centered_sheet_odd_line_seat(para, cell, ctx.hyphenates_automatically);
+    let centered_sheet_odd_line_seat: Option<(f64, f64, f64, f64)> = centered_sheet_odd_line_seat(
+        para,
+        cell,
+        word_line_box.as_ref(),
+        ctx.hyphenates_automatically,
+    );
     // Excel seats a centred sheet line's origin on a whole sheet point, one
     // point apart for a wrapped and an unwrapped cell, where Typst centres the
     // tracked line exactly (issue #1600). The seat is a translation of the
@@ -4208,6 +4209,7 @@ pub(super) fn write_centered_sheet_helper(out: &mut String) {
 fn centered_sheet_odd_line_seat(
     para: &Paragraph,
     cell: &CellParagraphCtx,
+    line_box: Option<&CellLineBox>,
     hyphenates_automatically: bool,
 ) -> Option<(f64, f64, f64, f64)> {
     if cell.vertical_align != Some(CellVerticalAlign::Center)
@@ -4243,17 +4245,7 @@ fn centered_sheet_odd_line_seat(
         return None;
     }
 
-    let line_box: CellLineBox = word_cell_line_box(
-        &para.runs,
-        &para.style,
-        cell.line_grid_pitch,
-        cell.row_east_asian,
-        cell.vertical_align,
-        cell.seats_text_on_descender,
-        cell.sheet_row_line.as_ref(),
-        cell.sheet_seat,
-        cell.sheet_print_scale,
-    )?;
+    let line_box = line_box?;
     let line_advance_pt: f64 =
         (line_box.top_em + line_box.bottom_em) * line_box.font_size_pt + line_box.leading_pt;
     if line_advance_pt <= 0.0 {

@@ -51,6 +51,8 @@ markup5ever_rcdom = "0.39"
 # MHTML requires MIME header unfolding, transfer decoding and charset handling.
 mailparse = "0.18"
 umya-spreadsheet = { package = "office2pdf-umya-spreadsheet", version = "0.2.0" }
+# Use Typst's Unicode direction data for sheet layout instead of script ranges.
+unicode-bidi = "0.3.18"
 unicode-normalization = "0.1"
 image = "0.25"
 # Access partial frames when damaged DOCX pictures cannot be fully decoded.

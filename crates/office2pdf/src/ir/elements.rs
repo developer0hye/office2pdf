@@ -12,8 +12,9 @@ pub struct HeaderFooter {
     /// where the story reaches past it, so that the two may overlap. A flow page's
     /// margin otherwise grows to hold the story (issue #2871).
     pub body_keeps_margin: bool,
-    /// Fit-to-page scale of a worksheet header/footer's horizontal coordinate
-    /// box. `None` for flow-page stories and sheets whose story is not scaled.
+    /// Print scale of a worksheet header/footer's horizontal coordinate box,
+    /// from an explicit percentage or page fitting. `None` for flow-page
+    /// stories and sheets whose story is not scaled.
     pub sheet_print_scale: Option<f64>,
     /// Drawing shapes, tables and anchored pictures placed in the page
     /// overlay. Shapes may be relative to the page, its margins or a
@@ -1953,8 +1954,8 @@ pub struct Table {
     /// as Excel prints it. Word/PowerPoint place a table box with
     /// [`Self::alignment`] instead.
     pub centers_between_print_margins: bool,
-    /// The fit-to-page scale a sheet's sizes have **already** been multiplied
-    /// by, where one applies (issues #1163, #1238). `None` on an unscaled
+    /// The print scale **already** applied to a sheet's sizes, from an explicit
+    /// percentage or page fitting (issues #1163, #1238). `None` on an unscaled
     /// sheet and on every Word/PowerPoint table.
     ///
     /// The parser folds the scale into every width, height and type size, so
