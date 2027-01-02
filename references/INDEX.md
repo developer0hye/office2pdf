@@ -34,7 +34,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 
 | Project | Lang | Focus | Detail |
 |---------|------|-------|--------|
-| [typst](https://github.com/typst/typst) | Rust | Typesetting engine (our backend) | [typst.md](typst.md) |
+| [typst](https://github.com/typst/typst) | Rust | Typesetting engine, breakable blocks and continuous section margins | [typst.md](typst.md) |
 | [Typst font selection](https://github.com/typst/typst/blob/v0.15.1/crates/typst-library/src/text/mod.rs#L1082-L1098) | Rust | Text without a named font when the default family is missing | [typst-default-text-face.md](typst-default-text-face.md) |
 | [Typst paragraph and heading model](https://typst.app/docs/reference/model/par/) | Rust | Valid heading/paragraph nesting and first-line indents | [word-heading-paragraphs.md](word-heading-paragraphs.md) |
 | [Typst flow distribution](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/flow/distribute.rs) | Rust | Word paragraph keeps and widow control | [word-paragraph-pagination.md](word-paragraph-pagination.md) |

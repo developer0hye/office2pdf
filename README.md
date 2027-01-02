@@ -459,6 +459,12 @@ page. Automatic pagination within mixed continuous sections is approximate and
 warns. Vertical justification (`both`) warns and retains top-aligned content.
 Custom `FlowPage` values use `vertical_alignment: None` for top alignment.
 
+DOCX continuous sections can change the body width and side margins mid-page.
+Text and splittable rows in a single-column body continue across automatic page
+breaks. A later explicit page break applies the section's page setup. Automatic
+breaks can still retain the preceding section's vertical margins, header and
+footer (#2373).
+
 DOCX section line numbering supports intervals, starts, page/section restarts,
 continuous numbering and margin clearance. The start is a zero-based offset
 (default 0 displays 1). A missing or zero interval disables numbering.

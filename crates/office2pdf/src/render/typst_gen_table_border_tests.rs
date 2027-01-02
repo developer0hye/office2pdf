@@ -2079,8 +2079,7 @@ fn compiled_pages(source: &str) -> Vec<Vec<crate::render::pdf::PlacedTextRun>> {
     pages
 }
 
-/// The words painted in a page's runs; Typst shapes a line as one run, so a
-/// word is the unit a page holds.
+/// Split each run on whitespace. Fragments across runs stay separate.
 #[cfg(not(target_arch = "wasm32"))]
 fn painted_words(runs: &[crate::render::pdf::PlacedTextRun]) -> Vec<&str> {
     runs.iter()
@@ -2174,7 +2173,7 @@ fn seated_table(model: TableBorderPaintModel, rows: Vec<TableRow>, columns: usiz
     }
 }
 
-/// The page index of every painted `{prefix}N` line, in label order.
+/// Page indices in label order for `{prefix}N` words contained in a single run.
 #[cfg(not(target_arch = "wasm32"))]
 fn line_pages(
     pages: &[Vec<crate::render::pdf::PlacedTextRun>],
@@ -2340,11 +2339,75 @@ fn test_word_cant_split_row_moves_whole_to_the_next_page() {
     );
 }
 
-/// A row continues on the next page only in a table written straight into
-/// the page flow. Placed, nested and continuous-frame tables sit in one
-/// frame that cannot continue there, so their rows keep the single-frame seat
-/// they had before: a breakable row piles the rest of its lines onto one
-/// baseline at that frame's bottom (issue #2217).
+/// An intervening change of horizontal margins must preserve the page breaks
+/// of a fixed-width cell, including before a later explicit break (#3183).
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn continuous_section_splits_an_oversized_table_row() {
+    const COUNT: usize = 40;
+    let table = seated_table(
+        TableBorderPaintModel::WordPositiveAxisBands,
+        vec![auto_row(vec![lines_cell("Label", COUNT)])],
+        1,
+    );
+    let intro = make_paragraph("Inventory");
+    let reference = generate_typst(&make_doc(vec![short_flow_page(vec![
+        intro.clone(),
+        Block::Table(table.clone()),
+    ])]))
+    .unwrap();
+    let expected = compiled_pages(&reference.source);
+    assert!(expected.len() >= 3);
+    for explicit_break in [false, true] {
+        let Page::Flow(mut section) = short_flow_page(vec![Block::Table(table.clone())]) else {
+            unreachable!()
+        };
+        section.margins.left += 15.0;
+        if explicit_break {
+            section
+                .content
+                .extend([Block::PageBreak, make_paragraph("Summary")]);
+        }
+        let output = generate_typst(&make_doc(vec![
+            short_flow_page(vec![intro.clone()]),
+            Page::FlowContinuous(section),
+        ]))
+        .unwrap();
+        let actual = compiled_pages(&output.source);
+        assert_eq!(actual.len(), expected.len() + usize::from(explicit_break));
+        // A fallback font can separate the digits from the repeated prefix.
+        // Check complete labels and compare their runs in painting order.
+        let mut labels = String::new();
+        for (page, control) in actual.iter().zip(&expected) {
+            assert_eq!(page.len(), control.len());
+            for (run, original) in page.iter().zip(control) {
+                assert_eq!(run.text, original.text);
+                let shift = if run.text == "Inventory" {
+                    0.0
+                } else {
+                    labels.push_str(&run.text);
+                    15.0
+                };
+                assert!(
+                    (run.left_pt - original.left_pt - shift).abs() < 0.01,
+                    "{run:?}"
+                );
+                assert!(
+                    (run.baseline_pt - original.baseline_pt).abs() < 0.01,
+                    "{run:?}"
+                );
+            }
+        }
+        let expected_labels: String = (1..=COUNT).map(|n| format!("Label{n}")).collect();
+        assert_eq!(labels, expected_labels);
+        if explicit_break {
+            assert_eq!(painted_words(actual.last().unwrap()), ["Summary"]);
+        }
+    }
+}
+
+/// Placed and nested tables still sit in one frame. A breakable row piles
+/// the rest of its lines onto one baseline at that frame's bottom (#2217).
 #[test]
 fn test_word_rows_stay_whole_inside_single_frame_containers() {
     const WHOLE_SEAT: &str = "#move(dx: 0.1pt, dy: 0pt)[";
@@ -2400,8 +2463,7 @@ fn test_word_rows_stay_whole_inside_single_frame_containers() {
     else {
         unreachable!("make_flow_page builds a flow page");
     };
-    // A continuous section with its own side margins is written inside a
-    // `#move` frame on the page the previous section opened.
+    // A change to the section's side margins must not disable row splitting.
     shifted.margins.left += 30.0;
     let source = generate_typst(&make_doc(vec![
         make_flow_page(vec![floating, Block::Table(outer)]),
@@ -2411,7 +2473,8 @@ fn test_word_rows_stay_whole_inside_single_frame_containers() {
     .source;
 
     assert_eq!(seat_before(&source, "Outer"), "splittable", "{source}");
-    for text in ["Floating", "Nested", "Continuous"] {
+    assert_eq!(seat_before(&source, "Continuous"), "splittable", "{source}");
+    for text in ["Floating", "Nested"] {
         assert_eq!(
             seat_before(&source, text),
             "whole",

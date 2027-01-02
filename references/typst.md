@@ -16,10 +16,11 @@ Markup-based typesetting system. Compiles `.typ` source to PDF/PNG/SVG/HTML. Emb
 
 ## Key areas to study
 
-- `crates/typst-library/src/layout/` — Page, table, grid, columns
-- `crates/typst-library/src/text/` — Text, paragraph, heading
+- `crates/typst-library/src/layout/` — Page, grid, columns
+- `crates/typst-library/src/model/` — Table, paragraph, heading
+- `crates/typst-library/src/text/` — Text, fonts, decoration
 - `crates/typst-library/src/math/` — Math equation support
-- `crates/typst/src/compile.rs` — Compilation pipeline
+- `crates/typst/src/lib.rs` — Compilation pipeline (`compile` and `compile_impl`)
 
 ## When to consult
 
@@ -35,6 +36,8 @@ Markup-based typesetting system. Compiles `.typ` source to PDF/PNG/SVG/HTML. Emb
 
 ## Flow page-break rules (`typst-layout` 0.15.1, `flow/distribute.rs`)
 
+- [`MOVE_RULE`](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/rules.rs#L716-L718) selects a single layouter. [`layout_move`](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/transforms.rs#L15-L27) translates a single frame even when the offset is zero.
+- [Block layout](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/flow/block.rs#L123-L230) passes multiple regions to a breakable body and applies insets to each resulting frame. Signed horizontal insets adjust both edges of a continuous section without suppressing page breaks (#3183).
 - `#v` is relative spacing: `rel()` only subtracts it from the region and never checks fit, so spacing cut off at a region's end carries nothing over.
 - A breakable block moves whole to the next region when the region is already full, or when its first frame is empty and its spill holds a non-empty frame; spacing alone makes neither.
 - An unbreakable block (`single()`) that does not fit finishes the region and moves whole; where `may_progress()` is false, as in a fresh page or a fixed box, it overflows in place. An empty paragraph's blocks are unbreakable for that reason (#2253).
