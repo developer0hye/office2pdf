@@ -12,7 +12,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 LOCKFILE = PROJECT_ROOT / "Cargo.lock"
 RESOLVING_COMMAND = re.compile(
-    r"\b(?:cargo (?:build|check|clippy|metadata|test)|wasm-pack (?:build|test))\b"
+    r"\b(?:cargo (?:build|check|clippy|doc|metadata|test)|wasm-pack (?:build|test))\b"
 )
 
 
