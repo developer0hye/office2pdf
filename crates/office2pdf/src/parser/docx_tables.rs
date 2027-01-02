@@ -1,7 +1,8 @@
 use super::cell_decimal_tabs::write_implied_decimal_tabs;
 use super::cell_diagonals::diagonal_side_from_json;
 use super::contexts::{
-    DocxConversionContext, ResolvedTableStyle, TableCellPlace, apply_table_text_style,
+    DocxConversionContext, ResolvedTableStyle, TableCellPlace, TableParagraphSpacing,
+    apply_table_text_style,
 };
 use super::shading::shading_color_from_json;
 use super::{
@@ -523,8 +524,8 @@ fn extract_raw_rows(
                 .map(String::from);
             let preferred_width = extract_table_cell_width(prop_json.as_ref());
 
-            let table_space_after: Option<f64> = table_style.and_then(|style| {
-                style.paragraph_space_after(TableCellPlace {
+            let table_spacing = table_style.map(|style| {
+                style.paragraph_spacing(TableCellPlace {
                     row: row_index,
                     row_count: table.rows.len(),
                     heading_rows,
@@ -541,7 +542,7 @@ fn extract_raw_rows(
                     is_hidden: vmerge.as_deref() == Some("continue"),
                     ..cell_content_context
                 },
-                table_space_after,
+                table_spacing,
             );
             write_implied_decimal_tabs(&mut content);
             if let Some(picture_height) = in_cell_floating_picture_height(cell) {
@@ -1337,7 +1338,7 @@ fn count_vmerge_span(raw_rows: &[RawRow], start_row: usize, col_index: usize) ->
 fn extract_cell_content(
     cell: &docx_rs::TableCell,
     cell_content_context: CellContentExtractionContext<'_>,
-    table_style_space_after: Option<f64>,
+    table_spacing: Option<TableParagraphSpacing>,
 ) -> Vec<Block> {
     let CellContentExtractionContext {
         images,
@@ -1358,7 +1359,7 @@ fn extract_cell_content(
                     hyperlinks,
                     style_map,
                     ctx,
-                    table_style_space_after,
+                    table_spacing,
                     !is_hidden,
                 );
             }
@@ -1377,12 +1378,7 @@ fn extract_cell_content(
             // ordinary cell content; dropping the wrapper dropped them with it
             // (issue #844).
             docx_rs::TableCellContent::StructuredDataTag(sdt) => {
-                extend_with_cell_sdt_content(
-                    &mut blocks,
-                    sdt,
-                    cell_content_context,
-                    table_style_space_after,
-                );
+                extend_with_cell_sdt_content(&mut blocks, sdt, cell_content_context, table_spacing);
             }
             _ => {}
         }
@@ -1399,7 +1395,7 @@ fn extend_with_cell_sdt_content(
     blocks: &mut Vec<Block>,
     sdt: &docx_rs::StructuredDataTag,
     cell_content_context: CellContentExtractionContext<'_>,
-    table_style_space_after: Option<f64>,
+    table_spacing: Option<TableParagraphSpacing>,
 ) {
     let CellContentExtractionContext {
         images,
@@ -1419,7 +1415,7 @@ fn extend_with_cell_sdt_content(
                     hyperlinks,
                     style_map,
                     ctx,
-                    table_style_space_after,
+                    table_spacing,
                     !is_hidden,
                 );
             }
@@ -1434,12 +1430,7 @@ fn extend_with_cell_sdt_content(
                 )));
             }
             docx_rs::StructuredDataTagChild::StructuredDataTag(nested) => {
-                extend_with_cell_sdt_content(
-                    blocks,
-                    nested,
-                    cell_content_context,
-                    table_style_space_after,
-                );
+                extend_with_cell_sdt_content(blocks, nested, cell_content_context, table_spacing);
             }
             _ => {}
         }

@@ -308,14 +308,19 @@ fn line_spacing_from_json(
     let line_spacing = json.get("line").and_then(|line_val| {
         let line = line_val.as_f64()?;
         let rule = json.get("lineRule").and_then(|v| v.as_str());
-        match rule {
-            Some("exact") => Some(LineSpacing::Exact(twips_to_pt(line))),
-            Some("atLeast") => Some(LineSpacing::AtLeast(twips_to_pt(line))),
-            _ => Some(LineSpacing::Proportional(line / 240.0)),
-        }
+        Some(word_line_spacing(line, rule))
     });
 
     (line_spacing, space_before, space_after)
+}
+
+/// Word measures automatic spacing in 240ths of a line and fixed lengths in twips.
+pub(super) fn word_line_spacing(line: f64, rule: Option<&str>) -> LineSpacing {
+    match rule {
+        Some("exact") => LineSpacing::Exact(twips_to_pt(line)),
+        Some("atLeast") => LineSpacing::AtLeast(twips_to_pt(line)),
+        _ => LineSpacing::Proportional(line / 240.0),
+    }
 }
 
 pub(super) fn extract_tab_stops(tabs: &[docx_rs::Tab]) -> Option<Vec<TabStop>> {

@@ -345,6 +345,10 @@ DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit the rotation of anchored DOCX pictures.
 
+DOCX cells inherit line spacing and space after paragraphs from table styles,
+including conditional rows and columns. Paragraph styles and direct formatting
+take precedence for each setting.
+
 Vertical borders on automatic-height DOCX table cells follow the laid-out cell
 bounds, including split rows and continuation fragments of merged cells.
 Diagonal rules of DOCX table cells run between the rules around the cell, over its

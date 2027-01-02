@@ -79,6 +79,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |----------|------|
 | [ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/) | Official spec (free download) |
 | [officeopenxml.com](http://officeopenxml.com/) | Readable OOXML reference |
+| [Word table paragraph spacing](docx-table-paragraph-spacing.md) | Style hierarchy and line units in ordinary and conditional table styles |
 | [DrawingML bracePair](https://github.com/sverrejb/docxide-pdf/blob/1bb140b662a69f8786015c1b532d37d6084d0934/tools/data/presetShapeDefinitions.xml) | Independent fill/stroke contours and adjustment ([detail](drawingml-brace-pair.md)) |
 | [DrawingML fillRef](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.fillreference) | No-fill indices and style-matrix indexing ([detail](drawingml-fill-reference.md)) |
 | [DrawingML gradient stops](https://ooxml.info/docs/20/20.1/20.1.8/20.1.8.36/) | Stop position, alpha and whole-fill opacity ([detail](drawingml-gradient-opacity.md)) |

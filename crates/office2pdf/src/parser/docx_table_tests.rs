@@ -2234,6 +2234,127 @@ fn table_style_paragraph_after_overrides_document_defaults_in_cells() {
 }
 
 #[test]
+fn table_style_line_spacing_overrides_only_cell_defaults() {
+    let styles = r#"
+        <w:docDefaults><w:pPrDefault><w:pPr><w:spacing w:line="276" w:lineRule="auto" w:after="200"/></w:pPr></w:pPrDefault></w:docDefaults>
+        <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
+        <w:style w:type="table" w:styleId="Invoice"><w:name w:val="Invoice"/>
+            <w:pPr><w:spacing w:line="240" w:lineRule="auto" w:after="0"/></w:pPr>
+        </w:style>"#;
+    let body = format!(
+        r#"{TABLE_WITH_STYLE}<w:p><w:r><w:t>Payment terms</w:t></w:r></w:p>{TABLE_WITHOUT_STYLE}"#
+    );
+    let data = build_docx_with_table_style(styles, &body);
+    let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let [
+        Block::Table(invoice),
+        Block::Paragraph(terms),
+        Block::Table(other),
+    ] = all_blocks(&doc)
+    else {
+        panic!("expected two tables separated by the payment terms");
+    };
+    for row in &invoice.rows {
+        let style = &first_paragraph_of(&row.cells[0]).style;
+        assert!(matches!(
+            style.line_spacing,
+            Some(LineSpacing::Proportional(1.0))
+        ));
+        assert_eq!(style.space_after, Some(0.0));
+    }
+    for p in [terms, first_paragraph_of(&other.rows[0].cells[0])] {
+        assert!(matches!(
+            p.style.line_spacing,
+            Some(LineSpacing::Proportional(1.15))
+        ));
+        assert_eq!(p.style.space_after, Some(10.0));
+    }
+}
+
+#[test]
+fn table_style_line_spacing_cascades_by_region_and_property() {
+    let styles = r#"
+        <w:style w:type="table" w:styleId="Base"><w:name w:val="Base"/>
+            <w:pPr><w:spacing w:line="360" w:lineRule="atLeast"/></w:pPr>
+        </w:style>
+        <w:style w:type="table" w:styleId="Invoice"><w:name w:val="Invoice"/>
+            <w:basedOn w:val="Base"/>
+            <w:pPr><w:spacing w:after="80"/></w:pPr>
+            <w:tblStylePr w:type="firstRow"><w:pPr><w:spacing w:line="420" w:lineRule="exact"/></w:pPr></w:tblStylePr>
+        </w:style>"#;
+    let data = build_docx_with_table_style(styles, TABLE_WITH_STYLE);
+    let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let table = first_table(&doc);
+    let header = &first_paragraph_of(&table.rows[0].cells[0]).style;
+    let item = &first_paragraph_of(&table.rows[1].cells[0]).style;
+    assert!(matches!(
+        header.line_spacing,
+        Some(LineSpacing::Exact(21.0))
+    ));
+    assert!(matches!(
+        item.line_spacing,
+        Some(LineSpacing::AtLeast(18.0))
+    ));
+    assert_eq!(header.space_after, Some(4.0));
+    assert_eq!(item.space_after, Some(4.0));
+}
+
+#[test]
+fn table_style_line_spacing_respects_direct_and_inherited_paragraph_values() {
+    let styles = r#"
+        <w:docDefaults><w:pPrDefault><w:pPr><w:spacing w:line="276"/></w:pPr></w:pPrDefault></w:docDefaults>
+        <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>
+            <w:pPr><w:spacing w:after="100"/></w:pPr>
+        </w:style>
+        <w:style w:type="paragraph" w:styleId="Amount"><w:name w:val="Amount"/>
+            <w:pPr><w:spacing w:line="276" w:lineRule="auto"/></w:pPr>
+        </w:style>
+        <w:style w:type="paragraph" w:styleId="Total"><w:name w:val="Total"/><w:basedOn w:val="Amount"/></w:style>
+        <w:style w:type="table" w:styleId="Invoice"><w:name w:val="Invoice"/>
+            <w:pPr><w:spacing w:line="360" w:after="0"/></w:pPr>
+        </w:style>"#;
+    let xml = r#"<w:tbl><w:tblPr><w:tblStyle w:val="Invoice"/></w:tblPr>
+        <w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid>
+        <w:tr><w:tc>
+            <w:p><w:pPr><w:pStyle w:val="Total"/></w:pPr><w:r><w:t>Total</w:t></w:r></w:p>
+            <w:p><w:pPr><w:pStyle w:val="Total"/><w:spacing w:line="280" w:lineRule="exact"/></w:pPr><w:r><w:t>Tax</w:t></w:r></w:p>
+            <w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:t>Payment</w:t></w:r></w:p>
+            <w:sdt><w:sdtContent><w:p><w:r><w:t>Balance</w:t></w:r></w:p></w:sdtContent></w:sdt>
+        </w:tc></w:tr></w:tbl>"#;
+    let data = build_docx_with_table_style(styles, xml);
+    let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    let cell = &first_table(&doc).rows[0].cells[0];
+    let [
+        Block::Paragraph(total),
+        Block::Paragraph(tax),
+        Block::Paragraph(payment),
+        Block::Paragraph(balance),
+    ] = cell.content.as_slice()
+    else {
+        panic!("expected four lines including the content control");
+    };
+    // The named value is explicit even though it equals the document default.
+    assert!(matches!(
+        total.style.line_spacing,
+        Some(LineSpacing::Proportional(1.15))
+    ));
+    assert!(matches!(
+        tax.style.line_spacing,
+        Some(LineSpacing::Exact(14.0))
+    ));
+    assert!(matches!(
+        payment.style.line_spacing,
+        Some(LineSpacing::Proportional(1.5))
+    ));
+    assert!(matches!(
+        balance.style.line_spacing,
+        Some(LineSpacing::Proportional(1.5))
+    ));
+    assert_eq!(payment.style.space_after, Some(6.0));
+    assert_eq!(balance.style.space_after, Some(5.0));
+}
+
+#[test]
 fn paragraph_after_spacing_keeps_paragraph_style_and_direct_precedence_over_table_style() {
     let styles = r#"
         <w:docDefaults><w:pPrDefault><w:pPr><w:spacing w:after="200"/></w:pPr></w:pPrDefault></w:docDefaults>

@@ -119,7 +119,7 @@ impl TableCellPlace {
         look: TableLook,
         bands: BandSizes,
         has: impl Fn(TableRegion) -> bool,
-    ) -> Vec<(TableRegion, RegionOutline)> {
+    ) -> impl Iterator<Item = (TableRegion, RegionOutline)> {
         let in_rows = |rows: Range<usize>, left: bool, right: bool| RegionOutline {
             top: self.row == rows.start,
             bottom: self.row + 1 == rows.end,
@@ -136,7 +136,9 @@ impl TableCellPlace {
         let at_left: bool = self.is_in_first_column();
         let at_right: bool = self.is_in_last_column();
 
-        let mut regions: Vec<(TableRegion, RegionOutline)> = Vec::new();
+        // Paragraphs and borders resolve at different times. Keep both passes
+        // allocation-free even when every cell belongs to a band.
+        let mut horizontal = None;
         if look.horizontal_banding {
             let start: usize = match (has(TableRegion::FirstRow), look.first_row) {
                 (false, _) => 0,
@@ -157,9 +159,10 @@ impl TableCellPlace {
                 } else {
                     TableRegion::Band1Horizontal
                 };
-                regions.push((region, in_rows(rows, at_left, at_right)));
+                horizontal = Some((region, in_rows(rows, at_left, at_right)));
             }
         }
+        let mut vertical = None;
         if look.vertical_banding {
             let start: usize = usize::from(look.first_column && has(TableRegion::FirstColumn));
             let end: usize = self.cell_count.saturating_sub(usize::from(
@@ -176,10 +179,10 @@ impl TableCellPlace {
                     self.cell == cells.start,
                     self.cell + 1 == cells.end,
                 );
-                regions.push((region, outline));
+                vertical = Some((region, outline));
             }
         }
-        for (is_covered, region, outline) in [
+        let edges = [
             (
                 is_last_column,
                 TableRegion::LastColumn,
@@ -220,12 +223,15 @@ impl TableCellPlace {
                 TableRegion::FirstRowFirstCell,
                 in_rows(first_rows, true, true),
             ),
-        ] {
-            if is_covered {
-                regions.push((region, outline));
-            }
-        }
-        regions.retain(|&(region, _)| has(region));
-        regions
+        ];
+        horizontal
+            .into_iter()
+            .chain(vertical)
+            .chain(
+                edges
+                    .into_iter()
+                    .filter_map(|(covered, region, outline)| covered.then_some((region, outline))),
+            )
+            .filter(move |&(region, _)| has(region))
     }
 }

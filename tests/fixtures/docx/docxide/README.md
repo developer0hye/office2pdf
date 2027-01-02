@@ -9,6 +9,11 @@ revision and license. Its twelve Cambria body lines use continuous line numberin
 native Word displays labels 2–13. A default conversion regression reads it.
 No fonts or reference PDFs are copied from the upstream corpus.
 
+`table_style_spacing.docx` and `table_style_bands.docx` are the unmodified
+synthetic inputs from cases 15 and 55 at that Apache-2.0 revision. The #2147
+visual audit compares table-style line spacing against Word across merged,
+fixed-height and banded rows.
+
 `line_numbering_page_restart.docx` changes only case70’s section line-number
 restart to `newPage`; native Word still displays 2–13 for `start=1`.
 
