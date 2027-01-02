@@ -82,7 +82,8 @@ pub(super) use table_header::TableHeaderContext;
 #[cfg(test)]
 pub(super) use table_header::scan_table_headers;
 pub(super) use table_style::{
-    ResolvedTableStyle, TableCellPlace, TableStyleContext, apply_table_text_style,
+    ResolvedTableStyle, TableCellPlace, TableParagraphSpacing, TableStyleContext,
+    apply_table_text_style,
 };
 pub(super) use vml::{VmlTextBoxContext, VmlTextBoxInfo, horizontal_rule};
 pub(super) use word_wrap::{WordWrapContext, scan_style_word_wrap};

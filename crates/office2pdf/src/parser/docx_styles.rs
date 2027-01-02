@@ -289,10 +289,10 @@ fn read_val_attribute(
 pub(super) struct ResolvedStyle {
     pub(super) text: TextStyle,
     pub(super) paragraph: ParagraphStyle,
-    /// Whether this paragraph style chain, excluding `w:docDefaults`, states
-    /// `w:spacing/@w:after` itself. Table-style spacing can override document
-    /// defaults, but a named paragraph style keeps its own value.
+    /// Table styles override `w:docDefaults` independently for each spacing
+    /// property. An explicit value in the paragraph style chain takes priority.
     pub(super) paragraph_space_after_is_explicit: bool,
+    pub(super) paragraph_line_spacing_is_explicit: bool,
     pub(super) paragraph_tab_overrides: Option<Vec<TabStopOverride>>,
     /// Heading level from outline_lvl (0 = Heading 1, 1 = Heading 2, ..., 5 = Heading 6).
     pub(super) heading_level: Option<usize>,
@@ -570,6 +570,7 @@ pub(super) fn build_style_map(
             text: default_text.clone(),
             paragraph: default_paragraph.clone(),
             paragraph_space_after_is_explicit: false,
+            paragraph_line_spacing_is_explicit: false,
             paragraph_tab_overrides: None,
             heading_level: None,
         },
@@ -605,6 +606,7 @@ pub(super) fn build_style_map(
                 ParagraphStyle::default()
             },
             paragraph_space_after_is_explicit: false,
+            paragraph_line_spacing_is_explicit: false,
             paragraph_tab_overrides: None,
             heading_level: None,
         };
@@ -634,6 +636,7 @@ pub(super) fn build_style_map(
             text: default_style.text.clone(),
             paragraph: default_style.paragraph.clone(),
             paragraph_space_after_is_explicit: default_style.paragraph_space_after_is_explicit,
+            paragraph_line_spacing_is_explicit: default_style.paragraph_line_spacing_is_explicit,
             paragraph_tab_overrides: default_style.paragraph_tab_overrides.clone(),
             heading_level: None,
         };
@@ -779,6 +782,7 @@ fn merge_style_definition(
 
     let mut own_paragraph = extract_paragraph_style(&style.paragraph_property);
     resolved.paragraph_space_after_is_explicit |= own_paragraph.space_after.is_some();
+    resolved.paragraph_line_spacing_is_explicit |= own_paragraph.line_spacing.is_some();
     own_paragraph.background = paragraph_backgrounds.get(&style.style_id).copied();
     // From raw styles.xml because published docx-rs does not parse the field
     // (issue #1041).

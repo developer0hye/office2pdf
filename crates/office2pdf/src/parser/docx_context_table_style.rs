@@ -11,7 +11,9 @@ use super::super::cell_diagonals::diagonal_side;
 use super::super::shading::shading_color;
 use super::super::tables::{BorderSideSpec, TableBorderSpec};
 use super::super::{Block, Color, TextStyle, parse_hex_color};
-use crate::ir::{Alignment, BorderLineStyle, BorderSide, CellBorder, Insets, LineCap, LineJoin};
+use crate::ir::{
+    Alignment, BorderLineStyle, BorderSide, CellBorder, Insets, LineCap, LineJoin, LineSpacing,
+};
 use crate::parser::units::twips_to_pt;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -132,6 +134,13 @@ impl CellSides {
     }
 }
 
+/// `w:pPr/w:spacing` properties that can override document defaults in a cell.
+#[derive(Debug, Clone, Copy, Default)]
+pub(in super::super) struct TableParagraphSpacing {
+    pub(in super::super) after: Option<f64>,
+    pub(in super::super) line: Option<LineSpacing>,
+}
+
 #[derive(Debug, Clone, Default)]
 struct TableRegionStyle {
     background: Option<Color>,
@@ -146,8 +155,7 @@ struct TableRegionStyle {
     /// `w:tblPr/w:jc` is a different property — it places the table box — and
     /// is deliberately not read here.
     alignment: Option<Alignment>,
-    /// `w:spacing/@w:after` from the region's `w:pPr`.
-    space_after: Option<f64>,
+    spacing: TableParagraphSpacing,
     cell_margins: PartialInsets,
     borders: RegionBorders,
 }
@@ -161,7 +169,10 @@ impl TableRegionStyle {
             all_caps: other.all_caps.or(self.all_caps),
             small_caps: other.small_caps.or(self.small_caps),
             alignment: other.alignment.or(self.alignment),
-            space_after: other.space_after.or(self.space_after),
+            spacing: TableParagraphSpacing {
+                after: other.spacing.after.or(self.spacing.after),
+                line: other.spacing.line.or(self.spacing.line),
+            },
             cell_margins: self.cell_margins.overlay(other.cell_margins),
             borders: self.borders.overlay(other.borders),
         }
@@ -351,8 +362,11 @@ impl ResolvedTableStyle {
         self.default_cell_padding
     }
 
-    pub(in super::super) fn paragraph_space_after(&self, place: TableCellPlace) -> Option<f64> {
-        self.resolve_regions(place).0.space_after
+    pub(in super::super) fn paragraph_spacing(
+        &self,
+        place: TableCellPlace,
+    ) -> TableParagraphSpacing {
+        self.resolve_regions(place).0.spacing
     }
 
     /// What the style gives the cell at `place`. The rules of a region outrank those of the
@@ -419,6 +433,9 @@ impl ResolvedTableStyle {
     /// that these regions state.
     fn resolve_regions(&self, place: TableCellPlace) -> (TableRegionStyle, CellSides) {
         let definition: &TableStyleDefinition = &self.definition;
+        if definition.regions.is_empty() {
+            return (definition.base.clone(), CellSides::default());
+        }
         let bands = BandSizes {
             rows: definition.row_band_size.unwrap_or(0),
             cells: definition.column_band_size.unwrap_or(0),
@@ -767,10 +784,19 @@ fn apply_style_element(
                 .and_then(super::super::text::parse_alignment);
         }
         b"spacing" if in_paragraph_properties => {
-            target.space_after = attribute_value(element, b"after")
+            target.spacing.after = attribute_value(element, b"after")
                 .and_then(|value| value.parse::<f64>().ok())
                 .map(twips_to_pt)
-                .or(target.space_after);
+                .or(target.spacing.after);
+            if let Some(line) =
+                attribute_value(element, b"line").and_then(|s| s.parse::<i32>().ok())
+            {
+                let rule = attribute_value(element, b"lineRule");
+                target.spacing.line = Some(super::super::text::word_line_spacing(
+                    f64::from(line),
+                    rule.as_deref(),
+                ));
+            }
         }
         _ => {}
     }

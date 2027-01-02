@@ -1,0 +1,3447 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 937.728,
+      "bbox_pt": {
+        "height": 46.56,
+        "width": 433.44,
+        "x": 84.0,
+        "y": 502.56
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-26d52adebe5b",
+      "region": "center"
+    },
+    {
+      "area_pt2": 722.9952,
+      "bbox_pt": {
+        "height": 71.04,
+        "width": 427.2,
+        "x": 89.76,
+        "y": 287.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-bf0b3be790c0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 584.2944,
+      "bbox_pt": {
+        "height": 72.48,
+        "width": 432.48,
+        "x": 84.48,
+        "y": 286.56
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-a7ec1c7781fd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 562.6368,
+      "bbox_pt": {
+        "height": 41.28,
+        "width": 426.72,
+        "x": 90.24,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-85a4978c83ba",
+      "region": "center"
+    },
+    {
+      "area_pt2": 503.1936,
+      "bbox_pt": {
+        "height": 72.48,
+        "width": 432.48,
+        "x": 90.24,
+        "y": 286.08
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-e36afbac5737",
+      "region": "center"
+    },
+    {
+      "area_pt2": 273.4848,
+      "bbox_pt": {
+        "height": 47.04,
+        "width": 433.44,
+        "x": 90.24,
+        "y": 502.08
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-c1cbb6266d76",
+      "region": "center"
+    },
+    {
+      "area_pt2": 244.9152,
+      "bbox_pt": {
+        "height": 56.64,
+        "width": 432.48,
+        "x": 84.48,
+        "y": 402.24
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-9ed3909a2a7f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 141.2352,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 142.56,
+        "x": 373.44,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-ce9935becb41",
+      "region": "right"
+    },
+    {
+      "area_pt2": 123.264,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 26.88,
+        "x": 95.52,
+        "y": 406.08
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-be948cf272ce",
+      "region": "left"
+    },
+    {
+      "area_pt2": 110.592,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 21.12,
+        "x": 384.0,
+        "y": 347.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-989760a2af81",
+      "region": "center"
+    },
+    {
+      "area_pt2": 108.9792,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 21.6,
+        "x": 90.24,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-d475fb064c7c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 105.5232,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 21.12,
+        "x": 240.0,
+        "y": 336.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-fb75cf1bebd8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 104.6016,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 21.12,
+        "x": 96.0,
+        "y": 325.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-4c797811b049",
+      "region": "left"
+    },
+    {
+      "area_pt2": 103.9104,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 14.4,
+        "x": 326.88,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-4483cc772d36",
+      "region": "top"
+    },
+    {
+      "area_pt2": 103.4496,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 23.04,
+        "x": 103.2,
+        "y": 521.28
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-a762d26a7503",
+      "region": "left"
+    },
+    {
+      "area_pt2": 101.6064,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 142.56,
+        "x": 229.44,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-09ca67b709b8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 99.3024,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 137.76,
+        "x": 90.24,
+        "y": 504.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-3fcd5e895c6e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 98.3808,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 16.8,
+        "x": 158.4,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-a47ba00522cb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 96.0768,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 20.16,
+        "x": 203.52,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-a3dacd9fd991",
+      "region": "top"
+    },
+    {
+      "area_pt2": 96.0768,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 17.28,
+        "x": 234.24,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-1a87c7eab956",
+      "region": "top"
+    },
+    {
+      "area_pt2": 96.0768,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 18.72,
+        "x": 257.76,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-f93a299eef86",
+      "region": "top"
+    },
+    {
+      "area_pt2": 95.1552,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 17.28,
+        "x": 234.24,
+        "y": 228.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-1c83be408ebe",
+      "region": "top"
+    },
+    {
+      "area_pt2": 87.0912,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 142.56,
+        "x": 91.68,
+        "y": 503.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-226ba1e6cfb8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 87.0912,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 142.56,
+        "x": 235.68,
+        "y": 503.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-6cde51671755",
+      "region": "center"
+    },
+    {
+      "area_pt2": 84.7872,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 137.76,
+        "x": 379.68,
+        "y": 503.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-a21678bddb82",
+      "region": "right"
+    },
+    {
+      "area_pt2": 79.0272,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 19.2,
+        "x": 171.84,
+        "y": 449.28
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-5d5660d75383",
+      "region": "left"
+    },
+    {
+      "area_pt2": 78.7968,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 19.2,
+        "x": 147.84,
+        "y": 447.84
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-07c8e71f6e7c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 77.6448,
+      "bbox_pt": {
+        "height": 27.36,
+        "width": 12.48,
+        "x": 90.24,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-b597cc07c3ca",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 76.4928,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 14.4,
+        "x": 257.76,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-a4b768ce10b3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 74.88,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 11.04,
+        "x": 414.24,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-040649791fde",
+      "region": "right"
+    },
+    {
+      "area_pt2": 73.0368,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 11.04,
+        "x": 96.0,
+        "y": 189.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-48b9e3ff8f60",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 72.8064,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 15.84,
+        "x": 95.52,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-17258785439c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 72.8064,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 14.4,
+        "x": 341.76,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-b30c175b043a",
+      "region": "top"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 15.84,
+        "x": 403.2,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-47d5f1aed94d",
+      "region": "right"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 17.28,
+        "x": 247.68,
+        "y": 523.2
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-1f06a6bbe556",
+      "region": "center"
+    },
+    {
+      "area_pt2": 72.1152,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 17.28,
+        "x": 391.68,
+        "y": 523.2
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-0627a3d2ae6f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 71.8848,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.0,
+        "x": 90.24,
+        "y": 100.8
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-8fcdd62e11d3",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 71.8848,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 14.88,
+        "x": 203.04,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-5de1ab8a95e5",
+      "region": "top"
+    },
+    {
+      "area_pt2": 68.6592,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 9.6,
+        "x": 115.2,
+        "y": 288.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-5c6715c7c1d2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 68.4288,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.0,
+        "x": 234.24,
+        "y": 214.56
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-7939678a9a76",
+      "region": "top"
+    },
+    {
+      "area_pt2": 68.4288,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 9.6,
+        "x": 420.0,
+        "y": 311.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-b8fa1127ac15",
+      "region": "right"
+    },
+    {
+      "area_pt2": 67.5072,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.56,
+        "x": 453.6,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-ec00d6e10f40",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 64.7424,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 16.8,
+        "x": 306.24,
+        "y": 100.8
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-54f4dc9b7c98",
+      "region": "top"
+    },
+    {
+      "area_pt2": 63.8208,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 13.44,
+        "x": 102.72,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-bef3bdf01e04",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 62.4384,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 15.36,
+        "x": 106.08,
+        "y": 535.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-f70604eb678d",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 61.5168,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 12.96,
+        "x": 103.2,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-39caeb41fbe8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 61.2864,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 13.44,
+        "x": 312.0,
+        "y": 117.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-34550f86c0df",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.752,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 17.28,
+        "x": 259.2,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-3dd7131c8b36",
+      "region": "top"
+    },
+    {
+      "area_pt2": 58.2912,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 102.72,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-eb78494abb29",
+      "region": "left"
+    },
+    {
+      "area_pt2": 58.2912,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 246.72,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-37753eea77de",
+      "region": "center"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 13.92,
+        "x": 261.12,
+        "y": 189.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-df83c23389eb",
+      "region": "top"
+    },
+    {
+      "area_pt2": 57.6,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 10.56,
+        "x": 390.72,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-3b4df36e6c12",
+      "region": "center"
+    },
+    {
+      "area_pt2": 56.9088,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 13.92,
+        "x": 387.84,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-0c8aaffc13cf",
+      "region": "top"
+    },
+    {
+      "area_pt2": 56.2176,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 14.4,
+        "x": 109.44,
+        "y": 449.76
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-219f45258f3a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 54.8352,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 13.44,
+        "x": 411.84,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-15b65b25a685",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 54.3744,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 240.0,
+        "y": 189.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-8601b79a41c3",
+      "region": "top"
+    },
+    {
+      "area_pt2": 54.144,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.52,
+        "x": 139.2,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-016cd79664b5",
+      "region": "left"
+    },
+    {
+      "area_pt2": 53.4528,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 12.0,
+        "x": 306.24,
+        "y": 431.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-32461188946d",
+      "region": "center"
+    },
+    {
+      "area_pt2": 52.7616,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 11.52,
+        "x": 414.24,
+        "y": 431.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-53d44d086c88",
+      "region": "right"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 13.92,
+        "x": 332.64,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-0fbffddf5a0b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.3008,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 12.48,
+        "x": 374.88,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-df5b8cea09c8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 52.0704,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 12.0,
+        "x": 306.24,
+        "y": 402.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-19364d78e10f",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.7664,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 400.32,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-4ae167b3b21c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.536,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 251.04,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-b45aed1a674e",
+      "region": "center"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.12,
+        "x": 323.52,
+        "y": 103.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-ad810bba31f8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 11.04,
+        "x": 389.28,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-16c29330614e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 8.64,
+        "x": 123.36,
+        "y": 407.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-4b6739f379fd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 47.9232,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 7.2,
+        "x": 366.72,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-efe59091ca56",
+      "region": "top"
+    },
+    {
+      "area_pt2": 47.6928,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 316.8,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-c74d48c0e3a9",
+      "region": "top"
+    },
+    {
+      "area_pt2": 46.3104,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 284.16,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-f8ec3fb932d3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 44.0064,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 106.56,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-33b549aea8e9",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 43.5456,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 394.56,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-8f19d1985b56",
+      "region": "top"
+    },
+    {
+      "area_pt2": 43.3152,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.64,
+        "x": 444.48,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-d919e03fde18",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 43.0848,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 125.28,
+        "y": 447.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-fc9823d7c038",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 171.36,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-e7ab8df721af",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 7.68,
+        "x": 101.28,
+        "y": 447.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-8211f37d298d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 41.472,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.08,
+        "x": 250.08,
+        "y": 535.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-fe4bd2806bec",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 40.7808,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 7.68,
+        "x": 107.04,
+        "y": 190.08
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-94bff59cf10f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 156.96,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-7c36d4f1e915",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 394.56,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-7a8df7c42fd0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 5.28,
+        "x": 252.0,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-e7d3e74c0223",
+      "region": "top"
+    },
+    {
+      "area_pt2": 40.5504,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.6,
+        "x": 294.72,
+        "y": 300.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-30eb723e5fac",
+      "region": "center"
+    },
+    {
+      "area_pt2": 40.32,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 10.08,
+        "x": 394.08,
+        "y": 535.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-4a4dd40c6c4d",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 95.52,
+        "y": 535.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-1b8874639266",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 239.52,
+        "y": 535.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-8a6b8922417e",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 39.8592,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 383.52,
+        "y": 535.68
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-86ef24e603d8",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.64,
+        "x": 104.64,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-05d895808473",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 56.16,
+        "width": 5.76,
+        "x": 516.96,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-b7eac86f6f3c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 39.6288,
+      "bbox_pt": {
+        "height": 56.16,
+        "width": 5.76,
+        "x": 516.96,
+        "y": 402.24
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-efddeba55369",
+      "region": "right"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 145.92,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-321ff78f96e5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 96.96,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-66076c15468a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 195.36,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-7bb7fe751506",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.9376,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 200.64,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-5735373ba28d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 11.04,
+        "x": 414.24,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-a40e02e89200",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 163.2,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-23aee26f8638",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 252.0,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-4c2745317a2c",
+      "region": "top"
+    },
+    {
+      "area_pt2": 38.016,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 274.56,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-5ec7b842681c",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.7856,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 384.0,
+        "y": 189.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-89d2b0ecce43",
+      "region": "top"
+    },
+    {
+      "area_pt2": 37.3248,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 276.96,
+        "y": 300.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-3cb12b06f9ed",
+      "region": "center"
+    },
+    {
+      "area_pt2": 37.0944,
+      "bbox_pt": {
+        "height": 56.16,
+        "width": 5.76,
+        "x": 84.48,
+        "y": 186.24
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-c4b0ac5d8b8a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 5.28,
+        "x": 252.0,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-d975ba88b84e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 120.48,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-65eaf36e1d4b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.6336,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 96.48,
+        "y": 506.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-eeb5d8390655",
+      "region": "left"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 11.04,
+        "x": 408.96,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-9478a842d513",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 36.4032,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 240.48,
+        "y": 506.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-5fc8b27ea857",
+      "region": "center"
+    },
+    {
+      "area_pt2": 35.712,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 151.68,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-f07e74689996",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.0208,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 107.52,
+        "y": 290.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-b5608f93e924",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 389.28,
+        "y": 216.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-a20e0fcba335",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.56,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 125.28,
+        "y": 290.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-6fbfddda74d7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 282.72,
+        "y": 302.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-06ad6d685d56",
+      "region": "center"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 117.6,
+        "y": 325.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-64cdaf663158",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.76,
+        "x": 378.24,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-9eaf48201164",
+      "region": "top"
+    },
+    {
+      "area_pt2": 34.0992,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.04,
+        "x": 261.6,
+        "y": 336.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-6eabe035ae91",
+      "region": "center"
+    },
+    {
+      "area_pt2": 33.408,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 90.24,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-3f80df553ff0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 33.1776,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 420.0,
+        "y": 117.12
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-8a9def3c3d1b",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.9472,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 9.6,
+        "x": 466.08,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-63ed22c40151",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 32.7168,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 97.92,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-340d6629d6d2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 185.28,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-da8f65dc3b14",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.4864,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 178.56,
+        "y": 387.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-df8c13f00daa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 186.72,
+        "y": 173.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-b08ebbbd2941",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.24,
+        "x": 124.8,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-3067fa14913a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.7952,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 430.56,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-3abb6a12c454",
+      "region": "right"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 384.0,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-8aed1a6b77c6",
+      "region": "top"
+    },
+    {
+      "area_pt2": 31.3344,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 185.28,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-4dc7cd465d87",
+      "region": "left"
+    },
+    {
+      "area_pt2": 31.104,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 9.12,
+        "x": 104.64,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-fc31c0b37ebd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 414.24,
+        "y": 114.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-c4cd78ff8da8",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 132.0,
+        "y": 407.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-d2f8d78eecb6",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 113.76,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-42e7c1c0c302",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.8736,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-7e35fa02f287",
+      "region": "center"
+    },
+    {
+      "area_pt2": 30.6432,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 8.16,
+        "x": 411.84,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-7fa112ae0843",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 42.24,
+        "width": 5.76,
+        "x": 84.48,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-e4363edeaa94",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 42.24,
+        "width": 5.76,
+        "x": 516.96,
+        "y": 100.32
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-c387d4549547",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 95.52,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-63c37309f2a5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 234.24,
+        "y": 186.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-0282b5ca19da",
+      "region": "top"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 389.28,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-f9fce53f0de0",
+      "region": "top"
+    },
+    {
+      "area_pt2": 29.952,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 401.76,
+        "y": 506.4
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-5c4ee030adc0",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.7216,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 140.64,
+        "y": 447.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-57fcb82e0af3",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.4912,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 95.52,
+        "y": 447.84
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-234908207550",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 198.24,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-9ecd0a98e74d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 90.24,
+        "y": 228.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-ecdc8f3d1a9d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 240.0,
+        "y": 300.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-470b548965e6",
+      "region": "center"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.16,
+        "x": 127.68,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-e1fb8f6457c7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.0304,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 223.2,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-eadcacbf1bec",
+      "region": "center"
+    },
+    {
+      "area_pt2": 28.8,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 427.68,
+        "y": 347.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-42f095e9a9bc",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.5696,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 178.08,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-ceb44a325095",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.32,
+        "x": 312.0,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-8f0981380e47",
+      "region": "top"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 441.6,
+        "y": 311.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-7b52dc0eb050",
+      "region": "right"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 128.64,
+        "y": 325.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-5cc4176cc3cd",
+      "region": "left"
+    },
+    {
+      "area_pt2": 28.1088,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 272.64,
+        "y": 336.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-e8cbc1bea390",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 378.24,
+        "y": 200.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-759c94e9d849",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 378.24,
+        "y": 214.56
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-d3bd2e0e366b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 5.28,
+        "x": 378.24,
+        "y": 228.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-3925482d9801",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 136.32,
+        "y": 288.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-151668dc828b",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 137.28,
+        "y": 405.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-f85005db1da2",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.8784,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 135.36,
+        "y": 447.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-26883d1c8dcb",
+      "region": "left"
+    },
+    {
+      "area_pt2": 27.648,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 403.2,
+        "y": 231.36
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-082fa00372d1",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 6.72,
+        "x": 425.76,
+        "y": 131.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-c41e5fbc51bd",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 413.28,
+        "y": 506.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-f66b3fb09d86",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 265.44,
+        "y": 521.28
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-f013f2c97a9a",
+      "region": "center"
+    },
+    {
+      "area_pt2": 27.4176,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.8,
+        "x": 409.44,
+        "y": 521.28
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-50b0872de8b5",
+      "region": "right"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 306.24,
+        "y": 114.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-ba1f44e79517",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 384.0,
+        "y": 217.44
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-d2ae115f5837",
+      "region": "top"
+    },
+    {
+      "area_pt2": 27.1872,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.32,
+        "x": 272.64,
+        "y": 300.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-e9d895c699dd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 26.9568,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.76,
+        "x": 416.64,
+        "y": 347.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-e97d6e28ceab",
+      "region": "right"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.32,
+        "x": 306.24,
+        "y": 128.64
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-1024efeb269b",
+      "region": "top"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 115.2,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-76f57c4f734d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.7264,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.8,
+        "x": 90.24,
+        "y": 431.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-2e54a4c5d40d",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 114.72,
+        "y": 389.28
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-7a0a4c4c32de",
+      "region": "left"
+    },
+    {
+      "area_pt2": 26.0352,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 216.48,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-d9f7dd008753",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 89.76,
+        "y": 171.36
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-8174ad792d63",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 400.32,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-441b3fc755a4",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 266.4,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-5da4b89e81dd",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 10.08,
+        "x": 206.4,
+        "y": 487.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-a3b701e12d49",
+      "region": "center"
+    },
+    {
+      "area_pt2": 25.1136,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.24,
+        "x": 169.92,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-9337b725ac2d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 6.72,
+        "x": 113.76,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-345ed719391e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.8832,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 8.16,
+        "x": 156.96,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-518e1b30c98c",
+      "region": "left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 4.8,
+        "x": 255.36,
+        "y": 189.12
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-4ce1d5b55004",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 249.6,
+        "y": 189.6
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-4f3b385ad432",
+      "region": "top"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 269.76,
+        "y": 506.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-420eebfddde3",
+      "region": "center"
+    },
+    {
+      "area_pt2": 24.4224,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.32,
+        "x": 284.16,
+        "y": 336.0
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-ed552dfa1cab",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 8.64,
+        "x": 356.16,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-7a5972c35f32",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.9616,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 5.28,
+        "x": 257.76,
+        "y": 205.92
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-732186776800",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 4.32,
+        "x": 326.4,
+        "y": 117.12
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-970dafae8750",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 245.76,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-803c0af36be8",
+      "region": "center"
+    },
+    {
+      "area_pt2": 23.2704,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.8,
+        "x": 378.24,
+        "y": 532.8
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-d33e3a99c7f6",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 23.04,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 411.84,
+        "y": 191.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-3c7db0f6d2c5",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.32,
+        "x": 90.24,
+        "y": 114.72
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-514e2fccac12",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 7.2,
+        "x": 266.88,
+        "y": 271.2
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-50b87817d196",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 202.08,
+        "y": 273.12
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-3dfc6607a714",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.32,
+        "x": 90.24,
+        "y": 444.48
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-6557653032a8",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.32,
+        "x": 90.24,
+        "y": 532.8
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-af37458868ff",
+      "region": "bottom-left"
+    },
+    {
+      "area_pt2": 22.8096,
+      "bbox_pt": {
+        "height": 13.44,
+        "width": 4.32,
+        "x": 234.24,
+        "y": 532.8
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-d4608fe7bee0",
+      "region": "bottom"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 140.16,
+        "y": 324.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-52da00df67fa",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.28,
+        "x": 422.88,
+        "y": 347.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-7f9078b6282a",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 12.96,
+        "width": 4.32,
+        "x": 198.24,
+        "y": 431.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-bd71d91fd3f1",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 4.8,
+        "x": 131.04,
+        "y": 290.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-d9fcf077c4b0",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 119.52,
+        "y": 508.32
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-d45ab26a4943",
+      "region": "left"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 263.52,
+        "y": 508.32
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-36a10a17c0e2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 22.3488,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 407.52,
+        "y": 508.32
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-3076562a804c",
+      "region": "right"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 5.76,
+        "x": 394.56,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-c32028bd6abc",
+      "region": "top"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 2.4,
+        "x": 113.76,
+        "y": 170.88
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The blue captions keep their text, order and weight. Their baselines differ by under 0.346 pt, with small width differences between Calibri and Carlito."
+      },
+      "id": "p1-7bc34d53de51",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 260.64,
+        "y": 301.92
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-833cab24a5d2",
+      "region": "center"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 435.84,
+        "y": 312.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The six labels and the vertical edges move right by about one cell margin. Both rows remain 36pt high and all three vertical alignments are distinct."
+      },
+      "id": "p1-73e3441ddcd0",
+      "region": "right"
+    },
+    {
+      "area_pt2": 21.4272,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 4.8,
+        "x": 406.08,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-451230e6179c",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 224.16,
+        "y": 131.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-d717cbd13e9e",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 116.64,
+        "y": 203.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-9162dcf66de2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.9664,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 125.76,
+        "y": 506.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The red and blue rules retain their colors and sit at the intended row heights. Their ends and the text move right. The last baseline is within 0.13pt of Word."
+      },
+      "id": "p1-5319ad4ab726",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.32,
+        "x": 384.48,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-baaff8744497",
+      "region": "top"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 96.0,
+        "y": 433.92
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The two-by-two merge has no inner strokes. Its outline, single-letter labels and full-width footer move right together. The footer baseline is within 0.08pt of Word."
+      },
+      "id": "p1-95d087922693",
+      "region": "left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 111.84,
+        "y": 132.96
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-ecde59fd9f0f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 7.68,
+        "width": 4.8,
+        "x": 116.64,
+        "y": 230.88
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-07e4d9bd6079",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 117.12,
+        "y": 105.12
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The first grid keeps its horizontal merge and the three baselines agree within 0.11pt. The left edge is 5.725pt right of Word. Both columns of the top row start too far right."
+      },
+      "id": "p1-c8a96134ce69",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 5.28,
+        "x": 417.12,
+        "y": 191.04
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-41ce95542aa2",
+      "region": "top-right"
+    },
+    {
+      "area_pt2": 20.0448,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 4.8,
+        "x": 389.28,
+        "y": 203.52
+      },
+      "disposition": {
+        "issue": "#2148",
+        "kind": "issue",
+        "note": "The vertical merge and open interior rule agree. The heading row and the three data rows shift right together, with baseline errors under 0.14pt."
+      },
+      "id": "p1-16feb514feba",
+      "region": "top"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 214,
+    "duplicate": 0,
+    "total": 214,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

@@ -31,11 +31,12 @@ use self::contexts::{
     NoteContent, NoteContext, PageFieldScan, PaginationContext, ParagraphContextualSpacing,
     ParagraphMarkContext, ParagraphRunScan, ParagraphShadingContext, PictureCropContext,
     PlacedCharts, ReferencedNote, RunScan, RunScanContext, ScannedNoteReference,
-    TableHeaderContext, TableStyleContext, VmlTextBoxContext, VmlTextBoxInfo, WordWrapContext,
-    WpgDrawingInfo, WrapContext, build_chart_context_from_xml, build_note_context_from_xml,
-    build_wrap_context_from_xml, content_length, extract_column_layout_from_section_property,
-    is_note_reference_run, place_drawing, read_zip_text, scan_column_layouts, scan_line_numbering,
-    scan_page_borders, scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
+    TableHeaderContext, TableParagraphSpacing, TableStyleContext, VmlTextBoxContext,
+    VmlTextBoxInfo, WordWrapContext, WpgDrawingInfo, WrapContext, build_chart_context_from_xml,
+    build_note_context_from_xml, build_wrap_context_from_xml, content_length,
+    extract_column_layout_from_section_property, is_note_reference_run, place_drawing,
+    read_zip_text, scan_column_layouts, scan_line_numbering, scan_page_borders,
+    scan_page_numbering, scan_section_alignment, scan_style_paragraph_shading,
     scan_style_word_wrap, seq_identifier, toc_caption_identifier, toc_heading_depth,
 };
 use self::font_table::{FontTable, parse_font_table};
@@ -1249,7 +1250,7 @@ fn convert_labelled_paragraph_blocks(
     hyperlinks: &HyperlinkMap,
     style_map: &StyleMap,
     ctx: &DocxConversionContext,
-    table_style_space_after: Option<f64>,
+    table_spacing: Option<TableParagraphSpacing>,
     counts_empty: bool,
 ) {
     let start: usize = out.len();
@@ -1261,7 +1262,7 @@ fn convert_labelled_paragraph_blocks(
         style_map,
         ctx,
         ParagraphPlace {
-            table_style_space_after,
+            table_spacing,
             ..ParagraphPlace::default()
         },
     );
@@ -2168,17 +2169,16 @@ struct ParagraphFlow<'a> {
     /// (issue #1085).
     paragraph_property_defaults_are_declared: bool,
     word_compatibility_mode: WordCompatibilityMode,
-    /// The active table-style paragraph after spacing for this cell, before
-    /// document defaults are applied.
-    table_style_space_after: Option<f64>,
+    /// The cell's paragraph spacing, between document defaults and paragraph styles.
+    table_spacing: Option<TableParagraphSpacing>,
 }
 
 /// Where a paragraph stands, as far as its conversion depends on it. The default is a place
 /// where no page can start, as a text box or a table cell.
 #[derive(Clone, Copy, Default)]
 struct ParagraphPlace {
-    /// The active table-style paragraph after spacing for the cell the paragraph is in.
-    table_style_space_after: Option<f64>,
+    /// Whole-table and conditional spacing for the containing cell.
+    table_spacing: Option<TableParagraphSpacing>,
     /// Whether the paragraph is in the body's own flow, where a page can start.
     // TODO(#2904): in Word, the first paragraph of a row's first cell moves the row to a new
     // page.
@@ -2223,7 +2223,7 @@ fn convert_paragraph_blocks(
         },
         paragraph_property_defaults_are_declared: ctx.paragraph_property_defaults_are_declared,
         word_compatibility_mode: ctx.word_compatibility_mode,
-        table_style_space_after: place.table_style_space_after,
+        table_spacing: place.table_spacing,
     };
     // A paragraph mark a tracked deletion or move removed is not in the final
     // document, so this paragraph has no break of its own: it merges into the
@@ -3476,11 +3476,17 @@ fn build_paragraph_block(
     );
     // Before anything reads the runs' text, which must see only `'\n'`.
     style.clearing_breaks = take_clearing_break_markers(runs);
-    if explicit_para_style.space_after.is_none()
-        && !resolved_style.is_some_and(|resolved| resolved.paragraph_space_after_is_explicit)
-        && let Some(table_space_after) = flow.table_style_space_after
-    {
-        style.space_after = Some(table_space_after);
+    if let Some(spacing) = flow.table_spacing {
+        if explicit_para_style.space_after.is_none()
+            && !resolved_style.is_some_and(|s| s.paragraph_space_after_is_explicit)
+        {
+            style.space_after = spacing.after.or(style.space_after);
+        }
+        if explicit_para_style.line_spacing.is_none()
+            && !resolved_style.is_some_and(|s| s.paragraph_line_spacing_is_explicit)
+        {
+            style.line_spacing = spacing.line.or(style.line_spacing);
+        }
     }
     if flow.is_rtl {
         style.direction = Some(TextDirection::Rtl);

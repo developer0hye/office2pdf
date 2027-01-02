@@ -3203,6 +3203,32 @@ const NO_HEADER_STYLE_STYLES: &str = r#"<?xml version="1.0" encoding="UTF-8" sta
 </w:styles>"#;
 
 #[test]
+fn table_style_line_spacing_applies_to_the_header_story() {
+    let styles = r#"<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+        <w:docDefaults><w:pPrDefault><w:pPr><w:spacing w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+        <w:style w:type="table" w:styleId="Letterhead"><w:name w:val="Letterhead"/>
+            <w:pPr><w:spacing w:line="240" w:lineRule="auto"/></w:pPr>
+        </w:style>
+    </w:styles>"#;
+    let header = r#"<w:tbl><w:tblPr><w:tblStyle w:val="Letterhead"/></w:tblPr>
+        <w:tblGrid><w:gridCol w:w="3600"/></w:tblGrid>
+        <w:tr><w:tc><w:p><w:r><w:t>Department</w:t><w:br/><w:t>Address</w:t></w:r></w:p></w:tc></w:tr>
+    </w:tbl>"#;
+    let page = parse_flow_page(&build_docx_with_raw_header_styles(styles, header));
+    let header = page.header.as_ref().unwrap();
+    let crate::ir::HeaderFooterShapeContent::Table(table) = &header.shapes[0].content else {
+        panic!("expected a letterhead table");
+    };
+    let Block::Paragraph(address) = &table.rows[0].cells[0].content[0] else {
+        panic!("expected an address");
+    };
+    assert!(matches!(
+        address.style.line_spacing,
+        Some(LineSpacing::Proportional(1.0))
+    ));
+}
+
+#[test]
 fn a_header_paragraph_resolves_its_paragraph_style() {
     // zh-CN Word's built-in Header style carries the centring, the rule, the
     // running-head stops and the 9pt size. A header paragraph that states
