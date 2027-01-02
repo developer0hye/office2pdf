@@ -1,0 +1,398 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 61.9776,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 11.52,
+        "x": 59.52,
+        "y": 58.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-de69f2577a9a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 56.448,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 11.04,
+        "x": 39.84,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-f8072c1d044a",
+      "region": "left"
+    },
+    {
+      "area_pt2": 49.0752,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 8.64,
+        "x": 94.56,
+        "y": 58.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-040a2cf2ce64",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 46.5408,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 9.12,
+        "x": 47.04,
+        "y": 59.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-283d9f524d0e",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 44.6976,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 9.12,
+        "x": 96.96,
+        "y": 71.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-01282e74fbba",
+      "region": "left"
+    },
+    {
+      "area_pt2": 35.2512,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 6.72,
+        "x": 68.64,
+        "y": 71.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-3dd7b60c3bf7",
+      "region": "left"
+    },
+    {
+      "area_pt2": 34.3296,
+      "bbox_pt": {
+        "height": 6.72,
+        "width": 8.16,
+        "x": 85.44,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-5c2ee71ffd51",
+      "region": "left"
+    },
+    {
+      "area_pt2": 32.0256,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 6.24,
+        "x": 62.88,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-3b6dee30005e",
+      "region": "left"
+    },
+    {
+      "area_pt2": 30.4128,
+      "bbox_pt": {
+        "height": 6.24,
+        "width": 8.64,
+        "x": 53.28,
+        "y": 48.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-e3d53e01544c",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 40.8,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-22f3079b958f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 85.44,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-0b97daa34ed4",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 30.1824,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 108.0,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-7e683f83c81f",
+      "region": "left"
+    },
+    {
+      "area_pt2": 29.2608,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.28,
+        "x": 104.16,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-10f0cd0135ec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 26.2656,
+      "bbox_pt": {
+        "height": 8.16,
+        "width": 5.28,
+        "x": 32.16,
+        "y": 59.04
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-70ad7672ad7a",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 52.8,
+        "width": 0.96,
+        "x": 23.52,
+        "y": 41.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-1c02cb55ae96",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 25.8048,
+      "bbox_pt": {
+        "height": 52.8,
+        "width": 0.96,
+        "x": 191.52,
+        "y": 41.76
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-5f1ce2235582",
+      "region": "top"
+    },
+    {
+      "area_pt2": 25.344,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 132.96,
+        "y": 58.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-a97332f61ae0",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 51.36,
+        "width": 0.48,
+        "x": 24.48,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-65fe8e89e28b",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 24.6528,
+      "bbox_pt": {
+        "height": 51.36,
+        "width": 0.48,
+        "x": 191.04,
+        "y": 42.24
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-1f03b3ce9cd8",
+      "region": "top"
+    },
+    {
+      "area_pt2": 23.7312,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 54.72,
+        "y": 72.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-d0e43245ffed",
+      "region": "left"
+    },
+    {
+      "area_pt2": 23.5008,
+      "bbox_pt": {
+        "height": 9.12,
+        "width": 5.28,
+        "x": 79.68,
+        "y": 58.56
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-1215ab048bec",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.5792,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.28,
+        "x": 79.68,
+        "y": 48.0
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-52ddde58bc6d",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 21.6576,
+      "bbox_pt": {
+        "height": 7.2,
+        "width": 5.76,
+        "x": 120.96,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-5dfd20c4ef66",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.736,
+      "bbox_pt": {
+        "height": 5.76,
+        "width": 5.28,
+        "x": 71.52,
+        "y": 60.48
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-5a8dd734d6fb",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 20.5056,
+      "bbox_pt": {
+        "height": 8.64,
+        "width": 5.76,
+        "x": 32.16,
+        "y": 71.52
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue"
+      },
+      "id": "p1-20b0f020136a",
+      "region": "left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 25,
+    "duplicate": 0,
+    "total": 25,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

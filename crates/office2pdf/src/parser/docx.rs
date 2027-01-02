@@ -495,7 +495,7 @@ impl Parser for DocxParser {
     fn parse(
         &self,
         data: &[u8],
-        _options: &ConvertOptions,
+        options: &ConvertOptions,
     ) -> Result<(Document, Vec<ConvertWarning>), ConvertError> {
         let (expanded, mut warnings) = super::docx_alt_chunk::expand(data)?;
         let (rewritten, equations) = super::docx_story_parts::rewrite(expanded.as_ref())?;
@@ -637,14 +637,23 @@ impl Parser for DocxParser {
             default_paragraph_style_id.as_deref(),
             word_compatibility_mode == WordCompatibilityMode::Word2013OrLater,
         );
+        let page_setup = |section: &docx_rs::SectionProperty| {
+            let (size, margins) = sections::extract_page_setup(section, gutter_at_top);
+            (options.resolve_page_size(size), margins)
+        };
         let relative_boxes = ctx.drawing_text_boxes.needs_page_setup();
+        let mut section_starts_continuously = false;
         for (idx, child) in docx.document.children.iter().enumerate() {
-            if relative_boxes && idx == section_start {
+            // Read the opening break and dimensions from the closing mark
+            // once for the body loop. The first section starts at the page
+            // top, so only relative boxes need its dimensions early.
+            if idx == section_start && (idx > 0 || relative_boxes) {
                 let section = section_properties(&docx.document.children[idx..])
                     .next()
                     .unwrap_or(&docx.document.section_property);
-                ctx.drawing_text_boxes.page_setup =
-                    Some(sections::extract_page_setup(section, gutter_at_top));
+                section_starts_continuously =
+                    idx > 0 && section.section_type == Some(docx_rs::SectionType::Continuous);
+                ctx.drawing_text_boxes.page_setup = Some(page_setup(section));
             }
             // A removed paragraph mark merges into the next paragraph; zero-width
             // bookmark/comment markers leave it pending. Tables, TOCs, and
@@ -671,12 +680,6 @@ impl Parser for DocxParser {
                     .and_then(|columns| ColumnsAtTable::after(columns, &elements)),
             );
             let mut dropped_mark_after: Option<f64> = None;
-            let section_starts_continuously: bool = section_start > 0
-                && next_section_starts_continuously(
-                    &docx.document.children,
-                    section_start - 1,
-                    &docx.document.section_property,
-                );
             let is_at_page_top: bool = stands_at_page_top(&elements, !section_starts_continuously);
             let mut charts_below: Vec<TaggedElement> = Vec::new();
             if is_body_block(child) {
@@ -856,7 +859,11 @@ impl Parser for DocxParser {
                             .get(section_layout_index)
                             .copied()
                             .flatten(),
-                        gutter_at_top,
+                        page_setup: ctx
+                            .drawing_text_boxes
+                            .page_setup
+                            .take()
+                            .unwrap_or_else(|| page_setup(section_prop)),
                         line_grid_snaps_cell_lines,
                     },
                     header_footer_styles,
@@ -906,7 +913,11 @@ impl Parser for DocxParser {
                     .get(section_layout_index)
                     .copied()
                     .flatten(),
-                gutter_at_top,
+                page_setup: ctx
+                    .drawing_text_boxes
+                    .page_setup
+                    .take()
+                    .unwrap_or_else(|| page_setup(&docx.document.section_property)),
                 line_grid_snaps_cell_lines,
             },
             header_footer_styles,

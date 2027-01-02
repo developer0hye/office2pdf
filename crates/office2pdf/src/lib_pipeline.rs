@@ -553,7 +553,7 @@ fn fixed_row_page_aligned_end(
         .iter()
         .filter_map(|row| row.height)
         .sum();
-    let size = render::typst_gen::resolve_page_size(&page.size, options);
+    let size = options.resolve_page_size(page.size);
     let page_height: f64 = size.height - page.margins.top - page.margins.bottom;
     let regular_capacity: f64 = page_height - repeat_height;
     if !regular_capacity.is_finite() || regular_capacity <= 0.0 {

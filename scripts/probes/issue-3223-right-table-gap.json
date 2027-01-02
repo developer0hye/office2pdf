@@ -1,0 +1,32 @@
+{
+  "name": "issue-3223-right-table-gap",
+  "base": "../../tests/fixtures/docx/issue-3223-right-table-gap.docx",
+  "part": "word/document.xml",
+  "factor": "Right wrapping gap in twips with 108 twips of left cell margin",
+  "variants": [
+    {
+      "value": "0",
+      "find": "w:rightFromText=\"180\"",
+      "replace": "w:rightFromText=\"0\"",
+      "count": 1
+    },
+    {
+      "value": "120",
+      "find": "w:rightFromText=\"180\"",
+      "replace": "w:rightFromText=\"120\"",
+      "count": 1
+    },
+    {
+      "value": "360",
+      "find": "w:rightFromText=\"180\"",
+      "replace": "w:rightFromText=\"360\"",
+      "count": 1
+    },
+    {
+      "value": "540",
+      "find": "w:rightFromText=\"180\"",
+      "replace": "w:rightFromText=\"540\"",
+      "count": 1
+    }
+  ]
+}

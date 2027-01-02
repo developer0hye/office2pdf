@@ -1,0 +1,26 @@
+{
+  "name": "issue-3221-paper-text-box",
+  "base": "../../tests/fixtures/docx/issue-3221-paper-text-box.docx",
+  "part": "word/document.xml",
+  "factor": "Paper dimensions and orientation in w:pgSz",
+  "variants": [
+    {
+      "value": "letter",
+      "find": "<w:pgSz w:w=\"4320\" w:h=\"8640\" w:orient=\"portrait\"/>",
+      "replace": "<w:pgSz w:w=\"12240\" w:h=\"15840\" w:orient=\"portrait\"/>",
+      "count": 1
+    },
+    {
+      "value": "legal-landscape",
+      "find": "<w:pgSz w:w=\"4320\" w:h=\"8640\" w:orient=\"portrait\"/>",
+      "replace": "<w:pgSz w:w=\"20160\" w:h=\"12240\" w:orient=\"landscape\"/>",
+      "count": 1
+    },
+    {
+      "value": "landscape",
+      "find": "<w:pgSz w:w=\"4320\" w:h=\"8640\" w:orient=\"portrait\"/>",
+      "replace": "<w:pgSz w:w=\"8640\" w:h=\"4320\" w:orient=\"landscape\"/>",
+      "count": 1
+    }
+  ]
+}

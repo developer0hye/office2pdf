@@ -168,6 +168,7 @@ office2pdf report.docx -o output.pdf
 office2pdf *.docx --outdir pdfs/
 
 # With options
+office2pdf report.docx --paper letter --landscape
 office2pdf slides.pptx --paper a4 --landscape
 office2pdf slides.pptx --include-hidden-slides
 office2pdf spreadsheet.xlsx --sheets "Sheet1,Summary"
@@ -373,6 +374,12 @@ entirely below the cut are omitted. This applies to inline and anchored
 boxes in the body, grouped labels and anchored boxes in headers and
 footers. Linked boxes still keep the story in the first box (#2970).
 Growing a shape to fit its text remains open (#2965).
+
+For DOCX, `--paper` and `--landscape` apply before each section lays out
+text boxes, paragraph frames and floating tables. Continuous sections use
+the requested sheet width too. Each section keeps its margins and gutter.
+Named paper sizes are portrait unless you also pass `--landscape`.
+The library options are `ConvertOptions::paper_size` and `ConvertOptions::landscape`.
 
 Top-level anchored DOCX text boxes in the body, headers and footers can
 use a percentage of the page, the area between its margins or a named

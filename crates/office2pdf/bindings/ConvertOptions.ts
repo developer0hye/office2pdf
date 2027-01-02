@@ -50,7 +50,8 @@ include_hidden_slides: boolean,
  */
 pdf_standard: PdfStandard | null, 
 /**
- * Override paper size for the output PDF. If `None`, uses the source document's size.
+ * Replace the page dimensions before applying `landscape`. If `None`,
+ * keep the dimensions determined by the input format.
  */
 paper_size: PaperSize | null, 
 /**
@@ -95,8 +96,9 @@ last_resort_font_family: string | null,
  */
 excluded_fallback_font_families: Array<string>, 
 /**
- * Force landscape orientation. If `Some(true)`, swaps width/height so width > height.
- * If `Some(false)`, forces portrait. If `None`, uses source document orientation.
+ * Orient the selected paper. `Some(true)` requests landscape and
+ * `Some(false)` requests portrait. Square pages stay square. `None`
+ * keeps the width and height selected by `paper_size` or the input format.
  */
 landscape: boolean | null, 
 /**
@@ -114,9 +116,10 @@ tagged: boolean,
  */
 pdf_ua: boolean, 
 /**
- * Title of the PDF when the document states none, or only spaces. With `pdf_ua`,
- * [`crate::convert_with_options`] uses the file name without its extension if this
- * is `None`; [`crate::convert_bytes`] knows no file name and returns an error.
+ * Title to use when the document title is missing or blank.
+ * With [`Self::pdf_ua`], if both titles are missing or blank, the native
+ * `convert_with_options` function tries the file name without its extension.
+ * [`crate::convert_bytes`] has no file name and returns an error in that case.
  */
 fallback_title: string | null, 
 /**
