@@ -1,0 +1,26 @@
+{
+  "name": "issue-3217-footer-text-box",
+  "base": "../../tests/fixtures/docx/issue-3217-footer-text-box.docx",
+  "part": "word/footer1.xml",
+  "factor": "Relative footer height in thousandths of a percent",
+  "variants": [
+    {
+      "value": "0",
+      "find": "<wp14:pctHeight>30000</wp14:pctHeight>",
+      "replace": "<wp14:pctHeight>0</wp14:pctHeight>",
+      "count": 1
+    },
+    {
+      "value": "20000",
+      "find": "<wp14:pctHeight>30000</wp14:pctHeight>",
+      "replace": "<wp14:pctHeight>20000</wp14:pctHeight>",
+      "count": 1
+    },
+    {
+      "value": "50000",
+      "find": "<wp14:pctHeight>30000</wp14:pctHeight>",
+      "replace": "<wp14:pctHeight>50000</wp14:pctHeight>",
+      "count": 1
+    }
+  ]
+}

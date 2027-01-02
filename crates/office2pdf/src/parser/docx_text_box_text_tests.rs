@@ -188,6 +188,16 @@ fn text_taller_than_its_box_starts_at_the_top_and_keeps_its_lines_apart() {
 }
 
 #[test]
+fn relative_text_box_keeps_the_last_line_above_the_fixed_cutoff() {
+    let data = include_bytes!("../../../../tests/fixtures/docx/issue-3215-relative-text-box.docx");
+    let runs = fixed_box_runs(data);
+    let (left, first) = place(&runs, "The");
+    let (last_left, last) = place(&runs, "Use");
+    assert_close(last_left, left, "last paragraph start");
+    assert_close(last - first, 2.0 * 11.0 * 1.15, "three unwrapped lines");
+}
+
+#[test]
 fn fixed_text_box_cuts_a_line_at_the_inset_and_omits_the_hidden_line() {
     let data = include_bytes!("../../../../tests/fixtures/docx/issue-2964-fixed-text-box.docx");
     let runs = fixed_box_runs(data);

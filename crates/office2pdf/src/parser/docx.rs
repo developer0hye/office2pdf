@@ -637,7 +637,15 @@ impl Parser for DocxParser {
             default_paragraph_style_id.as_deref(),
             word_compatibility_mode == WordCompatibilityMode::Word2013OrLater,
         );
+        let relative_boxes = ctx.drawing_text_boxes.needs_page_setup();
         for (idx, child) in docx.document.children.iter().enumerate() {
+            if relative_boxes && idx == section_start {
+                let section = section_properties(&docx.document.children[idx..])
+                    .next()
+                    .unwrap_or(&docx.document.section_property);
+                ctx.drawing_text_boxes.page_setup =
+                    Some(sections::extract_page_setup(section, gutter_at_top));
+            }
             // A removed paragraph mark merges into the next paragraph; zero-width
             // bookmark/comment markers leave it pending. Tables, TOCs, and
             // section boundaries start separate flow blocks, so flush it here.
@@ -2890,16 +2898,21 @@ fn next_section_starts_continuously(
     index: usize,
     final_section: &docx_rs::SectionProperty,
 ) -> bool {
-    let next_section: &docx_rs::SectionProperty = body[index + 1..]
-        .iter()
-        .find_map(|child| match child {
-            docx_rs::DocumentChild::Paragraph(paragraph) => {
-                paragraph.property.section_property.as_ref()
-            }
-            _ => None,
-        })
+    let next_section = section_properties(&body[index + 1..])
+        .next()
         .unwrap_or(final_section);
     next_section.section_type == Some(docx_rs::SectionType::Continuous)
+}
+
+fn section_properties(
+    body: &[docx_rs::DocumentChild],
+) -> impl Iterator<Item = &docx_rs::SectionProperty> {
+    body.iter().filter_map(|child| match child {
+        docx_rs::DocumentChild::Paragraph(paragraph) => {
+            paragraph.property.section_property.as_ref()
+        }
+        _ => None,
+    })
 }
 
 /// The `w:after` of a converted blank paragraph, as

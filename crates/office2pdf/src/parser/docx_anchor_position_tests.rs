@@ -1,6 +1,6 @@
 //! A text box, a shape, a group and a picture of the body stand where their `wp:anchor` places
-//! them, whichever frames it counts from (issue #2313). Every place was measured in an export of
-//! Word 16.118 for Mac.
+//! them, whichever frames it counts from. The positions for #2313 were measured in Word 16.118
+//! for Mac. The size tests for #3215 calculate the expected extents from the section.
 use super::*;
 use std::io::{Cursor, Write};
 
@@ -705,6 +705,226 @@ fn a_position_in_percent_keeps_its_frame() {
         },
         &[(1, 59.5, 160.2), (1, 143.5, 84.2)],
     );
+}
+
+#[test]
+fn relative_text_box_uses_the_printable_width_before_laying_out_its_lines() {
+    let data = include_bytes!("../../../../tests/fixtures/docx/issue-3215-relative-text-box.docx");
+    // Half of 432pt less the 36pt and 60pt side margins. The stored 72pt
+    // wraps the first sentence and pushes the last one below the cutoff.
+    assert_eq!(places_of(data, (168.0, 52.0)), [(1, 24.0, 42.0)]);
+}
+
+fn relative_box(width: (&str, &str), height: (&str, &str)) -> String {
+    let run = drawing(
+        Kind::TextBox,
+        ("page", Edge("right")),
+        ("page", Offset(42.0)),
+    );
+    run.replace(
+        "</wp:anchor>",
+        &format!(
+            r#"<wp14:sizeRelH relativeFrom="{}"><wp14:pctWidth>{}</wp14:pctWidth></wp14:sizeRelH>
+               <wp14:sizeRelV relativeFrom="{}"><wp14:pctHeight>{}</wp14:pctHeight></wp14:sizeRelV></wp:anchor>"#,
+            width.0, width.1, height.0, height.1,
+        ),
+    )
+}
+
+#[test]
+fn relative_text_box_sizes_each_axis_before_alignment_in_its_own_section() {
+    let run = relative_box(("page", "40000"), ("margin", "25000"));
+    let landscape = r#"<w:pgSz w:w="16840" w:h="11900" w:orient="landscape"/><w:pgMar w:top="1000" w:right="1600" w:bottom="1400" w:left="800" w:header="500" w:footer="500" w:gutter="0"/>"#;
+    let body = second_paragraph(&run) + &section_mark(PAGE) + &second_paragraph(&run);
+    let data = package(&body, landscape, &[]);
+    assert_eq!(places_of(&data, (238.0, 175.5)), [(1, 357.0, 42.0)]);
+    assert_eq!(places_of(&data, (336.8, 118.75)), [(2, 505.2, 42.0)]);
+}
+
+#[test]
+fn relative_text_box_uses_the_named_edge_and_keeps_an_unstated_axis() {
+    for (width, height, size, x) in [
+        (
+            ("leftMargin", "150000"),
+            ("margin", "0"),
+            (150.0, 16.0),
+            445.0,
+        ),
+        (
+            ("page", "0"),
+            ("bottomMargin", "81000"),
+            (40.0, 40.5),
+            555.0,
+        ),
+        (
+            ("rightMargin", "75000"),
+            ("topMargin", "125000"),
+            (45.0, 112.5),
+            550.0,
+        ),
+        (
+            ("margin", "12500"),
+            ("page", " 25000 "),
+            (54.375, 210.5),
+            540.6,
+        ),
+    ] {
+        let run = relative_box(width, height);
+        let data = package(&second_paragraph(&run), PAGE, &[]);
+        assert_eq!(
+            places_of(&data, size),
+            [(1, x, 42.0)],
+            "{width:?} {height:?}"
+        );
+    }
+}
+
+#[test]
+fn relative_text_box_in_a_story_resizes_the_painted_frame() {
+    let header = relative_box(("margin", "40000"), ("topMargin", "50000"));
+    let footer = relative_box(("page", "20000"), ("bottomMargin", "60000"));
+    let stories = [
+        ("header1", "hdr", paragraph(0, 0, &header)),
+        ("footer1", "ftr", paragraph(0, 0, &footer)),
+    ];
+    let section = format!(
+        r#"<w:headerReference w:type="default" r:id="header1"/><w:footerReference w:type="default" r:id="footer1"/>{PAGE}"#
+    );
+    let data = package(&paragraph(0, 0, &text("Body")), &section, &stories);
+    assert_eq!(places_of(&data, (174.0, 45.0)), [(1, 421.0, 42.0)]);
+    assert_eq!(places_of(&data, (119.0, 30.0)), [(1, 476.0, 42.0)]);
+}
+
+#[test]
+fn relative_text_box_recomputes_an_inherited_or_repeated_story_on_a_wider_page() {
+    let header = relative_box(("margin", "40000"), ("topMargin", "50000")).replace(
+        r#"lIns="0" tIns="0" rIns="0" bIns="0""#,
+        r#"lIns="25400" tIns="12700" rIns="38100" bIns="25400""#,
+    );
+    let footer = relative_box(("page", "20000"), ("bottomMargin", "60000"));
+    let table = r#"<w:tbl><w:tblPr><w:tblpPr w:horzAnchor="margin" w:vertAnchor="margin" w:tblpX="600" w:tblpY="600"/></w:tblPr><w:tblGrid><w:gridCol w:w="1200"/></w:tblGrid><w:tr><w:tc><w:p><w:r><w:t>Label</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"#;
+    let stories = [
+        ("header1", "hdr", paragraph(0, 0, &header) + table),
+        ("footer1", "ftr", paragraph(0, 0, &footer)),
+    ];
+    let first = format!(
+        r#"<w:headerReference w:type="default" r:id="header1"/><w:footerReference w:type="default" r:id="footer1"/>{PAGE}"#
+    );
+    // The second section inherits the header and explicitly reuses the footer.
+    let landscape = r#"<w:footerReference w:type="default" r:id="footer1"/><w:pgSz w:w="16840" w:h="11900" w:orient="landscape"/><w:pgMar w:top="1000" w:right="1600" w:bottom="1400" w:left="800" w:header="500" w:footer="500" w:gutter="0"/>"#;
+    let body =
+        paragraph(0, 0, &text("One")) + &section_mark(&first) + &paragraph(0, 0, &text("Two"));
+    let data = package(&body, landscape, &stories);
+    assert_eq!(places_of(&data, (288.8, 25.0)), [(2, 553.2, 42.0)]);
+    assert_eq!(places_of(&data, (168.4, 42.0)), [(2, 673.6, 42.0)]);
+    assert_eq!(places_of(&data, (174.0, 45.0)), [(1, 421.0, 42.0)]);
+    assert_eq!(places_of(&data, (119.0, 30.0)), [(1, 476.0, 42.0)]);
+    let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    for (page, (inner, clip)) in doc.pages.iter().zip([(169.0, 42.0), (283.8, 22.0)]) {
+        let Page::Flow(page) = page else {
+            panic!("expected flow page")
+        };
+        let story = page.header.as_ref().unwrap();
+        let frame = story
+            .paragraphs
+            .iter()
+            .find_map(|p| p.frame.as_ref())
+            .unwrap();
+        assert!((frame.width.unwrap() - inner).abs() < 0.01);
+        assert_eq!(frame.text_clip_height, Some(clip));
+        // The table retains the position set by the section that owns it.
+        let table = story
+            .shapes
+            .iter()
+            .find(|s| matches!(s.content, crate::ir::HeaderFooterShapeContent::Table(_)))
+            .unwrap();
+        assert_eq!((table.frame.x, table.frame.y), (Some(130.0), Some(120.0)));
+    }
+}
+
+#[test]
+fn relative_text_box_accepts_plain_percentages_without_exponent_notation() {
+    let run = relative_box(("page", "40%"), ("margin", "12.5%"));
+    let data = package(&second_paragraph(&run), PAGE, &[]);
+    assert_eq!(places_of(&data, (238.0, 87.75)), [(1, 357.0, 42.0)]);
+    let invalid = relative_box(("page", "4e1%"), ("margin", "12.%"));
+    assert_eq!(
+        places(&package(&second_paragraph(&invalid), PAGE, &[])),
+        [(1, 555.0, 42.0)]
+    );
+}
+
+#[test]
+fn relative_text_box_rejects_an_invalid_axis_without_losing_its_neighbor() {
+    for value in ["0", "-1", "123.5", "NaN", "3000000000", ""] {
+        let run = relative_box(("margin", value), ("page", "25000"));
+        let data = package(&second_paragraph(&run), PAGE, &[]);
+        assert_eq!(
+            places_of(&data, (40.0, 210.5)),
+            [(1, 555.0, 42.0)],
+            "{value}"
+        );
+    }
+    for (h, v) in [
+        ("column", "paragraph"),
+        ("topMargin", "leftMargin"),
+        ("foo", "bar"),
+    ] {
+        let run = relative_box((h, "40000"), (v, "25000"));
+        let data = package(&second_paragraph(&run), PAGE, &[]);
+        assert_eq!(places(&data), [(1, 555.0, 42.0)], "{h} {v}");
+    }
+}
+
+#[test]
+fn relative_text_box_only_reads_its_own_word_drawing_extension() {
+    let run = relative_box(("page", "40000"), ("margin", "25000"));
+    let foreign = run
+        .replace("wp14:", "other:")
+        .replace("<wp:anchor ", r#"<wp:anchor xmlns:other="urn:unrelated" "#);
+    let renamed = run.replace("wp14:", "size:").replace(
+        "<wp:anchor ",
+        r#"<wp:anchor xmlns:size="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" "#,
+    );
+    let plain = drawing(
+        Kind::TextBox,
+        ("page", Offset(25.0)),
+        ("page", Offset(60.0)),
+    );
+    let data = package(&second_paragraph(&(foreign + &renamed + &plain)), PAGE, &[]);
+    assert_eq!(places(&data), [(1, 555.0, 42.0), (1, 25.0, 60.0)]);
+    assert_eq!(places_of(&data, (238.0, 175.5)), [(1, 357.0, 42.0)]);
+}
+
+#[test]
+fn relative_text_box_uses_the_full_xml_value_of_each_percentage() {
+    let run = relative_box(("page", "4&#48;000"), ("margin", "2<![CDATA[5]]>000"));
+    let data = package(&second_paragraph(&run), PAGE, &[]);
+    assert_eq!(places_of(&data, (238.0, 175.5)), [(1, 357.0, 42.0)]);
+}
+
+#[test]
+fn relative_text_box_keeps_its_size_across_drawing_extensions() {
+    let extension = r#"<a:extLst><a:ext uri="urn:example"><custom:anchor xmlns:custom="urn:example"><wp14:sizeRelH relativeFrom="page"><wp14:pctWidth>100000</wp14:pctWidth></wp14:sizeRelH></custom:anchor></a:ext></a:extLst>"#;
+    let run = relative_box(("page", "40000"), ("margin", "25000"));
+    for drawing in [
+        run.replace("</wps:spPr>", &format!("{extension}</wps:spPr>")),
+        run.replace(
+            r#"name="Drawing"/>"#,
+            &format!(r#"name="Drawing">{extension}</wp:docPr>"#),
+        ),
+    ] {
+        let data = package(&second_paragraph(&drawing), PAGE, &[]);
+        assert_eq!(places_of(&data, (238.0, 175.5)), [(1, 357.0, 42.0)]);
+    }
+}
+
+#[test]
+fn relative_text_box_preserves_auto_height_with_a_relative_width() {
+    let run = relative_box(("page", "40000"), ("margin", "20000"))
+        .replace("<a:noAutofit/>", "<a:spAutoFit/>");
+    let data = package(&second_paragraph(&run), PAGE, &[]);
+    assert_eq!(places_of(&data, (238.0, HEIGHT_PT)), [(1, 357.0, 42.0)]);
 }
 
 #[test]
