@@ -2494,11 +2494,7 @@ fn write_placed_sheet_anchor(
             // The label lets the completed-frame pass take the runs the
             // window hides out of the text layer (issue #1736).
             if placement.clip_window.is_some() {
-                let _ = write!(
-                    out,
-                    "]<{}>]",
-                    super::excel_chart_window_text::SHEET_CHART_WINDOW_LABEL,
-                );
+                let _ = write!(out, "]<{}>]", super::clipped_text::SHEET_CHART_WINDOW_LABEL,);
             }
         }
         SheetAnchor::TextBox(text_box) => {
@@ -5152,6 +5148,7 @@ fn generate_page_anchored_hf_elements(
                         (element.height - padding.top - padding.bottom).max(0.0),
                     ),
                     text_box.vertical_align,
+                    element.frame.text_clip_height.is_some(),
                     ctx,
                 )?;
                 out.push_str("]\n]\n");
@@ -6141,18 +6138,18 @@ fn generate_placed_hf_frames(
             continue;
         };
         let x: f64 = hf_frame_text_x_pt(frame, placement.x);
-        // A box that seats its text at its own bottom edge is placed upward
-        // from the bottom of its reference. In the issue #1370 reference, the
-        // final 8pt run's baseline is one em above the bottom inset; putting
-        // the baseline on the inset itself left that run 8.05pt too low.
-        let (anchor, y): (&str, f64) = match frame.bottom_offset {
-            Some(gap) => (
+        // Unclipped bottom-aligned text grows up from the reference bottom.
+        // The final 8pt run in #1370 sits one em above the bottom inset.
+        // Start a fixed frame at the top inset. Only move its text down
+        // to the bottom inset when the whole stack fits.
+        let (anchor, y): (&str, f64) = match (frame.bottom_offset, frame.text_clip_height) {
+            (Some(gap), None) => (
                 "bottom + left",
                 placement.reference_bottom
                     - page_size.height
                     - bottom_seated_frame_baseline_offset_pt(&hf.paragraphs[index..end], gap),
             ),
-            None => ("top + left", placement.y + frame.inset_top),
+            _ => ("top + left", placement.y + frame.inset_top),
         };
         // `<a:bodyPr wrap="none">` keeps the paragraph whole, so the box takes
         // its content's natural width instead of the column's. A `#box` shrinks
@@ -6164,10 +6161,30 @@ fn generate_placed_hf_frames(
         };
         let _ = write!(
             out,
-            "#place({anchor}, dx: {}pt, dy: {}pt)[#{container}(",
+            "#place({anchor}, dx: {}pt, dy: {}pt)[",
             format_f64(x),
             format_f64(y)
         );
+        if let Some(height) = frame.text_clip_height {
+            if height <= 0.0 {
+                out.push(']');
+                index = end;
+                continue;
+            }
+            write_text_clip_start(out, height);
+            // A short region folds the tail of a stack back over earlier
+            // lines. Lay the whole stack out before applying the clip.
+            if frame.bottom_offset.is_some() {
+                out.push_str("#let story_box = [");
+            } else {
+                let _ = write!(
+                    out,
+                    "#place(top + left)[#block(height: {}pt)[",
+                    format_f64(TEXT_BOX_TEXT_HEIGHT_PT)
+                );
+            }
+        }
+        let _ = write!(out, "#{container}(");
         if frame.wraps_text {
             let width: f64 = frame
                 .width
@@ -6184,7 +6201,26 @@ fn generate_placed_hf_frames(
             }
             out.push(']');
         }
-        out.push_str(")]]");
+        out.push_str(")]");
+        if let Some(height) = frame.text_clip_height {
+            if frame.bottom_offset.is_some() {
+                // Keep the last baseline of a fitting stack (#1370). A
+                // taller stack starts at the top, just as in the body.
+                let offset =
+                    bottom_seated_frame_baseline_offset_pt(&hf.paragraphs[index..end], 0.0);
+                let _ = write!(
+                    out,
+                    "]\n#context {{ let h = measure(story_box).height\nplace(top + left, dy: if h > {}pt {{ 0pt }} else {{ {}pt - h }}, block(height: {}pt, story_box)) }}",
+                    format_f64(height),
+                    format_f64(height - offset),
+                    format_f64(TEXT_BOX_TEXT_HEIGHT_PT),
+                );
+            } else {
+                out.push_str("]]");
+            }
+            write_text_clip_end(out);
+        }
+        out.push(']');
         index = end;
     }
 }
@@ -9425,10 +9461,28 @@ fn generate_floating_text_box_content(
         &ftb.content,
         (inner_width, inner_height),
         ftb.vertical_align,
+        ftb.clip_text,
         ctx,
     )?;
     out.push_str("]\n");
     Ok(())
+}
+
+/// Cut the finished lines at the lower inset (#2964). Leave room on the
+/// other sides for horizontal overhangs and accents above the first line.
+/// An unbreakable block keeps the surrounding inline drawing's baseline.
+/// A nested inline box sets that baseline to the bottom of the clip.
+fn write_text_clip_start(out: &mut String, height: f64) {
+    let _ = write!(
+        out,
+        "#block(width: 100%, height: {}pt, breakable: false, clip: true, outset: (rest: {}pt, bottom: 0pt))[",
+        format_f64(height),
+        format_f64(TEXT_BOX_TEXT_HEIGHT_PT)
+    );
+}
+
+fn write_text_clip_end(out: &mut String) {
+    let _ = write!(out, "]<{}>", super::clipped_text::WORD_TEXT_BOX_LABEL);
 }
 
 /// Write the text of a DOCX text box into the box that is already open.
@@ -9443,8 +9497,15 @@ fn write_text_box_text(
     content: &[Block],
     (width, height): (f64, f64),
     vertical_align: TextBoxVerticalAlign,
+    clip_text: bool,
     ctx: &mut GenCtx,
 ) -> Result<(), ConvertError> {
+    if clip_text {
+        if height <= 0.0 {
+            return Ok(());
+        }
+        write_text_clip_start(out, height);
+    }
     let mut content: Vec<Block> = content.to_vec();
     // Typst drops the outer gaps of a container's first and last block.
     let space_before: Option<(usize, f64)> = content
@@ -9513,6 +9574,9 @@ fn write_text_box_text(
                 format_f64(TEXT_BOX_TEXT_HEIGHT_PT)
             );
         }
+    }
+    if clip_text {
+        write_text_clip_end(out);
     }
     Ok(())
 }

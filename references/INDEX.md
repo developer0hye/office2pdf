@@ -8,6 +8,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |---------|------|-------|--------|
 | [docx4j](https://github.com/plutext/docx4j) | Java | OOXML parsing, DOCX text box content controls and PDF export | [docx4j.md](docx4j.md) |
 | [LibreOffice WpgContext](https://github.com/LibreOffice/core/blob/fb774c058e76b6e315555880985ecbae865e1a4e/oox/source/shape/WpgContext.cxx#L35-L79) and docx4j | C++ / Java | Anchored and inline Word drawing groups in headers and footers | [word-drawing-groups.md](word-drawing-groups.md) |
+| [LibreOffice WpsContext](https://github.com/LibreOffice/core/blob/fb774c058e76b6e315555880985ecbae865e1a4e/oox/source/shape/WpsContext.cxx#L844-L869) and Typst | C++ / Rust | Fixed-height Word text boxes and searchable text | [word-text-box-clipping.md](word-text-box-clipping.md) |
 | [python-docx](https://github.com/python-openxml/python-docx) | Python | DOCX object model | [python-docx.md](python-docx.md) |
 | [python-pptx](https://github.com/scanny/python-pptx) | Python | PPTX slide master/layout inheritance | [python-pptx.md](python-pptx.md) |
 | [Apache POI](https://github.com/apache/poi) | Java | Active DrawingML theme colors and the OOXML row/column/cell object model | [apache-poi.md](apache-poi.md) |

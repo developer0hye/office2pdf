@@ -1,5 +1,5 @@
-//! Chart text a print tile's window hides, kept out of that tile's text layer
-//! (issue #1736).
+//! Omit wholly hidden runs from the searchable text of print tiles and
+//! fixed-height Word text boxes (issues #1736 and #2964).
 //!
 //! Width pagination clips a chart that crosses a horizontal print tile to
 //! each tile's window (issue #1598). The clip hides the runs outside it, but
@@ -10,12 +10,11 @@
 //! tile's `Oct` `Nov` `Dec`, with no value-axis labels or legend entries on
 //! the second.
 //!
-//! Codegen labels the window's clip box, so this pass removes, inside it, each
-//! text run whose glyph ink lies wholly outside the window. A run the window
-//! cuts keeps all its glyphs, as the clip keeps its visible part. Every other
-//! clipped box keeps the text it hides.
+//! In Word a fixed text box can cut through the middle of a line. Keep the
+//! whole run when any ink remains. Its clip still hides the rest of the ink.
+//! Only the two labelled clips participate in this pass.
 
-use typst::layout::{Frame, FrameItem, Point, Size, Transform};
+use typst::layout::{Abs, Frame, FrameItem, Point, Size, Transform};
 use typst::text::TextItem;
 use typst_layout::Page;
 
@@ -23,7 +22,15 @@ use typst_layout::Page;
 /// window.
 pub(super) const SHEET_CHART_WINDOW_LABEL: &str = "o2p-sheet-chart-window";
 
-pub(super) fn drop_text_outside_chart_windows(pages: &mut [Page]) {
+pub(super) const WORD_TEXT_BOX_LABEL: &str = "o2p-word-text-box";
+
+#[derive(Clone, Copy)]
+enum Window {
+    Chart(Size),
+    TextBox(Abs),
+}
+
+pub(super) fn drop_text_outside_windows(pages: &mut [Page]) {
     let mut dropped: usize = 0;
     for page in pages.iter_mut() {
         if contains_window(&page.frame) {
@@ -31,18 +38,19 @@ pub(super) fn drop_text_outside_chart_windows(pages: &mut [Page]) {
         }
     }
     if dropped > 0 {
-        tracing::debug!(dropped, "removed chart text hidden by print-tile windows");
+        tracing::debug!(dropped, "removed text hidden by chart or text box clips");
     }
 }
 
-fn is_window(item: &FrameItem) -> bool {
-    matches!(
-        item,
-        FrameItem::Group(group)
-            if group
-                .label
-                .is_some_and(|label| label.resolve().as_str() == SHEET_CHART_WINDOW_LABEL)
-    )
+fn text_window(item: &FrameItem) -> Option<Window> {
+    let FrameItem::Group(group) = item else {
+        return None;
+    };
+    match group.label?.resolve().as_str() {
+        SHEET_CHART_WINDOW_LABEL => Some(Window::Chart(group.frame.size())),
+        WORD_TEXT_BOX_LABEL => Some(Window::TextBox(group.frame.size().y)),
+        _ => None,
+    }
 }
 
 /// Whether any window sits in `frame`, read before anything is copied: most
@@ -50,7 +58,8 @@ fn is_window(item: &FrameItem) -> bool {
 /// item on them.
 fn contains_window(frame: &Frame) -> bool {
     frame.items().any(|(_, item)| {
-        is_window(item) || matches!(item, FrameItem::Group(group) if contains_window(&group.frame))
+        text_window(item).is_some()
+            || matches!(item, FrameItem::Group(group) if contains_window(&group.frame))
     })
 }
 
@@ -60,20 +69,18 @@ fn drop_in_windows(frame: &mut Frame) -> usize {
     let mut items: Vec<(Point, FrameItem)> = frame.items().cloned().collect();
     let mut dropped: usize = 0;
     for (_, item) in items.iter_mut() {
-        let window: bool = is_window(item);
+        let window = text_window(item);
         let FrameItem::Group(group) = item else {
             continue;
         };
-        // The clip box's frame is the window: Typst clips a box to its own
-        // size, here the window's width by the page's height.
-        dropped += if window {
-            let size: Size = group.frame.size();
-            drop_outside(&mut group.frame, Transform::identity(), size)
-        } else if contains_window(&group.frame) {
-            drop_in_windows(&mut group.frame)
-        } else {
-            0
-        };
+        // Apply each inner clip in its own coordinates. The enclosing clip
+        // can still hide runs that survived inside the child.
+        if contains_window(&group.frame) {
+            dropped += drop_in_windows(&mut group.frame);
+        }
+        if let Some(window) = window {
+            dropped += drop_outside(&mut group.frame, Transform::identity(), window);
+        }
     }
     if dropped > 0 {
         frame.clear();
@@ -82,12 +89,12 @@ fn drop_in_windows(frame: &mut Frame) -> usize {
     dropped
 }
 
-/// Drop the runs under `frame` inked wholly outside the `window` rectangle
-/// at the origin of the window's space; `transform` maps `frame` into it.
+/// Map each run into the clip's coordinates. Drop ink outside the chart
+/// rectangle or wholly below a Word text box's bottom inset.
 ///
 /// Transforms are accumulated in full because a fitted sheet scales the
 /// chart inside the window (issue #1069).
-fn drop_outside(frame: &mut Frame, transform: Transform, window: Size) -> usize {
+fn drop_outside(frame: &mut Frame, transform: Transform, window: Window) -> usize {
     let mut items: Vec<(Point, FrameItem)> = frame.items().cloned().collect();
     let mut dropped: usize = 0;
     items.retain_mut(|(position, item)| {
@@ -111,10 +118,9 @@ fn drop_outside(frame: &mut Frame, transform: Transform, window: Size) -> usize 
     dropped
 }
 
-/// Whether the run's glyph ink, mapped by `transform`, overlaps the window.
-/// A run with no ink, such as a space, is measured by its advance on the
-/// baseline instead.
-fn inked_inside(text: &TextItem, transform: Transform, window: Size) -> bool {
+/// Chart ink must overlap the tile on both axes. Word text needs only
+/// some ink above the cut. Measure spaces by their advance on the baseline.
+fn inked_inside(text: &TextItem, transform: Transform, window: Window) -> bool {
     let ink = text.bbox();
     let (min, max): (Point, Point) = if ink.min.x.to_pt().is_finite() {
         (ink.min, ink.max)
@@ -130,7 +136,12 @@ fn inked_inside(text: &TextItem, transform: Transform, window: Size) -> bool {
                 (low.min(axis(*corner)), high.max(axis(*corner)))
             })
     };
-    let (left, right) = span(|point| point.x.to_pt());
     let (top, bottom) = span(|point| point.y.to_pt());
-    right > 0.0 && left < window.x.to_pt() && bottom >= 0.0 && top <= window.y.to_pt()
+    match window {
+        Window::Chart(size) => {
+            let (left, right) = span(|point| point.x.to_pt());
+            right > 0.0 && left < size.x.to_pt() && bottom >= 0.0 && top <= size.y.to_pt()
+        }
+        Window::TextBox(height) => top < height.to_pt(),
+    }
 }

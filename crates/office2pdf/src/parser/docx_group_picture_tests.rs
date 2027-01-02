@@ -219,6 +219,114 @@ mod anchored_story_group {
     }
 
     #[test]
+    fn fixed_text_box_in_a_group_clips_only_its_own_label() {
+        let size = (240.0, 52.0);
+        let rows = |last| {
+            ["First", "Second", last]
+                .map(|s| paragraph("", &text(s)))
+                .concat()
+        };
+        let left = shape((4.0, 4.0), (104.0, 17.0), &rows("Hidden"))
+            .replace(r#"bIns="0"/>"#, r#"bIns="0"><a:noAutofit/></wps:bodyPr>"#);
+        let right = shape((124.0, 4.0), (104.0, 48.0), &rows("Visible"));
+        let pair = plain_group(size, &(left + &right));
+        let header = paragraph("", &on_page((24.0, 16.0), size, &pair));
+        let footer = paragraph("", &inline(size, [0.0; 4], &pair));
+        let page = Page::of_package(&build_package(&header, &footer));
+        for (word, expected) in [("First", 4), ("Visible", 2), ("Hidden", 0)] {
+            assert_eq!(
+                page.texts.iter().filter(|run| run.0 == word).count(),
+                expected,
+                "{:?}",
+                page.texts
+            );
+        }
+    }
+
+    #[test]
+    fn fixed_text_box_keeps_accents_above_the_first_line() {
+        let size = (140.0, 36.0);
+        let first = r#"<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="32"/></w:rPr><w:t>ÅÉÖ</w:t></w:r>"#;
+        let rows = paragraph("", first) + &paragraph("", &text("Pier"));
+        let member = shape((0.0, 0.0), size, &rows)
+            .replace(r#"bIns="0"/>"#, r#"bIns="0"><a:noAutofit/></wps:bodyPr>"#);
+        let header = paragraph(
+            "",
+            &on_page((24.0, 19.0), size, &member).replace(GROUP, SHAPE),
+        );
+        let data = build_package(&header, "<w:p/>");
+        let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+        let runs = crate::render::pdf::compiled_text_runs(&output.source, 0).unwrap();
+        let word = runs.iter().find(|run| run.text == "ÅÉÖ").unwrap();
+        assert!(!word.clipped_above, "{word:?}");
+    }
+
+    #[test]
+    fn fixed_text_box_pinned_to_the_page_bottom_can_overflow() {
+        let size = (150.0, 36.0);
+        let footer = |anchor: &str, fixed: bool, lines: &[&str]| {
+            let rows: String = lines.iter().map(|s| paragraph("", &text(s))).collect();
+            let fit = if fixed { "<a:noAutofit/>" } else { "" };
+            let member = shape((0.0, 0.0), size, &rows).replace(
+                r#"bIns="0"/>"#,
+                &format!(r#"bIns="50800" anchor="{anchor}">{fit}</wps:bodyPr>"#),
+            );
+            let drawing = on_page((24.0, 0.0), size, &member)
+                .replace(GROUP, SHAPE)
+                .replace(
+                    "<wp:posOffset>0</wp:posOffset>",
+                    "<wp:align>bottom</wp:align>",
+                );
+            let data = build_package("<w:p/>", &paragraph("", &drawing));
+            let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+            let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+            crate::render::pdf::compiled_text_runs(&output.source, 0).unwrap()
+        };
+        let lines = ["Pier", "Port", "Quay", "Boat", "Dock", "End"];
+        let first = |anchor, fixed, lines: &[&str]| {
+            let runs = footer(anchor, fixed, lines);
+            if fixed {
+                assert!(runs.iter().all(|run| run.text != "End"), "{runs:?}");
+            }
+            runs.into_iter().find(|run| run.text == "Pier").unwrap()
+        };
+        let top = first("t", true, &lines);
+        let bottom = first("b", true, &lines);
+        assert!(is_near(bottom.baseline_pt, top.baseline_pt));
+        assert!(is_near(bottom.clip_bottom_pt.unwrap(), 841.9 - 4.0));
+        assert!(is_near(
+            first("b", true, &lines[..1]).baseline_pt,
+            first("b", false, &lines[..1]).baseline_pt,
+        ));
+    }
+
+    #[test]
+    fn fixed_text_box_in_a_story_ends_at_the_bottom_inset() {
+        let rows = ["First", "Second", "Third", "Hidden"]
+            .map(|s| paragraph("", &text(s)))
+            .concat();
+        let size = (140.0, 36.0);
+        let member = shape((0.0, 0.0), size, &rows).replace(
+            r#"bIns="0"/>"#,
+            r#"bIns="127000"><a:noAutofit/></wps:bodyPr>"#,
+        );
+        let story = |y| paragraph("", &on_page((36.0, y), size, &member).replace(GROUP, SHAPE));
+        let data = build_package(&story(20.0), &story(660.0));
+        let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        let output = crate::render::typst_gen::generate_typst(&doc).unwrap();
+        let runs = crate::render::pdf::compiled_text_runs(&output.source, 0).unwrap();
+        assert!(!runs.iter().any(|run| run.text.contains("Hidden")));
+        for edge in [46.0, 686.0] {
+            assert!(
+                runs.iter().any(|run| run.text == "First"
+                    && run.clip_bottom_pt.is_some_and(|y| is_near(y, edge))),
+                "{runs:?}"
+            );
+        }
+    }
+
+    #[test]
     fn each_visible_label_stays_with_its_shape_and_next_anchor() {
         let size = (240.0, 40.0);
         let label = |x, name| shape((x, 4.0), (100.0, 30.0), &paragraph("", &text(name)));

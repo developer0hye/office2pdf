@@ -704,7 +704,7 @@ fn apply_completed_frame_passes(document: &mut PagedDocument, pdf_ua: bool) {
     super::word_text_layer::write_text_as_word_does(&mut pages);
     // Before the blank pages go: a page-column that hides all the text of a
     // chart may have nothing else on it.
-    super::excel_chart_window_text::drop_text_outside_chart_windows(&mut pages);
+    super::clipped_text::drop_text_outside_windows(&mut pages);
     // It only removes pages, and only those codegen marked.
     super::sheet_blank_pages::drop_blank_sheet_pages(&mut pages);
     // Last: the other passes work in the page's own coordinates.
@@ -909,6 +909,10 @@ fn compile_to_pdf_inner(
 #[cfg(all(test, not(target_arch = "wasm32")))]
 #[derive(Debug, Clone)]
 pub(crate) struct PlacedTextRun {
+    /// Lowest page y visible through the run's axis-aligned ancestor clips.
+    pub clip_bottom_pt: Option<f64>,
+    /// Whether an ancestor cuts through the top of this unturned run's ink.
+    pub clipped_above: bool,
     /// Distance from the page's top edge down to the run's baseline origin, in
     /// points. A turned run reports the page-space image of that origin, so it
     /// is the point the transform moved rather than a horizontal baseline.
@@ -1008,16 +1012,40 @@ fn compiled_text_runs_with_line_seating(
 ) -> Result<Vec<PlacedTextRun>, ConvertError> {
     use typst::layout::{Frame, FrameItem, Transform};
 
-    fn collect(frame: &Frame, transform: Transform, out: &mut Vec<PlacedTextRun>) {
+    fn collect(
+        frame: &Frame,
+        transform: Transform,
+        clip_y_pt: Option<(f64, f64)>,
+        out: &mut Vec<PlacedTextRun>,
+    ) {
         for (position, item) in frame.items() {
             let at: Transform = transform.pre_concat(Transform::translate(position.x, position.y));
             match item {
                 FrameItem::Group(group) => {
-                    collect(&group.frame, at.pre_concat(group.transform), out);
+                    let inner = at.pre_concat(group.transform);
+                    let clip = group.clip.as_ref().map_or(clip_y_pt, |curve| {
+                        let bounds = curve.bbox(None);
+                        let a = bounds.min.transform(inner).y.to_pt();
+                        let b = bounds.max.transform(inner).y.to_pt();
+                        let (top, bottom) = (a.min(b), a.max(b));
+                        Some(
+                            clip_y_pt
+                                .map_or((top, bottom), |(y0, y1)| (top.max(y0), bottom.min(y1))),
+                        )
+                    });
+                    collect(&group.frame, inner, clip, out);
                 }
                 // The run's own origin is the local `(0, 0)` the accumulated
                 // transform maps to, which is exactly its translation column.
                 FrameItem::Text(text) => out.push(PlacedTextRun {
+                    clip_bottom_pt: clip_y_pt.map(|(_, bottom)| bottom),
+                    clipped_above: clip_y_pt.is_some_and(|(top, _)| {
+                        // Typst negates the ink's y coordinates without reordering them.
+                        let ink = text.bbox();
+                        [ink.min, ink.max]
+                            .iter()
+                            .any(|p| p.transform(at).y.to_pt() < top)
+                    }),
                     baseline_pt: at.ty.to_pt(),
                     left_pt: at.tx.to_pt(),
                     font_size_pt: text.size.to_pt(),
@@ -1080,7 +1108,7 @@ fn compiled_text_runs_with_line_seating(
         ))
     })?;
     let mut runs: Vec<PlacedTextRun> = Vec::new();
-    collect(&page.frame, Transform::identity(), &mut runs);
+    collect(&page.frame, Transform::identity(), None, &mut runs);
     Ok(runs)
 }
 

@@ -7110,6 +7110,7 @@ pub(super) fn write_inline_text_box(
         &inline_box.content,
         (inner_width, inner_height),
         inline_box.vertical_align,
+        inline_box.clip_text,
         ctx,
     )?;
     out.push(']');

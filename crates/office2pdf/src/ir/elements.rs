@@ -129,11 +129,14 @@ pub struct HeaderFooterFrame {
     pub inset_left: f64,
     pub inset_right: f64,
     pub inset_top: f64,
-    /// When the shape seats its text at its own bottom edge (`<a:bodyPr
-    /// anchor="b">`), the gap between that edge and the reference frame's
-    /// bottom — so the block is placed upward from that bottom rather than
-    /// downward from the box's top, which is the only way its height enters
-    /// the position (issue #847).
+    /// Paragraph frames use the height in points left after vertical insets.
+    /// For `HeaderFooterShapeContent::TextBox`, `Some` enables clipping
+    /// and the shape supplies its own height and padding.
+    pub text_clip_height: Option<f64>,
+    /// Gap from the reference bottom for a bottom-aligned paragraph frame
+    /// (issue #847). An unclipped frame grows upward from that gap. A fixed
+    /// frame aligns fitting text to the bottom of its text area and starts
+    /// overflowing text at the top (issue #2964).
     pub bottom_offset: Option<f64>,
     /// Whether the box's paragraph wraps inside it. `<a:bodyPr wrap="none">`
     /// says it does not: the line stays whole and hangs out of the text column,
@@ -1408,6 +1411,8 @@ pub struct FloatingTextBox {
     /// Where the text stands in the box when it does not fill it, from the
     /// `anchor` of `wps:bodyPr`.
     pub vertical_align: TextBoxVerticalAlign,
+    /// Clip the text at the bottom inset of a fixed Word text box.
+    pub clip_text: bool,
     /// Reference frame for the source's vertical position.
     pub vertical_anchor: FrameAnchor,
     /// Vertical alignment within `vertical_anchor`, when the source uses
@@ -1459,6 +1464,9 @@ pub struct InlineTextBox {
     /// Where the text stands in the box when it does not fill it, from the
     /// `anchor` of `wps:bodyPr`.
     pub vertical_align: TextBoxVerticalAlign,
+    /// Clip the text at the bottom inset of a fixed Word text box.
+    /// Pictures, groups and boxes that grow with their text leave this off.
+    pub clip_text: bool,
     /// Outline from the shape's `a:ln`.
     pub stroke: Option<BorderSide>,
     /// Single background colour, including a pattern's background or a
@@ -1478,6 +1486,7 @@ impl InlineTextBox {
             height: 0.0,
             padding: Insets::default(),
             vertical_align: TextBoxVerticalAlign::Top,
+            clip_text: false,
             stroke: None,
             fill: None,
         }

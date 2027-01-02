@@ -298,6 +298,7 @@ impl Equations {
                     height: 0.0,
                     padding: Insets::default(),
                     vertical_align: TextBoxVerticalAlign::Top,
+                    clip_text: false,
                     stroke: None,
                     fill: None,
                 })),

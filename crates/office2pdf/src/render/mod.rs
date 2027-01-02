@@ -1,5 +1,5 @@
+mod clipped_text;
 mod excel_centred_lines;
-mod excel_chart_window_text;
 mod excel_fill_paint;
 mod excel_glyph_pacing;
 mod excel_paper_map;

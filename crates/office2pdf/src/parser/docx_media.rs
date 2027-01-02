@@ -23,6 +23,7 @@ pub(super) fn inline_picture_box(image: ImageData, width: f64, height: f64) -> I
         height,
         padding: Insets::default(),
         vertical_align: TextBoxVerticalAlign::Top,
+        clip_text: false,
         stroke: None,
         fill: None,
     }
@@ -164,6 +165,7 @@ pub(super) fn inline_group_box(extent: InlineGroupExtent, content: Vec<Block>) -
         height: height + effect.top + effect.bottom,
         padding: effect,
         vertical_align: TextBoxVerticalAlign::Top,
+        clip_text: false,
         stroke: None,
         fill: None,
     }
@@ -236,6 +238,7 @@ pub(super) fn group_picture_frame(
         shape_rotation_deg: child.rotation_deg,
         padding: Insets::default(),
         vertical_align: TextBoxVerticalAlign::Top,
+        clip_text: false,
         vertical_anchor: crate::ir::FrameAnchor::Text,
         vertical_position_align: None,
         horizontal_align: None,
@@ -426,6 +429,7 @@ pub(super) fn extract_vml_shape_text_box(
         shape_rotation_deg: None,
         padding: crate::ir::Insets::default(),
         vertical_align: crate::ir::TextBoxVerticalAlign::Top,
+        clip_text: false,
         vertical_anchor: crate::ir::FrameAnchor::Text,
         vertical_position_align: None,
         horizontal_align: None,
@@ -595,6 +599,7 @@ pub(super) fn extract_drawing_text_box_blocks(
             height,
             padding: layout.padding,
             vertical_align: layout.vertical_align,
+            clip_text: layout.clip_text,
             stroke: layout.stroke,
             fill: layout.fill,
         }));
@@ -620,6 +625,7 @@ pub(super) fn extract_drawing_text_box_blocks(
         shape_rotation_deg: None,
         padding: layout.padding,
         vertical_align: layout.vertical_align,
+        clip_text: layout.clip_text,
         vertical_anchor: layout.vertical_anchor,
         vertical_position_align: layout.vertical_position_align,
         horizontal_align: layout.horizontal_align,

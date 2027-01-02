@@ -1,0 +1,32 @@
+{
+  "name": "issue-2964-fixed-text-box",
+  "base": "../../tests/fixtures/docx/issue-2964-fixed-text-box.docx",
+  "part": "word/document.xml",
+  "factor": "Bottom inset in points",
+  "variants": [
+    {
+      "value": "0",
+      "find": " bIns=\"38100\"",
+      "replace": " bIns=\"0\"",
+      "count": 1
+    },
+    {
+      "value": "8",
+      "find": " bIns=\"38100\"",
+      "replace": " bIns=\"101600\"",
+      "count": 1
+    },
+    {
+      "value": "16",
+      "find": " bIns=\"38100\"",
+      "replace": " bIns=\"203200\"",
+      "count": 1
+    },
+    {
+      "value": "24",
+      "find": " bIns=\"38100\"",
+      "replace": " bIns=\"304800\"",
+      "count": 1
+    }
+  ]
+}

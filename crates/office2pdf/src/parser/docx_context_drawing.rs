@@ -6,7 +6,7 @@ use crate::parser::xml_util::OOXML_XML_VERSION;
 use quick_xml::events::BytesStart;
 
 use super::anchor::{frame_align, frame_anchor};
-use super::docx_context_shape::{ShapeBuilder, ShapeScanState, ShapeTheme};
+use super::docx_context_shape::{ShapeBuilder, ShapeScanState, ShapeTheme, linked_text_box_ids};
 use super::paragraph_cursor::hides_its_drawings;
 
 #[derive(Debug, Clone, Default)]
@@ -22,6 +22,7 @@ pub(in super::super) struct DrawingTextBoxInfo {
     /// Distance from the box's edges to its text, from `wps:bodyPr` and `a:ln`.
     pub(in super::super) padding: Insets,
     pub(in super::super) vertical_align: TextBoxVerticalAlign,
+    pub(in super::super) clip_text: bool,
     pub(in super::super) horizontal_anchor: FrameAnchor,
     pub(in super::super) horizontal_align: Option<FrameAlign>,
     pub(in super::super) vertical_anchor: FrameAnchor,
@@ -65,6 +66,7 @@ impl DrawingTextBoxContext {
 /// properties. This scan preserves the alignment and reference frame of
 /// `wp:positionH` and `wp:positionV`.
 fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxInfo> {
+    let links = linked_text_box_ids(xml);
     let mut reader = quick_xml::Reader::from_str(xml);
     let mut buffer: Vec<u8> = Vec::new();
     let mut result: Vec<DrawingTextBoxInfo> = Vec::new();
@@ -176,9 +178,10 @@ fn scan_drawing_text_boxes(xml: &str, theme: &ShapeTheme) -> Vec<DrawingTextBoxI
                 b"drawing" if drawing_depth > 0 => {
                     drawing_depth -= 1;
                     if drawing_depth == 0
-                        && let Some(builder) = builder.take()
+                        && let Some(mut builder) = builder.take()
                         && builder.is_text_box()
                     {
+                        builder.preserve_linked_story(&links);
                         result.push(text_box_info(
                             &builder,
                             horizontal_anchor,
@@ -231,6 +234,7 @@ fn text_box_info(
         fill,
         padding: builder.text_box_insets(theme_line_styles),
         vertical_align: builder.text_box_vertical_align(),
+        clip_text: builder.clip_text,
         horizontal_anchor,
         horizontal_align,
         vertical_anchor,

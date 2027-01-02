@@ -14,7 +14,7 @@
 
 use crate::parser::xml_util::OOXML_XML_VERSION;
 use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use docx_rs::FromXML;
 use quick_xml::events::{BytesStart, Event};
@@ -50,6 +50,7 @@ pub(in super::super) struct WpgShapeInfo {
     pub(in super::super) rotation_deg: Option<f64>,
     pub(in super::super) padding: Insets,
     pub(in super::super) vertical_align: TextBoxVerticalAlign,
+    pub(in super::super) clip_text: bool,
     pub(in super::super) text_color: Option<Color>,
     pub(in super::super) offset_x: f64,
     pub(in super::super) offset_y: f64,
@@ -208,7 +209,7 @@ pub(super) struct ShapeBuilder {
     description: DrawingDescription,
     has_wsp: bool,
     has_wpg: bool,
-    has_text_box: bool,
+    text_box_id: Option<u16>,
     preset: Option<String>,
     box_width_pt: Option<f64>,
     box_height_pt: Option<f64>,
@@ -240,6 +241,7 @@ pub(super) struct ShapeBuilder {
     body_inset_right_pt: Option<f64>,
     body_inset_bottom_pt: Option<f64>,
     body_anchor: TextBoxVerticalAlign,
+    pub(super) clip_text: bool,
 }
 
 impl ShapeBuilder {
@@ -266,7 +268,7 @@ impl ShapeBuilder {
         allow_text_box: bool,
         theme_line_styles: &[ThemeLineStyle],
     ) -> Option<FloatingShape> {
-        if !self.has_wsp || self.has_wpg || (self.has_text_box && !allow_text_box) {
+        if !self.has_wsp || self.has_wpg || (self.text_box_id.is_some() && !allow_text_box) {
             return None;
         }
 
@@ -376,7 +378,13 @@ impl ShapeBuilder {
     /// Whether this drawing is a `wps:wsp` text box rather than a picture,
     /// a group, or a geometry-only shape.
     pub(super) fn is_text_box(&self) -> bool {
-        self.has_wsp && self.has_text_box && !self.has_wpg
+        self.has_wsp && self.text_box_id.is_some() && !self.has_wpg
+    }
+
+    pub(super) fn preserve_linked_story(&mut self, links: &HashSet<u16>) {
+        if self.text_box_id.is_some_and(|id| links.contains(&id)) {
+            self.clip_text = false;
+        }
     }
 
     pub(super) fn box_size_pt(&self) -> (Option<f64>, Option<f64>) {
@@ -440,6 +448,11 @@ impl ShapeBuilder {
             Some("b") => TextBoxVerticalAlign::Bottom,
             _ => TextBoxVerticalAlign::Top,
         };
+    }
+
+    fn read_text_body(&mut self, element: &BytesStart<'_>, reader: &mut quick_xml::Reader<&[u8]>) {
+        self.read_body_properties(element);
+        self.clip_text = read_fixed_text_box(reader);
     }
 
     /// Give the outline a colour. The first one wins: that of the shape comes before that of
@@ -716,6 +729,11 @@ impl ShapeScanState {
                 self.reference = style_index(element).map(|_| StyleReference::Fill);
             }
             b"spPr" if builder.is_some() => self.sppr_depth += 1,
+            b"bodyPr" => {
+                if let Some(builder) = builder {
+                    builder.read_text_body(element, reader);
+                }
+            }
             b"ln" if builder.is_some() => {
                 self.line_depth += 1;
                 if let Some(builder) = builder {
@@ -813,6 +831,60 @@ impl ShapeScanState {
     }
 }
 
+/// The story ID of `wps:txbx` defaults to zero (MS-ODRAWXML CT_TextboxInfo).
+pub(in super::super) fn text_box_id(element: &BytesStart<'_>) -> u16 {
+    attribute_value(element, b"id")
+        .and_then(|id| id.parse().ok())
+        .unwrap_or_default()
+}
+
+/// The first shape of a linked story holds even the text of later boxes.
+/// TODO(#2970): flow the story between its boxes before clipping its last one.
+pub(in super::super) fn linked_text_box_ids(xml: &str) -> HashSet<u16> {
+    let mut ids = HashSet::new();
+    if !xml.contains("linkedTxbx") {
+        return ids;
+    }
+    let mut reader = quick_xml::Reader::from_str(xml);
+    loop {
+        match reader.read_event() {
+            Ok(Event::Start(element)) if hides_its_drawings(&element) => {
+                if reader.read_to_end(element.name()).is_err() {
+                    break;
+                }
+            }
+            Ok(Event::Start(element) | Event::Empty(element))
+                if element.local_name().as_ref() == b"linkedTxbx" =>
+            {
+                ids.insert(text_box_id(&element));
+            }
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+    }
+    ids
+}
+
+/// Consume an open `wps:bodyPr`. Only a direct `a:noAutofit` makes this
+/// box explicitly fixed. An extension can carry its own fitting settings.
+pub(in super::super) fn read_fixed_text_box(reader: &mut quick_xml::Reader<&[u8]>) -> bool {
+    let mut fixed = false;
+    loop {
+        match reader.read_event() {
+            Ok(Event::Empty(child)) => fixed |= child.local_name().as_ref() == b"noAutofit",
+            Ok(Event::Start(child)) => {
+                fixed |= child.local_name().as_ref() == b"noAutofit";
+                if reader.read_to_end(child.name()).is_err() {
+                    return false;
+                }
+            }
+            Ok(Event::End(_)) => return fixed,
+            Ok(Event::Eof) | Err(_) => return false,
+            _ => {}
+        }
+    }
+}
+
 /// The `idx` of an `a:lnRef` or `a:fillRef`. Zero names no style.
 fn style_index(element: &BytesStart<'_>) -> Option<usize> {
     attribute_value(element, b"idx")
@@ -836,7 +908,7 @@ pub(super) fn handle_geometry_element(
     match local_name {
         b"wsp" => builder.has_wsp = true,
         b"wgp" => builder.has_wpg = true,
-        b"txbx" => builder.has_text_box = true,
+        b"txbx" => builder.text_box_id = Some(text_box_id(element)),
         // The anchor extent gives the on-page bounding box.
         b"extent" => {
             if let Some(width) = emu_attr_to_pt(element, b"cx") {
@@ -1161,6 +1233,7 @@ impl WpgDrawingBuilder {
             rotation_deg,
             padding: Insets::default(),
             vertical_align: TextBoxVerticalAlign::Top,
+            clip_text: false,
             text_color: None,
             offset_x: self.anchor_offset_x + centre_x / EMU_PER_POINT - width / 2.0,
             offset_y: self.anchor_offset_y + centre_y / EMU_PER_POINT - height / 2.0,
@@ -1191,6 +1264,7 @@ impl WpgDrawingBuilder {
         child.shape.offset_y_pt = offset_y;
         let insets: Insets = child.shape.text_box_insets(theme_line_styles);
         let vertical_align: TextBoxVerticalAlign = child.shape.text_box_vertical_align();
+        let clip_text = child.shape.clip_text;
         let shape: Option<FloatingShape> = child.shape.finish_wpg(theme_line_styles);
         let padding: Insets = shape.as_ref().map_or(insets, |shape| {
             shape_text_padding(&shape.shape.kind, width, height, insets)
@@ -1206,6 +1280,7 @@ impl WpgDrawingBuilder {
                 rotation_deg,
                 padding,
                 vertical_align,
+                clip_text,
                 text_color: child.text_color,
                 offset_x,
                 offset_y,
@@ -1257,6 +1332,7 @@ fn scan_wpg_drawings_with_theme(
     theme_line_styles: &[ThemeLineStyle],
 ) -> Vec<Option<WpgDrawingInfo>> {
     let mut text_box_contents = scan_wpg_text_box_contents(xml).into_iter();
+    let links = linked_text_box_ids(xml);
     let theme_colors: HashMap<String, Color> =
         parse_theme_color_scheme(theme_xml.unwrap_or_default());
     let theme_aliases: HashMap<String, String> = HashMap::new();
@@ -1298,6 +1374,13 @@ fn scan_wpg_drawings_with_theme(
                             reader.read_to_end(element.name()).is_ok()
                         }
                         b"custGeom" => consume_wpg_custom_geometry(drawing, &mut reader),
+                        b"bodyPr" => {
+                            if let Some(child) = drawing.child.as_mut() {
+                                child.shape.read_text_body(element, &mut reader);
+                                child.shape.preserve_linked_story(&links);
+                            }
+                            true
+                        }
                         b"gradFill" | b"pattFill" => {
                             consume_wpg_fill(drawing, &mut reader, element, &scheme)
                         }
@@ -1541,13 +1624,8 @@ fn handle_wpg_start(
         }
         b"txbx" if drawing.child.is_some() => {
             if let Some(child) = drawing.child.as_mut() {
-                child.shape.has_text_box = true;
+                child.shape.text_box_id = Some(text_box_id(element));
                 child.content = text_box_contents.next().unwrap_or_default();
-            }
-        }
-        b"bodyPr" if drawing.child.is_some() => {
-            if let Some(child) = drawing.child.as_mut() {
-                child.shape.read_body_properties(element);
             }
         }
         _ => handle_wpg_geometry_element(drawing, element),

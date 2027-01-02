@@ -168,6 +168,162 @@ fn text_taller_than_its_box_starts_at_the_top_and_keeps_its_lines_apart() {
 }
 
 #[test]
+fn fixed_text_box_cuts_a_line_at_the_inset_and_omits_the_hidden_line() {
+    let data = include_bytes!("../../../../tests/fixtures/docx/issue-2964-fixed-text-box.docx");
+    let runs = runs(data);
+    let line = runs
+        .iter()
+        .find(|run| run.text.starts_with("Lower"))
+        .unwrap();
+    // A bottom anchor with no slack still starts at the top. The third line
+    // has ink in the box even though its baseline falls below the clip.
+    let edge = 48.0 + 36.0 - 3.0 - 0.75 / 2.0;
+    assert!(line.baseline_pt > edge);
+    assert_close(
+        line.clip_bottom_pt.expect("a clipped line"),
+        edge,
+        "bottom inset",
+    );
+    assert!(!runs.iter().any(|run| run.text.contains("Upper")));
+    assert_close(
+        place(&runs, "North").0,
+        24.0 + 7.2 + 0.75 / 2.0,
+        "left inset",
+    );
+}
+
+#[test]
+fn fixed_text_box_stops_at_its_own_inset_for_all_three_anchors() {
+    let lines = ["First", "Second", "Third", "Fourth"]
+        .map(|s| paragraph(0, s))
+        .concat();
+    let boxes: String = ["t", "ctr", "b"]
+        .iter()
+        .enumerate()
+        .map(|(i, anchor)| {
+            let body = format!(
+                r#"<wps:bodyPr tIns="12700" bIns="38100" anchor="{anchor}" vertOverflow="overflow"><a:noAutofit></a:noAutofit></wps:bodyPr>"#
+            );
+            anchored_box(i as f64 * 150.0, 24.0, &body, &lines)
+        })
+        .collect();
+    let runs = runs(&docx(&boxes));
+    for (i, word) in ["First", "Second"].iter().enumerate() {
+        let row: Vec<_> = runs.iter().filter(|run| run.text == *word).collect();
+        assert_eq!(row.len(), 3);
+        for run in row {
+            assert_close(
+                run.baseline_pt,
+                112.0 + 1.0 + 9.38 + LINE_PT * i as f64,
+                word,
+            );
+            assert_close(
+                run.clip_bottom_pt.expect("fixed extent"),
+                112.0 + 21.0,
+                word,
+            );
+        }
+    }
+    assert!(
+        runs.iter()
+            .all(|run| !matches!(run.text.as_str(), "Third" | "Fourth"))
+    );
+}
+
+#[test]
+fn fixed_text_box_clip_follows_the_inline_box_on_the_line() {
+    let lines = ["Harbor", "Bridge", "Market"]
+        .map(|s| paragraph(0, s))
+        .concat();
+    let shape = anchored_box(
+        0.0,
+        20.0,
+        r#"<wps:bodyPr tIns="0" bIns="25400"><a:noAutofit/></wps:bodyPr>"#,
+        &lines,
+    );
+    let drawing = shape
+        .split_once("<wp:extent")
+        .unwrap()
+        .1
+        .split_once("</wp:anchor>")
+        .unwrap()
+        .0;
+    let inline =
+        format!("<w:r><w:drawing><wp:inline><wp:extent{drawing}</wp:inline></w:drawing></w:r>")
+            .replace("<wp:wrapNone/>", "");
+    let runs = runs(&docx(&format!("{inline}<w:r><w:t>Outside</w:t></w:r>")));
+    let bridge = runs.iter().find(|run| run.text == "Bridge").unwrap();
+    // The line's baseline belongs to the outside of the box. Its clip
+    // ends 2pt higher, with no effect on the text beside the drawing.
+    assert_close(
+        place(&runs, "Outside").1,
+        place(&runs, "Harbor").1 - 9.38 + 20.0,
+        "baseline of the surrounding line",
+    );
+    assert_close(
+        bridge.clip_bottom_pt.expect("inline clip"),
+        place(&runs, "Harbor").1 - 9.38 + 18.0,
+        "inline bottom",
+    );
+    assert!(!runs.iter().any(|run| run.text == "Market"));
+    assert!(
+        runs.iter()
+            .any(|run| run.text.contains("Outside") && run.clip_bottom_pt.is_none())
+    );
+}
+
+#[test]
+fn fixed_text_box_keeps_the_rest_of_a_linked_story() {
+    let fit = "<wps:bodyPr><a:noAutofit/></wps:bodyPr>";
+    let lines = |last| {
+        ["First", "Second", "Third", last]
+            .map(|word| paragraph(0, word))
+            .concat()
+    };
+    let first = anchored_box(0.0, 22.0, fit, &lines("Continued")).replacen(
+        "<wps:txbx>",
+        r#"<wps:txbx id="7">"#,
+        1,
+    );
+    let next = anchored_box(150.0, 60.0, fit, "").replace(
+        "<wps:txbx><w:txbxContent></w:txbxContent></wps:txbx>",
+        r#"<wps:linkedTxbx id="7" seq="1"/>"#,
+    );
+    let single = anchored_box(300.0, 22.0, fit, &lines("Hidden")).replacen(
+        "<wps:txbx>",
+        r#"<wps:txbx id="8">"#,
+        1,
+    );
+    let runs = runs(&docx(&(first + &next + &single)));
+    // The first shape stores the whole story, including the continuation
+    // intended for a later box. A numbered box without a link is independent.
+    assert_eq!(runs.iter().filter(|run| run.text == "Continued").count(), 1);
+    assert!(!runs.iter().any(|run| run.text == "Hidden"));
+}
+
+#[test]
+fn fixed_text_box_with_no_remaining_height_does_not_hide_a_growing_neighbor() {
+    let fixed = anchored_box(
+        0.0,
+        8.0,
+        r#"<wps:bodyPr tIns="63500" bIns="50800"><a:noAutofit/></wps:bodyPr>"#,
+        &paragraph(0, "Hidden"),
+    );
+    let growing = anchored_box(
+        150.0,
+        8.0,
+        r#"<wps:bodyPr><a:spAutoFit/></wps:bodyPr>"#,
+        &format!("{}{}", paragraph(0, "Harbor"), paragraph(0, "Market")),
+    );
+    let runs = runs(&docx(&(fixed + &growing)));
+    assert!(!runs.iter().any(|run| run.text == "Hidden"));
+    assert!(
+        runs.iter()
+            .any(|run| run.text == "Market" && run.clip_bottom_pt.is_none())
+    );
+}
+
+#[test]
 fn an_empty_first_paragraph_keeps_the_gap_before_it() {
     let content = |before_twips: u32| {
         format!(

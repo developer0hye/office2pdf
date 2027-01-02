@@ -366,6 +366,14 @@ labels and pictures keep their relative positions. Anchored groups in headers
 and footers use a single frame. Grouped text boxes retain paragraphs and tables
 inside block-level content controls, including nested controls. Rotation and
 flipping of the whole group are unsupported.
+
+In a DOCX text box with `a:noAutofit`, the bottom inset can cut through
+the last visible line. A partly visible run remains searchable. Runs
+entirely below the cut are omitted. This applies to inline and anchored
+boxes in the body, grouped labels and anchored boxes in headers and
+footers. Linked boxes still keep the story in the first box (#2970).
+Growing a shape to fit its text remains open (#2965).
+
 DOCX picture crops apply per picture, including body, header and footer images.
 Crops extending beyond the original image are not yet rendered.
 Published library builds can omit the rotation of anchored DOCX pictures.
@@ -662,6 +670,11 @@ text boxes follow the block that holds them as a `Chart` block, at a size the re
 Custom `FloatingShape` values use `FrameAnchor::Text` for both anchors and `None` for both
 alignments, custom `FloatingImage` values `horizontal_anchor: FrameAnchor::Text` with both
 alignments `None`, and custom `DrawingGroupAnchor` values `None` for both alignments.
+For existing `FloatingTextBox` and `InlineTextBox` literals, add `clip_text: false`
+to keep overflow visible. Use `text_clip_height: None` on `HeaderFooterFrame`
+for the same behavior. With `Some(height)` a paragraph frame uses the supplied
+height in points after vertical insets. For `HeaderFooterShapeContent::TextBox`,
+`Some` enables clipping and the shape's height and padding determine the cut.
 Custom `ImageData`, `Chart`, `Shape`, `SmartArt` and `DrawingGroup` values use
 `description: Default::default()`, and custom `MathEquation` values use `text: String::new()`,
 which a tagged PDF reads as "Equation".
