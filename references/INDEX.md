@@ -40,6 +40,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 | [Typst font selection](https://github.com/typst/typst/blob/v0.15.1/crates/typst-library/src/text/mod.rs#L1082-L1098) | Rust | Text without a named font when the default family is missing | [typst-default-text-face.md](typst-default-text-face.md) |
 | [Typst paragraph and heading model](https://typst.app/docs/reference/model/par/) | Rust | Valid heading/paragraph nesting and first-line indents | [word-heading-paragraphs.md](word-heading-paragraphs.md) |
 | [Typst flow distribution](https://github.com/typst/typst/blob/v0.15.1/crates/typst-layout/src/flow/distribute.rs) | Rust | Word paragraph keeps and widow control | [word-paragraph-pagination.md](word-paragraph-pagination.md) |
+| [Typst and krilla](https://github.com/typst/typst/blob/v0.15.1/crates/typst-pdf/src/tags/tree/text.rs#L245-L284) | Rust | Combined underline and strikethrough in PDF/UA | [pdf-ua-decorations.md](pdf-ua-decorations.md) |
 | [krilla](https://github.com/LaurenzV/krilla) | Rust | PDF generation (PDF/A + PDF/UA) | [krilla.md](krilla.md) |
 | [hayro](https://github.com/LaurenzV/hayro) | Rust | PDF renderer (visual comparison testing) | [hayro.md](hayro.md) |
 | [veraPDF](https://github.com/veraPDF/veraPDF-library) | Java | PDF/A and PDF/UA validation | [verapdf.md](verapdf.md) |

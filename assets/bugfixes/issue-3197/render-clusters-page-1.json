@@ -1,0 +1,153 @@
+{
+  "clusters": [
+    {
+      "area_pt2": 490.2912,
+      "bbox_pt": {
+        "height": 10.56,
+        "width": 66.24,
+        "x": 36.96,
+        "y": 114.24
+      },
+      "disposition": {
+        "issues": [
+          "#3198",
+          "#1874"
+        ],
+        "kind": "issue",
+        "note": "All six bold italic labels have a thin strike across the middle. The underline against the letter bottoms is 1.155pt thick versus 0.595pt in Calc. These components include it and the 2.008pt right, 1.287pt down translation."
+      },
+      "id": "p1-84f2bc501d28",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 432.4608,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 66.24,
+        "x": 36.96,
+        "y": 60.48
+      },
+      "disposition": {
+        "issues": [
+          "#3198",
+          "#1874"
+        ],
+        "kind": "issue",
+        "note": "All six bold italic labels have a thin strike across the middle. The underline against the letter bottoms is 1.155pt thick versus 0.595pt in Calc. These components include it and the 2.008pt right, 1.287pt down translation."
+      },
+      "id": "p1-8d9cdc5b3cb8",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 395.3664,
+      "bbox_pt": {
+        "height": 10.08,
+        "width": 54.24,
+        "x": 36.96,
+        "y": 150.72
+      },
+      "disposition": {
+        "issues": [
+          "#3198",
+          "#1874"
+        ],
+        "kind": "issue",
+        "note": "All six bold italic labels have a thin strike across the middle. The underline against the letter bottoms is 1.155pt thick versus 0.595pt in Calc. These components include it and the 2.008pt right, 1.287pt down translation."
+      },
+      "id": "p1-b6ab9655a663",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 366.5664,
+      "bbox_pt": {
+        "height": 9.6,
+        "width": 54.24,
+        "x": 36.96,
+        "y": 96.96
+      },
+      "disposition": {
+        "issues": [
+          "#3198",
+          "#1874"
+        ],
+        "kind": "issue",
+        "note": "All six bold italic labels have a thin strike across the middle. The underline against the letter bottoms is 1.155pt thick versus 0.595pt in Calc. These components include it and the 2.008pt right, 1.287pt down translation."
+      },
+      "id": "p1-4dd2f2fa95f2",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 338.4576,
+      "bbox_pt": {
+        "height": 11.52,
+        "width": 45.12,
+        "x": 36.96,
+        "y": 78.72
+      },
+      "disposition": {
+        "issues": [
+          "#3198",
+          "#1874"
+        ],
+        "kind": "issue",
+        "note": "All six bold italic labels have a thin strike across the middle. The underline against the letter bottoms is 1.155pt thick versus 0.595pt in Calc. These components include it and the 2.008pt right, 1.287pt down translation."
+      },
+      "id": "p1-889c8852cbd5",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 320.9472,
+      "bbox_pt": {
+        "height": 11.04,
+        "width": 45.12,
+        "x": 36.96,
+        "y": 132.96
+      },
+      "disposition": {
+        "issues": [
+          "#3198",
+          "#1874"
+        ],
+        "kind": "issue",
+        "note": "All six bold italic labels have a thin strike across the middle. The underline against the letter bottoms is 1.155pt thick versus 0.595pt in Calc. These components include it and the 2.008pt right, 1.287pt down translation."
+      },
+      "id": "p1-2b75b386303f",
+      "region": "top-left"
+    },
+    {
+      "area_pt2": 22.1184,
+      "bbox_pt": {
+        "height": 4.32,
+        "width": 7.2,
+        "x": 37.92,
+        "y": 60.96
+      },
+      "disposition": {
+        "issue": "#1874",
+        "kind": "issue",
+        "note": "The separate portions of the upper strokes of displaced glyphs are clear of the underline. All starts are 2.008pt right and 1.287pt low."
+      },
+      "id": "p1-91f72618bf90",
+      "region": "top-left"
+    }
+  ],
+  "dpi": 150,
+  "duplicate_disposition_cluster_ids": [],
+  "errors": [],
+  "fuzz_percent": 5,
+  "minimum_area_pt2": 20.0,
+  "page": 1,
+  "passed": true,
+  "renderer_observations": [],
+  "schema_version": 1,
+  "strict": true,
+  "summary": {
+    "dispositioned": 7,
+    "duplicate": 0,
+    "total": 7,
+    "undispositioned": 0,
+    "unknown": 0
+  },
+  "undispositioned_cluster_ids": [],
+  "unknown_disposition_cluster_ids": []
+}

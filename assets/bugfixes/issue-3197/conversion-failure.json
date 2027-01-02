@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "conversion_failed",
+  "fixture": "tests/fixtures/xlsx/issue-3197-combined-decorations.xlsx",
+  "source_sha256": "ad5bba6057afc002f8155286c462c01b97c87c41137a28145b198386ddb7c72e",
+  "baseline_revision": "fee2aa07864aaef9b0446a260ee759edf9c3d8eb",
+  "converter_sha256": "86e402ce4d1548f6ca3281f2449f8f51a5b9d9d4d60682b38a9bf1e42aee3c30",
+  "exit_code": 1,
+  "output_pdf_generated": false,
+  "diagnostic_path": "assets/bugfixes/issue-3197/conversion-failure.txt",
+  "diagnostic_sha256": "32204f25b2d670cd89d1bed3b97d02263a6f26bce85ad73126c3640d526c4904"
+}
