@@ -30,7 +30,7 @@ use super::word_text_layer::WORD_JOINER;
 /// lifetime, so we cache it in a global `OnceLock`.
 #[derive(Debug)]
 pub(crate) struct CachedFontData {
-    book: LazyHash<typst::text::FontBook>,
+    book: Arc<LazyHash<typst::text::FontBook>>,
     fonts: Vec<FontSlot>,
     /// [`families_by_stated_name`] for names in ASCII.
     #[cfg(not(target_arch = "wasm32"))]
@@ -43,7 +43,7 @@ pub(crate) struct CachedFontData {
 impl CachedFontData {
     fn new((book, fonts): (typst::text::FontBook, Vec<FontSlot>)) -> Self {
         Self {
-            book: LazyHash::new(book),
+            book: Arc::new(LazyHash::new(book)),
             fonts,
             #[cfg(not(target_arch = "wasm32"))]
             families_by_ascii_name: OnceLock::new(),
@@ -245,8 +245,14 @@ pub(crate) fn discover_font_book(
     font_dirs: &[PathBuf],
     include_system_fonts: bool,
     include_embedded_fonts: bool,
-) -> typst::text::FontBook {
-    discover_fonts(font_dirs, include_system_fonts, include_embedded_fonts).0
+) -> Arc<LazyHash<typst::text::FontBook>> {
+    // A named font needs substitution before measurement or compilation.
+    // Only the complete default search matches the compiler's system book.
+    if font_dirs.is_empty() && include_system_fonts && include_embedded_fonts {
+        return Arc::clone(&get_system_fonts().book);
+    }
+    let (book, _) = discover_fonts(font_dirs, include_system_fonts, include_embedded_fonts);
+    Arc::new(LazyHash::new(book))
 }
 
 /// Typst's fallback faces, empty on native builds without `embedded-fonts`.
