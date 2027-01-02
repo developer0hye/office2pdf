@@ -270,6 +270,24 @@ fn a_note_keeps_its_paragraphs_and_tabs() {
     );
 }
 
+#[test]
+fn spaces_before_a_note_reference_are_not_trailing_spaces() {
+    let mark_position = |gap: &str, tail: &str| {
+        let body = paragraph(
+            "",
+            &(text("Schedule") + &text(gap) + &reference(1) + &text(tail)),
+        );
+        let note = run(REFERENCE, NUMBER) + &text(" See appendix");
+        let lines = placed_lines(&document(&body, &[note]));
+        let mark = lines[0].iter().find(|run| run.text == "1").unwrap();
+        mark.left_pt
+    };
+    let plain = mark_position("", "");
+    let spaced = mark_position("    ", "");
+    assert!(spaced > plain + 5.0, "{spaced} {plain}");
+    assert!((mark_position("    ", "     ") - spaced).abs() < 0.05);
+}
+
 /// A note can have a table, with its number and its text in cells beside each other. Their
 /// texts stay on one line.
 #[test]

@@ -408,6 +408,8 @@ pub(super) fn generate_paragraph(
         .as_deref()
         .or(grid_line_runs.as_deref())
         .unwrap_or(&para.runs);
+    let visible = ctx.line_runs(runs);
+    let runs: &[Run] = &visible;
     let body_metric_runs: &[Run] = inline_numbering_runs
         .as_ref()
         .and_then(|_| inline_numbering_prefix_len(style).and_then(|count| runs.get(count..)))

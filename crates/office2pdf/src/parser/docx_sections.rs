@@ -128,6 +128,7 @@ fn scan_header_footer_relationships(
 pub(super) fn build_header_footer_assets<R: Read + Seek>(
     archive: &mut zip::ZipArchive<R>,
     styles: HeaderFooterStyleContext<'_>,
+    turned_extents_stay_upright: bool,
     warnings: &mut Vec<ConvertWarning>,
 ) -> HeaderFooterAssets {
     let rels_xml = match read_zip_text(archive, "word/_rels/document.xml.rels") {
@@ -147,11 +148,6 @@ pub(super) fn build_header_footer_assets<R: Read + Seek>(
         .map(crate::parser::pptx::parse_theme_line_styles)
         .unwrap_or_default();
     let styles_xml: Option<String> = read_zip_text(archive, "word/styles.xml");
-    let turned_extents_stay_upright: bool = super::inline_picture::turned_extents_stay_upright(
-        read_zip_text(archive, "word/settings.xml")
-            .as_deref()
-            .and_then(super::compatibility_mode_of_settings),
-    );
     let bidi_styles = BidiStyles::scan(styles_xml.as_deref());
     let mut assets = HeaderFooterAssets::default();
 

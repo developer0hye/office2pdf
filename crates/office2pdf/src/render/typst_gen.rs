@@ -73,6 +73,8 @@ mod story_lines;
 mod tables;
 #[path = "typst_gen_text.rs"]
 mod text;
+#[path = "typst_gen_word_spaces.rs"]
+mod word_spaces;
 
 // The DOCX table min-content measurement routes East Asian codepoints to the
 // run's `w:eastAsia` face the same way rendering does (issue #624).
@@ -231,6 +233,7 @@ struct GenCtx {
     line_grid_snaps_cell_lines: bool,
     /// `w:defaultTabStop` from the document settings, in points.
     document_default_tab_stop_pt: Option<f64>,
+    word_trailing_spaces: Option<crate::ir::WordTrailingSpaces>,
     /// Effective default tab stop interval, in points, for the active page.
     default_tab_width_pt: f64,
     /// True until the document's first page has been generated. Word keeps
@@ -460,6 +463,7 @@ impl GenCtx {
             number_phase: NumberPhase::new(),
             document_default_text: None,
             document_default_tab_stop_pt: None,
+            word_trailing_spaces: None,
             default_tab_width_pt: DEFAULT_TAB_WIDTH_PT,
             at_document_start: true,
             breaks_hangul_at_eojeol: false,
@@ -884,6 +888,7 @@ fn generate_pages(
     ctx.page_fields.sheet_page_offset =
         i64::from(doc.styles.sheet_first_page_number.unwrap_or(1)) - 1;
     ctx.document_default_tab_stop_pt = doc.styles.default_tab_stop_pt;
+    ctx.word_trailing_spaces = doc.styles.word_trailing_spaces;
     ctx.document_default_text = doc.styles.default_text.clone();
     let alignment_plan = section_alignment::alignment_plan(&doc.pages);
     let linkable_pages: usize = doc
@@ -7183,6 +7188,8 @@ fn generate_hf_line(
     boxed_line: Option<BoxedLine<'_>>,
     ctx: &mut GenCtx,
 ) {
+    let visible = ctx.story_line(line);
+    let line: &[HFInline] = &visible;
     let right_tab: Option<usize> = line.iter().position(|element| {
         matches!(
             element,
