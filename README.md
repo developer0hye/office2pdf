@@ -447,10 +447,15 @@ a float and paragraphs whose character widths are not known in advance, such as
 those with footnotes, tabs, kerning, letter spacing or East Asian text, do not
 follow the mode 15 rule yet: the typesetter chooses their breaks.
 
-Single spaces that open a line or stand beside a tab or between two runs are
-printed, in the body, headers and footers, and a line of nothing but a space
-takes a line. Two or more spaces that end a centred or right-aligned line still
-count in its alignment (#2953).
+DOCX keeps leading spaces, spaces between runs and spaces beside tabs. A
+line of spaces still takes a line. Ordinary spaces after the last word
+before a hard line break or paragraph end usually take no width when
+wrapping or aligning text. Nonbreaking spaces keep their width. The source
+runs retain their text. In `ir::StyleSheet`, `word_trailing_spaces` carries
+the DOCX compatibility settings. `wrapTrailSpaces` exempts all trailing spaces
+from trimming and `ulTrailSpace` exempts underlined spaces. Typst can still
+drop a single literal space at the end of a line. Other formats use `None`.
+
 A negative left or right indent widens a body paragraph's lines into the
 margin, as Word does; table cells still clamp it to zero until they clip their
 content at the cell edge (#2261). A body list item's marker likewise starts at

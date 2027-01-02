@@ -17,7 +17,8 @@ use crate::ir::{
     InlineTextBox, Insets, Ligatures, LineCap, LineJoin, LineSpacing, LinkTarget, NOTE_NUMBER_CHAR,
     Page, PageNumbering, PairKerning, Paragraph, ParagraphPagination, ParagraphStyle, Run,
     StyleSheet, TabAlignment, TabLeader, TabStop, Table, TableCell, TableOfContents, TableRow,
-    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WordCompatibilityMode, WrapMode,
+    TextDirection, TextFrame, TextStyle, VerticalTextAlign, WordCompatibilityMode,
+    WordTrailingSpaces, WrapMode,
 };
 use crate::parser::Parser;
 use crate::parser::metafile::{decode_metafile, has_metafile_extension};
@@ -272,6 +273,7 @@ struct ZipPreParseAssets {
     default_paragraph_style_id: Option<String>,
     style_paragraph_backgrounds: HashMap<String, Color>,
     style_word_wraps: HashMap<String, bool>,
+    settings: LayoutSettings,
     /// Read from the raw `word/styles.xml` because docx-rs has no field for
     /// `w:kern` (issue #628).
     pair_kerning: PairKerningRules,
@@ -312,11 +314,12 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                     )
                 });
             let theme_xml = read_zip_text(&mut archive, "word/theme/theme1.xml");
-            let theme_language: Option<String> = read_zip_text(&mut archive, "word/settings.xml")
-                .and_then(|settings_xml| {
-                    setting_attribute(&settings_xml, &[b"settings", b"themeFontLang"], b"eastAsia")
-                        .flatten()
-                });
+            let settings_xml = read_zip_text(&mut archive, "word/settings.xml").unwrap_or_default();
+            let settings = LayoutSettings::from_xml(&settings_xml);
+            let theme_language =
+                setting_attribute(&settings_xml, &["settings", "themeFontLang"], b"eastAsia")
+                    .flatten();
+            let word_compatibility_mode = extract_compatibility_mode(settings.declared_mode);
             let theme_fonts = theme_xml
                 .as_deref()
                 .map(|theme_xml| parse_theme_fonts(theme_xml, theme_language.as_deref()))
@@ -340,9 +343,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
             let vml_text_boxes = VmlTextBoxContext::from_xml(doc_xml.as_deref());
             let mut chart_ctx = build_chart_context_from_xml(doc_xml.as_deref(), &mut archive);
             let picture_crops = PictureCropContext::from_xml(doc_xml.as_deref())
-                .with_upright_turned_extents(turned_extents_stay_upright(
-                    declared_compatibility_mode(data),
-                ));
+                .with_upright_turned_extents(turned_extents_stay_upright(settings.declared_mode));
             let placed_charts = chart_ctx.take_placed(&picture_crops);
             let column_layouts = doc_xml
                 .as_deref()
@@ -392,8 +393,13 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                     doc_xml.as_deref(),
                     styles_xml.as_deref(),
                 )
-                .with_gaps_that_add_up(paragraph_gaps_add_up(data)),
-                page_breaks_move_the_mark: page_breaks_move_the_mark(data),
+                .with_gaps_that_add_up(settings.gaps_add_up),
+                // Modern Word ignores the switch that puts the mark on the next page.
+                page_breaks_move_the_mark: word_compatibility_mode == WordCompatibilityMode::Legacy
+                    && setting_is_on(
+                        &settings_xml,
+                        &["settings", "compat", "splitPgBreakAndParaMark"],
+                    ),
                 column_breaks_move_the_mark: std::cell::Cell::new(false),
                 columns_at_table: std::cell::Cell::new(None),
                 pagination: PaginationContext::from_xml(doc_xml.as_deref(), styles_xml.as_deref()),
@@ -407,7 +413,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 paragraph_property_defaults_are_declared: styles_xml
                     .as_deref()
                     .is_some_and(styles::scan_declares_paragraph_property_defaults),
-                word_compatibility_mode: extract_compatibility_mode(data),
+                word_compatibility_mode,
             };
             ZipPreParseAssets {
                 metadata,
@@ -423,6 +429,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
                 default_paragraph_style_id,
                 style_paragraph_backgrounds,
                 style_word_wraps,
+                settings,
                 pair_kerning: PairKerningRules::from_styles_xml(styles_xml.as_deref()),
                 ligatures: LigatureRules::from_styles_xml(styles_xml.as_deref()),
                 default_language,
@@ -473,6 +480,7 @@ fn build_zip_preparse_assets(data: &[u8], warnings: &mut Vec<ConvertWarning>) ->
             default_paragraph_style_id: None,
             style_paragraph_backgrounds: HashMap::new(),
             style_word_wraps: HashMap::new(),
+            settings: LayoutSettings::default(),
             pair_kerning: PairKerningRules::default(),
             ligatures: LigatureRules::default(),
             default_language: None,
@@ -492,8 +500,6 @@ impl Parser for DocxParser {
         let (expanded, mut warnings) = super::docx_alt_chunk::expand(data)?;
         let (rewritten, equations) = super::docx_story_parts::rewrite(expanded.as_ref())?;
         let data = rewritten.as_ref();
-        let default_tab_stop_pt: Option<f64> = extract_default_tab_stop_pt(data);
-        let hyphenates_automatically: bool = extract_auto_hyphenation(data);
         let ZipPreParseAssets {
             metadata,
             mut ctx,
@@ -508,6 +514,7 @@ impl Parser for DocxParser {
             default_paragraph_style_id,
             style_paragraph_backgrounds,
             style_word_wraps,
+            settings,
             pair_kerning,
             ligatures,
             default_language,
@@ -591,14 +598,17 @@ impl Parser for DocxParser {
             word_compatibility_mode,
         };
 
-        // The header and footer parts are converted only now: their paragraphs
-        // resolve `w:spacing w:after` through the same style cascade the body
-        // takes, and that map needs the docx-rs parse above (issue #1195). The
-        // archive is opened a second time for it rather than kept alive across
-        // the parse; the parts themselves are still read exactly once.
+        // Reopen the archive after building the style map so headers and
+        // footers resolve `w:spacing w:after` through the same style cascade
+        // as body paragraphs (#1195).
         let header_footer_assets: HeaderFooterAssets = crate::parser::open_zip(data)
             .map(|mut archive| {
-                build_header_footer_assets(&mut archive, header_footer_styles, &mut warnings)
+                build_header_footer_assets(
+                    &mut archive,
+                    header_footer_styles,
+                    turned_extents_stay_upright(settings.declared_mode),
+                    &mut warnings,
+                )
             })
             .unwrap_or_default();
         let mut elements: Vec<TaggedElement> = Vec::new();
@@ -607,10 +617,12 @@ impl Parser for DocxParser {
         // kept apart from `pages` because a section passes on types it does not
         // show, such as a `first` one without `w:titlePg` (issue #2224).
         let mut linked_stories = LinkedStories::default();
-        let even_pages_differ: bool = setting_is_on(data, &[b"settings", b"evenAndOddHeaders"]);
-        let gutter_at_top: bool = setting_is_on(data, &[b"settings", b"gutterAtTop"]);
-        let line_grid_snaps_cell_lines: bool =
-            setting_is_on(data, &[b"settings", b"compat", b"adjustLineHeightInTable"]);
+        let LayoutSettings {
+            even_pages_differ,
+            gutter_at_top,
+            line_grid_snaps_cell_lines,
+            ..
+        } = settings;
         let mut section_layout_index: usize = 0;
         // The body index the current section's first child sits at.
         let mut section_start: usize = 0;
@@ -937,7 +949,7 @@ impl Parser for DocxParser {
             .unwrap_or_default();
 
         equations.set_in(&mut pages);
-        if paragraph_gaps_add_up(data) {
+        if settings.gaps_add_up {
             super::docx_paragraph_gaps::add_up_paragraph_gaps(&mut pages);
         }
         automatic_colors::resolve_automatic_colors(&mut pages);
@@ -947,7 +959,7 @@ impl Parser for DocxParser {
                 metadata,
                 pages,
                 styles: StyleSheet {
-                    default_tab_stop_pt,
+                    default_tab_stop_pt: settings.default_tab_stop_pt,
                     default_text: Some(resolve_doc_default_text_style(
                         &docx.styles,
                         &theme_fonts,
@@ -955,8 +967,9 @@ impl Parser for DocxParser {
                         &ligatures,
                     )),
                     word_compatibility_mode: Some(word_compatibility_mode),
+                    word_trailing_spaces: Some(settings.trailing_spaces),
                     default_language,
-                    hyphenates_automatically,
+                    hyphenates_automatically: settings.hyphenates_automatically,
                     declared_font_classes: font_table.classes,
                     alternate_font_names: font_table.alternate_names,
                     ..StyleSheet::default()
@@ -971,9 +984,7 @@ impl Parser for DocxParser {
 /// the raw part because docx-rs substitutes its own default when the
 /// element is absent, erasing the absent-vs-explicit distinction the
 /// East Asian fallback depends on (issue #393).
-fn extract_default_tab_stop_pt(data: &[u8]) -> Option<f64> {
-    let mut archive = crate::parser::open_zip(data).ok()?;
-    let settings_xml: String = read_zip_text(&mut archive, "word/settings.xml")?;
+fn extract_default_tab_stop_pt(settings_xml: &str) -> Option<f64> {
     let element_start: usize = settings_xml.find("<w:defaultTabStop")?;
     let rest: &str = &settings_xml[element_start..];
     let value_start: usize = rest.find("w:val=\"")? + 7;
@@ -994,65 +1005,63 @@ fn extract_default_tab_stop_pt(data: &[u8]) -> Option<f64> {
 /// [`WordCompatibilityMode::Legacy`] rather than an unknown. The attribute
 /// order is not fixed: native Word writes `w:val` first, docx-rs writes it
 /// last.
-fn extract_compatibility_mode(data: &[u8]) -> WordCompatibilityMode {
-    let Some(mode) = declared_compatibility_mode(data) else {
-        return WordCompatibilityMode::Legacy;
-    };
-    if mode >= 15 {
+fn extract_compatibility_mode(declared_mode: Option<u32>) -> WordCompatibilityMode {
+    if declared_mode.is_some_and(|mode| mode >= 15) {
         WordCompatibilityMode::Word2013OrLater
     } else {
         WordCompatibilityMode::Legacy
     }
 }
 
-/// Whether `word/settings.xml` turns automatic hyphenation on.
-///
-/// TODO(docx-rs parses no hyphenation controls): the paragraph-level
-/// `w:suppressAutoHyphens` and the document's `w:doNotHyphenateCaps`,
-/// `w:hyphenationZone` and `w:consecutiveHyphenLimit` are not honoured yet, so
-/// a document that turns hyphenation on is hyphenated wherever Typst can.
-fn extract_auto_hyphenation(data: &[u8]) -> bool {
-    setting_is_on(data, &[b"settings", b"autoHyphenation"])
+/// The layout choices needed again after parsing the body. Read these from
+/// the same settings part as the theme language so the revision history
+/// that Word stores there is decompressed only once for these lookups.
+#[derive(Default)]
+struct LayoutSettings {
+    declared_mode: Option<u32>,
+    default_tab_stop_pt: Option<f64>,
+    trailing_spaces: WordTrailingSpaces,
+    even_pages_differ: bool,
+    gutter_at_top: bool,
+    line_grid_snaps_cell_lines: bool,
+    /// Keep both the space below a paragraph and the space above the next one.
+    gaps_add_up: bool,
+    /// TODO(docx-rs parses no hyphenation controls): the paragraph-level
+    /// `w:suppressAutoHyphens` and the document's `w:doNotHyphenateCaps`,
+    /// `w:hyphenationZone` and `w:consecutiveHyphenLimit` are not honoured yet.
+    hyphenates_automatically: bool,
 }
 
-/// Whether Word leaves both the space below a paragraph and the space above the
-/// next one, instead of the larger of the two.
-fn paragraph_gaps_add_up(data: &[u8]) -> bool {
-    setting_is_on(
-        data,
-        &[b"settings", b"compat", b"doNotUseHTMLParagraphAutoSpacing"],
-    )
+impl LayoutSettings {
+    fn from_xml(xml: &str) -> Self {
+        let compat = |name: &str| setting_is_on(xml, &["settings", "compat", name]);
+        Self {
+            declared_mode: compatibility_mode_of_settings(xml),
+            default_tab_stop_pt: extract_default_tab_stop_pt(xml),
+            trailing_spaces: WordTrailingSpaces {
+                wrap: compat("wrapTrailSpaces"),
+                underline: compat("ulTrailSpace"),
+            },
+            even_pages_differ: setting_is_on(xml, &["settings", "evenAndOddHeaders"]),
+            gutter_at_top: setting_is_on(xml, &["settings", "gutterAtTop"]),
+            line_grid_snaps_cell_lines: compat("adjustLineHeightInTable"),
+            gaps_add_up: compat("doNotUseHTMLParagraphAutoSpacing"),
+            hyphenates_automatically: setting_is_on(xml, &["settings", "autoHyphenation"]),
+        }
+    }
 }
 
-/// Whether the paragraph mark after a page break is a line of the page the break starts. Word
-/// reads this setting only below compatibility mode 15.
-fn page_breaks_move_the_mark(data: &[u8]) -> bool {
-    extract_compatibility_mode(data) == WordCompatibilityMode::Legacy
-        && setting_is_on(data, &[b"settings", b"compat", b"splitPgBreakAndParaMark"])
-}
-
-/// Whether `word/settings.xml` turns on the setting that stands at `path` from
-/// its root. Read from the raw part because docx-rs does not parse these.
-fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
-    let Ok(mut archive) = crate::parser::open_zip(data) else {
-        return false;
-    };
-    let Some(settings_xml) = read_zip_text(&mut archive, "word/settings.xml") else {
-        return false;
-    };
-    let Some(value) = setting_attribute(&settings_xml, path, b"val") else {
+/// Whether `word/settings.xml` enables the flag at `path`. Reading the raw
+/// part gives all flags the same path, namespace and explicit-value checks,
+/// including those that docx-rs does not expose.
+fn setting_is_on(settings_xml: &str, path: &[&str]) -> bool {
+    let Some(value) = setting_attribute(settings_xml, path, b"val") else {
         return false;
     };
     let enabled: bool = value
         .as_deref()
         .is_none_or(|value| matches!(value, "1" | "true" | "on"));
-    tracing::debug!(
-        setting = path
-            .last()
-            .map(|name| tracing::field::display(String::from_utf8_lossy(name))),
-        enabled,
-        "Read DOCX setting"
-    );
+    tracing::debug!(setting = path.last().copied(), enabled, "Read DOCX setting");
     enabled
 }
 
@@ -1061,12 +1070,17 @@ fn setting_is_on(data: &[u8], path: &[&[u8]]) -> bool {
 /// the setting does not state the attribute.
 fn setting_attribute(
     settings_xml: &str,
-    path: &[&[u8]],
+    path: &[&str],
     attribute: &[u8],
 ) -> Option<Option<String>> {
     use quick_xml::events::Event;
     use quick_xml::name::ResolveResult;
 
+    // Most flags are absent. A negative search avoids parsing thousands
+    // of revision IDs. Only the namespace-aware parser can confirm a match.
+    if !settings_xml.contains(*path.last()?) {
+        return None;
+    }
     let is_word_namespace = |namespace: ResolveResult<'_>| {
         matches!(namespace, ResolveResult::Bound(namespace) if matches!(
             namespace.as_ref(),
@@ -1089,7 +1103,9 @@ fn setting_attribute(
                 let (namespace, name) = reader.resolver().resolve_element(element.name());
                 let is_on_path: bool = on_path == depth
                     && is_word_namespace(namespace)
-                    && path.get(depth).copied() == Some(name.as_ref());
+                    && path
+                        .get(depth)
+                        .is_some_and(|kind| kind.as_bytes() == name.as_ref());
                 if depth == 0 && !is_on_path {
                     return None;
                 }
@@ -1122,12 +1138,6 @@ fn setting_attribute(
             _ => {}
         }
     }
-}
-
-fn declared_compatibility_mode(data: &[u8]) -> Option<u32> {
-    let mut archive = crate::parser::open_zip(data).ok()?;
-    let settings_xml: String = read_zip_text(&mut archive, "word/settings.xml")?;
-    compatibility_mode_of_settings(&settings_xml)
 }
 
 fn compatibility_mode_of_settings(settings_xml: &str) -> Option<u32> {

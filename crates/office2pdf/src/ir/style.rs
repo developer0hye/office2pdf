@@ -59,6 +59,9 @@ pub struct StyleSheet {
     /// a format that has no such setting — a presentation or a workbook —
     /// which leaves their justified lines to Typst's optimized breaker.
     pub word_compatibility_mode: Option<WordCompatibilityMode>,
+    /// How to lay out ordinary spaces after the last word of a line.
+    /// `Some` for a Word document. Other formats keep their own spacing.
+    pub word_trailing_spaces: Option<WordTrailingSpaces>,
     /// The language body text is written in, from the source's own defaults.
     /// `None` when the source states none — always for a workbook, which has
     /// no document language.
@@ -66,6 +69,16 @@ pub struct StyleSheet {
     /// Whether conversion enables automatic hyphenation, read from DOCX
     /// `w:autoHyphenation`. PPTX and XLSX leave this disabled.
     pub hyphenates_automatically: bool,
+}
+
+/// Compatibility options for trailing spaces in a Word document.
+/// Typst may still discard a single literal space at the end of a line.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct WordTrailingSpaces {
+    /// Skip DOCX trimming for all trailing spaces (`w:wrapTrailSpaces`).
+    pub wrap: bool,
+    /// Skip DOCX trimming for underlined spaces (`w:ulTrailSpace`).
+    pub underline: bool,
 }
 
 /// A document language in the form Typst's `text(lang:, region:)` takes:

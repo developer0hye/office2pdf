@@ -1697,15 +1697,16 @@ fn write_list_paragraph_runs(
         wrap.line_box_em,
         wrap.available_measure_pt,
     );
-    with_advance_grid_of_paragraph(&para.style, &para.runs, || {
+    let runs = ctx.line_runs(&para.runs);
+    with_advance_grid_of_paragraph(&para.style, &runs, || {
         let Some(tab_origin) = tab_origin else {
-            return super::text::generate_runs_with_context(out, &para.runs, eojeol_wrap, ctx);
+            return super::text::generate_runs_with_context(out, &runs, eojeol_wrap, ctx);
         };
         let default_tab_width_pt =
             paragraph_default_tab_width_pt(&para.style, ctx.default_tab_width_pt);
         super::text::generate_runs_with_tabs_from_origin_context(
             out,
-            &para.runs,
+            &runs,
             para.style.tab_stops.as_deref(),
             default_tab_width_pt,
             tab_origin,

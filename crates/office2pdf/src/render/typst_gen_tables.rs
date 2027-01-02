@@ -3776,6 +3776,8 @@ fn generate_cell_paragraph(
     let grid_line_runs: Option<Vec<Run>> =
         runs_on_word_grid_lines(&para.runs, style, cell.line_grid_pitch);
     let runs: &[Run] = grid_line_runs.as_deref().unwrap_or(&para.runs);
+    let visible = ctx.line_runs(runs);
+    let runs: &[Run] = &visible;
     let alignment = if cell.uses_powerpoint_line_box {
         slide_paragraph_alignment(style)
     } else {

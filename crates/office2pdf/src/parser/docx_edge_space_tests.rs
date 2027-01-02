@@ -1,5 +1,5 @@
-//! Single spaces at the edges of lines, runs and tabs. Word 16.118.1 for Mac
-//! prints each of them (issues #2443 and #2952).
+//! Spaces at line, run and tab boundaries. Word prints the ones that open
+//! a line or separate words, but leaves the tail out of its measure.
 
 use super::*;
 
@@ -195,6 +195,228 @@ fn a_space_that_opens_a_line_counts_in_its_alignment_and_one_that_ends_it_does_n
         plain,
         "ending, in two runs",
     );
+}
+
+const TRAILING_SPACES: &[u8] =
+    include_bytes!("../../../../tests/fixtures/docx/issue-2447-trailing-spaces.docx");
+
+fn source_of(data: &[u8]) -> String {
+    let (document, _) = DocxParser.parse(data, &ConvertOptions::default()).unwrap();
+    crate::render::typst_gen::generate_typst(&document)
+        .unwrap()
+        .source
+}
+
+#[test]
+fn trailing_spaces_remain_in_the_source_runs() {
+    let (document, _) = DocxParser
+        .parse(TRAILING_SPACES, &ConvertOptions::default())
+        .unwrap();
+    let Block::Paragraph(line) = &all_blocks(&document)[1] else {
+        panic!("expected the paragraph before the caption");
+    };
+    let tail = line.runs.last().unwrap();
+    assert_eq!(tail.text, "   ");
+    assert_eq!(tail.style.italic, Some(true));
+}
+
+#[test]
+fn word_checks_only_the_trailing_space_settings_in_compat() {
+    let data = rewrite_settings_compat(
+        TRAILING_SPACES,
+        r#"<w:wrapTrailSpaces/>
+           <w:compat xmlns:x="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+             <!-- <w:wrapTrailSpaces/> -->
+             <other:wrapTrailSpaces xmlns:other="urn:extension"/>
+             <x:wrapTrailSpaces x:val="&#48;"/>
+             <x:ulTrailSpace x:val="on"/>
+           </w:compat>"#,
+    );
+    let (document, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+    assert_eq!(
+        document.styles.word_trailing_spaces,
+        Some(WordTrailingSpaces {
+            wrap: false,
+            underline: true,
+        })
+    );
+}
+
+#[test]
+fn trailing_spaces_do_not_send_the_last_word_to_the_next_line() {
+    // The body has room for the last word with about 2pt left, followed
+    // by three 11pt bold italic spaces in a run of their own (#2447).
+    let caption = |data: &[u8]| {
+        crate::render::pdf::compiled_text_runs(&source_of(data), 0)
+            .unwrap()
+            .iter()
+            .find(|run| run.text.contains("Approved"))
+            .expect("caption on the first page")
+            .baseline_pt
+    };
+    let bare = rewrite_docx_part(TRAILING_SPACES, "word/document.xml", |xml| {
+        xml.replace(">   </w:t>", "></w:t>")
+    });
+    let expected = caption(&bare);
+    assert_close(caption(TRAILING_SPACES), expected, "separate run");
+    for count in [3, 97] {
+        let suffix = " ".repeat(count);
+        let joined = rewrite_docx_part(&bare, "word/document.xml", |xml| {
+            xml.replace("clearance</w:t>", &format!("clearance{suffix}</w:t>"))
+        });
+        assert_close(caption(&joined), expected, "same run");
+    }
+    // A substitute for Liberation Serif may already wrap the full title.
+    // This shorter line fits even with a wide monospaced fallback. The
+    // 97-space tail alone is wider than the line in either face.
+    let short = |suffix: &str| {
+        rewrite_docx_part(TRAILING_SPACES, "word/document.xml", |xml| {
+            xml.replace(
+                "Flight plan review and dispatch clearance",
+                "Flight plan review",
+            )
+            .replace(">   </w:t>", &format!(">{suffix}</w:t>"))
+        })
+    };
+    let ordinary = short(&" ".repeat(97));
+    let expected = caption(&short(""));
+    assert_close(caption(&ordinary), expected, "long tail");
+    let off = rewrite_settings_compat(
+        &ordinary,
+        r#"<w:compat><w:wrapTrailSpaces w:val="0"/></w:compat>"#,
+    );
+    assert_close(caption(&off), expected, "explicit off");
+    let on = rewrite_settings_compat(&ordinary, "<w:compat><w:wrapTrailSpaces/></w:compat>");
+    let nonbreaking = short(&"&#160;".repeat(97));
+    for data in [on, nonbreaking] {
+        assert_close(caption(&data), expected + 16.0, "measured spaces");
+    }
+}
+
+#[test]
+fn trailing_spaces_leave_the_centre_and_right_edge_in_place() {
+    // Word for Mac 16.118.1 puts Edge3 at x494.1pt and Edge5 and Edge7
+    // at x283.0pt, just as without their trailing spaces (#2953).
+    for (align, label, tail) in [
+        ("right", "Edge3", 4),
+        ("center", "Edge5", 6),
+        ("center", "Edge7", 3),
+    ] {
+        let left = |runs: &str| mark_left_pt(&docx(&aligned(align, runs), ""), 'E');
+        let expected = left(&text(label));
+        let spaces = " ".repeat(tail);
+        let line = text(&format!("{label}{spaces}"));
+        assert_close(left(&line), expected, "one run");
+        let split = format!(
+            "{}{}{}",
+            text(&format!("{label} ")),
+            text(""),
+            text(&spaces[1..])
+        );
+        assert_close(left(&split), expected, "split runs");
+        let broken = format!("{split}{}{}", run("<w:br/>"), text("next"));
+        assert_close(left(&broken), expected, "separate break");
+        let joined = run(&format!(
+            r#"<w:t xml:space="preserve">{label}{spaces}</w:t><w:br/><w:t>next</w:t>"#
+        ));
+        assert_close(left(&joined), expected, "embedded break");
+    }
+}
+
+#[test]
+fn trailing_spaces_in_stories_and_around_breaks_are_line_local() {
+    for alignment in ["center", "right"] {
+        let position = |runs: &str| mark_left_pt_in_body_and_header(&aligned(alignment, runs));
+        let bare = position(&text("  X"));
+        for runs in [
+            text("  X    "),
+            format!("{}{}", text("  X"), text("   ")),
+            format!(
+                "{}{}{}",
+                text("  X "),
+                text("  "),
+                run("<w:br/><w:t>next</w:t>")
+            ),
+        ] {
+            for ((place, actual), (_, expected)) in position(&runs).into_iter().zip(bare) {
+                assert_close(actual, expected, place);
+            }
+        }
+        let joined = run(
+            r#"<w:t xml:space="preserve">earlier   </w:t><w:br/><w:t xml:space="preserve">  X    </w:t>"#,
+        );
+        for ((place, actual), (_, expected)) in position(&joined).into_iter().zip(bare) {
+            assert_close(actual, expected, place);
+        }
+    }
+}
+
+#[test]
+fn trailing_spaces_in_a_table_cell_end_at_its_paragraph_mark() {
+    let position = |runs: &str| {
+        let line = aligned("right", runs);
+        let table = format!(
+            r#"<w:tbl><w:tblPr><w:tblW w:type="dxa" w:w="4000"/></w:tblPr><w:tblGrid><w:gridCol w:w="4000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:type="dxa" w:w="4000"/></w:tcPr>{line}</w:tc></w:tr></w:tbl>"#
+        );
+        mark_left_pt(&docx(&table, ""), 'X')
+    };
+    let expected = position(&text("Gate X"));
+    assert_close(position(&text("Gate X       ")), expected, "cell");
+    assert_close(
+        position(&format!("{}{}", text("Gate X"), text("   "))),
+        expected,
+        "separate run in cell",
+    );
+}
+
+#[test]
+fn trailing_spaces_do_not_push_the_following_list_item_down() {
+    let second_item = |suffix: &str| {
+        let level = docx_rs::Level::new(
+            0,
+            docx_rs::Start::new(1),
+            docx_rs::NumberFormat::new("decimal"),
+            docx_rs::LevelText::new("%1."),
+            docx_rs::LevelJc::new("left"),
+        );
+        let item = |label: &str| {
+            docx_rs::Paragraph::new()
+                .add_run(docx_rs::Run::new().add_text(label))
+                .numbering(docx_rs::NumberingId::new(1), docx_rs::IndentLevel::new(0))
+        };
+        let data = build_docx_with_numbering(
+            vec![docx_rs::AbstractNumbering::new(0).add_level(level)],
+            vec![docx_rs::Numbering::new(1, 0)],
+            vec![item(&format!("Review schedule{suffix}")), item("Dispatch")],
+        );
+        crate::render::pdf::compiled_text_runs(&source_of(&data), 0)
+            .unwrap()
+            .iter()
+            .find(|run| run.text.contains("Dispatch"))
+            .unwrap()
+            .baseline_pt
+    };
+    assert_close(second_item(&" ".repeat(210)), second_item(""), "list");
+}
+
+#[test]
+fn trailing_spaces_do_not_extend_the_default_underline() {
+    use crate::render::pdf::{PaintedKind, compiled_paint_sequence};
+    let signature = rewrite_docx_part(TRAILING_SPACES, "word/document.xml", |xml| {
+        xml.replace("<w:b/><w:i/>", r#"<w:u w:val="single"/>"#)
+            .replace("Flight plan review and dispatch clearance", "Signature")
+            .replace(">   </w:t>", ">                   </w:t>")
+    });
+    let underlined = |setting: &str| {
+        let data = rewrite_settings_compat(&signature, &format!("<w:compat>{setting}</w:compat>"));
+        compiled_paint_sequence(&source_of(&data), &[], 0)
+            .unwrap()
+            .iter()
+            .any(|item| item.kind == PaintedKind::Shape && item.bounds.2 - item.bounds.0 > 40.0)
+    };
+    assert!(!underlined(""));
+    assert!(!underlined(r#"<w:ulTrailSpace w:val="false"/>"#));
+    assert!(underlined("<w:ulTrailSpace/>"));
 }
 
 #[test]

@@ -24,6 +24,7 @@ Curated open-source projects relevant to office2pdf's architecture (OOXML → IR
 |---------|------|-------|--------|
 | [html5ever / mailparse](https://github.com/servo/html5ever) | Rust | HTML and MIME decoding for DOCX imports | [html-import.md](html-import.md) |
 | [docxide-pdf](https://github.com/sverrejb/docxide-pdf) | Rust | Word-based DOCX fixtures and direct PDF rendering | [docxide-pdf.md](docxide-pdf.md) |
+| [docxide-pdf line layout](https://github.com/sverrejb/docxide-pdf/blob/1bb140b662a69f8786015c1b532d37d6084d0934/src/pdf/layout.rs#L2051-L2066) | Rust | Pending spaces before a word, tab or line ending | [word-trailing-spaces.md](word-trailing-spaces.md) |
 | [pandoc](https://github.com/jgm/pandoc) | Haskell | Universal converter (DOCX reader + Typst writer) | [pandoc.md](pandoc.md) |
 | [mammoth.js](https://github.com/mwilliamson/mammoth.js) | JS | DOCX → semantic HTML | [mammoth.md](mammoth.md) |
 | [ONLYOFFICE Document Server](https://github.com/ONLYOFFICE/DocumentServer) | Mixed | DOCX document editing and section layout | [onlyoffice.md](onlyoffice.md) |

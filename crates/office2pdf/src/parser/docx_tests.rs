@@ -2581,7 +2581,8 @@ fn test_auto_hyphenation_uses_xml_values_and_settings_scope() {
         ),
     ] {
         let data = rewrite_settings_default_tab_stop(&base, setting);
-        assert_eq!(extract_auto_hyphenation(&data), expected, "{setting}");
+        let (doc, _) = DocxParser.parse(&data, &ConvertOptions::default()).unwrap();
+        assert_eq!(doc.styles.hyphenates_automatically, expected, "{setting}");
     }
 }
 
